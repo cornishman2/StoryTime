@@ -302,11 +302,187 @@ sleepy: [
 `Let's count the stars with {Name}, slowly, slowly. One... two... three... four... five. Each star is a little bit sleepier than the one before.`,
 `Listen to the quiet. Can you hear it? The whole world is settling down to sleep. The birds in their nests, the fish in the sea, and the little mice in their holes, all curled up, cosy and warm.`],
 endings: [
-`Back at {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {He} thought about all the lovely things that had happened today. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {Name}.`,
+`Back home in {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {He} thought about all the lovely things that had happened today. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {Name}.`,
 `When {Name} got home to {home}, it was cosy and warm. {He} put on {his} softest pyjamas and climbed into {bed}. "What a day," {he} yawned. "Tomorrow, I'll have another adventure." And with a smile on {his} face, {Name} closed {his} eyes and drifted off to sleep.`,
 `Home at last. {Name} curled up in {bed} and pulled the covers up to {his} chin. Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
 `{Name} tiptoed into {home} and climbed into {bed}. Everything was quiet. The moon peeped in through the window, and {Name} whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then {he} was fast asleep.`]
 };
+
+// =====================================================================
+// V0.2: a Friend who comes along, a Naughty one who is won over by
+// kindness, and five more adventures.
+// More tokens: {friendFull} (first mention) then {friend}; {fhe} {fhim}
+// {fhis} {FHe} {FHis}; {friendHello}; {friendBed}.
+// {naughtyFull} then {naughty}; {nhe} {nhim} {nhis} {NHe}; {bridge};
+// {naughtyJoin} and {naughtyBye} (empty when there's no naughty one).
+// Naughty ones are cheeky, never frightening: they always say sorry,
+// make friends, and nobody is punished.
+// =====================================================================
+KIT_LITTLE.friends = {
+    unicorn: { label: 'Unicorn', emoji: '🦄', name: 'Sparkle', pron: 'she', kind: 'a little unicorn',
+        full: '{a_friend} called {friendName}, with a mane of every colour of the rainbow', hello: 'tossed {fhis} rainbow mane happily',
+        skill: [
+`Then {friend}'s horn began to glow, soft and bright, like a little rainbow torch. "Now we can see properly," said {Name}. In the rainbow light, everything looked friendly and magical.`,
+`"Climb on my back," said {friend}. {Name} held on to {fhis} soft mane, and {friend} trotted along so smoothly that it felt like floating. Clip, clop, clip, clop.`],
+        bed: `{friend} curled up at the foot of the bed, {fhis} rainbow mane glowing softly, like a night-light.` },
+    puppy: { label: 'Puppy', emoji: '🐶', name: 'Biscuit', pron: 'he', kind: 'a waggy little puppy',
+        full: '{a_friend} called {friendName}', hello: 'wagged {fhis} tail so hard that {fhis} whole body wiggled',
+        skill: [
+`{friend} put {fhis} nose to the ground and sniffed. Sniff, sniff, sniff. "This way!" {fhe} barked, wagging {fhis} tail, and off {fhe} went, with {Name} hurrying behind.`,
+`{friend} pricked up {fhis} floppy ears and listened carefully. {FHe} could hear things that nobody else could hear. "I think we're getting closer," {fhe} whispered.`],
+        bed: `{friend} curled up in {fhis} basket at the end of the bed, and gave one last sleepy wag.` },
+    kitten: { label: 'Kitten', emoji: '🐱', name: 'Mittens', pron: 'she', kind: 'a soft little kitten',
+        full: '{a_friend} called {friendName}, with four white paws', hello: 'purred and rubbed {fhis} soft head against {Name}',
+        skill: [
+`{friend} could see in the dark, because kittens can. {FHe} padded ahead on quiet paws, {fhis} eyes shining like two little lamps, showing {Name} the way.`,
+`{friend} scrambled up high to look around, quick as anything. "I can see everything from up here!" {fhe} mewed, and {fhe} pointed the way with {fhis} little paw.`],
+        bed: `{friend} curled up on the blanket in a warm little ball, purring a soft, sleepy purr.` },
+    teddy: { label: 'Teddy Bear', emoji: '🧸', name: 'Barnaby', pron: 'he', kind: 'a big, soft teddy bear',
+        full: '{a_friend} called {friendName}', hello: 'gave {Name} a big, soft hug',
+        skill: [
+`Whenever things felt a little tricky, {friend} gave {Name} a big, soft hug. "We can do it," {fhe} said. And with a hug like that, {Name} felt brave enough to do anything.`,
+`{friend} was very wise, for a teddy bear. "Slowly, slowly," {fhe} said, "and look very carefully." So that's just what they did, and it worked a treat.`],
+        bed: `{friend} snuggled in close, the way teddies do, ready for a whole night of cuddles.` },
+    owl: { label: 'Little Owl', emoji: '🦉', name: 'Hootie', pron: 'she', kind: 'a fluffy little owl',
+        full: '{a_friend} called {friendName}', hello: 'fluffed up {fhis} feathers and hooted',
+        skill: [
+`{friend} flew up high, and circled round and round, looking down with {fhis} big round eyes. "Twit-twoo! I can see the way!" {fhe} called. "Follow me!"`,
+`{friend} was a very clever little owl. {FHe} blinked {fhis} big eyes and thought for a moment. "I have an idea," {fhe} hooted softly. And it was a very good idea indeed.`],
+        bed: `{friend} settled on the windowsill, tucked {fhis} head under {fhis} wing, and gave one last, soft "Twit-twoo."` },
+    fairy: { label: 'Fairy', emoji: '🧚', name: 'Twinkle', pron: 'she', kind: 'a tiny fairy',
+        full: '{a_friend} called {friendName}, with silver wings', hello: 'fluttered {fhis} silver wings',
+        skill: [
+`{friend} waved {fhis} tiny wand, and a sprinkle of fairy dust floated down, twinkling like stardust. Everything it touched began to glow softly, lighting up the way.`,
+`"Hold my hand," said {friend}. {FHe} fluttered {fhis} silver wings, and {Name}'s feet lifted gently off the ground. They floated along together, as light as dandelion seeds.`],
+        bed: `{friend} fluttered into a tiny bed made from half a walnut shell, and {fhis} wings glowed gently as {fhe} fell asleep.` }
+};
+KIT_LITTLE.friendIntros = [
+`{Name} never went on an adventure alone. {His} best friend, {friendFull}, always came too. "Ready?" asked {Name}. {friend} {friendHello}, which meant "Ready!"`,
+`Today, {Name} was going with {his} very best friend, {friendFull}. They did everything together. They played together, laughed together, and they always, always looked after each other.`,
+`"Wait for me!" called a little voice. It was {friendFull}, {Name}'s best friend in the whole world. {friend} {friendHello}. "Let's go on an adventure together," said {Name}.`];
+KIT_LITTLE.naughty = {
+    magpie: { label: 'Cheeky Magpie', emoji: '🐦', name: 'Maggie', pron: 'she', full: 'a cheeky magpie called Maggie',
+        meet: [
+`Suddenly, swoosh! Down swooped {naughtyFull}. Quick as a flash, {nhe} snatched the shiny button off {Name}'s coat, and flew up into a tree with it. "Mine, mine, all mine!" {nhe} chattered.`,
+`From a branch above came a chattering laugh. It was {naughtyFull}, who loved anything shiny. {NHe} had a whole nest full of shiny things, and now {nhe} had swooped down and taken the shiny button from {Name}'s coat!`],
+        won: [
+`"Please may I have my button back?" asked {Name} politely. "But it's so shiny," said {naughty}. So {Name} found a smooth, sparkly pebble and held it up. "Would you like this instead? It's even sparklier." {naughty} was so pleased that {nhe} gave the button back, and said sorry.`,
+`{Name} didn't get cross. {He} looked up and said, "You must really love shiny things." "I do," said {naughty}, a bit surprised. "But nobody ever wants to be my friend." "I will," said {Name}. And {naughty} flew down, gave back the button, and said sorry.`],
+        join: `Even {naughty} the magpie came, with {nhis} feathers polished extra shiny.` },
+    troll: { label: 'Grumpy Troll', emoji: '🌉', name: 'Grumble', pron: 'he', full: 'a grumpy old troll called Grumble',
+        meet: [
+`Soon they came to {bridge}. But sitting in the middle of it, with {nhis} arms folded, was {naughtyFull}. "Nobody crosses my bridge!" {nhe} grumbled. "Nobody, nobody, nobody!"`,
+`At {bridge}, a big grumpy voice said, "Halt! Who goes there?" Out stomped {naughtyFull}, frowning a big frown. "This is my bridge," {nhe} said. "And you can't come across."`],
+        won: [
+`"Why don't you want anyone to cross?" asked {Name} gently. {naughty}'s frown wobbled. "Because everyone just walks past," {nhe} said. "Nobody ever stops to say hello." "Hello, {naughty}," said {Name}, with a big smile. And the grumpy troll smiled the biggest, happiest smile you've ever seen.`,
+`{Name} sat down on the grass. "Would you like to share my biscuit?" {he} asked. {naughty} blinked. Nobody had ever shared with {nhim} before. {NHe} took a nibble, and then another, and soon {nhe} was laughing and chatting, and {nhe} wasn't grumpy at all.`],
+        join: `Even {naughty} the troll came, wearing {nhis} very best hat.` },
+    fox: { label: 'Sneaky Fox', emoji: '🦊', name: 'Rusty', pron: 'he', full: 'a sneaky fox called Rusty',
+        meet: [
+`Just then, {friend} cried, "Oh! Where's my scarf?" It had vanished! Then they heard a giggle from behind a bush. It was {naughtyFull}, with the scarf wrapped round {nhis} own neck. "Catch me if you can!" {nhe} laughed.`,
+`Somebody had been playing tricks. {Name}'s bag had been hidden, and there were little paw prints everywhere. Then out popped {naughtyFull}, laughing. "That was me!" {nhe} said. "Wasn't it funny?"`],
+        won: [
+`"Tricks are only funny if everyone is laughing," said {Name} kindly. {naughty} looked down at {nhis} paws. "I only wanted someone to play with," {nhe} said quietly. "Then let's play properly," said {Name}. So {naughty} gave everything back, said sorry, and they all played hide and seek.`,
+`{Name} laughed too. "You're very clever, {naughty}," {he} said. "Why don't you use your cleverness to help us instead?" Nobody had ever asked {naughty} to help before. "All right," {nhe} said, and {nhe} gave everything back with a sorry little bow.`],
+        join: `Even {naughty} the fox came, and {nhe} didn't play a single trick all evening.` },
+    giant: { label: 'Noisy Giant', emoji: '👣', name: 'Bertie', pron: 'he', full: 'a big, noisy giant called Bertie',
+        meet: [
+`THUD! THUD! THUD! The ground began to shake. Along came {naughtyFull}, stomping and crashing, and singing at the top of {nhis} voice. "LA LA LA!" All the little creatures covered their ears. Nobody could hear themselves think!`,
+`"WHERE ARE MY SLIPPERS?" boomed a great big voice. It was {naughtyFull}, stomping about and looking under everything, making a terrible din. The birds fluttered up from their nests, and all the little animals woke up with a start.`],
+        won: [
+`{Name} waved up at the giant. "Excuse me, {naughty}," {he} called. "Could you be a little bit quieter? Everyone is getting ready for bed." {naughty} looked down at all the sleepy little faces. "Oh dear," {nhe} whispered. "I didn't know. I'm sorry." And from then on, {nhe} walked on tiptoe, very, very softly.`,
+`{Name} had an idea. "{naughty}, can you whisper?" {he} asked. The giant tried. "Like this?" {nhe} whispered, and it was the gentlest whisper in the world. Everyone cheered, very quietly. "Whispering is lovely," said {naughty}. "I'm sorry I was so noisy. I'll whisper all the time now."`],
+        join: `Even {naughty} the giant came, and {nhe} tiptoed in so softly that nobody heard {nhim} arrive.` },
+    goblin: { label: 'Bossy Goblin', emoji: '😤', name: 'Gobbo', pron: 'he', full: 'a bossy little goblin called Gobbo',
+        meet: [
+`Sitting right in the middle of the path was {naughtyFull}, with a big pile of toys and sweets all around {nhim}. "These are all MINE," {nhe} said bossily. "And this path is mine too. Go away!"`,
+`{naughtyFull} was standing on a big rock, giving orders to everyone. "You, carry this! You, fetch that! And nobody is allowed to play with MY ball!"`],
+        won: [
+`"Wouldn't it be more fun to share?" asked {Name}. "Share?" said {naughty}, puzzled. "What's that?" So {Name} showed {nhim}. {He} shared {his} snack, and {friend} shared a game, and {naughty} found that sharing felt warm and lovely inside. "I'm sorry I was bossy," {nhe} said. "I like sharing!"`,
+`"Being bossy is lonely, isn't it?" said {Name} gently. {naughty}'s lip wobbled, and {nhe} nodded. "Then try saying please," said {Name}. "Please may I play too?" said {naughty}, trying it out. "Of course!" everyone said. And {naughty} said sorry, and wasn't bossy any more.`],
+        join: `Even {naughty} the goblin came, and {nhe} said please and thank you all evening.` }
+};
+KIT_LITTLE.places.forest.bridge = 'a little wooden bridge over a stream';
+KIT_LITTLE.places.moon.bridge = 'a silver bridge over a deep crater';
+KIT_LITTLE.places.beach.bridge = 'a bridge of stepping stones across a stream';
+KIT_LITTLE.places.castle.bridge = 'the old stone bridge by the castle gate';
+Object.assign(KIT_LITTLE.problems, {
+    treasure: { label: 'Treasure Hunt', emoji: '🗺️', title: '{Name} and the Treasure Hunt',
+        start: [
+`Lying on the ground by {spot1} was an old map, rolled up and tied with a red ribbon. {Name} unrolled it. There was a dotted line, a big X, and some words that said: Follow the clues to find the treasure.`,
+`A little bottle came rolling to {Name}'s feet. Inside was a map! It showed {place}, with a twisty dotted line and a big red X. "A treasure hunt!" said {Name}. "Let's go!"`],
+        search: [
+`The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by {spot2}, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.`,
+`Step by step, clue by clue, they followed the dotted line. Past {spot3}, round and round, and then... there it was. A big red X, right by {snug}.`],
+        helper: [
+`"Is this where we dig?" asked {Name}. {helper} came along with a little spade. "Treasure is always buried just a little bit deep," {hshe} said with a wink. "Let's dig together."`],
+        solve: [
+`They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So {Name} shared it out, until everyone had something special.`,
+`Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box that played a sleepy tune. "The best treasure ever," said {Name}. And everyone had a chocolate coin, and listened to the music box, all together.`] },
+    birthday: { label: 'Birthday Surprise', emoji: '🎂', title: '{Name} and the Birthday Surprise',
+        start: [
+`{Name} had a secret. Tomorrow was {friend}'s birthday, and {Name} wanted to give {fhim} the best surprise ever. "I'll need a cake, some decorations, and lots of friends," {he} thought.`,
+`"It's {friend}'s birthday tomorrow," {Name} whispered to a little bird. "And I want to make a surprise party. But it has to be a secret!" The little bird nodded, and promised not to tell.`],
+        search: [
+`While {friend} was having a little nap, {Name} gathered everything for a cake. {He} found sweet berries by {spot1}, and a little pot of honey by {spot2}. "Perfect," whispered {Name}, and {he} hid them carefully away.`,
+`Next, {Name} tiptoed round, inviting everyone to the party. "Shhh, it's a surprise," {he} told them all. And everyone smiled, and promised to keep the secret.`],
+        helper: [
+`{helper} helped with the decorations. They hung paper chains and little lanterns around {snug}, and {helper} baked the cake, with {friend}'s name on top in pink icing.`],
+        solve: [
+`"Keep your eyes closed," said {Name}, leading {friend} slowly along. "Now... open them!" "SURPRISE!" shouted everyone. {friend} was so happy that {fhe} did a little dance. It was the best birthday party ever.`,
+`When {friend} saw the lanterns, the cake and all {fhis} friends, {fhe} gasped. "Is this for me?" "Happy birthday!" everyone sang. {friend} blew out the candle and made a wish, and gave {Name} the biggest thank-you hug in the world.`] },
+    rainbow: { label: "Rainbow's End", emoji: '🌈', title: '{Name} and the End of the Rainbow',
+        start: [
+`After a little shower of rain, a beautiful rainbow appeared over {place}. Red, orange, yellow, green, blue, indigo and violet. "They say there's something magical at the end of a rainbow," said {Name}. "Let's find out!"`,
+`{Name} saw a rainbow, so close that it seemed to start right by {spot1}. "I've always wanted to find the end of a rainbow," {he} said. So off they went to find it.`],
+        search: [
+`But the end of a rainbow is a tricky thing. Every time they got close, it seemed to move a little further away. "Let's keep going," said {Name}. And step by step, they followed the colours.`,
+`At last, the colours were all around them, like walking through a soft, glowing mist. Red on their noses, yellow on their toes, and blue and green in their hair. It tickled, and they giggled.`],
+        helper: [
+`{helper} was there, as if {hshe} had been waiting for them. "Welcome to the end of the rainbow," {hshe} said. "Not many find their way here. Come and see."`],
+        solve: [
+`At the very end of the rainbow was a pot, but it wasn't full of gold. It was full of colours, bright and swirly. "Paint something lovely," said {helper}. So {Name} painted a picture of everyone {he} loved, and it shone like a rainbow.`,
+`There, at the end of the rainbow, was a little pot of rainbow drops, each one a different colour. "Take one," said {helper}. "Keep it under your pillow, and you'll have rainbow dreams." {Name} chose a soft, sleepy blue one.`] },
+    duckling: { label: 'Lost Duckling', emoji: '🐣', title: '{Name} and the Lost Duckling',
+        start: [
+`"Peep, peep," said a tiny voice. There, by {spot1}, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said {Name} gently. "We'll help you find her."`,
+`{Name} heard a small "peep". Sitting by {spot2} was a little lost duckling. "I went exploring, and now I can't find my way home," it said. {Name} gave it a gentle stroke. "We'll take you home," {he} said.`],
+        search: [
+`So the duckling waddled along behind {Name}, waddle, waddle, waddle. "Is this the way?" asked {Name}. "I'm not sure," peeped the duckling. They looked by {spot3}, but Mummy Duck wasn't there.`,
+`"Listen," said {Name}. Everyone stood very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"`],
+        helper: [
+`{helper} knew just where to go. "The ducks live on the pond, just past {snug}," {hshe} said. "Follow me. It isn't far."`],
+        solve: [
+`There was Mummy Duck, looking everywhere for her duckling. "Mummy!" peeped the duckling, and it waddled as fast as it could into her wings. "Thank you for bringing my baby home," said Mummy Duck. "You are very kind."`,
+`There, on the pond, were Mummy Duck and all the brothers and sisters. They quacked and flapped with joy. The little duckling snuggled under its mummy's wing, and gave {Name} a tiny, sleepy "peep" to say thank you.`] },
+    lullaby: { label: 'Lost Lullaby', emoji: '🎵', title: '{Name} and the Lost Lullaby',
+        start: [
+`Everyone {inPlace} was yawning, but nobody could get to sleep. "What's wrong?" asked {Name}. "The Lullaby Bird has lost her song," said a sleepy mouse. "Without her lullaby, nobody can drift off."`,
+`Every night, the Lullaby Bird sang a song that sent everyone to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. "My notes have blown away," she said.`],
+        search: [
+`So {Name} went looking for the lost notes. The first was caught by {spot1}. It sounded like "La". The second was hiding by {spot2}. It sounded like "Loo". And the third was floating by {spot3}. It sounded like "Lee".`,
+`{Name} gathered up all the notes carefully, so as not to drop a single one. They tinkled softly in {his} hands, like tiny bells.`],
+        helper: [
+`"There's one more," said {helper}. "The softest note of all. It always hides somewhere cosy." And there it was, curled up by {snug}, fast asleep. It sounded like "Hmmm".`],
+        solve: [
+`{Name} gave all the notes back to the Lullaby Bird. She fluffed her feathers and began to sing: "La, loo, lee, hmmm..." It was the softest, sweetest song in the world, and one by one, everyone's eyes began to close.`,
+`The Lullaby Bird was so happy to have her song back. "Thank you," she sang. "This song is for you." And as she sang, the whole of {place} sighed a great, sleepy sigh, and settled down for the night.`] }
+});
+// The friend and the naughty one appear at the party, on the way home and at bedtime.
+KIT_LITTLE.celebrate = KIT_LITTLE.celebrate.map(t => t + ' {naughtyJoin}');
+KIT_LITTLE.goingHome = [
+`Now it was getting late, and the sky was dark and full of stars. {Name} and {friend} said goodbye to {helper}, and set off for {home}, yawning big, big yawns. {naughtyBye}`,
+`"Time to go home," said {helper}, with a gentle smile. "Goodnight, {Name}. Goodnight, {friend}." "Goodnight," they said, and they went slowly home to {home}, under a sky full of sleepy stars. {naughtyBye}`,
+`A soft, silvery light lit the way home. {Name} and {friend} waved goodbye to {place}. "We'll come back another day," {Name} promised. {naughtyBye}`];
+KIT_LITTLE.endings = [
+`Back home in {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {friendBed} {Name} thought about all the lovely things that had happened today. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {Name}.`,
+`When {Name} got home to {home}, it was cosy and warm. {He} put on {his} softest pyjamas and climbed into {bed}. {friendBed} "What a day," {Name} yawned. "Tomorrow, we'll have another adventure." And with a smile, {Name} closed {his} eyes and drifted off to sleep.`,
+`Home at last. {Name} curled up in {bed} and pulled the covers up to {his} chin. {friendBed} Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
+`{Name} tiptoed into {home} and climbed into {bed}. {friendBed} Everything was quiet. The moon peeped in through the window, and {Name} whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then {he} was fast asleep.`];
+KIT_LITTLE.places.forest.inPlace = 'in the forest';
+KIT_LITTLE.places.moon.inPlace = 'on the Moon';
+KIT_LITTLE.places.beach.inPlace = 'on the beach';
+KIT_LITTLE.places.castle.inPlace = 'in the castle';
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -383,7 +559,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.1';
+const APP_VERSION = '0.2';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -403,8 +579,8 @@ const LS = {
     get(k, d) { try { const v = localStorage.getItem('st_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('st_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const DEFAULTS = { mode: 'little', childName: '', childPron: 'she', useName: true, voice: '', rate: 0.85, limit: 0, fontSize: 21 };
-let S = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+const DEFAULTS = { mode: 'little', childName: '', childPron: 'she', useName: true, voice: '', rate: 0.85, limit: 0, fontSize: 21, pet: { name: '', kind: 'puppy', pron: 'he' } };
+let S = Object.assign({}, DEFAULTS, LS.get('settings', {})); if (!S.pet) S.pet = Object.assign({}, DEFAULTS.pet);
 function saveSettings() { LS.set('settings', S); }
 let saved = LS.get('saved', []);           // [{id,title,emoji,paras,kind,time,mins}]
 let recent = LS.get('recent', []);         // last stories told, for "don't tell again"
@@ -443,58 +619,78 @@ function pickN(list, key, count) {
     if (idx.length < count) idx = list.map((t, i) => i);
     return idx.sort(() => Math.random() - .5).slice(0, count);
 }
+function friendList() {
+    // The child's own pet or toy (set by a grown-up) comes first, as its own Friend.
+    const kit = MODES[S.mode].kit, out = {};
+    if (S.pet && S.pet.name.trim() && kit.friends[S.pet.kind]) out.pet = Object.assign({}, kit.friends[S.pet.kind], { label: cap(S.pet.name.trim()), name: cap(S.pet.name.trim()), pron: S.pet.pron });
+    return Object.assign(out, kit.friends);
+}
+function naughtyList() { return Object.assign({ none: { label: 'Nobody', emoji: '😊' } }, MODES[S.mode].kit.naughty); }
 function buildStory(o) {
-    const kit = MODES[S.mode].kit;
+    const kit = MODES[S.mode].kit, friends = friendList();
     const heroK = o.hero || rnd(Object.keys(kit.heroes)), placeK = o.place || rnd(Object.keys(kit.places)),
-          probK = o.problem || rnd(Object.keys(kit.problems)), len = o.length || 'medium';
-    const H = kit.heroes[heroK], P = kit.places[placeK], Q = kit.problems[probK];
+          probK = o.problem || rnd(Object.keys(kit.problems)), len = o.length || 'medium',
+          friendK = (o.friend && friends[o.friend]) ? o.friend : rnd(Object.keys(kit.friends)),
+          naughtyK = o.naughty && kit.naughty[o.naughty] ? o.naughty : null;
+    const H = kit.heroes[heroK], P = kit.places[placeK], Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? kit.naughty[naughtyK] : null;
     const useChild = S.useName && S.childName.trim();
     const name = useChild ? cap(S.childName.trim()) : H.name, pron = useChild ? S.childPron : H.pron;
-    const he = pron === 'he';
+    const he = pron === 'he', fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     const spots = P.spots.slice().sort(() => Math.random() - .5);
     const tok = {
         Name: name, a_hero: H.a_hero, he: he ? 'he' : 'she', him: he ? 'him' : 'her', his: he ? 'his' : 'her',
-        He: he ? 'He' : 'She', His: he ? 'His' : 'Her', place: P.place, Place: P.Place, helper: P.helper,
+        He: he ? 'He' : 'She', His: he ? 'His' : 'Her', place: P.place, Place: P.Place,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
-        high: P.high, groundIn: P.groundIn, home: H.home, bed: H.bed
+        high: P.high, groundIn: P.groundIn, home: H.home, bed: H.bed, bridge: P.bridge, inPlace: P.inPlace,
+        friend: F.name, friendName: F.name, a_friend: F.kind, friendFull: F.full, friendHello: F.hello, friendBed: F.bed,
+        fhe: fhe ? 'he' : 'she', fhim: fhe ? 'him' : 'her', fhis: fhe ? 'his' : 'her', FHe: fhe ? 'He' : 'She', FHis: fhe ? 'His' : 'Her',
+        naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
+        naughtyBye: N ? '{naughty} waved goodbye too, smiling a big, new, friendly smile.' : '',
+        nhe: nhe ? 'he' : 'she', nhim: nhe ? 'him' : 'her', nhis: nhe ? 'his' : 'her', NHe: nhe ? 'He' : 'She'
     };
     // The helper gets their full name the first time ("Clem the crab"), then just "Clem".
     let helperNamed = false;
-    const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => { if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true; return v; } return tok[k] != null ? tok[k] : m; })
-                       .replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    const once = t => t.replace(/\{(\w+)\}/g, (m, k) => { if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true; return v; } return tok[k] != null ? tok[k] : m; });
+    const fill = t => { let s = t; for (let i = 0; i < 3 && /\{\w+\}/.test(s); i++) s = once(s);
+        return s.replace(/\s{2,}/g, ' ').trim().replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const parts = [], segs = [];
-    const add = (list, key) => { const p = pick(list, key); parts.push(fill(p.text)); segs.push(p.id); };
+    const put = (text, id) => { parts.push(fill(text)); segs.push(id); };
+    const add = (list, key) => { const p = pick(list, key); put(p.text, p.id); };
     const n = LENGTHS[len].n;
     add(kit.openings, 'open');
-    const traits = pickN(H.traits, 'trait.' + heroK, n === 3 ? 2 : 1).sort();
-    traits.forEach(i => { parts.push(fill(H.traits[i])); segs.push('trait.' + heroK + '#' + i); });
+    pickN(H.traits, 'trait.' + heroK, n === 3 ? 2 : 1).sort().forEach(i => put(H.traits[i], 'trait.' + heroK + '#' + i));
+    add(kit.friendIntros, 'fintro');
     add(P.arrive, 'arrive.' + placeK);
     if (n >= 2) {
-        const w = pickN(P.wander, 'wander.' + placeK, n === 3 ? 3 : 2);
-        w.forEach(i => { parts.push(fill(P.wander[i])); segs.push('wander.' + placeK + '#' + i); });
+        pickN(P.wander, 'wander.' + placeK, n === 3 ? 3 : 2).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i));
         add(kit.rest, 'rest');
     }
     add(Q.start, 'start.' + probK);
     // Search beats tell a little story of their own, so they are used in order.
-    for (let i = 0; i < (n >= 2 ? Q.search.length : 1); i++) { parts.push(fill(Q.search[i])); segs.push('search.' + probK + '#' + i); }
+    const nSearch = n >= 2 ? Q.search.length : 1;
+    const skills = pickN(F.skill, 'skill.' + (friendK === 'pet' ? S.pet.kind : friendK), n === 3 ? 2 : 1);
+    put(Q.search[0], 'search.' + probK + '#0');
+    if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); }
+    put(F.skill[skills[0]], 'skill#' + skills[0]);
+    for (let i = 1; i < nSearch; i++) put(Q.search[i], 'search.' + probK + '#' + i);
+    if (skills[1] != null) put(F.skill[skills[1]], 'skill#' + skills[1]);
     add(Q.helper, 'helper.' + probK);
     add(Q.solve, 'solve.' + probK);
     if (n === 3) add(kit.celebrate, 'party');
     if (n >= 2) add(kit.goingHome, 'home');
-    if (n === 3) { const sl = pickN(kit.sleepy, 'sleepy', 2);
-        sl.forEach(i => { parts.push(fill(kit.sleepy[i])); segs.push('sleepy#' + i); }); }
+    if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
     add(kit.endings, 'end');
-    usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 40); LS.set('used', usedSegs);
+    usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 60); LS.set('used', usedSegs);
     return { id: 's' + Date.now(), kind: 'kit', title: fill(Q.title), emoji: H.emoji, paras: parts, segs,
-             choice: { hero: heroK, place: placeK, problem: probK, length: len }, time: Date.now() };
+             choice: { hero: heroK, place: placeK, problem: probK, length: len, friend: o.friend || null, naughty: o.naughty || null }, time: Date.now() };
 }
 function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; return Math.max(1, Math.round(w / (145 * S.rate) + paras.length * 0.03)); }
 
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { hero: null, place: null, problem: null, length: 'short' }, pinOk = false;
+let screen = 'home', cur = null, choice = { hero: null, friend: null, place: null, naughty: 'none', problem: null, length: 'short' }, pinOk = false;
 function go(s) { stopReading(); nightOffQuiet(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
     const f = { home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml }[screen] || homeHtml;
@@ -516,18 +712,26 @@ function openBuild() { if (limitReached()) return go('limit'); go('build'); }
 function tiles(group, obj, cls) {
     return `<div class="grid ${cls}">${Object.keys(obj).map(k => `<button class="tile ${choice[group] === k ? 'on' : ''}" onclick="choose('${group}','${k}')"><span class="e">${obj[k].emoji}</span><span>${esc(obj[k].label)}</span></button>`).join('')}</div>`;
 }
-function choose(g, k) { choice[g] = choice[g] === k && g !== 'length' ? null : k; render(); }
+function choose(g, k) { choice[g] = choice[g] === k && g !== 'length' ? (g === 'naughty' ? 'none' : null) : k; render(); }
 function buildHtml() {
     const kit = MODES[S.mode].kit, nm = S.childName.trim();
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Make a story</h1></div>
       <h2 class="lab">Who?</h2>${tiles('hero', kit.heroes, 'g4')}
+      <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g4')}
-      <h2 class="lab">What happens?</h2>${tiles('problem', kit.problems, 'g3')}
+      <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
+      <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
       ${nm ? `<button class="namepill ${S.useName ? 'on' : ''}" onclick="S.useName=!S.useName;saveSettings();render()"><span class="box">${S.useName ? '✓' : ''}</span><span>A story about <b>${esc(nm)}</b></span></button>` : ''}
       <button class="go" onclick="tellStory()">Tell me a story</button>
-      <button class="alt" onclick="choice={hero:null,place:null,problem:null,length:choice.length};tellStory()">🎲 Surprise me</button>
-      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you.</p>`;
+      <button class="alt" onclick="surprise()">🎲 Surprise me</button>
+      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
+}
+function surprise() {
+    // Everything picked at random; a naughty one about half the time.
+    const nk = Object.keys(MODES[S.mode].kit.naughty);
+    choice = { hero: null, friend: null, place: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', problem: null, length: choice.length };
+    tellStory();
 }
 function tellStory() {
     if (limitReached()) return go('limit');
@@ -637,7 +841,12 @@ function readFrom(i) {
         next();
     };
     try { speechSynthesis.cancel(); } catch (e) {}
-    setTimeout(() => sayPara(i), 150);
+    // Like a proper storyteller, the title is read first.
+    if (i === 0) {
+        const u = new SpeechSynthesisUtterance(cur.title + '.'); const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+        u.rate = S.rate; u.onend = () => setTimeout(() => sayPara(0), 900); u.onerror = () => sayPara(0);
+        setTimeout(() => { if (g === readGen) speechSynthesis.speak(u); }, 150);
+    } else setTimeout(() => sayPara(i), 150);
 }
 function stopReading(redraw) {
     readGen++; reading = false; try { speechSynthesis.cancel(); } catch (e) {} wake(false);
@@ -713,6 +922,10 @@ function settingsHtml() {
       <div class="card"><h3>Your child's name</h3><p>Stories can be about your child. The name stays on this phone.</p>
         <input class="inp" id="cname" maxlength="20" placeholder="For example, Lily" value="${esc(S.childName)}" oninput="S.childName=this.value.replace(/[^\\p{L} '\\-]/gu,'');saveSettings()">
         <p style="margin-top:12px">In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], S.childPron, 'setPron')}</div>
+      <div class="card"><h3>A pet or favourite toy</h3><p>Add your child's real pet or toy, and it can be the Friend in stories.</p>
+        <input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(S.pet.name)}" oninput="S.pet.name=this.value.replace(/[^\p{L} '\-]/gu,'');saveSettings()">
+        <p style="margin-top:12px">It is a:</p>${seg(Object.keys(MODES[S.mode].kit.friends).map(k => [k, MODES[S.mode].kit.friends[k].emoji + ' ' + MODES[S.mode].kit.friends[k].label]), S.pet.kind, 'setPetKind')}
+        <p style="margin-top:12px">In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], S.pet.pron, 'setPetPron')}</div>
       <div class="card"><h3>Reading voice</h3><p>The voice comes from this phone. Some sound warmer than others: try a few.</p>
         ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
         <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
@@ -730,6 +943,8 @@ function settingsHtml() {
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
 }
 function setMode(m) { if (MODES[m] && MODES[m].on) { S.mode = m; saveSettings(); render(); } }
+function setPetKind(k) { S.pet.kind = k; saveSettings(); render(); }
+function setPetPron(p) { S.pet.pron = p; saveSettings(); render(); }
 function setPron(p) { S.childPron = p; saveSettings(); render(); }
 function setRate(r) { S.rate = r; saveSettings(); render(); }
 function setLimit(n) { S.limit = n; saveSettings(); render(); }
