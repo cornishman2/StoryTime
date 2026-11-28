@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1230">
+<meta name="description" content="Calm, gentle bedtime stories for little ones, read aloud.">
+<title>StoryTime</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg1:#0c1230;--bg2:#1c2254;--card:#232a63;--card2:#2c3478;--line:#3b4490;--text:#f4eedc;--soft:#c9c3e6;--gold:#ffd27a;--gold2:#ffb84d;--rose:#ff9db3;--mint:#8ee0c1;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+html{background:#1c2254}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%,#251d4f);background-attachment:fixed;color:var(--text);
+ font-family:"Nunito","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,-apple-system,Roboto,sans-serif;font-size:18px;line-height:1.4;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
+@media (prefers-reduced-motion:reduce){#sky i{animation:none}}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:52px}
+.back{width:52px;height:52px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.top h1{font-size:24px;margin:0;flex:1;line-height:1.15}
+.hero{text-align:center;padding:20px 0 8px}
+.hero .moon{font-size:64px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,210,122,.55))}
+.hero h1{font-size:40px;margin:6px 0 2px;letter-spacing:.5px;color:var(--gold)}
+.hero p{margin:0;color:var(--soft);font-size:19px}
+.chip{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--soft);font-size:14px}
+.big{display:flex;align-items:center;gap:16px;width:100%;padding:20px;margin:14px 0;border-radius:24px;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:left;border:2px solid transparent}
+.big .e{font-size:48px;width:64px;text-align:center;flex:none}
+.big b{display:block;font-size:24px}
+.big span{color:var(--soft);font-size:16px}
+.big.main{background:linear-gradient(135deg,#3a3f9a,#5b3f9a);border-color:rgba(255,210,122,.45)}
+.small{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 0;padding:12px 20px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--soft);font-size:16px}
+h2.lab{font-size:20px;margin:18px 2px 8px;color:var(--gold)}
+.grid{display:grid;gap:10px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:360px){.g4{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--card);border-radius:18px;padding:12px 4px 10px;text-align:center;border:3px solid transparent;min-height:96px;transition:transform .15s}
+.tile .e{font-size:40px;line-height:1.1;display:block}
+.tile span{display:block;font-size:15px;margin-top:4px;font-weight:700}
+.g3.len .e{font-size:24px;letter-spacing:-4px;white-space:nowrap;line-height:1.7}
+.tile.on{border-color:var(--gold);background:var(--card2);box-shadow:0 0 16px rgba(255,210,122,.35);transform:scale(1.03)}
+.go{display:block;width:100%;margin-top:22px;padding:20px;border-radius:24px;font-size:24px;font-weight:800;color:#2a1d00;background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 6px 22px rgba(255,184,77,.35)}
+.alt{display:block;width:100%;margin-top:12px;padding:15px;border-radius:20px;font-size:19px;font-weight:700;background:var(--card)}
+.namepill{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:3px solid transparent;text-align:left;font-size:18px}
+.namepill.on{border-color:var(--gold)}
+.namepill .box{width:30px;height:30px;border-radius:8px;border:3px solid var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.namepill.on .box{background:var(--gold);border-color:var(--gold);color:#2a1d00}
+/* story */
+.story{padding:4px 4px 150px}
+.story h1.t{font-family:Georgia,"Times New Roman",serif;color:var(--gold);font-size:1.45em;text-align:center;margin:8px 0 4px;line-height:1.2}
+.story .meta{text-align:center;color:var(--soft);font-size:15px;margin-bottom:18px}
+.story p{font-family:Georgia,"Times New Roman",serif;margin:0 0 1em;padding:6px 10px;border-radius:14px;transition:background .4s, color .4s;color:#ece6d2}
+.story p.now{background:rgba(255,210,122,.13);color:#fff8e6}
+.story .end{text-align:center;font-family:Georgia,serif;font-size:1.3em;color:var(--gold);margin:24px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(180deg,rgba(12,18,48,0),rgba(12,18,48,.96) 30%)}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.bar button{flex:1;padding:14px 6px;border-radius:18px;background:var(--card);font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bar button .e{font-size:26px;line-height:1}
+.bar button.read{flex:1.6;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
+.bar button.read.playing{background:var(--rose);color:#2a0010}
+.sz{display:flex;gap:6px}
+.sz button{width:46px;height:46px;border-radius:50%;background:var(--card);font-weight:800}
+/* lists */
+.row{display:flex;align-items:center;gap:14px;padding:14px;margin:10px 0;border-radius:20px;background:var(--card);width:100%;text-align:left}
+.row .e{font-size:38px;width:52px;text-align:center;flex:none}
+.row b{display:block;font-size:19px;line-height:1.2}
+.row span{color:var(--soft);font-size:14px}
+.row .x{margin-left:auto;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.07);flex:none;font-size:18px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:40px 16px}
+.empty .e{font-size:56px;display:block;margin-bottom:8px}
+/* grown-ups */
+.card{background:var(--card);border-radius:20px;padding:16px;margin:14px 0}
+.card h3{margin:0 0 6px;font-size:19px;color:var(--gold)}
+.card p{margin:4px 0 10px;color:var(--soft);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:16px;font-weight:700;border:2px solid transparent}
+.seg button.on{border-color:var(--gold);background:rgba(255,210,122,.15)}
+.seg button:disabled{opacity:.45}
+.inp{width:100%;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#161b45;color:var(--text);font:inherit;font-size:18px}
+select.inp{appearance:auto}
+.btn{padding:12px 16px;border-radius:14px;background:var(--card2);font-weight:700;font-size:16px;margin:4px 6px 4px 0}
+.btn.red{background:#7a2a45}
+.mini{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+.mini:first-of-type{border-top:0}
+.mini .t{flex:1}
+.mini .btn{margin:0;padding:8px 12px;font-size:14px}
+/* pin pad */
+.pin{text-align:center;padding-top:10px}
+.pin .dots{display:flex;justify-content:center;gap:16px;margin:18px 0 22px}
+.pin .dots i{width:18px;height:18px;border-radius:50%;border:2px solid var(--soft)}
+.pin .dots i.f{background:var(--gold);border-color:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,84px);gap:14px;justify-content:center}
+.pad button{height:84px;border-radius:50%;background:var(--card);font-size:30px;font-weight:700}
+.pin .msg{min-height:24px;color:var(--rose);margin-top:14px}
+/* overlays */
+#night{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;opacity:0;transition:opacity 4s;text-align:center;color:#b9b2d6}
+#night.show{display:flex}
+#night .moon{font-size:70px;opacity:.55}
+#night p{font-family:Georgia,serif;font-size:24px;margin:14px 0 4px}
+#night small{opacity:.5;font-size:14px}
+#sheet{position:fixed;inset:0;z-index:40;background:rgba(5,8,25,.65);display:none;align-items:flex-end;justify-content:center}
+#sheet.show{display:flex}
+#sheet .s{background:#1d2357;border-radius:26px 26px 0 0;padding:22px 18px calc(env(safe-area-inset-bottom) + 18px);width:100%;max-width:560px}
+#sheet h3{margin:0 0 6px;font-size:21px}
+#sheet p{color:var(--soft);margin:0 0 16px}
+#sheet .acts{display:flex;gap:10px}
+#sheet .acts button{flex:1;padding:15px;border-radius:16px;font-weight:800;font-size:17px;background:var(--card2)}
+#sheet .acts button.ok{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
+#sheet .acts button.ok.red{background:#c2416b;color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);transform:translateX(-50%);background:#fff3d6;color:#2a1d00;padding:10px 18px;border-radius:99px;font-weight:700;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none;font-size:16px;white-space:nowrap}
+#toast.show{opacity:1}
+.ver{text-align:center;color:rgba(201,195,230,.45);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="app"></div>
+<div id="night" onclick="nightOff()"><div class="moon">🌙</div><p id="night-msg">Sleep tight</p><small>Tap to wake the screen</small></div>
+<div id="sheet" onclick="if(event.target===this)sheetClose()"><div class="s" id="sheet-in"></div></div>
+<div id="toast"></div>
+<script>
+// =====================================================================
+// THE STORY KIT - Little Ones (3 to 7)
+// Every word here is written and checked by a person. The app picks and
+// joins pieces; nothing is invented on the phone.
+// Tokens: {Name} hero's name, {a_hero} "a little dragon", {he} {him} {his}
+// {He} {His} (hero), {place} {Place}, {helper} {hshe} {HShe} {hher},
+// {spot1} {spot2} {spot3} {snug}, {sound}, {storm}, {high}, {groundIn},
+// {home}, {bed}.
+// Rules for Little Ones: nothing scary, nothing sad, no cliffhangers,
+// and every story ends in bed, asleep.
+// =====================================================================
+const KIT_LITTLE = {
+heroes: {
+    dragon: { label: 'Dragon', emoji: '🐉', a_hero: 'a little dragon', name: 'Ember', pron: 'she',
+        home: 'a warm, snug cave', bed: 'a nest of soft blankets',
+        traits: [
+`{Name} was not a scary dragon at all. {He} had soft green scales and a curly tail, and when {he} was happy, {he} puffed out little clouds of warm, sparkly smoke that smelled of toast and honey.`,
+`Most dragons love treasure, but {Name} loved something much better: friends. {He} had a great big heart, and wings that were just big enough for short, wobbly flights.`] },
+    bunny: { label: 'Bunny', emoji: '🐰', a_hero: 'a little bunny', name: 'Pip', pron: 'he',
+        home: 'a cosy burrow under an old oak tree', bed: 'a bed of soft, sweet-smelling hay',
+        traits: [
+`{Name} had the fluffiest ears in the whole wide world, and a nose that never stopped twitching. {He} could hop higher than anyone, and {he} always shared {his} carrots.`,
+`{Name} was small, but very brave and very kind. When {he} was happy, {his} fluffy tail went wiggle, wiggle, wiggle.`] },
+    pirate: { label: 'Pirate', emoji: '🏴‍☠️', a_hero: 'a little pirate', name: 'Captain Molly', pron: 'she',
+        home: 'a little ship called the Sleepy Gull', bed: 'a gently swinging hammock',
+        traits: [
+`{Name} was the kindest pirate on all the seven seas. Instead of gold, {he} collected seashells and smiles, and {his} parrot, Pickle, sat on {his} shoulder and said "Ahoy!" to everyone.`,
+`{Name} had a big pirate hat, a stripy shirt, and a treasure map that never led to gold. It only ever led to lovely places for a picnic.`] },
+    robot: { label: 'Robot', emoji: '🤖', a_hero: 'a little robot', name: 'Bolt', pron: 'he',
+        home: 'a little workshop full of blinking lights', bed: 'a soft charging bed that hummed a lullaby',
+        traits: [
+`{Name} was a shiny little robot with round blue eyes, springy arms and wheels that went whirr. When {he} was happy, {his} lights flashed all the colours of the rainbow.`,
+`{Name} could do all sorts of clever things, like counting stars and mending toys, but {his} favourite thing of all was helping friends.`] }
+},
+places: {
+    forest: { label: 'Forest', emoji: '🌲', place: 'the forest', Place: 'The forest',
+        helper: 'Old Owl', helperShort: 'Old Owl', hshe: 'she', spots: ['a mossy log', 'a pile of crunchy leaves', 'the roots of a big oak tree'], snug: 'a cosy hollow in an old oak tree',
+        sound: 'The leaves whispered in the breeze.', storm: 'The wind went whoosh through the treetops, and big raindrops began to pitter-patter on the leaves.',
+        high: 'the tops of the tallest trees', groundIn: 'into the soft earth',
+        arrive: [
+`One evening, {Name} went for a walk in the forest. The trees were tall and friendly, the moss was soft underfoot, and the fireflies were just switching on their little lights, one by one.`,
+`{Name} skipped along the forest path, where the bluebells nodded and the leaves made a rustly green roof overhead. A squirrel waved from a branch, and somewhere far away, a bird sang goodnight.`],
+        wander: [
+`Along the way, {Name} met a family of hedgehogs going for an evening stroll. "Good evening," said {Name}. "Good evening," they snuffled, and the littlest one gave a tiny wave.`,
+`{Name} counted the fireflies as they twinkled: one, two, three, four, five. Then they all flew off together, like a little string of fairy lights.`,
+`A gentle breeze blew through the forest, and the leaves whispered a song: shhh, shhh, shhh. It was the forest getting ready for bed.`] },
+    moon: { label: 'Moon', emoji: '🌙', place: 'the Moon', Place: 'The Moon',
+        helper: 'Luna the moon-rabbit', helperShort: 'Luna', hshe: 'she', spots: ['a silver crater', 'a sparkly moon-rock', 'a little dusty hill'], snug: 'a little crater shaped like a smile',
+        sound: 'The stars hummed softly overhead.', storm: 'A shower of tiny shooting stars began to fizz and whizz across the sky.',
+        high: 'the top of the highest moon-hill', groundIn: 'into the silver moon-dust',
+        arrive: [
+`That night, {Name} climbed into a little silver rocket. Three, two, one... whoosh! Up, up, up it went, past the clouds and the twinkling stars, until it landed softly on the Moon with a gentle bump.`,
+`A moonbeam came down from the sky, as smooth as a slide, and {Name} floated all the way up it to the Moon. Everything there was silver and quiet. When {Name} jumped, {he} floated, light as a feather.`],
+        wander: [
+`{Name} bounced across the Moon in great big floaty jumps. Boing... boing... boing. Far away, the Earth looked like a beautiful blue and green marble, and {Name} waved to it.`,
+`{Name} found a crater full of glittering moon-pebbles. {He} picked up a smooth one and put it in {his} pocket, to remember the Moon by.`,
+`The stars were so close that {Name} could hear them humming. Each star had its own tune, and together they made the softest music in the whole sky.`] },
+    beach: { label: 'Beach', emoji: '🏖️', place: 'the beach', Place: 'The beach',
+        helper: 'Clem the crab', helperShort: 'Clem', hshe: 'he', spots: ['a rock pool', 'a big sandcastle', 'a heap of seaweed'], snug: 'an old rowing boat turned upside down',
+        sound: 'The waves went swish, swash on the shore.', storm: 'The wind began to whistle, and the waves rolled in, splish, splash, splosh.',
+        high: 'the top of the lighthouse', groundIn: 'into the warm sand',
+        arrive: [
+`{Name} went down to the beach as the sun was setting. The sand was still warm, the sky was pink and orange, and the waves came in, swish, and went out, swash, as if the sea was breathing slowly.`,
+`At the end of a sunny day, {Name} walked along the beach, collecting shells. There was a white one, a pink one, and a stripy one shaped like a fan. The lighthouse was just starting to shine.`],
+        wander: [
+`{Name} peeped into a rock pool. Inside were tiny fish, a wiggly shrimp and a starfish, all getting ready for bed. "Night night," whispered {Name}.`,
+`{Name} built a little sandcastle with four towers and a moat, and decorated it with shells. A tiny crab moved in at once, and waved a claw to say thank you.`,
+`{Name} paddled at the very edge of the sea. The water was cool, and the waves tickled {his} toes, then slipped away again, swish, swash, swish.`] },
+    castle: { label: 'Castle', emoji: '🏰', place: 'the castle', Place: 'The castle',
+        helper: 'Sir Whiskers the castle cat', helperShort: 'Sir Whiskers', hshe: 'he', spots: ['a velvet curtain', 'a shiny suit of armour', 'the long dining table'], snug: 'the big squashy armchair by the fire',
+        sound: 'The old clock in the hall went tick, tock.', storm: 'Rain began to drum on the castle windows, and the wind hooted down the chimneys.',
+        high: 'the top of the tallest tower', groundIn: 'into a flowerpot by the window',
+        arrive: [
+`Up on a hill stood a grand old castle with tall towers and flags that fluttered in the breeze. {Name} crossed the wooden drawbridge, tip-tap, tip-tap, and went inside, where candles flickered in the long, quiet halls.`,
+`That evening, {Name} was invited to visit the castle. A smiling guard opened the great wooden doors, and inside it was warm and golden, with a crackling fire, soft rugs, and paintings that seemed to smile.`],
+        wander: [
+`{Name} explored the castle kitchen, where the cook was baking bread. The whole room smelled warm and sweet, and the cook gave {Name} a tiny bun with a cherry on top.`,
+`In the great hall, a little band was playing soft music. {Name} danced a slow dance, round and round, until {he} felt as light as a feather.`,
+`{Name} climbed the winding stairs to the top of the tallest tower. From there, {he} could see the whole kingdom, with all its little houses turning off their lights, one by one.`] }
+},
+problems: {
+    teddy: { label: 'Lost Teddy', emoji: '🧸', title: '{Name} and the Lost Teddy',
+        start: [
+`{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons. But when {he} turned round, Mr Buttons was gone! "Oh dear," said {Name}. "Don't worry, Mr Buttons. I'm coming to find you."`,
+`{Name} sat down to rest and reached for Mr Buttons, {his} soft old teddy with one button eye. But the teddy wasn't there. "He must be somewhere close by," said {Name} bravely. "I'll find him before bedtime."`],
+        search: [
+`{Name} looked behind {spot1}. Not there. {He} peeped under {spot2}. Not there either. {He} even checked beside {spot3}, just in case. "Mr Buttons!" {he} called softly. "Where are you?" {sound}`,
+`{Name} walked slowly through {place}, looking this way and that. {He} found a shiny pebble, a curly feather and a button. A button! But no, it was only an ordinary button. So {Name} kept on looking.`],
+        helper: [
+`Just then, {helper} came along. "{Name}, you look worried," said {helper} kindly. "Can I help?" {Name} explained about Mr Buttons. {helper} smiled. "I think I saw a little brown bear by {snug}," {hshe} said. "Let's go and see."`],
+        solve: [
+`And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. "Thank you, {helper}," said {Name}. "Mr Buttons and I are together again."`,
+`There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. "You found a cosy spot, didn't you?" laughed {Name}. {He} hugged him tight, thanked {helper} with a big smile, and tucked Mr Buttons under {his} arm, right where he belonged.`] },
+    storm: { label: 'Big Storm', emoji: '⛈️', title: '{Name} and the Big Storm',
+        start: [
+`Suddenly, the sky began to change. {storm} "Oh my," said {Name}. "A big storm is coming!" But {Name} wasn't frightened, not really. {He} knew that storms are just the sky having a busy, noisy moment, and that every storm ends.`,
+`Big grey clouds rolled in, soft and puffy like giant pillows. {storm} {Name} looked up at the sky. "I think I'd better find somewhere cosy to wait," {he} said.`],
+        search: [
+`{Name} looked for a place to shelter. {He} tried {spot1}, but it was too small. {He} tried {spot2}, but it was too draughty. "Hmm," said {Name}. "I need somewhere just right."`,
+`Lots of little creatures were hurrying about, looking for somewhere dry. "Come with me," said {Name}. "We'll find somewhere together." Soon {Name} had a little line of friends following behind.`],
+        helper: [
+`Then a friendly voice called out. "Over here!" It was {helper}. "Come and shelter by {snug}," {hshe} said. "It's warm and dry, and there's room for everyone."`],
+        solve: [
+`So everyone squeezed in together by {snug}. It was snug and warm. {helper} told funny stories, {Name} hummed a little song, and nobody minded the storm at all. Bit by bit the noise grew quieter, until at last the storm had gone, and the sky was clear and full of twinkling stars.`,
+`They all sat together, cosy and close, and listened to the storm. Whoosh... pitter-patter... whoosh. It sounded almost like a lullaby. "Storms aren't so bad when you have friends," said {Name}. Soon the clouds drifted away, and the stars came out to say goodnight.`] },
+    door: { label: 'Magic Door', emoji: '🚪', title: '{Name} and the Magic Door',
+        start: [
+`Then {Name} noticed something very strange. There, beside {spot1}, was a little door. It was painted blue, with a round golden handle. "I've never seen that door before," {he} whispered. {He} knocked gently. Knock, knock. The door swung open with a friendly creak.`,
+`As the evening light faded, {Name} spotted a soft golden glow coming from {spot2}. {He} went closer, and found a tiny door with a key in the lock. On the door was a little sign. It said: Please come in.`],
+        search: [
+`Behind the door was a winding path lit by tiny lanterns. {Name} followed it, step by step, past flowers that glowed like night-lights, and over a little bridge that played a tune when {he} walked on it. Plink, plonk, plink.`,
+`Next, {Name} found a twisty staircase that went round and round. On every step there was something new: a painting that winked, a clock that yawned, and a window that showed a different sky each time {he} looked.`],
+        helper: [
+`Waiting with a lantern was {helper}. "Welcome, {Name}!" {hshe} said. "We were hoping you'd find the door. Tonight is the Moonlight Picnic, and you are our special guest."`],
+        solve: [
+`Through one more door was a garden full of friends, all sitting on blankets under the stars. There were warm buns, honey and cups of cocoa. Everyone sang songs and played gentle games. When the picnic was over, {helper} gave {Name} a tiny silver key. "So you can come back whenever you like," {hshe} said.`,
+`The room behind the last door was full of dreams, floating like soap bubbles. Each one had a picture inside: a sunny meadow, a sailing boat, a castle made of clouds. "Choose one to take home," said {helper}. {Name} chose a dream about flying with the birds, and tucked it carefully away for later.`] },
+    bean: { label: 'Magic Bean', emoji: '🌱', title: '{Name} and the Magic Bean',
+        start: [
+`On the ground, {Name} found something tiny and shiny. It was a bean, and it glowed a soft green, like a little night-light. "A magic bean!" said {Name}. {He} pressed it gently {groundIn}, gave it a sprinkle of water, and waited. Wiggle, wiggle... up popped a green shoot, and it grew, and grew, and GREW!`,
+`{Name} noticed a tiny bean lying by {spot2}. When {he} picked it up, it whispered, "Plant me!" So {Name} pressed it {groundIn}. And before you could say "beanstalk", a green stalk curled up and up, past {high}, all the way into the clouds.`],
+        search: [
+`{Name} began to climb. Up, up, up {he} went, holding on to the big green leaves. At the very top was a fluffy white cloud, soft as a pillow. The cloud was bouncy, like walking on a giant marshmallow, and on it stood a little cottage with smoke curling from the chimney.`,
+`From inside the cottage came a small sound. Sniff. Sniff. Someone was a little bit sad.`],
+        helper: [
+`{helper} had climbed up the beanstalk too. "That's the Cloud Giant's house," {hshe} whispered. "She's very gentle, but she has no one to share her tea with, so she gets a little lonely."`],
+        solve: [
+`{Name} knocked on the door. A gentle giant with a smile as wide as a rainbow opened it. "Visitors!" she cried happily. She made them tea in thimble-sized cups, and gave them slices of cake as big as pillows. They laughed and talked until the stars came out. "Come back soon," said the Giant. "We will," promised {Name}.`,
+`The Cloud Giant was so happy to have visitors that she sang them her favourite song, a lullaby so soft and sweet that the clouds began to sway. Then she waved goodbye, and {Name} slid all the way down the beanstalk, wheee, landing with a soft bump at the bottom.`] },
+    wishes: { label: 'Three Wishes', emoji: '⭐', title: '{Name} and the Three Wishes',
+        start: [
+`As {Name} looked up at the sky, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by {spot1}. It was no bigger than a button. "Oh dear," said the star. "I've fallen out of the sky, and I don't know how to get back up."`,
+`Something was glinting by {spot2}. {Name} went to look, and found a little star, shining brightly but stuck fast. "Please help me," said the star in a tinkly voice. "If you help me get home to the sky, I'll give you three wishes."`],
+        search: [
+`{Name} held the little star carefully and looked around. "We need somewhere high," {he} said. They climbed up to {high}. But the sky was still far, far away, and the little star sighed.`,
+`"Maybe you need a really big jump," said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star. "I need a helper who knows the way."`],
+        helper: [
+`"I know the way," said a voice. It was {helper}. "Every night at bedtime, the stars go home on a moonbeam. Watch." And sure enough, a long silver moonbeam came slanting down, right in front of them, shining like a slide.`],
+        solve: [
+`The little star hopped onto the moonbeam and floated up into the sky. "Thank you!" it called. "Now make your three wishes!" {Name} thought hard. {He} wished for {helper} to have a lovely dream. {He} wished that everyone in the world would sleep well tonight. And {his} third wish? {Name} decided to save it for tomorrow.`,
+`Up floated the little star, back to its place in the sky. It twinkled extra brightly to say thank you, and gave {Name} three wishes. {Name} wished for a sunny day tomorrow, for all {his} friends to be happy, and for a big, warm goodnight hug. And do you know, all three wishes came true.`] },
+    elves: { label: 'Night Elves', emoji: '🧵', title: '{Name} and the Night-time Elves',
+        start: [
+`{Name} sat down on {spot1} and looked at {his} boots. Oh dear! There was a hole in the toe, and the laces were all tangled. "These are my favourite boots," said {Name}. "I don't know how to mend them." So {he} left them neatly by {spot2}, and went to look at the stars.`,
+`That evening, {Name} noticed that {his} cosy old scarf had a big hole in it, and {his} favourite toy had a wobbly wheel. "I'll try to fix them tomorrow," {he} yawned, and put them carefully by {spot2}.`],
+        search: [
+`When {Name} came back a little later, something wonderful had happened. Everything had been mended! The holes were sewn up with tiny, tiny stitches, and everything was neat and tidy. "Who could have done this?" wondered {Name}.`,
+`So {Name} hid behind {spot3} and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, with little needles and threads. They worked very fast, humming a happy tune: "Stitch and sew, stitch and sew, mend it up and off we go!"`],
+        helper: [
+`{helper} came to sit beside {Name}. "Those are the Night-time Elves," {hshe} whispered. "They help everyone, but nobody ever helps them. Look, their own clothes are full of holes."`],
+        solve: [
+`So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and skipped all the way home.`,
+`{Name} left out a little thank-you present: two acorn cups of warm milk and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. "Thank you," they squeaked. "Kindness is the best mending of all."`] }
+},
+openings: [
+`Once upon a time, far, far away, there lived {a_hero} called {Name}. {Name} lived in {home}, and every day was full of little adventures.`,
+`In a quiet corner of the world, where the stars come out early, there lived {a_hero} named {Name}, who had a home in {home}.`,
+`Not so very long ago, when the evening sky was turning pink, {a_hero} called {Name} was getting ready for an adventure.`,
+`Shhh... listen carefully, because this is a story about {a_hero} called {Name}, who lived in {home}.`],
+rest: [
+`After a while, {Name} sat down for a little rest. {He} had brought a snack in {his} pocket: a crunchy apple and two oat biscuits. {He} munched them slowly, and listened. {sound}`,
+`{Name} stopped to look up at the sky. The first star of the evening was peeping out, small and bright. "Hello, little star," said {Name}, and the star seemed to twinkle back.`,
+`{Name} found a smooth, comfy spot and lay back for a moment. {He} watched the clouds drift by, slowly, slowly, changing shape as they went: a sheep, a boat, a big soft pillow.`,
+`On the way, {Name} hummed {his} favourite song, a soft little tune that went la-la-loo, la-la-lee. Everyone {he} passed smiled, and some of them hummed along.`],
+celebrate: [
+`To celebrate, everyone had a little party. There was warm milk with honey, tiny jam tarts, and a cake with a single candle. {helper} made a speech, and everyone clapped, and {Name} felt warm and happy right down to {his} toes.`,
+`"Hooray!" cheered everyone. {helper} gave {Name} a special badge, shaped like a star, that said Kindest Friend. {Name} pinned it on proudly, and gave {helper} a great big hug.`,
+`Everyone was so pleased that they danced a slow, happy dance together, round and round, while {helper} hummed a tune. Then they all sat down in a circle, feeling cosy and tired.`],
+goingHome: [
+`Now it was getting late, and the sky was dark and full of stars. {Name} said goodbye to {helper}, and set off for {home}, yawning a big, big yawn.`,
+`"Time to go home," said {helper}, with a gentle smile. "Goodnight, {Name}." "Goodnight," said {Name}, and {he} went slowly home to {home}, under a sky full of sleepy stars.`,
+`A soft, silvery light lit the way home. {Name} waved goodbye to {place}. "I'll come back another day," {he} promised, and {he} yawned all the way home.`],
+sleepy: [
+`Shall we get sleepy too, just like {Name}? Let's take a big, slow breath in... and let it out, nice and slow. And another one... in... and out. Let your arms go soft and floppy, and your toes go warm and heavy.`,
+`Let's count the stars with {Name}, slowly, slowly. One... two... three... four... five. Each star is a little bit sleepier than the one before.`,
+`Listen to the quiet. Can you hear it? The whole world is settling down to sleep. The birds in their nests, the fish in the sea, and the little mice in their holes, all curled up, cosy and warm.`],
+endings: [
+`Back at {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {He} thought about all the lovely things that had happened today. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {Name}.`,
+`When {Name} got home to {home}, it was cosy and warm. {He} put on {his} softest pyjamas and climbed into {bed}. "What a day," {he} yawned. "Tomorrow, I'll have another adventure." And with a smile on {his} face, {Name} closed {his} eyes and drifted off to sleep.`,
+`Home at last. {Name} curled up in {bed} and pulled the covers up to {his} chin. Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
+`{Name} tiptoed into {home} and climbed into {bed}. Everything was quiet. The moon peeped in through the window, and {Name} whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then {he} was fast asleep.`]
+};
+
+// =====================================================================
+// CLASSIC TALES - gentle retellings for Little Ones, written fresh.
+// The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
+// are out of copyright; these words are new. The cruel bits are left out.
+// =====================================================================
+const CLASSICS_LITTLE = [
+{ id: 'duckling', title: 'The Ugly Duckling', emoji: '🦢', from: 'Hans Christian Andersen', paras: [
+`Once upon a time, beside a quiet pond, a mother duck sat on her nest of eggs. She sat, and she sat, and she sat, keeping them warm. Then one sunny morning... crack, crack, crack! Out popped five fluffy yellow ducklings, all saying "Peep, peep!"`,
+`But there was one more egg. It was bigger than the others, and it took a little longer. At last... crack! Out tumbled a duckling who was grey, and gangly, and not like the others at all.`,
+`"Never mind," said Mother Duck kindly. "You are my duckling, and I love you." But the other ducklings giggled. "You look funny," they said. "Your neck is too long, and you're all grey." The grey duckling felt rather sad.`,
+`So one day, the little grey duckling waddled off to find somewhere he might belong. He met some frogs, but he couldn't croak. He met some hens, but he couldn't cluck. He met a cat, but he couldn't purr. "I don't fit in anywhere," he sighed.`,
+`The leaves turned gold and fell from the trees, and winter came. The duckling found a cosy spot among the reeds, and a kind old farmer's wife gave him crumbs and a warm place by her fire, until the snow had melted away.`,
+`When spring came, the duckling went back down to the water. And there, gliding across the lake, were the most beautiful birds he had ever seen. They were white, with long, graceful necks. They were swans.`,
+`"They'll never want to know me," thought the duckling, and he bowed his head shyly. But as he looked down, he saw his reflection in the water. He wasn't a grey duckling any more. He was white, with a long, graceful neck. He was a swan!`,
+`The other swans swam over and welcomed him. "Come and swim with us," they said. "You belong here." And the young swan was so happy that he spread his wings wide, and he felt his heart was full of sunshine.`,
+`That night, he tucked his head under his soft white wing, floating gently on the quiet lake, and fell fast asleep. The End.`] },
+{ id: 'elves', title: 'The Elves and the Shoemaker', emoji: '👞', from: 'The Brothers Grimm', paras: [
+`Once upon a time, there was a kind old shoemaker who lived with his wife in a little house in town. He worked very hard, but he was poor, and one evening he had only enough leather left to make one last pair of shoes.`,
+`He cut out the leather carefully and laid the pieces on his workbench. "I'll sew them in the morning," he said with a yawn, and he went up to bed.`,
+`In the morning, the shoemaker came downstairs, and he could hardly believe his eyes. There on the workbench was a pair of beautiful shoes, already finished! Every stitch was tiny and perfect.`,
+`That morning, a lady came into the shop and loved the shoes so much that she paid extra for them. With the money, the shoemaker bought leather for two pairs of shoes. He cut them out, and left them on the bench.`,
+`The next morning, there were two perfect pairs of shoes waiting! And the next night four, and the next night eight. Soon the shoemaker's shop was the busiest in town, and he and his wife always had plenty to eat.`,
+`"Who can be helping us?" wondered his wife. So one night, they hid behind the curtain and watched. At midnight, two tiny elves came skipping in. They hopped up onto the bench and began to sew, tap-tap-tapping and stitching away, until every shoe was done. Then they skipped off into the night.`,
+`"Those little elves have been so kind to us," said the shoemaker's wife. "But did you see? Their clothes are old and thin. Let's make them something warm."`,
+`So she sewed two tiny shirts, two tiny coats and two tiny pairs of trousers, and knitted two tiny pairs of socks. The shoemaker made two tiny pairs of shoes. On Christmas Eve, they laid the presents on the bench, and hid to watch.`,
+`When the elves found the little clothes, they clapped their hands with delight. They put them on straight away, and danced and twirled around the workshop, singing, "Now we are so fine to see, happy as can be!" Then they danced out of the door.`,
+`The elves never came back to sew, but they didn't need to. The shoemaker's shop did well for ever after, and every night, as he and his wife went up to bed, they smiled and thought of their two tiny friends. The End.`] },
+{ id: 'musicians', title: 'The Town Musicians', emoji: '🎺', from: 'The Brothers Grimm', paras: [
+`Once upon a time, there was a donkey who had worked on a farm for many years. Now he was old, and slow, and he needed a new adventure. "I know," he said. "I'll go to the town of Bremen, and become a musician!"`,
+`Along the road, he met a dog, lying in the sun. "I'm too old to go hunting," said the dog. "Then come with me," said the donkey. "I'll play the lute, and you can play the drum!" So off they went together.`,
+`Soon they met a cat, sitting on a wall with a face as long as a rainy day. "I'm too old to chase mice," said the cat. "Come with us," said the donkey. "You can sing at night, like all cats do." So the cat came too.`,
+`Then they passed a farmyard where a rooster was crowing with all his might. "Come with us to Bremen," said the donkey. "You have a fine, loud voice!" And the rooster flapped down to join them.`,
+`Bremen was a long way, and by evening they had reached a big, dark forest. They were tired and hungry. The rooster flew to the top of a tree to look around. "I can see a light!" he called. "There's a little cottage over there."`,
+`Inside the cottage, a band of grumpy, greedy fellows were sitting round a table piled high with food. "Let's make them some music," whispered the donkey. "Perhaps they'll share their supper."`,
+`So the dog climbed onto the donkey's back, the cat climbed onto the dog's back, and the rooster perched on top of the cat. Then they all sang at once! "Hee-haw! Woof-woof! Miaow! Cock-a-doodle-doo!" What a noise it was!`,
+`The grumpy fellows had never heard anything like it. They jumped up, ran out of the door, and hurried off into the forest, and they never came back.`,
+`So the four friends sat down to a wonderful supper. They liked the little cottage so much that they decided to stay. The donkey slept in the yard, the dog by the door, the cat by the warm fire, and the rooster up on the roof.`,
+`They never did get to Bremen. But every evening, they played their music together, happy and cosy in their little cottage in the woods. And then, one by one, they fell asleep. The End.`] },
+{ id: 'pea', title: 'The Princess and the Pea', emoji: '👑', from: 'Hans Christian Andersen', paras: [
+`Once upon a time, there was a prince who wanted to marry a real princess. He travelled all over the world to find one. He met lots of princesses, but there was always something not quite right, and he came home again, feeling rather glum.`,
+`One evening, there was a terrible storm. The rain poured down, and the thunder rumbled. Then, knock, knock, knock! Someone was at the castle gate.`,
+`The old king opened the gate, and there stood a young woman, dripping wet from head to toe. Water ran out of her hair, and out of the toes of her shoes. "I am a princess," she said. "A real one."`,
+`"We'll soon see about that," thought the old queen. She went to the guest room, took all the bedclothes off the bed, and put one little green pea on the bottom. Then she piled twenty mattresses on top of the pea, and twenty feather quilts on top of the mattresses.`,
+`That was where the princess was to sleep. She had to climb a tall ladder to get up into bed!`,
+`In the morning, the queen asked her, "Did you sleep well, my dear?" "Oh, not very well at all," said the princess. "Something was in the bed. Something small and hard, and I tossed and turned all night!"`,
+`Then everyone knew that she was a real princess, because only a real princess could feel a pea through twenty mattresses and twenty feather quilts!`,
+`The prince was delighted, and he married her. And the little pea was put in a glass case in the castle museum, where you can see it to this day, unless someone has taken it.`,
+`And that night, with no pea under the mattress, the princess slept beautifully, all the way through until morning. The End.`] },
+{ id: 'tortoise', title: 'The Tortoise and the Hare', emoji: '🐢', from: 'Aesop', paras: [
+`Once upon a time, there was a hare who was very, very fast. He could run faster than the wind, and he liked to tell everyone about it. "Nobody can beat me," he boasted. "I'm the fastest animal in the whole wide world!"`,
+`A tortoise was munching some clover nearby. "I'll race you," said the tortoise slowly. The hare laughed so much that he rolled over on the grass. "You? Race me? You're the slowest animal I know!" "Let's see," said the tortoise, with a smile.`,
+`So all the animals gathered round to watch the race. The fox drew a starting line in the dust. "Ready... steady... GO!"`,
+`Whoosh! Off went the hare, as fast as lightning. Plod, plod, plod went the tortoise, one step at a time.`,
+`Soon the hare was so far ahead that he couldn't even see the tortoise any more. "This is too easy," he said. "I'll have a little rest under this shady tree." He lay down, closed his eyes, and soon he was snoring. Zzzz...`,
+`Meanwhile, the tortoise kept on going. Plod, plod, plod. He didn't stop, and he didn't hurry. He passed the meadow, and the stream, and then he passed the hare, still fast asleep under the tree.`,
+`When the hare woke up, the sun was going down. "Oh no!" he cried, and he ran as fast as he could. But when he reached the finishing line, the tortoise was already there, and all the animals were cheering.`,
+`"Well done," said the hare, a little bit embarrassed. "You won fair and square." "Thank you," said the tortoise kindly. "Slow and steady wins the race."`,
+`From that day on, the hare and the tortoise were good friends. And that night, after such a busy day, they both had a long, slow, steady sleep. The End.`] },
+{ id: 'goldilocks', title: 'Goldilocks and the Three Bears', emoji: '🐻', from: 'English folk tale', paras: [
+`Once upon a time, in a little cottage in the woods, there lived three bears: great big Daddy Bear, middle-sized Mummy Bear, and tiny little Baby Bear.`,
+`One morning, Mummy Bear made porridge for breakfast. But it was much too hot to eat. "Let's go for a walk while it cools down," said Daddy Bear. So off they went into the woods.`,
+`Along came a little girl with golden curls, called Goldilocks. She saw the cottage, and peeped through the window. Then she knocked on the door. Nobody answered, so she went inside, even though she knew she really should have waited.`,
+`On the table were three bowls of porridge. She tasted the big bowl. "Too hot!" She tasted the middle bowl. "Too cold!" She tasted the little bowl. "Just right!" And she ate it all up.`,
+`Then she saw three chairs. The big chair was too hard. The middle chair was too soft. The little chair was just right... until, crack! It broke into pieces. "Oh dear," said Goldilocks.`,
+`Feeling sleepy, she went upstairs, where there were three beds. The big bed was too high. The middle bed was too squashy. But the little bed was just right, and Goldilocks fell fast asleep.`,
+`When the three bears came home, they saw the porridge bowls. "Someone's been eating my porridge," said Baby Bear, "and they've eaten it all up!" Then they saw the chairs. "Someone's been sitting in my chair," said Baby Bear, "and they've broken it!"`,
+`They tiptoed upstairs. "Someone's been sleeping in my bed," said Baby Bear, "and here she is!" Goldilocks woke up with a jump, and saw three bears looking at her.`,
+`"I'm so sorry," said Goldilocks. "I shouldn't have come in without asking. I ate your porridge, and I broke your chair." The bears could see she really was sorry. "Thank you for saying sorry," said Mummy Bear kindly.`,
+`So Goldilocks helped Daddy Bear mend the little chair, and Mummy Bear made a fresh pot of porridge, just right for everyone. Baby Bear and Goldilocks became the best of friends.`,
+`When Goldilocks got home, she told her mummy all about it, and that night, she snuggled into her own little bed, which was just right, and fell fast asleep. The End.`] }
+];
+
+</script>
+<script>
+'use strict';
+const APP_VERSION = '0.1';
+// ---------------------------------------------------------------------
+// Story modes. Only Little Ones is switched on. Each mode has its own kit,
+// its own classic shelf and its own rules, so a later mode can never make
+// the Little Ones stories any less gentle.
+// ---------------------------------------------------------------------
+const MODES = {
+    little: { label: 'Little Ones', ages: '3 to 7', emoji: '🧸', on: true, kit: KIT_LITTLE, classics: CLASSICS_LITTLE },
+    junior: { label: 'Juniors', ages: '8 to 12', emoji: '🧭', on: false },
+    teen:   { label: 'Teens & Adults', ages: '13+', emoji: '📚', on: false }
+};
+const LENGTHS = { short: { label: 'Short', emoji: '🌙', n: 1 }, medium: { label: 'Medium', emoji: '🌙🌙', n: 2 }, long: { label: 'Long', emoji: '🌙🌙🌙', n: 3 } };
+
+// ---------------------------------------------------------------------
+// Storage: everything stays on this phone. Nothing is ever sent anywhere.
+// ---------------------------------------------------------------------
+const LS = {
+    get(k, d) { try { const v = localStorage.getItem('st_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('st_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const DEFAULTS = { mode: 'little', childName: '', childPron: 'she', useName: true, voice: '', rate: 0.85, limit: 0, fontSize: 21 };
+let S = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+function saveSettings() { LS.set('settings', S); }
+let saved = LS.get('saved', []);           // [{id,title,emoji,paras,kind,time,mins}]
+let recent = LS.get('recent', []);         // last stories told, for "don't tell again"
+let hidden = LS.get('hidden', { segs: [], classics: [] });
+let usedSegs = LS.get('used', []);         // recently used kit pieces, so stories vary
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+
+// ---------------------------------------------------------------------
+// Stories per night. A "night" runs from midday to midday, so a story at
+// 7pm and one at 6am count as the same night.
+// ---------------------------------------------------------------------
+function nightKey() { const d = new Date(Date.now() - 12 * 3600000); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function toldTonight() { const t = LS.get('told', {}); return t.night === nightKey() ? t.n : 0; }
+function countStory() { LS.set('told', { night: nightKey(), n: toldTonight() + 1 }); }
+function limitReached() { return S.limit > 0 && toldTonight() >= S.limit; }
+
+// ---------------------------------------------------------------------
+// The story builder: picks pieces from the kit and joins them.
+// ---------------------------------------------------------------------
+function pick(list, key) {
+    // Prefer pieces not used recently and not hidden by a grown-up.
+    const ids = list.map((_, i) => key + '#' + i);
+    let ok = ids.filter(id => !hidden.segs.includes(id));
+    if (!ok.length) ok = ids;
+    const fresh = ok.filter(id => !usedSegs.includes(id));
+    const id = rnd(fresh.length ? fresh : ok);
+    return { id, text: list[+id.split('#')[1]] };
+}
+function pickN(list, key, count) {
+    // Several different pieces at once (each only once), skipping hidden ones where possible.
+    let idx = list.map((t, i) => i).filter(i => !hidden.segs.includes(key + '#' + i));
+    if (idx.length < count) idx = list.map((t, i) => i);
+    return idx.sort(() => Math.random() - .5).slice(0, count);
+}
+function buildStory(o) {
+    const kit = MODES[S.mode].kit;
+    const heroK = o.hero || rnd(Object.keys(kit.heroes)), placeK = o.place || rnd(Object.keys(kit.places)),
+          probK = o.problem || rnd(Object.keys(kit.problems)), len = o.length || 'medium';
+    const H = kit.heroes[heroK], P = kit.places[placeK], Q = kit.problems[probK];
+    const useChild = S.useName && S.childName.trim();
+    const name = useChild ? cap(S.childName.trim()) : H.name, pron = useChild ? S.childPron : H.pron;
+    const he = pron === 'he';
+    const spots = P.spots.slice().sort(() => Math.random() - .5);
+    const tok = {
+        Name: name, a_hero: H.a_hero, he: he ? 'he' : 'she', him: he ? 'him' : 'her', his: he ? 'his' : 'her',
+        He: he ? 'He' : 'She', His: he ? 'His' : 'Her', place: P.place, Place: P.Place, helper: P.helper,
+        hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her',
+        spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
+        high: P.high, groundIn: P.groundIn, home: H.home, bed: H.bed
+    };
+    // The helper gets their full name the first time ("Clem the crab"), then just "Clem".
+    let helperNamed = false;
+    const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => { if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true; return v; } return tok[k] != null ? tok[k] : m; })
+                       .replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    const parts = [], segs = [];
+    const add = (list, key) => { const p = pick(list, key); parts.push(fill(p.text)); segs.push(p.id); };
+    const n = LENGTHS[len].n;
+    add(kit.openings, 'open');
+    const traits = pickN(H.traits, 'trait.' + heroK, n === 3 ? 2 : 1).sort();
+    traits.forEach(i => { parts.push(fill(H.traits[i])); segs.push('trait.' + heroK + '#' + i); });
+    add(P.arrive, 'arrive.' + placeK);
+    if (n >= 2) {
+        const w = pickN(P.wander, 'wander.' + placeK, n === 3 ? 3 : 2);
+        w.forEach(i => { parts.push(fill(P.wander[i])); segs.push('wander.' + placeK + '#' + i); });
+        add(kit.rest, 'rest');
+    }
+    add(Q.start, 'start.' + probK);
+    // Search beats tell a little story of their own, so they are used in order.
+    for (let i = 0; i < (n >= 2 ? Q.search.length : 1); i++) { parts.push(fill(Q.search[i])); segs.push('search.' + probK + '#' + i); }
+    add(Q.helper, 'helper.' + probK);
+    add(Q.solve, 'solve.' + probK);
+    if (n === 3) add(kit.celebrate, 'party');
+    if (n >= 2) add(kit.goingHome, 'home');
+    if (n === 3) { const sl = pickN(kit.sleepy, 'sleepy', 2);
+        sl.forEach(i => { parts.push(fill(kit.sleepy[i])); segs.push('sleepy#' + i); }); }
+    add(kit.endings, 'end');
+    usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 40); LS.set('used', usedSegs);
+    return { id: 's' + Date.now(), kind: 'kit', title: fill(Q.title), emoji: H.emoji, paras: parts, segs,
+             choice: { hero: heroK, place: placeK, problem: probK, length: len }, time: Date.now() };
+}
+function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; return Math.max(1, Math.round(w / (145 * S.rate) + paras.length * 0.03)); }
+
+// ---------------------------------------------------------------------
+// Screens
+// ---------------------------------------------------------------------
+let screen = 'home', cur = null, choice = { hero: null, place: null, problem: null, length: 'short' }, pinOk = false;
+function go(s) { stopReading(); nightOffQuiet(); screen = s; render(); window.scrollTo(0, 0); }
+function render() {
+    const f = { home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml }[screen] || homeHtml;
+    document.getElementById('app').innerHTML = f();
+    if (screen === 'story') applyFont();
+}
+function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+function homeHtml() {
+    const m = MODES[S.mode], nm = S.childName.trim();
+    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${nm ? ', ' + esc(nm) : ''}</p>
+        <span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span></div>
+      <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
+      <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
+      <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${saved.length ? saved.length + ' saved' : 'Stories you keep'}</span></span></button>
+      <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
+      <div class="ver">StoryTime V${APP_VERSION}</div>`;
+}
+function openBuild() { if (limitReached()) return go('limit'); go('build'); }
+function tiles(group, obj, cls) {
+    return `<div class="grid ${cls}">${Object.keys(obj).map(k => `<button class="tile ${choice[group] === k ? 'on' : ''}" onclick="choose('${group}','${k}')"><span class="e">${obj[k].emoji}</span><span>${esc(obj[k].label)}</span></button>`).join('')}</div>`;
+}
+function choose(g, k) { choice[g] = choice[g] === k && g !== 'length' ? null : k; render(); }
+function buildHtml() {
+    const kit = MODES[S.mode].kit, nm = S.childName.trim();
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Make a story</h1></div>
+      <h2 class="lab">Who?</h2>${tiles('hero', kit.heroes, 'g4')}
+      <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g4')}
+      <h2 class="lab">What happens?</h2>${tiles('problem', kit.problems, 'g3')}
+      <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
+      ${nm ? `<button class="namepill ${S.useName ? 'on' : ''}" onclick="S.useName=!S.useName;saveSettings();render()"><span class="box">${S.useName ? '✓' : ''}</span><span>A story about <b>${esc(nm)}</b></span></button>` : ''}
+      <button class="go" onclick="tellStory()">Tell me a story</button>
+      <button class="alt" onclick="choice={hero:null,place:null,problem:null,length:choice.length};tellStory()">🎲 Surprise me</button>
+      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you.</p>`;
+}
+function tellStory() {
+    if (limitReached()) return go('limit');
+    cur = buildStory(choice); countStory(); remember(cur); go('story');
+}
+function remember(st) {
+    recent = [{ id: st.id, title: st.title, emoji: st.emoji, kind: st.kind, segs: st.segs || [], cid: st.cid || null, time: Date.now() }]
+        .concat(recent.filter(r => r.id !== st.id)).slice(0, 10);
+    LS.set('recent', recent);
+}
+function storyHtml() {
+    if (!cur) return homeHtml();
+    const isSaved = saved.some(s => s.id === cur.id);
+    return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
+        <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
+      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+        ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
+        <div class="end">✨ The End ✨</div></div>
+      <div class="bar"><div class="in">
+        <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()"><span class="e">${reading ? '⏹' : '🔊'}</span>${reading ? 'Stop' : 'Read to me'}</button>
+        <button onclick="toggleSave()"><span class="e">${isSaved ? '❤️' : '🤍'}</span>${isSaved ? 'Saved' : 'Save'}</button>
+        <button onclick="newStory()"><span class="e">✨</span>${cur.kind === 'classic' ? 'Tales' : 'New story'}</button>
+      </div></div>`;
+}
+function leaveStory() { go(cur && cur.kind === 'classic' ? 'classics' : cur && cur.fromSaved ? 'saved' : 'build'); }
+function newStory() {
+    if (cur.kind === 'classic') return go('classics');
+    if (limitReached()) return go('limit');
+    cur = buildStory(cur.choice || choice); countStory(); remember(cur); go('story');
+}
+function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
+function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); }
+function toggleSave() {
+    const i = saved.findIndex(s => s.id === cur.id);
+    if (i >= 0) { saved.splice(i, 1); toast('Removed from My Stories'); }
+    else { saved.unshift({ id: cur.id, title: cur.title, emoji: cur.emoji, paras: cur.paras, kind: cur.kind, from: cur.from || '', cid: cur.cid || null, time: Date.now() }); toast('Saved in My Stories ❤️'); }
+    LS.set('saved', saved); render();
+}
+function classicsHtml() {
+    const list = MODES[S.mode].classics.filter(c => !hidden.classics.includes(c.id));
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Classic Tales</h1></div>
+      ${list.map(c => `<button class="row" onclick="openClassic('${c.id}')"><span class="e">${c.emoji}</span><span><b>${esc(c.title)}</b><span>${esc(c.from)} · about ${storyMins(c.paras)} minutes</span></span></button>`).join('')}
+      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:16px">Old stories, gently retold for bedtime.</p>`;
+}
+function openClassic(id) {
+    if (limitReached()) return go('limit');
+    const c = MODES[S.mode].classics.find(x => x.id === id); if (!c) return;
+    cur = { id: 'c-' + c.id, cid: c.id, kind: 'classic', title: c.title, emoji: c.emoji, from: c.from, paras: c.paras.slice() };
+    countStory(); remember(cur); go('story');
+}
+function savedHtml() {
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>My Stories</h1></div>
+      ${saved.length ? saved.map(s => `<div class="row"><button style="display:flex;align-items:center;gap:14px;flex:1;text-align:left" onclick="openSaved('${s.id}')"><span class="e">${s.emoji}</span><span><b>${esc(s.title)}</b><span>${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · about ${storyMins(s.paras)} min</span></span></button>
+          <button class="x" onclick="askRemoveSaved('${s.id}')" aria-label="Remove">✕</button></div>`).join('')
+        : `<div class="empty"><span class="e">❤️</span>No saved stories yet.<br>Tap the heart on a story you love, and it will be kept here to read again.</div>`}`;
+}
+function openSaved(id) {
+    if (limitReached()) return go('limit');
+    const s = saved.find(x => x.id === id); if (!s) return;
+    cur = Object.assign({}, s, { fromSaved: true }); countStory(); go('story');
+}
+function askRemoveSaved(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    sheet('Remove this story?', `"${esc(s.title)}" will be taken out of My Stories.`, 'Remove', () => { saved = saved.filter(x => x.id !== id); LS.set('saved', saved); render(); }, true);
+}
+function limitHtml() {
+    const nm = S.childName.trim();
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1></h1></div>
+      <div class="empty" style="padding-top:60px"><span class="e" style="font-size:80px">🌙</span>
+      <h2 style="color:var(--gold);font-size:28px;margin:10px 0">That's all the stories for tonight</h2>
+      <p style="font-size:20px">Time to close your eyes and dream your own story.<br>Sleep tight${nm ? ', ' + esc(nm) : ''}!</p></div>
+      <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
+}
+
+// ---------------------------------------------------------------------
+// Read aloud, with the phone's own voice. Sentence by sentence (long
+// sentences can make some phones stop), highlighting each paragraph.
+// ---------------------------------------------------------------------
+let reading = false, readGen = 0, wakeLock = null, nightTimer = null;
+function voices() { try { return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) { return []; } }
+function pickVoice() {
+    const vs = voices(); if (!vs.length) return null;
+    return vs.find(v => v.voiceURI === S.voice) || vs.find(v => /en[-_]GB/i.test(v.lang) && /female|libby|sonia|serena|kate|martha/i.test(v.name)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs[0];
+}
+function toggleRead() { reading ? stopReading(true) : readFrom(0); }
+function readFrom(i) {
+    if (!cur || !('speechSynthesis' in window)) { toast('This phone has no reading voice'); return; }
+    stopReading(); reading = true; const g = ++readGen; wake(true); nightOffQuiet();
+    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.add('playing'); btn.innerHTML = '<span class="e">⏹</span>Stop'; }
+    const sayPara = n => {
+        if (g !== readGen) return;
+        document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
+        if (n >= cur.paras.length) { finished(g); return; }
+        const el = document.getElementById('p' + n);
+        if (el) { el.classList.add('now'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        const sentences = cur.paras[n].match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [cur.paras[n]];
+        let k = 0;
+        const next = () => {
+            if (g !== readGen) return;
+            if (k >= sentences.length) { setTimeout(() => sayPara(n + 1), 700); return; }
+            const u = new SpeechSynthesisUtterance(sentences[k++].trim());
+            const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+            u.rate = S.rate; u.pitch = 1;
+            u.onend = () => setTimeout(next, 120); u.onerror = () => setTimeout(next, 120);
+            speechSynthesis.speak(u);
+        };
+        next();
+    };
+    try { speechSynthesis.cancel(); } catch (e) {}
+    setTimeout(() => sayPara(i), 150);
+}
+function stopReading(redraw) {
+    readGen++; reading = false; try { speechSynthesis.cancel(); } catch (e) {} wake(false);
+    document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
+    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.remove('playing'); btn.innerHTML = '<span class="e">🔊</span>Read to me'; }
+}
+function finished(g) {
+    if (g !== readGen) return;
+    stopReading();
+    const end = document.querySelector('.story .end'); if (end) end.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // The story is over: the screen fades gently to black, so the room goes dark.
+    nightTimer = setTimeout(nightOn, 6000);
+}
+function nightOn() {
+    if (screen !== 'story' || reading) return;
+    const n = document.getElementById('night'), nm = (cur && cur.kind === 'kit' && S.useName && S.childName.trim()) || S.childName.trim();
+    document.getElementById('night-msg').textContent = 'Sleep tight' + (nm ? ', ' + nm : '');
+    n.classList.add('show'); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = 1; }));
+}
+function nightOff() { const n = document.getElementById('night'); n.style.transition = 'opacity .4s'; n.style.opacity = 0; setTimeout(() => { n.classList.remove('show'); n.style.transition = ''; }, 400); }
+function nightOffQuiet() { clearTimeout(nightTimer); const n = document.getElementById('night'); n.classList.remove('show'); n.style.opacity = 0; }
+async function wake(on) {
+    try {
+        if (on && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+        if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+    } catch (e) { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && reading) stopReading(); });
+
+// ---------------------------------------------------------------------
+// Grown-ups (PIN protected)
+// ---------------------------------------------------------------------
+let pinEntry = '', pinStage = 'enter', pinFirst = '', pinMsg = '';
+const hashPin = p => { let h = 5381; for (const c of 'st-' + p) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return String(h); };
+function openGrown() { pinEntry = ''; pinMsg = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = false; go('grown'); }
+function grownHtml() { return pinOk ? settingsHtml() : pinHtml(); }
+function pinHtml() {
+    const title = { enter: 'Grown-ups only', new: 'Choose a 4-number PIN', confirm: 'Type the PIN again' }[pinStage];
+    const sub = { enter: 'Type your PIN to change settings.', new: 'This keeps the settings safe from little fingers.', confirm: 'Just to be sure.' }[pinStage];
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1></h1></div>
+      <div class="pin"><div style="font-size:44px">🔒</div><h2 style="margin:6px 0;color:var(--gold)">${title}</h2><div style="color:var(--soft)">${sub}</div>
+      <div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < pinEntry.length ? 'f' : ''}"></i>`).join('')}</div>
+      <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button onclick="pinKey('${d}')">${d}</button>`).join('')}<button onclick="pinKey('del')" aria-label="Delete">⌫</button><button onclick="pinKey('0')">0</button><span></span></div>
+      <div class="msg">${esc(pinMsg)}</div>
+      ${pinStage === 'enter' ? `<button class="small" style="margin-top:6px" onclick="forgotPin()">Forgotten the PIN?</button>` : ''}</div>`;
+}
+function pinKey(d) {
+    if (d === 'del') { pinEntry = pinEntry.slice(0, -1); render(); return; }
+    if (pinEntry.length >= 4) return;
+    pinEntry += d; pinMsg = ''; render();
+    if (pinEntry.length < 4) return;
+    setTimeout(() => {
+        if (pinStage === 'enter') { if (hashPin(pinEntry) === LS.get('pin', null)) { pinOk = true; } else { pinMsg = 'That PIN is not right. Try again.'; } }
+        else if (pinStage === 'new') { pinFirst = pinEntry; pinStage = 'confirm'; }
+        else if (pinStage === 'confirm') { if (pinEntry === pinFirst) { LS.set('pin', hashPin(pinEntry)); pinOk = true; toast('PIN set'); } else { pinMsg = "Those didn't match. Choose a PIN again."; pinStage = 'new'; } }
+        pinEntry = ''; render();
+    }, 200);
+}
+function forgotPin() {
+    // A sum a small child can't do, but a grown-up can.
+    const a = 12 + Math.floor(Math.random() * 8), b = 6 + Math.floor(Math.random() * 4);
+    document.getElementById('sheet-in').innerHTML = `<h3>Forgotten the PIN?</h3><p>Answer this to choose a new PIN: what is ${a} × ${b}?</p>
+      <input class="inp" id="sum" inputmode="numeric" autocomplete="off"><div class="acts" style="margin-top:14px"><button onclick="sheetClose()">Cancel</button><button class="ok" id="sumok">Check</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+    document.getElementById('sumok').onclick = () => { if (+document.getElementById('sum').value === a * b) { sheetClose(); pinStage = 'new'; pinEntry = ''; pinMsg = ''; render(); } else toast('Not quite. Try again.'); };
+}
+function seg(items, val, fn) { return `<div class="seg">${items.map(([v, l, dis]) => `<button class="${String(v) === String(val) ? 'on' : ''}" ${dis ? 'disabled' : ''} onclick="${fn}(${JSON.stringify(v).replace(/"/g, "'")})">${l}</button>`).join('')}</div>`; }
+function settingsHtml() {
+    const vs = voices(), cv = pickVoice(), t = toldTonight();
+    return `<div class="top"><button class="back" onclick="pinOk=false;go('home')" aria-label="Back">←</button><h1>Grown-ups</h1></div>
+      <div class="card"><h3>Who's listening?</h3><p>Each age group has its own stories and its own rules. Only Little Ones is ready so far.</p>
+        ${seg(Object.keys(MODES).map(k => [k, MODES[k].emoji + ' ' + MODES[k].label + (MODES[k].on ? '' : ' · soon'), !MODES[k].on]), S.mode, 'setMode')}</div>
+      <div class="card"><h3>Your child's name</h3><p>Stories can be about your child. The name stays on this phone.</p>
+        <input class="inp" id="cname" maxlength="20" placeholder="For example, Lily" value="${esc(S.childName)}" oninput="S.childName=this.value.replace(/[^\\p{L} '\\-]/gu,'');saveSettings()">
+        <p style="margin-top:12px">In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], S.childPron, 'setPron')}</div>
+      <div class="card"><h3>Reading voice</h3><p>The voice comes from this phone. Some sound warmer than others: try a few.</p>
+        ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
+        <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
+        <button class="btn" style="margin-top:12px" onclick="tryVoice()">🔊 Try the voice</button></div>
+      <div class="card"><h3>Stories each night</h3><p>When the limit is reached, StoryTime says goodnight. Tonight so far: ${t}.</p>
+        ${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], S.limit, 'setLimit')}
+        ${t ? `<button class="btn" style="margin-top:12px" onclick="LS.set('told',{});render();toast('Tonight starts again')">Start tonight again</button>` : ''}</div>
+      <div class="card"><h3>Stories told lately</h3><p>If a story wasn't right for your child, tap "Don't tell again".</p>
+        ${recent.length ? recent.map(r => `<div class="mini"><span>${r.emoji}</span><span class="t">${esc(r.title)}</span><button class="btn" onclick="hideStory('${r.id}')">Don't tell again</button></div>`).join('') : '<p>None yet.</p>'}
+        ${hidden.segs.length || hidden.classics.length ? `<button class="btn" style="margin-top:10px" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be told again')">Allow everything again</button>` : ''}</div>
+      <div class="card"><h3>Saved stories</h3><p>${saved.length} saved in My Stories.</p>
+        <button class="btn red" ${saved.length ? '' : 'disabled'} onclick="sheet('Delete all saved stories?','Every story in My Stories will be removed from this phone.','Delete all',()=>{saved=[];LS.set('saved',saved);render();},true)">Delete all saved stories</button></div>
+      <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
+      <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone. There are no accounts, no adverts and no tracking, and nothing about your child is sent anywhere.</p></div>
+      <div class="ver">StoryTime V${APP_VERSION}</div>`;
+}
+function setMode(m) { if (MODES[m] && MODES[m].on) { S.mode = m; saveSettings(); render(); } }
+function setPron(p) { S.childPron = p; saveSettings(); render(); }
+function setRate(r) { S.rate = r; saveSettings(); render(); }
+function setLimit(n) { S.limit = n; saveSettings(); render(); }
+function tryVoice() {
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Once upon a time, there was a little dragon who loved bedtime stories.'); const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } u.rate = S.rate; speechSynthesis.speak(u); } catch (e) { toast('This phone has no reading voice'); }
+}
+function hideStory(id) {
+    const r = recent.find(x => x.id === id); if (!r) return;
+    sheet("Don't tell this again?", r.kind === 'classic' ? `"${esc(r.title)}" will be taken off the Classic Tales shelf.` : `The parts of "${esc(r.title)}" won't be used in new stories.`, "Don't tell again", () => {
+        if (r.kind === 'classic') hidden.classics.push(r.cid);
+        else hidden.segs = Array.from(new Set(hidden.segs.concat(r.segs.filter(s => !/^search\./.test(s)))));
+        LS.set('hidden', hidden); recent = recent.filter(x => x.id !== id); LS.set('recent', recent); render(); toast('Done');
+    }, true);
+}
+function sheet(title, text, okLabel, fn, red) {
+    document.getElementById('sheet-in').innerHTML = `<h3>${esc(title)}</h3><p>${text}</p><div class="acts"><button onclick="sheetClose()">Cancel</button><button class="ok ${red ? 'red' : ''}" id="sheetok">${esc(okLabel)}</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+    document.getElementById('sheetok').onclick = () => { sheetClose(); fn(); };
+}
+function sheetClose() { document.getElementById('sheet').classList.remove('show'); }
+
+// ---------------------------------------------------------------------
+// Start
+// ---------------------------------------------------------------------
+(function sky() { const s = document.getElementById('sky'); let h = ''; for (let i = 0; i < 45; i++) h += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${(Math.random() * 4).toFixed(1)}s;${Math.random() < .2 ? 'width:4px;height:4px;' : ''}"></i>`; s.innerHTML = h; })();
+try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk) render(); }; } catch (e) {}
+window.addEventListener('popstate', () => { if (screen !== 'home') { go('home'); history.pushState(null, ''); } });
+history.pushState(null, '');
+render();
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
