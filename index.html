@@ -116,6 +116,32 @@ select.inp{appearance:auto}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);transform:translateX(-50%);background:#fff3d6;color:#2a1d00;padding:10px 18px;border-radius:99px;font-weight:700;z-index:60;opacity:0;transition:opacity .3s;pointer-events:none;font-size:16px;white-space:nowrap}
 #toast.show{opacity:1}
 .ver{text-align:center;color:rgba(201,195,230,.45);font-size:12px;margin-top:18px}
+
+.kid{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#1b1440;font-weight:900;flex:none;vertical-align:middle}
+.tile.who{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tile.who span:last-child{font-size:21px}
+button.chip{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.big.tonight{background:linear-gradient(135deg,#7a3f8f,#c0587a);border-color:rgba(255,210,122,.6);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.25)}50%{box-shadow:0 0 26px rgba(255,157,179,.55)}}
+@media (prefers-reduced-motion:reduce){.big.tonight{animation:none}}
+.recprog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px}
+.recprog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--soft);cursor:pointer}
+.recprog i.f{background:var(--mint);border-color:var(--mint)}
+.recprog i.c{outline:3px solid var(--gold);outline-offset:2px}
+.rectext{background:#161b45;border:2px solid var(--line);border-radius:20px;padding:18px;font-family:Georgia,serif;font-size:22px;line-height:1.5;min-height:160px}
+.recstep{font-family:inherit;font-size:14px;color:var(--gold);margin-bottom:8px;font-weight:700;letter-spacing:.3px}
+.recbtns{display:flex;justify-content:center;margin:18px 0 10px}
+.recbig{width:132px;height:132px;border-radius:50%;background:#c2416b;color:#fff;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(194,65,107,.45)}
+.recbig span{font-size:40px;line-height:1}
+.recbig.on{background:#e8475c;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.recrow{display:flex;gap:8px;justify-content:center}
+.recrow .btn{flex:1;margin:0}
+.btn:disabled{opacity:.4}
+.kidedit{border-top:1px solid rgba(255,255,255,.08);padding-top:6px;margin-top:6px}
+.kidedit p{margin:12px 0 6px}
+.review{background:#3a2a5e;border:2px solid var(--rose);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:16px;line-height:1.4}
+.tile.who.on{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -485,6 +511,23 @@ KIT_LITTLE.places.beach.inPlace = 'on the beach';
 KIT_LITTLE.places.castle.inPlace = 'in the castle';
 
 // =====================================================================
+// V0.4: a brother or sister can be the Friend, when the story is about
+// one of the children. {sib} is "sister" or "brother".
+// =====================================================================
+KIT_LITTLE.sibling = {
+    emoji: '💞', full: '{his} {sib}, {friendName}', hello: 'took {Name} by the hand and smiled',
+    intros: [
+`{Name} never went on an adventure without {his} {sib}, {friendName}. "Ready?" asked {Name}. "Ready!" said {friend}, and off they went, hand in hand.`,
+`Today, {Name} was going on an adventure with {his} {sib}, {friendName}. They did everything together. They played together, laughed together, and they always, always looked after each other.`,
+`"Wait for me!" called a voice. It was {Name}'s {sib}, {friendName}, running to catch up. "Let's go on an adventure together," said {Name}, and {friend} grinned a great big grin.`],
+    skill: [
+`{friend} held {Name}'s hand tight. "We can do this together," {fhe} said. And because they were together, everything felt a little bit easier.`,
+`{friend} had a clever idea. "Let's look over there," {fhe} said, pointing. And do you know, {fhe} was exactly right.`,
+`"I'll go first, and you hold on to my coat," said {friend}. So they went along together, one behind the other, giggling all the way.`],
+    bed: `{friend} snuggled down in bed nearby, and the two of them whispered goodnight to each other until their eyes closed.`
+};
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -559,7 +602,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.3';
+const APP_VERSION = '0.5';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -571,35 +614,72 @@ const MODES = {
     teen:   { label: 'Teens & Adults', ages: '13+', emoji: '📚', on: false }
 };
 const LENGTHS = { short: { label: 'Short', emoji: '🌙', n: 1 }, medium: { label: 'Medium', emoji: '🌙🌙', n: 2 }, long: { label: 'Long', emoji: '🌙🌙🌙', n: 3 } };
+const CHILD_COLOURS = ['#ff9db3', '#8ee0c1', '#9fc2ff', '#ffd27a', '#d3a6ff', '#ffb38a'];
 
 // ---------------------------------------------------------------------
-// Storage: everything stays on this phone. Nothing is ever sent anywhere.
+// Storage: everything stays on this phone, unless a grown-up chooses to
+// send a story to someone.
 // ---------------------------------------------------------------------
 const LS = {
     get(k, d) { try { const v = localStorage.getItem('st_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('st_' + k, JSON.stringify(v)); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem('st_' + k, JSON.stringify(v)); } catch (e) { toast('The phone is out of space'); } }
 };
-const DEFAULTS = { mode: 'little', childName: '', childPron: 'she', useName: true, voice: '', rate: 0.85, limit: 0, fontSize: 21, pet: { name: '', kind: 'puppy', pron: 'he' } };
-let S = Object.assign({}, DEFAULTS, LS.get('settings', {})); if (!S.pet) S.pet = Object.assign({}, DEFAULTS.pet);
+const DEFAULTS = { mode: 'little', children: [], useName: true, voice: '', rate: 0.85, fontSize: 21, reader: '' };
+let S = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+// Settings from V0.1 to V0.3 had one child: turn that into the first child.
+if (S.childName != null) {
+    if (S.childName.trim()) S.children = [{ id: newId('k'), name: S.childName.trim(), pron: S.childPron || 'she', pet: S.pet || { name: '', kind: 'puppy', pron: 'he' }, limit: S.limit || 0 }];
+    delete S.childName; delete S.childPron; delete S.pet; delete S.limit;
+}
 function saveSettings() { LS.set('settings', S); }
-let saved = LS.get('saved', []);           // [{id,title,emoji,paras,kind,time,mins}]
+let saved = LS.get('saved', []);           // [{id,title,emoji,paras,kind,child,time,voice?}]
 let recent = LS.get('recent', []);         // last stories told, for "don't tell again"
 let hidden = LS.get('hidden', { segs: [], classics: [] });
 let usedSegs = LS.get('used', []);         // recently used kit pieces, so stories vary
+let tonight = LS.get('tonight', {});       // childId -> id of a story a grown-up has got ready
+let activeId = null;                       // who's listening right now
+const child = () => S.children.find(c => c.id === activeId) || null;
+const childById = id => S.children.find(c => c.id === id) || null;
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
-function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200); }
+const cleanName = v => v.replace(/[^\p{L} '\-]/gu, '');
+function toast(msg) { const t = document.getElementById('toast'); if (!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2400); }
 
 // ---------------------------------------------------------------------
-// Stories per night. A "night" runs from midday to midday, so a story at
-// 7pm and one at 6am count as the same night.
+// Voice recordings live in the phone's own database (IndexedDB), one
+// short recording per paragraph. Key: storyId|paragraph (-1 = title).
+// ---------------------------------------------------------------------
+let _db = null;
+function db() {
+    if (_db) return Promise.resolve(_db);
+    return new Promise((res, rej) => { const r = indexedDB.open('storytime', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('audio');
+        r.onsuccess = () => { _db = r.result; res(_db); }; r.onerror = () => rej(r.error); });
+}
+async function audioPut(key, blob) { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('audio', 'readwrite'); t.objectStore('audio').put(blob, key); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+async function audioGet(key) { const d = await db(); return new Promise(res => { const r = d.transaction('audio').objectStore('audio').get(key); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); }
+async function audioDeleteStory(id) {
+    const d = await db(); return new Promise(res => { const t = d.transaction('audio', 'readwrite'), s = t.objectStore('audio');
+        s.openCursor(IDBKeyRange.bound(id + '|', id + '|￿')).onsuccess = e => { const c = e.target.result; if (c) { c.delete(); c.continue(); } };
+        t.oncomplete = res; t.onerror = res; });
+}
+async function audioCopyStory(fromId, toId) {
+    const d = await db(); const keys = await new Promise(res => { const out = []; const r = d.transaction('audio').objectStore('audio').openCursor(IDBKeyRange.bound(fromId + '|', fromId + '|￿'));
+        r.onsuccess = e => { const c = e.target.result; if (c) { out.push([c.key, c.value]); c.continue(); } else res(out); }; r.onerror = () => res(out); });
+    for (const [k, v] of keys) await audioPut(toId + '|' + k.split('|')[1], v);
+}
+
+// ---------------------------------------------------------------------
+// Stories per night, per child. A "night" runs from midday to midday,
+// so a story at 7pm and one at 6am count as the same night.
 // ---------------------------------------------------------------------
 function nightKey() { const d = new Date(Date.now() - 12 * 3600000); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function toldTonight() { const t = LS.get('told', {}); return t.night === nightKey() ? t.n : 0; }
-function countStory() { LS.set('told', { night: nightKey(), n: toldTonight() + 1 }); }
-function limitReached() { return S.limit > 0 && toldTonight() >= S.limit; }
+function toldTonight(id) { const t = LS.get('told', {}); return t.night === nightKey() ? ((t.counts || {})[id || activeId || 'x'] || 0) : 0; }
+function countStory() { const t = LS.get('told', {}); const k = activeId || 'x'; const counts = t.night === nightKey() ? (t.counts || {}) : {}; counts[k] = (counts[k] || 0) + 1; LS.set('told', { night: nightKey(), counts }); }
+function limitReached() { const c = child(); return !!(c && c.limit > 0 && toldTonight() >= c.limit); }
 
 // ---------------------------------------------------------------------
 // The story builder: picks pieces from the kit and joins them.
@@ -614,27 +694,30 @@ function pick(list, key) {
     return { id, text: list[+id.split('#')[1]] };
 }
 function pickN(list, key, count) {
-    // Several different pieces at once (each only once), skipping hidden ones where possible.
     let idx = list.map((t, i) => i).filter(i => !hidden.segs.includes(key + '#' + i));
     if (idx.length < count) idx = list.map((t, i) => i);
     return idx.sort(() => Math.random() - .5).slice(0, count);
 }
+const storyAboutChild = () => !!(S.useName && child());
 function friendList() {
-    // The child's own pet or toy (set by a grown-up) comes first, as its own Friend.
-    const kit = MODES[S.mode].kit, out = {};
-    if (S.pet && S.pet.name.trim() && kit.friends[S.pet.kind]) out.pet = Object.assign({}, kit.friends[S.pet.kind], { label: cap(S.pet.name.trim()), name: cap(S.pet.name.trim()), pron: S.pet.pron });
+    // A brother or sister comes first (when the story is about a child), then the child's own pet or toy, then the rest.
+    const kit = MODES[S.mode].kit, out = {}, c = child();
+    if (storyAboutChild()) S.children.filter(k => k.id !== c.id).forEach(k => {
+        out['sib:' + k.id] = Object.assign({}, kit.sibling, { sibling: true, label: k.name, name: k.name, pron: k.pron, kind: '' });
+    });
+    if (c && c.pet && c.pet.name.trim() && kit.friends[c.pet.kind]) out.pet = Object.assign({}, kit.friends[c.pet.kind], { label: cap(c.pet.name.trim()), name: cap(c.pet.name.trim()), pron: c.pet.pron, petKind: c.pet.kind });
     return Object.assign(out, kit.friends);
 }
 function naughtyList() { return Object.assign({ none: { label: 'Nobody', emoji: '😊' } }, MODES[S.mode].kit.naughty); }
 function buildStory(o) {
-    const kit = MODES[S.mode].kit, friends = friendList();
+    const kit = MODES[S.mode].kit, friends = friendList(), c = child();
     const heroK = o.hero || rnd(Object.keys(kit.heroes)), placeK = o.place || rnd(Object.keys(kit.places)),
           probK = o.problem || rnd(Object.keys(kit.problems)), len = o.length || 'medium',
           friendK = (o.friend && friends[o.friend]) ? o.friend : rnd(Object.keys(kit.friends)),
           naughtyK = o.naughty && kit.naughty[o.naughty] ? o.naughty : null;
     const H = kit.heroes[heroK], P = kit.places[placeK], Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? kit.naughty[naughtyK] : null;
-    const useChild = S.useName && S.childName.trim();
-    const name = useChild ? cap(S.childName.trim()) : H.name, pron = useChild ? S.childPron : H.pron;
+    const useChild = storyAboutChild();
+    const name = useChild ? cap(c.name.trim()) : H.name, pron = useChild ? c.pron : H.pron;
     const he = pron === 'he', fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     const spots = P.spots.slice().sort(() => Math.random() - .5);
     const tok = {
@@ -644,6 +727,7 @@ function buildStory(o) {
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
         high: P.high, groundIn: P.groundIn, home: H.home, bed: H.bed, bridge: P.bridge, inPlace: P.inPlace,
         friend: F.name, friendName: F.name, a_friend: F.kind, friendFull: F.full, friendHello: F.hello, friendBed: F.bed,
+        sib: fhe ? 'brother' : 'sister',
         fhe: fhe ? 'he' : 'she', fhim: fhe ? 'him' : 'her', fhis: fhe ? 'his' : 'her', FHe: fhe ? 'He' : 'She', FHis: fhe ? 'His' : 'Her',
         naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
         naughtyBye: N ? '{naughty} waved goodbye too, smiling a big, new, friendly smile.' : '',
@@ -660,7 +744,7 @@ function buildStory(o) {
     const n = LENGTHS[len].n;
     add(kit.openings, 'open');
     pickN(H.traits, 'trait.' + heroK, n === 3 ? 2 : 1).sort().forEach(i => put(H.traits[i], 'trait.' + heroK + '#' + i));
-    add(kit.friendIntros, 'fintro');
+    if (F.sibling) add(F.intros, 'sintro'); else add(kit.friendIntros, 'fintro');
     add(P.arrive, 'arrive.' + placeK);
     if (n >= 2) {
         pickN(P.wander, 'wander.' + placeK, n === 3 ? 3 : 2).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i));
@@ -669,12 +753,13 @@ function buildStory(o) {
     add(Q.start, 'start.' + probK);
     // Search beats tell a little story of their own, so they are used in order.
     const nSearch = n >= 2 ? Q.search.length : 1;
-    const skills = pickN(F.skill, 'skill.' + (friendK === 'pet' ? S.pet.kind : friendK), n === 3 ? 2 : 1);
+    const skillKey = 'skill.' + (F.sibling ? 'sibling' : (F.petKind || friendK));
+    const skills = pickN(F.skill, skillKey, n === 3 ? 2 : 1);
     put(Q.search[0], 'search.' + probK + '#0');
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); }
-    put(F.skill[skills[0]], 'skill#' + skills[0]);
+    put(F.skill[skills[0]], skillKey + '#' + skills[0]);
     for (let i = 1; i < nSearch; i++) put(Q.search[i], 'search.' + probK + '#' + i);
-    if (skills[1] != null) put(F.skill[skills[1]], 'skill#' + skills[1]);
+    if (skills[1] != null) put(F.skill[skills[1]], skillKey + '#' + skills[1]);
     add(Q.helper, 'helper.' + probK);
     add(Q.solve, 'solve.' + probK);
     if (n === 3) add(kit.celebrate, 'party');
@@ -682,7 +767,7 @@ function buildStory(o) {
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
     add(kit.endings, 'end');
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 60); LS.set('used', usedSegs);
-    return { id: 's' + Date.now(), kind: 'kit', title: fill(Q.title), emoji: H.emoji, paras: parts, segs,
+    return { id: newId('s'), kind: 'kit', title: fill(Q.title), emoji: H.emoji, paras: parts, segs, child: activeId,
              choice: { hero: heroK, place: placeK, problem: probK, length: len, friend: o.friend || null, naughty: o.naughty || null }, time: Date.now() };
 }
 function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; return Math.max(1, Math.round(w / (145 * S.rate) + paras.length * 0.03)); }
@@ -690,31 +775,43 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { hero: null, friend: null, place: null, naughty: 'none', problem: null, length: 'short' }, pinOk = false;
-function go(s) { stopReading(); nightOffQuiet(); screen = s; render(); window.scrollTo(0, 0); }
+let screen = 'home', cur = null, choice = { hero: null, friend: null, place: null, naughty: 'none', problem: null, length: 'short' }, pinOk = false, pinNext = null;
+function go(s) { stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
-    const f = { home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml }[screen] || homeHtml;
     document.getElementById('app').innerHTML = f();
     if (screen === 'story') applyFont();
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
+function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
+function whoHtml() {
+    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>Who's listening tonight?</p></div>
+      <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who" onclick="pickChild('${c.id}')">${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
+        <button class="tile who" onclick="pickChild(null)"><span class="kid" style="width:74px;height:74px;font-size:34px;background:#3b4490">✨</span><span>Someone else</span></button></div>
+      <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
+}
+function pickChild(id) { activeId = id; choice.friend = null; go('home'); }
+function tonightStory() { const id = activeId && tonight[activeId]; const s = id ? saved.find(x => x.id === id) : null; return s && !s.pending ? s : null; }
 function homeHtml() {
-    const m = MODES[S.mode], nm = S.childName.trim();
-    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${nm ? ', ' + esc(nm) : ''}</p>
-        <span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span></div>
+    const m = MODES[S.mode], c = child(), t = tonightStory();
+    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${c ? ', ' + esc(c.name) : ''}</p>
+        ${S.children.length > 1 || (S.children.length === 1 && !c) ? `<button class="chip" onclick="go('who')">${c ? badge(c, 22) + ' ' + esc(c.name) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
+      ${t ? `<button class="big tonight" onclick="openSaved('${t.id}', true)"><span class="e">🎙️</span><span><b>Tonight's story</b><span>${esc(t.title)}${t.voice ? ', read by ' + esc(t.voice.by) : ''}</span></span></button>` : ''}
       <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
-      <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${saved.length ? saved.length + ' saved' : 'Stories you keep'}</span></span></button>
+      <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
 }
 function openBuild() { if (limitReached()) return go('limit'); go('build'); }
 function tiles(group, obj, cls) {
-    return `<div class="grid ${cls}">${Object.keys(obj).map(k => `<button class="tile ${choice[group] === k ? 'on' : ''}" onclick="choose('${group}','${k}')"><span class="e">${obj[k].emoji}</span><span>${esc(obj[k].label)}</span></button>`).join('')}</div>`;
+    return `<div class="grid ${cls}">${Object.keys(obj).map(k => { const o = obj[k]; const sib = o.sibling ? childById(k.slice(4)) : null;
+        return `<button class="tile ${choice[group] === k ? 'on' : ''}" onclick="choose('${group}','${k}')">${sib ? `<span class="e">${badge(sib, 44)}</span>` : `<span class="e">${o.emoji}</span>`}<span>${esc(o.label)}</span></button>`; }).join('')}</div>`;
 }
 function choose(g, k) { choice[g] = choice[g] === k && g !== 'length' ? (g === 'naughty' ? 'none' : null) : k; render(); }
 function buildHtml() {
-    const kit = MODES[S.mode].kit, nm = S.childName.trim();
+    const kit = MODES[S.mode].kit, c = child();
+    if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Make a story</h1></div>
       <h2 class="lab">Who?</h2>${tiles('hero', kit.heroes, 'g4')}
       <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}
@@ -722,7 +819,7 @@ function buildHtml() {
       <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
       <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
-      ${nm ? `<button class="namepill ${S.useName ? 'on' : ''}" onclick="S.useName=!S.useName;saveSettings();render()"><span class="box">${S.useName ? '✓' : ''}</span><span>A story about <b>${esc(nm)}</b></span></button>` : ''}
+      ${c ? `<button class="namepill ${S.useName ? 'on' : ''}" onclick="S.useName=!S.useName;saveSettings();render()"><span class="box">${S.useName ? '✓' : ''}</span><span>A story about <b>${esc(c.name)}</b></span></button>` : ''}
       <button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
@@ -744,19 +841,29 @@ function remember(st) {
 }
 function storyHtml() {
     if (!cur) return homeHtml();
-    const isSaved = saved.some(s => s.id === cur.id);
+    const isSaved = saved.some(s => s.id === cur.id), v = cur.voice;
+    if (cur.reviewing) return `<div class="top"><button class="back" onclick="cur=null;pinOk=true;go('grown')" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">Check before the children hear it</h1></div>
+      <div class="review">📩 Sent${cur.forName ? ' for ' + esc(cur.forName) : ''}${v ? ', read by <b>' + esc(v.by) + '</b>' : ''}. Only approve stories from people you know. Play it all the way through: the children will hear exactly this.</div>
+      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+        ${cur.paras.map((p, i) => `<p id="p${i}">${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
+      <div class="bar"><div class="in">
+        <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
+        <button onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.5'}"><span class="e">✅</span>Approve</button>
+        <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button>
+      </div></div>`;
     return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
-        <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
-      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+        <div class="sz"><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
+      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
         <div class="end">✨ The End ✨</div></div>
       <div class="bar"><div class="in">
-        <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()"><span class="e">${reading ? '⏹' : '🔊'}</span>${reading ? 'Stop' : 'Read to me'}</button>
+        <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
         <button onclick="toggleSave()"><span class="e">${isSaved ? '❤️' : '🤍'}</span>${isSaved ? 'Saved' : 'Save'}</button>
-        <button onclick="newStory()"><span class="e">✨</span>${cur.kind === 'classic' ? 'Tales' : 'New story'}</button>
+        ${cur.fromSaved && isSaved ? `<button onclick="sendStory('${cur.id}')"><span class="e">📤</span>Send</button>` : `<button onclick="newStory()"><span class="e">✨</span>${cur.kind === 'classic' ? 'Tales' : 'New story'}</button>`}
       </div></div>`;
 }
-function leaveStory() { go(cur && cur.kind === 'classic' ? 'classics' : cur && cur.fromSaved ? 'saved' : 'build'); }
+function readBtnInner() { return reading ? '<span class="e">⏹</span>Stop' : (cur && cur.voice ? `<span class="e">▶️</span>${esc(cur.voice.by)}` : '<span class="e">🔊</span>Read to me'); }
+function leaveStory() { go(cur && cur.fromSaved ? (cur.fromTonight ? 'home' : 'saved') : cur && cur.kind === 'classic' ? 'classics' : 'build'); }
 function newStory() {
     if (cur.kind === 'classic') return go('classics');
     if (limitReached()) return go('limit');
@@ -764,11 +871,17 @@ function newStory() {
 }
 function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
 function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); }
+function keepStory(st, extra) {
+    const s = Object.assign({ id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : activeId, time: Date.now() }, extra || {});
+    saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
+}
 function toggleSave() {
     const i = saved.findIndex(s => s.id === cur.id);
-    if (i >= 0) { saved.splice(i, 1); toast('Removed from My Stories'); }
-    else { saved.unshift({ id: cur.id, title: cur.title, emoji: cur.emoji, paras: cur.paras, kind: cur.kind, from: cur.from || '', cid: cur.cid || null, time: Date.now() }); toast('Saved in My Stories ❤️'); }
-    LS.set('saved', saved); render();
+    if (i >= 0) {
+        if (saved[i].voice) return askRemoveSaved(cur.id);
+        saved.splice(i, 1); LS.set('saved', saved); toast('Removed from My Stories');
+    } else { keepStory(cur); toast('Saved in My Stories ❤️'); }
+    render();
 }
 function classicsHtml() {
     const list = MODES[S.mode].classics.filter(c => !hidden.classics.includes(c.id));
@@ -779,91 +892,114 @@ function classicsHtml() {
 function openClassic(id) {
     if (limitReached()) return go('limit');
     const c = MODES[S.mode].classics.find(x => x.id === id); if (!c) return;
-    cur = { id: 'c-' + c.id, cid: c.id, kind: 'classic', title: c.title, emoji: c.emoji, from: c.from, paras: c.paras.slice() };
+    cur = { id: newId('c'), cid: c.id, kind: 'classic', title: c.title, emoji: c.emoji, from: c.from, paras: c.paras.slice(), child: activeId };
     countStory(); remember(cur); go('story');
 }
+const myStories = () => saved.filter(s => !s.pending && (!s.child || !activeId || s.child === activeId));
+const pendingStories = () => saved.filter(s => s.pending);
 function savedHtml() {
-    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>My Stories</h1></div>
-      ${saved.length ? saved.map(s => `<div class="row"><button style="display:flex;align-items:center;gap:14px;flex:1;text-align:left" onclick="openSaved('${s.id}')"><span class="e">${s.emoji}</span><span><b>${esc(s.title)}</b><span>${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} · about ${storyMins(s.paras)} min</span></span></button>
+    const list = myStories(), c = child();
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>${c ? esc(c.name) + "'s Stories" : 'My Stories'}</h1></div>
+      ${list.length ? list.map(s => `<div class="row"><button style="display:flex;align-items:center;gap:14px;flex:1;text-align:left;min-width:0" onclick="openSaved('${s.id}')"><span class="e">${s.voice ? '🎙️' : s.emoji}</span><span style="min-width:0"><b>${esc(s.title)}</b><span>${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${activeId && tonight[activeId] === s.id ? ' · tonight' : ''}</span></span></button>
           <button class="x" onclick="askRemoveSaved('${s.id}')" aria-label="Remove">✕</button></div>`).join('')
-        : `<div class="empty"><span class="e">❤️</span>No saved stories yet.<br>Tap the heart on a story you love, and it will be kept here to read again.</div>`}`;
+        : `<div class="empty"><span class="e">❤️</span>No saved stories yet.<br>Tap the heart on a story you love, and it will be kept here to read again.</div>`}
+      <button class="alt" style="margin-top:18px" onclick="openSent()">📩 Open a story someone sent</button>
+      <p style="text-align:center;color:var(--soft);font-size:15px">For grown-ups. A grown-up listens to a sent story before the children can hear it.</p>`;
 }
-function openSaved(id) {
+function openSaved(id, fromTonight) {
     if (limitReached()) return go('limit');
     const s = saved.find(x => x.id === id); if (!s) return;
-    cur = Object.assign({}, s, { fromSaved: true }); countStory(); go('story');
+    cur = Object.assign({}, s, { fromSaved: true, fromTonight: !!fromTonight }); countStory(); go('story');
+    if (fromTonight) setTimeout(() => readFrom(0), 300);   // the tap on "Tonight's story" starts it straight away
 }
 function askRemoveSaved(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
-    sheet('Remove this story?', `"${esc(s.title)}" will be taken out of My Stories.`, 'Remove', () => { saved = saved.filter(x => x.id !== id); LS.set('saved', saved); render(); }, true);
+    if (s.voice && Date.now() >= pinFreshUntil) { const back = screen; requirePin(() => { go(back === 'story' ? 'saved' : back); askRemoveSaved(id); }, "Type your PIN to remove " + s.voice.by + "'s recording."); return; }
+    sheet('Remove this story?', `"${esc(s.title)}" will be taken out of My Stories${s.voice ? ', with ' + esc(s.voice.by) + "'s recording" : ''}.`, 'Remove', () => {
+        saved = saved.filter(x => x.id !== id); LS.set('saved', saved); audioDeleteStory(id);
+        Object.keys(tonight).forEach(k => { if (tonight[k] === id) delete tonight[k]; }); LS.set('tonight', tonight);
+        if (screen === 'story') go('saved'); else render();
+    }, true);
 }
 function limitHtml() {
-    const nm = S.childName.trim();
+    const c = child();
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1></h1></div>
       <div class="empty" style="padding-top:60px"><span class="e" style="font-size:80px">🌙</span>
       <h2 style="color:var(--gold);font-size:28px;margin:10px 0">That's all the stories for tonight</h2>
-      <p style="font-size:20px">Time to close your eyes and dream your own story.<br>Sleep tight${nm ? ', ' + esc(nm) : ''}!</p></div>
+      <p style="font-size:20px">Time to close your eyes and dream your own story.<br>Sleep tight${c ? ', ' + esc(c.name) : ''}!</p></div>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
 }
 
 // ---------------------------------------------------------------------
-// Read aloud, with the phone's own voice. Sentence by sentence (long
-// sentences can make some phones stop), highlighting each paragraph.
+// Reading aloud. A grown-up's recording is used wherever there is one;
+// anything not recorded is read by the phone's own voice.
 // ---------------------------------------------------------------------
-let reading = false, readGen = 0, wakeLock = null, nightTimer = null;
+let reading = false, readGen = 0, wakeLock = null, nightTimer = null, player = null;
 function voices() { try { return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) { return []; } }
 function pickVoice() {
     const vs = voices(); if (!vs.length) return null;
     return vs.find(v => v.voiceURI === S.voice) || vs.find(v => /en[-_]GB/i.test(v.lang) && /female|libby|sonia|serena|kate|martha/i.test(v.name)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs[0];
 }
-function toggleRead() { reading ? stopReading(true) : readFrom(0); }
+function speak(text, g, done) {
+    if (!('speechSynthesis' in window)) { done(); return; }
+    const sentences = text.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [text]; let k = 0;
+    const next = () => {
+        if (g !== readGen) return;
+        if (k >= sentences.length) { done(); return; }
+        const u = new SpeechSynthesisUtterance(sentences[k++].trim());
+        const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+        u.rate = S.rate; u.pitch = 1;
+        u.onend = () => setTimeout(next, 120); u.onerror = () => setTimeout(next, 120);
+        speechSynthesis.speak(u);
+    };
+    next();
+}
+async function playPart(key, g, fallbackText, done) {
+    const blob = cur && cur.voice ? await audioGet(key) : null;
+    if (g !== readGen) return;
+    if (!blob) { speak(fallbackText, g, done); return; }
+    const url = URL.createObjectURL(blob); player = new Audio(url);
+    const fin = () => { URL.revokeObjectURL(url); if (g === readGen) done(); };
+    player.onended = fin; player.onerror = () => { URL.revokeObjectURL(url); if (g === readGen) speak(fallbackText, g, done); };
+    player.play().catch(() => { if (g === readGen) speak(fallbackText, g, done); });
+}
+function toggleRead() { reading ? stopReading() : readFrom(0); }
 function readFrom(i) {
-    if (!cur || !('speechSynthesis' in window)) { toast('This phone has no reading voice'); return; }
+    if (!cur) return;
+    if (cur.reviewing) { if (i !== 0) return; cur.playedFromStart = true; }
+    if (!('speechSynthesis' in window) && !cur.voice) { toast('This phone has no reading voice'); return; }
     stopReading(); reading = true; const g = ++readGen; wake(true); nightOffQuiet();
-    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.add('playing'); btn.innerHTML = '<span class="e">⏹</span>Stop'; }
+    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.add('playing'); btn.innerHTML = readBtnInner(); }
     const sayPara = n => {
         if (g !== readGen) return;
         document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
         if (n >= cur.paras.length) { finished(g); return; }
         const el = document.getElementById('p' + n);
         if (el) { el.classList.add('now'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        const sentences = cur.paras[n].match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [cur.paras[n]];
-        let k = 0;
-        const next = () => {
-            if (g !== readGen) return;
-            if (k >= sentences.length) { setTimeout(() => sayPara(n + 1), 700); return; }
-            const u = new SpeechSynthesisUtterance(sentences[k++].trim());
-            const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
-            u.rate = S.rate; u.pitch = 1;
-            u.onend = () => setTimeout(next, 120); u.onerror = () => setTimeout(next, 120);
-            speechSynthesis.speak(u);
-        };
-        next();
+        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), 700));
     };
     try { speechSynthesis.cancel(); } catch (e) {}
     // Like a proper storyteller, the title is read first.
-    if (i === 0) {
-        const u = new SpeechSynthesisUtterance(cur.title + '.'); const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
-        u.rate = S.rate; u.onend = () => setTimeout(() => sayPara(0), 900); u.onerror = () => sayPara(0);
-        setTimeout(() => { if (g === readGen) speechSynthesis.speak(u); }, 150);
-    } else setTimeout(() => sayPara(i), 150);
+    if (i === 0) setTimeout(() => playPart(cur.id + '|-1', g, cur.title + '.', () => setTimeout(() => sayPara(0), 900)), 150);
+    else setTimeout(() => sayPara(i), 150);
 }
-function stopReading(redraw) {
-    readGen++; reading = false; try { speechSynthesis.cancel(); } catch (e) {} wake(false);
+function stopReading() {
+    readGen++; reading = false; try { speechSynthesis.cancel(); } catch (e) {} if (player) { try { player.pause(); } catch (e) {} player = null; } wake(false);
     document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
-    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.remove('playing'); btn.innerHTML = '<span class="e">🔊</span>Read to me'; }
+    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.remove('playing'); btn.innerHTML = readBtnInner(); }
 }
 function finished(g) {
     if (g !== readGen) return;
     stopReading();
+    if (cur && cur.reviewing) { if (cur.playedFromStart) { cur.heardToEnd = true; render(); toast('Heard it all. You can approve it now.'); } return; }
     const end = document.querySelector('.story .end'); if (end) end.scrollIntoView({ behavior: 'smooth', block: 'center' });
     // The story is over: the screen fades gently to black, so the room goes dark.
     nightTimer = setTimeout(nightOn, 6000);
 }
 function nightOn() {
     if (screen !== 'story' || reading) return;
-    const n = document.getElementById('night'), nm = (cur && cur.kind === 'kit' && S.useName && S.childName.trim()) || S.childName.trim();
-    document.getElementById('night-msg').textContent = 'Sleep tight' + (nm ? ', ' + nm : '');
+    const n = document.getElementById('night'), c = child();
+    document.getElementById('night-msg').textContent = 'Sleep tight' + (c ? ', ' + c.name : '');
     n.classList.add('show'); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = 1; }));
 }
 function nightOff() { const n = document.getElementById('night'); n.style.transition = 'opacity .4s'; n.style.opacity = 0; setTimeout(() => { n.classList.remove('show'); n.style.transition = ''; }, 400); }
@@ -874,19 +1010,216 @@ async function wake(on) {
         if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
     } catch (e) { wakeLock = null; }
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden && reading) stopReading(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && reading) stopReading(); if (document.hidden && rec && rec.on) recStop(); });
+
+// ---------------------------------------------------------------------
+// Recording a grown-up reading the story, one paragraph at a time.
+// Saved as plain WAV (16,000 samples a second), which every phone can
+// play, so a story recorded on an Android phone plays on an iPhone too.
+// ---------------------------------------------------------------------
+let rec = null;   // { story, i, on, have:{}, stream, ctx, node, chunks }
+function startRecord() {
+    if (!cur) return;
+    requirePin(() => { screen = 'story'; startRecordNow(); }, 'Type your PIN to record your voice.');
+}
+function startRecordNow() {
+    if (!cur) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast("This phone can't record here"); return; }
+    stopReading();
+    // Recording a story keeps it, so it needs its own copy with its own id.
+    const isSaved = saved.find(s => s.id === cur.id);
+    rec = { story: Object.assign({}, cur), i: -1, on: false, have: {}, by: S.reader || '', wasSaved: !!isSaved };
+    if (isSaved && isSaved.voice) { (isSaved.voice.parts || []).forEach(k => { rec.have[k] = true; }); rec.by = isSaved.voice.by; }
+    screen = 'record'; render(); window.scrollTo(0, 0);
+}
+function recText(i) { return i === -1 ? rec.story.title : rec.story.paras[i]; }
+function recordHtml() {
+    if (!rec) return homeHtml();
+    const n = rec.story.paras.length, i = rec.i, done = Object.keys(rec.have).length;
+    return `<div class="top"><button class="back" onclick="recExit()" aria-label="Back">←</button><h1 style="font-size:20px">Record your voice</h1></div>
+      ${i === -1 && !done ? `<div class="card"><h3>Your name, as the children know you</h3><p>For example Grandad, Nanna or Mummy. It shows on the story.</p>
+        <input class="inp" maxlength="20" placeholder="Grandad" value="${esc(rec.by)}" oninput="rec.by=cleanName(this.value)"></div>` : ''}
+      <div class="recprog">${[-1, ...rec.story.paras.map((p, k) => k)].map(k => `<i class="${rec.have[k] ? 'f' : ''} ${k === i ? 'c' : ''}" onclick="recGoto(${k})"></i>`).join('')}</div>
+      <div class="rectext"><div class="recstep">${i === -1 ? 'First, read the title' : 'Part ' + (i + 1) + ' of ' + n}</div>${esc(recText(i))}</div>
+      <div class="recbtns">
+        <button class="recbig ${rec.on ? 'on' : ''}" onclick="${rec.on ? 'recStop()' : 'recStart()'}"><span>${rec.on ? '■' : '●'}</span>${rec.on ? 'Stop' : rec.have[i] ? 'Read again' : 'Record'}</button>
+      </div>
+      <div class="recrow">
+        <button class="btn" ${i === -1 ? 'disabled' : ''} onclick="recGoto(${i - 1})">← Back</button>
+        <button class="btn" ${rec.have[i] && !rec.on ? '' : 'disabled'} onclick="recListen()">▶ Listen</button>
+        <button class="btn" ${i >= n - 1 || rec.on ? 'disabled' : ''} onclick="recGoto(${i + 1})">Next →</button>
+      </div>
+      <button class="go" ${done && !rec.on ? '' : 'disabled style="opacity:.5"'} onclick="recFinish()">✓ Finished: keep this story</button>
+      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:12px">Tap Record, read the words, then tap Stop. It moves on by itself. Any part you skip is read by the phone's voice.</p>`;
+}
+async function recStart() {
+    if (rec.i === -1 && !rec.by.trim()) { toast('Please add your name first'); return; }
+    try {
+        if (!rec.stream) {
+            rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+            try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        rec.ctx = new AC(); const src = rec.ctx.createMediaStreamSource(rec.stream);
+        rec.node = rec.ctx.createScriptProcessor(4096, 1, 1); rec.chunks = [];
+        rec.node.onaudioprocess = e => { if (rec && rec.on) rec.chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+        src.connect(rec.node); rec.node.connect(rec.ctx.destination);
+        rec.on = true; render();
+    } catch (e) { toast('The microphone is not allowed. Check the phone settings.'); }
+}
+async function recStop() {
+    if (!rec || !rec.on) return;
+    rec.on = false; const rate = rec.ctx.sampleRate, chunks = rec.chunks, i = rec.i;
+    try { rec.node.disconnect(); rec.ctx.close(); } catch (e) {}
+    const blob = toWav(chunks, rate, 16000);
+    if (blob.size > 2000) { await audioPut(rec.story.id + '|' + i, blob); rec.have[i] = true; }
+    if (screen !== 'record') return;
+    if (i < rec.story.paras.length - 1) rec.i = i + 1;
+    render();
+}
+function toWav(chunks, inRate, outRate) {
+    let len = chunks.reduce((a, c) => a + c.length, 0); const all = new Float32Array(len); let o = 0; chunks.forEach(c => { all.set(c, o); o += c.length; });
+    // Trim the silence at each end (the tap on Record and Stop), keeping a little breath.
+    let s = 0, e = all.length - 1; const th = 0.015;
+    while (s < e && Math.abs(all[s]) < th) s++; while (e > s && Math.abs(all[e]) < th) e--;
+    s = Math.max(0, s - Math.round(inRate * .25)); e = Math.min(all.length - 1, e + Math.round(inRate * .4));
+    const ratio = inRate / outRate, n = Math.max(0, Math.floor((e - s) / ratio)), pcm = new Int16Array(n);
+    for (let k = 0; k < n; k++) { const a = s + k * ratio, i0 = Math.floor(a), f = a - i0, v = all[i0] * (1 - f) + (all[i0 + 1] || 0) * f; pcm[k] = Math.max(-1, Math.min(1, v)) * 0x7fff; }
+    const buf = new ArrayBuffer(44 + pcm.length * 2), d = new DataView(buf), w = (p, t) => { for (let k = 0; k < t.length; k++) d.setUint8(p + k, t.charCodeAt(k)); };
+    w(0, 'RIFF'); d.setUint32(4, 36 + pcm.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, outRate, true); d.setUint32(28, outRate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
+    return new Blob([buf], { type: 'audio/wav' });
+}
+function recGoto(k) { if (!rec || rec.on) return; if (k < -1 || k >= rec.story.paras.length) return; rec.i = k; render(); }
+async function recListen() {
+    const b = await audioGet(rec.story.id + '|' + rec.i); if (!b) return;
+    const u = URL.createObjectURL(b), a = new Audio(u); a.onended = () => URL.revokeObjectURL(u); a.play().catch(() => {});
+}
+function recClose() { if (rec) { try { if (rec.on) { rec.on = false; rec.ctx.close(); } } catch (e) {} if (rec.stream) rec.stream.getTracks().forEach(t => t.stop()); } }
+function recExit() {
+    if (!rec) return go('home');
+    if (Object.keys(rec.have).length && !rec.kept) {
+        sheet('Leave without keeping?', 'What you have recorded so far will be lost.', 'Leave', () => { if (!rec.wasSaved) audioDeleteStory(rec.story.id); recClose(); rec = null; go('story'); }, true);
+    } else { recClose(); rec = null; go('story'); }
+}
+function recFinish() {
+    if (!rec) return;
+    const by = cap((rec.by || 'Grown-up').trim()); S.reader = by; saveSettings();
+    const parts = Object.keys(rec.have).map(Number).sort((a, b) => a - b);
+    const s = keepStory(rec.story, { voice: { by, parts }, child: rec.story.child !== undefined ? rec.story.child : activeId });
+    rec.kept = true; recClose(); const story = s; rec = null;
+    cur = Object.assign({}, story, { fromSaved: true });
+    const forKid = childById(story.child);
+    const ask = () => sheet('Send it to another phone?', `If ${forKid ? esc(forKid.name) + ' listens' : 'the children listen'} on someone else's phone, send this story with your voice to them by WhatsApp or email.`, '📤 Send it', () => sendStory(story.id));
+    if (forKid) { tonight[forKid.id] = story.id; LS.set('tonight', tonight); }
+    screen = 'story'; render();
+    toast(forKid ? `Ready for ${forKid.name} tonight 🌙` : 'Kept in My Stories ❤️');
+    setTimeout(ask, 900);
+}
+
+// ---------------------------------------------------------------------
+// Sending a story (with its recording) to another phone, and opening one.
+// The file is ordinary JSON: the words, plus the recordings as text.
+// ---------------------------------------------------------------------
+const blobToB64 = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(b); });
+const b64ToBlob = (b64, type) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type }); };
+async function sendStory(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    toast('Getting the story ready...');
+    const audio = {};
+    if (s.voice) for (const k of s.voice.parts) { const b = await audioGet(id + '|' + k); if (b) audio[k] = { type: b.type || 'audio/wav', data: await blobToB64(b) }; }
+    const kid = childById(s.child);
+    const pack = { app: 'StoryTime', format: 1, sent: Date.now(), forChild: kid ? kid.name : '',
+        story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
+    const nice = (kid && !s.title.includes(kid.name) ? kid.name + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
+    const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
+    try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: s.title, text: `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in StoryTime: My Stories, then "Open a story someone sent".` });
+            return;
+        }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    // No sharing on this phone: save the file instead, to send by hand.
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast('Saved to Downloads, ready to send');
+}
+function openSent() { requirePin(() => { pinOk = true; editKid = null; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('sent-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 50); }, 'Type your PIN to open a story someone sent.'); }
+async function importStory(input) {
+    const f = input.files && input.files[0]; input.value = ''; if (!f) return;
+    let pack; try { pack = JSON.parse(await f.text()); } catch (e) { pack = null; }
+    if (!pack || pack.app !== 'StoryTime' || !pack.story || !Array.isArray(pack.story.paras)) { toast("That isn't a StoryTime story"); return; }
+    const st = pack.story, id = newId('r');
+    // Which child is it for? Match the name it was sent for, otherwise whoever is listening now.
+    const kid = S.children.find(c => pack.forChild && c.name.trim().toLowerCase() === pack.forChild.trim().toLowerCase()) || child();
+    const clean = t => String(t || '').slice(0, 4000);
+    let parts = [];
+    if (pack.voice && pack.voice.audio) for (const k of Object.keys(pack.voice.audio)) {
+        const a = pack.voice.audio[k]; if (!a || !/^audio\//.test(a.type || '')) continue;
+        try { await audioPut(id + '|' + (+k), b64ToBlob(a.data, a.type)); parts.push(+k); } catch (e) {}
+    }
+    const s = keepStory({ id, title: clean(st.title).slice(0, 120), emoji: [...String(st.emoji || '📖')].slice(0, 2).join(''), paras: st.paras.slice(0, 60).map(clean), kind: st.kind === 'classic' ? 'classic' : 'kit', from: clean(st.from).slice(0, 60), child: kid ? kid.id : null },
+        parts.length ? { voice: { by: clean(pack.voice.by).slice(0, 20) || 'Someone special', parts: parts.sort((a, b) => a - b) } } : null);
+    // Nothing a child can hear until a grown-up has listened to it and approved it.
+    s.pending = true; s.forName = clean(pack.forChild).slice(0, 20); LS.set('saved', saved);
+    render();
+    toast('Now listen to it, then approve it');
+    setTimeout(() => reviewStory(s.id), 400);
+}
+
+function reviewStory(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    cur = Object.assign({}, s, { fromSaved: true, reviewing: true, heardToEnd: false }); screen = 'story'; render(); window.scrollTo(0, 0);
+}
+function approveStory(kidId) {
+    const s = saved.find(x => x.id === cur.id); if (!s) return;
+    s.pending = false; s.child = kidId || null; s.time = Date.now(); LS.set('saved', saved);
+    if (kidId) { tonight[kidId] = s.id; LS.set('tonight', tonight); activeId = kidId; }
+    const k = childById(kidId); cur = null; pinOk = false; go('home');
+    toast(k ? `Ready for ${k.name} tonight 🌙` : 'Added to My Stories ❤️');
+}
+function approveAsk() {
+    if (!cur.heardToEnd) { toast('Please listen all the way to the end first'); return; }
+    const kids = S.children;
+    if (kids.length <= 1) { approveStory(kids[0] ? kids[0].id : null); return; }
+    const guess = kids.find(c => cur.forName && c.name.toLowerCase() === cur.forName.toLowerCase());
+    document.getElementById('sheet-in').innerHTML = `<h3>Who is it for?</h3><p>It becomes their story for tonight.</p>
+      <div class="grid g2">${kids.map(c => `<button class="tile who ${guess && guess.id === c.id ? 'on' : ''}" style="min-height:110px" onclick="sheetClose();approveStory('${c.id}')">${badge(c, 52)}<span>${esc(c.name)}</span></button>`).join('')}</div>
+      <div class="acts" style="margin-top:12px"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function rejectStory() {
+    const id = cur.id;
+    sheet('Delete this story?', 'It will be removed from this phone, with its recording.', 'Delete', () => {
+        saved = saved.filter(x => x.id !== id); LS.set('saved', saved); audioDeleteStory(id); cur = null; pinOk = true; go('grown');
+    }, true);
+}
 
 // ---------------------------------------------------------------------
 // Grown-ups (PIN protected)
 // ---------------------------------------------------------------------
-let pinEntry = '', pinStage = 'enter', pinFirst = '', pinMsg = '';
+let pinEntry = '', pinStage = 'enter', pinFirst = '', pinMsg = '', editKid = null, pinFreshUntil = 0, pinThen = null, pinBack = 'home';
+/** Grown-up jobs (recording, opening sent stories, removing a recording) need the PIN first. */
+function requirePin(then, why) {
+    if (Date.now() < pinFreshUntil) { then(); return; }
+    pinThen = then; pinBack = screen; pinWhy = why || ''; pinEntry = ''; pinMsg = '';
+    pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = false; stopReading(); screen = 'grown'; render(); window.scrollTo(0, 0);
+}
+let pinWhy = '';
+function pinPassed() {
+    pinFreshUntil = Date.now() + 5 * 60000;
+    if (pinThen) { const f = pinThen; pinThen = null; pinOk = false; f(); return true; }
+    return false;
+}
 const hashPin = p => { let h = 5381; for (const c of 'st-' + p) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return String(h); };
-function openGrown() { pinEntry = ''; pinMsg = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = false; go('grown'); }
+function openGrown() { pinEntry = ''; pinMsg = ''; pinThen = null; pinWhy = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = Date.now() < pinFreshUntil; editKid = null; go('grown'); }
+function pinCancel() { const back = pinThen ? pinBack : (S.children.length > 1 && !activeId ? 'who' : 'home'); pinThen = null; pinWhy = ''; go(back); }
 function grownHtml() { return pinOk ? settingsHtml() : pinHtml(); }
 function pinHtml() {
     const title = { enter: 'Grown-ups only', new: 'Choose a 4-number PIN', confirm: 'Type the PIN again' }[pinStage];
-    const sub = { enter: 'Type your PIN to change settings.', new: 'This keeps the settings safe from little fingers.', confirm: 'Just to be sure.' }[pinStage];
-    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1></h1></div>
+    const sub = pinWhy && pinStage === 'enter' ? pinWhy : { enter: 'Type your PIN to change settings.', new: 'This keeps the settings, recordings and sent stories safe from little fingers.', confirm: 'Just to be sure.' }[pinStage];
+    return `<div class="top"><button class="back" onclick="pinCancel()" aria-label="Back">←</button><h1></h1></div>
       <div class="pin"><div style="font-size:44px">🔒</div><h2 style="margin:6px 0;color:var(--gold)">${title}</h2><div style="color:var(--soft)">${sub}</div>
       <div class="dots">${[0, 1, 2, 3].map(i => `<i class="${i < pinEntry.length ? 'f' : ''}"></i>`).join('')}</div>
       <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button onclick="pinKey('${d}')">${d}</button>`).join('')}<button onclick="pinKey('del')" aria-label="Delete">⌫</button><button onclick="pinKey('0')">0</button><span></span></div>
@@ -899,9 +1232,9 @@ function pinKey(d) {
     pinEntry += d; pinMsg = ''; render();
     if (pinEntry.length < 4) return;
     setTimeout(() => {
-        if (pinStage === 'enter') { if (hashPin(pinEntry) === LS.get('pin', null)) { pinOk = true; } else { pinMsg = 'That PIN is not right. Try again.'; } }
+        if (pinStage === 'enter') { if (hashPin(pinEntry) === LS.get('pin', null)) { pinOk = true; pinEntry = ''; if (pinPassed()) return; } else { pinMsg = 'That PIN is not right. Try again.'; } }
         else if (pinStage === 'new') { pinFirst = pinEntry; pinStage = 'confirm'; }
-        else if (pinStage === 'confirm') { if (pinEntry === pinFirst) { LS.set('pin', hashPin(pinEntry)); pinOk = true; toast('PIN set'); } else { pinMsg = "Those didn't match. Choose a PIN again."; pinStage = 'new'; } }
+        else if (pinStage === 'confirm') { if (pinEntry === pinFirst) { LS.set('pin', hashPin(pinEntry)); pinOk = true; toast('PIN set'); pinEntry = ''; if (pinPassed()) return; } else { pinMsg = "Those didn't match. Choose a PIN again."; pinStage = 'new'; } }
         pinEntry = ''; render();
     }, 200);
 }
@@ -914,40 +1247,70 @@ function forgotPin() {
     document.getElementById('sumok').onclick = () => { if (+document.getElementById('sum').value === a * b) { sheetClose(); pinStage = 'new'; pinEntry = ''; pinMsg = ''; render(); } else toast('Not quite. Try again.'); };
 }
 function seg(items, val, fn) { return `<div class="seg">${items.map(([v, l, dis]) => `<button class="${String(v) === String(val) ? 'on' : ''}" ${dis ? 'disabled' : ''} onclick="${fn}(${JSON.stringify(v).replace(/"/g, "'")})">${l}</button>`).join('')}</div>`; }
+function kidCardHtml(c) {
+    const kit = MODES[S.mode].kit, t = toldTonight(c.id);
+    if (editKid !== c.id) return `<div class="mini">${badge(c, 40)}<span class="t"><b>${esc(c.name)}</b><br><span style="color:var(--soft)">${c.pron === 'he' ? 'he / him' : 'she / her'}${c.pet.name ? ' · ' + esc(c.pet.name) : ''}${c.limit ? ' · ' + c.limit + ' a night' : ''}</span></span><button class="btn" onclick="editKid='${c.id}';render()">Change</button></div>`;
+    return `<div class="kidedit">
+      <p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
+      <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
+      <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
+      <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
+      <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}
+      <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
+      <div style="margin-top:12px">${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}<button class="btn" onclick="editKid=null;render()">Done</button><button class="btn red" onclick="kidRemove('${c.id}')">Remove</button></div></div>`;
+}
+function kidSet(id, k, v) { const c = childById(id); if (c) { c[k] = v; saveSettings(); } }
+function kidPet(id, k, v) { const c = childById(id); if (c) { c.pet[k] = v; saveSettings(); } }
+function kidPron(id, v) { kidSet(id, 'pron', v); render(); }
+function kidPetKind(id, v) { kidPet(id, 'kind', v); render(); }
+function kidPetPron(id, v) { kidPet(id, 'pron', v); render(); }
+function kidLimit(id, v) { kidSet(id, 'limit', v); render(); }
+function kidResetNight(id) { const t = LS.get('told', {}); if (t.counts) { delete t.counts[id]; LS.set('told', t); } render(); toast('Tonight starts again'); }
+function kidAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0 }; S.children.push(c); saveSettings(); editKid = c.id; render(); setTimeout(() => { const i = document.querySelector('.kidedit .inp'); if (i) i.focus(); }, 50); }
+function kidRemove(id) {
+    const c = childById(id); if (!c) return;
+    sheet(`Remove ${esc(c.name || 'this child')}?`, 'Their saved stories will stay in My Stories.', 'Remove', () => {
+        S.children = S.children.filter(k => k.id !== id); saveSettings(); delete tonight[id]; LS.set('tonight', tonight);
+        saved.forEach(s => { if (s.child === id) s.child = null; }); LS.set('saved', saved);
+        if (activeId === id) activeId = null; editKid = null; render();
+    }, true);
+}
 function settingsHtml() {
-    const vs = voices(), cv = pickVoice(), t = toldTonight();
-    return `<div class="top"><button class="back" onclick="pinOk=false;go('home')" aria-label="Back">←</button><h1>Grown-ups</h1></div>
+    const vs = voices(), cv = pickVoice();
+    S.children = S.children.filter(c => c.name.trim() || c.id === editKid);
+    return `<div class="top"><button class="back" onclick="leaveGrown()" aria-label="Back">←</button><h1>Grown-ups</h1></div>
+      <div class="card"><h3>The children</h3><p>Stories can be about them, and each has their own saved stories. Names stay on this phone.</p>
+        ${S.children.map(kidCardHtml).join('')}
+        <button class="btn" style="margin-top:10px" onclick="kidAdd()">+ Add a child</button></div>
+      <div class="card" id="sent-card"><h3>📩 Stories sent to you</h3><p>When someone sends a story with their voice, save the file, then tap below and choose it. Only open stories from people you know. You'll listen to it before the children can.</p>
+        ${pendingStories().map(s => `<div class="mini"><span>⏳</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}waiting for you to listen</span></span><button class="btn" onclick="reviewStory('${s.id}')">Listen</button></div>`).join('')}
+        <button class="btn" style="margin-top:8px" onclick="document.getElementById('openfile').click()">Open a story file</button>
+        <input type="file" id="openfile" accept=".json,application/json,.storytime" style="display:none" onchange="importStory(this)"></div>
+      <div class="card"><h3>Reading a story yourself</h3><p>Open any story and tap 🎙️ at the top to record yourself reading it, a part at a time (it asks for the PIN). It becomes "Tonight's story", and you can send it to another phone so they hear your voice at bedtime.</p></div>
       <div class="card"><h3>Who's listening?</h3><p>Each age group has its own stories and its own rules. Only Little Ones is ready so far.</p>
         ${seg(Object.keys(MODES).map(k => [k, MODES[k].emoji + ' ' + MODES[k].label + (MODES[k].on ? '' : ' · soon'), !MODES[k].on]), S.mode, 'setMode')}</div>
-      <div class="card"><h3>Your child's name</h3><p>Stories can be about your child. The name stays on this phone.</p>
-        <input class="inp" id="cname" maxlength="20" placeholder="For example, Lily" value="${esc(S.childName)}" oninput="S.childName=this.value.replace(/[^\\p{L} '\\-]/gu,'');saveSettings()">
-        <p style="margin-top:12px">In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], S.childPron, 'setPron')}</div>
-      <div class="card"><h3>A pet or favourite toy</h3><p>Add your child's real pet or toy, and it can be the Friend in stories.</p>
-        <input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(S.pet.name)}" oninput="S.pet.name=this.value.replace(/[^\p{L} '\-]/gu,'');saveSettings()">
-        <p style="margin-top:12px">It is a:</p>${seg(Object.keys(MODES[S.mode].kit.friends).map(k => [k, MODES[S.mode].kit.friends[k].emoji + ' ' + MODES[S.mode].kit.friends[k].label]), S.pet.kind, 'setPetKind')}
-        <p style="margin-top:12px">In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], S.pet.pron, 'setPetPron')}</div>
-      <div class="card"><h3>Reading voice</h3><p>The voice comes from this phone. Some sound warmer than others: try a few.</p>
+      <div class="card"><h3>Reading voice</h3><p>When there's no recording, the phone reads the story. Some voices sound warmer than others: try a few.</p>
         ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
         <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
         <button class="btn" style="margin-top:12px" onclick="tryVoice()">🔊 Try the voice</button></div>
-      <div class="card"><h3>Stories each night</h3><p>When the limit is reached, StoryTime says goodnight. Tonight so far: ${t}.</p>
-        ${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], S.limit, 'setLimit')}
-        ${t ? `<button class="btn" style="margin-top:12px" onclick="LS.set('told',{});render();toast('Tonight starts again')">Start tonight again</button>` : ''}</div>
-      <div class="card"><h3>Stories told lately</h3><p>If a story wasn't right for your child, tap "Don't tell again".</p>
+      <div class="card"><h3>Stories told lately</h3><p>If a story wasn't right, tap "Don't tell again".</p>
         ${recent.length ? recent.map(r => `<div class="mini"><span>${r.emoji}</span><span class="t">${esc(r.title)}</span><button class="btn" onclick="hideStory('${r.id}')">Don't tell again</button></div>`).join('') : '<p>None yet.</p>'}
         ${hidden.segs.length || hidden.classics.length ? `<button class="btn" style="margin-top:10px" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be told again')">Allow everything again</button>` : ''}</div>
-      <div class="card"><h3>Saved stories</h3><p>${saved.length} saved in My Stories.</p>
-        <button class="btn red" ${saved.length ? '' : 'disabled'} onclick="sheet('Delete all saved stories?','Every story in My Stories will be removed from this phone.','Delete all',()=>{saved=[];LS.set('saved',saved);render();},true)">Delete all saved stories</button></div>
+      <div class="card"><h3>Recorded stories</h3><p>Stories with a grown-up's voice. Delete any you don't want the children to hear.</p>
+        ${saved.filter(s => s.voice && !s.pending).map(s => `<div class="mini"><span>🎙️</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">Read by ${esc(s.voice.by)}${s.child && childById(s.child) ? ' · for ' + esc(childById(s.child).name) : ''}</span></span><button class="btn red" onclick="askRemoveSaved('${s.id}')">Delete</button></div>`).join('') || '<p>None yet.</p>'}</div>
+      <div class="card"><h3>Saved stories</h3><p>${saved.length} saved, ${saved.filter(s => s.voice).length} with a recorded voice.</p>
+        <button class="btn red" ${saved.length ? '' : 'disabled'} onclick="sheet('Delete all saved stories?','Every saved story and every recording will be removed from this phone.','Delete all',()=>{saved.forEach(s=>audioDeleteStory(s.id));saved=[];tonight={};LS.set('saved',saved);LS.set('tonight',tonight);render();},true)">Delete all saved stories</button></div>
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
-      <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone. There are no accounts, no adverts and no tracking, and nothing about your child is sent anywhere.</p></div>
+      <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
 }
+function leaveGrown() {
+    S.children = S.children.filter(c => c.name.trim()); saveSettings(); pinOk = false; editKid = null;
+    if (activeId && !child()) activeId = null;
+    go(S.children.length > 1 && !activeId ? 'who' : (S.children.length === 1 && !activeId ? (activeId = S.children[0].id, 'home') : 'home'));
+}
 function setMode(m) { if (MODES[m] && MODES[m].on) { S.mode = m; saveSettings(); render(); } }
-function setPetKind(k) { S.pet.kind = k; saveSettings(); render(); }
-function setPetPron(p) { S.pet.pron = p; saveSettings(); render(); }
-function setPron(p) { S.childPron = p; saveSettings(); render(); }
 function setRate(r) { S.rate = r; saveSettings(); render(); }
-function setLimit(n) { S.limit = n; saveSettings(); render(); }
 function tryVoice() {
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Once upon a time, there was a little dragon who loved bedtime stories.'); const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } u.rate = S.rate; speechSynthesis.speak(u); } catch (e) { toast('This phone has no reading voice'); }
 }
@@ -960,7 +1323,7 @@ function hideStory(id) {
     }, true);
 }
 function sheet(title, text, okLabel, fn, red) {
-    document.getElementById('sheet-in').innerHTML = `<h3>${esc(title)}</h3><p>${text}</p><div class="acts"><button onclick="sheetClose()">Cancel</button><button class="ok ${red ? 'red' : ''}" id="sheetok">${esc(okLabel)}</button></div>`;
+    document.getElementById('sheet-in').innerHTML = `<h3>${esc(title)}</h3><p>${text}</p><div class="acts"><button onclick="sheetClose()">${red ? 'Cancel' : 'Not now'}</button><button class="ok ${red ? 'red' : ''}" id="sheetok">${esc(okLabel)}</button></div>`;
     document.getElementById('sheet').classList.add('show');
     document.getElementById('sheetok').onclick = () => { sheetClose(); fn(); };
 }
@@ -971,8 +1334,11 @@ function sheetClose() { document.getElementById('sheet').classList.remove('show'
 // ---------------------------------------------------------------------
 (function sky() { const s = document.getElementById('sky'); let h = ''; for (let i = 0; i < 45; i++) h += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${(Math.random() * 4).toFixed(1)}s;${Math.random() < .2 ? 'width:4px;height:4px;' : ''}"></i>`; s.innerHTML = h; })();
 try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk) render(); }; } catch (e) {}
-window.addEventListener('popstate', () => { if (screen !== 'home') { go('home'); history.pushState(null, ''); } });
+window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
 history.pushState(null, '');
+saveSettings();
+if (S.children.length === 1) activeId = S.children[0].id;
+screen = S.children.length > 1 ? 'who' : 'home';
 render();
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
