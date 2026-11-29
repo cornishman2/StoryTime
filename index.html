@@ -189,6 +189,20 @@ h2.step span{display:inline-flex;align-items:center;justify-content:center;width
 .okay{color:#8ee0c1}.warn{color:#ffc46b}
 button.go:disabled{opacity:.45}
 .bar .player button.read{flex:1.4}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(18,16,50,.96);border-top:1px solid rgba(255,255,255,.08);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);backdrop-filter:blur(8px)}
+.tabs .in{max-width:560px;margin:0 auto;display:flex;gap:4px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:var(--soft);font-size:13px;font-weight:700}
+.tabs button .e{font-size:24px;line-height:1.1}
+.tabs button.on{background:rgba(255,210,122,.14);color:var(--gold)}
+body.withtabs #app{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.libhead{text-align:center;margin:8px 0 6px}.libhead h1{font-size:24px;color:var(--gold);margin:0 0 4px}
+.folders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.folder{display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:18px;background:var(--card);text-align:left;min-height:72px}
+.folder .e{font-size:30px}.folder b{display:block;font-size:16px;line-height:1.2}.folder span span{color:var(--soft);font-size:13px}
+.folder.add{background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.15)}
+.micbig{display:flex;align-items:center;gap:14px;width:100%;margin:4px 0 18px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#b9476a,#d9677a);color:#fff;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.3);font-family:system-ui,sans-serif}
+.micbig .e{font-size:38px}.micbig b{display:block;font-size:19px}.micbig span span{font-size:14px;opacity:.9}
+.bar button.mic{background:linear-gradient(180deg,#c9557a,#a83f62);color:#fff}
 </style>
 </head>
 <body>
@@ -1437,7 +1451,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.30';
+const APP_VERSION = '0.31';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1905,9 +1919,15 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
+const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown'];
+function tabsHtml() {
+    const t = (scr, icon, label, fn) => `<button class="${screen === scr || (scr === 'saved' && screen === 'home') ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
+    return `<nav class="tabs"><div class="in">${t('saved', '📚', 'My Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('classics', '📖', 'Classics', "go('classics')")}${t('grown', '🔒', 'Grown-ups', 'openGrown()')}</div></nav>`;
+}
 function render() {
-    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
-    document.getElementById('app').innerHTML = f();
+    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
+    const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen);
+    document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs);
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
     fillPics();
@@ -1959,7 +1979,7 @@ function welcomeHtml() {
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="wzKid('she')">Add (she)</button><button class="btn" style="flex:1;margin:0" onclick="wzKid('he')">Add (he)</button></div></div>
       ${next('Next', 'wzGo(4)')}<div style="text-align:center"><button class="small" onclick="wzGo(1)">← Back</button></div>${dots}`;
     return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
-      <div class="card wz"><p>Tap <b>Make a story</b> to choose who, where and what happens, or <b>Surprise story</b> to have everything picked for you.</p>
+      <div class="card wz"><p>Tap <b>✨ Make</b> at the bottom to make a story. Saved stories live in <b>📚 My Stories</b>, and you can <b>🎙️ record your own voice</b> reading any story.</p>
       <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
       ${next('Start', 'wzFinish()')}${dots}`;
 }
@@ -2073,7 +2093,7 @@ function buildHtml() {
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
     const trans = Object.assign({ none: { label: 'None', emoji: '🚫' } }, kit.transport);
     const conf = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.conflicts);
-    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Make a story</h1></div>
+    return `<div class="top"><h1>Make a story</h1></div>
       ${whoRowHtml()}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
       <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
@@ -2106,7 +2126,10 @@ function tellStory() {
     if (limitReached()) return go('limit');
     cur = buildStory(choice); countStory(); remember(cur); go('story');
 }
+let recentFull = LS.get('recentFull', []);
 function remember(st) {
+    const copy = { id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child, forKids: st.forKids, plan: st.plan, segs: st.segs, choice: st.choice, time: Date.now() };
+    recentFull = [copy].concat(recentFull.filter(r => r.id !== st.id)).slice(0, 5); LS.set('recentFull', recentFull);
     recent = [{ id: st.id, title: st.title, emoji: st.emoji, kind: st.kind, segs: st.segs || [], cid: st.cid || null, time: Date.now() }]
         .concat(recent.filter(r => r.id !== st.id)).slice(0, 10);
     LS.set('recent', recent);
@@ -2510,8 +2533,9 @@ function storyHtml() {
         <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button>
       </div>`}</div>`;
     return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
-        <div class="sz"><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
+        <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+        ${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? '' : `<button class="micbig" onclick="startRecord()"><span class="e">🎙️</span><span><b>${cur.voice ? 'Finish recording your voice' : 'Record your own voice'}</b><span>${cur.voice ? 'Some parts still need your voice' : 'Read this story aloud, a part at a time, so the children hear you'}</span></span></button>`}
         ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
         <div class="end">✨ The End ✨</div>
 </div>
@@ -2521,8 +2545,8 @@ function idleBar(isSaved) {
     return `<div class="in">
         <button onclick="openImprove()"><span class="e">✨</span>Improve</button>
         <button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
-        <button onclick="toggleSave()"><span class="e">${isSaved ? '❤️' : '🤍'}</span>${isSaved ? 'Saved' : 'Save'}</button>
-        ${cur.fromSaved && isSaved ? `<button onclick="sendStory('${cur.id}')"><span class="e">📤</span>Send</button>` : `<button onclick="newStory()"><span class="e">✨</span>${cur.kind === 'classic' ? 'Tales' : 'New story'}</button>`}
+        <button class="mic" onclick="startRecord()"><span class="e">🎙️</span>Record</button>
+        ${isSaved ? `<button onclick="sendStory('${cur.id}')"><span class="e">📤</span>Send</button>` : `<button onclick="toggleSave()"><span class="e">🤍</span>Save</button>`}
       </div>`;
 }
 /** While reading (or paused): standard player buttons. */
@@ -2543,7 +2567,7 @@ function updateBar() {
         <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button></div>` : idleBar(saved.some(s => s.id === cur.id));
 }
 function readBtnInner() { return (cur && cur.voice ? `<span class="e">▶️</span>${esc(cur.voice.by)}` : '<span class="e">🔊</span>Read to me'); }
-function leaveStory() { go(cur && cur.fromSaved ? (cur.fromTonight ? 'home' : 'saved') : cur && cur.kind === 'classic' ? 'classics' : 'build'); }
+function leaveStory() { go(cur && (cur.fromSaved || cur.fromLib) ? 'saved' : cur && cur.kind === 'classic' ? 'classics' : 'build'); }
 function newStory() {
     if (cur.kind === 'classic') return go('classics');
     if (limitReached()) return go('limit');
@@ -2556,6 +2580,14 @@ function keepStory(st, extra) {
     saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
 }
 function toggleSave() {
+    if (!saved.some(s => s.id === cur.id)) {   // save, then offer a folder
+        keepStory(cur, { plan: cur.plan, segs: cur.segs, choice: cur.choice }); cur.fromSaved = true; render();
+        if (folders.length) { document.getElementById('sheet-in').innerHTML = `<h3>❤️ Saved in My Stories</h3><p>Put it in a folder too?</p>
+            ${folders.map(f => `<button class="row" style="margin:6px 0" onclick="sheetClose();const sid=cur.id;requirePin(()=>{go('story');moveTo(sid,'${f.id}')},'Type your PIN to put it in the folder')"><span class="e">📁</span><span><b>${esc(f.name)}</b></span></button>`).join('')}
+            <div class="acts"><button onclick="sheetClose()">No thanks</button></div>`; document.getElementById('sheet').classList.add('show'); }
+        else toast('Saved in My Stories');
+        return;
+    }
     const i = saved.findIndex(s => s.id === cur.id);
     if (i >= 0) {
         if (saved[i].voice) return askRemoveSaved(cur.id);
@@ -2565,7 +2597,7 @@ function toggleSave() {
 }
 function classicsHtml() {
     const list = MODES[S.mode].classics.filter(c => !hidden.classics.includes(c.id));
-    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Classic Tales</h1></div>
+    return `<div class="top"><h1>Classic Tales</h1></div>
       ${list.map(c => `<button class="row" onclick="openClassic('${c.id}')"><span class="e">${c.emoji}</span><span><b>${esc(c.title)}</b><span>${esc(c.from)} · about ${storyMins(c.paras)} minutes</span></span></button>`).join('')}
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:16px">Old stories, gently retold for bedtime.</p>`;
 }
@@ -2577,20 +2609,81 @@ function openClassic(id) {
 }
 const myStories = () => saved.filter(s => !s.pending && (!s.child || !activeIds.length || activeIds.includes(s.child)));
 const pendingStories = () => saved.filter(s => s.pending);
-function savedHtml() {
-    const list = myStories(), ls = listeners();
-    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>${ls.length ? esc(listenerNames()) + "'s Stories" : 'My Stories'}</h1></div>
-      ${list.length ? `<div class="shelf">${list.map(s => `<div class="book"><button class="cover" onclick="openSaved('${s.id}')">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span class="e">${s.voice ? '🎙️' : esc(s.emoji || '📖')}</span>`}</button>
-          <button class="bt" onclick="openSaved('${s.id}')"><b>${esc(s.title)}</b><span>${s.voice ? '🎙️ ' + esc(s.voice.by) : new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
-          <button class="x" onclick="askRemoveSaved('${s.id}')" aria-label="Remove">✕</button></div>`).join('')}</div>`
-        : `<div class="empty"><span class="e">❤️</span>No saved stories yet.<br>Tap the heart on a story you love, and it will be kept here to read again.</div>`}
-      <button class="alt" style="margin-top:18px" onclick="openSent()">📩 Open a story someone sent</button>
-      <p style="text-align:center;color:var(--soft);font-size:15px">For grown-ups. A grown-up listens to a sent story before the children can hear it.</p>`;
+let folders = LS.get('folders', []), libFolder = null;   // folders: [{ id, name, words }] ('words' for searching later)
+const inFolder = f => f === 'recent' ? recentFull : f === 'all' ? myStories() : myStories().filter(s => s.folder === f);
+function shelfHtml(list, from) {
+    return `<div class="shelf">${list.map(s => `<div class="book"><button class="cover" onclick="openSaved('${s.id}')" oncontextmenu="event.preventDefault();storyHold('${s.id}')">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span class="e">${s.voice ? '🎙️' : esc(s.emoji || '📖')}</span>`}</button>
+          <button class="bt" onclick="openSaved('${s.id}')" oncontextmenu="event.preventDefault();storyHold('${s.id}')"><b>${esc(s.title)}</b><span>${s.voice ? '🎙️ ' + esc(s.voice.by) : new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
+          ${from === 'recent' || !saved.some(x => x.id === s.id) ? '' : `<button class="x" onclick="storyHold('${s.id}')" aria-label="More">⋯</button>`}</div>`).join('')}</div>`;
 }
+function savedHtml() {
+    const ls = listeners(), ts = tonightStories(), m = MODES[S.mode];
+    const head = `<div class="libhead"><h1>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</h1>
+        ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : ''}</div>
+      ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}`;
+    if (libFolder) {
+        const f = libFolder === 'recent' ? { name: '🕘 Recently heard' } : libFolder === 'all' ? { name: '❤️ All saved stories' } : folders.find(x => x.id === libFolder);
+        if (!f) { libFolder = null; return savedHtml(); }
+        const list = inFolder(libFolder), own = libFolder !== 'recent' && libFolder !== 'all';
+        return `<div class="top"><button class="back" onclick="libFolder=null;render()" aria-label="Back">←</button><h1>${own ? '📁 ' : ''}${esc(f.name)}</h1></div>
+          ${list.length ? shelfHtml(list, libFolder) : `<div class="empty"><span class="e">${libFolder === 'recent' ? '🕘' : '📁'}</span>${libFolder === 'recent' ? 'Stories you hear will appear here.' : libFolder === 'all' ? 'No saved stories yet. Tap ❤️ Save on a story you love.' : 'Nothing in this folder yet.<br>To add a story, press and hold its picture, or tap ⋯, then choose Move to folder.'}</div>`}
+          ${own ? `<div style="display:flex;gap:8px;margin-top:18px"><button class="btn" style="flex:1" onclick="folderRename('${f.id}')">Rename folder</button><button class="btn red" style="flex:1" onclick="folderDelete('${f.id}')">Delete folder</button></div>` : ''}`;
+    }
+    const tile = (id, icon, name, n) => `<button class="folder" onclick="libFolder='${id}';render();window.scrollTo(0,0)"><span class="e">${icon}</span><span><b>${esc(name)}</b><span>${n} stor${n === 1 ? 'y' : 'ies'}</span></span></button>`;
+    return head + `<h2 class="lab">My Stories</h2>
+      <div class="folders">${tile('recent', '🕘', 'Recently heard', recentFull.length)}${tile('all', '❤️', 'All saved stories', myStories().length)}
+        ${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
+        <button class="folder add" onclick="folderNew()"><span class="e">➕</span><span><b>New folder</b><span>For grown-ups</span></span></button></div>
+      ${myStories().length ? `<h2 class="lab">Saved stories</h2>${shelfHtml(myStories().slice(0, 6), 'all')}${myStories().length > 6 ? `<button class="btn wide" onclick="libFolder='all';render()">See all ${myStories().length} saved stories</button>` : ''}` : ''}
+      <button class="alt" style="margin-top:22px" onclick="openSent()">📩 Open a story someone sent</button>
+      <div class="ver">StoryTime V${APP_VERSION} · ${m.emoji} ${m.label}</div>`;
+}
+function folderNew() {
+    requirePin(() => { go('saved'); askText('New folder', 'A name for the folder, for example Fairyland, Christmas or Recorded by Papa.', '', name => {
+        folders.push({ id: newId('f'), name, words: [] }); LS.set('folders', folders); render(); toast('Folder made: ' + name); }); }, 'Type your PIN to make a folder');
+}
+function folderRename(id) {
+    const f = folders.find(x => x.id === id); if (!f) return;
+    requirePin(() => { go('saved'); askText('Rename the folder', '', f.name, name => { f.name = name; LS.set('folders', folders); render(); }); }, 'Type your PIN to rename the folder');
+}
+function folderDelete(id) {
+    const f = folders.find(x => x.id === id); if (!f) return;
+    requirePin(() => { go('saved'); sheet(`Delete the folder "${esc(f.name)}"?`, 'The stories in it are not deleted: they stay in All saved stories.', 'Delete folder', () => {
+        saved.forEach(s => { if (s.folder === id) delete s.folder; }); LS.set('saved', saved);
+        folders = folders.filter(x => x.id !== id); LS.set('folders', folders); libFolder = null; render(); }, true); }, 'Type your PIN to delete the folder');
+}
+function askText(title, text, value, then) {
+    document.getElementById('sheet-in').innerHTML = `<h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}<input class="inp" id="ask-in" maxlength="30" value="${esc(value)}">
+      <div class="acts"><button onclick="sheetClose()">Cancel</button><button class="ok" id="ask-ok">OK</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+    const i = document.getElementById('ask-in'); setTimeout(() => i.focus(), 80);
+    const ok = () => { const v = cleanName(i.value).trim(); if (!v) { toast('Type a name first'); return; } sheetClose(); then(cap(v)); };
+    document.getElementById('ask-ok').onclick = ok; i.onkeydown = e => { if (e.key === 'Enter') ok(); };
+}
+/** Press and hold a story (or tap ⋯): move it to a folder, or remove it. */
+function storyHold(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    document.getElementById('sheet-in').innerHTML = `<h3>${esc(s.title)}</h3>
+      <p>Folder: <b>${esc((folders.find(f => f.id === s.folder) || {}).name || 'none')}</b></p>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();moveAsk('${id}')"><span class="e">📁</span><span><b>Move to folder</b><span>For grown-ups</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();askRemoveSaved('${id}')"><span class="e">🗑️</span><span><b>Remove from My Stories</b><span>${s.voice ? 'Asks for the PIN, because it has a recording' : 'Takes it off the shelf'}</span></span></button>
+      <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function moveAsk(id) {
+    requirePin(() => { go(cur && cur.id === id && screen === 'story' ? 'story' : 'saved'); const s = saved.find(x => x.id === id); if (!s) return;
+        document.getElementById('sheet-in').innerHTML = `<h3>Move "${esc(s.title)}" to...</h3>
+          ${folders.map(f => `<button class="row" style="margin:6px 0" onclick="moveTo('${id}','${f.id}')"><span class="e">📁</span><span><b>${esc(f.name)}</b>${s.folder === f.id ? '<span>It is here now</span>' : ''}</span></button>`).join('')}
+          <button class="row" style="margin:6px 0" onclick="moveTo('${id}','')"><span class="e">❤️</span><span><b>No folder</b><span>Just in All saved stories</span></span></button>
+          <button class="btn wide" onclick="sheetClose();askText('New folder','','',n=>{const f={id:newId('f'),name:n,words:[]};folders.push(f);LS.set('folders',folders);moveTo('${id}',f.id);})">➕ A new folder</button>
+          <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+        document.getElementById('sheet').classList.add('show'); }, 'Type your PIN to move the story');
+}
+function moveTo(id, fid) { const s = saved.find(x => x.id === id); if (!s) return; if (fid) s.folder = fid; else delete s.folder; LS.set('saved', saved); sheetClose(); render(); toast(fid ? 'Moved to ' + (folders.find(f => f.id === fid) || {}).name : 'Taken out of the folder'); }
 function openSaved(id, fromTonight) {
     if (limitReached()) return go('limit');
-    const s = saved.find(x => x.id === id); if (!s) return;
-    cur = Object.assign({}, s, { fromSaved: true, fromTonight: !!fromTonight }); countStory(); go('story');
+    const s = saved.find(x => x.id === id) || recentFull.find(x => x.id === id); if (!s) return;
+    cur = Object.assign({}, s, { fromSaved: saved.some(x => x.id === id), fromLib: true, fromTonight: !!fromTonight }); countStory(); remember(cur); go('story');
     if (fromTonight) setTimeout(() => readFrom(0), 300);   // the tap on "Tonight's story" starts it straight away
 }
 function askRemoveSaved(id) {
@@ -3172,7 +3265,7 @@ window.addEventListener('popstate', () => { if (screen === 'record') recExit(); 
 history.pushState(null, '');
 saveSettings();
 if (S.children.length === 1) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
-screen = S.children.length > 1 ? 'who' : 'home';
+screen = S.children.length > 1 ? 'who' : 'saved';
 if (!S.children.length && !LS.get('welcomed', false) && !LS.get('pin', null)) welcomeStart();   // first time: the welcome
 else if (S.children.length) LS.set('welcomed', true);
 render();
