@@ -142,6 +142,12 @@ button.chip{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .kidedit p{margin:12px 0 6px}
 .review{background:#3a2a5e;border:2px solid var(--rose);border-radius:16px;padding:12px 14px;margin:0 0 12px;font-size:16px;line-height:1.4}
 .tile.who.on{border-color:var(--gold)}
+.tile{position:relative}
+.tick{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1d00;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px}
+#sheet .row{background:var(--card2);border:0;color:inherit;font:inherit;cursor:pointer}
+#sheet .row span span{display:block}
+.tick.small{width:22px;height:22px;font-size:13px;top:6px;right:6px}
+.tile.mine{background:#2f3a86}
 </style>
 </head>
 <body>
@@ -528,6 +534,142 @@ KIT_LITTLE.sibling = {
 };
 
 // =====================================================================
+// V0.8: special powers. Each child can have several (set in Grown-ups);
+// one is used in a story, usually to help solve the problem.
+// 'have' introduces the power; 'use' is when it saves the day. Every
+// 'use' fits any adventure.
+// =====================================================================
+KIT_LITTLE.powers = {
+    invisible: { label: 'Invisible', emoji: '🌫️',
+        have: `{Name} had a secret special power. Whenever {he} wanted, {he} could become invisible, just by closing {his} eyes and counting: one, two, three.`,
+        use: [
+`{Name} had an idea. {He} closed {his} eyes and counted: one, two, three... and became invisible! Quiet as a mouse, {he} tiptoed ahead to have a look, and nobody saw {him} at all. Then {he} popped back into sight with a grin. "I know the way!"`,
+`"Watch this," whispered {Name}. In a twinkle, {he} vanished! Only {his} giggle could be heard. While {he} was invisible, {he} could slip past without being noticed, and find exactly what {he} was looking for.`] },
+    strong: { label: 'Super Strong', emoji: '💪',
+        have: `{Name} had a special power: {he} was super strong, strong enough to lift a tree trunk with one hand, although {he} always used {his} strength gently.`,
+        use: [
+`Something big and heavy was in the way: a great big rock. "Leave this with me," said {Name}. {He} took a deep breath, and with {his} super strength, lifted the rock as easily as a feather, and set it gently aside.`,
+`{Name} rolled up {his} sleeves. Heave! With {his} super strength, {he} pulled and pushed, until the way was clear. "That was easy," {he} said, dusting off {his} hands.`] },
+    singing: { label: 'Lovely Singing', emoji: '🎶',
+        have: `{Name} had a special gift: the loveliest singing voice in the world. When {he} sang, flowers opened, birds joined in, and everyone felt calm and happy.`,
+        use: [
+`{Name} began to sing, soft and sweet. The song floated through the air, and everyone who heard it smiled. Even the grumpiest creatures stopped to listen, and suddenly, everything felt much easier.`,
+`"I know what will help," said {Name}, and {he} sang a gentle, sparkly song. The birds sang along, and the song seemed to show the way, like a silver ribbon in the air.`] },
+    reader: { label: 'Great Reader', emoji: '📚',
+        have: `{Name} was a wonderful reader. {He} could read anything at all: signposts, maps, old books, and even the tiny writing on the bottom of things.`,
+        use: [
+`There was an old sign, covered in curly writing that nobody else could read. But {Name} could. "It says: The way is through the little gate," {he} read out. And it was!`,
+`{Name} found an old book with a golden cover. {He} turned the pages carefully and read every word. "Here's the answer!" {he} said, pointing. "It's all written down."`] },
+    fast: { label: 'Fast Runner', emoji: '🏃',
+        have: `{Name} could run faster than anyone. Whoosh! {He} could zoom across a field before you could say "Ready, steady, go!"`,
+        use: [
+`"I'll be back in a flash," said {Name}. Whoosh! Off {he} zoomed, as fast as the wind, and in no time at all, {he} was back again with exactly what they needed.`,
+`There was no time to lose, so {Name} ran. Zoom! {He} was so fast that {his} feet hardly touched the ground, and {he} got there just in time.`] },
+    kind: { label: 'Super Kind', emoji: '💗',
+        have: `{Name}'s special power was kindness. Not just ordinary kindness: super kindness, the sort that made everyone feel warm inside.`,
+        use: [
+`{Name} noticed that someone looked sad, and went to sit beside them. "Can I help?" {he} asked gently. That little bit of kindness made all the difference, and soon everyone was helping each other.`,
+`With {his} super kindness, {Name} shared {his} snack, gave out hugs, and said thank you to everyone. And kindness, as everyone knows, makes everything easier.`] },
+    clever: { label: 'Clever', emoji: '🧠',
+        have: `{Name} was very clever. {He} could solve any puzzle, count all the way up to a hundred, and always had a good idea when one was needed.`,
+        use: [
+`{Name} thought very hard. {He} looked this way, and that way, and then {his} face lit up. "I've got it!" {he} said, and explained a clever plan. Everyone agreed it was a brilliant idea.`,
+`"Let's think about this," said {Name}. {He} counted, and looked for clues, and put everything together like a jigsaw. "This way!" {he} said, and {he} was right.`] },
+    fly: { label: 'Can Fly', emoji: '☁️',
+        have: `{Name} had a magical power: {he} could fly! Just a little hop, and {he} would float up into the air, as light as a balloon.`,
+        use: [
+`{Name} gave a little hop, and floated up into the air. From high above, {he} could see everything, and spotted just what they were looking for. Then {he} drifted gently back down.`,
+`"Hold on!" said {Name}, and up {he} flew, swooping and gliding like a bird. "There it is!" {he} called, pointing down below.`] },
+    animals: { label: 'Talks to Animals', emoji: '🐾',
+        have: `{Name} had a wonderful power: {he} could talk to animals, and they could talk back. Birds, mice and even beetles told {him} all their news.`,
+        use: [
+`{Name} asked a little mouse for help. "Have you seen anything?" The mouse squeaked, and pointed with its tiny paw. "Thank you," said {Name}, and they went the way the mouse had shown them.`,
+`A wise old bird landed nearby. {Name} chatted with it in bird language: tweet, tweet, chirrup. "The bird says it's just over there," {Name} told everyone. And it was.`] },
+    brave: { label: 'Very Brave', emoji: '🦁',
+        have: `{Name} was very brave. Not in a noisy way, but in a quiet, steady way that made everyone feel safe.`,
+        use: [
+`Everyone stopped, not sure what to do. But {Name} took a deep breath and stepped forward first. "Come on," {he} said kindly. "We can do this." And being brave together, they did.`,
+`It was a little bit dark ahead, but {Name} wasn't worried. {He} held up {his} chin, went first, and soon found that it was not scary at all, just quiet and still.`] }
+};
+KIT_LITTLE.powers.magic = { label: 'Magical', emoji: '🪄',
+    have: `{Name} was magical! With a wave of {his} hand and a little sparkle, {he} could make small, wonderful things happen.`,
+    use: [
+`{Name} waved {his} hand, and a shower of golden sparkles swirled through the air. Twinkle, twinkle! Everything that had been tricky suddenly became easy, as if the magic had smoothed the way.`,
+`"A little bit of magic should help," said {Name}. {He} whispered a magic word, and with a soft pop and a puff of glitter, just the thing they needed appeared right in front of them.`] };
+
+// =====================================================================
+// V0.10: a little worry to grow through. It shows up early, wobbles in
+// the middle (the friend helps), and is overcome at the end, with the
+// hero feeling proud. Gentle, never a telling-off.
+// =====================================================================
+KIT_LITTLE.worries = {
+    shy: { label: 'A bit shy', emoji: '🙈',
+        intro: `{Name} was a little bit shy. Meeting new friends made {his} tummy feel fluttery, and sometimes {he} hid behind {friend} and didn't say a word.`,
+        wobble: [
+`When it was time to ask for help, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} squeezed {his} hand. "You can do it," {fhe} whispered.`,
+`There were new faces all around, and {Name} wanted to hide. But {he} remembered: everyone feels shy sometimes, and a little smile is a good place to start.`],
+        overcome: [
+`On the way home, {Name} realised something. {He} had talked to lots of new friends today, and {he} hadn't hidden once! "You were so brave today," said {friend}. {Name} smiled a big, proud smile.`,
+`"I was shy at first," said {Name}, "but then I just said hello, and it was easy." {friend} gave {him} a hug. "I'm proud of you," {fhe} said.`] },
+    dark: { label: 'Scared of the dark', emoji: '🌑',
+        intro: `{Name} didn't like the dark very much. At bedtime, {he} always wanted the little night-light on, just in case.`,
+        wobble: [
+`As the sky grew darker, {Name} felt a shiver. "I don't like the dark," {he} whispered. {friend} held {his} hand. "Look up," {fhe} said. There were the stars, twinkling like tiny, friendly night-lights.`,
+`It began to get dark, and {Name}'s heart went thump, thump. But then {he} noticed that the dark was soft and quiet, like a big cosy blanket over everything.`],
+        overcome: [
+`As they went home in the dark, {Name} realised something. "The dark isn't scary at all," {he} said. "It's just the day having a rest." "That's right," said {friend}. "And you were very brave." {Name} felt warm and proud inside.`,
+`{Name} looked up at the dark sky and smiled. It was full of stars, and the moon, and sleepy dreams. "Night night, dark," {he} said. "I'm not scared of you now."`] },
+    sharing: { label: 'Finds sharing hard', emoji: '🍪',
+        intro: `{Name} was very kind, but {he} found sharing hard. When something was {his}, {he} liked to keep it all for {him}self.`,
+        wobble: [
+`When the snacks came out, {Name} held on tight to {his} biscuit. Then {he} saw that {friend} didn't have one. {Name} looked at the biscuit, and then at {friend}, and thought hard.`,
+`Everyone wanted a turn, but {Name} didn't want to let go. "It's mine," {he} said quietly. Then {he} noticed how sad the others looked, and {his} tummy felt funny.`],
+        overcome: [
+`On the way home, {Name} broke {his} last biscuit in half and gave a piece to {friend}. "Sharing makes it taste even better," {he} said, surprised. "That was really kind," said {friend}. {Name} felt proud and happy, right down to {his} toes.`,
+`"I shared today," said {Name} proudly, "and it felt lovely." {friend} grinned. "You're the best sharer I know." And {Name} decided that sharing was something {he} would do again and again.`] },
+    cross: { label: 'Gets cross quickly', emoji: '😣',
+        intro: `Sometimes, {Name} got cross very quickly. When things went wrong, {he} would stamp {his} feet and go red in the face, like a little kettle about to boil.`,
+        wobble: [
+`When things went wrong, {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {friend} said softly, "Let's take a big breath together." In... and out. And the crossness began to fizzle away.`,
+`"It's not fair!" said {Name}, going red in the face. Then {he} stopped. {He} counted slowly: one, two, three, four, five. And by the time {he} got to five, {he} felt calm again.`],
+        overcome: [
+`On the way home, {Name} said, "Today, I felt cross, but I took a big breath, and it went away." "That was very grown-up," said {friend}. {Name} felt proud and calm, like a still pond.`,
+`{Name} smiled. Being calm had helped much more than being cross. "I'll remember to breathe next time," {he} said. "Good idea," said {friend}, and gave {him} a hug.`] },
+    waiting: { label: 'Finds waiting hard', emoji: '⏳',
+        intro: `{Name} found waiting very hard. {He} always wanted everything right now, this very minute, not later.`,
+        wobble: [
+`"Is it ready yet? Is it ready yet?" asked {Name}, hopping from foot to foot. "Not yet," said {friend} kindly. So {Name} counted the clouds while {he} waited, and it made the waiting go much faster.`,
+`{Name} wanted to rush ahead, but this was a job for slow and careful. {He} took a deep breath, and waited, and watched. And waiting turned out to be not so bad after all.`],
+        overcome: [
+`"I waited patiently today," said {Name} on the way home, "and good things happened." "You did," said {friend}. "I'm proud of you." {Name} smiled. Some of the best things are worth waiting for.`,
+`{Name} had learned something today. When you wait patiently, you notice all sorts of lovely things. {friend} gave {him} a hug. "Well done," {fhe} said.`] },
+    giveup: { label: 'Gives up too soon', emoji: '🧩',
+        intro: `When something was tricky, {Name} sometimes wanted to give up straight away. "I can't do it," {he} would say, before {he} had even really tried.`,
+        wobble: [
+`"I can't do it," said {Name}, and {he} sat down with a bump. {friend} sat down too. "Let's try one more time," {fhe} said. "Together." So {Name} got up and tried again.`,
+`It was tricky, and {Name} wanted to stop. But then {he} remembered: everyone finds things hard at first. "I'll keep trying," {he} said, and {he} did.`],
+        overcome: [
+`"I nearly gave up," said {Name} on the way home, "but I kept going, and I did it!" "You did," said {friend}. "You never gave up." {Name} felt as proud as a lion.`,
+`{Name} smiled a big smile. {He} had tried, and tried again, and in the end {he} had done it. "Keep going," {he} said quietly. "That's the secret."`] },
+    worries: { label: 'Worries a lot', emoji: '💭',
+        intro: `{Name} was a bit of a worrier. {He} worried about all sorts of things: what if it rains, what if we get lost, what if something goes wrong?`,
+        wobble: [
+`"What if it all goes wrong?" worried {Name}. {friend} smiled. "What if it all goes right?" {fhe} said. {Name} thought about that, and the worry began to shrink, smaller and smaller.`,
+`A worry popped into {Name}'s head, like a little grey cloud. But {he} said it out loud to {friend}, and somehow, once it was said, it didn't feel so big any more.`],
+        overcome: [
+`"I was worried," said {Name} on the way home, "but it all turned out fine." "It usually does," said {friend} kindly. {Name} felt light and happy, as if all {his} worries had floated away like balloons.`,
+`{Name} realised that most worries are like shadows: they look big, but they can't really hurt you. {He} felt calm, and brave, and proud.`] },
+    newfood: { label: "Won't try new food", emoji: '🥦',
+        intro: `{Name} didn't like trying new food. If it was green, or lumpy, or smelled funny, {he} would fold {his} arms and say, "No, thank you!"`,
+        wobble: [
+`At snack time, there was something new to eat. {Name} folded {his} arms. "No, thank you," {he} said. {friend} took a nibble. "Mmm, it's yummy," {fhe} said. So {Name} took the tiniest nibble... and it was delicious!`,
+`Someone offered {Name} a strange-looking fruit. {He} wrinkled {his} nose. But then {he} thought, "I'll just try one little bite." And do you know, it tasted like sunshine.`],
+        overcome: [
+`"I tried something new today," said {Name} proudly, "and I liked it!" "That was brave," said {friend}. {Name} decided that tomorrow, {he} might try something new again.`,
+`On the way home, {Name} was still thinking about that yummy new food. "Trying new things can be fun," {he} said. {friend} smiled. "I'm proud of you."`] }
+};
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -602,7 +744,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.5';
+const APP_VERSION = '0.10';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -638,9 +780,14 @@ let recent = LS.get('recent', []);         // last stories told, for "don't tell
 let hidden = LS.get('hidden', { segs: [], classics: [] });
 let usedSegs = LS.get('used', []);         // recently used kit pieces, so stories vary
 let tonight = LS.get('tonight', {});       // childId -> id of a story a grown-up has got ready
-let activeId = null;                       // who's listening right now
-const child = () => S.children.find(c => c.id === activeId) || null;
+let activeIds = [];                        // who's listening right now (one or more children)
+let starId = null;                         // which of them the story is about
+let whoPicks = [];                         // ticks on the "Who's listening?" screen
 const childById = id => S.children.find(c => c.id === id) || null;
+const listeners = () => activeIds.map(childById).filter(Boolean);
+const child = () => (activeIds.includes(starId) && childById(starId)) || listeners()[0] || null;   // the star of the story
+const andList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const listenerNames = () => andList(listeners().map(c => c.name));
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -677,9 +824,9 @@ async function audioCopyStory(fromId, toId) {
 // so a story at 7pm and one at 6am count as the same night.
 // ---------------------------------------------------------------------
 function nightKey() { const d = new Date(Date.now() - 12 * 3600000); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function toldTonight(id) { const t = LS.get('told', {}); return t.night === nightKey() ? ((t.counts || {})[id || activeId || 'x'] || 0) : 0; }
-function countStory() { const t = LS.get('told', {}); const k = activeId || 'x'; const counts = t.night === nightKey() ? (t.counts || {}) : {}; counts[k] = (counts[k] || 0) + 1; LS.set('told', { night: nightKey(), counts }); }
-function limitReached() { const c = child(); return !!(c && c.limit > 0 && toldTonight() >= c.limit); }
+function toldTonight(id) { const t = LS.get('told', {}); return t.night === nightKey() ? ((t.counts || {})[id || 'x'] || 0) : 0; }
+function countStory() { const t = LS.get('told', {}); const counts = t.night === nightKey() ? (t.counts || {}) : {}; (activeIds.length ? activeIds : ['x']).forEach(k => { counts[k] = (counts[k] || 0) + 1; }); LS.set('told', { night: nightKey(), counts }); }
+function limitReached() { return listeners().some(c => c.limit > 0 && toldTonight(c.id) >= c.limit); }
 
 // ---------------------------------------------------------------------
 // The story builder: picks pieces from the kit and joins them.
@@ -702,8 +849,8 @@ const storyAboutChild = () => !!(S.useName && child());
 function friendList() {
     // A brother or sister comes first (when the story is about a child), then the child's own pet or toy, then the rest.
     const kit = MODES[S.mode].kit, out = {}, c = child();
-    if (storyAboutChild()) S.children.filter(k => k.id !== c.id).forEach(k => {
-        out['sib:' + k.id] = Object.assign({}, kit.sibling, { sibling: true, label: k.name, name: k.name, pron: k.pron, kind: '' });
+    if (storyAboutChild()) S.children.filter(k => k.id !== c.id).sort((a, b) => activeIds.includes(b.id) - activeIds.includes(a.id)).forEach(k => {
+        out['sib:' + k.id] = Object.assign({}, kit.sibling, { sibling: true, label: k.name, name: k.name, pron: k.pron, kind: '', powers: (k.powers || []).filter(p => kit.powers[p]) });
     });
     if (c && c.pet && c.pet.name.trim() && kit.friends[c.pet.kind]) out.pet = Object.assign({}, kit.friends[c.pet.kind], { label: cap(c.pet.name.trim()), name: cap(c.pet.name.trim()), pron: c.pet.pron, petKind: c.pet.kind });
     return Object.assign(out, kit.friends);
@@ -715,7 +862,17 @@ function buildStory(o) {
           probK = o.problem || rnd(Object.keys(kit.problems)), len = o.length || 'medium',
           friendK = (o.friend && friends[o.friend]) ? o.friend : rnd(Object.keys(kit.friends)),
           naughtyK = o.naughty && kit.naughty[o.naughty] ? o.naughty : null;
-    const H = kit.heroes[heroK], P = kit.places[placeK], Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? kit.naughty[naughtyK] : null;
+    // The star's special power: the one chosen, or one of the child's own powers picked at random.
+    const own = storyAboutChild() && c && c.powers ? c.powers.filter(k => kit.powers[k]) : [];
+    const powerK = o.power === 'none' ? null : (o.power && kit.powers[o.power]) ? o.power : (own.length ? rnd(own) : null);
+    const H = kit.heroes[heroK], P = kit.places[placeK], Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? kit.naughty[naughtyK] : null, PW = powerK ? kit.powers[powerK] : null;
+    // A brother or sister who has powers always uses one (a different one from the star's, where possible).
+    // A little worry to grow through: the one chosen; for a child, the one a grown-up set (if any); for the animals, one at random.
+    const worryK = o.worry === 'none' ? null : (o.worry && kit.worries[o.worry]) ? o.worry
+                 : storyAboutChild() ? (c && kit.worries[c.worry] ? c.worry : null) : rnd(Object.keys(kit.worries));
+    const WY = worryK ? kit.worries[worryK] : null;
+    const fOwn = F.sibling && F.powers ? F.powers : [], fOther = fOwn.filter(k => k !== powerK);
+    const fPowerK = fOwn.length ? rnd(fOther.length ? fOther : fOwn) : null, FPW = fPowerK ? kit.powers[fPowerK] : null;
     const useChild = storyAboutChild();
     const name = useChild ? cap(c.name.trim()) : H.name, pron = useChild ? c.pron : H.pron;
     const he = pron === 'he', fhe = F.pron === 'he', nhe = N && N.pron === 'he';
@@ -740,11 +897,15 @@ function buildStory(o) {
         return s.replace(/\s{2,}/g, ' ').trim().replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const parts = [], segs = [];
     const put = (text, id) => { parts.push(fill(text)); segs.push(id); };
+    const asFriend = t => t.replace(/\{(Name|he|him|his|He|His)\}/g, (m, k) => ({ Name: '{friend}', he: '{fhe}', him: '{fhim}', his: '{fhis}', He: '{FHe}', His: '{FHis}' })[k]);
     const add = (list, key) => { const p = pick(list, key); put(p.text, p.id); };
     const n = LENGTHS[len].n;
     add(kit.openings, 'open');
     pickN(H.traits, 'trait.' + heroK, n === 3 ? 2 : 1).sort().forEach(i => put(H.traits[i], 'trait.' + heroK + '#' + i));
+    if (PW) put(PW.have, 'phave.' + powerK);
     if (F.sibling) add(F.intros, 'sintro'); else add(kit.friendIntros, 'fintro');
+    if (WY) put(WY.intro, 'wintro.' + worryK);
+    if (FPW) put(asFriend(FPW.have).replace(/^\{friend\} had a special power too\./, '{friend} had a special power as well.'), 'fhave.' + fPowerK);
     add(P.arrive, 'arrive.' + placeK);
     if (n >= 2) {
         pickN(P.wander, 'wander.' + placeK, n === 3 ? 3 : 2).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i));
@@ -757,25 +918,33 @@ function buildStory(o) {
     const skills = pickN(F.skill, skillKey, n === 3 ? 2 : 1);
     put(Q.search[0], 'search.' + probK + '#0');
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); }
-    put(F.skill[skills[0]], skillKey + '#' + skills[0]);
+    if (WY) add(WY.wobble, 'wwob.' + worryK);   // the wobble, with the friend's help
+    let fUseIdx = -1;
+    if (FPW) { const u = pick(FPW.use, 'fuse.' + fPowerK); fUseIdx = +u.id.split('#')[1]; put(asFriend(u.text), u.id); }   // the friend's power helps on the way
+    else put(F.skill[skills[0]], skillKey + '#' + skills[0]);
     for (let i = 1; i < nSearch; i++) put(Q.search[i], 'search.' + probK + '#' + i);
     if (skills[1] != null) put(F.skill[skills[1]], skillKey + '#' + skills[1]);
+    if (PW) {   // the star's power helps, just before the problem is solved (never the same words the friend just had)
+        if (powerK === fPowerK && fUseIdx >= 0) { const i = PW.use.length > 1 ? (fUseIdx + 1) % PW.use.length : 0; put(PW.use[i], 'puse.' + powerK + '#' + i); }
+        else add(PW.use, 'puse.' + powerK);
+    }
     add(Q.helper, 'helper.' + probK);
     add(Q.solve, 'solve.' + probK);
     if (n === 3) add(kit.celebrate, 'party');
     if (n >= 2) add(kit.goingHome, 'home');
+    if (WY) add(WY.overcome, 'wover.' + worryK);   // overcome, and proud of it
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
     add(kit.endings, 'end');
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 60); LS.set('used', usedSegs);
-    return { id: newId('s'), kind: 'kit', title: fill(Q.title), emoji: H.emoji, paras: parts, segs, child: activeId,
-             choice: { hero: heroK, place: placeK, problem: probK, length: len, friend: o.friend || null, naughty: o.naughty || null }, time: Date.now() };
+    return { id: newId('s'), kind: 'kit', title: fill(Q.title), emoji: H.emoji, paras: parts, segs, child: c ? c.id : null,
+             choice: { hero: heroK, place: placeK, problem: probK, length: len, friend: o.friend || null, naughty: o.naughty || null, power: o.power || null, worry: o.worry || null }, time: Date.now() };
 }
 function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; return Math.max(1, Math.round(w / (145 * S.rate) + paras.length * 0.03)); }
 
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { hero: null, friend: null, place: null, naughty: 'none', problem: null, length: 'short' }, pinOk = false, pinNext = null;
+let screen = 'home', cur = null, choice = { hero: null, friend: null, place: null, naughty: 'none', problem: null, power: null, worry: null, length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
     const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml }[screen] || homeHtml;
@@ -786,17 +955,25 @@ function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good mor
 function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
 function whoHtml() {
     return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>Who's listening tonight?</p></div>
-      <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who" onclick="pickChild('${c.id}')">${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
-        <button class="tile who" onclick="pickChild(null)"><span class="kid" style="width:74px;height:74px;font-size:34px;background:#3b4490">✨</span><span>Someone else</span></button></div>
+      <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who ${whoPicks.includes(c.id) ? 'on' : ''}" onclick="toggleWho('${c.id}')">${whoPicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
+        <button class="tile who" onclick="pickChildren([])"><span class="kid" style="width:74px;height:74px;font-size:34px;background:#3b4490">✨</span><span>Someone else</span></button></div>
+      <button class="go" ${whoPicks.length ? '' : 'disabled style="opacity:.45"'} onclick="pickChildren(whoPicks)">${whoPicks.length ? "Let's go, " + esc(andList(whoPicks.map(id => childById(id).name))) : 'Tap everyone who is listening'}</button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
 }
-function pickChild(id) { activeId = id; choice.friend = null; go('home'); }
-function tonightStory() { const id = activeId && tonight[activeId]; const s = id ? saved.find(x => x.id === id) : null; return s && !s.pending ? s : null; }
+function toggleWho(id) { whoPicks = whoPicks.includes(id) ? whoPicks.filter(x => x !== id) : whoPicks.concat(id); render(); }
+function pickChildren(ids) { activeIds = ids.slice(); starId = ids[0] || null; whoPicks = ids.slice(); choice.friend = null; go('home'); }
+function openWho() { whoPicks = activeIds.slice(); go('who'); }
+function tonightStories() {
+    // Every listening child's story for tonight (a story ready for two children shows once).
+    const out = [];
+    listeners().forEach(c => { const s = saved.find(x => x.id === tonight[c.id]); if (s && !s.pending) { const o = out.find(x => x.s === s); if (o) o.kids.push(c.name); else out.push({ s, kids: [c.name] }); } });
+    return out;
+}
 function homeHtml() {
-    const m = MODES[S.mode], c = child(), t = tonightStory();
-    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${c ? ', ' + esc(c.name) : ''}</p>
-        ${S.children.length > 1 || (S.children.length === 1 && !c) ? `<button class="chip" onclick="go('who')">${c ? badge(c, 22) + ' ' + esc(c.name) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
-      ${t ? `<button class="big tonight" onclick="openSaved('${t.id}', true)"><span class="e">🎙️</span><span><b>Tonight's story</b><span>${esc(t.title)}${t.voice ? ', read by ' + esc(t.voice.by) : ''}</span></span></button>` : ''}
+    const m = MODES[S.mode], ls = listeners(), ts = tonightStories();
+    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
+        ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
+      ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)"><span class="e">🎙️</span><span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
       <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
       <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
@@ -810,24 +987,55 @@ function tiles(group, obj, cls) {
 }
 function choose(g, k) { choice[g] = choice[g] === k && g !== 'length' ? (g === 'naughty' ? 'none' : null) : k; render(); }
 function buildHtml() {
-    const kit = MODES[S.mode].kit, c = child();
+    const kit = MODES[S.mode].kit, ls = listeners();
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
+    // With two or more listening, the others start as the Friend (it can still be changed).
+    if (!choice.friend && storyAboutChild() && ls.length > 1) { const o = ls.find(k => k.id !== child().id); if (o) choice.friend = 'sib:' + o.id; }
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Make a story</h1></div>
       <h2 class="lab">Who?</h2>${tiles('hero', kit.heroes, 'g4')}
       <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g4')}
       <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
       <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
+      ${powerRowHtml()}
+      ${worryRowHtml()}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
-      ${c ? `<button class="namepill ${S.useName ? 'on' : ''}" onclick="S.useName=!S.useName;saveSettings();render()"><span class="box">${S.useName ? '✓' : ''}</span><span>A story about <b>${esc(c.name)}</b></span></button>` : ''}
+      ${ls.length ? `<h2 class="lab">Who is the story about?</h2><div class="grid g3">${ls.map(k => `<button class="tile ${S.useName && child().id === k.id ? 'on' : ''}" onclick="setStar('${k.id}')"><span class="e">${badge(k, 44)}</span><span>${esc(k.name)}</span></button>`).join('')}
+        <button class="tile ${S.useName ? '' : 'on'}" onclick="setStar(null)"><span class="e">🐾</span><span>The animal</span></button></div>` : ''}
       <button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
 }
+function powerRowHtml() {
+    const kit = MODES[S.mode].kit, c = storyAboutChild() ? child() : null, own = c && c.powers ? c.powers.filter(k => kit.powers[k]) : [];
+    // The star's own powers come first; the rest follow.
+    const keys = own.concat(Object.keys(kit.powers).filter(k => !own.includes(k)));
+    const list = { none: { label: 'No power', emoji: '🚫' } }; keys.forEach(k => { list[k] = Object.assign({}, kit.powers[k], own.includes(k) ? { mine: true } : {}); });
+    const note = choice.power ? '' : own.length ? `Leave it, and one of ${esc(c.name)}'s powers is used.` : 'Leave it for a story with no special power.';
+    return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>
+      ${note ? `<p style="color:var(--soft);font-size:15px;margin:8px 2px 0">${note}</p>` : ''}`;
+}
+function worryRowHtml() {
+    const kit = MODES[S.mode].kit, c = storyAboutChild() ? child() : null;
+    const list = { none: { label: 'Nothing', emoji: '😌' } }; Object.keys(kit.worries).forEach(k => { list[k] = kit.worries[k]; });
+    const mine = c && kit.worries[c.worry] ? c.worry : null;
+    const note = choice.worry ? '' : c ? (mine ? `Leave it, and ${esc(c.name)} grows through "${esc(kit.worries[mine].label.toLowerCase())}", as set by a grown-up.` : `Leave it for a story where ${esc(c.name)} has nothing to grow through.`)
+                                       : 'Leave it, and the hero has a little worry, picked at random.';
+    return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k ? 'on' : ''} ${mine === k ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine === k ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>
+      ${note ? `<p style="color:var(--soft);font-size:15px;margin:8px 2px 0">${note}</p>` : ''}`;
+}
+function setStar(id) {
+    const before = choice.friend;
+    if (id) { S.useName = true; starId = id; } else S.useName = false;
+    saveSettings();
+    if (before && before.startsWith('sib:')) choice.friend = null;   // pick the right brother or sister again
+    choice.power = null; choice.worry = null;                        // and their own powers and worry
+    render();
+}
 function surprise() {
     // Everything picked at random; a naughty one about half the time.
     const nk = Object.keys(MODES[S.mode].kit.naughty);
-    choice = { hero: null, friend: null, place: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', problem: null, length: choice.length };
+    choice = { hero: null, friend: null, place: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', problem: null, power: null, worry: null, length: choice.length };
     tellStory();
 }
 function tellStory() {
@@ -872,7 +1080,7 @@ function newStory() {
 function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
 function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); }
 function keepStory(st, extra) {
-    const s = Object.assign({ id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : activeId, time: Date.now() }, extra || {});
+    const s = Object.assign({ id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now() }, extra || {});
     saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
 }
 function toggleSave() {
@@ -892,15 +1100,15 @@ function classicsHtml() {
 function openClassic(id) {
     if (limitReached()) return go('limit');
     const c = MODES[S.mode].classics.find(x => x.id === id); if (!c) return;
-    cur = { id: newId('c'), cid: c.id, kind: 'classic', title: c.title, emoji: c.emoji, from: c.from, paras: c.paras.slice(), child: activeId };
+    cur = { id: newId('c'), cid: c.id, kind: 'classic', title: c.title, emoji: c.emoji, from: c.from, paras: c.paras.slice(), child: child() ? child().id : null };
     countStory(); remember(cur); go('story');
 }
-const myStories = () => saved.filter(s => !s.pending && (!s.child || !activeId || s.child === activeId));
+const myStories = () => saved.filter(s => !s.pending && (!s.child || !activeIds.length || activeIds.includes(s.child)));
 const pendingStories = () => saved.filter(s => s.pending);
 function savedHtml() {
-    const list = myStories(), c = child();
-    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>${c ? esc(c.name) + "'s Stories" : 'My Stories'}</h1></div>
-      ${list.length ? list.map(s => `<div class="row"><button style="display:flex;align-items:center;gap:14px;flex:1;text-align:left;min-width:0" onclick="openSaved('${s.id}')"><span class="e">${s.voice ? '🎙️' : s.emoji}</span><span style="min-width:0"><b>${esc(s.title)}</b><span>${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${activeId && tonight[activeId] === s.id ? ' · tonight' : ''}</span></span></button>
+    const list = myStories(), ls = listeners();
+    return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>${ls.length ? esc(listenerNames()) + "'s Stories" : 'My Stories'}</h1></div>
+      ${list.length ? list.map(s => `<div class="row"><button style="display:flex;align-items:center;gap:14px;flex:1;text-align:left;min-width:0" onclick="openSaved('${s.id}')"><span class="e">${s.voice ? '🎙️' : s.emoji}</span><span style="min-width:0"><b>${esc(s.title)}</b><span>${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${activeIds.some(k => tonight[k] === s.id) ? ' · tonight' : ''}</span></span></button>
           <button class="x" onclick="askRemoveSaved('${s.id}')" aria-label="Remove">✕</button></div>`).join('')
         : `<div class="empty"><span class="e">❤️</span>No saved stories yet.<br>Tap the heart on a story you love, and it will be kept here to read again.</div>`}
       <button class="alt" style="margin-top:18px" onclick="openSent()">📩 Open a story someone sent</button>
@@ -922,11 +1130,11 @@ function askRemoveSaved(id) {
     }, true);
 }
 function limitHtml() {
-    const c = child();
+    const nm = listenerNames();
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1></h1></div>
       <div class="empty" style="padding-top:60px"><span class="e" style="font-size:80px">🌙</span>
       <h2 style="color:var(--gold);font-size:28px;margin:10px 0">That's all the stories for tonight</h2>
-      <p style="font-size:20px">Time to close your eyes and dream your own story.<br>Sleep tight${c ? ', ' + esc(c.name) : ''}!</p></div>
+      <p style="font-size:20px">Time to close your eyes and dream your own story.<br>Sleep tight${nm ? ', ' + esc(nm) : ''}!</p></div>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
 }
 
@@ -998,8 +1206,8 @@ function finished(g) {
 }
 function nightOn() {
     if (screen !== 'story' || reading) return;
-    const n = document.getElementById('night'), c = child();
-    document.getElementById('night-msg').textContent = 'Sleep tight' + (c ? ', ' + c.name : '');
+    const n = document.getElementById('night'), nm = listenerNames();
+    document.getElementById('night-msg').textContent = 'Sleep tight' + (nm ? ', ' + nm : '');
     n.classList.add('show'); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = 1; }));
 }
 function nightOff() { const n = document.getElementById('night'); n.style.transition = 'opacity .4s'; n.style.opacity = 0; setTimeout(() => { n.classList.remove('show'); n.style.transition = ''; }, 400); }
@@ -1029,7 +1237,8 @@ function startRecordNow() {
     // Recording a story keeps it, so it needs its own copy with its own id.
     const isSaved = saved.find(s => s.id === cur.id);
     rec = { story: Object.assign({}, cur), i: -1, on: false, have: {}, by: S.reader || '', wasSaved: !!isSaved };
-    if (isSaved && isSaved.voice) { (isSaved.voice.parts || []).forEach(k => { rec.have[k] = true; }); rec.by = isSaved.voice.by; }
+    if (isSaved && isSaved.voice) { (isSaved.voice.parts || []).forEach(k => { rec.have[k] = true; }); rec.by = isSaved.voice.by;
+        const first = [-1, ...rec.story.paras.map((p, k) => k)].find(k => !rec.have[k]); rec.i = first == null ? -1 : first; }
     screen = 'record'; render(); window.scrollTo(0, 0);
 }
 function recText(i) { return i === -1 ? rec.story.title : rec.story.paras[i]; }
@@ -1107,14 +1316,14 @@ function recFinish() {
     if (!rec) return;
     const by = cap((rec.by || 'Grown-up').trim()); S.reader = by; saveSettings();
     const parts = Object.keys(rec.have).map(Number).sort((a, b) => a - b);
-    const s = keepStory(rec.story, { voice: { by, parts }, child: rec.story.child !== undefined ? rec.story.child : activeId });
+    const s = keepStory(rec.story, { voice: { by, parts }, child: rec.story.child !== undefined ? rec.story.child : (child() ? child().id : null), forKids: (listeners().length ? listeners() : [childById(rec.story.child)].filter(Boolean)).map(k => k.id) });
     rec.kept = true; recClose(); const story = s; rec = null;
     cur = Object.assign({}, story, { fromSaved: true });
-    const forKid = childById(story.child);
-    const ask = () => sheet('Send it to another phone?', `If ${forKid ? esc(forKid.name) + ' listens' : 'the children listen'} on someone else's phone, send this story with your voice to them by WhatsApp or email.`, '📤 Send it', () => sendStory(story.id));
-    if (forKid) { tonight[forKid.id] = story.id; LS.set('tonight', tonight); }
+    const kids = (story.forKids || []).map(childById).filter(Boolean), names = andList(kids.map(k => k.name));
+    const ask = () => sheet('Send it to another phone?', `If ${kids.length ? esc(names) + (kids.length > 1 ? ' listen' : ' listens') : 'the children listen'} on someone else's phone, send it to them by WhatsApp or email: as a story for StoryTime, or just the audio, which plays on any phone.`, '📤 Send it', () => sendStory(story.id));
+    kids.forEach(k => { tonight[k.id] = story.id; }); LS.set('tonight', tonight);
     screen = 'story'; render();
-    toast(forKid ? `Ready for ${forKid.name} tonight 🌙` : 'Kept in My Stories ❤️');
+    toast(kids.length ? `Ready for ${names} tonight 🌙` : 'Kept in My Stories ❤️');
     setTimeout(ask, 900);
 }
 
@@ -1124,26 +1333,66 @@ function recFinish() {
 // ---------------------------------------------------------------------
 const blobToB64 = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(b); });
 const b64ToBlob = (b64, type) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type }); };
-async function sendStory(id) {
+/** Sending: a choice between the full story (for StoryTime) and one audio file that plays on any phone. */
+function sendStory(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have;
+    document.getElementById('sheet-in').innerHTML = `<h3>How would you like to send it?</h3>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryApp('${id}')"><span class="e">📖</span><span><b>For the StoryTime app</b><span>The words and ${s.voice ? 'your voice' : 'the story'}, ready to open in StoryTime on their phone.</span></span></button>
+      <button class="row" style="margin:8px 0;${missing ? 'opacity:.5' : ''}" ${missing ? 'disabled' : ''} onclick="sheetClose();sendStoryAudio('${id}')"><span class="e">🎧</span><span><b>Just the audio</b><span>One sound file that plays on any phone, even without StoryTime.${missing
+        ? ` <b style="color:var(--rose)">Every part needs your voice first: ${missing === total ? 'nothing is recorded yet' : missing === 1 ? '1 part still to record' : missing + ' parts still to record'}.</b>` : ''}</span></span></button>
+      ${missing ? `<button class="btn" style="width:100%;margin:2px 0 4px" onclick="sheetClose();recordRest('${id}')">🎙️ Record the ${missing === total ? 'story' : 'missing parts'}</button>` : ''}
+      <div class="acts" style="margin-top:10px"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+/** Shares a file through the phone's share menu, or saves it to Downloads where there is none. */
+async function shareFile(file, title, text) {
+    try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title, text }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    toast('Saved to Downloads, ready to send');
+}
+/** All the recorded parts joined into one WAV file, in order, with a gentle pause between them. */
+function recordRest(id) { const s = saved.find(x => x.id === id); if (!s) return; cur = Object.assign({}, s, { fromSaved: true }); screen = 'story'; startRecord(); }
+async function sendStoryAudio(id) {
+    const s = saved.find(x => x.id === id); if (!s || !s.voice || s.voice.parts.length < s.paras.length + 1) return;
+    toast('Joining the recording together...');
+    const rate = 16000, pcm = [], gap = secs => pcm.push(new Int16Array(Math.round(rate * secs)));
+    gap(0.5);
+    for (const k of s.voice.parts.slice().sort((a, b) => a - b)) {
+        const b = await audioGet(id + '|' + k); if (!b) continue;
+        const buf = await b.arrayBuffer(), d = new DataView(buf);
+        // Our own recordings are 16-bit mono WAV at 16,000 a second; anything else is skipped.
+        if (d.getUint32(0, false) !== 0x52494646 || d.getUint16(22, true) !== 1 || d.getUint32(24, true) !== rate || d.getUint16(34, true) !== 16) continue;
+        let o = 12; while (o + 8 <= buf.byteLength && d.getUint32(o, false) !== 0x64617461) o += 8 + d.getUint32(o + 4, true);
+        if (o + 8 > buf.byteLength) continue;
+        const len = Math.min(d.getUint32(o + 4, true), buf.byteLength - o - 8);
+        pcm.push(new Int16Array(buf.slice(o + 8, o + 8 + (len & ~1))));
+        gap(k === -1 ? 1.0 : 0.8);
+    }
+    gap(1.0);
+    const n = pcm.reduce((a, c) => a + c.length, 0), out = new ArrayBuffer(44 + n * 2), d = new DataView(out), w = (p, t) => { for (let i = 0; i < t.length; i++) d.setUint8(p + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); d.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, rate, true); d.setUint32(28, rate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, n * 2, true);
+    let off = 44; for (const c of pcm) { new Int16Array(out, off, c.length).set(c); off += c.length * 2; }
+    const kids = (s.forKids && s.forKids.length ? s.forKids : [s.child]).map(childById).filter(Boolean);
+    const nice = (kids.length && !s.title.includes(kids[0].name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + ' (read by ' + s.voice.by + ')';
+    const file = new File([out], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.wav', { type: 'audio/wav' });
+    await shareFile(file, s.title, `A bedtime story read by ${s.voice.by}. Tap to listen.`);
+}
+async function sendStoryApp(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
     toast('Getting the story ready...');
     const audio = {};
     if (s.voice) for (const k of s.voice.parts) { const b = await audioGet(id + '|' + k); if (b) audio[k] = { type: b.type || 'audio/wav', data: await blobToB64(b) }; }
-    const kid = childById(s.child);
-    const pack = { app: 'StoryTime', format: 1, sent: Date.now(), forChild: kid ? kid.name : '',
+    const kids = (s.forKids && s.forKids.length ? s.forKids : [s.child]).map(childById).filter(Boolean), kid = kids[0] || null;
+    const pack = { app: 'StoryTime', format: 1, sent: Date.now(), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
-    const nice = (kid && !s.title.includes(kid.name) ? kid.name + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
+    const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
-    try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: s.title, text: `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in StoryTime: My Stories, then "Open a story someone sent".` });
-            return;
-        }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
-    // No sharing on this phone: save the file instead, to send by hand.
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-    toast('Saved to Downloads, ready to send');
+    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in StoryTime: My Stories, then "Open a story someone sent".`);
 }
 function openSent() { requirePin(() => { pinOk = true; editKid = null; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('sent-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 50); }, 'Type your PIN to open a story someone sent.'); }
 async function importStory(input) {
@@ -1152,7 +1401,8 @@ async function importStory(input) {
     if (!pack || pack.app !== 'StoryTime' || !pack.story || !Array.isArray(pack.story.paras)) { toast("That isn't a StoryTime story"); return; }
     const st = pack.story, id = newId('r');
     // Which child is it for? Match the name it was sent for, otherwise whoever is listening now.
-    const kid = S.children.find(c => pack.forChild && c.name.trim().toLowerCase() === pack.forChild.trim().toLowerCase()) || child();
+    const sentFor = (Array.isArray(pack.forChildren) ? pack.forChildren : String(pack.forChild || '').split(/,\s*|\s+and\s+/)).map(x => String(x).trim().toLowerCase()).filter(Boolean);
+    const kid = S.children.find(c => sentFor.includes(c.name.trim().toLowerCase())) || child();
     const clean = t => String(t || '').slice(0, 4000);
     let parts = [];
     if (pack.voice && pack.voice.audio) for (const k of Object.keys(pack.voice.audio)) {
@@ -1162,7 +1412,7 @@ async function importStory(input) {
     const s = keepStory({ id, title: clean(st.title).slice(0, 120), emoji: [...String(st.emoji || '📖')].slice(0, 2).join(''), paras: st.paras.slice(0, 60).map(clean), kind: st.kind === 'classic' ? 'classic' : 'kit', from: clean(st.from).slice(0, 60), child: kid ? kid.id : null },
         parts.length ? { voice: { by: clean(pack.voice.by).slice(0, 20) || 'Someone special', parts: parts.sort((a, b) => a - b) } } : null);
     // Nothing a child can hear until a grown-up has listened to it and approved it.
-    s.pending = true; s.forName = clean(pack.forChild).slice(0, 20); LS.set('saved', saved);
+    s.pending = true; s.forName = clean(pack.forChild).slice(0, 60); s.sentFor = sentFor.slice(0, 10); LS.set('saved', saved);
     render();
     toast('Now listen to it, then approve it');
     setTimeout(() => reviewStory(s.id), 400);
@@ -1172,22 +1422,30 @@ function reviewStory(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
     cur = Object.assign({}, s, { fromSaved: true, reviewing: true, heardToEnd: false }); screen = 'story'; render(); window.scrollTo(0, 0);
 }
-function approveStory(kidId) {
+function approveStory(kidIds) {
     const s = saved.find(x => x.id === cur.id); if (!s) return;
-    s.pending = false; s.child = kidId || null; s.time = Date.now(); LS.set('saved', saved);
-    if (kidId) { tonight[kidId] = s.id; LS.set('tonight', tonight); activeId = kidId; }
-    const k = childById(kidId); cur = null; pinOk = false; go('home');
-    toast(k ? `Ready for ${k.name} tonight 🌙` : 'Added to My Stories ❤️');
+    kidIds = (kidIds || []).filter(id => childById(id));
+    s.pending = false; s.child = kidIds[0] || null; s.forKids = kidIds; s.time = Date.now(); LS.set('saved', saved);
+    kidIds.forEach(id => { tonight[id] = s.id; }); LS.set('tonight', tonight);
+    if (kidIds.length) { activeIds = kidIds.slice(); starId = kidIds[0]; }
+    cur = null; pinOk = false; go('home');
+    toast(kidIds.length ? `Ready for ${andList(kidIds.map(id => childById(id).name))} tonight 🌙` : 'Added to My Stories ❤️');
+}
+let approvePicks = [];
+function approveToggle(id) { approvePicks = approvePicks.includes(id) ? approvePicks.filter(x => x !== id) : approvePicks.concat(id); approveSheet(); }
+function approveSheet() {
+    document.getElementById('sheet-in').innerHTML = `<h3>Who is it for?</h3><p>Tap everyone who should hear it. It becomes their story for tonight.</p>
+      <div class="grid g2">${S.children.map(c => `<button class="tile who ${approvePicks.includes(c.id) ? 'on' : ''}" style="min-height:110px" onclick="approveToggle('${c.id}')">${approvePicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 52)}<span>${esc(c.name)}</span></button>`).join('')}</div>
+      <div class="acts" style="margin-top:12px"><button onclick="sheetClose()">Cancel</button><button class="ok" ${approvePicks.length ? '' : 'disabled style="opacity:.5"'} onclick="sheetClose();approveStory(approvePicks)">Approve</button></div>`;
+    document.getElementById('sheet').classList.add('show');
 }
 function approveAsk() {
     if (!cur.heardToEnd) { toast('Please listen all the way to the end first'); return; }
     const kids = S.children;
-    if (kids.length <= 1) { approveStory(kids[0] ? kids[0].id : null); return; }
-    const guess = kids.find(c => cur.forName && c.name.toLowerCase() === cur.forName.toLowerCase());
-    document.getElementById('sheet-in').innerHTML = `<h3>Who is it for?</h3><p>It becomes their story for tonight.</p>
-      <div class="grid g2">${kids.map(c => `<button class="tile who ${guess && guess.id === c.id ? 'on' : ''}" style="min-height:110px" onclick="sheetClose();approveStory('${c.id}')">${badge(c, 52)}<span>${esc(c.name)}</span></button>`).join('')}</div>
-      <div class="acts" style="margin-top:12px"><button onclick="sheetClose()">Cancel</button></div>`;
-    document.getElementById('sheet').classList.add('show');
+    if (kids.length <= 1) { approveStory(kids[0] ? [kids[0].id] : []); return; }
+    // Start with the children it was sent for ticked.
+    approvePicks = kids.filter(c => (cur.sentFor || []).includes(c.name.trim().toLowerCase())).map(c => c.id);
+    approveSheet();
 }
 function rejectStory() {
     const id = cur.id;
@@ -1214,7 +1472,7 @@ function pinPassed() {
 }
 const hashPin = p => { let h = 5381; for (const c of 'st-' + p) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return String(h); };
 function openGrown() { pinEntry = ''; pinMsg = ''; pinThen = null; pinWhy = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = Date.now() < pinFreshUntil; editKid = null; go('grown'); }
-function pinCancel() { const back = pinThen ? pinBack : (S.children.length > 1 && !activeId ? 'who' : 'home'); pinThen = null; pinWhy = ''; go(back); }
+function pinCancel() { const back = pinThen ? pinBack : (S.children.length > 1 && !activeIds.length ? 'who' : 'home'); pinThen = null; pinWhy = ''; go(back); }
 function grownHtml() { return pinOk ? settingsHtml() : pinHtml(); }
 function pinHtml() {
     const title = { enter: 'Grown-ups only', new: 'Choose a 4-number PIN', confirm: 'Type the PIN again' }[pinStage];
@@ -1249,30 +1507,36 @@ function forgotPin() {
 function seg(items, val, fn) { return `<div class="seg">${items.map(([v, l, dis]) => `<button class="${String(v) === String(val) ? 'on' : ''}" ${dis ? 'disabled' : ''} onclick="${fn}(${JSON.stringify(v).replace(/"/g, "'")})">${l}</button>`).join('')}</div>`; }
 function kidCardHtml(c) {
     const kit = MODES[S.mode].kit, t = toldTonight(c.id);
-    if (editKid !== c.id) return `<div class="mini">${badge(c, 40)}<span class="t"><b>${esc(c.name)}</b><br><span style="color:var(--soft)">${c.pron === 'he' ? 'he / him' : 'she / her'}${c.pet.name ? ' · ' + esc(c.pet.name) : ''}${c.limit ? ' · ' + c.limit + ' a night' : ''}</span></span><button class="btn" onclick="editKid='${c.id}';render()">Change</button></div>`;
+    if (editKid !== c.id) return `<div class="mini">${badge(c, 40)}<span class="t"><b>${esc(c.name)}</b><br><span style="color:var(--soft)">${c.pron === 'he' ? 'he / him' : 'she / her'}${c.pet.name ? ' · ' + esc(c.pet.name) : ''}${c.limit ? ' · ' + c.limit + ' a night' : ''}${(c.powers || []).length ? ' · ' + c.powers.map(k => (kit.powers[k] || {}).emoji || '').join('') : ''}</span></span><button class="btn" onclick="editKid='${c.id}';render()">Change</button></div>`;
     return `<div class="kidedit">
       <p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
       <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
       <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
       <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
       <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}
+      <p>Special powers (tap as many as you like). One is used in each story about ${esc(c.name || 'them')}, often to save the day.</p>
+      <div class="seg">${Object.keys(kit.powers).map(k => `<button class="${(c.powers || []).includes(k) ? 'on' : ''}" onclick="kidPower('${c.id}','${k}')">${kit.powers[k].emoji} ${esc(kit.powers[k].label)}</button>`).join('')}</div>
+      <p>Something to grow through (optional). Only if it would help, for example being scared of the dark. Stories show ${esc(c.name || 'them')} managing it, and feeling proud.</p>
+      ${seg([['', 'Nothing'], ...Object.keys(kit.worries).map(k => [k, kit.worries[k].emoji + ' ' + kit.worries[k].label])], c.worry || '', `kidWorry.bind(null,'${c.id}')`)}
       <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
       <div style="margin-top:12px">${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}<button class="btn" onclick="editKid=null;render()">Done</button><button class="btn red" onclick="kidRemove('${c.id}')">Remove</button></div></div>`;
 }
 function kidSet(id, k, v) { const c = childById(id); if (c) { c[k] = v; saveSettings(); } }
 function kidPet(id, k, v) { const c = childById(id); if (c) { c.pet[k] = v; saveSettings(); } }
+function kidWorry(id, k) { kidSet(id, 'worry', k || null); render(); }
+function kidPower(id, k) { const c = childById(id); if (!c) return; c.powers = c.powers || []; c.powers = c.powers.includes(k) ? c.powers.filter(x => x !== k) : c.powers.concat(k); saveSettings(); render(); }
 function kidPron(id, v) { kidSet(id, 'pron', v); render(); }
 function kidPetKind(id, v) { kidPet(id, 'kind', v); render(); }
 function kidPetPron(id, v) { kidPet(id, 'pron', v); render(); }
 function kidLimit(id, v) { kidSet(id, 'limit', v); render(); }
 function kidResetNight(id) { const t = LS.get('told', {}); if (t.counts) { delete t.counts[id]; LS.set('told', t); } render(); toast('Tonight starts again'); }
-function kidAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0 }; S.children.push(c); saveSettings(); editKid = c.id; render(); setTimeout(() => { const i = document.querySelector('.kidedit .inp'); if (i) i.focus(); }, 50); }
+function kidAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [] }; S.children.push(c); saveSettings(); editKid = c.id; render(); setTimeout(() => { const i = document.querySelector('.kidedit .inp'); if (i) i.focus(); }, 50); }
 function kidRemove(id) {
     const c = childById(id); if (!c) return;
     sheet(`Remove ${esc(c.name || 'this child')}?`, 'Their saved stories will stay in My Stories.', 'Remove', () => {
         S.children = S.children.filter(k => k.id !== id); saveSettings(); delete tonight[id]; LS.set('tonight', tonight);
         saved.forEach(s => { if (s.child === id) s.child = null; }); LS.set('saved', saved);
-        if (activeId === id) activeId = null; editKid = null; render();
+        activeIds = activeIds.filter(k => k !== id); editKid = null; render();
     }, true);
 }
 function settingsHtml() {
@@ -1306,8 +1570,9 @@ function settingsHtml() {
 }
 function leaveGrown() {
     S.children = S.children.filter(c => c.name.trim()); saveSettings(); pinOk = false; editKid = null;
-    if (activeId && !child()) activeId = null;
-    go(S.children.length > 1 && !activeId ? 'who' : (S.children.length === 1 && !activeId ? (activeId = S.children[0].id, 'home') : 'home'));
+    activeIds = activeIds.filter(id => childById(id));
+    if (S.children.length === 1 && !activeIds.length) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
+    if (S.children.length > 1 && !activeIds.length) { whoPicks = []; go('who'); } else go('home');
 }
 function setMode(m) { if (MODES[m] && MODES[m].on) { S.mode = m; saveSettings(); render(); } }
 function setRate(r) { S.rate = r; saveSettings(); render(); }
@@ -1337,7 +1602,7 @@ try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk)
 window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
 history.pushState(null, '');
 saveSettings();
-if (S.children.length === 1) activeId = S.children[0].id;
+if (S.children.length === 1) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
 screen = S.children.length > 1 ? 'who' : 'home';
 render();
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
