@@ -181,7 +181,13 @@ img.tpic{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
 .impframe{display:flex;align-items:center;justify-content:center;aspect-ratio:1;width:100%;border-radius:20px;border:2px dashed rgba(255,255,255,.2);overflow:hidden;color:var(--soft);font-size:17px}
 .impframe img{width:100%;height:100%;object-fit:cover}
 .btn.wide{display:block;width:100%;margin:6px 0 0}
-#imp-text{width:100%;height:46vh;min-height:260px;resize:none;line-height:1.5;font-size:16px;overflow-y:auto}
+#imp-text{width:100%;height:34vh;min-height:200px;margin-top:8px;resize:none;line-height:1.5;font-size:16px;overflow-y:auto}
+h2.step{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:19px;color:var(--gold)}
+h2.step span{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1d00;font-size:16px;flex:none}
+.impbox{white-space:pre-wrap;max-height:26vh;overflow-y:auto;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);color:var(--soft);font-size:15px;line-height:1.5}
+.btn.wide{display:flex;width:100%;margin:8px 0 0;justify-content:center;padding:14px;font-size:17px}
+.okay{color:#8ee0c1}.warn{color:#ffc46b}
+button.go:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -1430,7 +1436,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.25';
+const APP_VERSION = '0.26';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1904,6 +1910,7 @@ function render() {
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
     fillPics();
+    if (screen === 'improve') { const b = document.getElementById('imp-save'); if (b) impSaveBtn(b); }
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
 function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
@@ -2274,21 +2281,37 @@ function pictureBox(s) {   // under the story: get a picture, or add one
 // V0.23: one Improve page: Copy for AI, the story, the picture, Save or Cancel.
 // =====================================================================
 let imp = null;   // { text, pic (a new picture), picUrl, noPic (remove it), changes }
-function openImprove() { if (!cur) return; stopReading(); imp = { text: storyText(cur), pic: null, picUrl: '', noPic: false, changes: '' }; go('improve'); }
+function openImprove() { if (!cur) return; stopReading(); imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; go('improve'); }
 const impStory = () => { const r = parseStory(imp.text, cur.title); return { title: r.title, paras: r.paras }; };
 function copyForAI() {
-    const st = Object.assign({}, cur, impStory());
+    const st = cur;
     const text = aiImprove(st) + `Then, if you can create images, also draw one picture for the story:\n` + pictureRules(st).join('\n') + `\n\nHere is the story:\n\n` + storyText(st);
-    copyText(text, 'Copied: now paste it into ChatGPT');
+    copyText(text, 'Story copied for the AI'); imp.copied = true; render();
 }
 async function impPasteStory() {
     let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {}
-    if (!t) { toast('Press and hold in the story box, then tap Paste'); return; }
-    const r = parseStory(t, cur.title);
-    if (r.paras.length < 2) { toast("That doesn't look like a story"); return; }
-    if (tooChoppy({ paras: r.paras })) r.paras = joinParts(r.paras, Math.max(cur.paras.length, Math.ceil(r.paras.join(' ').split(/\s+/).length / 90)));
-    imp.text = r.title + '\n\n' + r.paras.join('\n\n'); imp.changes = r.changes; render(); toast('Story pasted: check it, then Save');
+    if (!t) { toast("Your phone didn't allow that. Tap the empty box, press and hold, then tap Paste."); const b = document.getElementById('imp-text'); if (b) b.focus(); return; }
+    impTake(t); render();
 }
+function impTake(t) {   // tidy what was pasted: no "Changes:" line, no stray symbols, tiny paragraphs joined
+    const r = parseStory(t, cur.title);
+    if (r.paras.length >= 2 && tooChoppy({ paras: r.paras })) r.paras = joinParts(r.paras, Math.max(cur.paras.length, Math.ceil(r.paras.join(' ').split(/\s+/).length / 90)));
+    imp.text = r.paras.length >= 2 ? r.title + '\n\n' + r.paras.join('\n\n') : t; imp.changes = r.changes || '';
+}
+function impTyped(v) { imp.text = v; const s = document.getElementById('imp-status'); if (s) s.innerHTML = impStatus(); const b = document.getElementById('imp-save'); if (b) impSaveBtn(b); }
+function impStatus() {
+    if (!imp.text.trim()) return '';
+    const st = impStory(); if (st.paras.length < 2) return `<span class="warn">⚠ This doesn't look like a whole story yet.</span>`;
+    const m = storyMins(st.paras);
+    return `<span class="okay">✓ Looks good: ${st.paras.length} paragraphs, about ${m} minute${m > 1 ? 's' : ''}.</span>${imp.changes ? `<br>What the AI changed: ${esc(imp.changes)}` : ''}`;
+}
+const impHasStory = () => { if (!imp.text.trim()) return false; const st = impStory(); return st.paras.length >= 2 && (st.title !== cur.title || st.paras.join('\n') !== cur.paras.join('\n')); };
+const impHasPic = () => !!imp.pic || (imp.noPic && !!cur.pic);
+function impSaveBtn(b) {
+    const s = impHasStory(), p = impHasPic();
+    b.disabled = !(s || p); b.textContent = s && p ? 'Save the story and picture' : s ? 'Save the improved story' : p ? (imp.noPic && !imp.pic ? 'Save without the picture' : 'Save the picture') : 'Save';
+}
+function impMyself() { imp.text = storyText(cur); imp.changes = ''; render(); setTimeout(() => { const b = document.getElementById('imp-text'); if (b) b.focus(); }, 50); }
 async function impSetPic(blob) {
     if (!blob || !/^image\//.test(blob.type || '')) { toast("That isn't a picture"); return; }
     const small = await shrinkPicture(blob).catch(() => null); if (!small) { toast("Couldn't open that picture"); return; }
@@ -2298,31 +2321,38 @@ async function impSetPic(blob) {
 function impChoosePic() { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { const f = i.files && i.files[0]; if (f) impSetPic(f); }; i.click(); }
 async function impPastePic() {
     try { for (const it of await navigator.clipboard.read()) { const t = it.types.find(x => /^image\//.test(x)); if (t) { await impSetPic(await it.getType(t)); return; } }
-        toast('No picture copied: try Choose picture'); } catch (e) { toast("This phone can't paste pictures: try Choose picture"); }
+        toast('No picture copied. In ChatGPT, press and hold the picture and tap Copy, or use Choose a picture.'); } catch (e) { toast("Your phone didn't allow that. Use Choose a picture instead."); }
 }
 function impRemovePic() { if (imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp.pic = null; imp.picUrl = ''; imp.noPic = true; render(); }
 function improveHtml() {
     if (!cur || !imp) return homeHtml();
-    const st = impStory(), w = st.paras.join(' ').split(/\s+/).filter(Boolean).length, m = storyMins(st.paras.length ? st.paras : ['']);
     const showOld = !imp.pic && !imp.noPic && cur.pic;
+    const step = (n, t) => `<h2 class="step"><span>${n}</span>${t}</h2>`;
     return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Improve the story</h1></div>
-      <button class="go" style="margin-top:6px" onclick="copyForAI()">📋 Copy for AI</button>
-      <p class="hint" style="text-align:center">Paste it into ChatGPT. It will improve the story and draw a picture.</p>
-      <h2 class="lab">The story</h2>
-      <textarea class="inp" id="imp-text" rows="12" oninput="imp.text=this.value">${esc(imp.text)}</textarea>
-      <p class="hint">${imp.changes ? `🤖 <b>What the AI changed:</b> ${esc(imp.changes)}<br>` : ''}${w.toLocaleString()} words · about ${m} minute${m > 1 ? 's' : ''}</p>
-      <button class="btn wide" onclick="impPasteStory()">📥 Paste story</button>
-      <h2 class="lab">The picture</h2>
+      ${step(1, 'Copy your story')}
+      <div class="impbox">${esc(storyText(cur))}</div>
+      <button class="btn wide" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Copy the story for the AI'}</button>
+      <p class="hint">This copies the story, with instructions for the AI to improve it and draw a picture.</p>
+      ${step(2, 'Ask the AI')}
+      <p class="hint" style="margin-top:0">Open ChatGPT, paste into the message box and send. When it has replied, tap the copy button under its reply. If it drew a picture, press and hold the picture and tap Save (or Copy).</p>
+      <a class="btn wide" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+      ${step(3, 'Paste the improved story')}
+      <button class="btn wide" onclick="impPasteStory()">📥 Paste the AI's reply here</button>
+      <textarea class="inp" id="imp-text" rows="10" placeholder="The improved story will appear here." oninput="impTyped(this.value)">${esc(imp.text)}</textarea>
+      <p class="hint" id="imp-status">${impStatus()}</p>
+      <button class="small" style="margin-top:2px" onclick="impMyself()">✏️ Or edit the story myself</button>
+      ${step(4, 'Add the picture')}
       <div class="impframe">${imp.picUrl ? `<img src="${imp.picUrl}" alt="">` : showOld ? `<img data-pic="${cur.id}" alt="">` : '<span>No picture yet</span>'}</div>
-      <div style="display:flex;gap:8px"><button class="btn" style="flex:1;margin:8px 0 0" onclick="impPastePic()">📋 Paste picture</button><button class="btn" style="flex:1;margin:8px 0 0" onclick="impChoosePic()">📷 Choose picture</button></div>
-      ${imp.picUrl || showOld ? `<div style="text-align:center"><button class="small" style="margin-top:10px" onclick="impRemovePic()">Remove the picture</button></div>` : ''}
-      <div style="display:flex;gap:10px;margin-top:22px"><button class="alt" style="flex:1;margin:0" onclick="impCancel()">Cancel</button><button class="go" style="flex:2;margin:0" onclick="impSave()">Save</button></div>`;
+      <button class="btn wide" onclick="impPastePic()">📥 Paste the AI's picture here</button>
+      <button class="btn wide" onclick="impChoosePic()">📷 Choose a picture from my phone</button>
+      ${imp.picUrl || showOld ? `<button class="small" style="margin-top:8px" onclick="impRemovePic()">Remove the picture</button>` : ''}
+      ${step(5, 'Save')}
+      <button class="go" id="imp-save" onclick="impSave()">Save</button>
+      <button class="alt" onclick="impCancel()">Cancel: keep the story as it was</button>`;
 }
 function impCancel() { if (imp && imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp = null; go('story'); }
 function impSave() {
-    const st = impStory();
-    if (!st.paras.length) { toast('The story is empty'); return; }
-    const textChanged = st.title !== cur.title || st.paras.join('\n') !== cur.paras.join('\n'), picChanged = !!imp.pic || (imp.noPic && cur.pic);
+    const textChanged = impHasStory(), picChanged = impHasPic(), st = textChanged ? impStory() : cur;
     if (!textChanged && !picChanged) { impCancel(); return; }
     const kept = saved.find(s => s.id === cur.id);
     const lost = textChanged && kept && kept.voice ? kept.voice.parts.filter(k => !(k === -1 ? st.title === kept.title : st.paras[k] === kept.paras[k])).length : 0;
