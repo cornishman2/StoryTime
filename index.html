@@ -1437,7 +1437,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.29';
+const APP_VERSION = '0.30';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1938,33 +1938,41 @@ let wz = null;   // the welcome: { step, name, inStory, pron, pin, pin2, kids: [
 function welcomeStart() { wz = { step: 0, name: '', inStory: true, pron: 'he', pin: '', pin2: '', kids: [] }; screen = 'welcome'; }
 function welcomeHtml() {
     const w = wz, dots = `<div class="wzdots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === w.step ? 'on' : ''}"></i>`).join('')}</div>`;
-    const next = (label, fn, off) => `<button class="go" ${off ? 'disabled style="opacity:.45"' : ''} onclick="${fn}">${label}</button>`;
+    const next = (label, fn) => `<button class="go" onclick="${fn}">${label}</button>`;
     if (w.step === 0) return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>A brand-new bedtime story, every night</p></div>
       <div class="card wz"><p>StoryTime makes up gentle bedtime stories with your children as the heroes, and reads them aloud. You can record your own voice reading them too.</p>
       <p>Setting up takes about a minute: who you are, a PIN, and the children's names.</p></div>
       ${next("Let's set up", 'wzGo(1)')}<div style="text-align:center"><button class="small" onclick="wzSkip()">Skip for now</button></div>${dots}`;
     if (w.step === 1) return `<div class="card wz"><h3>What do the children call you?</h3><p>For example Papa, Nanna, Grandad or Mummy.</p>
-      <input class="inp" id="wz-name" maxlength="20" value="${esc(w.name)}" placeholder="Papa" oninput="wz.name=cleanName(this.value);wzRefresh()">
+      <input class="inp" id="wz-name" maxlength="20" value="${esc(w.name)}" placeholder="Type a name here" oninput="wz.name=cleanName(this.value)">
       <p>In stories, say:</p>${seg([['he', 'he / him'], ['she', 'she / her']], w.pron, 'wzPron')}
       <p>Would you like to be in the stories? You come along on the Secret Way adventures (and always trip over something).</p>${seg([['yes', 'Yes please'], ['no', 'No thanks']], w.inStory ? 'yes' : 'no', 'wzIn')}</div>
-      ${next('Next', 'wzGo(2)', !w.name.trim())}${dots}`;
+      ${next('Next', 'wzGo(2)')}${dots}`;
     if (w.step === 2) return `<div class="card wz"><h3>Choose a 4-number PIN</h3><p>Only grown-ups can change settings, edit stories or open stories sent from other people.</p>
-      <input class="inp pinin" id="wz-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(w.pin)}" oninput="wz.pin=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin;wzRefresh()">
-      <p>Type it again</p><input class="inp pinin" id="wz-pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(w.pin2)}" oninput="wz.pin2=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin2;wzRefresh()">
+      <input class="inp pinin" id="wz-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(w.pin)}" oninput="wz.pin=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin;wzRefresh()">
+      <p>Type it again</p><input class="inp pinin" id="wz-pin2" type="password" inputmode="numeric" maxlength="4" value="${esc(w.pin2)}" oninput="wz.pin2=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin2;wzRefresh()">
       <p class="hint" id="wz-pinmsg">${w.pin2.length === 4 && w.pin !== w.pin2 ? "The two PINs don't match" : ''}</p></div>
-      ${next('Next', 'wzGo(3)', !(w.pin.length === 4 && w.pin === w.pin2))}${dots}`;
+      ${next('Next', 'wzGo(3)')}${dots}`;
     if (w.step === 3) return `<div class="card wz"><h3>Who are the stories for?</h3><p>Add each child. They'll be the heroes of their stories.</p>
       ${w.kids.map((k, i) => `<div class="mini"><span class="kid" style="width:36px;height:36px;font-size:17px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(k.name.charAt(0))}</span><span class="t"><b>${esc(k.name)}</b><br><span style="color:var(--soft)">${k.pron === 'he' ? 'he / him' : 'she / her'}</span></span><button class="btn red" onclick="wz.kids.splice(${i},1);render()">✕</button></div>`).join('')}
       <input class="inp" id="wz-kid" maxlength="20" placeholder="A child's name">
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="wzKid('she')">Add (she)</button><button class="btn" style="flex:1;margin:0" onclick="wzKid('he')">Add (he)</button></div></div>
-      ${next(w.kids.length ? 'Next' : 'Add at least one child', 'wzGo(4)', !w.kids.length)}<div style="text-align:center"><button class="small" onclick="wzGo(1)">← Back</button></div>${dots}`;
+      ${next('Next', 'wzGo(4)')}<div style="text-align:center"><button class="small" onclick="wzGo(1)">← Back</button></div>${dots}`;
     return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
       <div class="card wz"><p>Tap <b>Make a story</b> to choose who, where and what happens, or <b>Surprise story</b> to have everything picked for you.</p>
       <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
       ${next('Start', 'wzFinish()')}${dots}`;
 }
-function wzRefresh() { const b = document.querySelector('.go'); const ok = wz.step === 1 ? !!wz.name.trim() : wz.step === 2 ? (wz.pin.length === 4 && wz.pin === wz.pin2) : true;
-    if (b) { b.disabled = !ok; b.style.opacity = ok ? '' : '.45'; } const m = document.getElementById('wz-pinmsg'); if (m) m.textContent = wz.pin2.length === 4 && wz.pin !== wz.pin2 ? "The two PINs don't match" : ''; }
+function resetAsk() {
+    sheet('Wipe StoryTime and start again?', 'Everything in StoryTime on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone. Trekta and Detekta are not affected.', 'Wipe and start again', async () => {
+        stopReading();
+        Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
+        try { if (_db) { _db.close(); _db = null; } } catch (e) {}
+        try { await new Promise(res => { const r = indexedDB.deleteDatabase('storytime'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (e) {}
+        location.reload();
+    }, true);
+}
+function wzRefresh() { const m = document.getElementById('wz-pinmsg'); if (m) m.textContent = wz.pin2.length === 4 && wz.pin !== wz.pin2 ? "The two PINs don't match" : ''; }
 function wzPron(v) { wz.pron = v; render(); }
 function wzIn(v) { wz.inStory = v === 'yes'; render(); }
 function wzKid(pron) {
@@ -1973,7 +1981,17 @@ function wzKid(pron) {
     if (wz.kids.some(k => k.name.toLowerCase() === n.toLowerCase())) { toast(n + ' is already added'); return; }
     wz.kids.push({ name: n, pron }); render(); setTimeout(() => { const j = document.getElementById('wz-kid'); if (j) j.focus(); }, 50);
 }
-function wzGo(step) { wz.step = step; render(); window.scrollTo(0, 0); setTimeout(() => { const i = document.querySelector('.wz .inp'); if (i && step !== 4) i.focus(); }, 60); }
+function wzGo(step) {
+    if (step > wz.step) {   // moving on: check this step first, and say plainly what's missing
+        const nm = document.getElementById('wz-name'); if (nm) wz.name = cleanName(nm.value);
+        const kid = document.getElementById('wz-kid');
+        const say = (msg, el) => { toast(msg); const e = el && document.getElementById(el); if (e) e.focus(); };
+        if (wz.step === 1 && !wz.name.trim()) return say('Please type the name the children call you, for example Papa', 'wz-name');
+        if (wz.step === 2 && wz.pin.length < 4) return say('Please type a 4-number PIN', 'wz-pin');
+        if (wz.step === 2 && wz.pin !== wz.pin2) return say(wz.pin2.length < 4 ? 'Please type the PIN again, to be sure' : "The two PINs don't match. Please try again", 'wz-pin2');
+        if (wz.step === 3 && !wz.kids.length) { if (kid && kid.value.trim()) return say('Tap Add (she) or Add (he) to add ' + cap(kid.value.trim()), 'wz-kid'); return say("Please type a child's name, then tap Add", 'wz-kid'); }
+    }
+    wz.step = step; render(); window.scrollTo(0, 0); setTimeout(() => { const i = document.querySelector('.wz .inp'); if (i && step !== 4) i.focus(); }, 60); }
 function wzSkip() { LS.set('welcomed', true); wz = null; go('home'); }
 function wzFinish() {
     const name = cap(wz.name.trim());
@@ -3113,6 +3131,8 @@ function settingsHtml() {
       <div class="card"><h3>Saved stories</h3><p>${saved.length} saved, ${saved.filter(s => s.voice).length} with a recorded voice.</p>
         <button class="btn red" ${saved.length ? '' : 'disabled'} onclick="sheet('Delete all saved stories?','Every saved story and every recording will be removed from this phone.','Delete all',()=>{saved.forEach(s=>audioDeleteStory(s.id));saved=[];tonight={};LS.set('saved',saved);LS.set('tonight',tonight);render();},true)">Delete all saved stories</button></div>
       <div class="card"><h3>Help improve StoryTime</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
+      <div class="card"><h3>Start StoryTime again</h3><p>Wipes StoryTime completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day. Trekta and Detekta are not touched.</p>
+        <button class="btn red" onclick="resetAsk()">Start StoryTime again</button></div>
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
       <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
