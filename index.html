@@ -222,6 +222,19 @@ body.withtabs.onstory #app{padding-bottom:calc(env(safe-area-inset-bottom) + 180
 .sortbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--soft);font-size:14px;margin:4px 0}
 .sortbar button{padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.07);font-size:14px}.sortbar button.on{background:rgba(255,210,122,.18);color:var(--gold)}
 .sortbar .selb{margin-left:auto}.sortbar .btn{margin:0;padding:6px 12px;font-size:14px}
+.sitem{margin:8px 0}.sitem .srow{margin:0}.sitem.open .srow{border-radius:18px 18px 0 0}
+.sexp{background:rgba(255,255,255,.05);border-radius:0 0 18px 18px;padding:6px 12px 14px;border-top:1px solid rgba(255,255,255,.06)}
+.sexp .lab2{display:block;margin:12px 2px 4px}
+.chtable{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.chtable div{display:contents}.chtable span{color:var(--soft)}.chtable b{font-weight:600}
+.picstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.picstrip button{position:relative;flex:none;width:84px;height:84px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.07)}
+.picstrip img{width:100%;height:100%;object-fit:cover;opacity:0}.picstrip img.ok{opacity:1}
+.picstrip i{position:absolute;left:4px;top:4px;z-index:1;background:var(--gold);color:#2a1d00;font-style:normal;font-size:11px;font-weight:800;padding:1px 6px;border-radius:99px}
+.picstrip .addpic{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;border:2px dashed rgba(255,255,255,.18)}.picstrip .addpic span{font-size:12px;color:var(--soft)}
+img.spic.inline{margin:18px 0}
+.remake{background:rgba(255,210,122,.1);border:1px solid rgba(255,210,122,.3);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}
+.srow .more3{font-size:18px}
+#toast{white-space:normal !important;max-width:calc(100vw - 40px);text-align:center;line-height:1.35}
 </style>
 </head>
 <body>
@@ -1470,7 +1483,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.36';
+const APP_VERSION = '0.37';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2168,7 +2181,10 @@ function buildHtml() {
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
     const trans = Object.assign({ none: { label: 'None', emoji: '🚫' } }, kit.transport);
     const conf = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.conflicts);
-    return `<div class="top"><h1>Make a story</h1></div>
+    const rs = remakeFrom && saved.find(s => s.id === remakeFrom);
+    if (remakeFrom && !rs) remakeFrom = null;
+    return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1></div>
+      ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then make a new version (the old one is kept), or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       ${whoRowHtml()}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
       <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
@@ -2184,10 +2200,10 @@ function buildHtml() {
       ${worryRowHtml()}
       <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
       </div>` : ''}
-      <button class="go" onclick="tellStory()">Tell me a story</button>
+      ${rs ? `<button class="go" onclick="remakeNew()">✨ Make a new version</button><button class="alt" onclick="remakeReplace()">Replace "${esc(rs.title)}"</button>` : `<button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
-      <h2 class="lab" style="margin-top:28px">Or a Classic Tale</h2>
-      ${MODES[S.mode].classics.filter(c => !hidden.classics.includes(c.id)).map(c => `<button class="row" onclick="openClassic('${c.id}')"><span class="e">${c.emoji}</span><span><b>${esc(c.title)}</b><span>${esc(c.from)} · about ${storyMins(c.paras)} minutes</span></span></button>`).join('')}
+      <h2 class="lab" style="margin-top:28px">Or a Classic Tale</h2>`}
+      ${rs ? '' : MODES[S.mode].classics.filter(c => !hidden.classics.includes(c.id)).map(c => `<button class="row" onclick="openClassic('${c.id}')"><span class="e">${c.emoji}</span><span><b>${esc(c.title)}</b><span>${esc(c.from)} · about ${storyMins(c.paras)} minutes</span></span></button>`).join('')}
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
 }
 let moreOpen = false;
@@ -2334,7 +2350,13 @@ async function picURL(s) {
     const b = await audioGet(s.id + '|pic'); if (!b) return '';
     return (picCache[k] = URL.createObjectURL(b));
 }
+async function picKeyURL(key, ver) {
+    const c = key + '@' + ver; if (picCache[c]) return picCache[c];
+    const b = await audioGet(key); if (!b) return '';
+    return (picCache[c] = URL.createObjectURL(b));
+}
 function fillPics() {
+    document.querySelectorAll('img[data-pk]').forEach(async img => { const u = await picKeyURL(img.dataset.pk, img.dataset.v || ''); if (u) { img.src = u; img.classList.add('ok'); } });
     document.querySelectorAll('img[data-pic]').forEach(async img => { const s = saved.find(x => x.id === img.dataset.pic) || (cur && cur.id === img.dataset.pic ? cur : null); const u = await picURL(s); if (u) { img.src = u; img.classList.add('ok'); } });
 }
 /** Shrink a picture to about 100 KB, so hundreds of stories fit easily. */
@@ -2352,6 +2374,43 @@ function keepCur() {   // make sure the open story is kept, so a picture can be 
     let s = saved.find(x => x.id === cur.id);
     if (!s) { s = keepStory(cur, { plan: cur.plan, segs: cur.segs, choice: cur.choice }); toast('Kept in My Stories'); }
     return s;
+}
+/** Add a picture to a saved story: the first is the cover, the rest go through the story. */
+async function addPicture(id, small) {
+    const s = saved.find(x => x.id === id); if (!s || !small) return;
+    if (!s.pic) { await audioPut(id + '|pic', small); s.pic = Date.now(); }
+    else { const k = id + '|p' + Date.now(); await audioPut(k, small); s.morePics = (s.morePics || []).concat({ k, t: Date.now() }); }
+    LS.set('saved', saved); if (cur && cur.id === id) cur = Object.assign({}, cur, { pic: s.pic, morePics: s.morePics });
+}
+async function makeCover(id, key) {
+    const s = saved.find(x => x.id === id); if (!s || !s.pic) return;
+    const a = await audioGet(id + '|pic'), b = await audioGet(key); if (!a || !b) return;
+    await audioPut(id + '|pic', b); await audioPut(key, a); const t = Date.now(); s.pic = t; (s.morePics || []).forEach(p => { if (p.k === key) p.t = t; });
+    LS.set('saved', saved); if (cur && cur.id === id) cur = Object.assign({}, cur, { pic: s.pic, morePics: s.morePics }); sheetClose(); render(); toast('That picture is now the cover');
+}
+function removePicKey(id, key) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    sheet('Remove this picture?', 'Only the picture is removed, not the story.', 'Remove', async () => {
+        if (key === id + '|pic') {
+            const next = (s.morePics || [])[0];
+            if (next) { const b = await audioGet(next.k); if (b) await audioPut(id + '|pic', b); await audioDel(next.k); s.morePics = s.morePics.slice(1); s.pic = Date.now(); }
+            else { await audioDel(id + '|pic'); delete s.pic; }
+        } else { await audioDel(key); s.morePics = (s.morePics || []).filter(p => p.k !== key); }
+        LS.set('saved', saved); if (cur && cur.id === id) cur = Object.assign({}, cur, { pic: s.pic, morePics: s.morePics }); render();
+    }, true);
+}
+function picMenu(id, key) {
+    const s = saved.find(x => x.id === id); if (!s) return; const isCover = key === id + '|pic';
+    document.getElementById('sheet-in').innerHTML = `<h3>${isCover ? '⭐ The cover picture' : 'A picture in the story'}</h3>
+      ${isCover ? '' : `<button class="row" style="margin:6px 0" onclick="makeCover('${id}','${key}')"><span class="e">⭐</span><span><b>Make it the cover</b><span>Shown in the list and at the top of the story</span></span></button>`}
+      <button class="row" style="margin:6px 0" onclick="sheetClose();removePicKey('${id}','${key}')"><span class="e">🗑️</span><span><b>Remove the picture</b></span></button>
+      <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function addPicFor(id, how) {
+    const go2 = async blob => { const small = await shrinkPicture(blob).catch(() => null); if (!small) { toast("Couldn't open that picture"); return; } await addPicture(id, small); render(); toast('Picture added'); };
+    if (how === 'paste') { (async () => { try { for (const it of await navigator.clipboard.read()) { const t = it.types.find(x => /^image\//.test(x)); if (t) return go2(await it.getType(t)); } toast('No picture copied'); } catch (e) { toast("Your phone didn't allow that. Use Choose instead."); } })(); return; }
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { const f = i.files && i.files[0]; if (f) go2(f); }; i.click();
 }
 async function savePicture(blob, id) {
     if (!blob || !/^image\//.test(blob.type || '')) { toast("That isn't a picture"); return; }
@@ -2425,10 +2484,10 @@ function impStatus() {
     return `<span class="okay">✓ Looks good: ${st.paras.length} paragraphs, about ${m} minute${m > 1 ? 's' : ''}.</span>${imp.changes ? `<br>What the AI changed: ${esc(imp.changes)}` : ''}`;
 }
 const impHasStory = () => { if (!imp.text.trim()) return false; const st = impStory(); return st.paras.length >= 2 && (st.title !== cur.title || st.paras.join('\n') !== cur.paras.join('\n')); };
-const impHasPic = () => !!imp.pic || (imp.noPic && !!cur.pic);
+const impHasPic = () => !!imp.pic;
 function impSaveBtn(b) {
     const s = impHasStory(), p = impHasPic();
-    b.disabled = !(s || p); b.textContent = s && p ? 'Save the story and picture' : s ? 'Save the improved story' : p ? (imp.noPic && !imp.pic ? 'Save without the picture' : 'Save the picture') : 'Save';
+    b.disabled = !(s || p); b.textContent = s && p ? 'Save the story and picture' : s ? 'Save the improved story' : p ? 'Save the picture' : 'Save';
 }
 function impMyself() { imp.text = storyText(cur); imp.changes = ''; render(); setTimeout(() => { const b = document.getElementById('imp-text'); if (b) b.focus(); }, 50); }
 async function impSetPic(blob) {
@@ -2445,7 +2504,7 @@ async function impPastePic() {
 function impRemovePic() { if (imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp.pic = null; imp.picUrl = ''; imp.noPic = true; render(); }
 function improveHtml() {
     if (!cur || !imp) return homeHtml();
-    const showOld = !imp.pic && !imp.noPic && cur.pic;
+    const showOld = false, nPics = (cur.pic ? 1 : 0) + (cur.morePics || []).length;
     const step = (n, t) => `<h2 class="step"><span>${n}</span>${t}</h2>`;
     return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Improve the story</h1></div>
       ${step(1, 'Copy your story')}
@@ -2461,10 +2520,11 @@ function improveHtml() {
       <p class="hint" id="imp-status">${impStatus()}</p>
       <button class="small" style="margin-top:2px" onclick="impMyself()">✏️ Or edit the story myself</button>
       ${step(4, 'Add the picture')}
-      <div class="impframe">${imp.picUrl ? `<img src="${imp.picUrl}" alt="">` : showOld ? `<img data-pic="${cur.id}" alt="">` : '<span>No picture yet</span>'}</div>
+      <p class="hint" style="margin-top:0">${nPics ? `This story has ${nPics} picture${nPics > 1 ? 's' : ''}. A new one is added, ${cur.pic ? 'to appear in the story' : 'as the cover'}. To change the cover or remove pictures, open the story in Stories and tap ▸.` : 'The first picture becomes the cover.'}</p>
+      <div class="impframe">${imp.picUrl ? `<img src="${imp.picUrl}" alt="">` : '<span>No new picture yet</span>'}</div>
       <button class="btn wide" onclick="impPastePic()">📥 Paste the AI's picture here</button>
       <button class="btn wide" onclick="impChoosePic()">📷 Choose a picture from my phone</button>
-      ${imp.picUrl || showOld ? `<button class="small" style="margin-top:8px" onclick="impRemovePic()">Remove the picture</button>` : ''}
+      ${imp.picUrl ? `<button class="small" style="margin-top:8px" onclick="impRemovePic()">Don't add this picture</button>` : ''}
       ${step(5, 'Save')}
       <button class="go" id="imp-save" onclick="impSave()">Save</button>
       <button class="alt" onclick="impCancel()">Cancel: keep the story as it was</button>`;
@@ -2479,8 +2539,7 @@ function impSave() {
         if (textChanged) { editDraft = { mode: 'edit', title: st.title, paras: st.paras }; await editSave(true); }
         else { cur = Object.assign({}, keepCur(), { fromSaved: true }); }
         const s = saved.find(x => x.id === cur.id);
-        if (imp && imp.pic) { await audioPut(s.id + '|pic', imp.pic); s.pic = Date.now(); }
-        else if (imp && imp.noPic && s.pic) { await audioDel(s.id + '|pic'); delete s.pic; }
+        if (imp && imp.pic) await addPicture(s.id, imp.pic);
         LS.set('saved', saved); if (imp && imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp = null;
         cur = Object.assign({}, s, { fromSaved: true }); go('story');
         toast(lost ? `Saved. ${lost} part${lost > 1 ? 's' : ''} to record again: tap 🎙️` : 'Saved');
@@ -2616,7 +2675,9 @@ function storyHtml() {
         <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? '' : `<button class="micbig" onclick="startRecord()"><span class="e">🎙️</span><span><b>${cur.voice ? 'Finish recording your voice' : 'Record your own voice'}</b><span>${cur.voice ? 'Some parts still need your voice' : 'Read this story aloud, a part at a time, so the children hear you'}</span></span></button>`}
-        ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
+        ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
+            more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
+            return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
         <div class="end">✨ The End ✨</div>
 </div>
       <div class="bar" id="bar">${playing() ? playerBar() : idleBar(isSaved)}</div>`;
@@ -2720,15 +2781,85 @@ function sortList(list) {
 function rowsHtml(list, from) {
     const recent = from === 'recent';
     return list.map(s => { const sel = libSel && libSel.includes(s.id);
-        return `<div class="srow ${sel ? 'sel' : ''}">
+        const open = !recent && !libSel && libOpen === s.id;
+        return `<div class="sitem ${open ? 'open' : ''}"><div class="srow ${sel ? 'sel' : ''}">
         ${libSel ? `<button class="tickbox" onclick="libTick('${s.id}')" aria-label="Choose">${sel ? '✓' : ''}</button>` : ''}
         <button class="thumb" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span>${esc(s.emoji || '📖')}</span>`}</button>
         <button class="sinfo" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}"><b>${esc(s.title)}</b><span class="sch">${esc(choicesLine(s))}</span>
           <span class="smeta">${s.voice ? '🎙️ ' + esc(s.voice.by) + ' · ' : ''}${s.edited ? '✏️ · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
         ${recent ? `<div class="sact"><button class="btn" style="margin:0;padding:8px 10px;font-size:14px" onclick="cur=Object.assign({},recentFull.find(x=>x.id==='${s.id}'));saveInto()">Save</button><button class="more3" onclick="storyHold('${s.id}')" aria-label="More">⋯</button></div>` : libSel ? '' : `<div class="sact"><button class="fav" onclick="setFav('${s.id}')" aria-label="Favourite">${s.fav ? '❤️' : '🤍'}</button>
           <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="${(s.stars || 0) >= n ? 'on' : ''}" onclick="setStars('${s.id}',${n})" aria-label="${n} stars">★</button>`).join('')}</div>
-          <button class="more3" onclick="storyHold('${s.id}')" aria-label="More">⋯</button></div>`}
-      </div>`; }).join('');
+          <button class="more3" onclick="libOpen=libOpen==='${s.id}'?null:'${s.id}';render()" aria-label="${open ? 'Contract' : 'Expand'}">${open ? '▾' : '▸'}</button></div>`}
+      </div>${open ? expandHtml(s) : ''}</div>`; }).join('');
+}
+let libOpen = null;   // the story expanded in the list
+function choicesFull(s) {
+    if (s.kind === 'classic') return [['Classic Tale', s.from || '']];
+    const p = s.plan; if (!p) return [['Made from', s.from || 'a story file']];
+    const kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : '', hs = p.heroes || [];
+    const NA = naughtyAll();
+    return [['Who', andList(hs)], ['Friend', p.friend || ''], ['Where', lab(kit.places, p.place)], ['Getting there', p.transport ? lab(kit.transport, p.transport) : 'No journey'],
+        ['Adventure', lab(kit.problems, p.problem)], ['Naughty one', p.naughty ? lab(NA, p.naughty) : 'Nobody'], ['Conflict', p.conflict ? lab(kit.conflicts, p.conflict) : 'None'],
+        ['Theme', (p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'None'],
+        ['Special power', (p.powers || []).map(q => lab(kit.powers, q.key) + (q.who != null && hs[q.who] ? ` (${hs[q.who]})` : '')).join(', ') || 'None'],
+        ['To grow through', p.worry ? lab(kit.worries, p.worry.key) + (p.worry.who != null && hs[p.worry.who] ? ` (${hs[p.worry.who]})` : '') : 'None'],
+        ['Ending', lab(kit.endingsList, p.ending)], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
+}
+function expandHtml(s) {
+    const pics = (s.pic ? [{ k: s.id + '|pic', t: s.pic, cover: true }] : []).concat((s.morePics || []).map(p => Object.assign({}, p)));
+    const canRemake = s.kind !== 'classic' && s.plan && s.choice;
+    return `<div class="sexp">
+      <label class="lab2">Title</label><input class="inp" maxlength="100" value="${esc(s.title)}" onchange="setTitle('${s.id}',this.value)">
+      <label class="lab2">How it was made</label>
+      <div class="chtable">${choicesFull(s).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+      ${s.edited ? `<p class="hint">✏️ The words were changed after it was made (improved or edited).</p>` : ''}
+      ${canRemake ? `<button class="btn wide" onclick="startRemake('${s.id}')">✏️ Change the choices</button>` : ''}
+      <label class="lab2">Pictures${pics.length ? ` (${pics.length})` : ''}</label>
+      <div class="picstrip">${pics.map(p => `<button onclick="picMenu('${s.id}','${p.k}')">${p.cover ? '<i>Cover</i>' : ''}<img data-pk="${p.k}" data-v="${p.t}" alt=""></button>`).join('')}
+        <button class="addpic" onclick="addPicFor('${s.id}','choose')">📷<span>Choose</span></button><button class="addpic" onclick="addPicFor('${s.id}','paste')">📋<span>Paste</span></button></div>
+      <p class="hint" style="margin-top:2px">${pics.length > 1 ? 'The cover shows first; the others appear through the story as it is read.' : 'The first picture is the cover. More pictures appear through the story as it is read.'}</p>
+      <label class="lab2">Notes</label><textarea class="inp" rows="2" maxlength="600" placeholder="Your own notes, for example: the girls loved the tunnel bit" onchange="setNotes('${s.id}',this.value)">${esc(s.notes || '')}</textarea>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="openSaved('${s.id}')">📖 Open</button><button class="btn" style="flex:1;margin:0" onclick="moveAsk('${s.id}')">📁 Move</button><button class="btn red" style="flex:1;margin:0" onclick="askRemoveSaved('${s.id}')">🗑️ Delete</button></div>
+      ${(s.segs || []).length || s.kind === 'classic' ? `<button class="small" style="margin-top:10px" onclick="hideStory('${s.id}')">👎 ${s.kind === 'classic' ? 'Take off the Classic Tales shelf' : "Don't use these story pieces again"}</button>` : ''}
+    </div>`;
+}
+function setNotes(id, v) { const s = saved.find(x => x.id === id); if (!s) return; s.notes = String(v).replace(/[<>]/g, '').slice(0, 600); LS.set('saved', saved); }
+async function setTitle(id, v) {
+    const s = saved.find(x => x.id === id); const t = String(v || '').replace(/[<>{}]/g, '').trim(); if (!s || !t || t === s.title) return;
+    s.title = t; let note = '';
+    if (s.voice && s.voice.parts.includes(-1)) { s.voice.parts = s.voice.parts.filter(k => k !== -1); await audioDel(id + '|-1'); note = ' The recording of the old title was removed.'; }
+    LS.set('saved', saved); if (cur && cur.id === id) cur = Object.assign({}, cur, { title: t, voice: s.voice }); render(); toast('Title changed.' + note);
+}
+// --- remaking a story with changed choices: a new version (keeps the old one), or replace it ---
+let remakeFrom = null;
+function startRemake(id) {
+    const s = saved.find(x => x.id === id); if (!s || !s.plan) return;
+    const p = s.plan, c = Object.assign({ heroes: [], themes: [] }, JSON.parse(JSON.stringify(s.choice || {})));
+    c.place = c.place || p.place; c.problem = c.problem || p.problem; c.transport = c.transport || p.transport || 'none';
+    c.naughty = c.naughty && c.naughty !== 'none' ? c.naughty : (p.naughty || 'none'); c.conflict = c.conflict && c.conflict !== 'none' ? c.conflict : (p.conflict || 'none');
+    c.ending = c.ending || p.ending; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
+    choice = c; if (!choice.friend) { const fl = friendList(); choice.friend = Object.keys(fl).find(k => fl[k].name === p.friend) || null; }
+    remakeFrom = id; moreOpen = true; go('build');
+}
+function remakeCancel() { const id = remakeFrom; remakeFrom = null; libFolder = (saved.find(s => s.id === id) || {}).folder || null; libOpen = id; go('saved'); }
+function remakeNew() {
+    const old = saved.find(s => s.id === remakeFrom); if (!old) { remakeFrom = null; return tellStory(); }
+    if (limitReached()) return go('limit');
+    const st = buildStory(choice); countStory();
+    const s = keepStory(st, { plan: st.plan, segs: st.segs, choice: st.choice, folder: old.folder });
+    remakeFrom = null; cur = Object.assign({}, s, { fromSaved: true }); remember(cur); go('story');
+    toast('New version saved in ' + ((folders.find(f => f.id === old.folder) || {}).name || 'the folder') + '. The old one is kept too.');
+}
+function remakeReplace() {
+    const old = saved.find(s => s.id === remakeFrom); if (!old) return;
+    const warn = [old.voice ? `<b>${esc(old.voice.by)}'s recording will be deleted</b>, because the words will be different.` : '',
+        old.edited ? '<b>The improvements and edits will be lost.</b>' : '', old.pic ? 'The pictures are kept, but they may not match the new story.' : ''].filter(Boolean).join('<br>');
+    sheet(`Replace "${esc(old.title)}"?`, `The story will be written again with the new choices. The old words can't be got back.${warn ? '<br><br>' + warn : ''}<br><br>To keep the old one, choose "Make a new version" instead.`, 'Replace it', async () => {
+        const st = buildStory(choice); countStory();
+        if (old.voice) { for (const k of old.voice.parts) await audioDel(old.id + '|' + k); delete old.voice; }
+        Object.assign(old, { title: st.title, emoji: st.emoji, paras: st.paras, plan: st.plan, segs: st.segs, choice: st.choice, edited: false, time: Date.now() });
+        LS.set('saved', saved); remakeFrom = null; cur = Object.assign({}, old, { fromSaved: true }); remember(cur); go('story'); toast('Story replaced');
+    }, true);
 }
 function setFav(id) { const s = saved.find(x => x.id === id); if (!s) return; s.fav = !s.fav; LS.set('saved', saved); render(); }
 function setStars(id, n) { const s = saved.find(x => x.id === id); if (!s) return; s.stars = s.stars === n ? 0 : n; LS.set('saved', saved); render(); }
@@ -2822,6 +2953,7 @@ async function importFile(f) {
                 from: clean(s.from).slice(0, 60), plan: s.plan, choice: s.choice, segs: s.segs, edited: !!s.edited, fav: !!s.fav, stars: Math.max(0, Math.min(5, +s.stars || 0)), time: +s.time || Date.now(), folder: fmap[s.folder] || 'f_main' };
             if (s.voice && Array.isArray(s.voice.parts)) n.voice = { by: clean(s.voice.by).slice(0, 20) || 'Someone special', parts: s.voice.parts.map(Number).filter(k => k >= -1) };
             if (s.pic) n.pic = Date.now();
+            if (Array.isArray(s.morePics)) n.morePics = s.morePics.filter(p => p && typeof p.k === 'string' && p.k.startsWith(n.id + '|p')).map(p => ({ k: p.k, t: Date.now() }));
             if (!own) { n.pending = true; n.forName = ''; }
             saved.push(n);
         }
@@ -2958,7 +3090,8 @@ function readFrom(i, resumeK) {
         if (n >= cur.paras.length) { finished(g); return; }
         readAt = { n, k: k || 0 };
         const el = document.getElementById('p' + n);
-        if (el) { el.classList.add('now'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        const pic = document.getElementById('pp' + n);   // a picture comes up as the story reaches it
+        if (el) { el.classList.add('now'); (pic || el).scrollIntoView({ behavior: 'smooth', block: pic ? 'start' : 'center' }); }
         playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), 700), k);
     };
     try { speechSynthesis.cancel(); } catch (e) {}
@@ -3195,8 +3328,9 @@ async function sendStoryApp(id) {
     const audio = {};
     if (s.voice) for (const k of s.voice.parts) { const b = await audioGet(id + '|' + k); if (b) audio[k] = { type: b.type || 'audio/wav', data: await blobToB64(b) }; }
     let pic = null; if (s.pic) { const b = await audioGet(id + '|pic'); if (b) pic = { type: b.type || 'image/jpeg', data: await blobToB64(b) }; }
+    const morePics = []; for (const p of s.morePics || []) { const b = await audioGet(p.k); if (b) morePics.push({ type: b.type || 'image/jpeg', data: await blobToB64(b) }); }
     const kids = (s.forKids && s.forKids.length ? s.forKids : [s.child]).map(childById).filter(Boolean), kid = kids[0] || null;
-    const pack = { pic, app: 'StoryTime', format: 1, sent: Date.now(), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
+    const pack = { pic, morePics, app: 'StoryTime', format: 1, sent: Date.now(), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
     const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
@@ -3221,6 +3355,9 @@ async function importStory(input) {
         parts.length ? { voice: { by: clean(pack.voice.by).slice(0, 20) || 'Someone special', parts: parts.sort((a, b) => a - b) } } : null);
     if (pack.pic && /^image\/(jpeg|png|webp)$/.test(pack.pic.type || '') && String(pack.pic.data || '').length < 4e6) {
         try { await audioPut(id + '|pic', b64ToBlob(pack.pic.data, pack.pic.type)); s.pic = Date.now(); } catch (e) {} }
+    if (s.pic && Array.isArray(pack.morePics)) for (const [j, mp] of pack.morePics.slice(0, 30).entries()) {
+        if (!mp || !/^image\/(jpeg|png|webp)$/.test(mp.type || '') || String(mp.data || '').length > 4e6) continue;
+        try { const k = id + '|p' + (Date.now() + j); await audioPut(k, b64ToBlob(mp.data, mp.type)); s.morePics = (s.morePics || []).concat({ k, t: Date.now() }); } catch (e) {} }
     // Nothing a child can hear until a grown-up has listened to it and approved it.
     s.pending = true; s.forName = clean(pack.forChild).slice(0, 60); s.sentFor = sentFor.slice(0, 10); LS.set('saved', saved);
     render();
