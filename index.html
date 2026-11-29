@@ -1451,7 +1451,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.31';
+const APP_VERSION = '0.32';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1919,7 +1919,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
-const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown'];
+const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who'];
 function tabsHtml() {
     const t = (scr, icon, label, fn) => `<button class="${screen === scr || (scr === 'saved' && screen === 'home') ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
     return `<nav class="tabs"><div class="in">${t('saved', '📚', 'My Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('classics', '📖', 'Classics', "go('classics')")}${t('grown', '🔒', 'Grown-ups', 'openGrown()')}</div></nav>`;
@@ -1943,7 +1943,7 @@ function whoHtml() {
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
 }
 function toggleWho(id) { whoPicks = whoPicks.includes(id) ? whoPicks.filter(x => x !== id) : whoPicks.concat(id); render(); }
-function pickChildren(ids) { activeIds = ids.slice(); starId = ids[0] || null; whoPicks = ids.slice(); choice.friend = null; choice.heroes = []; go('home'); }
+function pickChildren(ids) { LS.set('who', ids); activeIds = ids.slice(); starId = ids[0] || null; whoPicks = ids.slice(); choice.friend = null; choice.heroes = []; go('saved'); }
 function openWho() { whoPicks = activeIds.slice(); go('who'); }
 function tonightStories() {
     // Every listening child's story for tonight (a story ready for two children shows once).
@@ -3076,7 +3076,7 @@ function pinPassed() {
 }
 const hashPin = p => { let h = 5381; for (const c of 'st-' + p) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return String(h); };
 function openGrown() { pinEntry = ''; pinMsg = ''; pinThen = null; pinWhy = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = Date.now() < pinFreshUntil; editKid = null; go('grown'); }
-function pinCancel() { const back = pinThen ? pinBack : (S.children.length > 1 && !activeIds.length ? 'who' : 'home'); pinThen = null; pinWhy = ''; go(back); }
+function pinCancel() { const back = pinThen ? pinBack : 'saved'; pinThen = null; pinWhy = ''; go(back); }
 function grownHtml() { return pinOk ? settingsHtml() : pinHtml(); }
 function pinHtml() {
     const title = { enter: 'Grown-ups only', new: 'Choose a 4-number PIN', confirm: 'Type the PIN again' }[pinStage];
@@ -3234,7 +3234,8 @@ function leaveGrown() {
     S.children = S.children.filter(c => c.name.trim()); saveSettings(); pinOk = false; editKid = null;
     activeIds = activeIds.filter(id => childById(id));
     if (S.children.length === 1 && !activeIds.length) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
-    if (S.children.length > 1 && !activeIds.length) { whoPicks = []; go('who'); } else go('home');
+    if (S.children.length && !activeIds.length) activeIds = S.children.map(c => c.id);
+    go('saved');
 }
 function setMode(m) { if (MODES[m] && MODES[m].on) { S.mode = m; saveSettings(); render(); } }
 function setRate(r) { S.rate = r; saveSettings(); render(); }
@@ -3264,8 +3265,11 @@ try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk)
 window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen === 'edit') editCancel(); else if (screen === 'improve') impCancel(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
 history.pushState(null, '');
 saveSettings();
-if (S.children.length === 1) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
-screen = S.children.length > 1 ? 'who' : 'saved';
+// Open on My Stories, with whoever was listening last time (to start with, all the children)
+activeIds = (LS.get('who', null) || S.children.map(c => c.id)).filter(id => childById(id));
+if (!activeIds.length && S.children.length) activeIds = S.children.map(c => c.id);
+starId = activeIds[0] || null; whoPicks = activeIds.slice();
+screen = 'saved';
 if (!S.children.length && !LS.get('welcomed', false) && !LS.get('pin', null)) welcomeStart();   // first time: the welcome
 else if (S.children.length) LS.set('welcomed', true);
 render();
