@@ -235,6 +235,8 @@ img.spic.inline{margin:18px 0}
 .remake{background:rgba(255,210,122,.1);border:1px solid rgba(255,210,122,.3);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.4}
 .srow .more3{font-size:18px}
 #toast{white-space:normal !important;max-width:calc(100vw - 40px);text-align:center;line-height:1.35}
+.srow .sact .more3{font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--text,#fff);display:flex;align-items:center;justify-content:center;padding:0}
+.sitem.open .srow .sact .more3{background:var(--gold);color:#2a1d00}
 </style>
 </head>
 <body>
@@ -1483,7 +1485,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.37';
+const APP_VERSION = '0.39';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2184,7 +2186,7 @@ function buildHtml() {
     const rs = remakeFrom && saved.find(s => s.id === remakeFrom);
     if (remakeFrom && !rs) remakeFrom = null;
     return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1></div>
-      ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then make a new version (the old one is kept), or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
+      ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b> at the bottom: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       ${whoRowHtml()}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
       <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
@@ -2200,7 +2202,7 @@ function buildHtml() {
       ${worryRowHtml()}
       <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
       </div>` : ''}
-      ${rs ? `<button class="go" onclick="remakeNew()">✨ Make a new version</button><button class="alt" onclick="remakeReplace()">Replace "${esc(rs.title)}"</button>` : `<button class="go" onclick="tellStory()">Tell me a story</button>
+      ${rs ? `<button class="go" onclick="remakeAsk()">✨ Make it</button><button class="alt" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : `<button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
       <h2 class="lab" style="margin-top:28px">Or a Classic Tale</h2>`}
       ${rs ? '' : MODES[S.mode].classics.filter(c => !hidden.classics.includes(c.id)).map(c => `<button class="row" onclick="openClassic('${c.id}')"><span class="e">${c.emoji}</span><span><b>${esc(c.title)}</b><span>${esc(c.from)} · about ${storyMins(c.paras)} minutes</span></span></button>`).join('')}
@@ -2842,6 +2844,15 @@ function startRemake(id) {
     remakeFrom = id; moreOpen = true; go('build');
 }
 function remakeCancel() { const id = remakeFrom; remakeFrom = null; libFolder = (saved.find(s => s.id === id) || {}).folder || null; libOpen = id; go('saved'); }
+function remakeAsk() {   // always ask: keep the old one, or replace it
+    const old = saved.find(s => s.id === remakeFrom); if (!old) return remakeNew();
+    const warn = [old.voice ? `${esc(old.voice.by)}'s recording will be deleted` : '', old.edited ? 'the improvements and edits will be lost' : '', old.pic ? 'the pictures are kept' : ''].filter(Boolean);
+    document.getElementById('sheet-in').innerHTML = `<h3>✨ New choices for "${esc(old.title)}"</h3><p>What would you like to do with the old story?</p>
+      <button class="row" style="margin:6px 0" onclick="sheetClose();remakeNew()"><span class="e">📚</span><span><b>Keep it, and make a new version</b><span>Both stories will be in "${esc((folders.find(f => f.id === old.folder) || {}).name || 'My Stories')}"</span></span></button>
+      <button class="row" style="margin:6px 0" onclick="sheetClose();remakeReplace()"><span class="e">🔁</span><span><b>Replace the old story</b><span>The old words are gone for good${warn.length ? ': ' + warn.join(', ') : ''}</span></span></button>
+      <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
 function remakeNew() {
     const old = saved.find(s => s.id === remakeFrom); if (!old) { remakeFrom = null; return tellStory(); }
     if (limitReached()) return go('limit');
