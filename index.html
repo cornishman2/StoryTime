@@ -1451,7 +1451,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.32';
+const APP_VERSION = '0.33';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1982,6 +1982,61 @@ function welcomeHtml() {
       <div class="card wz"><p>Tap <b>✨ Make</b> at the bottom to make a story. Saved stories live in <b>📚 My Stories</b>, and you can <b>🎙️ record your own voice</b> reading any story.</p>
       <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
       ${next('Start', 'wzFinish()')}${dots}`;
+}
+// =====================================================================
+// V0.33: backup and restore. One file with everything: settings, stories, folders, characters,
+// recordings and pictures. Restoring is behind the PIN, because a backup is a file from outside.
+// =====================================================================
+async function allFiles() {   // every recording and picture, as [key, blob]
+    const d = await db();
+    return new Promise(res => { const out = []; const r = d.transaction('audio').objectStore('audio').openCursor();
+        r.onsuccess = e => { const c = e.target.result; if (c) { out.push([c.key, c.value]); c.continue(); } else res(out); }; r.onerror = () => res(out); });
+}
+const backupAge = () => { const t = LS.get('lastBackup', 0); return t ? Math.floor((Date.now() - t) / 86400000) : null; };
+function backupNote() {
+    const a = backupAge(), n = saved.length;
+    if (a === null) return n ? `<p class="warn">⚠ Never backed up. Your stories and recordings are only on this phone.</p>` : `<p>Never backed up.</p>`;
+    return a > 14 && n ? `<p class="warn">⚠ Last backup ${a} days ago. Time for a new one.</p>` : `<p class="okay">✓ Last backup ${a === 0 ? 'today' : a === 1 ? 'yesterday' : a + ' days ago'}.</p>`;
+}
+async function backupNow() {
+    toast('Making the backup...');
+    try {
+        const ls = {}; Object.keys(localStorage).filter(k => k.startsWith('st_') && k !== 'st_lastBackup').forEach(k => { ls[k] = localStorage.getItem(k); });
+        const files = await allFiles(), parts = [`{"app":"StoryTime","backup":1,"version":${JSON.stringify(APP_VERSION)},"made":${Date.now()},"ls":${JSON.stringify(ls)},"files":[`];
+        let size = 0;
+        for (let i = 0; i < files.length; i++) { const [k, b] = files[i]; size += b.size || 0;
+            parts.push((i ? ',' : '') + JSON.stringify({ k, t: b.type || '', d: await blobToB64(b) })); }
+        parts.push(']}');
+        const day = new Date().toISOString().slice(0, 10);
+        const file = new File(parts, `StoryTime backup ${day}.json`, { type: 'application/json' });
+        const recs = saved.filter(s => s.voice).length, pics = saved.filter(s => s.pic).length;
+        await shareFile(file, 'StoryTime backup', `StoryTime backup, ${day}: ${saved.length} stories, ${recs} with recordings, ${pics} with pictures.`);
+        LS.set('lastBackup', Date.now()); render();
+        toast(`Backup made (${(file.size / 1048576).toFixed(1)} MB). Keep it somewhere safe, like Google Drive.`);
+    } catch (e) { toast("Couldn't make the backup: " + (e && e.message ? e.message : 'unknown problem')); }
+}
+function restoreAsk() {
+    requirePin(() => { pinOk = true; go('grown');
+        const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+        i.onchange = () => { const f = i.files && i.files[0]; if (f) restoreFrom(f); }; i.click(); }, 'Type your PIN to restore from a backup');
+}
+async function restoreFrom(f) {
+    let pack; try { pack = JSON.parse(await f.text()); } catch (e) { pack = null; }
+    if (!pack || pack.app !== 'StoryTime' || !pack.backup || !pack.ls || !Array.isArray(pack.files)) { toast("That isn't a StoryTime backup"); return; }
+    const st = (() => { try { return JSON.parse(pack.ls.st_saved || '[]'); } catch (e) { return []; } })();
+    const when = new Date(pack.made || 0).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    sheet('Restore this backup?', `Made on <b>${esc(when)}</b>, with ${st.length} stor${st.length === 1 ? 'y' : 'ies'} and ${pack.files.length} recordings and pictures.<br><br><b>Everything in StoryTime on this phone now will be replaced</b> by the backup. Trekta and Detekta are not affected.`, 'Restore', async () => {
+        toast('Restoring...'); stopReading();
+        try {
+            Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
+            Object.keys(pack.ls).filter(k => k.startsWith('st_')).forEach(k => localStorage.setItem(k, String(pack.ls[k])));
+            const d = await db();
+            await new Promise(res => { const t = d.transaction('audio', 'readwrite'); t.objectStore('audio').clear(); t.oncomplete = res; t.onerror = res; });
+            for (const x of pack.files) { if (x && typeof x.k === 'string' && typeof x.d === 'string') await audioPut(x.k, b64ToBlob(x.d, x.t || '')); }
+            localStorage.setItem('st_lastBackup', JSON.stringify(pack.made || Date.now()));
+            toast('Restored'); setTimeout(() => location.reload(), 600);
+        } catch (e) { toast("Couldn't restore: " + (e && e.message ? e.message : 'unknown problem')); }
+    }, true);
 }
 function resetAsk() {
     sheet('Wipe StoryTime and start again?', 'Everything in StoryTime on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone. Trekta and Detekta are not affected.', 'Wipe and start again', async () => {
@@ -2635,6 +2690,7 @@ function savedHtml() {
         ${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
         <button class="folder add" onclick="folderNew()"><span class="e">➕</span><span><b>New folder</b><span>For grown-ups</span></span></button></div>
       ${myStories().length ? `<h2 class="lab">Saved stories</h2>${shelfHtml(myStories().slice(0, 6), 'all')}${myStories().length > 6 ? `<button class="btn wide" onclick="libFolder='all';render()">See all ${myStories().length} saved stories</button>` : ''}` : ''}
+      ${saved.some(s => s.voice) && (backupAge() === null || backupAge() > 14) ? `<button class="btn wide" style="margin-top:18px" onclick="backupNow()">💾 ${backupAge() === null ? 'Your recordings have never been backed up: back up now' : 'Not backed up for ' + backupAge() + ' days: back up now'}</button>` : ''}
       <button class="alt" style="margin-top:22px" onclick="openSent()">📩 Open a story someone sent</button>
       <div class="ver">StoryTime V${APP_VERSION} · ${m.emoji} ${m.label}</div>`;
 }
@@ -2907,7 +2963,7 @@ function recFinish() {
     kids.forEach(k => { tonight[k.id] = story.id; }); LS.set('tonight', tonight);
     screen = 'story'; render();
     toast(kids.length ? `Ready for ${names} tonight 🌙` : 'Kept in My Stories ❤️');
-    setTimeout(ask, 900);
+    setTimeout(() => sheet('💾 Back up your recording?', 'Your voice is only on this phone. A backup keeps it safe if the phone is lost or changed. It takes a moment.', 'Back up now', () => backupNow().then(() => setTimeout(ask, 1200))), 900);
 }
 
 // ---------------------------------------------------------------------
@@ -3202,6 +3258,9 @@ function settingsHtml() {
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
         ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
         <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: a bit fat, white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
+      <div class="card" id="backup-card"><h3>💾 Backup</h3>${backupNote()}
+        <p>One file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
+        <button class="btn" onclick="backupNow()">💾 Back up StoryTime</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
       <div class="card"><h3>Our characters</h3><p>Characters from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
         ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
