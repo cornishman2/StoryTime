@@ -1371,7 +1371,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.17';
+const APP_VERSION = '0.18';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1932,20 +1932,28 @@ async function copyText(t, done) {
     }
     toast(ok ? (done || 'Copied') : "Couldn't copy on this phone");
 }
-const AI_NOTE = `Please improve this bedtime story for young children, so that it flows smoothly when read aloud.
-- Keep the calm, gentle, sleepy tone, and use British spelling.
-- Keep the same names, places and events. Only improve the wording and how it flows.
+const wordCount = s => (s.title + ' ' + s.paras.join(' ')).split(/\s+/).filter(Boolean).length;
+function aiRules(s) {
+    const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
+    return `- Keep it no longer than ${w} words (shorter is fine). Bedtime stories must not run on.
+- Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
+- Keep the last two paragraphs (the goodnight ending) as they are, in the same order.
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
-- Keep it about the same length.
+- Keep the gentle tone and use British spelling.`;
+}
+const aiNote = s => `Please smooth the wording of this bedtime story for young children, so that it flows well when read aloud.
+- Keep the same names, places and events. Only improve the wording and how it flows.
+${aiRules(s)}
 - Reply with only the story: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings, notes or bold text.
 
 `;
-const AI_IMPROVE = `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
+const aiImprove = s => `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
-- Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending. Don't add new main characters.
-- If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, everyone changing (into fairies, Martians and so on) and changing back on the way home, and animals learning to talk.
-- Keep the gentle tone and use British spelling. Keep it about the same length or a little shorter.
-- It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
+- Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending. Don't add new main characters, and don't change where anyone lives.
+- If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
+- Papa is always "a bit fat": use those exact words, not softer ones.
+- Only the people (the children, their friends and Papa) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters stay as they are.
+${aiRules(s)}
 - Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed.
 
 `;
@@ -1962,8 +1970,8 @@ function storyTools() {
     if (!cur) return;
     document.getElementById('sheet-in').innerHTML = `<h3>Copy or change this story</h3>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur),'Story copied')"><span class="e">📋</span><span><b>Copy the story</b><span>The words, ready to paste anywhere.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(AI_IMPROVE+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(AI_NOTE+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiNote(cur)+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
@@ -1974,7 +1982,7 @@ let editDraft = null;
 function editStory(mode) {
     if (!cur) return;
     const base = cur;
-    requirePin(() => { cur = base; editDraft = { mode, title: base.title, paras: base.paras.slice(), paste: '' }; go('edit'); }, mode === 'paste' ? 'Type your PIN to paste a new version' : 'Type your PIN to edit this story');
+    requirePin(() => { cur = base; editDraft = { mode, title: base.title, paras: base.paras.slice(), paste: '', origWords: wordCount(base), origParts: base.paras.length }; go('edit'); }, mode === 'paste' ? 'Type your PIN to paste a new version' : 'Type your PIN to edit this story');
 }
 const endsWithTo = t => /\bto[.!?…"'”’]*\s*$/i.test(t.trim()) || /\bto[.!?]["'”’]?\s/i.test(t);
 function editHtml() {
@@ -1990,6 +1998,9 @@ function editHtml() {
       <button class="alt" onclick="editCancel()">Cancel</button>`;
     return head + voiceNote + `
       ${d.changes ? `<p class="hint" style="background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px">🤖 <b>What the AI changed:</b> ${esc(d.changes)}</p>` : ''}
+      ${(() => { const w = d.paras.join(' ').split(/\s+/).filter(Boolean).length, m = storyMins(d.paras), long = d.origWords && w > d.origWords * 1.3;
+          return `<p class="hint">${w.toLocaleString()} words · about ${m} minute${m > 1 ? 's' : ''} · ${d.paras.length} parts${long ? ` <span class="warn">· much longer than before (${d.origWords.toLocaleString()} words)</span>` : ''}</p>`; })()}
+      ${tooChoppy(d) ? `<div class="hint" style="background:rgba(255,196,107,.12);border-radius:12px;padding:10px 12px">Lots of very short parts. That reads fine, but each part is recorded separately. <button class="btn" style="margin:8px 0 0" onclick="editJoin()">Join into ${joinParts(d.paras, joinTarget(d)).length} proper paragraphs</button></div>` : ''}
       <p class="hint">Tap any part to change it. Empty a part to remove it.</p>
       <p class="lab2">Title</p><input class="inp" id="ed-title" maxlength="80" value="${esc(d.title)}" oninput="editDraft.title=this.value">
       ${d.paras.map((p, i) => `<p class="lab2">Part ${i + 1}${endsWithTo(p) ? ' <span class="warn">· a sentence ends with "to": the voice may say "ta"</span>' : ''}</p>
@@ -2043,6 +2054,20 @@ async function editSave() {
     const toBad = paras.filter(endsWithTo).length;
     toast(changedVoice ? `Saved. ${changedVoice} part${changedVoice > 1 ? 's' : ''} to record again: tap 🎙️` : toBad ? 'Saved. A sentence ends with "to": the voice may say "ta"' : 'Saved in My Stories');
 }
+/** Join very short parts (often one line of speech each) into proper paragraphs, keeping the order. */
+function joinParts(paras, target) {
+    const total = paras.join(' ').split(/\s+/).length, size = total / Math.max(1, target), out = [];
+    let cur = '';
+    paras.forEach((p, i) => {
+        cur = cur ? cur + ' ' + p : p;
+        const left = paras.length - 1 - i, words = cur.split(/\s+/).length;
+        if (words >= size * 0.85 || left === 0) { out.push(cur); cur = ''; }
+    });
+    return out;
+}
+const tooChoppy = d => d.paras.length > 24 && d.paras.join(' ').split(/\s+/).length / d.paras.length < 30;
+const joinTarget = d => Math.max(d.origParts || 0, Math.ceil(d.paras.join(' ').split(/\s+/).length / 90));
+function editJoin() { editDraft.paras = joinParts(editDraft.paras, joinTarget(editDraft)); render(); window.scrollTo(0, 0); toast('Joined into ' + editDraft.paras.length + ' parts'); }
 async function audioDel(key) { const d = await db(); return new Promise(res => { const t = d.transaction('audio', 'readwrite'); t.objectStore('audio').delete(key); t.oncomplete = res; t.onerror = res; }); }
 
 function storyHtml() {
