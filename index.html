@@ -151,6 +151,11 @@ button.chip{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .palchip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border-radius:99px;padding:6px 6px 6px 12px;font-size:15px}
 .palchip small{color:var(--soft)}
 .palchip button{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);font-size:13px}
+textarea.inp.edit{width:100%;resize:none;line-height:1.5;font-size:17px;margin:4px 0 2px;overflow:hidden}
+.hint{color:var(--soft);font-size:15px;margin:8px 2px}
+.lab2{color:var(--soft);font-size:14px;margin:12px 2px 0}
+.lab2 .warn{color:#ffc46b}
+button.small.addp{display:block;margin:0 0 4px auto;font-size:13px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -1366,7 +1371,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.15';
+const APP_VERSION = '0.17';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1795,9 +1800,10 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
-    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml }[screen] || homeHtml;
     document.getElementById('app').innerHTML = f();
     if (screen === 'story') applyFont();
+    if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
 function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
@@ -1915,6 +1921,130 @@ function remember(st) {
         .concat(recent.filter(r => r.id !== st.id)).slice(0, 10);
     LS.set('recent', recent);
 }
+// =====================================================================
+// V0.16: copy a story, copy it for an AI, edit it, or paste an improved version back.
+// =====================================================================
+const storyText = s => s.title + '\n\n' + s.paras.join('\n\n');
+async function copyText(t, done) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+        try { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); ok = document.execCommand('copy'); a.remove(); } catch (e2) {}
+    }
+    toast(ok ? (done || 'Copied') : "Couldn't copy on this phone");
+}
+const AI_NOTE = `Please improve this bedtime story for young children, so that it flows smoothly when read aloud.
+- Keep the calm, gentle, sleepy tone, and use British spelling.
+- Keep the same names, places and events. Only improve the wording and how it flows.
+- It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
+- Keep it about the same length.
+- Reply with only the story: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings, notes or bold text.
+
+`;
+const AI_IMPROVE = `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
+- You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
+- Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending. Don't add new main characters.
+- If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, everyone changing (into fairies, Martians and so on) and changing back on the way home, and animals learning to talk.
+- Keep the gentle tone and use British spelling. Keep it about the same length or a little shorter.
+- It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
+- Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed.
+
+`;
+function storyDetails(s) {
+    const p = s.plan || {}, kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : k || 'none';
+    const lines = [`StoryTime ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by StoryTime'}`];
+    if (s.plan) lines.push(`Heroes: ${(p.heroes || []).join(', ')}`, `Friend: ${p.friend}`, `Where: ${lab(kit.places, p.place)}`, `Getting there: ${lab(kit.transport, p.transport)}`,
+        `Adventure: ${lab(kit.problems, p.problem)}`, `Naughty one: ${p.naughty ? lab(naughtyAll(), p.naughty) : 'none'}`, `Conflict: ${lab(kit.conflicts, p.conflict)}`,
+        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
+    if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
+    return lines.join('\n');
+}
+function storyTools() {
+    if (!cur) return;
+    document.getElementById('sheet-in').innerHTML = `<h3>Copy or change this story</h3>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur),'Story copied')"><span class="e">📋</span><span><b>Copy the story</b><span>The words, ready to paste anywhere.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(AI_IMPROVE+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(AI_NOTE+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
+      <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+let editDraft = null;
+function editStory(mode) {
+    if (!cur) return;
+    const base = cur;
+    requirePin(() => { cur = base; editDraft = { mode, title: base.title, paras: base.paras.slice(), paste: '' }; go('edit'); }, mode === 'paste' ? 'Type your PIN to paste a new version' : 'Type your PIN to edit this story');
+}
+const endsWithTo = t => /\bto[.!?…"'”’]*\s*$/i.test(t.trim()) || /\bto[.!?]["'”’]?\s/i.test(t);
+function editHtml() {
+    if (!cur || !editDraft) return homeHtml();
+    const d = editDraft, v = cur.voice;
+    const head = `<div class="top"><button class="back" onclick="editCancel()" aria-label="Back">←</button><h1>${d.mode === 'paste' ? 'Paste a new version' : 'Edit the story'}</h1></div>`;
+    const voiceNote = v ? `<p class="hint">🎙️ This story has ${esc(v.by)}'s voice. Parts you change will need recording again; the rest keep the voice.</p>` : '';
+    if (d.mode === 'paste') return head + voiceNote + `
+      <p class="hint">Paste the improved story below: the title on the first line, then the paragraphs with a blank line between them.</p>
+      <button class="btn" onclick="pasteFromClipboard()">📋 Paste from the clipboard</button>
+      <textarea class="inp edit" id="paste-box" rows="14" placeholder="Paste the story here" oninput="editDraft.paste=this.value">${esc(d.paste)}</textarea>
+      <button class="go" onclick="pasteUse()">Use this version</button>
+      <button class="alt" onclick="editCancel()">Cancel</button>`;
+    return head + voiceNote + `
+      ${d.changes ? `<p class="hint" style="background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px">🤖 <b>What the AI changed:</b> ${esc(d.changes)}</p>` : ''}
+      <p class="hint">Tap any part to change it. Empty a part to remove it.</p>
+      <p class="lab2">Title</p><input class="inp" id="ed-title" maxlength="80" value="${esc(d.title)}" oninput="editDraft.title=this.value">
+      ${d.paras.map((p, i) => `<p class="lab2">Part ${i + 1}${endsWithTo(p) ? ' <span class="warn">· a sentence ends with "to": the voice may say "ta"</span>' : ''}</p>
+        <textarea class="inp edit" rows="4" oninput="editDraft.paras[${i}]=this.value;autoH(this)">${esc(p)}</textarea>
+        <button class="small addp" onclick="editAdd(${i})">+ Add a part here</button>`).join('')}
+      <button class="go" onclick="editSave()">Save the changes</button>
+      <button class="alt" onclick="editCancel()">Cancel</button>`;
+}
+function autoH(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+function editAdd(i) { editDraft.paras.splice(i + 1, 0, ''); render(); setTimeout(() => { const t = document.querySelectorAll('textarea.edit')[i + 1]; if (t) t.focus(); }, 50); }
+function editCancel() { editDraft = null; go('story'); }
+async function pasteFromClipboard() {
+    try { const t = await navigator.clipboard.readText(); if (t) { editDraft.paste = t; render(); return; } } catch (e) {}
+    toast('Press and hold in the box, then tap Paste');
+}
+/** Turn pasted text into a title and paragraphs. */
+function parseStory(text, oldTitle) {
+    let t = String(text || '').replace(/\r/g, '').replace(/^[ \t]*#+[ \t]*/gm, '').replace(/\*\*|__/g, '').replace(/[ \t]+$/gm, '').trim();
+    let blocks = t.split(/\n\s*\n/).map(b => b.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    if (blocks.length < 3) blocks = t.split(/\n/).map(b => b.trim()).filter(Boolean);   // single line breaks only
+    let changes = '';
+    blocks = blocks.filter(b => { if (/^(changes|what i changed|notes?)\s*:/i.test(b)) { changes = b.replace(/^[^:]*:\s*/, ''); return false; } return true; });   // the AI's note about what it changed
+    blocks = blocks.filter(b => !/^[✨*\s]*the end[.!✨*\s]*$/i.test(b));
+    let title = oldTitle;
+    if (blocks.length > 1 && blocks[0].length <= 90 && !/[.!?]["'”’]?$/.test(blocks[0])) title = blocks.shift().replace(/^title:\s*/i, '');
+    return { title, paras: blocks, changes };
+}
+function pasteUse() {
+    const box = document.getElementById('paste-box'); if (box) editDraft.paste = box.value;
+    const r = parseStory(editDraft.paste, cur.title);
+    if (r.paras.length < 2) { toast('That doesn’t look like a whole story yet'); return; }
+    editDraft.title = r.title; editDraft.paras = r.paras; editDraft.changes = r.changes; editDraft.mode = 'edit'; render(); window.scrollTo(0, 0);
+    toast('Check it over, then tap Save');
+}
+async function editSave() {
+    const d = editDraft, title = String(d.title || '').trim() || cur.title, paras = d.paras.map(p => String(p).replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (!paras.length) { toast('A story needs at least one part'); return; }
+    const old = cur, kept = saved.find(s => s.id === old.id);
+    let s;
+    if (kept) {   // keep everything about the saved story, and the voice for parts that haven't changed
+        s = Object.assign({}, kept, { title, paras, edited: true, time: Date.now() });
+        if (kept.voice) {
+            const keep = kept.voice.parts.filter(k => k === -1 ? title === kept.title : paras[k] === kept.paras[k]);
+            for (const k of kept.voice.parts.filter(k => !keep.includes(k))) await audioDel(kept.id + '|' + k);
+            if (keep.length) s.voice = Object.assign({}, kept.voice, { parts: keep }); else delete s.voice;
+        }
+        saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved);
+    } else s = keepStory(Object.assign({}, old, { title, paras }), { edited: true, plan: old.plan, segs: old.segs, choice: old.choice });
+    cur = Object.assign({}, s, { fromSaved: true }); editDraft = null; go('story');
+    const changedVoice = kept && kept.voice ? kept.voice.parts.length - ((s.voice || {}).parts || []).length : 0;
+    const toBad = paras.filter(endsWithTo).length;
+    toast(changedVoice ? `Saved. ${changedVoice} part${changedVoice > 1 ? 's' : ''} to record again: tap 🎙️` : toBad ? 'Saved. A sentence ends with "to": the voice may say "ta"' : 'Saved in My Stories');
+}
+async function audioDel(key) { const d = await db(); return new Promise(res => { const t = d.transaction('audio', 'readwrite'); t.objectStore('audio').delete(key); t.oncomplete = res; t.onerror = res; }); }
+
 function storyHtml() {
     if (!cur) return homeHtml();
     const isSaved = saved.some(s => s.id === cur.id), v = cur.voice;
@@ -1928,8 +2058,8 @@ function storyHtml() {
         <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button>
       </div></div>`;
     return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
-        <div class="sz"><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
-      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+        <div class="sz"><button onclick="storyTools()" aria-label="Copy or edit" title="Copy or edit">📋</button><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
+      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
         <div class="end">✨ The End ✨</div></div>
       <div class="bar"><div class="in">
@@ -2518,7 +2648,7 @@ function sheetClose() { document.getElementById('sheet').classList.remove('show'
 // ---------------------------------------------------------------------
 (function sky() { const s = document.getElementById('sky'); let h = ''; for (let i = 0; i < 45; i++) h += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${(Math.random() * 4).toFixed(1)}s;${Math.random() < .2 ? 'width:4px;height:4px;' : ''}"></i>`; s.innerHTML = h; })();
 try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk) render(); }; } catch (e) {}
-window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
+window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen === 'edit') editCancel(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
 history.pushState(null, '');
 saveSettings();
 if (S.children.length === 1) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
