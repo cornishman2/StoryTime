@@ -1437,7 +1437,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.27';
+const APP_VERSION = '0.29';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2811,11 +2811,29 @@ function sendStory(id) {
     const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have;
     document.getElementById('sheet-in').innerHTML = `<h3>How would you like to send it?</h3>
       <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryApp('${id}')"><span class="e">📖</span><span><b>For the StoryTime app</b><span>The words and ${s.voice ? 'your voice' : 'the story'}, ready to open in StoryTime on their phone.</span></span></button>
-      <button class="row" style="margin:8px 0;${missing ? 'opacity:.5' : ''}" ${missing ? 'disabled' : ''} onclick="sheetClose();sendStoryAudio('${id}')"><span class="e">🎧</span><span><b>Just the audio</b><span>One sound file that plays on any phone, even without StoryTime.${missing
+      <button class="row" style="margin:8px 0;${missing ? 'opacity:.6' : ''}" onclick="${missing ? `audioNotReady('${id}')` : `sheetClose();sendStoryAudio('${id}')`}"><span class="e">🎧</span><span><b>Just the audio</b><span>One sound file that plays on any phone, even without StoryTime.${missing
         ? ` <b style="color:var(--rose)">Every part needs your voice first: ${missing === total ? 'nothing is recorded yet' : missing === 1 ? '1 part still to record' : missing + ' parts still to record'}.</b>` : ''}</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryText('${id}')"><span class="e">📝</span><span><b>Just the words</b><span>The story as plain text, for a message or an email. Anyone can read it, with no app needed.</span></span></button>
       ${missing ? `<button class="btn" style="width:100%;margin:2px 0 4px" onclick="sheetClose();recordRest('${id}')">🎙️ Record the ${missing === total ? 'story' : 'missing parts'}</button>` : ''}
       <div class="acts" style="margin-top:10px"><button onclick="sheetClose()">Cancel</button></div>`;
     document.getElementById('sheet').classList.add('show');
+}
+/** Send just the words, through the phone's share menu (or copy them, where there's no share menu). */
+async function sendStoryText(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    const text = storyText(s) + '\n\nThe End';
+    try { if (navigator.share) { await navigator.share({ title: s.title, text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    copyText(text, 'Story copied: paste it into a message or email');
+}
+/** "Just the audio" isn't ready: say why plainly, and offer to record what's missing. */
+function audioNotReady(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have, none = !have;
+    document.getElementById('sheet-in').innerHTML = `<h3>🎧 First, record ${none ? 'the story' : 'the missing parts'}</h3>
+      <p>"Just the audio" sends one sound file of <b>your voice</b> reading the story. The phone's own reading voice can't be saved as a sound file, so every part needs recording first.</p>
+      <p>${none ? `Nothing is recorded yet: the story has ${total} parts, including the title.` : `${have} of ${total} parts are recorded. ${missing === 1 ? '1 part still needs' : missing + ' parts still need'} your voice${s.edited ? ' (probably because the story was improved after recording)' : ''}.`}</p>
+      <button class="go" style="margin-top:6px" onclick="sheetClose();recordRest('${id}')">🎙️ Record ${none ? 'the story' : missing === 1 ? 'the missing part' : 'the missing parts'} now</button>
+      <div class="acts"><button onclick="sendStory('${id}')">Back</button><button onclick="sheetClose()">Not now</button></div>`;
 }
 /** Shares a file through the phone's share menu, or saves it to Downloads where there is none. */
 async function shareFile(file, title, text) {
