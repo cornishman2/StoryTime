@@ -1416,7 +1416,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.20';
+const APP_VERSION = '0.21';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1928,7 +1928,7 @@ function welcomeHtml() {
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="wzKid('she')">Add (she)</button><button class="btn" style="flex:1;margin:0" onclick="wzKid('he')">Add (he)</button></div></div>
       ${next(w.kids.length ? 'Next' : 'Add at least one child', 'wzGo(4)', !w.kids.length)}<div style="text-align:center"><button class="small" onclick="wzGo(1)">← Back</button></div>${dots}`;
     return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
-      <div class="card wz"><p>Tap <b>Tell me a story</b> for a story straight away, or <b>Make my own story</b> to choose what happens.</p>
+      <div class="card wz"><p>Tap <b>Make a story</b> to choose who, where and what happens, or <b>Surprise story</b> to have everything picked for you.</p>
       <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
       ${next('Start', 'wzFinish()')}${dots}`;
 }
@@ -1956,8 +1956,7 @@ function wzFinish() {
 // --- 2. One tap for a story ---
 function storyNow() {
     if (limitReached()) return go('limit');
-    const len = choice.length; surprise(); choice.length = len;
-    setTimeout(() => { if (screen === 'story' && !reading) readFrom(0); }, 250);
+    const len = choice.length; surprise(); choice.length = len;   // shows the story; it doesn't start reading by itself
 }
 function homeHtml() {
     const m = MODES[S.mode], ls = listeners(), ts = tonightStories();
@@ -1965,8 +1964,8 @@ function homeHtml() {
         ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
       ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
       ${aiWaitingBanner()}
-      <button class="big main" onclick="storyNow()"><span class="e">✨</span><span><b>Tell me a story</b><span>A brand-new story, read aloud straight away</span></span></button>
-      <button class="big" onclick="openBuild()"><span class="e">🎨</span><span><b>Make my own story</b><span>Choose who, where and what happens</span></span></button>
+      <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
+      <button class="big" onclick="storyNow()"><span class="e">🎲</span><span><b>Surprise story</b><span>Everything picked for you. Tap Read to me when you're ready</span></span></button>
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
       <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
