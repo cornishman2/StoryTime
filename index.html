@@ -237,6 +237,10 @@ img.spic.inline{margin:18px 0}
 #toast{white-space:normal !important;max-width:calc(100vw - 40px);text-align:center;line-height:1.35}
 .srow .sact .more3{font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--text,#fff);display:flex;align-items:center;justify-content:center;padding:0}
 .sitem.open .srow .sact .more3{background:var(--gold);color:#2a1d00}
+.selbar{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 80px);display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px;border-radius:18px;background:#2b2f73;box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:6}
+.selbar span{flex:1;font-size:14px;color:var(--soft)}
+.selbar button{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:20px}.selbar button b{font-size:12px}
+.selbar button.del{background:rgba(220,80,100,.25)}.selbar button:disabled{opacity:.35}
 </style>
 </head>
 <body>
@@ -1485,7 +1489,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.39';
+const APP_VERSION = '0.40';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2382,7 +2386,7 @@ async function addPicture(id, small) {
     const s = saved.find(x => x.id === id); if (!s || !small) return;
     if (!s.pic) { await audioPut(id + '|pic', small); s.pic = Date.now(); }
     else { const k = id + '|p' + Date.now(); await audioPut(k, small); s.morePics = (s.morePics || []).concat({ k, t: Date.now() }); }
-    LS.set('saved', saved); if (cur && cur.id === id) cur = Object.assign({}, cur, { pic: s.pic, morePics: s.morePics });
+    touched(s); if (cur && cur.id === id) cur = Object.assign({}, cur, { pic: s.pic, morePics: s.morePics });
 }
 async function makeCover(id, key) {
     const s = saved.find(x => x.id === id); if (!s || !s.pic) return;
@@ -2627,7 +2631,7 @@ async function editSave(quiet) {
     const old = cur, kept = saved.find(s => s.id === old.id);
     let s;
     if (kept) {   // keep everything about the saved story, and the voice for parts that haven't changed
-        s = Object.assign({}, kept, { title, paras, edited: true, time: Date.now() });
+        s = Object.assign({}, kept, { title, paras, edited: true, changed: Date.now() });
         if (kept.voice) {
             const keep = kept.voice.parts.filter(k => k === -1 ? title === kept.title : paras[k] === kept.paras[k]);
             for (const k of kept.voice.parts.filter(k => !keep.includes(k))) await audioDel(kept.id + '|' + k);
@@ -2675,7 +2679,7 @@ function storyHtml() {
       </div>`}</div>`;
     return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? 'Classic Tale · 🕘 not saved' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved yet'}</h1>
         <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
-      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
         ${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? '' : `<button class="micbig" onclick="startRecord()"><span class="e">🎙️</span><span><b>${cur.voice ? 'Finish recording your voice' : 'Record your own voice'}</b><span>${cur.voice ? 'Some parts still need your voice' : 'Read this story aloud, a part at a time, so the children hear you'}</span></span></button>`}
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
@@ -2777,7 +2781,7 @@ function sortList(list) {
     const l = list.slice();
     if (libSort === 'title') l.sort((a, b) => a.title.localeCompare(b.title));
     else if (libSort === 'stars') l.sort((a, b) => (b.stars || 0) - (a.stars || 0) || (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || b.time - a.time);
-    else l.sort((a, b) => b.time - a.time);
+    else l.sort((a, b) => (b.changed || b.time) - (a.changed || a.time));
     return l;
 }
 function rowsHtml(list, from) {
@@ -2788,7 +2792,7 @@ function rowsHtml(list, from) {
         ${libSel ? `<button class="tickbox" onclick="libTick('${s.id}')" aria-label="Choose">${sel ? '✓' : ''}</button>` : ''}
         <button class="thumb" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span>${esc(s.emoji || '📖')}</span>`}</button>
         <button class="sinfo" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}"><b>${esc(s.title)}</b><span class="sch">${esc(choicesLine(s))}</span>
-          <span class="smeta">${s.voice ? '🎙️ ' + esc(s.voice.by) + ' · ' : ''}${s.edited ? '✏️ · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
+          <span class="smeta">${s.voice ? '🎙️ ' + esc(s.voice.by) + ' · ' : ''}${s.edited ? '✏️ · ' : ''}${whenText(s.changed || s.time)}</span></button>
         ${recent ? `<div class="sact"><button class="btn" style="margin:0;padding:8px 10px;font-size:14px" onclick="cur=Object.assign({},recentFull.find(x=>x.id==='${s.id}'));saveInto()">Save</button><button class="more3" onclick="storyHold('${s.id}')" aria-label="More">⋯</button></div>` : libSel ? '' : `<div class="sact"><button class="fav" onclick="setFav('${s.id}')" aria-label="Favourite">${s.fav ? '❤️' : '🤍'}</button>
           <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="${(s.stars || 0) >= n ? 'on' : ''}" onclick="setStars('${s.id}',${n})" aria-label="${n} stars">★</button>`).join('')}</div>
           <button class="more3" onclick="libOpen=libOpen==='${s.id}'?null:'${s.id}';render()" aria-label="${open ? 'Contract' : 'Expand'}">${open ? '▾' : '▸'}</button></div>`}
@@ -2825,10 +2829,10 @@ function expandHtml(s) {
       ${(s.segs || []).length || s.kind === 'classic' ? `<button class="small" style="margin-top:10px" onclick="hideStory('${s.id}')">👎 ${s.kind === 'classic' ? 'Take off the Classic Tales shelf' : "Don't use these story pieces again"}</button>` : ''}
     </div>`;
 }
-function setNotes(id, v) { const s = saved.find(x => x.id === id); if (!s) return; s.notes = String(v).replace(/[<>]/g, '').slice(0, 600); LS.set('saved', saved); }
+function setNotes(id, v) { const s = saved.find(x => x.id === id); if (!s) return; s.notes = String(v).replace(/[<>]/g, '').slice(0, 600); touched(s); }
 async function setTitle(id, v) {
     const s = saved.find(x => x.id === id); const t = String(v || '').replace(/[<>{}]/g, '').trim(); if (!s || !t || t === s.title) return;
-    s.title = t; let note = '';
+    s.title = t; s.changed = Date.now(); let note = '';
     if (s.voice && s.voice.parts.includes(-1)) { s.voice.parts = s.voice.parts.filter(k => k !== -1); await audioDel(id + '|-1'); note = ' The recording of the old title was removed.'; }
     LS.set('saved', saved); if (cur && cur.id === id) cur = Object.assign({}, cur, { title: t, voice: s.voice }); render(); toast('Title changed.' + note);
 }
@@ -2868,10 +2872,12 @@ function remakeReplace() {
     sheet(`Replace "${esc(old.title)}"?`, `The story will be written again with the new choices. The old words can't be got back.${warn ? '<br><br>' + warn : ''}<br><br>To keep the old one, choose "Make a new version" instead.`, 'Replace it', async () => {
         const st = buildStory(choice); countStory();
         if (old.voice) { for (const k of old.voice.parts) await audioDel(old.id + '|' + k); delete old.voice; }
-        Object.assign(old, { title: st.title, emoji: st.emoji, paras: st.paras, plan: st.plan, segs: st.segs, choice: st.choice, edited: false, time: Date.now() });
+        Object.assign(old, { title: st.title, emoji: st.emoji, paras: st.paras, plan: st.plan, segs: st.segs, choice: st.choice, edited: false, changed: Date.now() });
         LS.set('saved', saved); remakeFrom = null; cur = Object.assign({}, old, { fromSaved: true }); remember(cur); go('story'); toast('Story replaced');
     }, true);
 }
+function whenText(t) { const d = new Date(t || Date.now()); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
+function touched(s) { if (s) { s.changed = Date.now(); LS.set('saved', saved); } }
 function setFav(id) { const s = saved.find(x => x.id === id); if (!s) return; s.fav = !s.fav; LS.set('saved', saved); render(); }
 function setStars(id, n) { const s = saved.find(x => x.id === id); if (!s) return; s.stars = s.stars === n ? 0 : n; LS.set('saved', saved); render(); }
 function libTick(id) { libSel = libSel.includes(id) ? libSel.filter(x => x !== id) : libSel.concat(id); render(); }
@@ -2898,9 +2904,10 @@ function savedHtml() {
         return `<div class="top"><button class="back" onclick="libFolder=null;libSel=null;render()" aria-label="Back">←</button><h1>${icon} ${esc(f.name)}</h1></div>
           ${libFolder === 'recent' ? `<p class="hint">Stories you've heard but not saved. Only the last 5 are kept, so <b>save a story</b> to keep it.</p>` : `
           <div class="sortbar">${libSel ? `<b>${libSel.length} chosen</b><button class="btn" onclick="libSel=list2ids();render()">All</button><button class="btn" onclick="libSel=null;render()">Cancel</button>`
-            : `Sort: ${[['new', 'Newest'], ['title', 'A to Z'], ['stars', 'Stars']].map(([k, l]) => `<button class="${libSort === k ? 'on' : ''}" onclick="setSort('${k}')">${l}</button>`).join('')}${list.length ? `<button class="selb" onclick="libSel=[];render()">Select</button>` : ''}`}</div>`}
+            : `Sort: ${[['new', 'Latest'], ['title', 'A to Z'], ['stars', 'Stars']].map(([k, l]) => `<button class="${libSort === k ? 'on' : ''}" onclick="setSort('${k}')">${l}</button>`).join('')}${list.length ? `<button class="selb" onclick="libSel=[];render()">Select</button>` : ''}`}</div>`}
           ${list.length ? rowsHtml(list, libFolder) : `<div class="empty"><span class="e">${icon}</span>${libFolder === 'recent' ? 'Nothing here: every story you’ve heard is saved.' : libFolder === 'fav' ? 'No favourites yet. Tap 🤍 on a story to make it a favourite.' : 'Nothing in this folder yet.'}</div>`}
-          ${libSel ? `<button class="go" ${libSel.length ? '' : 'disabled'} onclick="exportStories(libSel)">📤 Export ${libSel.length || ''} stor${libSel.length === 1 ? 'y' : 'ies'}</button>` : ''}
+          ${libSel ? `<div class="selbar"><span>${libSel.length ? `${libSel.length} chosen` : 'Tick the stories you want'}</span>
+            <button ${libSel.length ? '' : 'disabled'} onclick="exportStories(libSel)">📤<b>Export</b></button><button ${libSel.length ? '' : 'disabled'} onclick="moveMany(libSel)">📁<b>Move</b></button><button class="del" ${libSel.length ? '' : 'disabled'} onclick="deleteMany(libSel)">🗑️<b>Delete</b></button></div>` : ''}
           ${own && !libSel ? `<div style="display:flex;gap:8px;margin-top:18px"><button class="btn" style="flex:1" onclick="folderRename('${f.id}')">Rename folder</button>${f.id === 'f_main' ? '' : `<button class="btn red" style="flex:1" onclick="folderDelete('${f.id}')">Delete folder</button>`}</div>` : ''}`;
     }
     window.list2ids = () => (libFolder === 'recent' ? [] : inFolder(libFolder).map(s => s.id));
@@ -2916,6 +2923,23 @@ function savedHtml() {
 // ---------------------------------------------------------------------
 // V0.35: Export and Import stories (some stories, with recordings and pictures). Import adds; it never replaces.
 // ---------------------------------------------------------------------
+function moveMany(ids) {
+    document.getElementById('sheet-in').innerHTML = `<h3>Move ${ids.length} stor${ids.length === 1 ? 'y' : 'ies'} to...</h3>
+      ${folders.map(f => `<button class="row" style="margin:6px 0" onclick="moveManyTo('${f.id}')"><span class="e">📁</span><span><b>${esc(f.name)}</b></span></button>`).join('')}
+      <button class="btn wide" onclick="sheetClose();askText('New folder','','',n=>{const f={id:newId('f'),name:n,words:[]};folders.push(f);LS.set('folders',folders);moveManyTo(f.id);})">➕ A new folder</button>
+      <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function moveManyTo(fid) { (libSel || []).forEach(id => { const s = saved.find(x => x.id === id); if (s) s.folder = fid; }); LS.set('saved', saved); const n = (libSel || []).length; libSel = null; sheetClose(); render(); toast(`Moved ${n} to ${(folders.find(f => f.id === fid) || {}).name}`); }
+function deleteMany(ids) {
+    const list = saved.filter(s => ids.includes(s.id)), rec = list.filter(s => s.voice);
+    sheet(`Delete ${list.length} stor${list.length === 1 ? 'y' : 'ies'}?`, rec.length ? `<b>${rec.length === 1 ? 'One of them has a recording' : rec.length + ' of them have recordings'}, which will be deleted too.</b> They can't be got back unless you've made a backup (More, then Backup).` : 'They will be taken out of their folders.', 'Delete', () => {
+        list.forEach(s => audioDeleteStory(s.id)); saved = saved.filter(s => !ids.includes(s.id)); LS.set('saved', saved);
+        Object.keys(tonight).forEach(k => { if (ids.includes(tonight[k])) delete tonight[k]; }); LS.set('tonight', tonight);
+        if (cur && ids.includes(cur.id)) { cur = null; LS.set('open', null); }
+        libSel = null; render(); toast(`Deleted ${list.length}`);
+    }, true);
+}
 function exportAsk() {
     const all = saved.filter(s => !s.pending); if (!all.length) { toast('No saved stories to export yet'); return; }
     document.getElementById('sheet-in').innerHTML = `<h3>📤 Export which stories?</h3>
