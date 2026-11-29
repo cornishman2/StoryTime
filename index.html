@@ -207,6 +207,21 @@ body.withtabs .bar{bottom:calc(env(safe-area-inset-bottom) + 74px);padding:16px 
 body.withtabs.onstory #app{padding-bottom:calc(env(safe-area-inset-bottom) + 180px)}
 .whochip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:99px;background:rgba(255,255,255,.07);font-size:16px;font-weight:700;border:2px solid transparent}
 .whochip.on{border-color:var(--gold);background:rgba(255,210,122,.12)}
+.srow{display:flex;align-items:center;gap:10px;padding:10px;margin:8px 0;border-radius:18px;background:var(--card)}
+.srow.sel{outline:2px solid var(--gold)}
+.srow .thumb{flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#3a3f9a,#5b3f9a);display:flex;align-items:center;justify-content:center;font-size:32px}
+.srow .thumb img{width:100%;height:100%;object-fit:cover;opacity:0}.srow .thumb img.ok{opacity:1}
+.srow .sinfo{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:2px}
+.srow .sinfo b{font-size:16px;line-height:1.25}
+.srow .sch{color:var(--soft);font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srow .smeta{color:var(--soft);font-size:12px;opacity:.8}
+.srow .sact{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.srow .fav{font-size:26px;line-height:1}.srow .more3{font-size:20px;color:var(--soft);padding:0 4px}
+.srow .stars{display:flex}.srow .stars button{font-size:21px;line-height:1;color:rgba(255,255,255,.22);padding:2px 1px}.srow .stars button.on{color:var(--gold)}
+.srow .tickbox{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--gold);color:var(--gold);font-weight:800}
+.sortbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:var(--soft);font-size:14px;margin:4px 0}
+.sortbar button{padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.07);font-size:14px}.sortbar button.on{background:rgba(255,210,122,.18);color:var(--gold)}
+.sortbar .selb{margin-left:auto}.sortbar .btn{margin:0;padding:6px 12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -1455,7 +1470,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.34';
+const APP_VERSION = '0.35';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2687,9 +2702,40 @@ function openClassic(id) {
 }
 const myStories = () => saved.filter(s => !s.pending && (!s.child || !activeIds.length || activeIds.includes(s.child)));
 const pendingStories = () => saved.filter(s => s.pending);
-let folders = LS.get('folders', []), libFolder = null;   // folders: [{ id, name, words }] ('words' for searching later)
+let folders = LS.get('folders', []), libFolder = null, libSort = LS.get('libSort', 'new'), libSel = null;   // libSel: ids ticked for export
+/** A short line of the choices behind a story, like the details of a find. */
+function choicesLine(s) {
+    if (s.kind === 'classic') return 'Classic Tale' + (s.from ? ' · ' + s.from : '');
+    const p = s.plan; if (!p) return s.from || '';
+    const kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : '';
+    return [lab(kit.places, p.place), p.transport ? lab(kit.transport, p.transport) : '', lab(kit.problems, p.problem), andList((p.heroes || []).concat(p.friend ? [p.friend] : []))].filter(Boolean).join(' · ');
+}
+function sortList(list) {
+    const l = list.slice();
+    if (libSort === 'title') l.sort((a, b) => a.title.localeCompare(b.title));
+    else if (libSort === 'stars') l.sort((a, b) => (b.stars || 0) - (a.stars || 0) || (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || b.time - a.time);
+    else l.sort((a, b) => b.time - a.time);
+    return l;
+}
+function rowsHtml(list, from) {
+    const recent = from === 'recent';
+    return list.map(s => { const sel = libSel && libSel.includes(s.id);
+        return `<div class="srow ${sel ? 'sel' : ''}">
+        ${libSel ? `<button class="tickbox" onclick="libTick('${s.id}')" aria-label="Choose">${sel ? '✓' : ''}</button>` : ''}
+        <button class="thumb" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span>${esc(s.emoji || '📖')}</span>`}</button>
+        <button class="sinfo" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}"><b>${esc(s.title)}</b><span class="sch">${esc(choicesLine(s))}</span>
+          <span class="smeta">${s.voice ? '🎙️ ' + esc(s.voice.by) + ' · ' : ''}${s.edited ? '✏️ · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
+        ${recent ? `<button class="btn" style="margin:0;padding:8px 10px;font-size:14px" onclick="storyHold('${s.id}')">Save</button>` : libSel ? '' : `<div class="sact"><button class="fav" onclick="setFav('${s.id}')" aria-label="Favourite">${s.fav ? '❤️' : '🤍'}</button>
+          <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="${(s.stars || 0) >= n ? 'on' : ''}" onclick="setStars('${s.id}',${n})" aria-label="${n} stars">★</button>`).join('')}</div>
+          <button class="more3" onclick="storyHold('${s.id}')" aria-label="More">⋯</button></div>`}
+      </div>`; }).join('');
+}
+function setFav(id) { const s = saved.find(x => x.id === id); if (!s) return; s.fav = !s.fav; LS.set('saved', saved); render(); }
+function setStars(id, n) { const s = saved.find(x => x.id === id); if (!s) return; s.stars = s.stars === n ? 0 : n; LS.set('saved', saved); render(); }
+function libTick(id) { libSel = libSel.includes(id) ? libSel.filter(x => x !== id) : libSel.concat(id); render(); }
+function setSort(k) { libSort = k; LS.set('libSort', k); render(); }   // folders: [{ id, name, words }] ('words' for searching later)
 const isSaved = id => saved.some(s => s.id === id && !s.pending);
-const inFolder = f => f === 'recent' ? recentFull.filter(r => !isSaved(r.id)) : saved.filter(s => !s.pending && s.folder === f);
+const inFolder = f => f === 'recent' ? recentFull.filter(r => !isSaved(r.id)) : f === 'fav' ? saved.filter(s => !s.pending && s.fav) : saved.filter(s => !s.pending && s.folder === f);
 function folderSetup() {   // there's always a "My Stories" folder, and every saved story is in a folder
     if (!folders.some(f => f.id === 'f_main')) { folders.unshift({ id: 'f_main', name: 'My Stories', words: [] }); LS.set('folders', folders); }
     let ch = false; saved.forEach(s => { if (!s.pending && !folders.some(f => f.id === s.folder)) { s.folder = 'f_main'; ch = true; } }); if (ch) LS.set('saved', saved);
@@ -2704,21 +2750,93 @@ function savedHtml() {
     const ls = listeners(), ts = tonightStories();
     const tonightHtml = ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('');
     if (libFolder) {
-        const f = libFolder === 'recent' ? { name: 'Recently heard' } : folders.find(x => x.id === libFolder);
+        const f = libFolder === 'recent' ? { name: 'Recently heard' } : libFolder === 'fav' ? { name: 'Favourites' } : folders.find(x => x.id === libFolder);
         if (!f) { libFolder = null; return savedHtml(); }
-        const list = inFolder(libFolder), own = libFolder !== 'recent';
-        return `<div class="top"><button class="back" onclick="libFolder=null;render()" aria-label="Back">←</button><h1>${own ? '📁' : '🕘'} ${esc(f.name)}</h1></div>
-          ${libFolder === 'recent' ? `<p class="hint">Stories you've heard but not saved. Only the last 5 are kept, so <b>save a story</b> to keep it.</p>` : ''}
-          ${list.length ? shelfHtml(list, libFolder) : `<div class="empty"><span class="e">${own ? '📁' : '🕘'}</span>${own ? 'Nothing in this folder yet.' : 'Nothing here: every story you’ve heard is saved.'}</div>`}
-          ${own ? `<div style="display:flex;gap:8px;margin-top:18px"><button class="btn" style="flex:1" onclick="folderRename('${f.id}')">Rename folder</button>${f.id === 'f_main' ? '' : `<button class="btn red" style="flex:1" onclick="folderDelete('${f.id}')">Delete folder</button>`}</div>` : ''}`;
+        const list = libFolder === 'recent' ? inFolder('recent') : sortList(inFolder(libFolder)), own = libFolder !== 'recent' && libFolder !== 'fav', icon = libFolder === 'recent' ? '🕘' : libFolder === 'fav' ? '❤️' : '📁';
+        return `<div class="top"><button class="back" onclick="libFolder=null;libSel=null;render()" aria-label="Back">←</button><h1>${icon} ${esc(f.name)}</h1></div>
+          ${libFolder === 'recent' ? `<p class="hint">Stories you've heard but not saved. Only the last 5 are kept, so <b>save a story</b> to keep it.</p>` : `
+          <div class="sortbar">${libSel ? `<b>${libSel.length} chosen</b><button class="btn" onclick="libSel=list2ids();render()">All</button><button class="btn" onclick="libSel=null;render()">Cancel</button>`
+            : `Sort: ${[['new', 'Newest'], ['title', 'A to Z'], ['stars', 'Stars']].map(([k, l]) => `<button class="${libSort === k ? 'on' : ''}" onclick="setSort('${k}')">${l}</button>`).join('')}${list.length ? `<button class="selb" onclick="libSel=[];render()">Select</button>` : ''}`}</div>`}
+          ${list.length ? rowsHtml(list, libFolder) : `<div class="empty"><span class="e">${icon}</span>${libFolder === 'recent' ? 'Nothing here: every story you’ve heard is saved.' : libFolder === 'fav' ? 'No favourites yet. Tap 🤍 on a story to make it a favourite.' : 'Nothing in this folder yet.'}</div>`}
+          ${libSel ? `<button class="go" ${libSel.length ? '' : 'disabled'} onclick="exportStories(libSel)">📤 Export ${libSel.length || ''} stor${libSel.length === 1 ? 'y' : 'ies'}</button>` : ''}
+          ${own && !libSel ? `<div style="display:flex;gap:8px;margin-top:18px"><button class="btn" style="flex:1" onclick="folderRename('${f.id}')">Rename folder</button>${f.id === 'f_main' ? '' : `<button class="btn red" style="flex:1" onclick="folderDelete('${f.id}')">Delete folder</button>`}</div>` : ''}`;
     }
+    window.list2ids = () => (libFolder === 'recent' ? [] : inFolder(libFolder).map(s => s.id));
     const tile = (id, icon, name, n) => `<button class="folder" onclick="libFolder='${id}';render();window.scrollTo(0,0)"><span class="e">${icon}</span><span><b>${esc(name)}</b><span>${n} stor${n === 1 ? 'y' : 'ies'}</span></span></button>`;
     return `<div class="top"><h1>Stories</h1></div>${tonightHtml}
-      <div class="folders">${tile('recent', '🕘', 'Recently heard', inFolder('recent').length)}${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
+      <div class="folders">${tile('recent', '🕘', 'Recently heard', inFolder('recent').length)}${tile('fav', '❤️', 'Favourites', inFolder('fav').length)}${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
         <button class="folder add" onclick="folderNew()"><span class="e">➕</span><span><b>New folder</b></span></button></div>
+      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1;margin:0" onclick="exportAsk()">📤 Export</button><button class="btn" style="flex:1;margin:0" onclick="importAsk()">📥 Import</button></div>
       ${saved.some(s => s.voice) && (backupAge() === null || backupAge() > 14) ? `<button class="btn wide" style="margin-top:18px" onclick="backupNow()">💾 ${backupAge() === null ? 'Your recordings have never been backed up: back up now' : 'Not backed up for ' + backupAge() + ' days: back up now'}</button>` : ''}
       <button class="alt" style="margin-top:22px" onclick="openSent()">📩 Open a story someone sent</button>
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
+}
+// ---------------------------------------------------------------------
+// V0.35: Export and Import stories (some stories, with recordings and pictures). Import adds; it never replaces.
+// ---------------------------------------------------------------------
+function exportAsk() {
+    const all = saved.filter(s => !s.pending); if (!all.length) { toast('No saved stories to export yet'); return; }
+    document.getElementById('sheet-in').innerHTML = `<h3>📤 Export which stories?</h3>
+      <button class="row" style="margin:6px 0" onclick="sheetClose();exportStories(saved.filter(s=>!s.pending).map(s=>s.id))"><span class="e">📚</span><span><b>All stories</b><span>${all.length}</span></span></button>
+      ${folders.filter(f => inFolder(f.id).length).map(f => `<button class="row" style="margin:6px 0" onclick="sheetClose();exportStories(inFolder('${f.id}').map(s=>s.id))"><span class="e">📁</span><span><b>${esc(f.name)}</b><span>${inFolder(f.id).length}</span></span></button>`).join('')}
+      <p class="hint">To choose particular stories: open a folder and tap Select.</p>
+      <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+async function exportStories(ids) {
+    const list = saved.filter(s => ids.includes(s.id) && !s.pending); if (!list.length) return;
+    toast('Getting the stories ready...');
+    const usedF = folders.filter(f => list.some(s => s.folder === f.id)).map(f => ({ id: f.id, name: f.name }));
+    const parts = [`{"app":"StoryTime","export":1,"version":${JSON.stringify(APP_VERSION)},"made":${Date.now()},"folders":${JSON.stringify(usedF)},"stories":${JSON.stringify(list)},"files":[`];
+    let first = true;
+    for (const [k, b] of await allFiles()) { if (!list.some(s => k.startsWith(s.id + '|'))) continue;
+        parts.push((first ? '' : ',') + JSON.stringify({ k, t: b.type || '', d: await blobToB64(b) })); first = false; }
+    parts.push(']}');
+    const day = new Date().toISOString().slice(0, 10), name = list.length === 1 ? list[0].title : `${list.length} stories`;
+    const file = new File(parts, `StoryTime - ${name.replace(/[^\p{L}\p{N} ,'\-]/gu, '')} ${day}.json`, { type: 'application/json' });
+    await shareFile(file, 'StoryTime stories', `${list.length} StoryTime ${list.length === 1 ? 'story' : 'stories'}. Open in StoryTime: Stories, then Import.`);
+    libSel = null; render(); toast(`Exported ${list.length} stor${list.length === 1 ? 'y' : 'ies'}`);
+}
+function importAsk() {
+    requirePin(() => { go('saved');
+        const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json,.storytime';
+        i.onchange = () => { const f = i.files && i.files[0]; if (f) importFile(f); }; i.click(); }, 'Type your PIN to import stories');
+}
+async function importFile(f) {
+    let pack; try { pack = JSON.parse(await f.text()); } catch (e) { pack = null; }
+    if (pack && pack.app === 'StoryTime' && pack.story) return importStory({ files: [f], value: '' });   // a story someone sent: the usual listen-and-approve
+    if (pack && pack.app === 'StoryTime' && pack.backup) { toast('That is a full backup: use More, then Restore'); return; }
+    if (!pack || pack.app !== 'StoryTime' || !pack.export || !Array.isArray(pack.stories)) { toast("That isn't a StoryTime stories file"); return; }
+    const fresh = pack.stories.filter(s => s && s.id && Array.isArray(s.paras) && !saved.some(x => x.id === s.id));
+    const dup = pack.stories.length - fresh.length;
+    if (!fresh.length) { toast('All of these stories are already here'); return; }
+    const go2 = async own => {
+        sheetClose(); toast('Importing...');
+        const fmap = {};   // folders matched by name
+        (pack.folders || []).forEach(pf => { let f = folders.find(x => x.name.trim().toLowerCase() === String(pf.name || '').trim().toLowerCase());
+            if (!f) { f = { id: newId('f'), name: cap(String(pf.name || 'Imported').slice(0, 30)), words: [] }; folders.push(f); } fmap[pf.id] = f.id; });
+        LS.set('folders', folders);
+        const clean = t => String(t || '').slice(0, 4000);
+        for (const s of fresh) {
+            const n = { id: String(s.id).slice(0, 40), title: clean(s.title).slice(0, 120), emoji: [...String(s.emoji || '📖')].slice(0, 2).join(''), paras: s.paras.slice(0, 120).map(clean), kind: s.kind === 'classic' ? 'classic' : 'kit',
+                from: clean(s.from).slice(0, 60), plan: s.plan, choice: s.choice, segs: s.segs, edited: !!s.edited, fav: !!s.fav, stars: Math.max(0, Math.min(5, +s.stars || 0)), time: +s.time || Date.now(), folder: fmap[s.folder] || 'f_main' };
+            if (s.voice && Array.isArray(s.voice.parts)) n.voice = { by: clean(s.voice.by).slice(0, 20) || 'Someone special', parts: s.voice.parts.map(Number).filter(k => k >= -1) };
+            if (s.pic) n.pic = Date.now();
+            if (!own) { n.pending = true; n.forName = ''; }
+            saved.push(n);
+        }
+        for (const x of pack.files || []) { if (x && typeof x.k === 'string' && typeof x.d === 'string' && fresh.some(s => x.k.startsWith(s.id + '|')) && /^(audio|image)\//.test(x.t || 'audio/'))
+            try { await audioPut(x.k, b64ToBlob(x.d, x.t || '')); } catch (e) {} }
+        LS.set('saved', saved); render();
+        toast(own ? `Added ${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'}${dup ? ` (${dup} already here)` : ''}` : `${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'} waiting: listen to each in More, then approve`);
+    };
+    window.__imp = go2;
+    document.getElementById('sheet-in').innerHTML = `<h3>📥 Import ${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'}?</h3>
+      <p>${dup ? `${dup} ${dup === 1 ? 'is' : 'are'} already on this phone and will be skipped. ` : ''}Nothing here will be replaced.</p><p><b>Are these your own stories?</b></p>
+      <button class="row" style="margin:6px 0" onclick="__imp(true)"><span class="e">✅</span><span><b>Yes, they're mine</b><span>They go straight into their folders</span></span></button>
+      <button class="row" style="margin:6px 0" onclick="__imp(false)"><span class="e">🎧</span><span><b>No, someone else's</b><span>Listen to each one and approve it first, in More</span></span></button>
+      <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
 }
 function folderNew() {
     noPin(() => { go('saved'); askText('New folder', 'A name for the folder, for example Fairyland, Christmas or Recorded by Papa.', '', name => {
