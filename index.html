@@ -1470,7 +1470,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.35';
+const APP_VERSION = '0.36';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2725,7 +2725,7 @@ function rowsHtml(list, from) {
         <button class="thumb" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span>${esc(s.emoji || '📖')}</span>`}</button>
         <button class="sinfo" onclick="${libSel ? `libTick('${s.id}')` : `openSaved('${s.id}')`}"><b>${esc(s.title)}</b><span class="sch">${esc(choicesLine(s))}</span>
           <span class="smeta">${s.voice ? '🎙️ ' + esc(s.voice.by) + ' · ' : ''}${s.edited ? '✏️ · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
-        ${recent ? `<button class="btn" style="margin:0;padding:8px 10px;font-size:14px" onclick="storyHold('${s.id}')">Save</button>` : libSel ? '' : `<div class="sact"><button class="fav" onclick="setFav('${s.id}')" aria-label="Favourite">${s.fav ? '❤️' : '🤍'}</button>
+        ${recent ? `<div class="sact"><button class="btn" style="margin:0;padding:8px 10px;font-size:14px" onclick="cur=Object.assign({},recentFull.find(x=>x.id==='${s.id}'));saveInto()">Save</button><button class="more3" onclick="storyHold('${s.id}')" aria-label="More">⋯</button></div>` : libSel ? '' : `<div class="sact"><button class="fav" onclick="setFav('${s.id}')" aria-label="Favourite">${s.fav ? '❤️' : '🤍'}</button>
           <div class="stars">${[1, 2, 3, 4, 5].map(n => `<button class="${(s.stars || 0) >= n ? 'on' : ''}" onclick="setStars('${s.id}',${n})" aria-label="${n} stars">★</button>`).join('')}</div>
           <button class="more3" onclick="storyHold('${s.id}')" aria-label="More">⋯</button></div>`}
       </div>`; }).join('');
@@ -2862,10 +2862,17 @@ function askText(title, text, value, then) {
 }
 /** Press and hold a story (or tap ⋯): move it to a folder, or remove it. */
 function storyHold(id) {
-    const s = saved.find(x => x.id === id); if (!s) { const r = recentFull.find(x => x.id === id); if (r) { cur = Object.assign({}, r); saveInto(); } return; }
+    const s = saved.find(x => x.id === id);
+    const dont = r => r.kind === 'classic' || (r.segs || []).length ? `<button class="row" style="margin:8px 0" onclick="sheetClose();hideStory('${r.id}')"><span class="e">👎</span><span><b>${r.kind === 'classic' ? 'Take off the Classic Tales shelf' : "Don't use these story pieces again"}</b><span>${r.kind === 'classic' ? '' : 'For new stories, if something in this one wasn\'t right'}</span></span></button>` : '';
+    if (!s) { const r = recentFull.find(x => x.id === id); if (!r) return;
+        document.getElementById('sheet-in').innerHTML = `<h3>${esc(r.title)}</h3><p>Not saved yet.</p>
+          <button class="row" style="margin:8px 0" onclick="sheetClose();cur=Object.assign({},recentFull.find(x=>x.id==='${id}'));saveInto()"><span class="e">❤️</span><span><b>Save it into a folder</b></span></button>
+          ${dont(r)}<div class="acts"><button onclick="sheetClose()">Close</button></div>`;
+        document.getElementById('sheet').classList.add('show'); return; }
     document.getElementById('sheet-in').innerHTML = `<h3>${esc(s.title)}</h3>
       <p>Folder: <b>${esc((folders.find(f => f.id === s.folder) || {}).name || 'none')}</b></p>
       <button class="row" style="margin:8px 0" onclick="sheetClose();moveAsk('${id}')"><span class="e">📁</span><span><b>Move to another folder</b></span></button>
+      ${dont(s)}
       <button class="row" style="margin:8px 0" onclick="sheetClose();askRemoveSaved('${id}')"><span class="e">🗑️</span><span><b>Delete</b>${s.voice ? `<span>Also deletes ${esc(s.voice.by)}'s recording</span>` : ''}</span></button>
       <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
     document.getElementById('sheet').classList.add('show');
@@ -3426,9 +3433,8 @@ function settingsHtml() {
         ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
         <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
         <button class="btn" style="margin-top:12px" onclick="tryVoice()">🔊 Try the voice</button></div>
-      <div class="card"><h3>Stories told lately</h3><p>If a story wasn't right, tap "Don't tell again".</p>
-        ${recent.length ? recent.map(r => `<div class="mini"><span>${r.emoji}</span><span class="t">${esc(r.title)}</span><button class="btn" onclick="hideStory('${r.id}')">Don't tell again</button></div>`).join('') : '<p>None yet.</p>'}
-        ${hidden.segs.length || hidden.classics.length ? `<button class="btn" style="margin-top:10px" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be told again')">Allow everything again</button>` : ''}</div>
+      ${hidden.segs.length || hidden.classics.length ? `<div class="card"><h3>👎 Story pieces turned off</h3><p>You've asked for some story pieces${hidden.classics.length ? ' or Classic Tales' : ''} not to be used again.</p>
+        <button class="btn" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be used again')">Allow everything again</button></div>` : ''}
       <div class="card"><h3>Recorded stories</h3><p>Stories with a grown-up's voice. Delete any you don't want the children to hear.</p>
         ${saved.filter(s => s.voice && !s.pending).map(s => `<div class="mini"><span>🎙️</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">Read by ${esc(s.voice.by)}${s.child && childById(s.child) ? ' · for ' + esc(childById(s.child).name) : ''}</span></span><button class="btn red" onclick="askRemoveSaved('${s.id}')">Delete</button></div>`).join('') || '<p>None yet.</p>'}</div>
       <div class="card"><h3>Saved stories</h3><p>${saved.length} saved, ${saved.filter(s => s.voice).length} with a recorded voice.</p>
@@ -3453,11 +3459,12 @@ function tryVoice() {
     try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance('Once upon a time, there was a little dragon who loved bedtime stories.'); const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } u.rate = S.rate; speechSynthesis.speak(u); } catch (e) { toast('This phone has no reading voice'); }
 }
 function hideStory(id) {
-    const r = recent.find(x => x.id === id); if (!r) return;
+    const r = saved.find(x => x.id === id) || recentFull.find(x => x.id === id) || recent.find(x => x.id === id); if (!r) return;
+    if (r.kind !== 'classic' && !(r.segs || []).length) { toast('This story was not made from story pieces'); return; }
     sheet("Don't tell this again?", r.kind === 'classic' ? `"${esc(r.title)}" will be taken off the Classic Tales shelf.` : `The parts of "${esc(r.title)}" won't be used in new stories.`, "Don't tell again", () => {
         if (r.kind === 'classic') hidden.classics.push(r.cid);
         else hidden.segs = Array.from(new Set(hidden.segs.concat(r.segs.filter(s => !/^search\./.test(s)))));
-        LS.set('hidden', hidden); recent = recent.filter(x => x.id !== id); LS.set('recent', recent); render(); toast('Done');
+        LS.set('hidden', hidden); render(); toast(r.kind === 'classic' ? 'Taken off the Classic Tales shelf' : "Those pieces won't be used again");
     }, true);
 }
 function sheet(title, text, okLabel, fn, red) {
