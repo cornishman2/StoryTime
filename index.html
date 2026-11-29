@@ -241,6 +241,16 @@ img.spic.inline{margin:18px 0}
 .selbar span{flex:1;font-size:14px;color:var(--soft)}
 .selbar button{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:20px}.selbar button b{font-size:12px}
 .selbar button.del{background:rgba(220,80,100,.25)}.selbar button:disabled{opacity:.35}
+#tour{position:fixed;inset:0;z-index:60}
+#tour .tspot{position:fixed;border-radius:16px;box-shadow:0 0 0 4px var(--gold),0 0 0 9999px rgba(6,8,30,.72);pointer-events:none;transition:all .25s}
+#tour .tdim{position:fixed;inset:0;background:rgba(6,8,30,.72)}
+#tour .tcard{position:fixed;left:12px;right:12px;max-width:540px;margin:0 auto;background:#fff7e6;color:#2a1d00;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tour .tcard.bottom{bottom:calc(env(safe-area-inset-bottom) + 16px)}#tour .tcard.top{top:calc(env(safe-area-inset-top) + 16px)}#tour .tcard.mid{top:30%}
+#tour .thead{display:flex;align-items:center;gap:8px;font-size:14px}#tour .thead b{flex:1}#tour .thead span{color:#7a6a4a}#tour .thead button{font-size:20px}
+#tour p{margin:8px 0 12px;font-size:18px;line-height:1.45}
+#tour .tbtns{display:flex;gap:8px}#tour .tbtns button{flex:1;padding:12px 6px;border-radius:14px;background:#efe3c8;font-weight:700;font-size:16px;color:#2a1d00}
+#tour .tbtns .tnext{flex:1.4;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+h2.lab.moresec{margin:26px 2px 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -1489,7 +1499,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.40';
+const APP_VERSION = '0.41';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2020,7 +2030,7 @@ function welcomeHtml() {
     return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
       <div class="card wz"><p>Tap <b>✨ Make</b> at the bottom to make a story. Saved stories live in <b>📚 My Stories</b>, and you can <b>🎙️ record your own voice</b> reading any story.</p>
       <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
-      ${next('Start', 'wzFinish()')}${dots}`;
+      ${next('Start', 'wzFinish()')}<div style="text-align:center"><button class="small" onclick="wzFinish();setTimeout(()=>tourStart('start'),300)">🧭 Start, with a short tour</button></div>${dots}`;
 }
 // =====================================================================
 // V0.33: backup and restore. One file with everything: settings, stories, folders, characters,
@@ -3575,47 +3585,149 @@ function toggleListener(id) {
     if (!ids.length) { toast('Someone needs to be listening'); return; }
     LS.set('who', ids); activeIds = ids; starId = ids[0]; whoPicks = ids.slice(); choice.friend = null; choice.heroes = []; render();
 }
+// =====================================================================
+// V0.41: Help tours. A spotlight on each button, the words read aloud, and Back, Next and Stop.
+// (Spoken text: no sentence ends with "to", and no "Shhh".)
+// =====================================================================
+const $q = sel => [...document.querySelectorAll(sel)].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }) || null;
+const tabBtn = n => [...document.querySelectorAll('.tabs button')][n] || null;
+const goTab = (scr, then) => () => { sheetClose(); if (scr === 'grown') { pinOk = true; pinThen = null; } if (scr === 'saved') libFolder = null; screen = scr; render(); if (then) then(); };
+let tourHadStory = null;
+function needStory() { if (!cur) { tourHadStory = false; choice.length = choice.length || 'short'; cur = buildStory(choice); remember(cur); } }
+const TOURS_LIST = [
+  { id: 'start', emoji: '🧭', title: 'Getting started', sub: 'The four tabs, and who is listening', steps: [
+    { say: 'Welcome to StoryTime. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
+    { setup: goTab('saved'), target: () => $q('.tabs'), say: 'Along the bottom are four tabs: Story, Make, Stories and More.' },
+    { target: () => tabBtn(0), say: 'Story shows the story that is open, like a book lying open on the bed. Whatever you make or choose opens here.' },
+    { target: () => tabBtn(1), say: 'Make is where you make a new story, by choosing who is in it, where it happens, and what happens.' },
+    { target: () => tabBtn(2), say: 'Stories keeps all your saved stories, in folders, with their pictures and stars.' },
+    { target: () => tabBtn(3), say: 'More has everything else: who is listening, the children, your own characters, backups, and these tours.' },
+    { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap More. At the top, you choose who is listening tonight. The stories are about them.' },
+    { say: 'That is the end of this tour. There are more tours in More, under Help: making a story, reading and your voice, improving a story, and keeping your stories safe.' }] },
+  { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
+    { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
+    { setup: goTab('build', () => { remakeFrom = null; moreOpen = false; render(); }), target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'This is what you see when you tap Make. First, who is the story about? The children who are listening are already chosen. Tap others to add them, up to four. They can be children, friends or characters.' },
+    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'Where?'); return h && h.nextElementSibling; }, say: 'Then, where does the story happen? From the forest, to space, to Pudding Land.' },
+    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'The adventure'); return h && h.nextElementSibling; }, say: 'Then, the adventure: what happens in the story.' },
+    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'How long?'); return h && h.nextElementSibling; }, say: 'And how long the story should be.' },
+    { target: () => $q('button.more'), say: 'More choices has the rest: the friend, how they get there, a naughty one, a theme, special powers, and the ending. Anything you leave alone is picked for you.' },
+    { target: () => $q('button.go'), say: 'When you are ready, tap Tell me a story. The new story opens in the Story tab.' },
+    { target: () => $q('button.alt'), say: 'Or tap Surprise me, and everything is picked for you.' },
+    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => /Classic Tale/.test(x.textContent)); return h; }, say: 'Further down are the Classic Tales: old favourites, gently retold for bedtime.' },
+    { say: 'That is the end of this tour. Happy story making!' }] },
+  { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
+    { setup: goTab('saved'), target: () => tabBtn(0), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
+    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
+    { target: () => $q('#readbtn'), say: 'Tap Read to me, and the phone reads the story aloud.' },
+    { target: () => $q('#bar'), say: 'While it is reading, these buttons change into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
+    { target: () => $q('.micbig') || $q('#bar .mic'), say: 'To read the story yourself, tap Record your own voice. You read one part at a time, and then the children hear you, instead of the phone.' },
+    { target: () => $q('#bar .mic'), say: 'The pink Record button at the bottom does the same thing.' },
+    { target: () => [...document.querySelectorAll('#bar button')].pop(), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a StoryTime story, just the sound, or just the words.' },
+    { say: 'That is the end of this tour. Sweet dreams!' }] },
+  { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using ChatGPT, and adding pictures', steps: [
+    { setup: () => { needStory(); goTab('story')(); }, target: () => [...document.querySelectorAll('#bar button')][0], say: 'Tap Improve to make a story better with an AI, such as ChatGPT, and to add pictures.' },
+    { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one: your story is here. Tap Copy the story for the AI.' },
+    { target: () => $q('a.btn.wide'), say: 'Step two: open ChatGPT, paste into the message box, and send it. ChatGPT improves the story, and can draw a picture. Then copy its reply.' },
+    { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step three: come back here and tap Paste the reply here. A green line tells you it looks good.' },
+    { target: () => $q('.impframe'), say: 'Step four: add the picture. Paste it, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
+    { target: () => $q('#imp-save'), say: 'Step five: save. If the story has your recording, you are told which parts need recording again.' },
+    { setup: () => { imp = null; screen = 'story'; render(); }, say: 'That is the end of this tour.' }] },
+  { id: 'keep', emoji: '📚', title: 'Stories, folders and backups', sub: 'Folders, stars, changing choices, keeping them safe', steps: [
+    { setup: goTab('story'), target: () => tabBtn(2), say: 'Next, we will go into Stories. To get there yourself, you tap Stories at the bottom.' },
+    { setup: goTab('saved'), target: () => $q('.folders'), say: 'This is what you see when you tap Stories. Recently heard has the last five stories you have not saved. Your saved stories live in folders.' },
+    { target: () => [...document.querySelectorAll('.folder')][1], say: 'Favourites collects every story you have given a heart.' },
+    { target: () => $q('.folder.add'), say: 'Make as many folders as you like, with New folder.' },
+    { target: () => $q('button[onclick="exportAsk()"]') && $q('button[onclick="exportAsk()"]').parentElement, say: 'Export saves some stories into a file, to keep, or to move onto another phone. Import adds stories from a file.' },
+    { setup: () => { libFolder = 'f_main'; libSel = null; libOpen = null; render(); }, target: () => $q('.sortbar'), say: 'Inside a folder, you can sort the stories, or tap Select, and then export, move or delete several at once.' },
+    { target: () => $q('.srow .sact'), say: 'Tap the heart to make a story a favourite, and tap the stars to give it a score. The round button opens the story up, and shows how it was made, its pictures, and your notes. You can change the choices there too.' },
+    { setup: goTab('grown'), target: () => $q('#backup-card'), say: 'And in More, Backup keeps everything safe, including your recordings. Make a backup now and then, and keep the file somewhere safe, like Google Drive.' },
+    { say: 'That is the end of this tour.' }] }];
+let tour = null;
+function tourStart(id) {
+    const t = TOURS_LIST.find(x => x.id === id); if (!t) return;
+    stopReading(); tourHadStory = null; tour = { t, i: 0, mute: LS.get('tourMute', false) }; tourShow();
+}
+function tourSpeak(text) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    if (!tour || tour.mute || !('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(text), v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = Math.min(1, S.rate + 0.1);
+    try { speechSynthesis.speak(u); } catch (e) {}
+}
+function tourShow() {
+    if (!tour) return;
+    const st = tour.t.steps[tour.i];
+    try { if (st.setup) st.setup(); } catch (e) {}
+    setTimeout(() => {
+        if (!tour) return;
+        let el = null; try { el = st.target ? st.target() : null; } catch (e) {}
+        if (el) el.scrollIntoView({ block: 'center' });
+        setTimeout(() => {
+            if (!tour) return;
+            let box = document.getElementById('tour'); if (!box) { box = document.createElement('div'); box.id = 'tour'; document.body.appendChild(box); }
+            const r = el ? el.getBoundingClientRect() : null, last = tour.i === tour.t.steps.length - 1;
+            const spot = r ? `<div class="tspot" style="left:${r.left - 6}px;top:${r.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px"></div>` : '<div class="tdim"></div>';
+            const low = r && r.top + r.height / 2 > innerHeight * 0.55;
+            box.innerHTML = spot + `<div class="tcard ${r ? (low ? 'top' : 'bottom') : 'mid'}"><div class="thead"><b>${tour.t.emoji} ${esc(tour.t.title)}</b><span>${tour.i + 1} of ${tour.t.steps.length}</span>
+                <button onclick="tour.mute=!tour.mute;LS.set('tourMute',tour.mute);tour.mute?speechSynthesis.cancel():tourSpeak(tour.t.steps[tour.i].say);tourShow()" aria-label="Sound">${tour.mute ? '🔇' : '🔊'}</button></div>
+              <p>${esc(st.say)}</p>
+              <div class="tbtns"><button onclick="tourEnd()">Stop</button>${tour.i ? '<button onclick="tourGo(-1)">◀ Back</button>' : ''}<button class="tnext" onclick="${last ? 'tourEnd()' : 'tourGo(1)'}">${last ? 'Finish ✓' : 'Next ▶'}</button></div></div>`;
+            if (!tour.spoke || tour.spoke !== tour.i) { tour.spoke = tour.i; tourSpeak(st.say); }
+        }, el ? 260 : 40);
+    }, 120);
+}
+function tourGo(d) { if (!tour) return; tour.i = Math.max(0, Math.min(tour.t.steps.length - 1, tour.i + d)); tourShow(); }
+function tourEnd() {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const b = document.getElementById('tour'); if (b) b.remove();
+    const id = tour && tour.t.id; tour = null; imp = null; libSel = null;
+    if (id === 'start' || id === 'keep') { pinOk = true; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('help-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 60); }
+    else if (id === 'make') { screen = 'build'; render(); window.scrollTo(0, 0); }
+    else { screen = cur ? 'story' : 'saved'; render(); window.scrollTo(0, 0); }
+}
+window.addEventListener('resize', () => { if (tour) tourShow(); });
+
 function settingsHtml() {
     const vs = voices(), cv = pickVoice();
     S.children = S.children.filter(c => c.name.trim() || c.id === editKid);
     return `<div class="top"><h1>More</h1></div>
       ${S.children.length ? `<div class="card"><h3>Who's listening?</h3><p>Stories are about whoever is listening, unless you choose someone else in Make.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px">${S.children.map(c => `<button class="whochip ${activeIds.includes(c.id) ? 'on' : ''}" onclick="toggleListener('${c.id}')">${badge(c, 26)} ${esc(c.name)}</button>`).join('')}</div></div>` : ''}
+      <div class="card" id="help-card"><h3>❓ Help: how StoryTime works</h3><p>Short spoken tours. Each one lights up the buttons as it explains them.</p>
+        ${TOURS_LIST.map(t => `<button class="row" style="margin:6px 0" onclick="tourStart('${t.id}')"><span class="e">${t.emoji}</span><span><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></span></button>`).join('')}</div>
+      <div class="card" id="backup-card"><h3>💾 Backup</h3>${backupNote()}
+        <p>One file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
+        <button class="btn" onclick="backupNow()">💾 Back up StoryTime</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
+      <h2 class="lab moresec">The children and the stories</h2>
       <div class="card"><h3>The children</h3><p>Stories can be about them, and each has their own saved stories. Names stay on this phone.</p>
         ${S.children.map(kidCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="kidAdd()">+ Add a child</button></div>
+      <div class="card"><h3>Our characters</h3><p>Characters from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
+        ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
+        <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
       <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who comes along on the Secret Way (and always trips over something).</p>
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
         ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
         <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: a bit fat, white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
-      <div class="card" id="backup-card"><h3>💾 Backup</h3>${backupNote()}
-        <p>One file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
-        <button class="btn" onclick="backupNow()">💾 Back up StoryTime</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
-      <div class="card"><h3>Our characters</h3><p>Characters from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
-        ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
-        <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
-      <div class="card" id="sent-card"><h3>📩 Stories sent to you</h3><p>When someone sends a story with their voice, save the file, then tap below and choose it. Only open stories from people you know. You'll listen to it before the children can.</p>
-        ${pendingStories().map(s => `<div class="mini"><span>⏳</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}waiting for you to listen</span></span><button class="btn" onclick="requirePin(()=>reviewStory('${s.id}'),'Type your PIN to listen to a story someone sent')">Listen</button></div>`).join('')}
-        <button class="btn" style="margin-top:8px" onclick="openSent()">Open a story file</button>
-        <input type="file" id="openfile" accept=".json,application/json,.storytime" style="display:none" onchange="importStory(this)"></div>
-      <div class="card"><h3>Reading a story yourself</h3><p>Open any story and tap 🎙️ Record your own voice, to read it aloud a part at a time. It becomes "Tonight's story", and you can send it to another phone so they hear your voice at bedtime.</p></div>
-      <div class="card"><h3>Who's listening?</h3><p>Each age group has its own stories and its own rules. Only Little Ones is ready so far.</p>
-        ${seg(Object.keys(MODES).map(k => [k, MODES[k].emoji + ' ' + MODES[k].label + (MODES[k].on ? '' : ' · soon'), !MODES[k].on]), S.mode, 'setMode')}</div>
+      <h2 class="lab moresec">Reading</h2>
       <div class="card"><h3>Reading voice</h3><p>When there's no recording, the phone reads the story. Some voices sound warmer than others: try a few.</p>
         ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
         <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
         <button class="btn" style="margin-top:12px" onclick="tryVoice()">🔊 Try the voice</button></div>
+      <div class="card"><h3>Age group</h3><p>Each age group has its own stories and its own rules. Only Little Ones is ready so far.</p>
+        ${seg(Object.keys(MODES).map(k => [k, MODES[k].emoji + ' ' + MODES[k].label + (MODES[k].on ? '' : ' · soon'), !MODES[k].on]), S.mode, 'setMode')}</div>
+      <h2 class="lab moresec">Stories from other people</h2>
+      <div class="card" id="sent-card"><h3>📩 Stories sent to you</h3><p>When someone sends a story with their voice, save the file, then tap below and choose it. Only open stories from people you know. You'll listen to it before the children can.</p>
+        ${pendingStories().map(s => `<div class="mini"><span>⏳</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}waiting for you to listen</span></span><button class="btn" onclick="requirePin(()=>reviewStory('${s.id}'),'Type your PIN to listen to a story someone sent')">Listen</button></div>`).join('')}
+        <button class="btn" style="margin-top:8px" onclick="openSent()">Open a story file</button>
+        <input type="file" id="openfile" accept=".json,application/json,.storytime" style="display:none" onchange="importStory(this)"></div>
+      <h2 class="lab moresec">Other things</h2>
       ${hidden.segs.length || hidden.classics.length ? `<div class="card"><h3>👎 Story pieces turned off</h3><p>You've asked for some story pieces${hidden.classics.length ? ' or Classic Tales' : ''} not to be used again.</p>
         <button class="btn" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be used again')">Allow everything again</button></div>` : ''}
-      <div class="card"><h3>Recorded stories</h3><p>Stories with a grown-up's voice. Delete any you don't want the children to hear.</p>
-        ${saved.filter(s => s.voice && !s.pending).map(s => `<div class="mini"><span>🎙️</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">Read by ${esc(s.voice.by)}${s.child && childById(s.child) ? ' · for ' + esc(childById(s.child).name) : ''}</span></span><button class="btn red" onclick="askRemoveSaved('${s.id}')">Delete</button></div>`).join('') || '<p>None yet.</p>'}</div>
-      <div class="card"><h3>Saved stories</h3><p>${saved.length} saved, ${saved.filter(s => s.voice).length} with a recorded voice.</p>
-        <button class="btn red" ${saved.length ? '' : 'disabled'} onclick="sheet('Delete all saved stories?','Every saved story and every recording will be removed from this phone.','Delete all',()=>{saved.forEach(s=>audioDeleteStory(s.id));saved=[];tonight={};LS.set('saved',saved);LS.set('tonight',tonight);render();},true)">Delete all saved stories</button></div>
       <div class="card"><h3>Help improve StoryTime</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
-      <div class="card"><h3>Start StoryTime again</h3><p>Wipes StoryTime completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day. Trekta and Detekta are not touched.</p>
-        <button class="btn red" onclick="resetAsk()">Start StoryTime again</button></div>
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
       <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
+      <div class="card"><h3>Start StoryTime again</h3><p>Wipes StoryTime completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day. Trekta and Detekta are not touched.</p>
+        <button class="btn red" onclick="resetAsk()">Start StoryTime again</button></div>
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
 }
 function leaveGrown() {
