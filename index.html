@@ -1430,7 +1430,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.24';
+const APP_VERSION = '0.25';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1606,6 +1606,7 @@ function storyHeroes(o) {
 }
 function chooseHero(id) {
     const kit = MODES[S.mode].kit; let h = (choice.heroes || []).slice();
+    if (!h.length) h = uiHeroIds().slice();   // the children shown as selected really are selected: tapping someone else adds to them
     if (h.includes(id)) h = h.filter(x => x !== id);   // children, friends and characters can share a story
     else { if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; } h.push(id); }
     choice.heroes = h; choice.power = null; choice.worry = null;
