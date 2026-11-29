@@ -188,6 +188,7 @@ h2.step span{display:inline-flex;align-items:center;justify-content:center;width
 .btn.wide{display:flex;width:100%;margin:8px 0 0;justify-content:center;padding:14px;font-size:17px}
 .okay{color:#8ee0c1}.warn{color:#ffc46b}
 button.go:disabled{opacity:.45}
+.bar .player button.read{flex:1.4}
 </style>
 </head>
 <body>
@@ -1436,7 +1437,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.26';
+const APP_VERSION = '0.27';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1903,7 +1904,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // Screens
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
-function go(s) { stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
+function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
     const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
     document.getElementById('app').innerHTML = f();
@@ -2485,25 +2486,45 @@ function storyHtml() {
       <div class="review">📩 Sent${cur.forName ? ' for ' + esc(cur.forName) : ''}${v ? ', read by <b>' + esc(v.by) + '</b>' : ''}. Only approve stories from people you know. Play it all the way through: the children will hear exactly this.</div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}">${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
-      <div class="bar"><div class="in">
-        <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
+      <div class="bar" id="bar">${playing() ? playerBar() : `<div class="in">
+        <button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
         <button onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.5'}"><span class="e">✅</span>Approve</button>
         <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button>
-      </div></div>`;
+      </div>`}</div>`;
     return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
         <div class="sz"><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
         <div class="end">✨ The End ✨</div>
 </div>
-      <div class="bar"><div class="in">
+      <div class="bar" id="bar">${playing() ? playerBar() : idleBar(isSaved)}</div>`;
+}
+function idleBar(isSaved) {
+    return `<div class="in">
         <button onclick="openImprove()"><span class="e">✨</span>Improve</button>
-        <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
+        <button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
         <button onclick="toggleSave()"><span class="e">${isSaved ? '❤️' : '🤍'}</span>${isSaved ? 'Saved' : 'Save'}</button>
         ${cur.fromSaved && isSaved ? `<button onclick="sendStory('${cur.id}')"><span class="e">📤</span>Send</button>` : `<button onclick="newStory()"><span class="e">✨</span>${cur.kind === 'classic' ? 'Tales' : 'New story'}</button>`}
-      </div></div>`;
+      </div>`;
 }
-function readBtnInner() { return reading ? '<span class="e">⏹</span>Stop' : (cur && cur.voice ? `<span class="e">▶️</span>${esc(cur.voice.by)}` : '<span class="e">🔊</span>Read to me'); }
+/** While reading (or paused): standard player buttons. */
+const playing = () => reading || paused;
+function playerBar() {
+    const rv = cur && cur.reviewing;
+    return `<div class="in player">
+        ${rv ? '' : `<button onclick="skipPara(-1)" aria-label="Back a part"><span class="e">⏮</span>Back</button>`}
+        <button class="read" onclick="${paused ? 'resumeReading()' : 'pauseReading()'}">${paused ? '<span class="e">▶️</span>Play' : '<span class="e">⏸</span>Pause'}</button>
+        <button onclick="stopAll()" aria-label="Stop"><span class="e">⏹</span>Stop</button>
+        ${rv ? '' : `<button onclick="skipPara(1)" aria-label="Next part"><span class="e">⏭</span>Next</button>`}
+      </div>`;
+}
+function updateBar() {
+    const b = document.getElementById('bar'); if (!b || screen !== 'story' || !cur) return;
+    b.innerHTML = playing() ? playerBar() : cur.reviewing ? `<div class="in"><button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
+        <button onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.5'}"><span class="e">✅</span>Approve</button>
+        <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button></div>` : idleBar(saved.some(s => s.id === cur.id));
+}
+function readBtnInner() { return (cur && cur.voice ? `<span class="e">▶️</span>${esc(cur.voice.by)}` : '<span class="e">🔊</span>Read to me'); }
 function leaveStory() { go(cur && cur.fromSaved ? (cur.fromTonight ? 'home' : 'saved') : cur && cur.kind === 'classic' ? 'classics' : 'build'); }
 function newStory() {
     if (cur.kind === 'classic') return go('classics');
@@ -2582,12 +2603,13 @@ function pickVoice() {
     const vs = voices(); if (!vs.length) return null;
     return vs.find(v => v.voiceURI === S.voice) || vs.find(v => /en[-_]GB/i.test(v.lang) && /female|libby|sonia|serena|kate|martha/i.test(v.name)) || vs.find(v => /en[-_]GB/i.test(v.lang)) || vs[0];
 }
-function speak(text, g, done) {
+function speak(text, g, done, startK) {
     if (!('speechSynthesis' in window)) { done(); return; }
-    const sentences = text.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [text]; let k = 0;
+    const sentences = text.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [text]; let k = Math.min(startK || 0, sentences.length);
     const next = () => {
         if (g !== readGen) return;
         if (k >= sentences.length) { done(); return; }
+        readAt.k = k;   // remember the sentence, for Pause
         const u = new SpeechSynthesisUtterance(sentences[k++].trim());
         const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
         u.rate = S.rate; u.pitch = 1;
@@ -2596,43 +2618,59 @@ function speak(text, g, done) {
     };
     next();
 }
-async function playPart(key, g, fallbackText, done) {
+async function playPart(key, g, fallbackText, done, startK) {
     const blob = cur && cur.voice ? await audioGet(key) : null;
     if (g !== readGen) return;
-    if (!blob) { speak(fallbackText, g, done); return; }
+    if (!blob) { speak(fallbackText, g, done, startK); return; }
     const url = URL.createObjectURL(blob); player = new Audio(url);
     const fin = () => { URL.revokeObjectURL(url); if (g === readGen) done(); };
     player.onended = fin; player.onerror = () => { URL.revokeObjectURL(url); if (g === readGen) speak(fallbackText, g, done); };
     player.play().catch(() => { if (g === readGen) speak(fallbackText, g, done); });
 }
-function toggleRead() { reading ? stopReading() : readFrom(0); }
-function readFrom(i) {
+function toggleRead() { reading ? stopAll() : readFrom(0); }
+let paused = false, readAt = { n: -1, k: 0 }, pausedMode = '';
+/** Read from part i (0 = the start, with the title first), or from part n at sentence k when resuming. */
+function readFrom(i, resumeK) {
     if (!cur) return;
-    if (cur.reviewing) { if (i !== 0) return; cur.playedFromStart = true; }
+    if (cur.reviewing && resumeK == null && !paused) { if (i !== 0) return; cur.playedFromStart = true; }
     if (!('speechSynthesis' in window) && !cur.voice) { toast('This phone has no reading voice'); return; }
-    stopReading(); reading = true; const g = ++readGen; wake(true); nightOffQuiet();
-    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.add('playing'); btn.innerHTML = readBtnInner(); }
-    const sayPara = n => {
+    stopReading(); paused = false; reading = true; const g = ++readGen; wake(true); nightOffQuiet();
+    const sayPara = (n, k) => {
         if (g !== readGen) return;
         document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
         if (n >= cur.paras.length) { finished(g); return; }
+        readAt = { n, k: k || 0 };
         const el = document.getElementById('p' + n);
         if (el) { el.classList.add('now'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), 700));
+        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), 700), k);
     };
     try { speechSynthesis.cancel(); } catch (e) {}
+    updateBar();
     // Like a proper storyteller, the title is read first.
-    if (i === 0) setTimeout(() => playPart(cur.id + '|-1', g, cur.title + '.', () => setTimeout(() => sayPara(0), 900)), 150);
-    else setTimeout(() => sayPara(i), 150);
+    if (i === 0 && resumeK == null || i === -1) { readAt = { n: -1, k: 0 }; setTimeout(() => playPart(cur.id + '|-1', g, cur.title + '.', () => setTimeout(() => sayPara(0), 900)), 150); }
+    else setTimeout(() => sayPara(i, resumeK), 150);
 }
+function pauseReading() {
+    if (!reading) return;
+    if (player && !player.paused && !player.ended) { player.pause(); pausedMode = 'audio'; }   // a recorded voice pauses exactly where it is
+    else { readGen++; try { speechSynthesis.cancel(); } catch (e) {} pausedMode = 'voice'; }   // the phone's voice carries on from the same sentence
+    reading = false; paused = true; wake(false); updateBar();
+}
+function resumeReading() {
+    if (!paused) return readFrom(0);
+    if (pausedMode === 'audio' && player) { paused = false; reading = true; wake(true); player.play().catch(() => {}); updateBar(); return; }
+    const at = readAt; paused = false; readFrom(at.n, at.k);
+}
+function stopAll() { paused = false; pausedMode = ''; readAt = { n: -1, k: 0 }; stopReading(); updateBar(); }   // Stop: next time, it starts from the beginning
+function skipPara(d) { const n = Math.max(-1, Math.min(cur.paras.length - 1, readAt.n + d)); paused = false; readFrom(n, n === -1 ? null : 0); }
 function stopReading() {
     readGen++; reading = false; try { speechSynthesis.cancel(); } catch (e) {} if (player) { try { player.pause(); } catch (e) {} player = null; } wake(false);
     document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
-    const btn = document.getElementById('readbtn'); if (btn) { btn.classList.remove('playing'); btn.innerHTML = readBtnInner(); }
+    if (!paused) updateBar();
 }
 function finished(g) {
     if (g !== readGen) return;
-    stopReading();
+    paused = false; readAt = { n: -1, k: 0 }; stopReading();
     if (cur && cur.reviewing) { if (cur.playedFromStart) { cur.heardToEnd = true; render(); toast('Heard it all. You can approve it now.'); } return; }
     const end = document.querySelector('.story .end'); if (end) end.scrollIntoView({ behavior: 'smooth', block: 'center' });
     // The story is over: the screen fades gently to black, so the room goes dark.
