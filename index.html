@@ -59,10 +59,10 @@ h2.lab{font-size:20px;margin:18px 2px 8px;color:var(--gold)}
 .story p.now{background:rgba(255,210,122,.13);color:#fff8e6}
 .story .end{text-align:center;font-family:Georgia,serif;font-size:1.3em;color:var(--gold);margin:24px 0}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(180deg,rgba(12,18,48,0),rgba(12,18,48,.96) 30%)}
-.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
 .bar button{flex:1;padding:14px 6px;border-radius:18px;background:var(--card);font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bar button .e{font-size:26px;line-height:1}
-.bar button.read{flex:1.6;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
+.bar button.read{flex:1.3;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
 .bar button.read.playing{background:var(--rose);color:#2a0010}
 .sz{display:flex;gap:6px}
 .sz button{width:46px;height:46px;border-radius:50%;background:var(--card);font-weight:800}
@@ -178,6 +178,10 @@ img.spic{display:block;width:100%;border-radius:20px;margin:0 0 14px;opacity:0;t
 .book .bt{padding:8px 10px 10px;text-align:left}.book .bt b{display:block;font-size:15px;line-height:1.25}.book .bt span{color:var(--soft);font-size:13px}
 .book .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);font-size:14px}
 img.tpic{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.impframe{display:flex;align-items:center;justify-content:center;aspect-ratio:1;width:100%;border-radius:20px;border:2px dashed rgba(255,255,255,.2);overflow:hidden;color:var(--soft);font-size:17px}
+.impframe img{width:100%;height:100%;object-fit:cover}
+.btn.wide{display:block;width:100%;margin:6px 0 0}
+#imp-text{width:100%;height:46vh;min-height:260px;resize:none;line-height:1.5;font-size:16px;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -1341,6 +1345,16 @@ KIT_LITTLE.startChars[0].look = 'a huge, gentle giant with a big round tummy, a 
 KIT_LITTLE.startChars[1].look = "Rumble's brother: a huge, gentle giant with a bushy black beard and a green waistcoat";
 KIT_LITTLE.startChars[2].look = 'a big, hairy black spider with lots of shiny eyes and a big friendly smile; a little bit scary-looking, but very kind';
 
+// V0.24: one more thing to grow through
+KIT_LITTLE.worries.stubborn = { label: 'Stubborn', emoji: '🐐',
+    intro: `{Name} could be a little bit stubborn. Once {he} had made up {his} mind, {he} would fold {his} arms and say, "No! I'm doing it MY way," even when there was a better idea.`,
+    wobble: [
+`"No," said {Name}, folding {his} arms. "We're doing it my way." {friend} waited quietly. "My way might be good too," {fhe} said gently. "Shall we try both?" {Name} thought about it, and slowly unfolded {his} arms. "All right," {he} said. "Let's try both."`,
+`{Name} dug {his} heels in, just like a stubborn little goat. But {his} way wasn't working, not even a tiny bit. {He} took a deep breath. "Maybe," {he} said, "maybe we could try your idea." And do you know, it worked.`],
+    overcome: [
+`On the way home, {Name} smiled. "I was a bit stubborn today," {he} said, "but listening to other ideas made everything better." "It did," said {friend}, giving {him} a hug. {Name} felt very proud of {him}self.`,
+`{Name} had learned something important. Sometimes it's good to stick to your ideas, and sometimes it's good to listen. And the cleverest people of all know when to do which.`] };
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -1416,7 +1430,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.21';
+const APP_VERSION = '0.24';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1843,13 +1857,21 @@ function buildStory(o) {
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);
     if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
-        const leave = ppl.length ? members.filter(m => m.char) : members.slice(1);
-        put(`Then ${andList(leave.map(m => m.name))} said goodnight, and set off ${leave.length === 1 ? 'home to ' + leave[0].home : 'for home'}.`, 'leave');
-        setCast(members.filter(m => !leave.includes(m)));
+        const nearby = m => ppl.length && /garden/i.test(m.home || '');   // lives in the children's garden: comes home with them
+        const leave = ppl.length ? members.filter(m => m.char && !nearby(m)) : members.slice(1);
+        if (leave.length) {
+            put(`Then ${andList(leave.map(m => m.name))} said goodnight, and set off ${leave.length === 1 ? 'home to ' + leave[0].home : 'for home'}.`, 'leave');
+            setCast(members.filter(m => !leave.includes(m)));
+        }
     }
+    const homeAfter = !sh.fiction && chs.length && ppl.length ? members.filter(m => m.char && /garden/i.test(m.home || '')) : [];
     if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
     else if (T) { if (tok.changeBack) put(tok.changeBack, 'gback'); put(T.home, 'thome.' + transK); }   // home the way they came
     else if (n >= 2) add(kit.goingHome, 'home');
+    if (homeAfter.length) {   // e.g. Wolfy trots off to his kennel, and the children go to bed
+        put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
+        setCast(members.filter(m => !m.char));
+    }
     if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.who), 'wover.' + worryPlan.key);
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
@@ -1876,7 +1898,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
-    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
     document.getElementById('app').innerHTML = f();
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
@@ -1963,7 +1985,6 @@ function homeHtml() {
     return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
         ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
       ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
-      ${aiWaitingBanner()}
       <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
       <button class="big" onclick="storyNow()"><span class="e">🎲</span><span><b>Surprise story</b><span>Everything picked for you. Tap Read to me when you're ready</span></span></button>
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
@@ -2079,6 +2100,7 @@ function aiRules(s) {
     const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
     return `- Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
 - Keep the last two paragraphs (the goodnight ending) as they are, in the same order.
+- If two characters disagree or fall out, the same two must make up again. Keep the time of day consistent (it's evening).
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
 - Keep the gentle tone and use British spelling.`;
 }
@@ -2161,15 +2183,22 @@ function picturePrompt(s) {
     const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.place && kit.places[p.place];
     const cast = (p.cast || (p.heroes || []).map(n => ({ name: n, look: lookOf(n) }))).filter(c => c.name);
     const heroes = p.heroes || [];
-    const lines = [`Please draw one picture for this bedtime story, "${s.title}".`,
-        `- Style: soft, gentle watercolour, like a classic children's picture book. Warm evening colours. Calm, cosy and happy: nothing scary.`,
+    const lines = [`Please draw one picture for this bedtime story, "${s.title}".`].concat(pictureRules(s));
+    lines.push(``, `Here is the story:`, ``, storyText(s));
+    return lines.join('\n');
+}
+function pictureRules(s) {
+    const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.place && kit.places[p.place];
+    const cast = (p.cast || (p.heroes || []).map(n => ({ name: n, look: lookOf(n) }))).filter(c => c.name);
+    const heroes = p.heroes || [];
+    const lines = [`- Style: soft, gentle watercolour, like a classic children's picture book. Warm evening colours. Calm, cosy and happy: nothing scary.`,
         `- No words, letters or titles anywhere in the picture.`,
         `- Show a happy moment from the story${pl ? ', ' + pl.inPlace : ''}.`];
     if (cast.length) lines.push(`- Who is in it, and what they look like. Keep them looking exactly like this:`, ...cast.map(c => `  • ${c.name}${c.look ? ': ' + c.look : ''}`));
     if (heroes.length > 1) lines.push(`- ${andList(heroes)} are equally important: show them the same size, side by side, and all clearly visible.`);
     if (p.changed) lines.push(`- In this part of the story, ${p.changed.who} have turned into ${p.changed.many}, ${p.changed.look}, but you can still tell who is who.`);
-    lines.push(`- A square picture.`, ``, `Here is the story:`, ``, storyText(s));
-    return lines.join('\n');
+    lines.push(`- A square picture.`);
+    return lines;
 }
 const picCache = {};
 async function picURL(s) {
@@ -2240,6 +2269,76 @@ function pictureBox(s) {   // under the story: get a picture, or add one
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="pictureHelp()">🎨 Copy picture request</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture()">📷 Choose a picture</button></div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="pastePicture()">📋 Paste a picture</button>${s && s.pic ? `<button class="btn red" style="flex:1;margin:0" onclick="removePicture()">Remove it</button>` : ''}</div></div>`;
 }
+// =====================================================================
+// V0.23: one Improve page: Copy for AI, the story, the picture, Save or Cancel.
+// =====================================================================
+let imp = null;   // { text, pic (a new picture), picUrl, noPic (remove it), changes }
+function openImprove() { if (!cur) return; stopReading(); imp = { text: storyText(cur), pic: null, picUrl: '', noPic: false, changes: '' }; go('improve'); }
+const impStory = () => { const r = parseStory(imp.text, cur.title); return { title: r.title, paras: r.paras }; };
+function copyForAI() {
+    const st = Object.assign({}, cur, impStory());
+    const text = aiImprove(st) + `Then, if you can create images, also draw one picture for the story:\n` + pictureRules(st).join('\n') + `\n\nHere is the story:\n\n` + storyText(st);
+    copyText(text, 'Copied: now paste it into ChatGPT');
+}
+async function impPasteStory() {
+    let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {}
+    if (!t) { toast('Press and hold in the story box, then tap Paste'); return; }
+    const r = parseStory(t, cur.title);
+    if (r.paras.length < 2) { toast("That doesn't look like a story"); return; }
+    if (tooChoppy({ paras: r.paras })) r.paras = joinParts(r.paras, Math.max(cur.paras.length, Math.ceil(r.paras.join(' ').split(/\s+/).length / 90)));
+    imp.text = r.title + '\n\n' + r.paras.join('\n\n'); imp.changes = r.changes; render(); toast('Story pasted: check it, then Save');
+}
+async function impSetPic(blob) {
+    if (!blob || !/^image\//.test(blob.type || '')) { toast("That isn't a picture"); return; }
+    const small = await shrinkPicture(blob).catch(() => null); if (!small) { toast("Couldn't open that picture"); return; }
+    if (imp.picUrl) URL.revokeObjectURL(imp.picUrl);
+    imp.pic = small; imp.picUrl = URL.createObjectURL(small); imp.noPic = false; render();
+}
+function impChoosePic() { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => { const f = i.files && i.files[0]; if (f) impSetPic(f); }; i.click(); }
+async function impPastePic() {
+    try { for (const it of await navigator.clipboard.read()) { const t = it.types.find(x => /^image\//.test(x)); if (t) { await impSetPic(await it.getType(t)); return; } }
+        toast('No picture copied: try Choose picture'); } catch (e) { toast("This phone can't paste pictures: try Choose picture"); }
+}
+function impRemovePic() { if (imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp.pic = null; imp.picUrl = ''; imp.noPic = true; render(); }
+function improveHtml() {
+    if (!cur || !imp) return homeHtml();
+    const st = impStory(), w = st.paras.join(' ').split(/\s+/).filter(Boolean).length, m = storyMins(st.paras.length ? st.paras : ['']);
+    const showOld = !imp.pic && !imp.noPic && cur.pic;
+    return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Improve the story</h1></div>
+      <button class="go" style="margin-top:6px" onclick="copyForAI()">📋 Copy for AI</button>
+      <p class="hint" style="text-align:center">Paste it into ChatGPT. It will improve the story and draw a picture.</p>
+      <h2 class="lab">The story</h2>
+      <textarea class="inp" id="imp-text" rows="12" oninput="imp.text=this.value">${esc(imp.text)}</textarea>
+      <p class="hint">${imp.changes ? `🤖 <b>What the AI changed:</b> ${esc(imp.changes)}<br>` : ''}${w.toLocaleString()} words · about ${m} minute${m > 1 ? 's' : ''}</p>
+      <button class="btn wide" onclick="impPasteStory()">📥 Paste story</button>
+      <h2 class="lab">The picture</h2>
+      <div class="impframe">${imp.picUrl ? `<img src="${imp.picUrl}" alt="">` : showOld ? `<img data-pic="${cur.id}" alt="">` : '<span>No picture yet</span>'}</div>
+      <div style="display:flex;gap:8px"><button class="btn" style="flex:1;margin:8px 0 0" onclick="impPastePic()">📋 Paste picture</button><button class="btn" style="flex:1;margin:8px 0 0" onclick="impChoosePic()">📷 Choose picture</button></div>
+      ${imp.picUrl || showOld ? `<div style="text-align:center"><button class="small" style="margin-top:10px" onclick="impRemovePic()">Remove the picture</button></div>` : ''}
+      <div style="display:flex;gap:10px;margin-top:22px"><button class="alt" style="flex:1;margin:0" onclick="impCancel()">Cancel</button><button class="go" style="flex:2;margin:0" onclick="impSave()">Save</button></div>`;
+}
+function impCancel() { if (imp && imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp = null; go('story'); }
+function impSave() {
+    const st = impStory();
+    if (!st.paras.length) { toast('The story is empty'); return; }
+    const textChanged = st.title !== cur.title || st.paras.join('\n') !== cur.paras.join('\n'), picChanged = !!imp.pic || (imp.noPic && cur.pic);
+    if (!textChanged && !picChanged) { impCancel(); return; }
+    const kept = saved.find(s => s.id === cur.id);
+    const lost = textChanged && kept && kept.voice ? kept.voice.parts.filter(k => !(k === -1 ? st.title === kept.title : st.paras[k] === kept.paras[k])).length : 0;
+    const go2 = () => requirePin(async () => {
+        if (textChanged) { editDraft = { mode: 'edit', title: st.title, paras: st.paras }; await editSave(true); }
+        else { cur = Object.assign({}, keepCur(), { fromSaved: true }); }
+        const s = saved.find(x => x.id === cur.id);
+        if (imp && imp.pic) { await audioPut(s.id + '|pic', imp.pic); s.pic = Date.now(); }
+        else if (imp && imp.noPic && s.pic) { await audioDel(s.id + '|pic'); delete s.pic; }
+        LS.set('saved', saved); if (imp && imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp = null;
+        cur = Object.assign({}, s, { fromSaved: true }); go('story');
+        toast(lost ? `Saved. ${lost} part${lost > 1 ? 's' : ''} to record again: tap 🎙️` : 'Saved');
+    }, 'Type your PIN to save the changes');
+    if (lost) sheet('Some parts need recording again', `${lost} part${lost > 1 ? 's' : ''} of ${esc(kept.voice.by)}'s recording will need recording again, because the words have changed. The rest keep the voice.`, 'Save anyway', go2);
+    else go2();
+}
+function copyDetailsForClaude() { const s = cur || saved[0]; if (!s) { toast('Open a story first'); return; } copyText(storyText(s) + '\n\n---\n' + storyDetails(s), 'Copied, with the details'); }
 function storyTools() {
     if (!cur) return;
     document.getElementById('sheet-in').innerHTML = `<h3>Copy or change this story</h3>
@@ -2293,7 +2392,7 @@ async function pasteFromClipboard() {
 }
 /** Turn pasted text into a title and paragraphs. */
 function parseStory(text, oldTitle) {
-    let t = String(text || '').replace(/\r/g, '').replace(/^[ \t]*#+[ \t]*/gm, '').replace(/\*\*|__/g, '').replace(/[ \t]+$/gm, '').trim();
+    let t = String(text || '').replace(/\r/g, '').replace(/\\([^\w\s])/g, '$1').replace(/\\/g, '').replace(/^[ \t]*#+[ \t]*/gm, '').replace(/\*\*|__/g, '').replace(/[ \t]+$/gm, '').trim();
     let blocks = t.split(/\n\s*\n/).map(b => b.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
     if (blocks.length < 3) blocks = t.split(/\n/).map(b => b.trim()).filter(Boolean);   // single line breaks only
     let changes = '';
@@ -2361,12 +2460,13 @@ function storyHtml() {
         <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button>
       </div></div>`;
     return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
-        <div class="sz"><button onclick="storyTools()" aria-label="Copy or edit" title="Copy or edit">📋</button><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
+        <div class="sz"><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
         <div class="end">✨ The End ✨</div>
-        ${(() => { const sv = saved.find(x => x.id === cur.id); return (sv && sv.aiAt ? aiWaitingBanner(sv) : `<button class="aibtn" onclick="improveWithAI()">✨ Improve this story with an AI</button>`) + pictureBox(sv); })()}</div>
+</div>
       <div class="bar"><div class="in">
+        <button onclick="openImprove()"><span class="e">✨</span>Improve</button>
         <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
         <button onclick="toggleSave()"><span class="e">${isSaved ? '❤️' : '🤍'}</span>${isSaved ? 'Saved' : 'Save'}</button>
         ${cur.fromSaved && isSaved ? `<button onclick="sendStory('${cur.id}')"><span class="e">📤</span>Send</button>` : `<button onclick="newStory()"><span class="e">✨</span>${cur.kind === 'classic' ? 'Tales' : 'New story'}</button>`}
@@ -2925,6 +3025,7 @@ function settingsHtml() {
         ${saved.filter(s => s.voice && !s.pending).map(s => `<div class="mini"><span>🎙️</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">Read by ${esc(s.voice.by)}${s.child && childById(s.child) ? ' · for ' + esc(childById(s.child).name) : ''}</span></span><button class="btn red" onclick="askRemoveSaved('${s.id}')">Delete</button></div>`).join('') || '<p>None yet.</p>'}</div>
       <div class="card"><h3>Saved stories</h3><p>${saved.length} saved, ${saved.filter(s => s.voice).length} with a recorded voice.</p>
         <button class="btn red" ${saved.length ? '' : 'disabled'} onclick="sheet('Delete all saved stories?','Every saved story and every recording will be removed from this phone.','Delete all',()=>{saved.forEach(s=>audioDeleteStory(s.id));saved=[];tonight={};LS.set('saved',saved);LS.set('tonight',tonight);render();},true)">Delete all saved stories</button></div>
+      <div class="card"><h3>Help improve StoryTime</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
       <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
       <div class="ver">StoryTime V${APP_VERSION}</div>`;
@@ -2960,7 +3061,7 @@ function sheetClose() { document.getElementById('sheet').classList.remove('show'
 // ---------------------------------------------------------------------
 (function sky() { const s = document.getElementById('sky'); let h = ''; for (let i = 0; i < 45; i++) h += `<i style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${(Math.random() * 4).toFixed(1)}s;${Math.random() < .2 ? 'width:4px;height:4px;' : ''}"></i>`; s.innerHTML = h; })();
 try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk) render(); }; } catch (e) {}
-window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen === 'edit') editCancel(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
+window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen === 'edit') editCancel(); else if (screen === 'improve') impCancel(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
 history.pushState(null, '');
 saveSettings();
 if (S.children.length === 1) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
