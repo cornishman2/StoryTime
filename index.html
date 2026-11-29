@@ -156,6 +156,28 @@ textarea.inp.edit{width:100%;resize:none;line-height:1.5;font-size:17px;margin:4
 .lab2{color:var(--soft);font-size:14px;margin:12px 2px 0}
 .lab2 .warn{color:#ffc46b}
 button.small.addp{display:block;margin:0 0 4px auto;font-size:13px;padding:4px 10px}
+button.more{display:block;width:100%;margin:22px 0 4px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);color:var(--text,#fff);font-size:18px;font-weight:700;text-align:left}
+button.more span{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:2px}
+.morebox{border-left:3px solid rgba(255,210,122,.35);padding-left:10px;margin-left:2px}
+.aibtn{display:block;width:100%;margin:22px 0 6px;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);color:var(--soft);font-size:16px}
+.aiwait{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0;padding:16px;border-radius:20px;background:linear-gradient(135deg,#2f6d5b,#3f7f9a);text-align:left}
+.aiwait .e{font-size:34px}.aiwait b{display:block;font-size:19px}.aiwait span span{color:#d8f0ea;font-size:15px}
+a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+ol.steps{padding-left:22px;margin:8px 0;line-height:1.5}ol.steps li{margin:6px 0}
+.wz p{color:var(--soft);font-size:16px;line-height:1.5}.wz h3{margin-top:0}
+.wzdots{display:flex;justify-content:center;gap:8px;margin:18px 0}.wzdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}.wzdots i.on{background:var(--gold)}
+.inp.pinin{font-size:28px;letter-spacing:12px;text-align:center}
+.aiwait{display:block}.aiwait b{display:block;font-size:19px}.aiwait div span{color:#d8f0ea;font-size:15px}
+.picbox{margin:10px 0 6px;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);font-size:16px}
+img.spic{display:block;width:100%;border-radius:20px;margin:0 0 14px;opacity:0;transition:opacity .4s;box-shadow:0 8px 24px rgba(0,0,0,.35)}img.spic.ok{opacity:1}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.book{position:relative;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.book .cover{display:flex;align-items:center;justify-content:center;aspect-ratio:1;width:100%;background:linear-gradient(135deg,#3a3f9a,#5b3f9a);overflow:hidden}
+.book .cover img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.book .cover img.ok{opacity:1}
+.book .cover .e{font-size:64px}
+.book .bt{padding:8px 10px 10px;text-align:left}.book .bt b{display:block;font-size:15px;line-height:1.25}.book .bt span{color:var(--soft);font-size:13px}
+.book .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);font-size:14px}
+img.tpic{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
 </style>
 </head>
 <body>
@@ -1222,7 +1244,7 @@ KIT_LITTLE.gates = {
         view: `There before them was the castle courtyard, with flags fluttering from the towers and lanterns glowing in every window.`,
         trip: 'a wobbly cobblestone', change: { many: 'little knights and princesses', one: 'a knight', oneShe: 'a princess', look: 'in shining armour and velvet cloaks', papa: `{PapaHe} was still a bit fat, and {papaHis} armour was a little bit tight around the middle, but {papaHe} looked very brave indeed.` },
         back: `they went back through the great wooden gate{keeperBye}, and over the drawbridge` },
-    desert: { keeper: { name: 'Old Tortoise', kind: 'who was two hundred years old', pron: 'he', chant: `Slowly, slowly, over the sand, follow the tortoise to the golden land. Under the dune and through the stone, the desert will welcome you home!` },
+    desert: { keeper: { name: 'Old Tortoise', kind: 'a very old tortoise, two hundred years old', pron: 'he', chant: `Slowly, slowly, over the sand, follow the tortoise to the golden land. Under the dune and through the stone, the desert will welcome you home!` },
         start: `There is a secret way into the magic desert, and only a few people know it. It starts under the biggest sand dune, where a cool tunnel goes deep into the sand.`,
         go: `{Name} stepped inside, with {friend} close behind{papaWith}.`,
         passage: `The tunnel was cool and quiet, and the sandy walls were painted with pictures of camels and stars.`,
@@ -1295,6 +1317,29 @@ KIT_LITTLE.gateText = {
     backAnimal: `{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time.` };
 KIT_LITTLE.papaHero[0] = `Then {papa} had a brilliant idea. {PapaHe} climbed up onto a big rock, puffing a bit, because {papaHe} was always a bit fat, and from up there {papaHe} could see the way. "Over there!" {papaHe} called. {papa} was a hero, as always.`;
 KIT_LITTLE.startChars[2].gate = true;
+
+// =====================================================================
+// V0.20: what everyone looks like, for pictures. Grown-ups can describe the children, Papa and their own characters.
+// =====================================================================
+KIT_LITTLE.looks = {
+    dragon: 'a small, friendly green dragon with soft scales, a curly tail and little wings', bunny: 'a fluffy little brown bunny with long ears',
+    pirate: 'a kind little girl pirate with a big pirate hat, a stripy shirt and a parrot on her shoulder', robot: 'a small, shiny, round robot with blue eyes, springy arms and wheels',
+    wolfy: 'a big, shaggy, friendly grey dog who looks a bit like a wolf', buttercup: 'a tiny fairy no bigger than a thumb, with shimmering wings and a dress made from a yellow buttercup',
+    unicorn: 'a little white unicorn with a rainbow mane', puppy: 'a waggy little golden dog', kitten: 'a soft grey kitten with four white paws',
+    teddy: 'a big, soft brown teddy bear', owl: 'a fluffy little owl with big round eyes', fairy: 'a tiny fairy with silver wings',
+    pal: 'a happy child', person: 'a child' };
+Object.assign(KIT_LITTLE.charTypes.giant, { look: 'a huge, gentle giant' });
+Object.assign(KIT_LITTLE.charTypes.fairy, { look: 'a tiny fairy with shimmering wings' });
+Object.assign(KIT_LITTLE.charTypes.witch, { look: 'a witch with a pointy hat and a broomstick' });
+Object.assign(KIT_LITTLE.charTypes.wizard, { look: 'a wizard in a long blue robe covered in silver stars' });
+Object.assign(KIT_LITTLE.charTypes.elf, { look: 'a little elf with pointy ears and a green hat with a bell' });
+Object.assign(KIT_LITTLE.charTypes.mermaid, { look: 'a mermaid with a shimmering blue and green tail' });
+Object.assign(KIT_LITTLE.charTypes.princess, { look: 'a kind princess in a simple gown and a small crown' });
+Object.assign(KIT_LITTLE.charTypes.prince, { look: 'a kind prince with a cape and a small crown' });
+Object.assign(KIT_LITTLE.charTypes.spider, { look: 'a big, hairy but friendly spider' });
+KIT_LITTLE.startChars[0].look = 'a huge, gentle giant with a big round tummy, a curly ginger beard and patched blue dungarees';
+KIT_LITTLE.startChars[1].look = "Rumble's brother: a huge, gentle giant with a bushy black beard and a green waistcoat";
+KIT_LITTLE.startChars[2].look = 'a big, hairy black spider with lots of shiny eyes and a big friendly smile; a little bit scary-looking, but very kind';
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -1371,7 +1416,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.18';
+const APP_VERSION = '0.20';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1463,20 +1508,21 @@ function limitReached() { return listeners().some(c => c.limit > 0 && toldTonigh
 // joint heroes, up to three, and are treated equally. The six storybook characters
 // are heroes on their own.
 // =====================================================================
-const MAX_HEROES = 3;
+const MAX_HEROES = 4;
 // ---------------------------------------------------------------------
 // V0.12: your own characters (set in Grown-ups). Kind ones can be heroes, friends, and the helper where they live.
 // Spellbound ones are the Naughty one, until kindness breaks the spell.
 // ---------------------------------------------------------------------
 function charsAll() {
     const kit = MODES[S.mode].kit;
-    if (!Array.isArray(S.chars)) { S.chars = JSON.parse(JSON.stringify(kit.startChars || [])); S.migr13 = S.migr15 = true; saveSettings(); }
+    if (!Array.isArray(S.chars)) { S.chars = JSON.parse(JSON.stringify(kit.startChars || [])); S.migr13 = S.migr15 = S.migr20 = true; saveSettings(); }
     if (!S.migr13) {   // V0.13: the giant is Rumble (Grumble is his brother), and Mr Spider lives in the tunnel to Fairyland
         const g = S.chars.find(c => c.id === 'c_grumble'); if (g && g.name === 'Grumble') { g.name = 'Rumble'; g.quirk = String(g.quirk || '').replace('grumbles', 'rumbles'); }
         if (!S.chars.some(c => c.id === 'c_grumble2')) S.chars.splice(1, 0, JSON.parse(JSON.stringify(kit.startChars[1])));
         const sp = S.chars.find(c => c.id === 'c_spider'); if (sp && sp.place === 'forest') { sp.place = 'fairyland'; sp.house = kit.startChars[2].house; }
         S.migr13 = true; saveSettings();
     }
+    if (!S.migr20) { kit.startChars.forEach(d => { const c = S.chars.find(x => x.id === d.id); if (c && !c.look) c.look = d.look; }); S.migr20 = true; saveSettings(); }
     if (!S.migr15) { const sp = S.chars.find(c => c.id === 'c_spider'); if (sp && sp.place === 'fairyland') sp.gate = true; S.migr15 = true; saveSettings(); }
     return S.chars.filter(c => c.name && c.name.trim() && kit.charTypes && kit.charTypes[c.type] && kit.places[c.place]);
 }
@@ -1539,17 +1585,15 @@ function storyHeroes(o) {
     let ids = (o.heroes || []).filter(id => p[id] || heroesAll()[id]);
     if (!ids.length) ids = listeners().map(c => 'kid:' + c.id).filter(id => p[id]);
     if (!ids.length) ids = [rnd(Object.keys(kit.heroes))];
-    if (heroesAll()[ids[0]]) return { fiction: ids[0], people: [] };
-    return { fiction: null, people: ids.filter(id => p[id]).slice(0, MAX_HEROES).map(id => Object.assign({ id }, p[id])) };
+    ids = ids.slice(0, MAX_HEROES);
+    const HA = heroesAll(), chars = ids.filter(id => !p[id] && HA[id]);
+    if (ids.length === 1 && chars.length === 1) return { fiction: ids[0], people: [], chars: [] };   // one storybook character on their own
+    return { fiction: null, people: ids.filter(id => p[id]).map(id => Object.assign({ id }, p[id])), chars: chars.map(id => Object.assign({ id }, HA[id])) };
 }
 function chooseHero(id) {
     const kit = MODES[S.mode].kit; let h = (choice.heroes || []).slice();
-    if (heroesAll()[id]) h = h[0] === id ? [] : [id];                 // a storybook character is the hero on its own
-    else {
-        h = h.filter(x => !heroesAll()[x]);
-        if (h.includes(id)) h = h.filter(x => x !== id);
-        else { if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; } h.push(id); }
-    }
+    if (h.includes(id)) h = h.filter(x => x !== id);   // children, friends and characters can share a story
+    else { if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; } h.push(id); }
     choice.heroes = h; choice.power = null; choice.worry = null;
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;   // the friend can't also be a hero
     render();
@@ -1616,7 +1660,8 @@ function pickN(list, key, count) {
 }
 function buildStory(o) {
     const kit = MODES[S.mode].kit, friends = friendList();
-    const sh = storyHeroes(o), ppl = sh.people, group = ppl.length > 1;
+    const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
+    let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const placeK = o.place || rnd(Object.keys(kit.places)), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland'))), len = o.length || 'medium';
     const friendK = (o.friend && friends[o.friend]) ? o.friend : rnd(Object.keys(kit.friends).filter(k => friends[k]).concat(Object.keys(friends)).slice(0, 99));
@@ -1631,7 +1676,8 @@ function buildStory(o) {
     const T = transK ? kit.transport[transK] : null, C = conflictK ? kit.conflicts[conflictK] : null, E = kit.endingsList[endK];
 
     // The heroes' names, and how to talk about them
-    const names = sh.fiction ? [H.name] : ppl.map(x => x.name);
+    let names = sh.fiction ? [H.name] : ppl.map(x => x.name).concat(chs.map(c => c.name));
+    const allNames = names.slice();
     // The helper is whoever lives here (one of your characters), unless they're already in the story
     const inStory = new Set(names.concat(F.name, N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
     const residents = charsAll().filter(c => !c.spell && c.place === placeK && !inStory.has(c.name.trim().toLowerCase()));
@@ -1641,8 +1687,13 @@ function buildStory(o) {
     const themes = (o.themes || []).filter(k => kit.themes && kit.themes[k]).slice(0, 2);
     const pron = sh.fiction ? H.pron : group ? 'they' : (ppl[0].pron === 'he' ? 'he' : 'she');
     const [he, him, his, He, His] = PRONOUNS[pron];
-    const aHero = sh.fiction ? H.a_hero : !group ? (pron === 'he' ? 'a little boy' : 'a little girl')
-        : ['', '', 'two', 'three'][ppl.length] + ' ' + (ppl.every(x => x.pron !== 'he') ? 'little girls' : ppl.every(x => x.pron === 'he') ? 'little boys' : 'children');
+    // Who the story is about: people (children, friends) and characters, each as a 'member'
+    const peoplePhrase = list => list.length === 1 ? (list[0].pron === 'he' ? 'a little boy' : 'a little girl')
+        : ['', '', 'two', 'three', 'four'][list.length] + ' ' + (list.every(x => x.pron !== 'he') ? 'little girls' : list.every(x => x.pron === 'he') ? 'little boys' : 'children');
+    const members = sh.fiction ? [{ name: H.name, pron: H.pron, a_hero: H.a_hero, home: H.home, bed: H.bed, char: true }]
+        : ppl.map(x => ({ name: x.name, pron: x.pron === 'he' ? 'he' : 'she' })).concat(chs.map(c => ({ name: c.name, pron: c.pron, a_hero: c.a_hero, home: c.home, bed: c.bed, char: true, quirkLine: c.quirkLine })));
+    const castPhrase = list => { const pp = list.filter(m => !m.char), cc = list.filter(m => m.char); return andList((pp.length ? [peoplePhrase(pp)] : []).concat(cc.map(m => m.a_hero))); };
+    const aHero = sh.fiction ? H.a_hero : castPhrase(members);
 
     // Powers: one chosen power is shared by all the heroes; otherwise each person uses one of their own.
     const powerPlan = [];
@@ -1660,7 +1711,7 @@ function buildStory(o) {
     else worryPlan = { key: rnd(Object.keys(kit.worries)), who: null };
 
     // Who disagrees: two of the heroes, or the hero and the friend
-    const pair = group ? ppl.slice().sort(() => Math.random() - .5).slice(0, 2).map(x => x.name) : [names[0], F.name].sort(() => Math.random() - .5);
+    const pair = group ? names.slice().sort(() => Math.random() - .5).slice(0, 2) : [names[0], F.name].sort(() => Math.random() - .5);
     const spots = P.spots.slice().sort(() => Math.random() - .5);
     const fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     // The gatekeeper (one of your characters, if they guard this land; otherwise the land's own), and Papa
@@ -1693,7 +1744,7 @@ function buildStory(o) {
     let animal = null;
     if (gateOn) {
         const ANIMALS = ['unicorn', 'puppy', 'kitten', 'owl', 'teddy'], GT = kit.gateText, CH = G.change;
-        const people = names.filter(() => !sh.fiction).concat(F.pal ? [F.name] : []);
+        const people = ppl.map(x => x.name).concat(F.pal ? [F.name] : []);   // only people change
         animal = !F.pal && !F.charType && ANIMALS.includes(F.petKind || friendK) ? { name: F.name, pron: F.pron } : null;
         const ch = [];
         if (CH) {
@@ -1718,9 +1769,25 @@ function buildStory(o) {
     const add = (list, key) => { const p = pick(list, key); put(p.text, p.id); return p; };
     const forWho = (text, who) => who == null ? text : aboutOne(text, ppl[who]);
     const n = LENGTHS[len].n;
+    /** Switch who {Name}, {he} and so on mean: the whole cast, or just some of them. */
+    const setCast = list => {
+        group = list.length > 1; names = list.map(m => m.name);
+        const pr = group ? 'they' : list[0].pron === 'he' ? 'he' : 'she', [a, b, c, d, e] = PRONOUNS[pr];
+        const single = !group && list[0].char ? list[0] : null;
+        Object.assign(tok, { Name: andList(names), he: a, him: b, his: c, He: d, His: e, a_hero: castPhrase(list),
+            home: single ? single.home : kit.person.home, bed: single ? single.bed : group ? kit.person.bedMany : kit.person.bed });
+    };
 
     // --- Beginning ---
-    add(kit.openings, 'open');
+    if (!sh.fiction && chs.length) {   // children and characters together: the opening is about the children, then the characters join in
+        const opening = ppl.length ? members.filter(m => !m.char) : [members[0]];
+        setCast(opening); add(kit.openings, 'open');
+        members.filter(m => !opening.includes(m)).forEach(m => {
+            put(`This story is about ${m.name} too: ${m.a_hero} who lived in ${m.home}, and who always joined in the fun.`, 'join');
+            if (m.quirkLine) put(m.quirkLine.replace(/\{Name\}/g, m.name), 'quirk');
+        });
+        setCast(members);
+    } else add(kit.openings, 'open');
     if (n >= 2) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');
         pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => put(tr[i], key + '#' + i)); }
     if (n >= 2) powerPlan.forEach(q => put(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
@@ -1775,6 +1842,11 @@ function buildStory(o) {
     if (P.endWeather) put(P.endWeather, 'weather.' + placeK);   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);
+    if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
+        const leave = ppl.length ? members.filter(m => m.char) : members.slice(1);
+        put(`Then ${andList(leave.map(m => m.name))} said goodnight, and set off ${leave.length === 1 ? 'home to ' + leave[0].home : 'for home'}.`, 'leave');
+        setCast(members.filter(m => !leave.includes(m)));
+    }
     if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
     else if (T) { if (tok.changeBack) put(tok.changeBack, 'gback'); put(T.home, 'thome.' + transK); }   // home the way they came
     else if (n >= 2) add(kit.goingHome, 'home');
@@ -1785,10 +1857,14 @@ function buildStory(o) {
     else { add(kit.goodnight, 'gnight'); if (endK === 'happily') put(kit.happilyLine, 'happily'); }
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
-    const title = fill(group ? Q.title.replace('{Name} and the', names.join(', ') + ' and the') : Q.title);
+    const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat([{ name: F.name, look: lookOf(F.name, F) }]);
+    if (papa) cast.push({ name: tok.papa, look: (S.papa.look || '').trim() || 'a kind grandad, a bit fat' });
+    if (gateOn && keeper && !keeperIn) cast.push({ name: keeper.name, look: lookOf(keeper.name) || keeper.kind });
+    const changed = gateOn && G.change && (ppl.length || papa) ? { who: andList(ppl.map(x => x.name).concat(F.pal ? [F.name] : [], papa ? [tok.papa] : [])), many: G.change.many, look: G.change.look } : null;
+    const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { heroes: names, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort },
+             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; return Math.max(1, Math.round(w / (145 * S.rate) + paras.length * 0.03)); }
@@ -1800,10 +1876,11 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 function render() {
-    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: homeHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml }[screen] || homeHtml;
     document.getElementById('app').innerHTML = f();
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
+    fillPics();
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
 function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
@@ -1823,12 +1900,73 @@ function tonightStories() {
     listeners().forEach(c => { const s = saved.find(x => x.id === tonight[c.id]); if (s && !s.pending) { const o = out.find(x => x.s === s); if (o) o.kids.push(c.name); else out.push({ s, kids: [c.name] }); } });
     return out;
 }
+// =====================================================================
+// V0.19: a first-time welcome, a one-tap story, fewer choices up front, and a guided "Improve with AI".
+// =====================================================================
+let wz = null;   // the welcome: { step, name, inStory, pron, pin, pin2, kids: [{name, pron}] }
+function welcomeStart() { wz = { step: 0, name: '', inStory: true, pron: 'he', pin: '', pin2: '', kids: [] }; screen = 'welcome'; }
+function welcomeHtml() {
+    const w = wz, dots = `<div class="wzdots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === w.step ? 'on' : ''}"></i>`).join('')}</div>`;
+    const next = (label, fn, off) => `<button class="go" ${off ? 'disabled style="opacity:.45"' : ''} onclick="${fn}">${label}</button>`;
+    if (w.step === 0) return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>A brand-new bedtime story, every night</p></div>
+      <div class="card wz"><p>StoryTime makes up gentle bedtime stories with your children as the heroes, and reads them aloud. You can record your own voice reading them too.</p>
+      <p>Setting up takes about a minute: who you are, a PIN, and the children's names.</p></div>
+      ${next("Let's set up", 'wzGo(1)')}<div style="text-align:center"><button class="small" onclick="wzSkip()">Skip for now</button></div>${dots}`;
+    if (w.step === 1) return `<div class="card wz"><h3>What do the children call you?</h3><p>For example Papa, Nanna, Grandad or Mummy.</p>
+      <input class="inp" id="wz-name" maxlength="20" value="${esc(w.name)}" placeholder="Papa" oninput="wz.name=cleanName(this.value);wzRefresh()">
+      <p>In stories, say:</p>${seg([['he', 'he / him'], ['she', 'she / her']], w.pron, 'wzPron')}
+      <p>Would you like to be in the stories? You come along on the Secret Way adventures (and always trip over something).</p>${seg([['yes', 'Yes please'], ['no', 'No thanks']], w.inStory ? 'yes' : 'no', 'wzIn')}</div>
+      ${next('Next', 'wzGo(2)', !w.name.trim())}${dots}`;
+    if (w.step === 2) return `<div class="card wz"><h3>Choose a 4-number PIN</h3><p>Only grown-ups can change settings, edit stories or open stories sent from other people.</p>
+      <input class="inp pinin" id="wz-pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(w.pin)}" oninput="wz.pin=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin;wzRefresh()">
+      <p>Type it again</p><input class="inp pinin" id="wz-pin2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(w.pin2)}" oninput="wz.pin2=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin2;wzRefresh()">
+      <p class="hint" id="wz-pinmsg">${w.pin2.length === 4 && w.pin !== w.pin2 ? "The two PINs don't match" : ''}</p></div>
+      ${next('Next', 'wzGo(3)', !(w.pin.length === 4 && w.pin === w.pin2))}${dots}`;
+    if (w.step === 3) return `<div class="card wz"><h3>Who are the stories for?</h3><p>Add each child. They'll be the heroes of their stories.</p>
+      ${w.kids.map((k, i) => `<div class="mini"><span class="kid" style="width:36px;height:36px;font-size:17px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(k.name.charAt(0))}</span><span class="t"><b>${esc(k.name)}</b><br><span style="color:var(--soft)">${k.pron === 'he' ? 'he / him' : 'she / her'}</span></span><button class="btn red" onclick="wz.kids.splice(${i},1);render()">✕</button></div>`).join('')}
+      <input class="inp" id="wz-kid" maxlength="20" placeholder="A child's name">
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="wzKid('she')">Add (she)</button><button class="btn" style="flex:1;margin:0" onclick="wzKid('he')">Add (he)</button></div></div>
+      ${next(w.kids.length ? 'Next' : 'Add at least one child', 'wzGo(4)', !w.kids.length)}<div style="text-align:center"><button class="small" onclick="wzGo(1)">← Back</button></div>${dots}`;
+    return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
+      <div class="card wz"><p>Tap <b>Tell me a story</b> for a story straight away, or <b>Make my own story</b> to choose what happens.</p>
+      <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
+      ${next('Start', 'wzFinish()')}${dots}`;
+}
+function wzRefresh() { const b = document.querySelector('.go'); const ok = wz.step === 1 ? !!wz.name.trim() : wz.step === 2 ? (wz.pin.length === 4 && wz.pin === wz.pin2) : true;
+    if (b) { b.disabled = !ok; b.style.opacity = ok ? '' : '.45'; } const m = document.getElementById('wz-pinmsg'); if (m) m.textContent = wz.pin2.length === 4 && wz.pin !== wz.pin2 ? "The two PINs don't match" : ''; }
+function wzPron(v) { wz.pron = v; render(); }
+function wzIn(v) { wz.inStory = v === 'yes'; render(); }
+function wzKid(pron) {
+    const i = document.getElementById('wz-kid'), n = cap(cleanName(i ? i.value : '').trim());
+    if (!n) { toast('Type a name first'); return; }
+    if (wz.kids.some(k => k.name.toLowerCase() === n.toLowerCase())) { toast(n + ' is already added'); return; }
+    wz.kids.push({ name: n, pron }); render(); setTimeout(() => { const j = document.getElementById('wz-kid'); if (j) j.focus(); }, 50);
+}
+function wzGo(step) { wz.step = step; render(); window.scrollTo(0, 0); setTimeout(() => { const i = document.querySelector('.wz .inp'); if (i && step !== 4) i.focus(); }, 60); }
+function wzSkip() { LS.set('welcomed', true); wz = null; go('home'); }
+function wzFinish() {
+    const name = cap(wz.name.trim());
+    S.reader = name; S.papa = { name: wz.inStory ? name : '', pron: wz.pron };
+    LS.set('pin', hashPin(wz.pin)); pinFreshUntil = 0;
+    wz.kids.forEach(k => S.children.push({ id: newId('k'), name: k.name, pron: k.pron, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }));
+    saveSettings(); LS.set('welcomed', true);
+    const ids = S.children.map(c => c.id); wz = null; pickChildren(ids);
+}
+
+// --- 2. One tap for a story ---
+function storyNow() {
+    if (limitReached()) return go('limit');
+    const len = choice.length; surprise(); choice.length = len;
+    setTimeout(() => { if (screen === 'story' && !reading) readFrom(0); }, 250);
+}
 function homeHtml() {
     const m = MODES[S.mode], ls = listeners(), ts = tonightStories();
     return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
         ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
-      ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)"><span class="e">🎙️</span><span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
-      <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
+      ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
+      ${aiWaitingBanner()}
+      <button class="big main" onclick="storyNow()"><span class="e">✨</span><span><b>Tell me a story</b><span>A brand-new story, read aloud straight away</span></span></button>
+      <button class="big" onclick="openBuild()"><span class="e">🎨</span><span><b>Make my own story</b><span>Choose who, where and what happens</span></span></button>
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
       <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
@@ -1858,10 +1996,10 @@ function whoRowHtml() {
     const people = Object.keys(p).map(id => { const x = p[id];
         const inner = x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
         return tile(id, x.name, inner, chosen.includes(id) || (!chosen.length && shown.includes(id))); }).join('');
-    const chars = Object.keys(heroesAll()).map(k => tile(k, heroesAll()[k].label, heroesAll()[k].emoji, chosen[0] === k)).join('');
-    const names = andList(uiHeroPeople().map(x => x.name));
-    const note = Object.keys(p).length
-        ? (chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '') : (names ? `Leave it, and the story is about ${esc(names)}. Tap up to three people to share a story.` : 'Tap up to three people to share a story, or one character.'))
+    const HA = heroesAll(), chars = Object.keys(HA).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
+    const names = andList(uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean));
+    const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
+        : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Tap up to four to share a story: children, friends or characters.` : 'Tap up to four to share a story.')
         : 'Add your children (and their friends) in Grown-ups, and they can be the heroes.';
     return `<h2 class="lab">Who?</h2><div class="grid g4">${people}${chars}</div>${note ? rowNote(note) : ''}`;
 }
@@ -1890,21 +2028,26 @@ function buildHtml() {
     const conf = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.conflicts);
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>Make a story</h1></div>
       ${whoRowHtml()}
-      <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}${choice.friend ? '' : rowNote('Leave it, and a friend is picked for you.')}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
-      <h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : '') : rowNote('Leave it, and it\'s usually the Secret Way, with its gatekeeper.')}
       <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
+      <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
+      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, naughty one, theme, powers, ending and more</span></button>
+      ${moreOpen ? `<div class="morebox">
+      <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}${choice.friend ? '' : rowNote('Leave it, and a friend is picked for you.')}
+      <h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : '') : rowNote('Leave it, and it\'s usually the Secret Way, with its gatekeeper.')}
       <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
       <h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote('Always gentle, and always made up properly before the end.') : ''}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
       ${powerRowHtml()}
       ${worryRowHtml()}
       <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
-      <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
+      </div>` : ''}
       <button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
 }
+let moreOpen = false;
+const moreCount = () => ['friend', 'transport', 'power', 'worry', 'ending'].filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
 function surprise() {
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
     choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
@@ -1935,8 +2078,7 @@ async function copyText(t, done) {
 const wordCount = s => (s.title + ' ' + s.paras.join(' ')).split(/\s+/).filter(Boolean).length;
 function aiRules(s) {
     const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
-    return `- Keep it no longer than ${w} words (shorter is fine). Bedtime stories must not run on.
-- Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
+    return `- Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
 - Keep the last two paragraphs (the goodnight ending) as they are, in the same order.
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
 - Keep the gentle tone and use British spelling.`;
@@ -1966,6 +2108,139 @@ function storyDetails(s) {
     if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
     return lines.join('\n');
 }
+function aiWaiting() { return saved.filter(s => s.aiAt && Date.now() - s.aiAt < 3 * 86400000).sort((a, b) => b.aiAt - a.aiAt)[0] || null; }
+function aiWaitingBanner(s) {
+    const w = s || aiWaiting(); if (!w) return '';
+    return `<div class="aiwait"><div><b>Back from the AI?</b><span>"${esc(w.title)}"</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="aiPasteBack('${w.id}')">📥 Paste the improved story</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture('${w.id}')">🖼️ Add the picture</button></div></div>`;
+}
+function improveWithAI() {
+    if (!cur) return;
+    let s = saved.find(x => x.id === cur.id);
+    if (!s) s = keepStory(cur, { plan: cur.plan, segs: cur.segs, choice: cur.choice });   // keep it, so it's easy to find again
+    s.aiAt = Date.now(); LS.set('saved', saved); cur = Object.assign({}, s, { fromSaved: true });
+    copyText(aiImprove(s) + storyText(s), 'Story copied');
+    document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve with AI</h3>
+      <p>The story is copied, with instructions for the AI. It's also kept in My Stories.</p>
+      <ol class="steps"><li>Open ChatGPT or Claude, start a new chat, then <b>press and hold</b> in the message box and tap <b>Paste</b>. Send it.</li>
+        <li>When the new story appears, <b>copy the whole reply</b> (the copy button under it).</li>
+        <li>Come back here and tap <b>📥 Paste the improved story</b>.</li>
+        <li>For a picture too: tap <b>🎨 Copy picture request</b> under the story, paste it into the same chat, then save the picture and tap <b>🖼️ Add the picture</b>.</li></ol>
+      <div style="display:flex;gap:8px;margin:12px 0"><a class="btn" style="flex:1;margin:0;text-align:center" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn" style="flex:1;margin:0;text-align:center" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+      <div class="acts"><button onclick="sheetClose();render()">OK</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+async function aiPasteBack(id) {
+    const s = saved.find(x => x.id === id); if (!s) return;
+    stopReading();
+    requirePin(async () => {
+        cur = Object.assign({}, s, { fromSaved: true });
+        editDraft = { mode: 'paste', title: s.title, paras: s.paras.slice(), paste: '', origWords: wordCount(s), origParts: s.paras.length, fromAI: true };
+        let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {}
+        const r = parseStory(t, s.title);
+        if (t && r.paras.length >= 2) {   // looks like a story: use it straight away
+            if (tooChoppy({ paras: r.paras })) r.paras = joinParts(r.paras, Math.max(s.paras.length, Math.ceil(r.paras.join(' ').split(/\s+/).length / 90)));
+            editDraft.title = r.title; editDraft.paras = r.paras;
+            await editSave(true);
+            if (r.changes) sheet('Improved version saved', `<b>What the AI changed:</b> ${esc(r.changes)}<br><br>To check or change it, tap 📋 and then Edit.`, 'Read it now', () => readFrom(0));
+            else toast('Improved version saved');
+        } else { go('edit'); toast(t ? "That doesn't look like a story: paste it below" : 'Press and hold in the box, then tap Paste'); }
+    }, 'Type your PIN to add the improved version');
+}
+/** How someone looks, for pictures: what a grown-up wrote, or a built-in description. */
+function lookOf(name, friendObj) {
+    const kit = MODES[S.mode].kit, low = String(name || '').toLowerCase();
+    const kid = S.children.find(c => c.name.trim().toLowerCase() === low); if (kid) return (kid.look || '').trim() || (kid.pron === 'he' ? 'a little boy' : 'a little girl');
+    const ch = (S.chars || []).find(c => c.name.trim().toLowerCase() === low); if (ch) return (ch.look || '').trim() || (kit.charTypes[ch.type] || {}).look || '';
+    const hk = Object.keys(kit.heroes).find(k => kit.heroes[k].name.toLowerCase() === low); if (hk) return kit.looks[hk] || kit.heroes[hk].a_hero;
+    if (friendObj) { if (friendObj.pal) return (palsAll().find(f => f.name.toLowerCase() === low) || {}).look || kit.looks.pal; if (friendObj.charType) return ''; return kit.looks[friendObj.petKind || ''] || kit.looks[Object.keys(kit.friends).find(k => kit.friends[k].name === friendObj.name)] || friendObj.kind || ''; }
+    const fk = Object.keys(kit.friends).find(k => kit.friends[k].name.toLowerCase() === low); if (fk) return kit.looks[fk] || kit.friends[fk].kind;
+    const pal = palsAll().find(f => f.name.toLowerCase() === low); if (pal) return kit.looks.pal;
+    return '';
+}
+function picturePrompt(s) {
+    const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.place && kit.places[p.place];
+    const cast = (p.cast || (p.heroes || []).map(n => ({ name: n, look: lookOf(n) }))).filter(c => c.name);
+    const heroes = p.heroes || [];
+    const lines = [`Please draw one picture for this bedtime story, "${s.title}".`,
+        `- Style: soft, gentle watercolour, like a classic children's picture book. Warm evening colours. Calm, cosy and happy: nothing scary.`,
+        `- No words, letters or titles anywhere in the picture.`,
+        `- Show a happy moment from the story${pl ? ', ' + pl.inPlace : ''}.`];
+    if (cast.length) lines.push(`- Who is in it, and what they look like. Keep them looking exactly like this:`, ...cast.map(c => `  • ${c.name}${c.look ? ': ' + c.look : ''}`));
+    if (heroes.length > 1) lines.push(`- ${andList(heroes)} are equally important: show them the same size, side by side, and all clearly visible.`);
+    if (p.changed) lines.push(`- In this part of the story, ${p.changed.who} have turned into ${p.changed.many}, ${p.changed.look}, but you can still tell who is who.`);
+    lines.push(`- A square picture.`, ``, `Here is the story:`, ``, storyText(s));
+    return lines.join('\n');
+}
+const picCache = {};
+async function picURL(s) {
+    if (!s || !s.pic) return '';
+    const k = s.id + '@' + s.pic; if (picCache[k]) return picCache[k];
+    const b = await audioGet(s.id + '|pic'); if (!b) return '';
+    return (picCache[k] = URL.createObjectURL(b));
+}
+function fillPics() {
+    document.querySelectorAll('img[data-pic]').forEach(async img => { const s = saved.find(x => x.id === img.dataset.pic) || (cur && cur.id === img.dataset.pic ? cur : null); const u = await picURL(s); if (u) { img.src = u; img.classList.add('ok'); } });
+}
+/** Shrink a picture to about 100 KB, so hundreds of stories fit easily. */
+async function shrinkPicture(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        const max = 1024, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        return await new Promise(res => c.toBlob(res, 'image/jpeg', 0.8));
+    } finally { URL.revokeObjectURL(url); }
+}
+function keepCur() {   // make sure the open story is kept, so a picture can be saved with it
+    let s = saved.find(x => x.id === cur.id);
+    if (!s) { s = keepStory(cur, { plan: cur.plan, segs: cur.segs, choice: cur.choice }); toast('Kept in My Stories'); }
+    return s;
+}
+async function savePicture(blob, id) {
+    if (!blob || !/^image\//.test(blob.type || '')) { toast("That isn't a picture"); return; }
+    toast('Adding the picture...');
+    const small = await shrinkPicture(blob).catch(() => null); if (!small) { toast("Couldn't open that picture"); return; }
+    const s = saved.find(x => x.id === id); if (!s) return;
+    await audioPut(id + '|pic', small); s.pic = Date.now(); LS.set('saved', saved);
+    if (cur && cur.id === id) cur = Object.assign({}, cur, { pic: s.pic });
+    render(); toast('Picture added');
+}
+function choosePicture(id) {
+    if (id && cur && cur.id !== id) { const s = saved.find(x => x.id === id); if (s) cur = Object.assign({}, s, { fromSaved: true }); }
+    const s = keepCur(), inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (f) savePicture(f, s.id); };
+    inp.click();
+}
+async function pastePicture() {
+    const s = keepCur();
+    try { const items = await navigator.clipboard.read();
+        for (const it of items) { const t = it.types.find(x => /^image\//.test(x)); if (t) { await savePicture(await it.getType(t), s.id); return; } }
+        toast('No picture on the clipboard: try Choose a picture');
+    } catch (e) { toast("This phone can't paste pictures: try Choose a picture"); }
+}
+function removePicture() {
+    const s = saved.find(x => x.id === cur.id); if (!s || !s.pic) return;
+    sheet('Remove the picture?', 'The story stays; only the picture is removed.', 'Remove', async () => { await audioDel(s.id + '|pic'); delete s.pic; LS.set('saved', saved); cur = Object.assign({}, cur); delete cur.pic; render(); }, true);
+}
+function pictureHelp() {
+    const s = keepCur();
+    copyText(picturePrompt(s), 'Picture request copied');
+    document.getElementById('sheet-in').innerHTML = `<h3>🎨 Get a picture</h3>
+      <p>The picture request is copied. It describes everyone in the story, so they look the same in every picture.</p>
+      <ol class="steps"><li>Open ChatGPT (or Gemini), then <b>press and hold</b> in the message box, tap <b>Paste</b>, and send.</li>
+        <li>When the picture appears, <b>press and hold</b> it and tap <b>Save image</b> (or Download).</li>
+        <li>Come back here and tap <b>🖼️ Add the picture</b>.</li></ol>
+      <div style="display:flex;gap:8px;margin:12px 0"><a class="btn" style="flex:1;margin:0;text-align:center" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn" style="flex:1;margin:0;text-align:center" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a></div>
+      <div class="acts"><button onclick="sheetClose();render()">OK</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function pictureBox(s) {   // under the story: get a picture, or add one
+    return `<div class="picbox"><b>🖼️ ${s && s.pic ? 'The picture' : 'Add a picture'}</b>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="pictureHelp()">🎨 Copy picture request</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture()">📷 Choose a picture</button></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="pastePicture()">📋 Paste a picture</button>${s && s.pic ? `<button class="btn red" style="flex:1;margin:0" onclick="removePicture()">Remove it</button>` : ''}</div></div>`;
+}
 function storyTools() {
     if (!cur) return;
     document.getElementById('sheet-in').innerHTML = `<h3>Copy or change this story</h3>
@@ -1973,6 +2248,7 @@ function storyTools() {
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiNote(cur)+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();pictureHelp()"><span class="e">🎨</span><span><b>Copy picture request</b><span>For ChatGPT or Gemini: describes everyone, so pictures stay the same.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
       <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
@@ -2022,7 +2298,8 @@ function parseStory(text, oldTitle) {
     let blocks = t.split(/\n\s*\n/).map(b => b.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
     if (blocks.length < 3) blocks = t.split(/\n/).map(b => b.trim()).filter(Boolean);   // single line breaks only
     let changes = '';
-    blocks = blocks.filter(b => { if (/^(changes|what i changed|notes?)\s*:/i.test(b)) { changes = b.replace(/^[^:]*:\s*/, ''); return false; } return true; });   // the AI's note about what it changed
+    const ci = blocks.findIndex(b => /^(changes|what i changed|notes?)\s*:/i.test(b));   // the AI's note about what it changed, and anything after it (like a "Create image" button)
+    if (ci >= 0) { changes = blocks[ci].replace(/^[^:]*:\s*/, ''); blocks = blocks.slice(0, ci); }
     blocks = blocks.filter(b => !/^[✨*\s]*the end[.!✨*\s]*$/i.test(b));
     let title = oldTitle;
     if (blocks.length > 1 && blocks[0].length <= 90 && !/[.!?]["'”’]?$/.test(blocks[0])) title = blocks.shift().replace(/^title:\s*/i, '');
@@ -2032,10 +2309,10 @@ function pasteUse() {
     const box = document.getElementById('paste-box'); if (box) editDraft.paste = box.value;
     const r = parseStory(editDraft.paste, cur.title);
     if (r.paras.length < 2) { toast('That doesn’t look like a whole story yet'); return; }
-    editDraft.title = r.title; editDraft.paras = r.paras; editDraft.changes = r.changes; editDraft.mode = 'edit'; render(); window.scrollTo(0, 0);
+    editDraft.title = r.title; editDraft.paras = r.paras; editDraft.changes = r.changes; editDraft.mode = 'edit'; editDraft.pasted = true; render(); window.scrollTo(0, 0);
     toast('Check it over, then tap Save');
 }
-async function editSave() {
+async function editSave(quiet) {
     const d = editDraft, title = String(d.title || '').trim() || cur.title, paras = d.paras.map(p => String(p).replace(/\s+/g, ' ').trim()).filter(Boolean);
     if (!paras.length) { toast('A story needs at least one part'); return; }
     const old = cur, kept = saved.find(s => s.id === old.id);
@@ -2049,7 +2326,9 @@ async function editSave() {
         }
         saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved);
     } else s = keepStory(Object.assign({}, old, { title, paras }), { edited: true, plan: old.plan, segs: old.segs, choice: old.choice });
+    if (s.aiAt && (quiet || editDraft.fromAI || d.mode === 'paste' || editDraft.pasted)) { delete s.aiAt; LS.set('saved', saved); }
     cur = Object.assign({}, s, { fromSaved: true }); editDraft = null; go('story');
+    if (quiet) return;
     const changedVoice = kept && kept.voice ? kept.voice.parts.length - ((s.voice || {}).parts || []).length : 0;
     const toBad = paras.filter(endsWithTo).length;
     toast(changedVoice ? `Saved. ${changedVoice} part${changedVoice > 1 ? 's' : ''} to record again: tap 🎙️` : toBad ? 'Saved. A sentence ends with "to": the voice may say "ta"' : 'Saved in My Stories');
@@ -2075,7 +2354,7 @@ function storyHtml() {
     const isSaved = saved.some(s => s.id === cur.id), v = cur.voice;
     if (cur.reviewing) return `<div class="top"><button class="back" onclick="cur=null;pinOk=true;go('grown')" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">Check before the children hear it</h1></div>
       <div class="review">📩 Sent${cur.forName ? ' for ' + esc(cur.forName) : ''}${v ? ', read by <b>' + esc(v.by) + '</b>' : ''}. Only approve stories from people you know. Play it all the way through: the children will hear exactly this.</div>
-      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}">${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
       <div class="bar"><div class="in">
         <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
@@ -2084,9 +2363,10 @@ function storyHtml() {
       </div></div>`;
     return `<div class="top"><button class="back" onclick="leaveStory()" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' ? 'Classic Tale' : 'Your story'}</h1>
         <div class="sz"><button onclick="storyTools()" aria-label="Copy or edit" title="Copy or edit">📋</button><button onclick="startRecord()" aria-label="Record your voice" title="Record your voice">🎙️</button><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
-      <div class="story" id="story"><h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
+      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join('')}
-        <div class="end">✨ The End ✨</div></div>
+        <div class="end">✨ The End ✨</div>
+        ${(() => { const sv = saved.find(x => x.id === cur.id); return (sv && sv.aiAt ? aiWaitingBanner(sv) : `<button class="aibtn" onclick="improveWithAI()">✨ Improve this story with an AI</button>`) + pictureBox(sv); })()}</div>
       <div class="bar"><div class="in">
         <button class="read ${reading ? 'playing' : ''}" id="readbtn" onclick="toggleRead()">${readBtnInner()}</button>
         <button onclick="toggleSave()"><span class="e">${isSaved ? '❤️' : '🤍'}</span>${isSaved ? 'Saved' : 'Save'}</button>
@@ -2131,8 +2411,9 @@ const pendingStories = () => saved.filter(s => s.pending);
 function savedHtml() {
     const list = myStories(), ls = listeners();
     return `<div class="top"><button class="back" onclick="go('home')" aria-label="Back">←</button><h1>${ls.length ? esc(listenerNames()) + "'s Stories" : 'My Stories'}</h1></div>
-      ${list.length ? list.map(s => `<div class="row"><button style="display:flex;align-items:center;gap:14px;flex:1;text-align:left;min-width:0" onclick="openSaved('${s.id}')"><span class="e">${s.voice ? '🎙️' : s.emoji}</span><span style="min-width:0"><b>${esc(s.title)}</b><span>${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}${new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}${activeIds.some(k => tonight[k] === s.id) ? ' · tonight' : ''}</span></span></button>
-          <button class="x" onclick="askRemoveSaved('${s.id}')" aria-label="Remove">✕</button></div>`).join('')
+      ${list.length ? `<div class="shelf">${list.map(s => `<div class="book"><button class="cover" onclick="openSaved('${s.id}')">${s.pic ? `<img data-pic="${s.id}" alt="">` : `<span class="e">${s.voice ? '🎙️' : esc(s.emoji || '📖')}</span>`}</button>
+          <button class="bt" onclick="openSaved('${s.id}')"><b>${esc(s.title)}</b><span>${s.voice ? '🎙️ ' + esc(s.voice.by) : new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
+          <button class="x" onclick="askRemoveSaved('${s.id}')" aria-label="Remove">✕</button></div>`).join('')}</div>`
         : `<div class="empty"><span class="e">❤️</span>No saved stories yet.<br>Tap the heart on a story you love, and it will be kept here to read again.</div>`}
       <button class="alt" style="margin-top:18px" onclick="openSent()">📩 Open a story someone sent</button>
       <p style="text-align:center;color:var(--soft);font-size:15px">For grown-ups. A grown-up listens to a sent story before the children can hear it.</p>`;
@@ -2410,8 +2691,9 @@ async function sendStoryApp(id) {
     toast('Getting the story ready...');
     const audio = {};
     if (s.voice) for (const k of s.voice.parts) { const b = await audioGet(id + '|' + k); if (b) audio[k] = { type: b.type || 'audio/wav', data: await blobToB64(b) }; }
+    let pic = null; if (s.pic) { const b = await audioGet(id + '|pic'); if (b) pic = { type: b.type || 'image/jpeg', data: await blobToB64(b) }; }
     const kids = (s.forKids && s.forKids.length ? s.forKids : [s.child]).map(childById).filter(Boolean), kid = kids[0] || null;
-    const pack = { app: 'StoryTime', format: 1, sent: Date.now(), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
+    const pack = { pic, app: 'StoryTime', format: 1, sent: Date.now(), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
     const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
@@ -2434,6 +2716,8 @@ async function importStory(input) {
     }
     const s = keepStory({ id, title: clean(st.title).slice(0, 120), emoji: [...String(st.emoji || '📖')].slice(0, 2).join(''), paras: st.paras.slice(0, 60).map(clean), kind: st.kind === 'classic' ? 'classic' : 'kit', from: clean(st.from).slice(0, 60), child: kid ? kid.id : null },
         parts.length ? { voice: { by: clean(pack.voice.by).slice(0, 20) || 'Someone special', parts: parts.sort((a, b) => a - b) } } : null);
+    if (pack.pic && /^image\/(jpeg|png|webp)$/.test(pack.pic.type || '') && String(pack.pic.data || '').length < 4e6) {
+        try { await audioPut(id + '|pic', b64ToBlob(pack.pic.data, pack.pic.type)); s.pic = Date.now(); } catch (e) {} }
     // Nothing a child can hear until a grown-up has listened to it and approved it.
     s.pending = true; s.forName = clean(pack.forChild).slice(0, 60); s.sentFor = sentFor.slice(0, 10); LS.set('saved', saved);
     render();
@@ -2541,6 +2825,8 @@ function kidCardHtml(c) {
       <div class="seg">${Object.keys(kit.powers).map(k => `<button class="${(c.powers || []).includes(k) ? 'on' : ''}" onclick="kidPower('${c.id}','${k}')">${kit.powers[k].emoji} ${esc(kit.powers[k].label)}</button>`).join('')}</div>
       <p>Something to grow through (optional). Only if it would help, for example being scared of the dark. Stories show ${esc(c.name || 'them')} managing it, and feeling proud.</p>
       ${seg([['', 'Nothing'], ...Object.keys(kit.worries).map(k => [k, kit.worries[k].emoji + ' ' + kit.worries[k].label])], c.worry || '', `kidWorry.bind(null,'${c.id}')`)}
+      <p>What ${esc(c.name || 'they')} look${c.name ? 's' : ''} like (optional, for pictures). For example: curly brown hair, freckles, a yellow dress.</p>
+      <input class="inp" maxlength="160" value="${esc(c.look || '')}" placeholder="${c.pron === 'he' ? 'A little boy with...' : 'A little girl with...'}" oninput="kidSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">
       <p>Real friends. They can be heroes too, or the Friend in a story.</p>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${(c.friends || []).map((f, i) => `<span class="palchip">${esc(f.name)} <small>${f.pron === 'he' ? 'he' : 'she'}</small><button onclick="kidPalRemove('${c.id}',${i})" aria-label="Remove ${esc(f.name)}">✕</button></span>`).join('') || '<span style="color:var(--soft);font-size:15px">None yet.</span>'}</div>
       <div style="display:flex;gap:6px;margin-top:8px;align-items:center"><input class="inp" id="pal-${c.id}" maxlength="20" placeholder="A friend's name" style="flex:1;min-width:0">
@@ -2559,6 +2845,7 @@ function charCardHtml(c) {
       <p>Where do they live? Stories set there will have them as the helper.</p>${seg(Object.keys(kit.places).map(k => [k, kit.places[k].emoji + ' ' + kit.places[k].label]), c.place, `charPick.bind(null,'${c.id}','place')`)}
       <p>Their home</p><input class="inp" maxlength="40" value="${esc(c.house || '')}" placeholder="${esc(T.house)}" oninput="charSet('${c.id}','house',this.value.replace(/[{}<>]/g,''))">
       <p>Something special about them (optional). Write it as you'd say it, for example: his big tummy grumbles when he is hungry</p><input class="inp" maxlength="80" value="${esc(c.quirk || '')}" oninput="charSet('${c.id}','quirk',this.value.replace(/[{}<>]/g,''))">
+      <p>What they look like (optional, for pictures)</p><input class="inp" maxlength="200" value="${esc(c.look || '')}" placeholder="${esc((kit.charTypes[c.type] || {}).look || '')}" oninput="charSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">
       <p>Their chant (optional). A gatekeeper chants it on the Secret Way.</p><input class="inp" maxlength="240" value="${esc(c.chant || '')}" placeholder="Leave empty for none" oninput="charSet('${c.id}','chant',this.value.replace(/[{}<>]/g,''))">
       <p>Gatekeeper? A gatekeeper looks after the Secret Way into where they live, and chants as everyone goes through.</p>${seg([['no', 'No'], ['yes', '🗝️ Gatekeeper']], c.gate ? 'yes' : 'no', `charGate.bind(null,'${c.id}')`)}
       <p>Kind, or under a spell? A spellbound character behaves badly as the Naughty one, until kindness breaks the spell and they're good again.</p>${seg([['kind', '😊 Kind'], ['spell', '🪄 Under a spell']], c.spell ? 'spell' : 'kind', `charSpell.bind(null,'${c.id}')`)}
@@ -2616,7 +2903,8 @@ function settingsHtml() {
         <button class="btn" style="margin-top:10px" onclick="kidAdd()">+ Add a child</button></div>
       <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who comes along on the Secret Way (and always trips over something).</p>
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
-        ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}</div>
+        ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
+        <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: a bit fat, white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
       <div class="card"><h3>Our characters</h3><p>Characters from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
         ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
@@ -2678,6 +2966,8 @@ history.pushState(null, '');
 saveSettings();
 if (S.children.length === 1) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
 screen = S.children.length > 1 ? 'who' : 'home';
+if (!S.children.length && !LS.get('welcomed', false) && !LS.get('pin', null)) welcomeStart();   // first time: the welcome
+else if (S.children.length) LS.set('welcomed', true);
 render();
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
