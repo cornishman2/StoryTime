@@ -2101,6 +2101,171 @@ KIT_LITTLE.places = reorder(KIT_LITTLE.places, ['garden', 'park', 'forest', 'riv
 KIT_LITTLE.problems.rainbow.at.planet = KIT_LITTLE.problems.rainbow.at.space;
 
 // =====================================================================
+// V0.52: step 6b, version 2. Five countries (one Secret Way for all: the magic globe), A Faraway Land
+// (made fresh for every story), and three new adventures.
+// A place's hello comes just after arriving: a real word or two to learn.
+// =====================================================================
+(() => {
+    const C = {
+        france: { label: 'France', emoji: '🇫🇷', place: 'France', Place: 'France', inPlace: 'in France', water: 'the river Seine',
+            helper: 'Madame Colette, who ran the little bakery by the river', helperShort: 'Madame Colette', hshe: 'she',
+            spots: ['the Eiffel Tower', 'the little bakery', 'the old carousel by the river'], snug: 'a cosy corner of the bakery, warm from the ovens',
+            sound: 'Somewhere, the bells of a big old church rang softly: dong, dong.', storm: 'Rain began to fall on the rooftops of Paris, and everyone hurried under the striped café awnings.',
+            high: 'the very top of the Eiffel Tower', groundIn: 'into a window box full of red flowers', bridge: 'a pretty old bridge over the river Seine',
+            arrive: ['One evening, {Name} arrived in Paris, the capital of France, just as the lights on the Eiffel Tower began to twinkle.', '{Name} came to France on a summer\'s evening, when the streets smelled of fresh bread and the river glittered gold.'],
+            there: ['France was beautiful. In Paris, the Eiffel Tower stood tall and twinkly, the cafés smelled of fresh bread and hot chocolate, and boats glided slowly along the river.',
+                    'In France, there were little cafés with striped awnings, markets full of cheeses and peaches, and the tall, twinkly Eiffel Tower, reaching right up into the sky.'],
+            wander: ['{Name} had a warm croissant from the bakery, flaky and buttery, and brushed the crumbs off {his} chin.', '{Name} rode on the old carousel by the river, round and round, on a painted horse with a golden mane.',
+                     '{Name} went up the Eiffel Tower, higher and higher, and saw the whole of Paris twinkling below.'],
+            hello: `And the most magical thing of all: in France, they could understand every word! "Bonjour!" said a lady with a basket of long, crusty loaves. "Bonjour!" said {Name}, which is French for hello. And when she gave everyone a little cake, they all said "Merci!", which means thank you.`,
+            door: 'the big blue door of a little bakery', trip: 'a long loaf of bread that someone had dropped', view: 'There before them was Paris, with the Eiffel Tower twinkling in the evening light.' },
+        australia: { label: 'Australia', emoji: '🇦🇺', place: 'Australia', Place: 'Australia', inPlace: 'in Australia', water: 'the warm blue sea',
+            helper: 'Mrs Koala, who was very sleepy but very wise', helperShort: 'Mrs Koala', hshe: 'she',
+            spots: ['a big gum tree', 'the golden beach', 'the edge of the bush'], snug: 'a cosy hollow in an old gum tree',
+            sound: 'Somewhere, a kookaburra laughed: koo-koo-koo-ka-ka-ka!', storm: 'Big, warm raindrops came pattering down, and all the kangaroos huddled under the gum trees.',
+            high: 'the top of the tallest gum tree', groundIn: 'into the warm red earth', bridge: 'the great big Harbour Bridge in Sydney',
+            arrive: ['{Name} landed in Australia, right on the other side of the world, where the sun was shining and the sky was big and blue.', 'One evening, {Name} found {him}self in Australia, on a golden beach, with the waves going swoosh, swoosh.'],
+            there: ['Australia was sunny and wide, with golden beaches, red earth and tall gum trees. Kangaroos went bounding by, boing, boing, and koalas snoozed in the branches.',
+                    'In Australia, there were animals you can\'t find anywhere else: kangaroos with joeys in their pouches, sleepy koalas, and a cheeky kookaburra that laughed and laughed.'],
+            wander: ['A mother kangaroo let {Name} peep into her pouch, where a tiny joey peeped back.', '{Name} watched the boats in Sydney Harbour, by the great white Opera House, with a roof like the sails of a ship.',
+                     '{Name} went to the beach and built a sandcastle, and a friendly little crab came to help.'],
+            hello: `And everyone was so friendly! "G'day!" called a man in a big, floppy sun hat, waving. "G'day!" said {Name}, grinning, because it was such a fun way to say hello.`,
+            door: 'a big wooden gate at the edge of the bush', trip: 'a sleepy wombat', view: 'There before them was Australia, with its golden beaches, red earth and tall gum trees, all glowing in the sun.' },
+        kenya: { label: 'Kenya', emoji: '🇰🇪', place: 'Kenya', Place: 'Kenya', inPlace: 'in Kenya', water: 'the watering hole',
+            helper: 'Mama Tembo, the wise old elephant', helperShort: 'Mama Tembo', hshe: 'she',
+            spots: ['a big acacia tree', 'the watering hole', 'the tall golden grass'], snug: 'a cool, shady spot under a big acacia tree',
+            sound: 'Somewhere, a lion gave a deep, sleepy rumble.', storm: 'Dark clouds rolled across the wide sky, and warm rain came pouring down, and all the animals were glad, because rain means fresh green grass.',
+            high: 'the top of the tallest acacia tree', groundIn: 'into the warm red earth', bridge: 'a little wooden bridge over the river',
+            arrive: ['{Name} arrived in Kenya, far away in Africa, and set off on safari in a bumpy truck, along a dusty red road.', 'One evening, {Name} found {him}self in Kenya, where the grassland stretched out golden and wide, all the way to the mountains.'],
+            there: ['Kenya was wide and golden, with grassland stretching all the way to a great snowy mountain. Giraffes nibbled the treetops, zebras grazed in stripy herds, and elephants splashed at the watering hole.',
+                    'On safari in Kenya, there were animals everywhere you looked: tall giraffes, stripy zebras, lions dozing in the sun, and a family of elephants walking slowly by, trunk to tail.'],
+            wander: ['A baby elephant squirted {Name} with water from its trunk, splash! And everyone laughed.', '{Name} tried to count the zebras, but they kept moving about, and all the stripes got muddled up.',
+                     '{Name} watched the sun go down over the grassland, big and orange, like a giant glowing ball.'],
+            hello: `And the most magical thing of all: in Kenya, they could understand every word! "Jambo!" said a smiling girl on her way home from school. "Jambo!" said {Name}, which is Swahili for hello. And when {Name} gave her a sticker, she said "Asante!", which means thank you.`,
+            door: 'the tall wooden gate of the safari park', trip: 'a sleepy warthog', view: 'There before them was Kenya, golden and wide, with giraffes and zebras and elephants, as far as the eye could see.' },
+        japan: { label: 'Japan', emoji: '🇯🇵', place: 'Japan', Place: 'Japan', inPlace: 'in Japan', water: 'the koi pond',
+            helper: 'Grandma Hana, who made the best rice balls in the whole of Japan', helperShort: 'Grandma Hana', hshe: 'she',
+            spots: ['the cherry blossom trees', 'the little red bridge', 'the koi pond'], snug: 'a cosy little tea house with paper walls',
+            sound: 'Somewhere, a little bell tinkled: ting, ting.', storm: 'Rain began to fall, pitter-patter on the paper umbrellas, and the cherry blossom petals swirled about like pink snow.',
+            high: 'the top of the tall red pagoda', groundIn: 'into a little pot in the temple garden', bridge: 'the little red bridge over the koi pond',
+            arrive: ['{Name} arrived in Japan on a bullet train, whoosh!, so smooth and fast that it felt like flying.', 'One evening, {Name} found {him}self in Japan, in a garden full of cherry blossom, with Mount Fuji, all snowy on top, far away in the distance.'],
+            there: ['Japan was beautiful. The cherry blossom trees were covered in soft pink flowers, a tall red pagoda stood by the river, and far away, a snowy mountain called Mount Fuji watched over everything.',
+                    'In Japan, the bullet trains whooshed by, as fast as arrows, the gardens were neat and peaceful, and big orange and white fish swam slowly round the ponds.'],
+            wander: ['{Name} rode on the bullet train, whoosh!, so fast that the fields went by in a green blur.', '{Name} sat under the cherry blossom, and pink petals floated down like soft, gentle snow.',
+                     '{Name} fed the big orange fish in the koi pond, and they opened their mouths, pop, pop, pop.'],
+            hello: `And the most magical thing of all: in Japan, they could understand every word! "Konnichiwa!" said a boy, with a little bow. "Konnichiwa!" said {Name}, bowing too, which is Japanese for hello. And when he shared his rice crackers, they all said "Arigatō!", which means thank you.`,
+            door: 'the sliding wooden door of a little tea house', trip: 'a little stone lantern', view: 'There before them was Japan, with cherry blossom everywhere, and snowy Mount Fuji far away.' },
+        usa: { label: 'The USA', emoji: '🇺🇸', place: 'America', Place: 'America', inPlace: 'in America', water: 'the wide river',
+            helper: 'Grandpa Bison, big and shaggy and very kind', helperShort: 'Grandpa Bison', hshe: 'he',
+            spots: ['the Statue of Liberty', 'a big yellow taxi', 'a diner with shiny red seats'], snug: 'a cosy booth in the diner, with squashy red seats',
+            sound: 'Somewhere, a big yellow school bus gave a friendly honk.', storm: 'Thunder rumbled over the tall buildings, and rain came pouring down, and the yellow taxis splashed through the puddles.',
+            high: 'the top of the tallest skyscraper', groundIn: 'into the soft earth in the park', bridge: 'the great big Brooklyn Bridge',
+            arrive: ['{Name} arrived in America, in the big city of New York, where the buildings were so tall they touched the clouds.', 'One evening, {Name} found {him}self in America, at the edge of the Grand Canyon, as the sun went down, red and gold.'],
+            there: ['America was enormous! In New York, the buildings were so tall they touched the clouds, the yellow taxis honked, and the Statue of Liberty held her torch up high.',
+                    'In America, there was so much to see: tall cities and wide deserts, a canyon so deep and grand it took your breath away, and big shaggy bison grazing on the plains.'],
+            wander: ['{Name} had pancakes in a diner, a tall stack, with a big blob of butter and sticky syrup.', '{Name} looked out over the Grand Canyon, so deep and wide, and shouted "Hello!", and the canyon shouted "Hello!" back.',
+                     '{Name} rode in a yellow taxi through the busy city, past buildings that went up, up, up.'],
+            hello: `And everyone was so friendly! "Howdy!" said a lady in a big hat, waving. "Howdy!" said {Name}, giggling, because it was a fun way to say hello. "Have a nice day!" she called.`,
+            door: 'the big glass doors at the bottom of a tall skyscraper', trip: 'a little red fire hydrant', view: 'There before them was America, with tall buildings, yellow taxis, and the Statue of Liberty holding up her torch.' } };
+    Object.entries(C).forEach(([k, c]) => {
+        const { door, trip, view } = c; delete c.door; delete c.trip; delete c.view;
+        KIT_LITTLE.places[k] = c;
+        KIT_LITTLE.gates[k] = { keeper: { name: 'Albert the Albatross', kind: 'a big white albatross with a well-worn travelling bag', pron: 'he',
+                chant: `Spin the globe and round it goes, where it stops, nobody knows! Over the mountains and over the sea, ${c.place}, here we come, one, two, three!` },
+            start: 'There is a secret way to anywhere in the whole world, and only a few people know it. It starts in the study, where a big old globe sits on the desk. You spin it, and wherever your finger lands, that\'s where you go.',
+            go: `{Name} spun the globe, round and round, and when it stopped, it was pointing at ${c.place}. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.`,
+            passage: `Whoosh! The globe grew bigger and bigger, until they were flying right into it, over mountains and seas, clouds and cities, all the way to ${c.place}.`,
+            obstacle: `They landed in front of ${door}. "Everybody push!" said {Name}. They pushed and pushed, and it swung open.`,
+            view, trip, change: null,
+            back: `they went back through ${door}{keeperBye}, and whoosh!, back through the globe, all the way home to the study` };
+    });
+    KIT_LITTLE.gates.japan.obstacle = `They landed in front of the sliding wooden door of a little tea house. "Everybody push!" said {Name}. They pushed and pushed, and the door slid open, as smooth as silk.`;
+    [['plane', ['france', 'australia', 'kenya', 'japan', 'usa']], ['carpet', ['france', 'australia', 'kenya', 'japan', 'usa']], ['boat', ['france', 'australia', 'japan', 'usa']],
+     ['balloon', ['france', 'kenya']], ['train', ['france']]].forEach(([t, pls]) => { const T = KIT_LITTLE.transport[t]; if (T) T.natural = (T.natural || []).concat(pls); });
+})();
+
+// A Faraway Land: put together fresh for every story, from a name, three wonders, some creatures and a helper.
+KIT_LITTLE.faraway = {
+    names: ['Ever-So-Far', 'Whispering Willows', 'Tumbledown Hills', 'Moonberry', 'Twinkle-Under-Hill', 'Never-Was', 'Fiddle-Dee-Dee', 'Hush-a-Bye', 'Pippin Dell', 'Starry Hollow'],
+    scenes: [
+        { f: 'giant mushrooms as tall as houses, with little round windows and doors', spot: 'a giant mushroom', high: 'the top of the tallest mushroom', snug: 'a cosy little mushroom house',
+          w: '{Name} knocked on the little door of a giant mushroom, and a family of mice invited {him} in for tea.' },
+        { f: 'islands that floated in the sky, tied to the ground with silver ribbons', spot: 'a floating island', high: 'the highest floating island', snug: 'a cosy nest on a floating island',
+          w: '{Name} climbed a silver ribbon all the way up to a floating island, and looked down at the whole land below.' },
+        { f: 'trees that whispered secrets to each other', spot: 'a whispering tree', high: 'the top of the tallest whispering tree', snug: 'a hollow in an old whispering tree',
+          w: '{Name} put {his} ear to a whispering tree, and heard it whisper, "Welcome, welcome."' },
+        { f: 'waterfalls that flowed upwards, splashing into the clouds', spot: 'the upside-down waterfall', high: 'the top of the upside-down waterfall', snug: 'a dry little cave behind the upside-down waterfall', water: 'the upside-down waterfall',
+          w: '{Name} stood by the upside-down waterfall, and the water tickled {his} toes on its way up to the sky.' },
+        { f: 'hills made of soft green moss, as bouncy as a trampoline', spot: 'the bouncy mossy hills', high: 'the top of the bounciest hill', snug: 'a soft mossy dip between the hills',
+          w: '{Name} bounced from one mossy hill to the next, boing, boing, boing!' },
+        { f: 'flowers as big as umbrellas, that sang softly in the breeze', spot: 'a singing flower', high: 'the top of the tallest singing flower', snug: 'a cosy bed of petals under the singing flowers',
+          w: '{Name} sang along with the singing flowers, and they sang back, louder and happier than ever.' },
+        { f: 'a lake of purple water that sparkled like a thousand tiny stars', spot: 'the sparkly purple lake', high: 'the top of the hill above the purple lake', snug: 'a little boathouse by the purple lake', water: 'the sparkly purple lake',
+          w: '{Name} trailed {his} fingers in the purple lake, and tiny stars swirled round them.' }],
+    creatures: ['tiny dragons, no bigger than kittens, who purred instead of roaring', 'round, fluffy Bumblewumps, like balls of wool with little legs', 'fish that swam through the air, as if it was water',
+                'snails with shells shaped like teapots', 'birds with long, swishy tails of every colour'],
+    helpers: [{ helper: 'Professor Puddle, a wise old frog in a velvet waistcoat', helperShort: 'Professor Puddle', hshe: 'he' },
+              { helper: 'Granny Gumdrop, who knew every corner of the land', helperShort: 'Granny Gumdrop', hshe: 'she' },
+              { helper: 'Old Mossbeard, a kind little gnome with a long green beard', helperShort: 'Old Mossbeard', hshe: 'he' }]
+};
+KIT_LITTLE.places.faraway = { label: 'A Faraway Land', emoji: '🔮',
+    make() {
+        const FA = KIT_LITTLE.faraway, r = a => a[Math.floor(Math.random() * a.length)], sc = FA.scenes.slice().sort(() => Math.random() - .5).slice(0, 3);
+        const name = 'the Land of ' + r(FA.names), Name = 'The Land of ' + name.slice(12), cr = r(FA.creatures), wet = sc.find(s => s.water);
+        return Object.assign({ place: name, Place: Name, inPlace: 'in ' + name, water: wet ? wet.water : 'the giggling stream',
+            spots: sc.map(s => s.spot), high: sc[0].high, snug: sc[1].snug, groundIn: 'into the soft, sparkly ground', bridge: 'a little bridge over the giggling stream',
+            sound: 'Somewhere, a sleepy creature hummed a tune nobody had ever heard before.', storm: 'The sky turned a strange shade of green, and big, soft raindrops came floating down, as slowly as feathers.',
+            arrive: [`One evening, {Name} found a door at the bottom of the garden that had never been there before. On it, in curly golden letters, it said: ${Name}. {He} opened it, and stepped through.`,
+                     `{Name} closed {his} eyes and made a wish, and when {he} opened them again, {he} was somewhere new: ${name}, a land nobody had ever visited before.`],
+            there: [`${Name} was like nowhere else in the world. There were ${sc[0].f}, and ${sc[1].f}, and everywhere you looked, there were ${cr}.`,
+                    `In ${name}, nothing was quite the way you'd expect. There were ${sc[2].f}, and ${sc[0].f}, and ${cr} came out to say hello.`],
+            wander: sc.map(s => s.w) }, r(FA.helpers));
+    } };
+KIT_LITTLE.gates.faraway = { keeper: { name: 'Mister Maybe', kind: 'a little wizard in a tall hat covered in stars', pron: 'he', chant: 'Close your eyes and count to three, a land that\'s new for you and me! Over the hills and far away, welcome to somewhere new today!' },
+    start: 'There is a secret way to a faraway land, and it is never the same land twice. It starts under the bed, where, if you look very carefully, there is a tiny golden door.',
+    go: '{Name} crawled through, with {friend} close behind{papaWith}.', passage: 'A long, twisty path led through the dark, with little lanterns along the way, each one a different colour.',
+    obstacle: 'At the end was a round door painted with stars. "Everybody push!" said {Name}. They pushed and pushed, and the round door swung open.',
+    view: 'There before them was {place}, a land nobody had ever seen before.', trip: 'a sleepy little creature curled up on the path',
+    change: { many: 'cloud-folk', one: 'one of the cloud-folk', look: 'as soft and light as cotton wool, who could float on the breeze', papa: '{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} floated along like a big, fluffy cloud.' },
+    back: 'they went back through the round door painted with stars{keeperBye}, along the path of lanterns, and out from under the bed' };
+['carpet', 'balloon', 'broom'].forEach(t => { const T = KIT_LITTLE.transport[t]; if (T) T.natural = (T.natural || []).concat('faraway'); });
+
+// Where, in groups
+KIT_LITTLE.placeGroups = [['Close to home', ['garden', 'park', 'forest', 'river', 'beach', 'farm', 'zoo']], ['Further away', ['mountain', 'castle', 'palace', 'desert', 'jungle', 'sea', 'northpole']],
+    ['Around the world', ['france', 'australia', 'kenya', 'japan', 'usa']], ['Up in space', ['moon', 'space', 'planet']],
+    ['Magical lands', ['faraway', 'dino', 'toyshop', 'fairyland', 'giantland', 'witchland', 'pudding']]];
+KIT_LITTLE.places = reorder(KIT_LITTLE.places, [].concat(...KIT_LITTLE.placeGroups.map(g => g[1])));
+
+// Three new adventures
+Object.assign(KIT_LITTLE.problems, {
+    alien: { label: 'Little Lost Alien', emoji: '👽', title: '{Name} and the Little Lost Alien',
+        start: [`Bump! Something small and round and shiny landed by {spot1}, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling, with three eyes and two wiggly antennae. "Oh dear," said Pling, in a voice like a squeaky toy. "My spaceship has broken, and I don't know how to get home."`,
+                `By {spot1}, {Name} found a little round spaceship, no bigger than a wheelbarrow, with a dent in its side. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae, looking very sad. "My spaceship won't go," sniffed Pling. "And my mummy will be waiting for me."`],
+        search: [`"Don't worry," said {Name}. "We'll help you mend it." So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.`,
+                 `They looked high and low, and at last {friend} spotted the big red button, shining by {spot2}. But one thing was still missing: the spaceship needed a little bit of starlight to make it go.`],
+        helper: [`{helper} came to see what all the fuss was about. "A spaceship!" {hshe} said. "Well, I can't mend spaceships, but I do know how to catch starlight. Hold up a jar, and wait for the first star."`],
+        solve: [`So they bent the wing back, very gently, and pressed the red button back into place: click! Then they held up a little jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! "Thank you!" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it.`,
+                `With everyone helping, the spaceship was soon as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum. "Come and visit one day!" called Pling, and up it went, zoom!, higher and higher, until it was just one more twinkling star. And every night after that, a little light winked from the sky, just for {Name}.`] },
+    crown: { label: 'The Lost Crown', emoji: '👑', title: '{Name} and the Lost Crown',
+        start: [`A royal messenger came running by, all out of breath. "The King has lost his crown!" he puffed. "And tonight is the royal party! Without a crown, how will anyone know he's the King?" "We'll help you find it," said {Name}.`,
+                `There was a great commotion by {spot1}. The King was standing there in his dressing gown, looking very worried. "My crown!" he cried. "I put it down for just one moment, and now it's gone!" "Don't worry," said {Name}. "We'll help you find it."`],
+        search: [`{Name} looked by {spot2}, but there was only a sleepy beetle. {Name} looked by {spot3}, but there was only an odd sock. "Where can a crown be?" said {Name}. "Crowns are big and shiny. Someone must have seen it."`,
+                 `Then {friend} noticed something: a trail of tiny golden sparkles, leading away. "Crowns leave sparkles," whispered {friend}. "Let's follow them."`],
+        helper: [`{helper} had seen something. "A little bird flew past a while ago," {hshe} said, "carrying something gold and shiny, all the way up to {high}."`],
+        solve: [`And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. "Oh!" whispered {Name}. "We mustn't wake them." So everyone helped build a new nest, soft and snug, from moss and feathers, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. "Thank you!" said the King, and put it on, a little bit wonky, with one small feather still stuck to it.`,
+                `At {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all. The King peeped in, and smiled. "Well," he whispered, "they need it more than I do tonight." So he wore a crown of daisies to the royal party instead, and said it was the comfiest crown he had ever worn.`] },
+    egg: { label: 'The Mystery Egg', emoji: '🥚', title: '{Name} and the Mystery Egg',
+        start: [`By {spot1}, {Name} found an egg. It was big, as big as a football, speckled blue and gold, and warm. "Whose egg is this?" wondered {Name}. Just then, it gave a little wobble.`,
+                `Hidden by {spot1}, all on its own, was a big speckled egg, blue and gold, and as warm as toast. "It needs looking after," said {Name}, and picked it up, very, very gently.`],
+        search: [`{Name} wrapped the egg in a soft scarf to keep it warm, and carried it carefully, carefully, the way you carry something very precious. Every now and then, it gave a little tap from the inside: tap, tap, tap.`,
+                 `They asked everyone they met: "Is this your egg?" But it wasn't the hen's egg, and it wasn't the duck's egg, and it wasn't anyone's egg at all. Then the egg wobbled and rocked, and a tiny crack appeared.`],
+        helper: [`{helper} took one look and smiled. "Oh my," {hshe} said. "I think it's about to hatch. Quick, keep it nice and warm, and be very quiet."`],
+        solve: [`Crack... crack... CRACK! Out popped a tiny dragon, green and gold, with little wings and big, sleepy eyes. It gave a tiny, happy hiccup, and out came a puff of warm, sparkly smoke. "Hello, little one," whispered {Name}. Then, from far away, came a gentle call, and a big, kind mother dragon came gliding down. "My baby!" she said. "Thank you for keeping my egg safe." And the little dragon snuggled under her wing, happy and home.`,
+                `Crack... crack... CRACK! Out tumbled a tiny baby dinosaur, with a stubby tail and the softest little squeak. It blinked, and snuggled into the scarf. Just then, the ground went thump, thump, and a big, gentle mother dinosaur came looking for her baby. She nuzzled the little one, and gave everyone a big, grateful nuzzle too. "Thank you for looking after my egg," she rumbled softly.`] } });
+KIT_LITTLE.problemGroups = [['Finding', ['teddy', 'duckling', 'lullaby', 'treasure', 'crown']], ['Magic', ['door', 'bean', 'wishes', 'rainbow', 'elves', 'egg']],
+    ['Helping', ['storm', 'birthday', 'star', 'poorly', 'alien']], ['Trying and learning', ['trick', 'tries', 'race', 'den', 'oops']]];
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -2175,7 +2340,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.51';
+const APP_VERSION = '0.52';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2467,7 +2632,8 @@ function buildStory(o) {
     const TL = o.tell && kit.tellings && kit.tellings[o.tell] && !kit.tellings[o.tell].ai ? kit.tellings[o.tell] : null;   // funny, cosy or spooky moments
     const tellK = o.tell && kit.tellings && kit.tellings[o.tell] ? o.tell : null, asks = !!o.asks && !!kit.asks;
     const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
-    let P = kit.places[placeK]; const Q0 = kit.problems[probK], Q = Q0.at && Q0.at[placeK] ? Object.assign({}, Q0, Q0.at[placeK]) : Q0, F = friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
+    let P = kit.places[placeK]; if (P.make) P = Object.assign({}, P, P.make());   // A Faraway Land: new every time
+    const Q0 = kit.problems[probK], Q = Q0.at && Q0.at[placeK] ? Object.assign({}, Q0, Q0.at[placeK]) : Q0, F = friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, C = conflictK ? kit.conflicts[conflictK] : null, E = kit.endingsList[endK];
 
     // The heroes' names, and how to talk about them
@@ -2626,14 +2792,16 @@ function buildStory(o) {
         put([G.passage, GT.chant, G.obstacle, G.view].join(' '), 'tjour.' + transK);
         put([G.run || GT.run, papa ? GT.trip : '', tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);
         if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny
-        if (n >= 2) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough
+        if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
+        if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
         put(T.setoff, 'tset.' + transK); if (n >= 2 || tok.magic) put(T.journey, 'tjour.' + transK);
         if (gateOn) put([kit.gateText.greet, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // the gatekeeper welcomes them
         if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');
+        if (P.hello) put(P.hello, 'hello.' + placeK);
         add(P.there, 'there.' + placeK);
     }
-    else add(P.arrive, 'arrive.' + placeK);
+    else { add(P.arrive, 'arrive.' + placeK); if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
     if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
     if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
@@ -2718,7 +2886,7 @@ function buildStory(o) {
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
+             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -2970,7 +3138,7 @@ function buildHtml() {
     return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1></div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b> at the bottom: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       ${whoRowHtml()}
-      <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
+      <h2 class="lab">Where?</h2>${placeTilesHtml(kit)}
       ${seasonTop() ? seasonRowHtml() : ''}
       <h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
@@ -2997,6 +3165,10 @@ function buildHtml() {
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
 }
 let moreOpen = false;
+/** Where: in groups, near to far, then magical. */
+function placeTilesHtml(kit) {
+    return (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k]).map(k => [k, kit.places[k]])), 'g3')).join('');
+}
 /** In December, the special day sits with the main choices (Christmas is first in the list). */
 function seasonTop() { const d = new Date(window.__now || Date.now()); return d.getMonth() === 11 && d.getDate() <= 26; }
 function seasonRowHtml() {
@@ -3143,7 +3315,7 @@ function lookOf(name, friendObj) {
     return '';
 }
 function picturePrompt(s) {
-    const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.place && kit.places[p.place];
+    const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.land || (p.place && kit.places[p.place]);
     const cast = (p.cast || (p.heroes || []).map(n => ({ name: n, look: lookOf(n) }))).filter(c => c.name);
     const heroes = p.heroes || [];
     const lines = [`Please draw one picture for this bedtime story, "${s.title}".`].concat(pictureRules(s));
@@ -3151,7 +3323,7 @@ function picturePrompt(s) {
     return lines.join('\n');
 }
 function pictureRules(s) {
-    const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.place && kit.places[p.place];
+    const kit = MODES[S.mode].kit, p = s.plan || {}, pl = p.land || (p.place && kit.places[p.place]);
     const cast = (p.cast || (p.heroes || []).map(n => ({ name: n, look: lookOf(n) }))).filter(c => c.name);
     const heroes = p.heroes || [];
     const lines = [`- Style: soft, gentle watercolour, like a classic children's picture book. Warm evening colours. Calm, cosy and happy: nothing scary.`,
@@ -4368,7 +4540,7 @@ function charCardHtml(c) {
       <p>Name</p><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="For example Grumble" oninput="charSet('${c.id}','name',cleanName(this.value))">
       <p>What are they?</p>${seg(Object.keys(kit.charTypes).map(k => [k, kit.charTypes[k].emoji + ' ' + kit.charTypes[k].label]), c.type, `charType.bind(null,'${c.id}')`)}
       <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `charPick.bind(null,'${c.id}','pron')`)}
-      <p>Where do they live? Stories set there will have them as the helper.</p>${seg(Object.keys(kit.places).map(k => [k, kit.places[k].emoji + ' ' + kit.places[k].label]), c.place, `charPick.bind(null,'${c.id}','place')`)}
+      <p>Where do they live? Stories set there will have them as the helper.</p>${seg(Object.keys(kit.places).filter(k => !kit.places[k].make).map(k => [k, kit.places[k].emoji + ' ' + kit.places[k].label]), c.place, `charPick.bind(null,'${c.id}','place')`)}
       <p>Their home</p><input class="inp" maxlength="40" value="${esc(c.house || '')}" placeholder="${esc(T.house)}" oninput="charSet('${c.id}','house',this.value.replace(/[{}<>]/g,''))">
       <p>Something special about them (optional). Write it as you'd say it, for example: his big tummy grumbles when he is hungry</p><input class="inp" maxlength="80" value="${esc(c.quirk || '')}" oninput="charSet('${c.id}','quirk',this.value.replace(/[{}<>]/g,''))">
       <p>What they look like (optional, for pictures)</p><input class="inp" maxlength="200" value="${esc(c.look || '')}" placeholder="${esc((kit.charTypes[c.type] || {}).look || '')}" oninput="charSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">
