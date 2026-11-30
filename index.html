@@ -2529,7 +2529,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.60';
+const APP_VERSION = '0.61';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3497,11 +3497,11 @@ function improveWithAI() {
     copyText(aiFor(s) + storyText(s), 'Story copied');
     document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve with AI</h3>
       <p>The story is copied, with instructions for the AI. It's also kept in My Stories.</p>
-      <ol class="steps"><li>Open ChatGPT or Claude, start a new chat, then <b>press and hold</b> in the message box and tap <b>Paste</b>. Send it.</li>
+      <ol class="steps"><li>Open <b>Claude</b> (best for the words), start a new chat, then <b>press and hold</b> in the message box and tap <b>Paste</b>. Send it.</li>
         <li>When the new story appears, <b>copy the whole reply</b> (the copy button under it).</li>
         <li>Come back here and tap <b>📥 Paste the improved story</b>.</li>
-        <li>For a picture too: tap <b>🎨 Copy picture request</b> under the story, paste it into the same chat, then save the picture and tap <b>🖼️ Add the picture</b>.</li></ol>
-      <div style="display:flex;gap:8px;margin:12px 0"><a class="btn" style="flex:1;margin:0;text-align:center" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a><a class="btn" style="flex:1;margin:0;text-align:center" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a></div>
+        <li>For a picture too: tap <b>🎨 Copy picture request</b> under the story, paste it into <b>ChatGPT</b> (Claude can't draw), then save the picture and tap <b>🖼️ Add the picture</b>.</li></ol>
+      <div style="display:flex;gap:8px;margin:12px 0"><a class="btn" style="flex:1;margin:0;text-align:center" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><a class="btn" style="flex:1;margin:0;text-align:center" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div>
       <div class="acts"><button onclick="sheetClose();render()">OK</button></div>`;
     document.getElementById('sheet').classList.add('show');
 }
@@ -3677,7 +3677,7 @@ function openImprove() { if (!cur) return; stopReading(); imp = { text: '', pic:
 const impStory = () => { const r = parseStory(imp.text, cur.title); return { title: r.title, paras: r.paras }; };
 function copyForAI() {
     const st = cur;
-    const text = aiFor(st) + `Then, if you can create images, also draw one picture for the story:\n` + pictureRules(st).join('\n') + `\n\nHere is the story:\n\n` + storyText(st);
+    const text = aiFor(st) + `Here is the story:\n\n` + storyText(st);   // the words only: the picture is a separate step, in ChatGPT
     copyText(text, 'Story copied for the AI'); imp.copied = true; render();
 }
 async function impPasteStory() {
@@ -3725,17 +3725,21 @@ function improveHtml() {
       ${step(1, 'Copy your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
       <button class="btn wide" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Copy the story for the AI'}</button>
-      <p class="hint">This copies the story, with instructions for the AI to improve it and draw a picture.</p>
+      <p class="hint">This copies the story, with instructions for the AI to improve it.</p>
       ${step(2, 'Ask the AI')}
-      <p class="hint" style="margin-top:0">Open ChatGPT, paste into the message box and send. When it has replied, tap the copy button under its reply. If it drew a picture, press and hold the picture and tap Save (or Copy).</p>
-      <a class="btn wide" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+      <p class="hint" style="margin-top:0"><b>Claude is best for the words:</b> it keeps the story the right length and keeps your family traditions. Open it, start a new chat, paste into the message box and send. When it has replied, tap the copy button under its reply.</p>
+      <a class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+      <p class="hint">Claude can't draw pictures. For a picture, see step 4.</p>
       ${step(3, 'Paste the improved story')}
       <button class="btn wide" onclick="impPasteStory()">📥 Paste the AI's reply here</button>
       <textarea class="inp" id="imp-text" rows="10" placeholder="The improved story will appear here." oninput="impTyped(this.value)">${esc(imp.text)}</textarea>
       <p class="hint" id="imp-status">${impStatus()}</p>
       <button class="small" style="margin-top:2px" onclick="impMyself()">✏️ Or edit the story myself</button>
       ${step(4, 'Add the picture')}
-      <p class="hint" style="margin-top:0">${nPics ? `This story has ${nPics} picture${nPics > 1 ? 's' : ''}. A new one is added, ${cur.pic ? 'to appear in the story' : 'as the cover'}. To change the cover or remove pictures, open the story in Stories and tap ▸.` : 'The first picture becomes the cover.'}</p>
+      <p class="hint" style="margin-top:0"><b>ChatGPT is best for the picture.</b> Tap the button below to copy the picture request, paste it into ChatGPT and send. When it has drawn the picture, press and hold it and tap Save (or Copy), then come back here.</p>
+      <button class="btn wide" onclick="copyText(picturePrompt(cur),'Picture request copied')">🎨 Copy the picture request</button>
+      <a class="btn wide" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
+      <p class="hint">${nPics ? `This story has ${nPics} picture${nPics > 1 ? 's' : ''}. A new one is added, ${cur.pic ? 'to appear in the story' : 'as the cover'}. To change the cover or remove pictures, open the story in Stories and tap ▸.` : 'The first picture becomes the cover.'}</p>
       <div class="impframe">${imp.picUrl ? `<img src="${imp.picUrl}" alt="">` : '<span>No new picture yet</span>'}</div>
       <button class="btn wide" onclick="impPastePic()">📥 Paste the AI's picture here</button>
       <button class="btn wide" onclick="impChoosePic()">📷 Choose a picture from my phone</button>
@@ -3770,7 +3774,7 @@ function storyTools() {
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiNote(cur)+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();pictureHelp()"><span class="e">🎨</span><span><b>Copy picture request</b><span>For ChatGPT or Gemini: describes everyone, so pictures stay the same.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();pictureHelp()"><span class="e">🎨</span><span><b>Copy picture request</b><span>For ChatGPT (best for pictures): describes everyone, so pictures stay the same.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
       <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
