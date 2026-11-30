@@ -2264,6 +2264,10 @@ Object.assign(KIT_LITTLE.problems, {
                 `Crack... crack... CRACK! Out tumbled a tiny baby dinosaur, with a stubby tail and the softest little squeak. It blinked, and snuggled into the scarf. Just then, the ground went thump, thump, and a big, gentle mother dinosaur came looking for her baby. She nuzzled the little one, and gave everyone a big, grateful nuzzle too. "Thank you for looking after my egg," she rumbled softly.`] } });
 KIT_LITTLE.problemGroups = [['Finding', ['teddy', 'duckling', 'lullaby', 'treasure', 'crown']], ['Magic', ['door', 'bean', 'wishes', 'rainbow', 'elves', 'egg']],
     ['Helping', ['storm', 'birthday', 'star', 'poorly', 'alien']], ['Trying and learning', ['trick', 'tries', 'race', 'den', 'oops']]];
+// V0.53: every journey says where it's going; Albert only travels by the magic globe.
+KIT_LITTLE.destText = [`They were off to {dest}!`, `And where were they going? All the way to {dest}!`, `Off they went, all the way to {dest}.`];
+KIT_LITTLE.places.sea.dest = 'the bottom of the sea';
+['france', 'australia', 'kenya', 'japan', 'usa'].forEach(k => { KIT_LITTLE.gates[k].onlyGate = true; });
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -2340,7 +2344,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.52';
+const APP_VERSION = '0.53';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2621,7 +2625,9 @@ function buildStory(o) {
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
     const TR = kit.transport, others = Object.keys(TR).filter(k => !TR[k].gate);
     const tiny = len === 'tiny';   // a very short story: no journey unless one is chosen, and it ends asleep
-    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : tiny ? null : (r => r < 0.7 ? 'secret' : r < 0.9 ? rnd(others) : null)(Math.random());
+    // Every story has a journey, unless "No journey" is chosen: mostly the Secret Way, otherwise a way of travelling that suits the place
+    const suits = others.filter(k => (TR[k].natural || []).includes(placeK));
+    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : Math.random() < 0.7 ? 'secret' : rnd(suits.length && Math.random() < 0.8 ? suits : others);
     const conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
     const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
@@ -2676,7 +2682,7 @@ function buildStory(o) {
     const spots = P.spots.slice().sort(() => Math.random() - .5);
     const fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     // The gatekeeper (one of your characters, if they guard this land; otherwise the land's own), and Papa
-    const G = kit.gates[placeK] || null, gateOn = !!(T && G);
+    const G = kit.gates[placeK] || null, gateOn = !!(T && G && (T.gate || !G.onlyGate));   // Albert only comes by the magic globe
     const ownKeeper = charsAll().find(c => !c.spell && c.gate && c.place === placeK);
     const keeper = !G ? null : ownKeeper ? { name: ownKeeper.name, kind: kit.charTypes[ownKeeper.type].kind, pron: ownKeeper.pron, chant: String(ownKeeper.chant || '').replace(/[{}]/g, '').trim() || G.keeper.chant } : G.keeper;
     const keeperIn = keeper && (names.includes(keeper.name) || F.name === keeper.name);
@@ -2734,7 +2740,7 @@ function buildStory(o) {
         const p = pick(list.map(a => a.q), 'ask.' + key), A = list[p.id.split('#')[1] | 0];
         let opts, other = 'Or something else?';
         if (A.opts === 'cast') {   // the real helper, and two others from the story
-            const others = [F.name, papa ? tok.papa : '', keeper && !keeperIn ? keeper.name : '', N ? tok.naughty : ''].filter(x => x && x !== P.helperShort);
+            const others = [F.name, papa ? tok.papa : '', gateOn && keeper && !keeperIn ? keeper.name : '', N ? tok.naughty : ''].filter(x => x && x !== P.helperShort);
             opts = [P.helperShort].concat(others.sort(() => Math.random() - .5), ['A friendly bird', 'A wise old tortoise'].filter(x => x !== P.helperShort)).slice(0, 3).map(x => x + '?'); other = 'Or someone else?';
         } else if (A.opts === 'parts') {   // the best bits of this story
             const kitP = [T && T.gate ? 'Going through the Secret Way?' : '', papa ? 'When Papa tripped over?' : '', animal ? `When ${F.name} began to talk?` : '',
@@ -2795,7 +2801,7 @@ function buildStory(o) {
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
-        put(T.setoff, 'tset.' + transK); if (n >= 2 || tok.magic) put(T.journey, 'tjour.' + transK);
+        put(T.setoff + ' ' + pick(kit.destText.filter(t => !(/\bOff they\b/.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK); if (n >= 2 || tok.magic) put(T.journey, 'tjour.' + transK);
         if (gateOn) put([kit.gateText.greet, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // the gatekeeper welcomes them
         if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');
         if (P.hello) put(P.hello, 'hello.' + placeK);
