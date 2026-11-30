@@ -717,7 +717,7 @@ KIT_LITTLE.worries = {
     shy: { label: 'A bit shy', emoji: '🙈',
         intro: `{Name} was a little bit shy. Meeting new friends made {his} tummy feel fluttery, and sometimes {he} hid behind {friend} and didn't say a word.`,
         wobble: [
-`When it was time to ask for help, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} squeezed {his} hand. "You can do it," {fhe} whispered.`,
+`When it was time to ask for help, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. "You can do it," {fhe} whispered.`,
 `There were new faces all around, and {Name} wanted to hide. But {he} remembered: everyone feels shy sometimes, and a little smile is a good place to start.`],
         overcome: [
 `On the way home, {Name} realised something. {He} had talked to lots of new friends today, and {he} hadn't hidden once! "You were so brave today," said {friend}. {Name} smiled a big, proud smile.`,
@@ -1520,7 +1520,7 @@ KIT_LITTLE.moods = {
     wise: { label: 'Wise', emoji: '🦉', intro: '{X} was very wise, and always knew just the right thing to say.',
         react: ['{X} thought for a moment. "Let\'s not rush," {xhe} said. "Let\'s think about this carefully."', '"Every problem has an answer," said {X} wisely. "We just have to find it."'] },
     shy: { label: 'Shy', emoji: '🙈', intro: '{X} was a little bit shy, but very, very kind.',
-        react: ['{X} went a little bit pink, and hid behind {Name} for a moment. Then {xhe} gave a small, brave smile.', '{X} didn\'t say much, but {xhe} squeezed {Name}\'s hand, and that said everything.'] },
+        react: ['{X} went a little bit pink, and hid behind {Name} for a moment. Then {xhe} gave a small, brave smile.', '{X} didn\'t say much, but {xhe} gave {Name} a little squeeze, and that said everything.'] },
     clumsy: { label: 'Clumsy', emoji: '🤸', intro: '{X} was rather clumsy, and was always bumping into things, but nobody minded one bit.',
         react: ['{X} tripped over {xhis} own feet, bump! But {xhe} jumped straight up again, and laughed.', 'Oops! {X} knocked over a pile of pebbles. "Sorry!" {xhe} said, and everyone helped {xhim} pile them up again.'] },
     bossy: { label: 'Bossy but kind', emoji: '📣', intro: '{X} could be a little bit bossy, but {xhe} had a heart of gold.',
@@ -2268,6 +2268,12 @@ KIT_LITTLE.problemGroups = [['Finding', ['teddy', 'duckling', 'lullaby', 'treasu
 KIT_LITTLE.destText = [`They were off to {dest}!`, `And where were they going? All the way to {dest}!`, `Off they went, all the way to {dest}.`];
 KIT_LITTLE.places.sea.dest = 'the bottom of the sea';
 ['france', 'australia', 'kenya', 'japan', 'usa'].forEach(k => { KIT_LITTLE.gates[k].onlyGate = true; });
+// V0.55: lessons from the first story improved by an AI.
+// The mountain's helper is no longer a goat (Grandpa Goat keeps the Secret Way), and its view isn't said twice.
+Object.assign(KIT_LITTLE.places.mountain, { helper: 'Mo the marmot, who knew every rock on the mountain', helperShort: 'Mo', hshe: 'she' });
+KIT_LITTLE.places.mountain.there[1] = 'On the mountain, the air was fresh and cool, and eagles soared slowly overhead, round and round.';
+// The treasure hunt's second clue is solved, not forgotten
+KIT_LITTLE.problems.treasure.search[1] = 'Step by step, clue by clue, they followed the dotted line, past {spot3}, round and round, until... there it was: {snug}, just the place the clue had meant! And right beside it was a big red X.';
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -2452,7 +2458,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.54';
+const APP_VERSION = '0.55';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3332,7 +3338,8 @@ async function copyText(t, done) {
 const wordCount = s => (s.title + ' ' + s.paras.join(' ')).split(/\s+/).filter(Boolean).length;
 function aiRules(s) {
     const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
-    return `- Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
+    return `- Keep it about the same length: about ${w} words. Don't make it longer: it's a bedtime story.
+- Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
 - Keep the last two paragraphs (the goodnight ending) as they are, in the same order.
 - If two characters disagree or fall out, the same two must make up again. Keep the time of day consistent (it's evening).
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
@@ -3711,7 +3718,7 @@ async function pasteFromClipboard() {
 /** Turn pasted text into a title and paragraphs. */
 function parseStory(text, oldTitle) {
     let t = String(text || '').replace(/\r/g, '').replace(/\\([^\w\s])/g, '$1').replace(/\\/g, '').replace(/^[ \t]*#+[ \t]*/gm, '').replace(/\*\*|__/g, '').replace(/[ \t]+$/gm, '').trim();
-    let blocks = t.split(/\n\s*\n/).map(b => b.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+    let blocks = t.split(/\n\s*\n/).map(b => /^🤔/.test(b.trim()) ? b.trim().split(/\s*\n\s*/).join('\n') : b.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);   // a question keeps its answers on their own lines
     if (blocks.length < 3) blocks = t.split(/\n/).map(b => b.trim()).filter(Boolean);   // single line breaks only
     let changes = '';
     const ci = blocks.findIndex(b => /^(changes|what i changed|notes?)\s*:/i.test(b));   // the AI's note about what it changed, and anything after it (like a "Create image" button)
