@@ -675,7 +675,7 @@ KIT_LITTLE.powers = {
         have: `{Name} could run faster than anyone. Whoosh! {He} could zoom across a field before you could say "Ready, steady, go!"`,
         use: [
 `"I'll be back in a flash," said {Name}. Whoosh! Off {he} zoomed, as fast as the wind, and in no time at all, {he} was back again with exactly what they needed.`,
-`There was no time to lose, so {Name} ran. Zoom! {He} was so fast that {his} feet hardly touched the ground, and {he} got there just in time.`] },
+`{Name} ran on ahead to have a look. Zoom! {He} was so fast that {his} feet hardly touched the ground, and {he} was back again before anyone could count to three.`] },
     kind: { label: 'Super Kind', emoji: '💗',
         have: `{Name}'s special power was kindness. Not just ordinary kindness: super kindness, the sort that made everyone feel warm inside.`,
         use: [
@@ -2458,7 +2458,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.55';
+const APP_VERSION = '0.56';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2848,6 +2848,8 @@ function buildStory(o) {
         return s.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const parts = [], segs = [];
     const put = (text, id) => { parts.push(fill(text)); segs.push(id); };
+    const glue = (text, id) => { if (!parts.length) return put(text, id); parts[parts.length - 1] += ' ' + fill(text); segs.push(id); };   // joins the paragraph before (the opening reads as a story, not a list)
+    const glueAdd = (list, key) => { const p = pick(list, key); glue(p.text, p.id); };
     /** A question for the listener, with three possible answers (from the story, where it can), then "something else". */
     const ask = (key) => {
         const list = kit.asks[key].filter(a => !(key === 'start' && a.opts === 'cast' && ['poorly', 'oops', 'race'].includes(probK)));   // there, the helper isn't the one who helps
@@ -2889,18 +2891,19 @@ function buildStory(o) {
     } else add(kit.openings, 'open');
     if (SE) add(SE.intro, 'sintro.' + seasonK);   // Christmas Eve, a snowy day...
     if (n >= 2) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');
-        pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => put(tr[i], key + '#' + i)); }
-    if (n >= 2) powerPlan.forEach(q => put(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
-    if (H.quirkLine) put(H.quirkLine, 'quirk');
+        pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(tr[i], key + '#' + i)); }
+    if (H.quirkLine) glue(H.quirkLine, 'quirk');
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
     const friendTr = F.pal ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
     const MO = kit.moods || {}, BE = kit.bests || {};
-    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '', looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'htraits'); }
+    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '', looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'htraits'); }
     if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
-    if (F.about && !F.petKind && !F.pal && !F.charType) put(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
-    if (F.quirkLine) put(F.quirkLine, 'fquirk');
-    if (friendTr && !tiny) { const ln = [MO[friendTr.mood] ? charLine(MO[friendTr.mood].intro, F.name, F.pron) : '', looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'ftraits'); }
-    if (worryPlan) put(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
+    if (F.about && !F.petKind && !F.pal && !F.charType) glue(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
+    if (F.quirkLine) glue(F.quirkLine, 'fquirk');
+    if (friendTr && !tiny) { const ln = [MO[friendTr.mood] ? charLine(MO[friendTr.mood].intro, F.name, F.pron) : '', looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'ftraits'); }
+    // Then the children: what each is good at, and anything they're growing through, in one paragraph
+    if (n >= 2) powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
+    if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
@@ -2936,26 +2939,35 @@ function buildStory(o) {
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
     if (TL && TL.papa && papa && !tiny) add(TL.papa, 'tlpapa.' + tellK);
-    if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
-    if (C) add(C.start, 'cstart.' + conflictK);
-    if (worryPlan && n >= 2) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.who), 'wwob.' + worryPlan.key);
+    // Everyone's moments (the children's powers, the friend's skill and best thing, Papa the hero), shared out between the steps
+    // of the adventure rather than all in a row, so each one comes as part of what's happening.
     const skillKey = 'skill.' + (F.pal ? 'pal' : (F.petKind || F.charType || friendK));
     const skills = pickN(F.skill, skillKey, n === 3 ? 2 : 1);
-    if (n === 3 || (!powerPlan.length && !tiny)) put(F.skill[skills[0]], skillKey + '#' + skills[0]);
     const usedUse = {};
     const powerUse = q => { const PW = kit.powers[q.key], list = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length; usedUse[q.key] = i;
-        put(forWho(list[i], q.who), 'puse.' + q.key + '#' + i); };
-    if (powerPlan[0]) powerUse(powerPlan[0]);
-    for (let i = 1; i < nSearch; i++) put(Q.search[i], 'search.' + probK + '#' + i);
+        return { t: forWho(list[i], q.who), id: 'puse.' + q.key + '#' + i }; };
+    const moments = [], late = [];
+    if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
+    if (n === 3 || (!powerPlan.length && !tiny)) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
+    if (papa) { const pp = pick(kit.papaHero, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
+    powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
+    if (friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
+    if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
+    if (skills[1] != null && n === 3) moments.push({ t: F.skill[skills[1]], id: skillKey + '#' + skills[1] });
+    const gaps = nSearch >= 2 ? 3 : 2, share = Math.ceil(moments.length / gaps);
+    const takeMoments = () => moments.splice(0, share).forEach(m => put(m.t, m.id));
+    takeMoments();   // after the first step
+    // then the naughty one, a falling-out and the wobble, between the moments
+    if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
+    if (C) add(C.start, 'cstart.' + conflictK);
+    if (worryPlan && n >= 2 && worryPlan.key !== 'shy') put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.who), 'wwob.' + worryPlan.key);
+    for (let i = 1; i < nSearch; i++) { put(Q.search[i], 'search.' + probK + '#' + i); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
-    powerPlan.slice(1).forEach(powerUse);
-    if (skills[1] != null && n === 3) put(F.skill[skills[1]], skillKey + '#' + skills[1]);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
-    if (papa) add(kit.papaHero, 'papahero');
-    if (friendTr && !tiny && BE[friendTr.best]) add(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best);   // the friend's moment to shine
-    if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) add(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best);
+    moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
+    if (worryPlan && !tiny && worryPlan.key === 'shy') put(forWho(pick(kit.worries.shy.wobble, 'wwob.shy').text, worryPlan.who), 'wwob.shy');   // shyness, just as someone new arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     add(Q.helper, 'helper.' + probK);
@@ -2965,6 +2977,7 @@ function buildStory(o) {
     put(Q.solve[solveI], 'solve.' + probK + '#' + solveI);
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
+    late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones
     if (C && conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK);   // made up before the ending
     if (TL) add(TL.late, 'tllate.' + tellK);
     // --- The ending ---
@@ -3338,7 +3351,7 @@ async function copyText(t, done) {
 const wordCount = s => (s.title + ' ' + s.paras.join(' ')).split(/\s+/).filter(Boolean).length;
 function aiRules(s) {
     const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
-    return `- Keep it about the same length: about ${w} words. Don't make it longer: it's a bedtime story.
+    return `- Keep it about the same length: about ${w} words, and no more than ${Math.round(w * 1.1 / 50) * 50}. Don't make it longer: it's a bedtime story.
 - Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
 - Keep the last two paragraphs (the goodnight ending) as they are, in the same order.
 - If two characters disagree or fall out, the same two must make up again. Keep the time of day consistent (it's evening).
