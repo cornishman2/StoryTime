@@ -970,7 +970,7 @@ KIT_LITTLE.conflicts = {
 `"What if we try your idea first, and then mine?" said {cA}. {cB} smiled. "That sounds fair." And trying both ideas turned out to be the best idea of all.`] },
     fallingout: { label: 'Falling Out', emoji: '💔',
         start: [
-`{cA} and {cB} both wanted to carry the lantern. "It's my turn!" "No, it's mine!" Cross words were said, and they walked along in a grumpy silence, not looking at each other.`,
+`{cA} and {cB} both wanted to carry the lantern. "It's my turn!" "No, it's mine!" Cross words were said, and they carried on in a grumpy silence, not looking at each other.`,
 `{cB} accidentally knocked over {cA}'s little tower of pebbles. "You did that on purpose!" said {cA}. "I didn't!" said {cB}. And they both turned away, feeling cross and sad.`],
         mend: [
 `After a while, {cA} said quietly, "I'm sorry I was cross." "I'm sorry too," said {cB}. They had a big hug, and felt much better. Friends always feel better after making up.`,
@@ -1011,7 +1011,7 @@ KIT_LITTLE.endingsList = {
         more: `` }
 };
 KIT_LITTLE.goodnight = [
-`Back home, {Name} snuggled into {bed} and closed {his} eyes. Goodnight, {Name}. Sweet dreams.`,
+`Back home, {Name} snuggled into {bed}, and closed {his} eyes. Goodnight, {Name}. Sweet dreams.`,
 `That night, {Name} fell asleep with a smile, dreaming of everything that had happened. Night night, {Name}.`,
 `Home at last, and tucked up in {bed}, {Name} gave a big yawn, and soon {he} was fast asleep.`];
 KIT_LITTLE.happilyLine = `And they all lived happily ever after.`;
@@ -2274,6 +2274,36 @@ Object.assign(KIT_LITTLE.places.mountain, { helper: 'Mo the marmot, who knew eve
 KIT_LITTLE.places.mountain.there[1] = 'On the mountain, the air was fresh and cool, and eagles soared slowly overhead, round and round.';
 // The treasure hunt's second clue is solved, not forgotten
 KIT_LITTLE.problems.treasure.search[1] = 'Step by step, clue by clue, they followed the dotted line, past {spot3}, round and round, until... there it was: {snug}, just the place the clue had meant! And right beside it was a big red X.';
+// V0.57: lessons from the third story improved by an AI.
+// Each adventure's next step, so the moments (powers, best things, magic objects) help with something real, instead of "exactly what they needed".
+Object.entries({ teddy: 'a little trail of brown fluff from Mr Buttons', duckling: 'some tiny webbed footprints', lullaby: 'one of the lost notes', treasure: 'the next clue',
+    crown: 'a clue to where the crown had gone', door: 'the next little lantern along the path', bean: 'the next big, strong leaf', wishes: 'a clue about how stars get home',
+    rainbow: 'the brightest part of the rainbow', elves: 'tiny footprints, no bigger than a thimble', storm: 'a sheltered path', birthday: 'the last few things for the party',
+    star: 'the path up to {high}', poorly: 'the sunshine flowers', trick: 'a clever way past Bertram', tries: 'a better way to reach the ball', race: 'the way round the course',
+    den: 'the best sticks for the den', oops: 'a clue to where the hat was hidden', alien: 'a straight stick to mend the bent wing', egg: 'a warm, safe place for the egg' })
+    .forEach(([k, s]) => { if (KIT_LITTLE.problems[k]) KIT_LITTLE.problems[k].step = s; });
+(() => {
+    const W = KIT_LITTLE.powers, set = (o, i, a, b) => { if (!o[i].includes(a)) throw new Error('V0.57 text not found: ' + a); o[i] = o[i].replace(a, b); };
+    set(W.invisible.use, 0, `"I know the way!"`, `"I've found {step}!"`);
+    set(W.invisible.use, 1, `find exactly what {he} was looking for`, `find {step}`);
+    set(W.singing.use, 1, `the song seemed to show the way, like a silver ribbon in the air.`, `the song seemed to float like a silver ribbon, all the way to {step}.`);
+    set(W.reader.use, 0, `"It says: The way is through the little gate," {he} read out. And it was!`, `"It says: Look for {step} by {spot2}," {he} read out. And there it was!`);
+    set(W.fast.use, 0, `in no time at all, {he} was back again with exactly what they needed.`, `in no time at all, {he} was back again. "I've found {step}!" {he} called.`);
+    set(W.clever.use, 0, `"I've got it!" {he} said, and explained a clever plan. Everyone agreed it was a brilliant idea.`, `"I've got it!" {he} said. "I know how to find {step}!" And {he} explained {his} clever plan, and everyone agreed it was a brilliant idea.`);
+    set(W.clever.use, 1, `"This way!" {he} said, and {he} was right.`, `"This way to {step}!" {he} said, and {he} was right.`);
+    set(W.fly.use, 0, `spotted just what they were looking for`, `spotted {step}`);
+    set(W.shrink.use, 0, `found just what they needed`, `found {step}`);
+    set(W.water.use, 0, `{he} found just what they were looking for.`, `{he} found {step}.`);
+    const B = KIT_LITTLE.bests;
+    set(B.finder.shine, 0, `spotted something important.`, `spotted {step}.`);
+    set(B.finder.shine, 1, `"Over there, behind that rock!"`, `"There's {step}!"`);
+    set(B.clever.shine, 0, `came up with a brilliant plan.`, `came up with a brilliant plan for finding {step}.`);
+    const O = KIT_LITTLE.objects;
+    set(O.stone.use, 0, `showing the way.`, `leading the way to {step}.`);
+    set(O.map.use, 1, `there was exactly the thing they needed.`, `there was {step}.`);
+    // A falling-out over something that's really there
+    set(KIT_LITTLE.conflicts.fallingout.start, 0, `{cA} and {cB} both wanted to carry the lantern. "It's my turn!" "No, it's mine!"`, `{cA} and {cB} both wanted to be the leader. "It's my turn to go first!" "No, it's mine!"`);
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -2458,7 +2488,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.56';
+const APP_VERSION = '0.57';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2819,7 +2849,7 @@ function buildStory(o) {
         papaWith: papa ? kit.papaIntro : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', tripOver: G ? G.trip : '', gateBack: G ? G.back : '',
         changeWhen: G && G.when || 'as they went', changeMany: '', changeOne: '', changeLook: '', changePapa: '',
-        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, feel: group ? 'feel' : 'feels'
+        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', feel: group ? 'feel' : 'feels'
     };
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
     let animal = null;
@@ -2925,7 +2955,7 @@ function buildStory(o) {
         add(P.there, 'there.' + placeK);
     }
     else { add(P.arrive, 'arrive.' + placeK); if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
-    if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }
+    if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }   // the sights, in one paragraph
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
     if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
     // --- The adventure ---
@@ -3001,7 +3031,7 @@ function buildStory(o) {
         setCast(members.filter(m => !m.char));
     }
     if (SE) add(SE.end, 'send.' + seasonK);
-    if (OB) put(OB.back, 'oback.' + objK);   // the magic object put safely away   // the tree twinkling, the snow still falling...
+    if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
     if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.who), 'wover.' + worryPlan.key);
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
