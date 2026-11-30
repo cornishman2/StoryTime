@@ -1877,6 +1877,19 @@ KIT_LITTLE.objects = {
               `{Name} planted another magic bean, and up popped a beanstalk with a big, wide leaf, just right for everyone to ride on, wheee, all the way down again.`],
         back: `Back home, the magic beans that were left went back in their little bag, saved for another day.` }
 };
+// V0.46: a proper introduction for each storybook friend, after "their best friend, ..." (not for your own pets: the app can't know what they look like)
+Object.entries({
+    unicorn: `{friend} had a silver horn that glowed softly in the dark, and wherever {fhe} trotted, tiny rainbows sprang up behind {fhim}.`,
+    puppy: `{friend} was a waggy little golden dog, with floppy ears, a cold, wet nose, and a tail that never, ever stopped wagging.`,
+    kitten: `{friend} had soft grey fur, a little pink nose, and a purr like a tiny engine.`,
+    teddy: `{friend} had a patched-up ear and a red bow tie. {FHe} had been hugged so much that {fhis} fur had gone all soft and fluffy, and {fhe} gave the very best cuddles in the whole world.`,
+    owl: `{friend} was a fluffy little owl, with big round eyes that could see in the dark, and soft feathers the colour of toffee.`,
+    fairy: `{friend} was a tiny pixie, no taller than a teacup, with wings that buzzed like a bumblebee's.`,
+    pony: `{friend} had a white star on {fhis} nose, a long swishy tail, and hooves that went clip-clop, clip-clop, wherever {fhe} went.`,
+    hedgehog: `{friend} had a pointy nose that was always sniffing, and tiny black eyes that twinkled like currants.`
+}).forEach(([k, t]) => { if (KIT_LITTLE.friends[k]) KIT_LITTLE.friends[k].about = t; });
+Object.assign(KIT_LITTLE.looks, { teddy: 'a big, soft brown teddy bear with a patched-up ear and a red bow tie', puppy: 'a waggy little golden dog with floppy ears',
+    unicorn: 'a little white unicorn with a rainbow mane and a silver horn', pony: 'a little brown pony with a long, silky mane and a white star on its nose' });
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -1953,7 +1966,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.46';
+const APP_VERSION = '0.47';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2370,6 +2383,7 @@ function buildStory(o) {
     const MO = kit.moods || {}, BE = kit.bests || {};
     if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '', looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'htraits'); }
     if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
+    if (F.about && !F.petKind && !F.pal && !F.charType) put(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
     if (F.quirkLine) put(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [MO[friendTr.mood] ? charLine(MO[friendTr.mood].intro, F.name, F.pron) : '', looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'ftraits'); }
     if (worryPlan) put(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
