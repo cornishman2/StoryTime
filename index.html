@@ -259,6 +259,7 @@ p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spa
 .hint2{color:var(--soft);font-size:13px}
 .story p.ask{white-space:pre-line;background:rgba(159,194,255,.10);border:1px solid rgba(159,194,255,.25);padding:12px 16px;line-height:1.7}
 .story p.ask.now{background:rgba(255,210,122,.16)}
+.libsearch{display:flex;gap:8px;align-items:center;margin:4px 0 6px}.libsearch .inp{flex:1;margin:0}.libsearch .small{margin:0}
 </style>
 </head>
 <body>
@@ -2529,7 +2530,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.61';
+const APP_VERSION = '0.63';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3179,8 +3180,8 @@ function welcomeHtml() {
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="wzKid('she')">Add (she)</button><button class="btn" style="flex:1;margin:0" onclick="wzKid('he')">Add (he)</button></div></div>
       ${next('Next', 'wzGo(4)')}<div style="text-align:center"><button class="small" onclick="wzGo(1)">← Back</button></div>${dots}`;
     return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
-      <div class="card wz"><p>Tap <b>✨ Make</b> at the bottom to make a story. Saved stories live in <b>📚 My Stories</b>, and you can <b>🎙️ record your own voice</b> reading any story.</p>
-      <p>Friends, pets, special powers and your own characters can be added any time in 🔒 Grown-ups.</p></div>
+      <div class="card wz"><p>Tap <b>✨ Make</b> at the bottom to make a story. Saved stories live in <b>📚 Stories</b>, and you can <b>🎙️ record your own voice</b> reading any story.</p>
+      <p>Friends, pets, special powers and your own characters can be added any time in <b>⚙️ More</b>.</p></div>
       ${next('Start', 'wzFinish()')}<div style="text-align:center"><button class="small" onclick="wzFinish();setTimeout(()=>tourStart('start'),300)">🧭 Start, with a short tour</button></div>${dots}`;
 }
 // =====================================================================
@@ -3326,7 +3327,7 @@ function whoRowHtml() {
     const names = andList(uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean));
     const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
         : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Tap up to four to share a story: children, friends or characters.` : 'Tap up to four to share a story.')
-        : 'Add your children (and their friends) in Grown-ups, and they can be the heroes.';
+        : 'Add your children (and their friends) in ⚙️ More, and they can be the heroes.';
     return `<h2 class="lab">Who?</h2>${sub('Children', kidsT)}${sub('Friends', palsT)}${sub('Our characters', chars)}${sub('Storybook', book)}${note ? rowNote(note) : ''}`;
 }
 function powerRowHtml() {
@@ -4118,6 +4119,33 @@ function shelfHtml(list, from) {
           <button class="bt" onclick="openSaved('${s.id}')" oncontextmenu="event.preventDefault();storyHold('${s.id}')"><b>${esc(s.title)}</b><span>${s.voice ? '🎙️ ' + esc(s.voice.by) : new Date(s.time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></button>
           ${from === 'recent' || !saved.some(x => x.id === s.id) ? '' : `<button class="x" onclick="storyHold('${s.id}')" aria-label="More">⋯</button>`}</div>`).join('')}</div>`;
 }
+// ---------------------------------------------------------------------
+// V0.63: search the saved stories: titles, the choices they were made from, the words, notes, and who read them.
+// Every word typed must match somewhere (so "Japan Spike" finds stories with both).
+// ---------------------------------------------------------------------
+let libQuery = '';
+const normText = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, "'");
+function storySearchText(s) {
+    const kit = MODES[S.mode].kit, p = s.plan || {}, lab = (o, k) => (k && o && o[k] ? o[k].label : '');
+    const bits = [s.title, (s.paras || []).join(' '), s.notes, s.from, s.voice && s.voice.by, (folders.find(f => f.id === s.folder) || {}).name, s.kind === 'classic' ? 'classic tale' : ''];
+    if (s.plan) bits.push((p.heroes || []).join(' '), p.friend, p.helper, p.land && p.land.place, lab(kit.places, p.place), lab(kit.problems, p.problem), lab(kit.transport, p.transport),
+        p.naughty && lab(naughtyAll(), p.naughty), lab(kit.conflicts, p.conflict), lab(kit.endingsList, p.ending), lab(kit.seasons, p.season), lab(kit.objects, p.object), lab(kit.tellings, p.tell),
+        (p.themes || []).map(k => lab(kit.themes, k)).join(' '), p.worry && lab(kit.worries, p.worry.key), p.join, (p.powers || []).map(q => lab(kit.powers, q.key)).join(' '));
+    if (s.voice) bits.push('recorded recording voice');
+    if (s.fav) bits.push('favourite');
+    return normText(bits.filter(Boolean).join(' '));
+}
+function searchList(q) {
+    const words = normText(q).split(/\s+/).filter(Boolean); if (!words.length) return [];
+    return sortList(saved.filter(s => !s.pending && (t => words.every(w => t.includes(w)))(storySearchText(s))));
+}
+function searchResultsHtml() {
+    if (!libQuery.trim()) return '';
+    const list = searchList(libQuery);
+    return list.length ? `<p class="hint" style="margin:8px 0">${list.length} stor${list.length === 1 ? 'y' : 'ies'} found</p>${rowsHtml(list, 'search')}`
+        : `<div class="empty" style="margin:10px 0"><span class="e">🔍</span>No stories found for "${esc(libQuery.trim())}".</div>`;
+}
+function libSearch(v) { libQuery = String(v).slice(0, 60); const r = document.getElementById('lib-res'); if (r) r.innerHTML = searchResultsHtml(); fillPics && fillPics(); }
 function savedHtml() {
     folderSetup();
     const ls = listeners(), ts = tonightStories();
@@ -4138,6 +4166,9 @@ function savedHtml() {
     window.list2ids = () => (libFolder === 'recent' ? [] : inFolder(libFolder).map(s => s.id));
     const tile = (id, icon, name, n) => `<button class="folder" onclick="libFolder='${id}';render();window.scrollTo(0,0)"><span class="e">${icon}</span><span><b>${esc(name)}</b><span>${n} stor${n === 1 ? 'y' : 'ies'}</span></span></button>`;
     return `<div class="top"><h1>Stories</h1></div>${tonightHtml}
+      ${saved.some(s => !s.pending) ? `<div class="libsearch"><input class="inp" id="lib-q" type="search" autocomplete="off" placeholder="🔍 Search: a name, a place, any word" value="${esc(libQuery)}" oninput="libSearch(this.value)">
+        ${libQuery ? `<button class="small" onclick="libQuery='';render()">Clear</button>` : ''}</div>
+      <div id="lib-res">${searchResultsHtml()}</div>` : ''}
       <div class="folders">${tile('recent', '🕘', 'Recently heard', inFolder('recent').length)}${tile('fav', '❤️', 'Favourites', inFolder('fav').length)}${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
         <button class="folder add" onclick="folderNew()"><span class="e">➕</span><span><b>New folder</b></span></button></div>
       <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1;margin:0" onclick="exportAsk()">📤 Export</button><button class="btn" style="flex:1;margin:0" onclick="importAsk()">📥 Import</button></div>
@@ -4595,7 +4626,7 @@ async function sendStoryApp(id) {
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
     const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
-    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in StoryTime: My Stories, then "Open a story someone sent".`);
+    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in StoryTime: Stories, then "Open a story someone sent".`);
 }
 function openSent() { requirePin(() => { pinOk = true; editKid = null; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('sent-card'); if (c) c.scrollIntoView({ block: 'start' }); const f = document.getElementById('openfile'); if (f) f.click(); }, 50); }, 'Type your PIN to open a story someone sent.'); }
 async function importStory(input) {
@@ -4844,6 +4875,8 @@ const tabBtn = n => [...document.querySelectorAll('.tabs button')][n] || null;
 const goTab = (scr, then) => () => { sheetClose(); if (scr === 'grown') { pinOk = true; pinThen = null; } if (scr === 'saved') libFolder = null; screen = scr; render(); if (then) then(); };
 let tourHadStory = null;
 function needStory() { if (!cur) { tourHadStory = false; choice.length = choice.length || 'short'; cur = buildStory(choice); remember(cur); } }
+/** The choices under a heading on Make (past any little group headings, like "Close to home"). */
+function labGrid(text) { const hd = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === text); let e = hd && hd.nextElementSibling; while (e && !(e.classList.contains('grid'))) e = e.nextElementSibling; return e || hd; }
 const TOURS_LIST = [
   { id: 'start', emoji: '🧭', title: 'Getting started', sub: 'The four tabs, and who is listening', steps: [
     { say: 'Welcome to StoryTime. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
@@ -4857,34 +4890,35 @@ const TOURS_LIST = [
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; moreOpen = false; render(); }), target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'This is what you see when you tap Make. First, who is the story about? The children who are listening are already chosen. Tap others to add them, up to four. They can be children, friends or characters.' },
-    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'Where?'); return h && h.nextElementSibling; }, say: 'Then, where does the story happen? From the forest, to space, to Pudding Land.' },
-    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'The adventure'); return h && h.nextElementSibling; }, say: 'Then, the adventure: what happens in the story.' },
+    { target: () => labGrid('Where?'), say: 'Then, where does the story happen? The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is different every time. In December, a row for Christmas and other special days appears just below.' },
+    { target: () => labGrid('The adventure'), say: 'Then, the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
     { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'How long?'); return h && h.nextElementSibling; }, say: 'And how long the story should be.' },
-    { target: () => $q('button.more'), say: 'More choices has the rest: the friend, how they get there, a naughty one, a theme, special powers, and the ending. Anything you leave alone is picked for you.' },
+    { target: () => $q('button.more'), say: 'More choices has the rest: the friend, how they get there, a special day like Christmas or a birthday, a magic object, a naughty one, special powers, a theme, and the ending. Then the way of telling: funny, cosy, a bit spooky, or in rhyme. A join-in line, for everyone to say together. And questions for the listener. Anything you leave alone is picked for you.' },
     { target: () => $q('button.go'), say: 'When you are ready, tap Tell me a story. The new story opens in the Story tab.' },
     { target: () => $q('button.alt'), say: 'Or tap Surprise me, and everything is picked for you.' },
-    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => /Classic Tale/.test(x.textContent)); return h; }, say: 'Further down are the Classic Tales: old favourites, gently retold for bedtime.' },
+    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => /Classic Tale/.test(x.textContent)); return h; }, say: 'Further down are the Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
     { setup: goTab('saved'), target: () => tabBtn(0), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
-    { target: () => $q('#readbtn'), say: 'Tap Read to me, and the phone reads the story aloud.' },
+    { target: () => $q('#readbtn'), say: 'Tap Read to me, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
     { target: () => $q('#bar'), say: 'While it is reading, these buttons change into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
     { target: () => $q('.micbig') || $q('#bar .mic'), say: 'To read the story yourself, tap Record your own voice. You read one part at a time, and then the children hear you, instead of the phone.' },
     { target: () => $q('#bar .mic'), say: 'The pink Record button at the bottom does the same thing.' },
     { target: () => [...document.querySelectorAll('#bar button')].pop(), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a StoryTime story, just the sound, or just the words.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
-  { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using ChatGPT, and adding pictures', steps: [
-    { setup: () => { needStory(); goTab('story')(); }, target: () => [...document.querySelectorAll('#bar button')][0], say: 'Tap Improve to make a story better with an AI, such as ChatGPT, and to add pictures.' },
+  { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
+    { setup: () => { needStory(); goTab('story')(); }, target: () => [...document.querySelectorAll('#bar button')][0], say: 'Tap Improve to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one: your story is here. Tap Copy the story for the AI.' },
-    { target: () => $q('a.btn.wide'), say: 'Step two: open ChatGPT, paste into the message box, and send it. ChatGPT improves the story, and can draw a picture. Then copy its reply.' },
+    { target: () => $q('a.btn.wide'), say: 'Step two: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step three: come back here and tap Paste the reply here. A green line tells you it looks good.' },
-    { target: () => $q('.impframe'), say: 'Step four: add the picture. Paste it, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
+    { target: () => $q('.impframe'), say: 'Step four: add a picture. ChatGPT is best for pictures. Copy the picture request, paste it into ChatGPT, and then paste the picture here, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
     { target: () => $q('#imp-save'), say: 'Step five: save. If the story has your recording, you are told which parts need recording again.' },
     { setup: () => { imp = null; screen = 'story'; render(); }, say: 'That is the end of this tour.' }] },
   { id: 'keep', emoji: '📚', title: 'Stories, folders and backups', sub: 'Folders, stars, changing choices, keeping them safe', steps: [
     { setup: goTab('story'), target: () => tabBtn(2), say: 'Next, we will go into Stories. To get there yourself, you tap Stories at the bottom.' },
     { setup: goTab('saved'), target: () => $q('.folders'), say: 'This is what you see when you tap Stories. Recently heard has the last five stories you have not saved. Your saved stories live in folders.' },
+    { target: () => $q('#lib-q'), say: 'To find a story, type in the search box: a name, a place, an adventure, or any word from the story or your notes. Christmas, Japan or Spike, for example.' },
     { target: () => [...document.querySelectorAll('.folder')][1], say: 'Favourites collects every story you have given a heart.' },
     { target: () => $q('.folder.add'), say: 'Make as many folders as you like, with New folder.' },
     { target: () => $q('button[onclick="exportAsk()"]') && $q('button[onclick="exportAsk()"]').parentElement, say: 'Export saves some stories into a file, to keep, or to move onto another phone. Import adds stories from a file.' },
