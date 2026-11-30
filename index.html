@@ -257,6 +257,8 @@ p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spa
 .tchip.on{border-color:var(--gold);background:rgba(255,210,122,.16);color:var(--gold);font-weight:700}
 .tchip.def{border-color:rgba(255,210,122,.35);border-style:dashed}
 .hint2{color:var(--soft);font-size:13px}
+.story p.ask{white-space:pre-line;background:rgba(159,194,255,.10);border:1px solid rgba(159,194,255,.25);padding:12px 16px;line-height:1.7}
+.story p.ask.now{background:rgba(255,210,122,.16)}
 </style>
 </head>
 <body>
@@ -1925,6 +1927,15 @@ KIT_LITTLE.asks = {
     next: [`🤔 What do you think will happen next?`, `🤔 What would you do, if you were there?`],
     end: [`🤔 What was your favourite part of the story?`, `🤔 If you could go {inPlace}, what would you do first?`]
 };
+// V0.49: questions come with a few possible answers, read out before the pause. 'cast' means: the real helper, mixed with others from the story.
+KIT_LITTLE.asks = {
+    start: [{ q: `🤔 Who do you think could help?`, opts: 'cast' },
+            { q: `🤔 How do you think {Name} {feel}?`, opts: [`Excited?`, `A little bit worried?`, `Brave?`, `Curious?`] }],
+    next: [{ q: `🤔 What do you think will happen next?`, opts: [`Someone kind will come and help?`, `{friend} will save the day?`, `Something magic will happen?`, `They will all work it out together?`] },
+           { q: `🤔 What would you do, if you were there?`, opts: [`Look for clues?`, `Ask a friend for help?`, `Take a deep breath and try again?`, `Think of a clever plan?`] }],
+    end: [{ q: `🤔 What was your favourite part of the story?`, opts: 'parts' },
+          { q: `🤔 If you were {inPlace}, what would you do first?`, opts: [`Explore everywhere?`, `Make a new friend?`, `Have a picnic?`, `Play a game?`] }]
+};
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -2001,7 +2012,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.48';
+const APP_VERSION = '0.49';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2359,7 +2370,7 @@ function buildStory(o) {
         papaWith: papa ? kit.papaIntro : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', tripOver: G ? G.trip : '', gateBack: G ? G.back : '',
         changeWhen: G && G.when || 'as they went', changeMany: '', changeOne: '', changeLook: '', changePapa: '',
-        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine
+        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, feel: group ? 'feel' : 'feels'
     };
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
     let animal = null;
@@ -2388,6 +2399,23 @@ function buildStory(o) {
         return s.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const parts = [], segs = [];
     const put = (text, id) => { parts.push(fill(text)); segs.push(id); };
+    /** A question for the listener, with three possible answers (from the story, where it can), then "something else". */
+    const ask = (key) => {
+        const list = kit.asks[key].filter(a => !(key === 'start' && a.opts === 'cast' && ['poorly', 'oops', 'race'].includes(probK)));   // there, the helper isn't the one who helps
+        const p = pick(list.map(a => a.q), 'ask.' + key), A = list[p.id.split('#')[1] | 0];
+        let opts, other = 'Or something else?';
+        if (A.opts === 'cast') {   // the real helper, and two others from the story
+            const others = [F.name, papa ? tok.papa : '', keeper && !keeperIn ? keeper.name : '', N ? tok.naughty : ''].filter(x => x && x !== P.helperShort);
+            opts = [P.helperShort].concat(others.sort(() => Math.random() - .5), ['A friendly bird', 'A wise old tortoise'].filter(x => x !== P.helperShort)).slice(0, 3).map(x => x + '?'); other = 'Or someone else?';
+        } else if (A.opts === 'parts') {   // the best bits of this story
+            const kitP = [T && T.gate ? 'Going through the Secret Way?' : '', papa ? 'When Papa tripped over?' : '', animal ? `When ${F.name} began to talk?` : '',
+                tok.changeMany ? `Turning into ${tok.changeMany}?` : '', E.scene ? `The ${endK === 'gifts' ? 'presents' : E.label.replace(/^A /, '').toLowerCase()} at the end?` : '', OB ? `The ${OB.label.toLowerCase()}?` : '',
+                `Meeting ${P.helperShort}?`, N ? `Meeting ${tok.naughty}?` : '', `The ${Q.label.toLowerCase().replace(/^the /, '')}?`, `When ${F.name} helped?`].filter(Boolean);
+            opts = kitP.sort(() => Math.random() - .5).slice(0, 3);
+        } else opts = A.opts.slice().sort(() => Math.random() - .5).slice(0, 3);
+        opts = opts.sort(() => Math.random() - .5).concat(other);
+        put(A.q + '\n' + opts.map(o => '• ' + o).join('\n'), p.id);
+    };
     const add = (list, key) => { const p = pick(list, key); put(p.text, p.id); return p; };
     const forWho = (text, who) => who == null ? text : aboutOne(text, ppl[who]);
     const n = LENGTHS[len].n;
@@ -2450,7 +2478,7 @@ function buildStory(o) {
     add(Q.start, 'start.' + probK);
     if (friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
-    if (asks && !tiny) add(kit.asks.start, 'ask.start');   // a question for the listener, with a pause
+    if (asks && !tiny) ask('start');   // a question for the listener, with a pause
     const nSearch = n >= 2 ? Q.search.length : 1;
     put(Q.search[0], 'search.' + probK + '#0');
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
@@ -2478,7 +2506,7 @@ function buildStory(o) {
     if (friendTr && !tiny && BE[friendTr.best]) add(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best);   // the friend's moment to shine
     if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) add(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best);
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
-    if (asks && n >= 2) add(kit.asks.next, 'ask.next');
+    if (asks && n >= 2) ask('next');
     add(Q.helper, 'helper.' + probK);
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
@@ -2514,7 +2542,7 @@ function buildStory(o) {
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
     else if (tellK === 'cosy') add(kit.sleepy, 'sleepy');   // cosy: a little extra sleepiness
-    if (asks) add(kit.asks.end, 'ask.end');
+    if (asks) ask('end');
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
     else { add(kit.goodnight, 'gnight'); if (endK === 'happily') put(kit.happilyLine, 'happily'); }
@@ -3296,7 +3324,7 @@ function storyHtml() {
     if (cur.reviewing) return `<div class="top"><button class="back" onclick="cur=null;pinOk=true;go('grown')" aria-label="Back">←</button><h1 style="font-size:18px;color:var(--soft)">Check before the children hear it</h1></div>
       <div class="review">📩 Sent${cur.forName ? ' for ' + esc(cur.forName) : ''}${v ? ', read by <b>' + esc(v.by) + '</b>' : ''}. Only approve stories from people you know. Play it all the way through: the children will hear exactly this.</div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
-        ${cur.paras.map((p, i) => `<p id="p${i}">${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
+        ${cur.paras.map((p, i) => `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''}>${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
       <div class="bar" id="bar">${playing() ? playerBar() : `<div class="in">
         <button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
         <button onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.5'}"><span class="e">✅</span>Approve</button>
@@ -3309,7 +3337,7 @@ function storyHtml() {
         ${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? '' : `<button class="micbig" onclick="startRecord()"><span class="e">🎙️</span><span><b>${cur.voice ? 'Finish recording your voice' : 'Record your own voice'}</b><span>${cur.voice ? 'Some parts still need your voice' : 'Read this story aloud, a part at a time, so the children hear you'}</span></span></button>`}
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
-            return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}" onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
+            return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
         <div class="end">✨ The End ✨</div>
 </div>
       <div class="bar" id="bar">${playing() ? playerBar() : idleBar(isSaved)}</div>`;
@@ -3715,7 +3743,7 @@ function pickVoice() {
 }
 function speak(text, g, done, startK) {
     if (!('speechSynthesis' in window)) { done(); return; }
-    text = String(text).replace(/^🤔\s*/, '');   // a question: the emoji isn't read out
+    text = String(text).replace(/^🤔\s*/, '').replace(/^•\s*/gm, '');   // a question: the emoji isn't read out
     const sentences = text.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [text]; let k = Math.min(startK || 0, sentences.length);
     const next = () => {
         if (g !== readGen) return;
@@ -3754,7 +3782,7 @@ function readFrom(i, resumeK) {
         const el = document.getElementById('p' + n);
         const pic = document.getElementById('pp' + n);   // a picture comes up as the story reaches it
         if (el) { el.classList.add('now'); (pic || el).scrollIntoView({ behavior: 'smooth', block: pic ? 'start' : 'center' }); }
-        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), /^🤔/.test(cur.paras[n]) ? 6000 : 700), k);   // after a question, time for an answer
+        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), /^🤔/.test(cur.paras[n]) ? 8000 : 700), k);   // after a question, time for an answer
     };
     try { speechSynthesis.cancel(); } catch (e) {}
     updateBar();
