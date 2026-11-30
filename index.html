@@ -2310,6 +2310,29 @@ KIT_LITTLE.naughtyHelps = [`And now {naughty} turned out to be a big help. "I kn
                            `{naughty} wanted to make up for the trouble, so {nhe} went looking too, and came back with good news: {nhe} had found {step}.`];
 (() => { const a = KIT_LITTLE.powers.animals.use, b = `"The bird says it's just over there," {Name} told everyone. And it was.`;
     if (!a[1].includes(b)) throw new Error('V0.58 animals text'); a[1] = a[1].replace(b, `"The bird knows where to find {step}," {Name} told everyone. "Follow me!"`); })();
+// V0.59: lessons from the fifth story, improved by both Claude and ChatGPT.
+(() => {
+    const set = (o, i, a, b) => { if (!o[i].includes(a)) throw new Error('V0.59 text not found: ' + a); o[i] = o[i].replace(a, b); };
+    // A second next step for each adventure, so two moments don't find exactly the same thing
+    const more = { teddy: 'one of the tiny buttons from Mr Buttons\'s waistcoat', duckling: 'a little yellow feather from the duckling', lullaby: 'another lost note, humming softly',
+        treasure: 'a little arrow scratched on a stone', crown: 'a tiny golden thread from the crown\'s cushion', door: 'a little sign that said "This way"', bean: 'a sturdy bit of beanstalk',
+        wishes: 'a trail of silvery stardust', rainbow: 'a shimmer of rainbow colours, showing the way', elves: 'a tiny thread of golden cotton', storm: 'a quieter, calmer way through',
+        birthday: 'some pretty flowers for the party table', star: 'a short cut up to {high}', poorly: 'the biggest, brightest sunshine flowers', trick: 'the perfect trick for a toad who loves to show off',
+        tries: 'something to help them reach higher', race: 'the next flag on the course', den: 'a big, soft blanket for the roof', oops: 'the little blue feather from the hat',
+        alien: 'a big, strong leaf to patch the dent', egg: 'a soft, mossy nest' };
+    Object.entries(more).forEach(([k, s]) => { const Q = KIT_LITTLE.problems[k]; if (Q && Q.step) Q.steps = [Q.step, s]; });
+    // The river: Papa trips in the boat (not on a stepping stone), and Kingsley is the only kingfisher
+    KIT_LITTLE.gates.river.trip = 'a coil of rope in the bottom of the boat';
+    set(KIT_LITTLE.places.river.there, 0, 'Dragonflies zipped over the water, a kingfisher flashed past like a blue jewel, and ducks paddled by in a row.', 'Dragonflies zipped over the water, fish jumped for the evening flies, and ducks paddled by in a row.');
+    // The wishing stone's second glow helps with something
+    set(KIT_LITTLE.objects.stone.use, 1, `And it did: everything suddenly felt a little bit easier, and a lot more fun.`, `And it did: the closer they got to {step}, the brighter it glowed.`);
+    // Forgiveness, without a pebble nobody had mentioned; kindness, without a hedgehog that might be the friend
+    KIT_LITTLE.themes.forgiveness.acts[0] = `{friend} accidentally bumped into {Name}, and down they all went, plop, in a heap. "Oh no, I'm so sorry," said {friend}. For a moment, {Name} felt cross. Then {he} gave {friend} a hug. "That's all right," {he} said. "Accidents happen. I forgive you." And they all got up again, laughing.`;
+    set(KIT_LITTLE.themes.kindness.acts, 0, 'they came across a little hedgehog, sitting all alone', 'they came across a little rabbit, sitting all alone');
+    set(KIT_LITTLE.themes.kindness.acts, 0, `the hedgehog's family`, `the rabbit's family`);
+    // Growing through it: said before they leave for home (while a friend who learned to talk still can)
+    Object.values(KIT_LITTLE.worries).forEach(w => { w.overcome = w.overcome.map(t => t.replace(/^On the way home, /, 'Before they set off for home, ').replace(/ on the way home\b/, ', as they got ready to go home')); });
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -2494,7 +2517,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.58';
+const APP_VERSION = '0.59';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2828,6 +2851,8 @@ function buildStory(o) {
     else if (o.worry && kit.worries[o.worry]) worryPlan = { key: o.worry, who: null };
     else if (ppl.length) { const w = ppl.map((x, i) => ({ x, i })).filter(({ x }) => kit.worries[x.worry]); if (w.length) { const c = rnd(w); worryPlan = { key: c.x.worry, who: group ? c.i : null }; } }
     else worryPlan = { key: rnd(Object.keys(kit.worries)), who: null };
+    // A worry for them all: one of them shows it during the story, and the same one grows through it at the end
+    if (worryPlan) worryPlan.wWho = worryPlan.who == null && members.length > 1 ? rnd(members) : worryPlan.who;
 
     // Who disagrees: two of the heroes, or the hero and the friend
     const pair = group ? names.slice().sort(() => Math.random() - .5).slice(0, 2) : [names[0], F.name].sort(() => Math.random() - .5);
@@ -2857,7 +2882,7 @@ function buildStory(o) {
         papaWith: papa ? kit.papaIntro : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', tripOver: G ? G.trip : '', gateBack: G ? G.back : '',
         changeWhen: G && G.when || 'as they went', changeMany: '', changeOne: '', changeLook: '', changePapa: '',
-        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', feel: group ? 'feel' : 'feels'
+        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', stepNo: 0, feel: group ? 'feel' : 'feels'
     };
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
     let animal = null;
@@ -2877,6 +2902,7 @@ function buildStory(o) {
     }
     let helperNamed = false;
     const once = t => t.replace(/\{(\w+)\}/g, (m, k, off, str) => {
+        if (k === 'step' && Q.steps) return Q.steps[tok.stepNo++ % Q.steps.length];   // two moments, two different finds
         if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true;
             return v.includes(', ') && /^ \w/.test(str.slice(off + m.length, off + m.length + 2)) ? v + ',' : v; }
         if (k === 'Speaker') return names[speaker++ % names.length];
@@ -2906,7 +2932,7 @@ function buildStory(o) {
         put(A.q + '\n' + opts.map(o => '• ' + o).join('\n'), p.id);
     };
     const add = (list, key) => { const p = pick(list, key); put(p.text, p.id); return p; };
-    const forWho = (text, who) => who == null ? text : aboutOne(text, ppl[who]);
+    const forWho = (text, who) => who == null ? text : aboutOne(text, typeof who === 'object' ? who : ppl[who]);   // who: everyone, a child by number, or one of the cast
     const n = LENGTHS[len].n;
     /** Switch who {Name}, {he} and so on mean: the whole cast, or just some of them. */
     const setCast = list => {
@@ -2999,14 +3025,14 @@ function buildStory(o) {
     // then the naughty one, a falling-out and the wobble, between the moments
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) add(C.start, 'cstart.' + conflictK);
-    if (worryPlan && n >= 2 && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.who), 'wwob.' + worryPlan.key);
+    if (worryPlan && n >= 2 && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.wWho), 'wwob.' + worryPlan.key);
     for (let i = 1; i < nSearch; i++) { put(Q.search[i], 'search.' + probK + '#' + i); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (N && !tiny && kit.naughtyHelps) { const nh = pick(kit.naughtyHelps, 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
-    if (worryPlan && !tiny && worryPlan.key === 'shy') put(forWho(pick(kit.worries.shy.wobble, 'wwob.shy').text, worryPlan.who), 'wwob.shy');   // shyness, just as someone new arrives
+    if (worryPlan && !tiny && worryPlan.key === 'shy') put(forWho(pick(kit.worries.shy.wobble, 'wwob.shy').text, worryPlan.wWho), 'wwob.shy');   // shyness, just as someone new arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     add(Q.helper, 'helper.' + probK);
@@ -3031,6 +3057,7 @@ function buildStory(o) {
             setCast(members.filter(m => !leave.includes(m)));
         }
     }
+    if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.wWho), 'wover.' + worryPlan.key);   // before setting off home
     const homeAfter = !sh.fiction && chs.length && ppl.length ? members.filter(m => m.char && /garden/i.test(m.home || '')) : [];
     if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
     else if (T) { put(T.home, 'thome.' + transK); if (tok.changeBack) glue(tok.changeBack, 'gback'); }   // home the way they came, and the magic fades on the way
@@ -3041,7 +3068,6 @@ function buildStory(o) {
     }
     if (SE) add(SE.end, 'send.' + seasonK);
     if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
-    if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.who), 'wover.' + worryPlan.key);
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
     else if (tellK === 'cosy') add(kit.sleepy, 'sleepy');   // cosy: a little extra sleepiness
