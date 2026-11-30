@@ -260,6 +260,19 @@ p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spa
 .story p.ask{white-space:pre-line;background:rgba(159,194,255,.10);border:1px solid rgba(159,194,255,.25);padding:12px 16px;line-height:1.7}
 .story p.ask.now{background:rgba(255,210,122,.16)}
 .libsearch{display:flex;gap:8px;align-items:center;margin:4px 0 6px}.libsearch .inp{flex:1;margin:0}.libsearch .small{margin:0}
+.sacts{display:flex;gap:6px;align-items:center}.sacts button{height:42px;min-width:42px;padding:0 12px;border-radius:21px;background:var(--card);font-weight:800;font-size:15px}
+.sacts .dots{font-size:22px;line-height:1;padding:0;width:42px}
+.sacts button{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;white-space:nowrap;gap:4px;flex:0 0 auto}
+.top:has(.sacts) h1{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.schips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 16px}.schips button{padding:9px 15px;border-radius:20px;background:var(--card);font-size:15px;font-weight:700}
+.schips .rec{background:#a83f62;color:#fff}
+.bar .in.mini{align-items:center;gap:10px;background:#1d2758;border-radius:24px;padding:8px 8px 8px 18px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.bar .mini .mt{flex:1;min-width:0;display:flex;flex-direction:column}.bar .mini .mt b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .mini .mt span{font-size:14px;color:var(--soft)}
+.bar .mini button{flex:0 0 auto;width:56px;height:56px;padding:0;border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center}
+.bar .mini button.read{flex:0 0 auto;width:62px;height:62px;font-size:28px}
+.bar .mini.player{justify-content:space-around;padding:8px 14px}
+.bar .mini button.pill{width:auto;flex:1;height:52px;border-radius:26px;font-size:16px;padding:0 12px}
+body.withtabs.onstory #app{padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
 </style>
 </head>
 <body>
@@ -2530,7 +2543,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.64';
+const APP_VERSION = '0.65';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3886,47 +3899,46 @@ function storyHtml() {
       <div class="review">📩 Sent${cur.forName ? ' for ' + esc(cur.forName) : ''}${v ? ', read by <b>' + esc(v.by) + '</b>' : ''}. Only approve stories from people you know. Play it all the way through: the children will hear exactly this.</div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}</div>
         ${cur.paras.map((p, i) => `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''}>${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
-      <div class="bar" id="bar">${playing() ? playerBar() : `<div class="in">
-        <button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
-        <button onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.5'}"><span class="e">✅</span>Approve</button>
-        <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button>
-      </div>`}</div>`;
-    return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? 'Classic Tale · 🕘 not saved' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved yet'}</h1>
-        <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
+      <div class="bar" id="bar">${playing() ? playerBar() : reviewBar()}</div>`;
+    return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? '📖 Classic Tale' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved'}</h1>
+        <div class="sacts"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button>
+          ${isSaved ? `<button class="savebtn" onclick="sendStory('${cur.id}')">📤 Send</button>` : `<button class="savebtn" onclick="toggleSave()">🤍 Save</button>`}
+          <button class="dots" onclick="storyTools()" aria-label="More: copy, picture request and other things">⋯</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
         ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
-        ${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? '' : `<button class="micbig" onclick="startRecord()"><span class="e">🎙️</span><span><b>${cur.voice ? 'Finish recording your voice' : 'Record your own voice'}</b><span>${cur.voice ? 'Some parts still need your voice' : 'Read this story aloud, a part at a time, so the children hear you'}</span></span></button>`}
+        <div class="schips">${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? `<button class="rec" onclick="startRecord()">🎙️ Record again</button>` : `<button class="rec" onclick="startRecord()">🎙️ ${cur.voice ? 'Finish recording' : 'Record your voice'}</button>`}<button class="imp" onclick="openImprove()">✨ Improve</button></div>
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
             return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
         <div class="end">✨ The End ✨</div>
 </div>
-      <div class="bar" id="bar">${playing() ? playerBar() : idleBar(isSaved)}</div>`;
+      <div class="bar" id="bar">${playing() ? playerBar() : idleBar()}</div>`;
 }
-function idleBar(isSaved) {
-    return `<div class="in">
-        <button onclick="openImprove()"><span class="e">✨</span>Improve</button>
-        <button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
-        <button class="mic" onclick="startRecord()"><span class="e">🎙️</span>Record</button>
-        ${isSaved ? `<button onclick="sendStory('${cur.id}')"><span class="e">📤</span>Send</button>` : `<button onclick="toggleSave()"><span class="e">🤍</span>Save</button>`}
-      </div>`;
+/** The player strip at the bottom of a story: what you'll hear, and one big round play button. */
+function idleBar() {
+    const m = storyMins(cur.paras);
+    return `<div class="in mini"><div class="mt"><b>${cur.voice ? 'Read by ' + esc(cur.voice.by) : 'Read to me'}</b><span>About ${m} minute${m > 1 ? 's' : ''}</span></div>
+        <button class="read" id="readbtn" onclick="readFrom(0)" aria-label="${cur.voice ? 'Play ' + esc(cur.voice.by) + "'s reading" : 'Read to me'}">▶</button></div>`;
 }
 /** While reading (or paused): standard player buttons. */
 const playing = () => reading || paused;
 function playerBar() {
     const rv = cur && cur.reviewing;
-    return `<div class="in player">
-        ${rv ? '' : `<button onclick="skipPara(-1)" aria-label="Back a part"><span class="e">⏮</span>Back</button>`}
-        <button class="read" onclick="${paused ? 'resumeReading()' : 'pauseReading()'}">${paused ? '<span class="e">▶️</span>Play' : '<span class="e">⏸</span>Pause'}</button>
-        <button onclick="stopAll()" aria-label="Stop"><span class="e">⏹</span>Stop</button>
-        ${rv ? '' : `<button onclick="skipPara(1)" aria-label="Next part"><span class="e">⏭</span>Next</button>`}
+    return `<div class="in mini player">
+        ${rv ? '' : `<button onclick="skipPara(-1)" aria-label="Back a part">⏮</button>`}
+        <button class="read" onclick="${paused ? 'resumeReading()' : 'pauseReading()'}" aria-label="${paused ? 'Play' : 'Pause'}">${paused ? '▶' : '⏸'}</button>
+        <button onclick="stopAll()" aria-label="Stop">⏹</button>
+        ${rv ? '' : `<button onclick="skipPara(1)" aria-label="Next part">⏭</button>`}
       </div>`;
 }
 function updateBar() {
     const b = document.getElementById('bar'); if (!b || screen !== 'story' || !cur) return;
-    b.innerHTML = playing() ? playerBar() : cur.reviewing ? `<div class="in"><button class="read" id="readbtn" onclick="readFrom(0)">${readBtnInner()}</button>
-        <button onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.5'}"><span class="e">✅</span>Approve</button>
-        <button onclick="rejectStory()"><span class="e">🗑️</span>Delete</button></div>` : idleBar(saved.some(s => s.id === cur.id));
+    b.innerHTML = playing() ? playerBar() : cur.reviewing ? reviewBar() : idleBar();
+}
+function reviewBar() {
+    return `<div class="in mini"><button class="read" id="readbtn" onclick="readFrom(0)" aria-label="Play it">▶</button>
+        <button class="pill" onclick="approveAsk()" style="${cur.heardToEnd ? 'background:#2f7d5b' : 'opacity:.55'}">✅ Approve</button>
+        <button class="pill" onclick="rejectStory()">🗑️ Delete</button></div>`;
 }
 function readBtnInner() { return (cur && cur.voice ? `<span class="e">▶️</span>${esc(cur.voice.by)}` : '<span class="e">🔊</span>Read to me'); }
 function leaveStory() { go(cur && (cur.fromSaved || cur.fromLib) ? 'saved' : cur && cur.kind === 'classic' ? 'classics' : 'build'); }
@@ -4901,14 +4913,14 @@ const TOURS_LIST = [
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
     { setup: goTab('saved'), target: () => tabBtn(0), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
-    { target: () => $q('#readbtn'), say: 'Tap Read to me, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
-    { target: () => $q('#bar'), say: 'While it is reading, these buttons change into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
-    { target: () => $q('.micbig') || $q('#bar .mic'), say: 'To read the story yourself, tap Record your own voice. You read one part at a time, and then the children hear you, instead of the phone.' },
-    { target: () => $q('#bar .mic'), say: 'The pink Record button at the bottom does the same thing.' },
-    { target: () => [...document.querySelectorAll('#bar button')].pop(), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a Story Fairy story, just the sound, or just the words.' },
+    { target: () => $q('#readbtn'), say: 'Tap the round play button, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
+    { target: () => $q('#bar'), say: 'While it is reading, the strip changes into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
+    { target: () => $q('.schips .rec'), say: 'To read the story yourself, tap Record your voice, just under the title. You read one part at a time, and then the children hear you, instead of the phone.' },
+    { target: () => $q('.sacts .dots'), say: 'The three dots at the top have everything else: copying the story, the picture request, and more.' },
+    { target: () => $q('.sacts .savebtn'), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a Story Fairy story, just the sound, or just the words.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
-    { setup: () => { needStory(); goTab('story')(); }, target: () => [...document.querySelectorAll('#bar button')][0], say: 'Tap Improve to make a story better with an AI, and to add pictures.' },
+    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.schips .imp'), say: 'Tap Improve, just under the title, to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one: your story is here. Tap Copy the story for the AI.' },
     { target: () => $q('a.btn.wide'), say: 'Step two: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step three: come back here and tap Paste the reply here. A green line tells you it looks good.' },
