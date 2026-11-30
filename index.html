@@ -1880,16 +1880,51 @@ KIT_LITTLE.objects = {
 // V0.46: a proper introduction for each storybook friend, after "their best friend, ..." (not for your own pets: the app can't know what they look like)
 Object.entries({
     unicorn: `{friend} had a silver horn that glowed softly in the dark, and wherever {fhe} trotted, tiny rainbows sprang up behind {fhim}.`,
-    puppy: `{friend} was a waggy little golden dog, with floppy ears, a cold, wet nose, and a tail that never, ever stopped wagging.`,
+    puppy: `{friend} had golden fur, floppy ears, a cold, wet nose, and a tail that never, ever stopped wagging.`,
     kitten: `{friend} had soft grey fur, a little pink nose, and a purr like a tiny engine.`,
     teddy: `{friend} had a patched-up ear and a red bow tie. {FHe} had been hugged so much that {fhis} fur had gone all soft and fluffy, and {fhe} gave the very best cuddles in the whole world.`,
-    owl: `{friend} was a fluffy little owl, with big round eyes that could see in the dark, and soft feathers the colour of toffee.`,
+    owl: `{friend} had big round eyes that could see in the dark, and soft feathers the colour of toffee.`,
     fairy: `{friend} was a tiny pixie, no taller than a teacup, with wings that buzzed like a bumblebee's.`,
     pony: `{friend} had a white star on {fhis} nose, a long swishy tail, and hooves that went clip-clop, clip-clop, wherever {fhe} went.`,
     hedgehog: `{friend} had a pointy nose that was always sniffing, and tiny black eyes that twinkled like currants.`
 }).forEach(([k, t]) => { if (KIT_LITTLE.friends[k]) KIT_LITTLE.friends[k].about = t; });
 Object.assign(KIT_LITTLE.looks, { teddy: 'a big, soft brown teddy bear with a patched-up ear and a red bow tie', puppy: 'a waggy little golden dog with floppy ears',
     unicorn: 'a little white unicorn with a rainbow mane and a silver horn', pony: 'a little brown pony with a long, silky mane and a white star on its nose' });
+
+// =====================================================================
+// V0.48: step 6. The way of telling, and questions for the listener.
+// A telling adds a few moments: early (after arriving), mid (during the adventure), late (just before the ending).
+// =====================================================================
+KIT_LITTLE.tellings = {
+    funny: { label: 'Funny and silly', emoji: '🤪',
+        early: [`Then, for no reason at all, {friend} did an enormous hiccup. HIC! And another one. HIC! Everyone giggled so much that they had to sit down.`,
+                `A very important-looking snail slid past, wearing a tiny top hat. "Good evening," it said, and lifted the hat politely. Everyone laughed so much that they got the giggles for a whole minute.`],
+        mid: [`Just then, somebody's tummy gave an enormous rumble: GRUMBLE-RUMBLE-RUMBLE! "Was that thunder?" asked {friend}, looking up at the sky. "No," said {Name}, giggling. "That was a tummy!"`,
+              `{friend} tried to whistle a happy tune, but all that came out was a very silly raspberry: PFFFT! Everyone laughed until their sides ached.`],
+        papa: [`Then Papa sneezed. It was such an enormous sneeze, A-A-A-TISHOO!, that his hat flew right off his head and landed on {friend}'s ears. "It suits you," said Papa, and everyone fell about laughing.`],
+        late: [`To celebrate, everyone did the silliest dance they could think of: wiggling, wobbling, and flapping their arms like chickens. {friend} danced the silliest of all.`,
+               `{Name} told the silliest joke in the world: "What do you call a sheep with no legs? A cloud!" And everyone laughed so much that {friend} fell over with a bump.`] },
+    cosy: { label: 'Cosy and calm', emoji: '🧸',
+        early: [`Everything {inPlace} felt soft and slow and peaceful. The air smelled of warm toast and honey, and somewhere, someone was humming a gentle tune.`,
+                `{friend} snuggled up close, warm and soft, and for a little while, everyone just listened to the quiet.`],
+        mid: [`They stopped for a cup of warm cocoa, with a marshmallow floating on top, and sipped it slowly, slowly, blowing on it first.`,
+              `A soft breeze came, as gentle as a whisper, and everything swayed slowly, like a lullaby.`],
+        late: [`Then everyone wrapped up in soft, fluffy blankets, and sat close together, watching the stars come out, one by one.`,
+               `{helper} brought out a big, soft blanket, and tucked it round everyone's shoulders. "There," {hshe} said softly. "Cosy as can be."`] },
+    spooky: { label: 'A bit spooky', emoji: '👻',
+        early: [`It was getting dark, and the shadows grew long and wiggly. "What's that?" whispered {Name}. A big, dark shape was moving close by... but it was only {friend}'s shadow, doing a little dance. Phew!`,
+                `"Whoooo!" went a strange noise. Everyone held hands. "Whoooo!" But it was only the wind, whistling through a little gap, like someone playing a flute.`],
+        mid: [`Creak... creak... Something was coming closer! Everybody held their breath. And out popped... a tiny mouse in a nightcap, carrying a candle. "Sorry," it squeaked. "Did I make you jump?"`,
+              `Two big, glowing eyes were watching them from the dark. "Who's there?" whispered {Name}, very bravely. "Only me," hooted a friendly owl, blinking. "I just wanted to say hello."`],
+        late: [`"I wasn't scared, not even a tiny bit," said {Name}. "Well, maybe a tiny, tiny bit." And everyone laughed, because being a little bit scared and brave at the same time is the best kind of adventure.`] },
+    rhyme: { label: 'In rhyme (with AI)', emoji: '🎵', ai: true }
+};
+// Questions for the listener. A question starts with 🤔: when the story is read aloud, there's a pause after it, for an answer.
+KIT_LITTLE.asks = {
+    start: [`🤔 What do you think {Name} should do? Have a little think.`, `🤔 Who do you think could help? Have a little think.`],
+    next: [`🤔 What do you think will happen next?`, `🤔 What would you do, if you were there?`],
+    end: [`🤔 What was your favourite part of the story?`, `🤔 If you could go {inPlace}, what would you do first?`]
+};
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -1966,7 +2001,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.47';
+const APP_VERSION = '0.48';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2255,6 +2290,8 @@ function buildStory(o) {
         : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
     // The join-in line: one of the kit's, or the family's own words
     const JN = kit.joins || {}, joinK = o.join && JN[o.join] ? o.join : null;
+    const TL = o.tell && kit.tellings && kit.tellings[o.tell] && !kit.tellings[o.tell].ai ? kit.tellings[o.tell] : null;   // funny, cosy or spooky moments
+    const tellK = o.tell && kit.tellings && kit.tellings[o.tell] ? o.tell : null, asks = !!o.asks && !!kit.asks;
     const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
     let P = kit.places[placeK]; const Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, C = conflictK ? kit.conflicts[conflictK] : null, E = kit.endingsList[endK];
@@ -2407,15 +2444,19 @@ function buildStory(o) {
     }
     else add(P.arrive, 'arrive.' + placeK);
     if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }
+    if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
     if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
     // --- The adventure ---
     add(Q.start, 'start.' + probK);
     if (friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
+    if (asks && !tiny) add(kit.asks.start, 'ask.start');   // a question for the listener, with a pause
     const nSearch = n >= 2 ? Q.search.length : 1;
     put(Q.search[0], 'search.' + probK + '#0');
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
+    if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
+    if (TL && TL.papa && papa && !tiny) add(TL.papa, 'tlpapa.' + tellK);
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) add(C.start, 'cstart.' + conflictK);
     if (worryPlan && n >= 2) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.who), 'wwob.' + worryPlan.key);
@@ -2437,6 +2478,7 @@ function buildStory(o) {
     if (friendTr && !tiny && BE[friendTr.best]) add(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best);   // the friend's moment to shine
     if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) add(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best);
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
+    if (asks && n >= 2) add(kit.asks.next, 'ask.next');
     add(Q.helper, 'helper.' + probK);
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
@@ -2445,6 +2487,7 @@ function buildStory(o) {
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (C && conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK);   // made up before the ending
+    if (TL) add(TL.late, 'tllate.' + tellK);
     // --- The ending ---
     if (P.endWeather) put(P.endWeather, 'weather.' + placeK);   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
@@ -2470,6 +2513,8 @@ function buildStory(o) {
     if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.who), 'wover.' + worryPlan.key);
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
+    else if (tellK === 'cosy') add(kit.sleepy, 'sleepy');   // cosy: a little extra sleepiness
+    if (asks) add(kit.asks.end, 'ask.end');
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
     else { add(kit.goodnight, 'gnight'); if (endK === 'happily') put(kit.happilyLine, 'happily'); }
@@ -2482,7 +2527,7 @@ function buildStory(o) {
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed, season: seasonK, join: joinLine, object: objK },
+             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -2493,7 +2538,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' }, pinOk = false, pinNext = null;
+let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story'];
 function tabsHtml() {
@@ -2738,7 +2783,7 @@ function buildHtml() {
       ${seasonTop() ? seasonRowHtml() : ''}
       <h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
-      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, ${seasonTop() ? '' : 'special day, '}magic object, naughty one, theme, powers, ending, join-in line and more</span></button>
+      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, ${seasonTop() ? '' : 'special day, '}magic object, naughty one, powers, theme, ending, way of telling, join-in line and questions</span></button>
       ${moreOpen ? `<div class="morebox">
       <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}${choice.friend ? '' : rowNote('Leave it, and a friend is picked for you.')}
       <h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : '') : rowNote('Leave it, and it\'s usually the Secret Way, with its gatekeeper.')}
@@ -2746,11 +2791,13 @@ function buildHtml() {
       <h2 class="lab">Magic object</h2>${tiles('object', kit.objects || {}, 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
       <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
       <h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote('Always gentle, and always made up properly before the end.') : ''}
-      <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
       ${powerRowHtml()}
       ${worryRowHtml()}
+      <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
       <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
+      <h2 class="lab">Way of telling</h2>${tiles('tell', kit.tellings || {}, 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
+      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}
       </div>` : ''}
       ${rs ? `<button class="go" onclick="remakeAsk()">✨ Make it</button><button class="alt" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : `<button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
@@ -2774,11 +2821,11 @@ function joinRowHtml() {
         : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;
 }
 function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinOwn', choice.joinOwn); }
-const moreCount = () => ['friend', 'transport', 'object', 'power', 'worry', 'ending', 'join'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
+const moreCount = () => ['friend', 'transport', 'object', 'power', 'worry', 'ending', 'tell', 'join', 'asks'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
 function surprise() {
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
     choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
-               problem: null, power: null, worry: null, ending: null, season: null, object: null, join: null, joinOwn: choice.joinOwn, length: choice.length };
+               problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: choice.asks, join: null, joinOwn: choice.joinOwn, length: choice.length };
     tellStory();
 }
 
@@ -2827,15 +2874,29 @@ const aiImprove = s => `Please improve this bedtime story for young children, so
 - Papa is always "a bit fat": use those exact words, not softer ones.
 - Only the people (the children, their friends and Papa) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters stay as they are.
 ${aiRules(s)}
+- Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
 - Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed.
 
 `;
+const aiRhyme = s => `Please retell this bedtime story for young children in gentle rhyming verse, like a classic picture book that is lovely to read aloud.
+- Use rhyming couplets with a steady, bouncy rhythm. Keep the words simple, and the rhymes natural, never forced.
+- Keep everything that happens, in the same order, with the same names: the heroes, the friend, the helper, the place and the calm, sleepy ending.
+- If the story has them, keep these family traditions: the Secret Way and its gatekeeper's chant (word for word: it already rhymes), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk. Papa is always "a bit fat": use those exact words.
+- Keep any special words that everyone says together (the join-in line) word for word, each time they come.
+- Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
+- Make each verse a paragraph of four to eight lines, with the lines of a verse together and a blank line between verses.
+${aiRules(s)}
+- Reply with the story only: the title on the first line, then the verses. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you did.
+
+`;
+/** The right request for the AI: a rhyme, if this story is to be told in rhyme. */
+const aiFor = s => s && s.plan && s.plan.tell === 'rhyme' && !s.edited ? aiRhyme(s) : aiImprove(s);
 function storyDetails(s) {
     const p = s.plan || {}, kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : k || 'none';
     const lines = [`StoryTime ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by StoryTime'}`];
     if (s.plan) lines.push(`Heroes: ${(p.heroes || []).join(', ')}`, `Friend: ${p.friend}`, `Where: ${lab(kit.places, p.place)}`, `Getting there: ${lab(kit.transport, p.transport)}`,
         `Adventure: ${lab(kit.problems, p.problem)}`, `Naughty one: ${p.naughty ? lab(naughtyAll(), p.naughty) : 'none'}`, `Conflict: ${lab(kit.conflicts, p.conflict)}`,
-        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Magic object: ${lab(kit.objects, p.object)}`, `Join-in line: ${p.join || 'none'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
+        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Magic object: ${lab(kit.objects, p.object)}`, `Join-in line: ${p.join || 'none'}`, `Way of telling: ${lab(kit.tellings, p.tell)}`, `Questions: ${p.asks ? 'yes' : 'no'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
     if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
     return lines.join('\n');
 }
@@ -2850,7 +2911,7 @@ function improveWithAI() {
     let s = saved.find(x => x.id === cur.id);
     if (!s) s = keepStory(cur, { plan: cur.plan, segs: cur.segs, choice: cur.choice });   // keep it, so it's easy to find again
     s.aiAt = Date.now(); LS.set('saved', saved); cur = Object.assign({}, s, { fromSaved: true });
-    copyText(aiImprove(s) + storyText(s), 'Story copied');
+    copyText(aiFor(s) + storyText(s), 'Story copied');
     document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve with AI</h3>
       <p>The story is copied, with instructions for the AI. It's also kept in My Stories.</p>
       <ol class="steps"><li>Open ChatGPT or Claude, start a new chat, then <b>press and hold</b> in the message box and tap <b>Paste</b>. Send it.</li>
@@ -3032,7 +3093,7 @@ function openImprove() { if (!cur) return; stopReading(); imp = { text: '', pic:
 const impStory = () => { const r = parseStory(imp.text, cur.title); return { title: r.title, paras: r.paras }; };
 function copyForAI() {
     const st = cur;
-    const text = aiImprove(st) + `Then, if you can create images, also draw one picture for the story:\n` + pictureRules(st).join('\n') + `\n\nHere is the story:\n\n` + storyText(st);
+    const text = aiFor(st) + `Then, if you can create images, also draw one picture for the story:\n` + pictureRules(st).join('\n') + `\n\nHere is the story:\n\n` + storyText(st);
     copyText(text, 'Story copied for the AI'); imp.copied = true; render();
 }
 async function impPasteStory() {
@@ -3076,6 +3137,7 @@ function improveHtml() {
     const showOld = false, nPics = (cur.pic ? 1 : 0) + (cur.morePics || []).length;
     const step = (n, t) => `<h2 class="step"><span>${n}</span>${t}</h2>`;
     return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Improve the story</h1></div>
+      ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 This story is to be told in rhyme: the AI will turn it into verse.</div>` : ''}
       ${step(1, 'Copy your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
       <button class="btn wide" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Copy the story for the AI'}</button>
@@ -3243,6 +3305,7 @@ function storyHtml() {
     return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? 'Classic Tale · 🕘 not saved' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved yet'}</h1>
         <div class="sz"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
+        ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
         ${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? '' : `<button class="micbig" onclick="startRecord()"><span class="e">🎙️</span><span><b>${cur.voice ? 'Finish recording your voice' : 'Record your own voice'}</b><span>${cur.voice ? 'Some parts still need your voice' : 'Read this story aloud, a part at a time, so the children hear you'}</span></span></button>`}
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
@@ -3372,7 +3435,7 @@ function choicesFull(s) {
         ['Theme', (p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'None'],
         ['Special power', (p.powers || []).map(q => lab(kit.powers, q.key) + (q.who != null && hs[q.who] ? ` (${hs[q.who]})` : '')).join(', ') || 'None'],
         ['To grow through', p.worry ? lab(kit.worries, p.worry.key) + (p.worry.who != null && hs[p.worry.who] ? ` (${hs[p.worry.who]})` : '') : 'None'],
-        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Magic object', p.object ? lab(kit.objects, p.object) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
+        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Magic object', p.object ? lab(kit.objects, p.object) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['Way of telling', p.tell ? lab(kit.tellings, p.tell) : ''], ['Questions', p.asks ? 'Yes' : ''], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
 }
 function expandHtml(s) {
     const pics = (s.pic ? [{ k: s.id + '|pic', t: s.pic, cover: true }] : []).concat((s.morePics || []).map(p => Object.assign({}, p)));
@@ -3406,7 +3469,7 @@ function startRemake(id) {
     const p = s.plan, c = Object.assign({ heroes: [], themes: [] }, JSON.parse(JSON.stringify(s.choice || {})));
     c.place = c.place || p.place; c.problem = c.problem || p.problem; c.transport = c.transport || p.transport || 'none';
     c.naughty = c.naughty && c.naughty !== 'none' ? c.naughty : (p.naughty || 'none'); c.conflict = c.conflict && c.conflict !== 'none' ? c.conflict : (p.conflict || 'none');
-    c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.object = c.object || p.object || null; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
+    c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.object = c.object || p.object || null; c.tell = c.tell || p.tell || null; c.asks = c.asks != null ? c.asks : !!p.asks; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
     choice = c; if (!choice.friend) { const fl = friendList(); choice.friend = Object.keys(fl).find(k => fl[k].name === p.friend) || null; }
     remakeFrom = id; moreOpen = true; go('build');
 }
@@ -3652,6 +3715,7 @@ function pickVoice() {
 }
 function speak(text, g, done, startK) {
     if (!('speechSynthesis' in window)) { done(); return; }
+    text = String(text).replace(/^🤔\s*/, '');   // a question: the emoji isn't read out
     const sentences = text.match(/[^.!?]+[.!?]+["”’]?|[^.!?]+$/g) || [text]; let k = Math.min(startK || 0, sentences.length);
     const next = () => {
         if (g !== readGen) return;
@@ -3690,7 +3754,7 @@ function readFrom(i, resumeK) {
         const el = document.getElementById('p' + n);
         const pic = document.getElementById('pp' + n);   // a picture comes up as the story reaches it
         if (el) { el.classList.add('now'); (pic || el).scrollIntoView({ behavior: 'smooth', block: pic ? 'start' : 'center' }); }
-        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), 700), k);
+        playPart(cur.id + '|' + n, g, cur.paras[n], () => setTimeout(() => sayPara(n + 1), /^🤔/.test(cur.paras[n]) ? 6000 : 700), k);   // after a question, time for an answer
     };
     try { speechSynthesis.cancel(); } catch (e) {}
     updateBar();
