@@ -2333,6 +2333,18 @@ KIT_LITTLE.naughtyHelps = [`And now {naughty} turned out to be a big help. "I kn
     // Growing through it: said before they leave for home (while a friend who learned to talk still can)
     Object.values(KIT_LITTLE.worries).forEach(w => { w.overcome = w.overcome.map(t => t.replace(/^On the way home, /, 'Before they set off for home, ').replace(/ on the way home\b/, ', as they got ready to go home')); });
 })();
+// V0.60: lessons from the sixth story, improved by both Claude and ChatGPT.
+(() => {
+    const set = (o, k, a, b) => { if (!String(o[k]).includes(a)) throw new Error('V0.60 text not found: ' + a); o[k] = o[k].replace(a, b); };
+    set(KIT_LITTLE.powers.reader, 'have', '{Name} was a wonderful reader.', '{Name} could read wonderfully well.');   // works for one, or for four
+    set(KIT_LITTLE.friendIntros, 1, 'Today, {Name} was going', 'Tonight, {Name} was going');   // it's always evening
+    set(KIT_LITTLE.themes.thanks, 'echo', 'for a lovely, lovely day.', 'for a lovely, lovely evening.');
+    KIT_LITTLE.themes.honesty.echo = `Being honest is always the best thing, even when it's hard. {Name} knew that now.`;
+    // A storm in the toyshop happens indoors
+    KIT_LITTLE.problems.storm.at.toyshop = {
+        start: [`Big grey clouds rolled across the moon. {storm} Then drip, drip, drip went a leak in the roof, and a chilly draught whistled across the floor, making the little toys shiver. "Oh my," said {Name}. "We'd better find somewhere cosy to wait for the storm to pass."`,
+                `Suddenly, the moon disappeared behind the clouds. {storm} A little leak in the roof went drip, drip, drip. "I think we'd better find somewhere cosy to wait," said {Name}.`] };
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -2517,7 +2529,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.59';
+const APP_VERSION = '0.60';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2902,15 +2914,24 @@ function buildStory(o) {
     }
     let helperNamed = false;
     const once = t => t.replace(/\{(\w+)\}/g, (m, k, off, str) => {
+        if ((k === 'Name' || k === 'NameS') && group && names.length >= 3) {   // so a long list of names isn't read out again and again
+            const first = nameSeen++ === 0, poss = k === 'NameS';
+            if (first) { const friendsWord = bigNamed++ % 2 === 1; return friendsWord ? (poss ? "the friends'" : 'the friends') : tok.Name + (poss ? "'s" : ''); }
+            if (poss) return 'their';
+            const before = str.slice(Math.max(0, off - 14), off).toLowerCase();
+            return /\b(to|with|for|at|of|from|by|about|beside|behind|towards|past|after|around|round|near|like|than|into|onto|gave|give|told|showed|helped|hugged|thanked|asked|let|made|met|joined|followed|saw|watched|called|invited|carried|squeezed|nuzzled|welcomed|greeted|taught|tucked|cheered|led|took|kept|reminded)\s+$/.test(before) ? 'them' : 'they';
+        }
+        if (k === 'NameS') return tok.Name + "'s";
         if (k === 'step' && Q.steps) return Q.steps[tok.stepNo++ % Q.steps.length];   // two moments, two different finds
         if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true;
             return v.includes(', ') && /^ \w/.test(str.slice(off + m.length, off + m.length + 2)) ? v + ',' : v; }
         if (k === 'Speaker') return names[speaker++ % names.length];
         return tok[k] != null ? tok[k] : m;
     });
-    const fill = t => { let s = group ? pluralText(t) : t; for (let i = 0; i < 4 && /\{\w+\}/.test(s); i++) s = once(s);
+    const fill = t => { let s = group ? pluralText(t) : t; nameSeen = 0; s = s.replace(/\{Name\}'s/g, '{NameS}'); for (let i = 0; i < 4 && /\{\w+\}/.test(s); i++) s = once(s);
         return s.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const parts = [], segs = [];
+    let nameSeen = 0, bigNamed = 0;
     const put = (text, id) => { parts.push(fill(text)); segs.push(id); };
     const glue = (text, id) => { if (!parts.length) return put(text, id); parts[parts.length - 1] += ' ' + fill(text); segs.push(id); };   // joins the paragraph before (the opening reads as a story, not a list)
     const glueAdd = (list, key) => { const p = pick(list, key); glue(p.text, p.id); };
@@ -2949,7 +2970,7 @@ function buildStory(o) {
         setCast(opening); add(kit.openings, 'open');
         members.filter(m => !opening.includes(m)).forEach(m => {
             put(`This story is about ${m.name} too: ${m.a_hero} who lived in ${m.home}, and who always joined in the fun.` + (m.tr && m.tr.chosenLooks.length ? ' ' + looksLine(m.name, m.tr.chosenLooks) : ''), 'join');
-            if (m.quirkLine) put(m.quirkLine.replace(/\{Name\}/g, m.name), 'quirk');
+            if (m.quirkLine) glue(m.quirkLine.replace(/\{Name\}/g, m.name), 'quirk');
         });
         setCast(members);
     } else add(kit.openings, 'open');
@@ -3014,7 +3035,7 @@ function buildStory(o) {
     const moments = [], late = [];
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
     if (n === 3 || (!powerPlan.length && !tiny)) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
-    if (papa) { const pp = pick(kit.papaHero, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
+    if (papa) { const pp = pick(members.some(m => m.char) ? kit.papaHero.filter(t => !/tired/.test(t)) : kit.papaHero, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
     powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
     if (friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
     if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
