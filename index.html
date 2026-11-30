@@ -1784,6 +1784,101 @@ KIT_LITTLE.joinText = {
 };
 
 // =====================================================================
+// V0.46: step 5. New story shapes (seven new adventures) and the magic object.
+// {hhis} is the helper's "his" or "her".
+// =====================================================================
+Object.assign(KIT_LITTLE.problems, {
+    trick: { label: 'Clever Trick', emoji: '💡', title: '{Name} and the Boastful Toad',
+        start: [`Sitting right in the middle of the path by {spot1} was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "NOBODY gets past me!" he croaked. "I'm the biggest, best and cleverest toad in the whole of {place}!"`,
+                `On the way, {Name} came to {bridge}, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "NOBODY crosses while I'm sitting here!" he croaked. "And I'm staying here all day!"`],
+        search: [`{Name} tried asking nicely. "Please may we come past?" "NO," croaked Bertram. {friend} tried smiling {fhis} biggest smile. "NO," croaked Bertram, even louder. "We'll have to be clever," whispered {Name}. "Very clever indeed."`,
+                 `{Name} thought, and thought, and thought. Then {he} noticed something: Bertram kept admiring himself in {water}, and puffing out his chest. "He loves showing off," whispered {Name}. "I've got an idea."`],
+        helper: [`Just then, {helper} came by, and gave {Name} a little wink. "Bertram is all puff and no bother," {hshe} whispered. "Let him show off, and you'll see."`],
+        solve: [`"Bertram," said {Name}, "I bet even you can't puff yourself up as big as a balloon." "Of course I can!" croaked Bertram, and he puffed, and puffed, and PUFFED, until he was as round as a balloon, and he floated gently up into the air. And while he was busy floating, everyone walked right past underneath. When Bertram drifted down again, he saw how clever they had been, and he laughed so much that he forgot to be grumpy at all. "You can come past any time you like," he chuckled.`,
+                `"Bertram," said {Name}, "I bet you can't count all the way to a hundred with your eyes shut." "Of course I can!" croaked Bertram. He shut his eyes tight. "One... two... three..." And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. "Clever, very clever," he said. "Next time, just say hello, and I'll hop out of the way."`] },
+    tries: { label: 'Three Tries', emoji: '3️⃣', title: '{Name} and the Three Tries',
+        start: [`"Boo-hoo!" Sitting by {spot1} was a little rabbit called Nibbles, crying big rabbit tears. "My red ball bounced right up to {high}," sniffed Nibbles, "and now it's stuck, and I can't reach it." "Don't worry," said {Name}. "We'll get it down."`,
+                `{Name} heard a sniffle. It was a little rabbit called Nibbles, looking up and up, all the way to {high}. Stuck right at the top was a shiny red ball. "It's my favourite," sniffed Nibbles. "Don't worry," said {Name}. "We'll get it down."`],
+        search: [`First, {Name} tried jumping. Boing! Boing! BOING! But that wasn't nearly high enough. Then {Name} tried standing on {friend}'s back, very carefully. Wibble, wobble... bump! Down they tumbled, giggling. That was two tries, and the ball was still stuck.`,
+                 `"Shall we give up?" asked Nibbles in a small voice. "No," said {Name}. "When something is tricky, you take a deep breath, and you have one more try." So everyone sat down and had a good think.`],
+        helper: [`Then {helper} came along, and saw the problem. "Two tries already?" {hshe} said. "Well, the third try is often the lucky one. Why not all try together?"`],
+        solve: [`So for the third try, everybody helped. {friend} stood very still, {Name} climbed up very carefully, {helper} held on tight to everyone, and they all stretched up, up, up... and got it! Down came the red ball, bounce, bounce, bounce, right into Nibbles's paws. "Third time lucky!" cheered everyone, and Nibbles did a little hop of joy.`,
+                `For the third try, {Name} had a clever idea: a long, tall tower of friends. {friend} at the bottom, then {Name}, then {helper} right at the top, reaching... reaching... and got it! The red ball came bouncing down into Nibbles's paws. "Third time lucky!" cheered Nibbles, and gave everyone a big, soft rabbit hug.`] },
+    oops: { label: 'Oops, Sorry!', emoji: '🙈', title: '{Name} and the Hidden Hat',
+        start: [`When {Name} arrived, {helper} was having a little snooze by {spot1}, with {hhis} best hat beside {hher}. {Name} had a cheeky idea. "Let's hide the hat," {he} giggled. "Just for a joke!" So {Name} tiptoed over, picked up the hat, and hid it somewhere very clever.`,
+                `{Name} was feeling cheeky today. {helper} had dozed off by {spot1}, with {hhis} best hat beside {hher}, and {Name} crept up, took the hat, and ran off to hide it, giggling. "Just for a joke," {he} whispered.`],
+        search: [`But when {Name} went to fetch the hat, nobody could remember where it was hidden! Was it by {spot2}? No. Was it by {spot3}? No. "Oh dear," said {Name}. "Oops."`,
+                 `{Name} looked everywhere, and the longer the looking went on, the more wobbly {he} felt inside. The joke didn't feel very funny any more.`],
+        helper: [`Then {helper} woke up, and looked all around. "My hat," {hshe} said sadly. "My special hat. It was a present from my grandma, and now it's gone." {Name} felt a big wobbly feeling inside, and took a deep breath. "We hid it," said {Name} in a small voice. "It was meant to be a joke. We're really sorry."`],
+        solve: [`{helper} was quiet for a moment. Then {hshe} smiled. "Thank you for telling me the truth," {hshe} said. "That was very brave. Now, let's look together." And there it was, all along, right on top of {friend}'s head! Everyone laughed, even {helper}. {Name} gave the hat back very gently, with a big hug, and decided that the best jokes are the ones that make everyone laugh.`,
+                `{helper} gave {Name} a big hug. "Everybody makes mistakes," {hshe} said. "Saying sorry is the brave part." Then everybody looked together, and soon {friend} found the hat, tucked away in {snug}. {Name} gave it back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh.`] },
+    den: { label: 'Making a Den', emoji: '🏕️', title: '{Name} and the Best Den Ever',
+        start: [`"Let's build a den!" said {Name}. "The best den ever, right here by {spot1}." {friend} thought that was a wonderful idea.`,
+                `{Name} had a wonderful idea: a den! A secret, cosy den {inPlace}, big enough for everyone.`],
+        search: [`So they gathered whatever they could find: sticks and leaves, stones and shells, and an old blanket for the roof. {Name} carried the big things, {friend} carried the little things, and bit by bit, the den began to grow.`,
+                 `But then, whoosh! A gust of wind came, and the den wobbled... and wobbled... and fell down flat. "Oh no!" said {Name}. Then everyone took a deep breath. "Never mind," said {Name}. "We'll build it again, even better."`],
+        helper: [`{helper} came to see what all the busy noise was about. "A den!" {hshe} said. "Let me show you a trick. If you lean the sticks together, like this, they hold each other up." And {hshe} showed them how.`],
+        solve: [`At last, the den was finished. It had a leafy roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and it was the cosiest place in the whole of {place}. "The best den ever," said {Name}, and it was.`,
+                `They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with a little flag on the top made from a leaf. Everyone squeezed inside. "We made it together," said {Name}. "That's why it's the best."`] },
+    star: { label: 'Star Rescue', emoji: '🌟', title: '{Name} and the Fallen Star',
+        start: [`Something was glowing by {spot1}. {Name} went closer, and found a little star, lying on the ground, with its light all flickery and faint. "I fell out of the sky," it said in a tiny, tinkly voice, "and I don't know the way back." "Don't worry," said {Name}. "We'll help you."`,
+                `Whoosh! Something small and bright came tumbling out of the sky and landed with a bump by {spot1}. It was a little star, and it looked very lost. "Please help me," it tinkled. "I need to get back into the sky before morning." "Don't worry," said {Name}. "We'll help you."`],
+        search: [`{Name} picked up the little star very gently. It felt warm, like a cup of cocoa. "The highest place here is {high}," said {Name}. "If we take you there, you can jump back into the sky." So off they went, carefully, carefully.`,
+                 `But the star's light was growing dimmer and dimmer. "Quick," said {Name}, "let's sing to it." So they sang Twinkle, Twinkle, Little Star, and with every word, the little star glowed a tiny bit brighter.`],
+        helper: [`{helper} knew the way to {high}. "Follow me," {hshe} said. "There's a path that goes all the way up, and I know every twist and turn."`],
+        solve: [`At last they reached {high}. {Name} held the little star up, as high as {he} could reach. "One, two, three!" And whoosh! Up it floated, higher and higher, back into the sky, where it twinkled brighter than all the rest. "Thank you!" it called, in a faraway tinkle.`,
+                `At {high}, the little star gave a happy wiggle. "Thank you," it tinkled. "I'll always shine for you." Then up it went, up, up, up, and took its place in the sky. And every night after that, {Name} could see it, twinkling hello.`] },
+    race: { label: 'The Big Race', emoji: '🏁', title: '{Name} and the Big Race',
+        start: [`Everyone {inPlace} was getting ready for the Big Race: once round {spot1}, past {spot2}, and over the finishing line by {spot3}. "Can we join in?" asked {Name}. "Of course!" said everybody.`,
+                `There was great excitement {inPlace}: it was the day of the Big Race! All sorts of creatures were lined up, ready to go, big ones and little ones, fast ones and slow ones. {Name} and {friend} lined up too.`],
+        search: [`"Ready, steady, GO!" Off they ran, as fast as their legs would carry them. {Name} and {friend} were near the front, laughing as they ran, side by side.`,
+                 `Round the bend they went, over {bridge}, puffing and panting. Everyone's legs were getting tired, but they kept going, puff, puff, puff.`],
+        helper: [`{helper} was the judge, waiting at the finishing line with a big bag of shiny medals. "Keep going!" {hshe} called. "Nearly there!"`],
+        solve: [`Then, just before the finishing line, a little mouse tripped and fell down with a bump. Everyone else rushed past, but {Name} stopped. "Are you all right?" {Name} helped the little mouse up, and they all crossed the line together, right at the very back. But {helper} gave them the shiniest medals of all. "These are for kindness," {hshe} said. "And kindness is the best way to win."`,
+                `Near the end, {Name} saw that a little snail had got stuck in a puddle. {Name} stopped, and gently lifted the snail out, and then they all crossed the line together, last of all. {helper} gave each of them a special gold medal. "For the kindest runners in the whole race," {hshe} said, and everybody cheered.`] },
+    poorly: { label: 'Poorly Friend', emoji: '🤧', title: '{Name} and the Sniffly Cold',
+        start: [`When {Name} got to {spot1}, there was {helper}, tucked up in bed with a sniffly, sneezy cold. "Achoo!" went {helper}. "Oh dear," said {Name}. "Don't worry. We'll look after you."`,
+                `{Name} heard a big "ACHOO!" coming from {snug}. Inside was {helper}, poorly, with a red nose and a sniffly cold. "I feel all wibbly," {hshe} croaked. "Don't worry," said {Name}. "We'll look after you."`],
+        search: [`{Name} plumped up the pillows, {friend} fetched a cosy blanket, and together they tucked {helper} in, nice and snug. Then they made a warm drink of honey and lemon, and blew on it, so it wasn't too hot.`,
+                 `"What would make you feel better?" asked {Name}. "Some sunshine flowers," sniffed {helper}. "They grow by {spot3}, and they always make me smile." So off they went to pick a big bunch.`],
+        helper: [`{helper} sipped the warm drink, and gave a little smile. "Now," {hshe} said in a croaky voice, "the very best medicine of all is a story. Would you tell me one?"`],
+        solve: [`So {Name} told {helper} a story, all about a brave little hero who went on an adventure, and {friend} did all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. "I feel better already," {hshe} said. "Kindness is the best medicine of all."`,
+                `So {Name} told {helper} a story, and then sang a gentle song, and held {hhis} hand, until {hshe} felt sleepy and cosy. When {hshe} woke up, {hshe} gave a big stretch. "My cold has gone!" {hshe} said. "You were the best nurses ever."`],
+        solveTags: [[], ['singsong']] } });
+KIT_LITTLE.problemGroups = [['Finding', ['teddy', 'duckling', 'lullaby', 'treasure']], ['Magic', ['door', 'bean', 'wishes', 'rainbow', 'elves']],
+    ['Helping', ['storm', 'birthday', 'star', 'poorly']], ['Trying and learning', ['trick', 'tries', 'race', 'den', 'oops']]];
+
+// The magic object: they have it at the start, use it once or twice on the adventure, and put it away at home.
+KIT_LITTLE.objects = {
+    boots: { label: 'Seven-league boots', emoji: '👢',
+        have: `On this adventure, {Name} had something very special: a pair of magic seven-league boots, small and red and a little bit scuffed. With one step in seven-league boots, you can go very, very far.`,
+        use: [`"Boots, please!" said {Name}. One step, two steps, whoosh! In a twinkling, everyone was right across {place}, by {spot3}, which saved a whole lot of walking.`,
+              `{Name} took one tiny step in the seven-league boots, and whoosh! went zooming far past {spot2}, and had to come tiptoeing back again, giggling.`],
+        race: `{Name} looked down at the seven-league boots. One step, and the race would be won, easily. "No," said {Name}. "That wouldn't be fair." So off came the boots, and everyone ran the rest of the race in their socks, laughing.`,
+        back: `Back home, the seven-league boots went back in the cupboard under the stairs, ready for the next adventure.` },
+    stone: { label: 'Wishing stone', emoji: '🪨',
+        have: `In {his} pocket, {Name} had a wishing stone: smooth and grey, with a white stripe all the way round. Hold it tight and make a wish, and sometimes, just sometimes, the wish comes true.`,
+        use: [`{Name} held the wishing stone tight and closed {his} eyes. "I wish for a little bit of help," whispered {Name}. The stone grew warm, and glowed, and a trail of tiny sparkles appeared, showing the way.`,
+              `The wishing stone gave a little wobble, and a glow. "I think it wants to help," said {Name}. And it did: everything suddenly felt a little bit easier, and a lot more fun.`],
+        back: `Back home, the wishing stone went under the pillow, still a tiny bit warm.` },
+    cloak: { label: 'Invisible cloak', emoji: '🧥',
+        have: `{Name} had brought something very special along: an invisible cloak, soft and silvery and as light as a cobweb, and just big enough for everyone. Put it on, and nobody can see you at all.`,
+        use: [`"Quick, under the cloak!" whispered {Name}. Everyone squeezed underneath, giggling very quietly, and tiptoed right past {spot2}, completely invisible.`,
+              `{Name} hid under the invisible cloak, just for fun, and said a tiny "Boo!" to {friend}, who jumped, and then laughed and laughed.`],
+        back: `Back home, the invisible cloak was folded up and put away, which is quite hard when you can't see it.` },
+    map: { label: 'Talking map', emoji: '🗺️',
+        have: `Tucked under {his} arm, {Name} had a talking map, rolled up and tied with a green ribbon. When you unrolled it, it cleared its throat and said, "Ahem. Where shall we go?"`,
+        use: [`"Which way now?" asked {Name}, unrolling the talking map. "Left at {spot2}, then straight on," said the map, in a crackly, papery voice. "And mind the puddles."`,
+              `The talking map gave a wriggle. "Psst," it whispered. "Look over there, behind you." And there was exactly the thing they needed.`],
+        back: `Back home, the talking map was rolled up again. "Goodnight," it said, with a papery yawn. "Same time tomorrow?"` },
+    beans: { label: 'Magic beans', emoji: '🫘',
+        have: `In {his} pocket, {Name} had a little bag with three magic beans inside. "Only use them when you really need them," the old lady at the market had said, with a twinkle in her eye.`,
+        use: [`{Name} planted one of the magic beans {groundIn}. Up it shot, twisting and twirling, and grew into a beanstalk so tall that everyone could see right across {place}.`,
+              `{Name} planted another magic bean, and up popped a beanstalk with a big, wide leaf, just right for everyone to ride on, wheee, all the way down again.`],
+        back: `Back home, the magic beans that were left went back in their little bag, saved for another day.` }
+};
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -1858,7 +1953,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.45';
+const APP_VERSION = '0.46';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2131,7 +2226,8 @@ function buildStory(o) {
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
-    const placeK = o.place || rnd(Object.keys(kit.places)), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland'))), len = o.length || 'medium';
+    const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
+    const placeK = o.place || rnd(Object.keys(kit.places)), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans'))), len = o.length || 'medium';
     const friendK = (o.friend && friends[o.friend]) ? o.friend : rnd(Object.keys(kit.friends).filter(k => friends[k]).concat(Object.keys(friends)).slice(0, 99));
     const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] ? o.naughty : null;
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
@@ -2198,7 +2294,7 @@ function buildStory(o) {
     let speaker = 0;
     const tok = {
         Name: andList(names), a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
-        hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her',
+        hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
         high: P.high, groundIn: P.groundIn, home: H.home, bed: group ? kit.person.bedMany : H.bed, bridge: P.bridge,
         friend: F.name, friendName: F.name, a_friend: F.kind, friendFull: F.full, friendHello: F.hello, friendBed: F.bed,
@@ -2279,6 +2375,8 @@ function buildStory(o) {
     if (worryPlan) put(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
+    if (OB) put(OB.have, 'ohave.' + objK);
+    const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : [];
     // --- The journey there ---
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
         const GT = kit.gateText;
@@ -2302,6 +2400,8 @@ function buildStory(o) {
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     const nSearch = n >= 2 ? Q.search.length : 1;
     put(Q.search[0], 'search.' + probK + '#0');
+    if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
+    else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) add(C.start, 'cstart.' + conflictK);
     if (worryPlan && n >= 2) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.who), 'wwob.' + worryPlan.key);
@@ -2314,6 +2414,7 @@ function buildStory(o) {
         put(forWho(list[i], q.who), 'puse.' + q.key + '#' + i); };
     if (powerPlan[0]) powerUse(powerPlan[0]);
     for (let i = 1; i < nSearch; i++) put(Q.search[i], 'search.' + probK + '#' + i);
+    if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     powerPlan.slice(1).forEach(powerUse);
     if (skills[1] != null && n === 3) put(F.skill[skills[1]], skillKey + '#' + skills[1]);
@@ -2350,7 +2451,8 @@ function buildStory(o) {
         put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
         setCast(members.filter(m => !m.char));
     }
-    if (SE) add(SE.end, 'send.' + seasonK);   // the tree twinkling, the snow still falling...
+    if (SE) add(SE.end, 'send.' + seasonK);
+    if (OB) put(OB.back, 'oback.' + objK);   // the magic object put safely away   // the tree twinkling, the snow still falling...
     if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.who), 'wover.' + worryPlan.key);
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
@@ -2366,7 +2468,7 @@ function buildStory(o) {
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed, season: seasonK, join: joinLine },
+             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed, season: seasonK, join: joinLine, object: objK },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -2377,7 +2479,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' }, pinOk = false, pinNext = null;
+let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story'];
 function tabsHtml() {
@@ -2622,11 +2724,12 @@ function buildHtml() {
       ${seasonTop() ? seasonRowHtml() : ''}
       <h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
-      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, ${seasonTop() ? '' : 'special day, '}naughty one, theme, powers, ending, join-in line and more</span></button>
+      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, ${seasonTop() ? '' : 'special day, '}magic object, naughty one, theme, powers, ending, join-in line and more</span></button>
       ${moreOpen ? `<div class="morebox">
       <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}${choice.friend ? '' : rowNote('Leave it, and a friend is picked for you.')}
       <h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : '') : rowNote('Leave it, and it\'s usually the Secret Way, with its gatekeeper.')}
       ${seasonTop() ? '' : seasonRowHtml()}
+      <h2 class="lab">Magic object</h2>${tiles('object', kit.objects || {}, 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
       <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
       <h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote('Always gentle, and always made up properly before the end.') : ''}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
@@ -2657,11 +2760,11 @@ function joinRowHtml() {
         : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;
 }
 function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinOwn', choice.joinOwn); }
-const moreCount = () => ['friend', 'transport', 'power', 'worry', 'ending', 'join'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
+const moreCount = () => ['friend', 'transport', 'object', 'power', 'worry', 'ending', 'join'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
 function surprise() {
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
     choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
-               problem: null, power: null, worry: null, ending: null, season: null, join: null, joinOwn: choice.joinOwn, length: choice.length };
+               problem: null, power: null, worry: null, ending: null, season: null, object: null, join: null, joinOwn: choice.joinOwn, length: choice.length };
     tellStory();
 }
 
@@ -2718,7 +2821,7 @@ function storyDetails(s) {
     const lines = [`StoryTime ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by StoryTime'}`];
     if (s.plan) lines.push(`Heroes: ${(p.heroes || []).join(', ')}`, `Friend: ${p.friend}`, `Where: ${lab(kit.places, p.place)}`, `Getting there: ${lab(kit.transport, p.transport)}`,
         `Adventure: ${lab(kit.problems, p.problem)}`, `Naughty one: ${p.naughty ? lab(naughtyAll(), p.naughty) : 'none'}`, `Conflict: ${lab(kit.conflicts, p.conflict)}`,
-        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Join-in line: ${p.join || 'none'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
+        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Magic object: ${lab(kit.objects, p.object)}`, `Join-in line: ${p.join || 'none'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
     if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
     return lines.join('\n');
 }
@@ -3255,7 +3358,7 @@ function choicesFull(s) {
         ['Theme', (p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'None'],
         ['Special power', (p.powers || []).map(q => lab(kit.powers, q.key) + (q.who != null && hs[q.who] ? ` (${hs[q.who]})` : '')).join(', ') || 'None'],
         ['To grow through', p.worry ? lab(kit.worries, p.worry.key) + (p.worry.who != null && hs[p.worry.who] ? ` (${hs[p.worry.who]})` : '') : 'None'],
-        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
+        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Magic object', p.object ? lab(kit.objects, p.object) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
 }
 function expandHtml(s) {
     const pics = (s.pic ? [{ k: s.id + '|pic', t: s.pic, cover: true }] : []).concat((s.morePics || []).map(p => Object.assign({}, p)));
@@ -3289,7 +3392,7 @@ function startRemake(id) {
     const p = s.plan, c = Object.assign({ heroes: [], themes: [] }, JSON.parse(JSON.stringify(s.choice || {})));
     c.place = c.place || p.place; c.problem = c.problem || p.problem; c.transport = c.transport || p.transport || 'none';
     c.naughty = c.naughty && c.naughty !== 'none' ? c.naughty : (p.naughty || 'none'); c.conflict = c.conflict && c.conflict !== 'none' ? c.conflict : (p.conflict || 'none');
-    c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
+    c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.object = c.object || p.object || null; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
     choice = c; if (!choice.friend) { const fl = friendList(); choice.friend = Object.keys(fl).find(k => fl[k].name === p.friend) || null; }
     remakeFrom = id; moreOpen = true; go('build');
 }
