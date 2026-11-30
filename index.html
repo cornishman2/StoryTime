@@ -1613,6 +1613,105 @@ Object.assign(KIT_LITTLE.worries, {
                    '{Name} had learned something useful: when everything has a home, it\'s easy to find. And a tidy room is much nicer to sleep in, too.'] } });
 
 // =====================================================================
+// V0.44: step 3. New places (Garden, Farm, Jungle, Under the Sea), each with its Secret Way; new friends Pony and Hedgehog.
+// =====================================================================
+Object.assign(KIT_LITTLE.places, {
+    garden: { label: 'In the Garden', emoji: '🌷', place: 'the garden', Place: 'The garden', inPlace: 'in the garden', water: 'the lily pond',
+        helper: 'Granny Snail, who carried her house on her back', helperShort: 'Granny Snail', hshe: 'she',
+        spots: ['a giant daisy', 'an upturned flowerpot', 'the edge of the pond'], snug: 'a cosy hollow under a rhubarb leaf',
+        sound: 'Somewhere, a bumblebee hummed a sleepy tune.', storm: 'Big raindrops began to fall, each one as big as a bucket: splash, splash, splash!',
+        high: 'the top of the tallest sunflower', groundIn: 'into the soft, brown earth', bridge: 'a twig bridge over a trickling little stream',
+        arrive: ['One evening, {Name} went out into the garden, and found a tiny door at the bottom of the wall. {He} knelt down to look, and whoosh! {He} shrank, as small as a ladybird, and stepped inside.',
+                 '{Name} was picking daisies when a friendly bumblebee buzzed, "Would you like to see the garden the way I see it?" And in a twinkling, {Name} was as small as a ladybird.'],
+        there: ['In the garden, everything was enormous. The grass was as tall as trees, a ladybird the size of a car flew politely past, and a dewdrop on a leaf was as big as a football.',
+                'The garden was a whole new world when you were tiny. Ants marched by in long lines, a snail slid past like a slow, shiny bus, and the flowers towered overhead like a forest.'],
+        wander: ['{Name} rode on the back of a fluffy bumblebee, buzzing from flower to flower.', '{Name} sailed across the bird bath on a floating leaf, laughing as it spun round and round.',
+                 'A kind ladybird let {Name} count her spots: one, two, three, four, five, six, seven!'] },
+    farm: { label: 'The Farm', emoji: '🚜', place: 'the farm', Place: 'The farm', inPlace: 'on the farm', water: 'the duck pond',
+        helper: 'Farmer Meg, who had the kindest smile in the county', helperShort: 'Farmer Meg', hshe: 'she',
+        spots: ['the big red barn', 'the hay bales', 'the muddy duck pond'], snug: 'a warm corner of the barn, full of soft hay',
+        sound: 'Somewhere, a sleepy cow said, "Moo."', storm: 'The wind blew, and the rain came pelting down on the barn roof: rat-a-tat-tat.',
+        high: 'the top of the tallest haystack', groundIn: 'into the soft, muddy field', bridge: 'a little wooden bridge over the stream',
+        arrive: ['One evening, {Name} followed a little lost lamb down the lane, all the way to the farm.', '{Name} climbed over a stile, and there was the farm, with its big red barn and its fields full of sheep.'],
+        there: ['The farm was full of happy noises: cows mooing, sheep baaing, and hens clucking as they settled down for the night. The big red barn glowed in the evening sun.',
+                'On the farm, the fields were green and gold, the pigs were rolling in the mud, and the farm dog wagged his tail at everyone.'],
+        wander: ['{Name} fed the hens, and they clucked a thank-you, one by one.', '{Name} helped a little piglet out of a muddy puddle, and got splashed from head to toe, which was very funny.',
+                 '{Name} stroked a gentle old horse, who nuzzled {him} with her soft nose.'] },
+    jungle: { label: 'Jungle', emoji: '🐒', place: 'the jungle', Place: 'The jungle', inPlace: 'in the jungle', water: 'the wide, green river',
+        helper: 'Old Mother Elephant, who remembered everything', helperShort: 'Mother Elephant', hshe: 'she',
+        spots: ['a giant leaf', 'a twisty vine', 'a big hollow log'], snug: 'a cosy hollow between the roots of a giant tree',
+        sound: 'Somewhere, a parrot squawked a sleepy goodnight.', storm: 'The sky grew dark, and warm rain poured down through the leaves, pitter-patter, louder and louder.',
+        high: 'the top of the tallest tree', groundIn: 'into the soft, warm earth', bridge: 'a wobbly rope bridge across the river',
+        arrive: ['One evening, {Name} followed a bright blue butterfly through a curtain of leaves, and found {him}self in the jungle!', '{Name} swung on a long, twisty vine, wheee! and landed right in the middle of the jungle.'],
+        there: ['The jungle was warm and green, full of giant leaves, twisty vines and colourful flowers. Monkeys chattered in the trees, and parrots flashed past in red and blue.',
+                'In the jungle, everything was big and bright and busy. Frogs croaked, crickets chirped, and somewhere, a tiger purred like a big, friendly cat.'],
+        wander: ['{Name} swung from vine to vine, with the monkeys cheering {him} on.', 'A big, friendly toucan let {Name} count the colours on its beak.',
+                 '{Name} watched a sloth hanging upside down, moving so slowly that it took a whole minute to wave hello.'] },
+    sea: { label: 'Under the Sea', emoji: '🐠', place: 'the sea', Place: 'The sea', inPlace: 'under the sea', water: 'the deep blue water',
+        helper: 'Grandma Turtle, who was a hundred and one years old', helperShort: 'Grandma Turtle', hshe: 'she',
+        spots: ['a big pink coral', 'a sunken treasure chest', 'a forest of waving seaweed'], snug: 'a cosy cave of shells',
+        sound: 'Somewhere, a whale sang a long, low lullaby.', storm: 'A great wave rolled overhead, and the water swirled and tumbled, round and round.',
+        high: 'the top of the tallest coral tower', groundIn: 'into the soft, sandy sea floor', bridge: 'a bridge of shells across a deep, dark trench',
+        arrive: ['One evening, {Name} found a magic shell on the beach. {He} held it to {his} ear, and whoosh! {He} was under the sea, and could breathe as easily as a fish.',
+                 '{Name} followed a friendly dolphin down, down, down, under the waves, and found that {he} could breathe underwater!'],
+        there: ['Under the sea, everything was blue and green and shimmering. Fish of every colour darted between the coral, and the seaweed waved gently, as if it was saying hello.',
+                'Under the sea, it was quiet and peaceful. Crabs scuttled across the sand, an octopus waved all eight arms, and little bubbles floated up towards the moonlit waves above.'],
+        wander: ['{Name} rode on the back of a gentle sea turtle, gliding over the coral.', 'A family of seahorses showed {Name} their favourite game: hide and seek in the seaweed.',
+                 '{Name} found a shell that sang a little song when you held it close.'] } });
+Object.assign(KIT_LITTLE.gates, {
+    garden: { keeper: { name: 'Mrs Bumble', kind: 'a round, fluffy bumblebee', pron: 'she', chant: 'Buzz along and follow me, under the leaf and past the tree! Small as a beetle, light as a seed, welcome to the garden, that\'s all you need!' },
+        start: 'There is a secret way into the magic part of the garden, and only a few people know it. It starts under the biggest rhubarb leaf, where a little door is hidden in the wall.',
+        go: '{Name} crept through, with {friend} close behind{papaWith}.', passage: 'The little door led into a winding tunnel under the flower bed, smelling of earth and roses.',
+        obstacle: 'At the end was a round green door made from a leaf. "Everybody push!" said {Name}. They pushed and pushed, and the leaf door swung open with a soft rustle.',
+        view: 'There before them was the garden, glowing in the evening sun, full of humming bees and nodding flowers.', trip: 'a crumbly clod of earth',
+        change: { many: 'garden folk', one: 'one of the garden folk', look: 'no bigger than ladybirds, who could ride on bumblebees and sail on leaves', papa: '{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} could ride a bumblebee, if it was a big one.' },
+        back: 'they went back through the leaf door{keeperBye}, and along the tunnel under the flower bed' },
+    farm: { keeper: { name: 'Gertie the Goose', kind: 'a bossy but kind white goose', pron: 'she', chant: 'Honk, honk, through the gate, mind the mud, and don\'t be late! Moo and baa and cluck and quack, welcome to the farm, and back!' },
+        start: 'There is a secret way into the magic farm, and only a few people know it. It starts behind the old hay barn, where a little path runs between two hedges.',
+        go: '{Name} set off along it, with {friend} close behind{papaWith}.', passage: 'The path wound between the hedges, past the sleepy cows and over a little stream, where the ducks quacked hello.',
+        obstacle: 'At the end was a big, heavy farm gate. "Everybody push!" said {Name}. They pushed and pushed, and creak... the gate swung open.',
+        view: 'There before them was the farm, with its big red barn and its golden fields, glowing in the evening light.', trip: 'a sleepy cat curled up on the path',
+        change: { many: 'little scarecrows', one: 'a scarecrow', look: 'with straw hair, patchy coats and the friendliest smiles', papa: '{PapaHe} was still a bit fat, but a little bit slimmer than before, and the birds kept landing on {papaHis} hat.' },
+        back: 'they went back through the big farm gate{keeperBye}, and along the path between the hedges' },
+    jungle: { keeper: { name: 'Sid the Sloth', kind: 'a very slow, very kind sloth', pron: 'he', chant: 'Slowly, slowly, through the trees, under the vines and the giant leaves! Swing to the left and swing to the right, welcome to the jungle, it\'s warm tonight!' },
+        start: 'There is a secret way into the jungle, and only a few people know it. It starts in the greenhouse, behind the tallest tomato plant, where the leaves grow thick and green.',
+        go: '{Name} pushed through, with {friend} close behind{papaWith}.', passage: 'The leaves grew bigger and bigger, and the air grew warmer and warmer, until the greenhouse was gone, and they were walking along a twisty jungle path.',
+        obstacle: 'At the end, a great curtain of hanging vines blocked the way. "Everybody push!" said {Name}. They pushed and pushed, and the vines swished apart like curtains.',
+        view: 'There before them was the jungle, with a wide green river, giant trees, and colourful birds flying everywhere.', trip: 'a twisty tree root',
+        change: { many: 'little monkeys', one: 'a monkey', look: 'with long, curly tails, who could swing from tree to tree', papa: '{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} could swing on a vine, as long as it was a strong one.' },
+        back: 'they went back through the curtain of vines{keeperBye}, along the jungle path, and out of the greenhouse' },
+    sea: { keeper: { name: 'Octavia the Octopus', kind: 'a kind octopus with eight curly arms', pron: 'she', chant: 'Down through the bubbles and under the foam, follow me down to my underwater home! Wave to the fishes and wave to the whale, welcome to the sea, on a seahorse\'s tail!' },
+        start: 'There is a secret way under the sea, and only a few people know it. It starts in a rock pool at the end of the beach, where a big, smooth stone hides a hole in the rocks.',
+        go: '{Name} climbed in, with {friend} close behind{papaWith}.', passage: 'Down they went, along a winding tunnel of rock, cool and damp and glittering with shells, until they could hear the sea all around them.',
+        obstacle: 'At the end was a round door made from a giant shell. "Everybody push!" said {Name}. They pushed and pushed, and slowly, the shell door opened, and in came the cool, salty sea, as gently as a hug.',
+        view: 'There before them was the world under the sea, all blue and green and shimmering, with fish darting between the coral.', trip: 'a sleepy crab', run: 'Everyone swam through, laughing, in a stream of bubbles.',
+        change: { many: 'merfolk', one: 'a merman', oneShe: 'a mermaid', look: 'with shimmering tails, who could breathe underwater', papa: '{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHis} tail was a splendid shade of green.' },
+        back: 'they swam back through the shell door{keeperBye}, along the rocky tunnel, and up out of the rock pool' } });
+// Getting there: which ways of travelling suit the new places without magic
+KIT_LITTLE.transport.submarine.natural = (KIT_LITTLE.transport.submarine.natural || []).concat('sea');
+KIT_LITTLE.transport.tractor.natural = (KIT_LITTLE.transport.tractor.natural || []).concat('farm');
+['car', 'bike', 'horse', 'train'].forEach(k => { if (KIT_LITTLE.transport[k]) KIT_LITTLE.transport[k].natural = (KIT_LITTLE.transport[k].natural || []).concat('farm'); });
+['plane', 'boat', 'balloon'].forEach(k => { if (KIT_LITTLE.transport[k]) KIT_LITTLE.transport[k].natural = (KIT_LITTLE.transport[k].natural || []).concat('jungle'); });
+// Places in order: near, far, magical
+KIT_LITTLE.places = reorder(KIT_LITTLE.places, ['garden', 'forest', 'beach', 'farm', 'mountain', 'castle', 'desert', 'jungle', 'sea', 'northpole', 'moon', 'space', 'fairyland', 'giantland', 'witchland', 'pudding']);
+// New friends
+Object.assign(KIT_LITTLE.friends, {
+    pony: { label: 'Pony', emoji: '🐴', name: 'Clover', pron: 'she', kind: 'a little pony', full: '{a_friend} called {friendName}, with a long, silky mane',
+        hello: 'swished {fhis} silky tail',
+        skill: ['"Climb on my back," said {friend}, and away they trotted, clip-clop, clip-clop, much faster than walking.',
+                '{friend} pricked up {fhis} ears. {FHe} could hear the faintest sounds, and {fhe} trotted off to show them exactly where to look.'],
+        bed: '{friend} settled down in a cosy stable full of fresh straw, just outside the window.' },
+    hedgehog: { label: 'Hedgehog', emoji: '🦔', name: 'Spike', pron: 'he', kind: 'a little hedgehog', full: '{a_friend} called {friendName}, with soft brown prickles',
+        hello: 'twitched {fhis} little pointy nose',
+        skill: ['{friend} sniffed and snuffled along the ground with {fhis} pointy nose, and found a trail that nobody else had noticed.',
+                '{friend} curled up into a prickly ball and rolled, bumpety-bump, right down the slope, and found just what they were looking for at the bottom.'],
+        bed: '{friend} curled up into a cosy, prickly ball in a nest of leaves at the foot of the bed.' } });
+KIT_LITTLE.looks.pony = 'a little brown pony with a long, silky mane';
+Object.assign(KIT_LITTLE.traitDefaults.friend, { pony: { mood: 'cheerful', best: 'strong' }, hedgehog: { mood: 'shy', best: 'finder' } });
+KIT_LITTLE.places.garden.shrink = 'And as they arrived, something magical happened: everyone began to shrink, smaller and smaller, until they were as small as ladybirds.';
+KIT_LITTLE.places.garden.shrinkOthers = 'And everyone else shrank too, until they were all as small as ladybirds.';
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -1687,7 +1786,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.43';
+const APP_VERSION = '0.44';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2041,7 +2140,7 @@ function buildStory(o) {
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
     let animal = null;
     if (gateOn) {
-        const ANIMALS = ['unicorn', 'puppy', 'kitten', 'owl', 'teddy'], GT = kit.gateText, CH = G.change;
+        const ANIMALS = ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'], GT = kit.gateText, CH = G.change;
         const people = ppl.map(x => x.name).concat(F.pal ? [F.name] : []);   // only people change
         animal = !F.pal && !F.charType && ANIMALS.includes(F.petKind || friendK) ? { name: F.name, pron: F.pron } : null;
         const ch = [];
@@ -2104,10 +2203,12 @@ function buildStory(o) {
         put(G.start + ' ' + G.go + ' ' + (keeperIn ? GT.meetIn : GT.meet), 'tset.' + transK);
         put([G.passage, GT.chant, G.obstacle, G.view].join(' '), 'tjour.' + transK);
         put([G.run || GT.run, papa ? GT.trip : '', tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);
+        if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny
         if (n >= 2) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough
     } else if (T) {
         put(T.setoff, 'tset.' + transK); if (n >= 2 || tok.magic) put(T.journey, 'tjour.' + transK);
         if (gateOn) put([kit.gateText.greet, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // the gatekeeper welcomes them
+        if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');
         add(P.there, 'there.' + placeK);
     }
     else add(P.arrive, 'arrive.' + placeK);
