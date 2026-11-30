@@ -445,7 +445,7 @@ sleepy: [
 endings: [
 `Back home in {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {He} thought about all the lovely things that had happened today. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {Name}.`,
 `When {Name} got home to {home}, it was cosy and warm. {He} put on {his} softest pyjamas and climbed into {bed}. "What a day," {he} yawned. "Tomorrow, I'll have another adventure." And with a smile on {his} face, {Name} closed {his} eyes and drifted off to sleep.`,
-`Home at last. {Name} curled up in {bed} and pulled the covers up to {his} chin. Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
+`Home at last. {Name} curled up in {bed}, and pulled the covers up to {his} chin. Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
 `{Name} tiptoed into {home} and climbed into {bed}. Everything was quiet. The moon peeped in through the window, and {Name} whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then {he} was fast asleep.`]
 };
 
@@ -618,7 +618,7 @@ KIT_LITTLE.goingHome = [
 KIT_LITTLE.endings = [
 `Back home in {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {friendBed} {Name} thought about all the lovely things that had happened today. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {Name}.`,
 `When {Name} got home to {home}, it was cosy and warm. {He} put on {his} softest pyjamas and climbed into {bed}. {friendBed} "What a day," {Name} yawned. "Tomorrow, we'll have another adventure." And with a smile, {Name} closed {his} eyes and drifted off to sleep.`,
-`Home at last. {Name} curled up in {bed} and pulled the covers up to {his} chin. {friendBed} Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
+`Home at last. {Name} curled up in {bed}, and pulled the covers up to {his} chin. {friendBed} Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {Name}.`,
 `{Name} tiptoed into {home} and climbed into {bed}. {friendBed} Everything was quiet. The moon peeped in through the window, and {Name} whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then {he} was fast asleep.`];
 KIT_LITTLE.places.forest.inPlace = 'in the forest';
 KIT_LITTLE.places.moon.inPlace = 'on the Moon';
@@ -1712,6 +1712,78 @@ KIT_LITTLE.places.garden.shrink = 'And as they arrived, something magical happen
 KIT_LITTLE.places.garden.shrinkOthers = 'And everyone else shrank too, until they were all as small as ladybirds.';
 
 // =====================================================================
+// V0.45: step 4. Seasons and special days; the join-in line.
+// =====================================================================
+// A season sets the scene at the start, touches the place in the middle, and is there again back home.
+// touchAt: a better line for places where the usual one wouldn't fit. endPref: the ending it suits (used now and then, if no ending is chosen).
+KIT_LITTLE.seasons = {
+    christmas: { label: 'Christmas', emoji: '🎄', endPref: 'gifts',
+        intro: [`It was Christmas Eve. The tree was twinkling, the stockings were hung up, ready and waiting, and everyone was far too excited to sleep. So there was just time for a little adventure first.`,
+                `It was Christmas Eve. There was holly on the door, paper chains across the ceiling, and the whole house smelled of mince pies.`],
+        touch: [`Even {inPlace}, Christmas had come: someone had hung tiny twinkling lights on {spot1}, with a little silver star on top.`,
+                `{helper} was wearing a woolly Christmas hat with a big bobble on top, and said "Merry Christmas!" to everyone {hshe} met.`],
+        touchAt: { northpole: `At the North Pole, Christmas Eve is the busiest night of the year. Elves were hurrying everywhere with parcels, and the reindeer were stamping their hooves, ready to fly.` },
+        end: [`Back home, the Christmas tree was twinkling in the dark. {Name} put out a mince pie for Father Christmas and a carrot for the reindeer, and then it was straight off to bed, because Father Christmas only comes when everyone is fast asleep.`] },
+    halloween: { label: 'Halloween', emoji: '🎃',
+        intro: [`It was Halloween, the night for dressing up. Pumpkin lanterns glowed in every window, smiling friendly orange smiles, and {Name} had a pointy hat and a swishy cape, ready for some magic.`,
+                `It was Halloween. Not the scary kind: the fun kind, with pumpkin lanterns, dressing up, and a bowl of sweets by the front door.`],
+        touch: [`Even {inPlace}, it was Halloween: little pumpkin lanterns glowed along the way, smiling friendly orange smiles.`,
+                `A little bat in a tiny cape fluttered by. "Happy Halloween!" it squeaked, and did a loop-the-loop, just for fun.`],
+        touchAt: { sea: `Even under the sea, it was Halloween: the lantern fish had lit their little lights, and a friendly octopus was wearing a pumpkin hat.` },
+        end: [`Back home, the pumpkin lantern on the windowsill was still glowing, and it seemed to give {Name} a sleepy little wink.`] },
+    birthday: { label: 'Birthday', emoji: '🎂', endPref: 'party',
+        intro: [`It was {Name}'s birthday! There had been cards, and presents, and a cake with candles, and now there was time for one more birthday treat: an adventure.`,
+                `Today was a very special day: it was {Name}'s birthday! And the best birthday treat of all was still to come.`],
+        touch: [`When {helper} heard it was a birthday, {hshe} clapped with delight. "Happy birthday!" {hshe} said, and everyone sang the birthday song, right there {inPlace}.`,
+                `Everyone {Name} met that day said "Happy birthday!", and a little bird sang a special birthday tune, all of its own.`],
+        end: [`Back home, there was one last slice of birthday cake, and it was shared out, crumb by crumb. "The best birthday ever," said {Name}.`] },
+    snow: { label: 'Snowy day', emoji: '⛄',
+        intro: [`That morning, {Name} had woken up to snow! The whole world was white and soft and sparkly, and there was a snowman in the garden, with a carrot nose and a woolly scarf.`,
+                `It was a snowy day. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white.`],
+        touch: [`Even {inPlace}, it was snowing: soft, gentle snowflakes that twirled and danced, and never made anyone cold.`,
+                `{Name} caught a snowflake on {his} mitten, and looked at it closely. It was a perfect little star, with six sparkly points.`],
+        touchAt: { sea: `Even under the sea, there was a kind of snow: tiny white flakes drifting slowly down through the water, sparkling like stars.`,
+                   desert: `Even in the desert, something amazing happened: it began to snow! Nobody there had ever seen snow before, and everyone caught snowflakes on their tongues.`,
+                   northpole: `At the North Pole, the snow was falling even more thickly than usual: soft, gentle snowflakes that twirled and danced.` },
+        end: [`Back home, the snowman in the garden was wearing a little white hat of fresh snow, and the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white.`] },
+    summer: { label: 'Summer', emoji: '☀️',
+        intro: [`It was a long, warm summer evening. The sun was still shining, the bees were still buzzing, and nobody felt the least bit like going to bed.`,
+                `It was the middle of summer: the time of ice creams, paddling pools, and long, golden evenings.`],
+        touch: [`Even {inPlace}, it felt like summer: the sun was warm and golden, and everything smelled of sunshine.`,
+                `{helper} handed out ice lollies, strawberry and lemon, and everyone licked them quickly, before they could melt.`],
+        touchAt: { sea: `Even under the sea, it was summer: the water was warm and sparkly, and the sunbeams came dancing down through the waves.`,
+                   northpole: `At the North Pole, it was summer, so the sun never set at all: it shone all night long, and the snow sparkled like sugar.` },
+        end: [`Back home, the sky was still a little bit light, because in summer the night comes late. A blackbird sang one last song from the garden wall, very softly.`] },
+    bonfire: { label: 'Bonfire Night', emoji: '🎆', endPref: 'fireworks',
+        intro: [`It was Bonfire Night. Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air.`,
+                `It was Bonfire Night, the night of sparklers, hot chocolate, and fireworks that go whoosh and fizz.`],
+        touch: [`Even {inPlace}, someone had lit a little bonfire, and everyone gathered round it to warm their hands and toast marshmallows.`,
+                `{helper} handed everyone a sparkler, and they wrote their names in the air in loops of gold.`],
+        touchAt: { sea: `Even under the sea, it was Bonfire Night: the jellyfish glowed red and gold and green, like underwater fireworks.`,
+                   moon: `Even on the moon, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.`,
+                   space: `Even in space, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.` },
+        end: [`Back home, {Name} looked out of the window just in time to see the very last firework fizz softly across the sky, gold and silver. Then everything was quiet.`] }
+};
+// The join-in line: some special words, said together a few times through the story, so the children can join in.
+KIT_LITTLE.joins = {
+    hooray: { label: 'Hip, hip, hooray!', emoji: '🙌', line: `Hip, hip, hooray, we'll find a way!` },
+    brave: { label: 'Brave and kind', emoji: '💪', line: `Brave and kind, brave and kind, we never leave a friend behind!` },
+    onetwo: { label: 'One, two, three', emoji: '🔢', line: `One, two, three, as brave as brave can be!` },
+    stamp: { label: 'Stamp and clap', emoji: '👏', line: `Stamp your feet and clap your hands, we're the bravest in all the lands!` },
+    tryagain: { label: 'Try again', emoji: '⭐', line: `Try and try and try again, and we will get there in the end!` },
+    own: { label: 'Our own words', emoji: '✏️', line: '' }
+};
+KIT_LITTLE.joinText = {
+    intro: [`Now, {Name} knew some special words, just for when things got tricky. And you can say them too! Here they are: "{join}"`,
+            `{Name} had some special words, the ones for being brave. Can you say them too? Here they are: "{join}"`],
+    cue: [`"Uh-oh," said {Speaker}. "Time for the special words!" And everyone said them together: "{join}"`,
+          `Everyone took a deep breath, and said the special words, loud and clear: "{join}"`,
+          `"All together now!" said {Speaker}. And they all said: "{join}"`,
+          `{friend} looked at {Name}, and {Name} looked at {friend}, and everyone knew just what to say: "{join}"`],
+    end: [`On the way to bed, {Name} whispered the special words one last time, very, very softly: "{join}"`]
+};
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -1786,7 +1858,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.44';
+const APP_VERSION = '0.45';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2068,7 +2140,13 @@ function buildStory(o) {
     const tiny = len === 'tiny';   // a very short story: no journey unless one is chosen, and it ends asleep
     let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : tiny ? null : (r => r < 0.7 ? 'secret' : r < 0.9 ? rnd(others) : null)(Math.random());
     const conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
-    const endK = o.ending && kit.endingsList[o.ending] ? o.ending : (len === 'tiny' || Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
+    // A season or special day, and its favourite ending (now and then, if no ending is chosen)
+    const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
+    const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' ? 'sleep'
+        : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
+    // The join-in line: one of the kit's, or the family's own words
+    const JN = kit.joins || {}, joinK = o.join && JN[o.join] ? o.join : null;
+    const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
     let P = kit.places[placeK]; const Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, C = conflictK ? kit.conflicts[conflictK] : null, E = kit.endingsList[endK];
 
@@ -2135,7 +2213,7 @@ function buildStory(o) {
         papaWith: papa ? kit.papaIntro : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', tripOver: G ? G.trip : '', gateBack: G ? G.back : '',
         changeWhen: G && G.when || 'as they went', changeMany: '', changeOne: '', changeLook: '', changePapa: '',
-        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: ''
+        changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine
     };
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
     let animal = null;
@@ -2154,8 +2232,9 @@ function buildStory(o) {
         tok.changeBack = [CH && (people.length || papa) ? GT.back : '', animal ? GT.backAnimal : ''].filter(Boolean).join(' ');
     }
     let helperNamed = false;
-    const once = t => t.replace(/\{(\w+)\}/g, (m, k) => {
-        if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true; return v; }
+    const once = t => t.replace(/\{(\w+)\}/g, (m, k, off, str) => {
+        if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true;
+            return v.includes(', who') && /^ \w/.test(str.slice(off + m.length, off + m.length + 2)) ? v + ',' : v; }
         if (k === 'Speaker') return names[speaker++ % names.length];
         return tok[k] != null ? tok[k] : m;
     });
@@ -2185,6 +2264,7 @@ function buildStory(o) {
         });
         setCast(members);
     } else add(kit.openings, 'open');
+    if (SE) add(SE.intro, 'sintro.' + seasonK);   // Christmas Eve, a snowy day...
     if (n >= 2) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');
         pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => put(tr[i], key + '#' + i)); }
     if (n >= 2) powerPlan.forEach(q => put(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
@@ -2197,6 +2277,8 @@ function buildStory(o) {
     if (F.quirkLine) put(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [MO[friendTr.mood] ? charLine(MO[friendTr.mood].intro, F.name, F.pron) : '', looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'ftraits'); }
     if (worryPlan) put(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
+    const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
+    if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     // --- The journey there ---
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
         const GT = kit.gateText;
@@ -2213,9 +2295,11 @@ function buildStory(o) {
     }
     else add(P.arrive, 'arrive.' + placeK);
     if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }
+    if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
     // --- The adventure ---
     add(Q.start, 'start.' + probK);
     if (friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
+    if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     const nSearch = n >= 2 ? Q.search.length : 1;
     put(Q.search[0], 'search.' + probK + '#0');
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
@@ -2237,6 +2321,7 @@ function buildStory(o) {
     if (papa) add(kit.papaHero, 'papahero');
     if (friendTr && !tiny && BE[friendTr.best]) add(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best);   // the friend's moment to shine
     if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) add(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best);
+    if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     add(Q.helper, 'helper.' + probK);
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
@@ -2265,9 +2350,11 @@ function buildStory(o) {
         put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
         setCast(members.filter(m => !m.char));
     }
+    if (SE) add(SE.end, 'send.' + seasonK);   // the tree twinkling, the snow still falling...
     if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.who), 'wover.' + worryPlan.key);
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
     if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
+    if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
     else { add(kit.goodnight, 'gnight'); if (endK === 'happily') put(kit.happilyLine, 'happily'); }
 
@@ -2278,17 +2365,19 @@ function buildStory(o) {
     const changed = gateOn && G.change && (ppl.length || papa) ? { who: andList(ppl.map(x => x.name).concat(F.pal ? [F.name] : [], papa ? [tok.papa] : [])), many: G.change.many, look: G.change.look } : null;
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
-    return { id: newId('s'), kind: 'kit', title, emoji: sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed },
+    return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
+             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, cast, changed, season: seasonK, join: joinLine },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
+/** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
+function cleanJoin(v) { let t = String(v || '').replace(/[{}<>"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120); if (t && !/[.!?]$/.test(t)) t += '!'; return t; }
 function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; return Math.max(1, Math.round(w / (145 * S.rate) + paras.length * 0.03)); }
 
 
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, length: 'short' }, pinOk = false, pinNext = null;
+let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' }, pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story'];
 function tabsHtml() {
@@ -2530,18 +2619,21 @@ function buildHtml() {
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b> at the bottom: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       ${whoRowHtml()}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
+      ${seasonTop() ? seasonRowHtml() : ''}
       <h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
-      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, naughty one, theme, powers, ending and more</span></button>
+      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, ${seasonTop() ? '' : 'special day, '}naughty one, theme, powers, ending, join-in line and more</span></button>
       ${moreOpen ? `<div class="morebox">
       <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}${choice.friend ? '' : rowNote('Leave it, and a friend is picked for you.')}
       <h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : '') : rowNote('Leave it, and it\'s usually the Secret Way, with its gatekeeper.')}
+      ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
       <h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote('Always gentle, and always made up properly before the end.') : ''}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
       ${powerRowHtml()}
       ${worryRowHtml()}
       <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
+      ${joinRowHtml()}
       </div>` : ''}
       ${rs ? `<button class="go" onclick="remakeAsk()">✨ Make it</button><button class="alt" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : `<button class="go" onclick="tellStory()">Tell me a story</button>
       <button class="alt" onclick="surprise()">🎲 Surprise me</button>
@@ -2550,11 +2642,26 @@ function buildHtml() {
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
 }
 let moreOpen = false;
-const moreCount = () => ['friend', 'transport', 'power', 'worry', 'ending'].filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
+/** In December, the special day sits with the main choices (Christmas is first in the list). */
+function seasonTop() { const d = new Date(window.__now || Date.now()); return d.getMonth() === 11 && d.getDate() <= 26; }
+function seasonRowHtml() {
+    const SE = MODES[S.mode].kit.seasons || {};
+    return `<h2 class="lab">Season or special day</h2>${tiles('season', SE, 'g3')}${choice.season ? '' : rowNote('Leave it for an ordinary day.')}`;
+}
+function joinRowHtml() {
+    const JN = MODES[S.mode].kit.joins || {}, own = choice.join === 'own';
+    const line = choice.join ? (own ? cleanJoin(choice.joinOwn) : JN[choice.join].line) : '';
+    return `<h2 class="lab">Join-in line</h2>${tiles('join', JN, 'g3')}
+      ${own ? `<input class="inp" id="joinOwn" maxlength="120" placeholder="Your own words, for example: Wiggle and giggle, off we go!" value="${esc(choice.joinOwn || '')}" oninput="setJoinOwn(this.value)" style="margin-top:10px">` : ''}
+      ${rowNote(!choice.join ? 'Leave it for no join-in line. Choose one, and everyone says it together a few times in the story, so the children can join in.'
+        : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;
+}
+function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinOwn', choice.joinOwn); }
+const moreCount = () => ['friend', 'transport', 'power', 'worry', 'ending', 'join'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
 function surprise() {
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
     choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
-               problem: null, power: null, worry: null, ending: null, length: choice.length };
+               problem: null, power: null, worry: null, ending: null, season: null, join: null, joinOwn: choice.joinOwn, length: choice.length };
     tellStory();
 }
 
@@ -2611,7 +2718,7 @@ function storyDetails(s) {
     const lines = [`StoryTime ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by StoryTime'}`];
     if (s.plan) lines.push(`Heroes: ${(p.heroes || []).join(', ')}`, `Friend: ${p.friend}`, `Where: ${lab(kit.places, p.place)}`, `Getting there: ${lab(kit.transport, p.transport)}`,
         `Adventure: ${lab(kit.problems, p.problem)}`, `Naughty one: ${p.naughty ? lab(naughtyAll(), p.naughty) : 'none'}`, `Conflict: ${lab(kit.conflicts, p.conflict)}`,
-        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
+        `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Join-in line: ${p.join || 'none'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
     if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
     return lines.join('\n');
 }
@@ -2681,6 +2788,7 @@ function pictureRules(s) {
     const lines = [`- Style: soft, gentle watercolour, like a classic children's picture book. Warm evening colours. Calm, cosy and happy: nothing scary.`,
         `- No words, letters or titles anywhere in the picture.`,
         `- Show a happy moment from the story${pl ? ', ' + pl.inPlace : ''}.`];
+    if (p.season && kit.seasons && kit.seasons[p.season]) lines.push(`- It is ${kit.seasons[p.season].label === 'Birthday' ? 'a birthday' : kit.seasons[p.season].label}: show a little of that too.`);
     if (cast.length) lines.push(`- Who is in it, and what they look like. Keep them looking exactly like this:`, ...cast.map(c => `  • ${c.name}${c.look ? ': ' + c.look : ''}`));
     if (heroes.length > 1) lines.push(`- ${andList(heroes)} are equally important: show them the same size, side by side, and all clearly visible.`);
     if (p.changed) lines.push(`- In this part of the story, ${p.changed.who} have turned into ${p.changed.many}, ${p.changed.look}, but you can still tell who is who.`);
@@ -3147,7 +3255,7 @@ function choicesFull(s) {
         ['Theme', (p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'None'],
         ['Special power', (p.powers || []).map(q => lab(kit.powers, q.key) + (q.who != null && hs[q.who] ? ` (${hs[q.who]})` : '')).join(', ') || 'None'],
         ['To grow through', p.worry ? lab(kit.worries, p.worry.key) + (p.worry.who != null && hs[p.worry.who] ? ` (${hs[p.worry.who]})` : '') : 'None'],
-        ['Ending', lab(kit.endingsList, p.ending)], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
+        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
 }
 function expandHtml(s) {
     const pics = (s.pic ? [{ k: s.id + '|pic', t: s.pic, cover: true }] : []).concat((s.morePics || []).map(p => Object.assign({}, p)));
@@ -3181,7 +3289,7 @@ function startRemake(id) {
     const p = s.plan, c = Object.assign({ heroes: [], themes: [] }, JSON.parse(JSON.stringify(s.choice || {})));
     c.place = c.place || p.place; c.problem = c.problem || p.problem; c.transport = c.transport || p.transport || 'none';
     c.naughty = c.naughty && c.naughty !== 'none' ? c.naughty : (p.naughty || 'none'); c.conflict = c.conflict && c.conflict !== 'none' ? c.conflict : (p.conflict || 'none');
-    c.ending = c.ending || p.ending; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
+    c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
     choice = c; if (!choice.friend) { const fl = friendList(); choice.friend = Object.keys(fl).find(k => fl[k].name === p.friend) || null; }
     remakeFrom = id; moreOpen = true; go('build');
 }
