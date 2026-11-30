@@ -252,6 +252,11 @@ img.spic.inline{margin:18px 0}
 #tour .tbtns .tnext{flex:1.4;background:linear-gradient(180deg,var(--gold),var(--gold2))}
 h2.lab.moresec{margin:26px 2px 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.07);font-size:14px;border:2px solid transparent}
+.tchip.on{border-color:var(--gold);background:rgba(255,210,122,.16);color:var(--gold);font-weight:700}
+.tchip.def{border-color:rgba(255,210,122,.35);border-style:dashed}
+.hint2{color:var(--soft);font-size:13px}
 </style>
 </head>
 <body>
@@ -1498,6 +1503,116 @@ KIT_LITTLE.heroes = reorder(KIT_LITTLE.heroes, ['dragon', 'bunny', 'hedgehog', '
 KIT_LITTLE.problemGroups = [['Finding', ['teddy', 'duckling', 'lullaby', 'treasure']], ['Magic', ['door', 'bean', 'wishes', 'rainbow', 'elves']], ['Helping', ['storm', 'birthday']]];
 
 // =====================================================================
+// V0.43: step 2. Character (mood), Appearance and Best thing for every character, new character types,
+// the Noisy Ogre, and four more things to grow through.
+// In these texts {X} is the character, {xhe} {xhim} {xhis} {XHe} their pronouns.
+// =====================================================================
+Object.assign(KIT_LITTLE.naughty.giant, { label: 'Noisy Ogre', full: 'a big, noisy ogre called Bodger' });
+KIT_LITTLE.moods = {
+    cheerful: { label: 'Cheerful', emoji: '😄', intro: '{X} was always cheerful, and whistled a happy tune wherever {xhe} went.',
+        react: ['"Don\'t worry," said {X}, with a great big smile. "We\'ll sort this out in no time!"', '{X} clapped {xhis} hands. "An adventure!" {xhe} said happily. "Hooray!"'] },
+    gentle: { label: 'Gentle', emoji: '🕊️', intro: '{X} was the gentlest friend you could ever meet, with a soft, kind voice.',
+        react: ['"We\'ll do this together," said {X} softly, "slowly and kindly."', '{X} put a gentle hand on everyone\'s shoulder. "There, there," {xhe} said. "It will be all right."'] },
+    silly: { label: 'Silly', emoji: '🤪', intro: '{X} was wonderfully silly, and could make anyone laugh, even on a rainy day.',
+        react: ['{X} pulled the silliest face anyone had ever seen, and everyone burst out laughing, which made them all feel braver.', '{X} stood on one leg and said, "This is my thinking position." Everyone giggled, and then they all stood on one leg too.'] },
+    wise: { label: 'Wise', emoji: '🦉', intro: '{X} was very wise, and always knew just the right thing to say.',
+        react: ['{X} thought for a moment. "Let\'s not rush," {xhe} said. "Let\'s think about this carefully."', '"Every problem has an answer," said {X} wisely. "We just have to find it."'] },
+    shy: { label: 'Shy', emoji: '🙈', intro: '{X} was a little bit shy, but very, very kind.',
+        react: ['{X} went a little bit pink, and hid behind {Name} for a moment. Then {xhe} gave a small, brave smile.', '{X} didn\'t say much, but {xhe} squeezed {Name}\'s hand, and that said everything.'] },
+    clumsy: { label: 'Clumsy', emoji: '🤸', intro: '{X} was rather clumsy, and was always bumping into things, but nobody minded one bit.',
+        react: ['{X} tripped over {xhis} own feet, bump! But {xhe} jumped straight up again, and laughed.', 'Oops! {X} knocked over a pile of pebbles. "Sorry!" {xhe} said, and everyone helped {xhim} pile them up again.'] },
+    bossy: { label: 'Bossy but kind', emoji: '📣', intro: '{X} could be a little bit bossy, but {xhe} had a heart of gold.',
+        react: ['"Right, everyone, listen to me!" said {X}. Then {xhe} remembered, and added, "Please." Everybody smiled.', '"Follow me, and do exactly as I say," said {X}. Then {xhe} smiled. "Well, nearly exactly."'] },
+    gloomy: { label: 'Gloomy but kind', emoji: '🌧️', intro: '{X} was a little bit gloomy, and always expected the worst, but {xhe} was the kindest friend anyone could wish for.',
+        react: ['"Oh dear," sighed {X}. "I expect it will all go wrong." But {xhe} came along anyway, because that\'s what friends do.', '"It\'s probably hopeless," said {X} in a small, gloomy voice. "But I\'ll help, of course."'] } };
+KIT_LITTLE.bests = {
+    brave: { label: 'Brave', emoji: '🦁', shine: ['Then it was {X}\'s turn to shine. {XHe} was brave, so {xhe} went first, step by careful step, and showed everyone the way.', 'Everyone felt a bit nervous, but not {X}. Being brave was {xhis} best thing, so {xhe} stepped forward and said, "Follow me."'] },
+    kind: { label: 'Kind', emoji: '💗', shine: ['Then it was {X}\'s turn to shine. {XHe} was kind, so {xhe} spoke gently to a little creature who was hiding nearby, and soon it was happy to help them.', 'Being kind was {X}\'s best thing. {XHe} shared {xhis} snack with a hungry little mouse, and the grateful mouse showed them a secret short cut.'] },
+    patient: { label: 'Patient', emoji: '🐢', shine: ['Then it was {X}\'s turn to shine. {XHe} was patient, so {xhe} waited, and watched, and waited some more, until at last the answer appeared.', 'Being patient was {X}\'s best thing. While everyone else hurried, {xhe} took {xhis} time, and that was exactly what was needed.'] },
+    funny: { label: 'Funny', emoji: '😂', shine: ['Then it was {X}\'s turn to shine. {XHe} told a joke so silly that everyone laughed, and laughing made everyone feel brave again.', 'Being funny was {X}\'s best thing. When everyone was feeling glum, {xhe} did a wobbly little dance, and soon they were all giggling and ready to try again.'] },
+    clever: { label: 'Clever', emoji: '💡', shine: ['Then it was {X}\'s turn to shine. {XHe} thought hard, and came up with a brilliant plan.', 'Being clever was {X}\'s best thing. "I\'ve got it!" {xhe} said, and explained a plan so good that everyone cheered.'] },
+    strong: { label: 'Strong', emoji: '💪', shine: ['Then it was {X}\'s turn to shine. {XHe} was strong, so {xhe} lifted the heavy thing out of the way, all by {xhim}self.', 'Being strong was {X}\'s best thing. Heave! Ho! {XHe} pushed and pulled, and cleared the way for everyone.'] },
+    listener: { label: 'Good listener', emoji: '👂', shine: ['Then it was {X}\'s turn to shine. {XHe} listened very carefully, and heard a tiny voice that nobody else had noticed.', 'Being a good listener was {X}\'s best thing. {XHe} listened to everyone\'s ideas, and put them together into one very good idea.'] },
+    finder: { label: 'Good at finding things', emoji: '🔎', shine: ['Then it was {X}\'s turn to shine. {XHe} looked in all the right places, and spotted something important.', 'Being good at finding things was {X}\'s best thing. "Look!" {xhe} said, pointing. "Over there, behind that rock!"'] } };
+// Appearance: up to three. 'adj' words describe them; 'with' words are things they have; a colour is what they wear.
+KIT_LITTLE.looksOpts = {
+    tall: { label: 'Tall', adj: 'tall' }, tiny: { label: 'Tiny', adj: 'tiny' }, round: { label: 'Round', adj: 'round' }, thin: { label: 'Thin', adj: 'thin' },
+    scruffy: { label: 'Scruffy', adj: 'scruffy' }, neat: { label: 'Neat', adj: 'neat and tidy' },
+    beard: { label: 'Beard', with: 'a big bushy beard' }, curly: { label: 'Curly hair', with: 'curly hair' }, glasses: { label: 'Glasses', with: 'round glasses' },
+    boots: { label: 'Big boots', with: 'big boots' }, freckles: { label: 'Freckles', with: 'freckles' },
+    red: { label: 'Red', colour: 'red' }, blue: { label: 'Blue', colour: 'blue' }, green: { label: 'Green', colour: 'green' }, yellow: { label: 'Yellow', colour: 'yellow' },
+    purple: { label: 'Purple', colour: 'purple' }, pink: { label: 'Pink', colour: 'pink' } };
+// Defaults, so nothing has to be set up
+KIT_LITTLE.traitDefaults = {
+    type: { giant: { mood: 'gentle', looks: ['tall', 'round'], best: 'strong' }, fairy: { mood: 'cheerful', looks: ['tiny'], best: 'kind' }, witch: { mood: 'silly', looks: [], best: 'clever' },
+        wizard: { mood: 'wise', looks: ['beard'], best: 'clever' }, elf: { mood: 'cheerful', looks: ['tiny'], best: 'finder' }, mermaid: { mood: 'gentle', looks: [], best: 'kind' },
+        princess: { mood: 'cheerful', looks: [], best: 'kind' }, prince: { mood: 'cheerful', looks: [], best: 'brave' }, spider: { mood: 'gentle', looks: [], best: 'kind' },
+        animal: { mood: 'cheerful', looks: [], best: 'finder' }, unicorn: { mood: 'gentle', looks: [], best: 'kind' }, knight: { mood: 'cheerful', looks: [], best: 'brave' },
+        pixie: { mood: 'silly', looks: ['tiny'], best: 'finder' }, dragon: { mood: 'cheerful', looks: [], best: 'brave' } },
+    hero: { dragon: { mood: 'cheerful', best: 'brave' }, bunny: { mood: 'cheerful', best: 'finder' }, hedgehog: { mood: 'shy', best: 'finder' }, wolfy: { mood: 'cheerful', best: 'strong' },
+        buttercup: { mood: 'gentle', best: 'kind' }, knight: { mood: 'cheerful', best: 'brave' }, pirate: { mood: 'bossy', best: 'brave' }, robot: { mood: 'clumsy', best: 'clever' } },
+    friend: { unicorn: { mood: 'gentle', best: 'kind' }, puppy: { mood: 'cheerful', best: 'finder' }, kitten: { mood: 'gentle', best: 'listener' }, teddy: { mood: 'gentle', best: 'kind' },
+        owl: { mood: 'wise', best: 'clever' }, fairy: { mood: 'silly', best: 'finder' } } };
+// New character types (for your own characters)
+Object.assign(KIT_LITTLE.charTypes, {
+    animal: { label: 'Talking animal', emoji: '🦡', noun: '{species}', kind: 'a friendly {species}', a_hero: 'a little {species}', house: 'a cosy burrow', land: 'forest', look: 'a friendly {species}',
+        bed: 'a cosy nest of soft leaves and moss', hello: 'gave a friendly wave of {xhis} paw',
+        traits: ['{X} was a friendly {species} with bright, twinkly eyes, who knew every path and every puddle for miles around.', '{X} loved a good chat, a good snack, and a good adventure, and not always in that order.'],
+        skill: ['{X} sniffed the air with {xhis} clever nose. "This way," {xhe} said, and led them straight along the right path.', '{X} knew all the other animals, and soon a rabbit, two mice and a robin were all helping them look.'],
+        friendBed: '{X} curled up in a cosy nest at the foot of the bed, and tucked {xhis} nose under {xhis} tail.',
+        cross: 'a cross, grumbly {species}', bad: '{NHe} had dug holes all along the path, so that everyone kept tripping over. "Go away!" {nhe} growled.' },
+    unicorn: { label: 'Unicorn', emoji: '🦄', noun: 'unicorn', kind: 'a gentle unicorn', a_hero: 'a little unicorn', house: 'a meadow full of flowers', land: 'fairyland', look: 'a white unicorn with a rainbow mane and a golden horn',
+        bed: 'a bed of soft clover under the stars', hello: 'tossed {xhis} rainbow mane',
+        traits: ['{X} had a mane of every colour of the rainbow, and a golden horn that glowed softly in the dark.', 'Wherever {X} trotted, little flowers popped up in {xhis} hoof prints.'],
+        skill: ['{X}\'s golden horn began to glow, brighter and brighter, until it lit up the whole way ahead.', '"Climb on my back," said {X}, and away they galloped, so fast that the wind whistled in their ears.'],
+        friendBed: '{X} curled up at the foot of the bed, {xhis} horn glowing softly, like a night-light.',
+        cross: 'a cross unicorn with a stormy mane', bad: '{NHe} stamped {nhis} hooves, and all the flowers turned grey. "No more pretty things!" {nhe} neighed crossly.' },
+    knight: { label: 'Knight', emoji: '🛡️', noun: 'knight', kind: 'a brave knight', a_hero: 'a little knight', house: 'a stone tower', land: 'castle', look: 'a knight in shining armour',
+        bed: 'a bed with a patchwork quilt, and a wooden sword hung on the bedpost', hello: 'gave a clanky bow',
+        traits: ['{X} had shining armour that went clank, clank, clank, and the bravest heart in the land.', '{X} was always polite, always kind, and always ready to help anyone in trouble.'],
+        skill: ['{X} held up {xhis} shiny shield, and everyone sheltered safely behind it.', '"Leave this to me," said {X}, and marched bravely ahead, clank, clank, clank, to make sure the way was safe.'],
+        friendBed: '{X} took off {xhis} clanky armour, piece by piece, and fell asleep in a chair, snoring gently.',
+        cross: 'a cross knight with a dented helmet', bad: '{NHe} stood in the middle of the path with {nhis} arms folded. "Nobody shall pass!" {nhe} bellowed.' },
+    pixie: { label: 'Pixie', emoji: '🍄', noun: 'pixie', kind: 'a tiny pixie', a_hero: 'a tiny pixie', house: 'a tiny house inside a toadstool', land: 'fairyland', look: 'a tiny pixie in a pointy hat',
+        bed: 'a bed made from half a walnut shell', hello: 'tipped {xhis} pointy hat',
+        traits: ['{X} was no bigger than a thimble, with a pointy hat and the quickest feet in the world.', '{X} knew every secret path, and could hide anywhere, even inside a daisy.'],
+        skill: ['{X} gave a special pixie whistle, and a trail of tiny glowing lights appeared, showing the way.', '"Follow me," said {X}. Pixies know every secret path, and {xhe} led them along a hidden trail, quick as a whisper.'],
+        friendBed: '{X} curled up in half a walnut shell, with {xhis} pointy hat hung on the bedpost.',
+        cross: 'a cross little pixie with a scowl', bad: '{NHe} had hidden all the signposts, and turned the paths round, so that nobody could find their way. "Hee hee!" {nhe} giggled.' },
+    dragon: { label: 'Dragon', emoji: '🐉', noun: 'dragon', kind: 'a friendly dragon', a_hero: 'a little dragon', house: 'a warm, snug cave', land: 'mountain', look: 'a small, friendly dragon with shiny scales',
+        bed: 'a warm nest in a snug cave', hello: 'puffed a little smoke ring',
+        traits: ['{X} had shiny scales, little wings, and a warm, rumbly laugh. When {xhe} sneezed, out came a puff of glittery smoke.', '{X} was the friendliest dragon in the whole wide world, and only ever breathed warm, cosy air.'],
+        skill: ['{X} breathed a gentle, glowing flame, and lit up the way like a lantern.', '"Hop on!" said {X}, and flew them all over the treetops, and landed gently, just where they needed to be.'],
+        friendBed: '{X} curled up by the window, and breathed a warm, cosy breath that kept everyone snug all night.',
+        cross: 'a cross dragon with smoke puffing out of its nose', bad: '{NHe} puffed out great clouds of smoke, until nobody could see a thing. "Go away!" {nhe} rumbled.' } });
+// Four more things to grow through
+Object.assign(KIT_LITTLE.worries, {
+    greedy: { label: 'Always wants more', emoji: '🍭',
+        intro: '{Name} always wanted more: one more sweet, one more toy, one more of everything. "More, please!" {he} would say, even when {he} already had plenty.',
+        wobble: ['{Name} had a handful of lovely berries, but {he} wanted more, and more, until {his} tummy felt quite uncomfortable. "Maybe I have enough," {he} said slowly.',
+                 'There was a big pile of shiny pebbles. {Name} wanted them all! But then {he} saw how happy just one pebble made a little mouse, and {he} smiled.'],
+        overcome: ['On the way home, {Name} thought about the day. "Do you know," {he} said, "having enough feels just as nice as having more."',
+                   '{Name} had learned something lovely: when you already have plenty, the best thing to do with the rest is to share it.'] },
+    screens: { label: 'Too much screen time', emoji: '📺',
+        intro: '{Name} loved the television and the tablet, and always wanted just one more programme, or just one more game.',
+        wobble: ['For a moment, {Name} wished {he} was at home, watching a programme. Then {he} looked around. "This is better than any programme!" {he} said.',
+                 '"I bet there\'s nothing like this on the tablet," said {friend}. {Name} laughed. "No," {he} said. "This is much more exciting."'],
+        overcome: ['When they got home, {Name} didn\'t ask for the television at all. "Can we play a game instead?" {he} asked. "A real one?"',
+                   '{Name} had found out something wonderful: the very best adventures don\'t happen on a screen. They happen when you go out and play.'] },
+    forgetful: { label: 'Forgetful', emoji: '🧦',
+        intro: '{Name} was a little bit forgetful. {He} forgot {his} coat, {his} shoes, and sometimes even what {he} had gone upstairs for.',
+        wobble: ['"Oh no," said {Name}. "I\'ve forgotten what we were looking for!" {friend} smiled. "Let\'s make up a little rhyme, so we remember." And they did.',
+                 '{Name} nearly forgot the most important thing of all. But {he} remembered the trick: say it three times, out loud. And it worked!'],
+        overcome: ['On the way home, {Name} said the little rhyme again, and remembered every single thing. "I\'m going to use rhymes for everything now," {he} said.',
+                   '{Name} had learned a clever trick: when there\'s something important, make a little list, or say it three times. Then even the most forgetful person remembers.'] },
+    untidy: { label: 'Untidy', emoji: '🧸',
+        intro: '{Name}\'s bedroom was very, very untidy. There were toys on the floor, socks on the chair, and books under the bed.',
+        wobble: ['"Where did I put it?" said {Name}, searching high and low. "If only I\'d put it away properly!"',
+                 '{friend} kept everything tidy in {fhis} little bag, and found things in a flash. "That\'s clever," said {Name}. "Maybe tidy is better."'],
+        overcome: ['When they got home, {Name} put all the toys back on the shelf, and the socks in the drawer. "Now I\'ll always know where everything is," {he} said.',
+                   '{Name} had learned something useful: when everything has a home, it\'s easy to find. And a tidy room is much nicer to sleep in, too.'] } });
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -1572,7 +1687,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.42';
+const APP_VERSION = '0.43';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1684,21 +1799,46 @@ function charsAll() {
 }
 const ROLE_TOK = { hero: ['Name', 'he', 'him', 'his', 'He', 'His'], friend: ['friend', 'fhe', 'fhim', 'fhis', 'FHe', 'FHis'], naughty: ['naughty', 'nhe', 'nhim', 'nhis', 'NHe', 'NHis'] };
 function asRole(t, role) { const r = ROLE_TOK[role]; return t.replace(/\{X\}/g, '{' + r[0] + '}').replace(/\{xhe\}/g, '{' + r[1] + '}').replace(/\{xhim\}/g, '{' + r[2] + '}').replace(/\{xhis\}/g, '{' + r[3] + '}').replace(/\{XHe\}/g, '{' + r[4] + '}').replace(/\{XHis\}/g, '{' + r[5] + '}'); }
-const charHome = c => { const kit = MODES[S.mode].kit, T = kit.charTypes[c.type]; return (String(c.house || '').trim() || T.house) + ' ' + kit.places[c.place].inPlace; };
+function ctype(c) {
+    const T = MODES[S.mode].kit.charTypes[c.type] || MODES[S.mode].kit.charTypes.giant;
+    if (c.type !== 'animal') return T;
+    const sp = String(c.species || '').replace(/[{}<>]/g, '').trim().toLowerCase() || 'badger', fix = v => typeof v === 'string' ? v.replace(/\{species\}/g, sp) : Array.isArray(v) ? v.map(fix) : v;
+    return Object.fromEntries(Object.entries(T).map(([k, v]) => [k, fix(v)]));
+}
+/** A character's Character (mood), Appearance and Best thing: what a grown-up chose, or the defaults. */
+function traitsFor(kind, key, obj) {
+    const D = MODES[S.mode].kit.traitDefaults || {}, m = kind === 'char' ? obj : ((S.charMods || {})[kind + ':' + key] || {});
+    const d = kind === 'char' ? (D.type || {})[obj.type] || {} : (D[kind] || {})[key] || {};
+    return { mood: m.mood || d.mood || '', best: m.best || d.best || '', looks: (m.looks && m.looks.length ? m.looks : d.looks || []), chosenLooks: m.looks || [] };
+}
+function looksWords(looks) {
+    const O = MODES[S.mode].kit.looksOpts || {}, L = (looks || []).map(k => O[k]).filter(Boolean);
+    return { adj: L.filter(o => o.adj).map(o => o.adj), withs: L.filter(o => o.with).map(o => o.with), colour: (L.find(o => o.colour) || {}).colour };
+}
+function looksLine(name, looks) {
+    const w = looksWords(looks); if (!w.adj.length && !w.withs.length && !w.colour) return '';
+    if (w.adj.length) return `${name} was ${andList(w.adj)}${w.withs.length ? ', with ' + andList(w.withs) : ''}${w.colour ? ', and always wore ' + w.colour : ''}.`;
+    if (w.withs.length) return `${name} had ${andList(w.withs)}${w.colour ? ', and always wore ' + w.colour : ''}.`;
+    return `${name} always wore ${w.colour}.`;
+}
+function looksPhrase(looks) { const w = looksWords(looks); return [...w.adj, ...w.withs.map(x => 'with ' + x), w.colour ? 'wearing ' + w.colour : ''].filter(Boolean).join(', '); }
+/** A line about one character: {X} is them, {xhe} {xhim} {xhis} {XHe} their pronouns. */
+function charLine(t, name, pron) { const he = pron === 'he'; return t.replace(/\{X\}/g, name).replace(/\{xhe\}/g, he ? 'he' : 'she').replace(/\{xhim\}/g, he ? 'him' : 'her').replace(/\{xhis\}/g, he ? 'his' : 'her').replace(/\{XHe\}/g, he ? 'He' : 'She'); }
+const charHome = c => { const kit = MODES[S.mode].kit, T = ctype(c); return (String(c.house || '').trim() || T.house) + ' ' + kit.places[c.place].inPlace; };
 const quirkOf = c => String(c.quirk || '').replace(/[{}]/g, '').trim().replace(/[.!\s]+$/, '');
 function charHero(c) {
-    const T = MODES[S.mode].kit.charTypes[c.type], q = quirkOf(c);
-    return { label: c.name, emoji: T.emoji, a_hero: T.a_hero, name: c.name, pron: c.pron === 'he' ? 'he' : 'she', home: charHome(c), bed: T.bed,
+    const T = ctype(c), q = quirkOf(c);
+    return { tr: traitsFor('char', null, c), label: c.name, emoji: T.emoji, a_hero: T.a_hero, name: c.name, pron: c.pron === 'he' ? 'he' : 'she', home: charHome(c), bed: T.bed,
              traits: T.traits.map(t => asRole(t, 'hero')), quirkLine: q ? `Everyone knew one special thing about {Name}: ${q}.` : '' };
 }
 function charFriend(c) {
-    const T = MODES[S.mode].kit.charTypes[c.type], q = quirkOf(c);
-    return { label: c.name, emoji: T.emoji, name: c.name, pron: c.pron === 'he' ? 'he' : 'she', kind: T.kind, full: '{a_friend} called {friendName}, who lived in ' + charHome(c),
+    const T = ctype(c), q = quirkOf(c);
+    return { tr: traitsFor('char', null, c), label: c.name, emoji: T.emoji, name: c.name, pron: c.pron === 'he' ? 'he' : 'she', kind: T.kind, full: '{a_friend} called {friendName}, who lived in ' + charHome(c),
              hello: asRole(T.hello, 'friend'), skill: T.skill.map(t => asRole(t, 'friend')), bed: asRole(T.friendBed, 'friend'),
              quirkLine: q ? `Everyone knew one special thing about {friend}: ${q}.` : '', charType: c.type };
 }
-function spellbound(typeK, name, pron, placeK, label, emoji) {
-    const kit = MODES[S.mode].kit, T = kit.charTypes[typeK];
+function spellbound(typeK, name, pron, placeK, label, emoji, species) {
+    const kit = MODES[S.mode].kit, T = ctype({ type: typeK, species });
     return { label, emoji, name: typeK === 'witch' ? 'the wicked witch' : 'the cross ' + T.noun, pron: pron === 'he' ? 'he' : 'she', full: T.cross,
              meet: ['Suddenly, along came {naughtyFull}. ' + T.bad, kit.spell.meet2], won: kit.spell.won, join: kit.spell.join,
              spell: { name, full: `${name}, ${T.kind} from ${kit.places[placeK].place}` } };
@@ -1710,7 +1850,7 @@ function heroesAll() {
 }
 function naughtyAll() {
     const kit = MODES[S.mode].kit, o = {};
-    charsAll().filter(c => c.spell).forEach(c => { o['char:' + c.id] = spellbound(c.type, c.name, c.pron, c.place, c.name + ' (spell)', kit.charTypes[c.type].emoji); });
+    charsAll().filter(c => c.spell).forEach(c => { o['char:' + c.id] = spellbound(c.type, c.name, c.pron, c.place, c.name + ' (spell)', ctype(c).emoji, c.species); });
     Object.keys(kit.naughty).forEach(k => { const n = kit.naughty[k]; o[k] = n.spellType ? spellbound(n.spellType, n.spellName, n.pron, n.place, n.label, n.emoji) : n; });
     return o;
 }
@@ -1839,7 +1979,7 @@ function buildStory(o) {
     // The helper is whoever lives here (one of your characters), unless they're already in the story
     const inStory = new Set(names.concat(F.name, N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
     const residents = charsAll().filter(c => !c.spell && c.place === placeK && !inStory.has(c.name.trim().toLowerCase()));
-    if (residents.length) { const c = rnd(residents), CT = kit.charTypes[c.type], nm = c.name.toLowerCase().includes(CT.noun) ? c.name : c.name + ' the ' + cap(CT.noun);
+    if (residents.length) { const c = rnd(residents), CT = ctype(c), nm = c.name.toLowerCase().includes(CT.noun) ? c.name : c.name + ' the ' + cap(CT.noun);
         P = Object.assign({}, P, { helper: `${nm}, who lived in ${String(c.house || '').trim() || CT.house} ${P.inPlace}`, helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
     else if (P.helperAlt && inStory.has(P.helperShort.toLowerCase())) P = Object.assign({}, P, { helper: P.helperAlt, helperShort: P.helperAltShort, hshe: P.hsheAlt });
     const themes = (o.themes || []).filter(k => kit.themes && kit.themes[k]).slice(0, 2);
@@ -1849,7 +1989,7 @@ function buildStory(o) {
     const peoplePhrase = list => list.length === 1 ? (list[0].pron === 'he' ? 'a little boy' : 'a little girl')
         : ['', '', 'two', 'three', 'four'][list.length] + ' ' + (list.every(x => x.pron !== 'he') ? 'little girls' : list.every(x => x.pron === 'he') ? 'little boys' : 'children');
     const members = sh.fiction ? [{ name: H.name, pron: H.pron, a_hero: H.a_hero, home: H.home, bed: H.bed, char: true }]
-        : ppl.map(x => ({ name: x.name, pron: x.pron === 'he' ? 'he' : 'she' })).concat(chs.map(c => ({ name: c.name, pron: c.pron, a_hero: c.a_hero, home: c.home, bed: c.bed, char: true, quirkLine: c.quirkLine })));
+        : ppl.map(x => ({ name: x.name, pron: x.pron === 'he' ? 'he' : 'she' })).concat(chs.map(c => ({ name: c.name, pron: c.pron, a_hero: c.a_hero, home: c.home, bed: c.bed, char: true, quirkLine: c.quirkLine, tr: c.tr || (MODES[S.mode].kit.heroes[c.id] ? traitsFor('hero', c.id) : null) })));
     const castPhrase = list => { const pp = list.filter(m => !m.char), cc = list.filter(m => m.char); return andList((pp.length ? [peoplePhrase(pp)] : []).concat(cc.map(m => m.a_hero))); };
     const aHero = sh.fiction ? H.a_hero : castPhrase(members);
 
@@ -1941,7 +2081,7 @@ function buildStory(o) {
         const opening = ppl.length ? members.filter(m => !m.char) : [members[0]];
         setCast(opening); add(kit.openings, 'open');
         members.filter(m => !opening.includes(m)).forEach(m => {
-            put(`This story is about ${m.name} too: ${m.a_hero} who lived in ${m.home}, and who always joined in the fun.`, 'join');
+            put(`This story is about ${m.name} too: ${m.a_hero} who lived in ${m.home}, and who always joined in the fun.` + (m.tr && m.tr.chosenLooks.length ? ' ' + looksLine(m.name, m.tr.chosenLooks) : ''), 'join');
             if (m.quirkLine) put(m.quirkLine.replace(/\{Name\}/g, m.name), 'quirk');
         });
         setCast(members);
@@ -1950,8 +2090,13 @@ function buildStory(o) {
         pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => put(tr[i], key + '#' + i)); }
     if (n >= 2) powerPlan.forEach(q => put(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (H.quirkLine) put(H.quirkLine, 'quirk');
+    const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
+    const friendTr = F.pal ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
+    const MO = kit.moods || {}, BE = kit.bests || {};
+    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '', looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'htraits'); }
     if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
     if (F.quirkLine) put(F.quirkLine, 'fquirk');
+    if (friendTr && !tiny) { const ln = [MO[friendTr.mood] ? charLine(MO[friendTr.mood].intro, F.name, F.pron) : '', looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) put(ln, 'ftraits'); }
     if (worryPlan) put(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
     // --- The journey there ---
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
@@ -1969,6 +2114,7 @@ function buildStory(o) {
     if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => put(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }
     // --- The adventure ---
     add(Q.start, 'start.' + probK);
+    if (friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     const nSearch = n >= 2 ? Q.search.length : 1;
     put(Q.search[0], 'search.' + probK + '#0');
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
@@ -1988,6 +2134,8 @@ function buildStory(o) {
     if (skills[1] != null && n === 3) put(F.skill[skills[1]], skillKey + '#' + skills[1]);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (papa) add(kit.papaHero, 'papahero');
+    if (friendTr && !tiny && BE[friendTr.best]) add(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best);   // the friend's moment to shine
+    if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) add(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best);
     add(Q.helper, 'helper.' + probK);
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
@@ -2024,7 +2172,7 @@ function buildStory(o) {
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
     const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat([{ name: F.name, look: lookOf(F.name, F) }]);
-    if (papa) cast.push({ name: tok.papa, look: (S.papa.look || '').trim() || 'a kind grandad, a bit fat' });
+    if (papa) cast.push({ name: tok.papa, look: [(S.papa.look || '').trim() || 'a kind grandad, a bit fat', looksPhrase(S.papa.looks)].filter(Boolean).join(', ') });
     if (gateOn && keeper && !keeperIn) cast.push({ name: keeper.name, look: lookOf(keeper.name) || keeper.kind });
     const changed = gateOn && G.change && (ppl.length || papa) ? { who: andList(ppl.map(x => x.name).concat(F.pal ? [F.name] : [], papa ? [tok.papa] : [])), many: G.change.many, look: G.change.look } : null;
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
@@ -2408,11 +2556,12 @@ async function aiPasteBack(id) {
 /** How someone looks, for pictures: what a grown-up wrote, or a built-in description. */
 function lookOf(name, friendObj) {
     const kit = MODES[S.mode].kit, low = String(name || '').toLowerCase();
-    const kid = S.children.find(c => c.name.trim().toLowerCase() === low); if (kid) return (kid.look || '').trim() || (kid.pron === 'he' ? 'a little boy' : 'a little girl');
-    const ch = (S.chars || []).find(c => c.name.trim().toLowerCase() === low); if (ch) return (ch.look || '').trim() || (kit.charTypes[ch.type] || {}).look || '';
-    const hk = Object.keys(kit.heroes).find(k => kit.heroes[k].name.toLowerCase() === low); if (hk) return kit.looks[hk] || kit.heroes[hk].a_hero;
-    if (friendObj) { if (friendObj.pal) return (palsAll().find(f => f.name.toLowerCase() === low) || {}).look || kit.looks.pal; if (friendObj.charType) return ''; return kit.looks[friendObj.petKind || ''] || kit.looks[Object.keys(kit.friends).find(k => kit.friends[k].name === friendObj.name)] || friendObj.kind || ''; }
-    const fk = Object.keys(kit.friends).find(k => kit.friends[k].name.toLowerCase() === low); if (fk) return kit.looks[fk] || kit.friends[fk].kind;
+    const plus = (base, looks) => [String(base || '').trim(), looksPhrase(looks)].filter(Boolean).join(', ');
+    const kid = S.children.find(c => c.name.trim().toLowerCase() === low); if (kid) return plus((kid.look || '').trim() || (kid.pron === 'he' ? 'a little boy' : 'a little girl'), kid.looks);
+    const ch = (S.chars || []).find(c => c.name.trim().toLowerCase() === low); if (ch) return plus((ch.look || '').trim() || ctype(ch).look || '', traitsFor('char', null, ch).looks);
+    const hk = Object.keys(kit.heroes).find(k => kit.heroes[k].name.toLowerCase() === low); if (hk) return plus(kit.looks[hk] || kit.heroes[hk].a_hero, traitsFor('hero', hk).chosenLooks);
+    if (friendObj) { if (friendObj.pal) return (palsAll().find(f => f.name.toLowerCase() === low) || {}).look || kit.looks.pal; if (friendObj.charType) return ''; const fk2 = friendObj.petKind || Object.keys(kit.friends).find(k => kit.friends[k].name === friendObj.name); return plus(kit.looks[fk2] || friendObj.kind || '', fk2 ? traitsFor('friend', fk2).chosenLooks : []); }
+    const fk = Object.keys(kit.friends).find(k => kit.friends[k].name.toLowerCase() === low); if (fk) return plus(kit.looks[fk] || kit.friends[fk].kind, traitsFor('friend', fk).chosenLooks);
     const pal = palsAll().find(f => f.name.toLowerCase() === low); if (pal) return kit.looks.pal;
     return '';
 }
@@ -3591,12 +3740,44 @@ function kidCardHtml(c) {
       ${seg([['', 'Nothing'], ...Object.keys(kit.worries).map(k => [k, kit.worries[k].emoji + ' ' + kit.worries[k].label])], c.worry || '', `kidWorry.bind(null,'${c.id}')`)}
       <p>What ${esc(c.name || 'they')} look${c.name ? 's' : ''} like (optional, for pictures). For example: curly brown hair, freckles, a yellow dress.</p>
       <input class="inp" maxlength="160" value="${esc(c.look || '')}" placeholder="${c.pron === 'he' ? 'A little boy with...' : 'A little girl with...'}" oninput="kidSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">
+      ${traitsEditorHtml('kid:' + c.id, null, true)}
       <p>Real friends. They can be heroes too, or the Friend in a story.</p>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${(c.friends || []).map((f, i) => `<span class="palchip">${esc(f.name)} <small>${f.pron === 'he' ? 'he' : 'she'}</small><button onclick="kidPalRemove('${c.id}',${i})" aria-label="Remove ${esc(f.name)}">✕</button></span>`).join('') || '<span style="color:var(--soft);font-size:15px">None yet.</span>'}</div>
       <div style="display:flex;gap:6px;margin-top:8px;align-items:center"><input class="inp" id="pal-${c.id}" maxlength="20" placeholder="A friend's name" style="flex:1;min-width:0">
         <button class="btn" style="margin:0" onclick="kidPalAdd('${c.id}','she')">Add (she)</button><button class="btn" style="margin:0" onclick="kidPalAdd('${c.id}','he')">Add (he)</button></div>
       <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
       <div style="margin-top:12px">${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}<button class="btn" onclick="editKid=null;render()">Done</button><button class="btn red" onclick="kidRemove('${c.id}')">Remove</button></div></div>`;
+}
+function trObj(t) {
+    if (t.startsWith('char:')) return charById(t.slice(5)); if (t.startsWith('kid:')) return childById(t.slice(4));
+    if (t === 'papa') return (S.papa = S.papa || { name: '', pron: 'he' });
+    S.charMods = S.charMods || {}; return (S.charMods[t] = S.charMods[t] || {});
+}
+function trSet(t, field, v) {
+    const o = trObj(t); if (!o) return;
+    if (field === 'looks') { const l = (o.looks || []).slice(); if (l.includes(v)) o.looks = l.filter(x => x !== v); else { if (l.length >= 3) { toast('Up to three'); return; } o.looks = l.concat(v); } }
+    else o[field] = o[field] === v ? '' : v;
+    saveSettings(); render();
+}
+/** Character, Appearance and Best thing, as tap-to-choose chips. Defaults are shown faintly. */
+function traitsEditorHtml(t, def, appearanceOnly) {
+    const kit = MODES[S.mode].kit, o = trObj(t) || {}, d = def || {};
+    const chip = (field, k, lab, emoji, on, isDef) => `<button class="tchip ${on ? 'on' : ''} ${isDef ? 'def' : ''}" onclick="trSet('${t}','${field}','${k}')">${emoji ? emoji + ' ' : ''}${esc(lab)}</button>`;
+    const looks = o.looks || [];
+    let html = `<p>Appearance <span class="hint2">(up to three${!looks.length && (d.looks || []).length ? ', faint ones are the defaults' : ''})</span></p><div class="tchips">${Object.keys(kit.looksOpts).map(k => chip('looks', k, kit.looksOpts[k].label, '', looks.includes(k), !looks.length && (d.looks || []).includes(k))).join('')}</div>`;
+    if (appearanceOnly) return html;
+    return `<p>Character <span class="hint2">(choose one${!o.mood && d.mood ? '; faint is the default' : ''})</span></p><div class="tchips">${Object.keys(kit.moods).map(k => chip('mood', k, kit.moods[k].label, kit.moods[k].emoji, o.mood === k, !o.mood && d.mood === k)).join('')}</div>`
+        + html + `<p>Best thing <span class="hint2">(their moment to shine)</span></p><div class="tchips">${Object.keys(kit.bests).map(k => chip('best', k, kit.bests[k].label, kit.bests[k].emoji, o.best === k, !o.best && d.best === k)).join('')}</div>`;
+}
+function traitsSummary(tr) { const kit = MODES[S.mode].kit; return [(kit.moods[tr.mood] || {}).label, (kit.bests[tr.best] || {}).label].filter(Boolean).join(' · '); }
+let editSb = null;
+function storybookCardHtml() {
+    const kit = MODES[S.mode].kit, D = kit.traitDefaults;
+    const row = (t, emoji, name, what, def) => { const [kind, key] = t.split(':'), tr = traitsFor(kind, key);
+        return `<div class="mini"><span style="font-size:26px">${emoji}</span><span class="t"><b>${esc(name)}</b><br><span style="color:var(--soft)">${esc(what)} · ${esc(traitsSummary(tr))}</span></span><button class="btn" onclick="editSb=editSb==='${t}'?null:'${t}';render()">${editSb === t ? 'Done' : 'Change'}</button></div>${editSb === t ? `<div class="kidedit">${traitsEditorHtml(t, def)}</div>` : ''}`; };
+    return `<div class="card"><h3>Storybook characters and friends</h3><p>What they're like, how they look, and their best thing. Anything you don't choose uses the defaults.</p>
+      ${Object.keys(kit.heroes).map(k => row('hero:' + k, kit.heroes[k].emoji, kit.heroes[k].name, kit.heroes[k].label, D.hero[k])).join('')}
+      ${Object.keys(kit.friends).map(k => row('friend:' + k, kit.friends[k].emoji, kit.friends[k].name, kit.friends[k].label, D.friend[k])).join('')}</div>`;
 }
 let editChar = null;
 function charCardHtml(c) {
@@ -3610,6 +3791,8 @@ function charCardHtml(c) {
       <p>Their home</p><input class="inp" maxlength="40" value="${esc(c.house || '')}" placeholder="${esc(T.house)}" oninput="charSet('${c.id}','house',this.value.replace(/[{}<>]/g,''))">
       <p>Something special about them (optional). Write it as you'd say it, for example: his big tummy grumbles when he is hungry</p><input class="inp" maxlength="80" value="${esc(c.quirk || '')}" oninput="charSet('${c.id}','quirk',this.value.replace(/[{}<>]/g,''))">
       <p>What they look like (optional, for pictures)</p><input class="inp" maxlength="200" value="${esc(c.look || '')}" placeholder="${esc((kit.charTypes[c.type] || {}).look || '')}" oninput="charSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">
+      ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="For example badger, rabbit, fox or mouse" oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
+      ${traitsEditorHtml('char:' + c.id, (kit.traitDefaults.type || {})[c.type])}
       <p>Their chant (optional). A gatekeeper chants it on the Secret Way.</p><input class="inp" maxlength="240" value="${esc(c.chant || '')}" placeholder="Leave empty for none" oninput="charSet('${c.id}','chant',this.value.replace(/[{}<>]/g,''))">
       <p>Gatekeeper? A gatekeeper looks after the Secret Way into where they live, and chants as everyone goes through.</p>${seg([['no', 'No'], ['yes', '🗝️ Gatekeeper']], c.gate ? 'yes' : 'no', `charGate.bind(null,'${c.id}')`)}
       <p>Kind, or under a spell? A spellbound character behaves badly as the Naughty one, until kindness breaks the spell and they're good again.</p>${seg([['kind', '😊 Kind'], ['spell', '🪄 Under a spell']], c.spell ? 'spell' : 'kind', `charSpell.bind(null,'${c.id}')`)}
@@ -3782,9 +3965,11 @@ function settingsHtml() {
       <div class="card"><h3>Our characters</h3><p>Characters from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
         ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
+${storybookCardHtml()}
       <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who comes along on the Secret Way (and always trips over something).</p>
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
         ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
+        ${traitsEditorHtml('papa', null, true)}
         <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: a bit fat, white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
       <h2 class="lab moresec">Reading</h2>
       <div class="card"><h3>Reading voice</h3><p>When there's no recording, the phone reads the story. Some voices sound warmer than others: try a few.</p>
