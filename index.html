@@ -251,6 +251,7 @@ img.spic.inline{margin:18px 0}
 #tour .tbtns{display:flex;gap:8px}#tour .tbtns button{flex:1;padding:12px 6px;border-radius:14px;background:#efe3c8;font-weight:700;font-size:16px;color:#2a1d00}
 #tour .tbtns .tnext{flex:1.4;background:linear-gradient(180deg,var(--gold),var(--gold2))}
 h2.lab.moresec{margin:26px 2px 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -1425,6 +1426,78 @@ KIT_LITTLE.worries.stubborn = { label: 'Stubborn', emoji: '🐐',
 `{Name} had learned something important. Sometimes it's good to stick to your ideas, and sometimes it's good to listen. And the cleverest people of all know when to do which.`] };
 
 // =====================================================================
+// V0.42: step 1, quick wins and tidying.
+// =====================================================================
+// Renames
+Object.assign(KIT_LITTLE.naughty.giant, { label: 'Grumpy Ogre', emoji: '👹', name: 'Bodger', full: 'a big, noisy, grumpy ogre called Bodger' });
+KIT_LITTLE.naughty.giant.won = KIT_LITTLE.naughty.giant.won.map(t => t.replace(/the giant/g, 'the ogre'));
+KIT_LITTLE.naughty.giant.join = 'Even {naughty} the ogre came, and {nhe} tiptoed in so softly that nobody heard {nhim} arrive.';
+KIT_LITTLE.conflicts.struggle.label = 'Something very hard';
+Object.assign(KIT_LITTLE.friends.fairy, { label: 'Pixie', emoji: '🍄', kind: 'a tiny pixie', full: '{a_friend} called {friendName}, in a pointy red hat',
+    hello: 'tipped {fhis} pointy red hat',
+    skill: ['{friend} gave a special pixie whistle, and a trail of tiny glowing lights appeared, twinkling like stardust, showing them exactly which way to go.',
+            '"Follow me," said {friend}. Pixies know every secret path, and {fhe} led them along a hidden trail, quick as a whisper, right to where they needed to be.'],
+    bed: '{friend} curled up in a tiny bed made from half a walnut shell, with {fhis} pointy red hat hung on the bedpost.' });
+KIT_LITTLE.looks.fairy = 'a tiny pixie in a pointy red hat';
+// New storybook heroes
+Object.assign(KIT_LITTLE.heroes, {
+    knight: { label: 'Little Knight', emoji: '🛡️', a_hero: 'a little knight', name: 'Sir Bramble', pron: 'he', home: 'a small stone tower at the edge of the castle',
+        bed: 'a bed with a patchwork quilt, and a wooden sword hung on the bedpost',
+        traits: ['{Name} had shiny armour that was a little bit too big, so it went clank, clank, clank when {he} walked. But {he} had the bravest heart in the land.',
+                 '{Name} was always polite, always kind, and always ready to help anyone in trouble, from the king to the smallest mouse.'] },
+    hedgehog: { label: 'Hedgehog', emoji: '🦔', a_hero: 'a little hedgehog', name: 'Prickles', pron: 'she', home: 'a cosy nest of leaves under the garden hedge',
+        bed: 'a soft bed of crunchy autumn leaves',
+        traits: ['{Name} had a coat of prickles and a little pointy nose that was always sniffing. When {he} felt shy, {he} curled up into a tight, prickly ball.',
+                 '{Name} loved beetles, blackberries and long walks in the moonlight, and {he} was the best snuffler in the whole garden.'] } });
+KIT_LITTLE.looks.knight = 'a small, brave knight in slightly-too-big shiny armour';
+KIT_LITTLE.looks.hedgehog = 'a little brown hedgehog with soft prickles and a pointy nose';
+// New powers
+Object.assign(KIT_LITTLE.powers, {
+    shrink: { label: 'Shrinks Tiny', emoji: '🐞', have: '{Name} had a magical power: {he} could shrink as small as a ladybird, and grow back again, just by wiggling {his} nose.',
+        use: ['{Name} wiggled {his} nose, and shrank as small as a ladybird. {He} squeezed through a tiny gap, found just what they needed, and then wiggled {his} nose again, and grew back to the right size.',
+              '"Leave this one with me," said {Name}. Wiggle, wiggle, and {he} was tiny! {He} rode on the back of a friendly beetle, under the roots and round the stones, and came back with good news.'] },
+    water: { label: 'Breathes Underwater', emoji: '🐠', have: '{Name} had a magical power: {he} could breathe underwater, just like a fish, and swim deeper than anyone.',
+        use: ['{Name} took a big breath, even though {he} didn\'t really need one, and dived into {water}. Down at the bottom, among the waving weeds, {he} found just what they were looking for.',
+              '"I\'ll look underwater," said {Name}, and in {he} went, swimming down and down, past the curious little fishes. Up {he} came again, with a big smile and good news.'],
+        dry: ['{Name} looked around for some water, so {he} could use {his} underwater power. But there wasn\'t a single drop anywhere! So {he} used {his} clever brain instead, and that worked just as well.'] } });
+// Water for the underwater power, where it isn't plain water
+KIT_LITTLE.places.pudding.water = 'the warm custard river'; KIT_LITTLE.places.fairyland.water = 'a stream of fizzy lemonade';
+KIT_LITTLE.places.witchland.water = 'the bubbling purple stream'; KIT_LITTLE.places.northpole.water = 'the icy blue sea'; KIT_LITTLE.places.beach.water = 'the sparkling sea';
+KIT_LITTLE.dryPlaces = ['desert', 'moon', 'space'];
+// New things to grow through
+Object.assign(KIT_LITTLE.worries, {
+    bedtime: { label: "Doesn't want to go to bed", emoji: '🛏️',
+        intro: '{Name} never, ever wanted to go to bed. "Just five more minutes!" {he} would say, every single night.',
+        wobble: ['As it got darker, {Name} gave a big yawn. "I\'m not tired," {he} said quickly. But {his} eyes were feeling just a tiny bit heavy.',
+                 '{friend} yawned and stretched. "Bedtime soon," {fhe} said. "Not for me!" said {Name}, though {he} had to rub {his} eyes.'],
+        overcome: ['When they got home, {Name} smiled a sleepy smile. "Do you know," {he} said, "bed is the best place of all, after a big adventure." And {he} snuggled down, all by {him}self.',
+                   '{Name} had learned a secret: the sooner you go to sleep, the sooner it\'s tomorrow, and the sooner the next adventure begins.'] },
+    losing: { label: 'Hates losing', emoji: '🏁',
+        intro: '{Name} loved games, but {he} didn\'t like losing. Not one little bit. When {he} lost, {he} sometimes stamped {his} feet.',
+        wobble: ['They had a race to the big tree, and {friend} won. {Name} felt {his} cheeks go hot and cross. But then {he} took a deep breath, and said, "Well done, {friend}! That was a good race."',
+                 '{friend} won a game of hide and seek, and {Name} wanted to stamp {his} feet. Instead, {he} laughed. "You\'re too good at hiding!" {he} said.'],
+        overcome: ['On the way home, {Name} thought about the race. Losing wasn\'t so bad after all, as long as everyone was having fun.',
+                   '{Name} had learned something important: the fun is in the playing, not the winning. And {he} felt very grown-up for knowing it.'] } });
+// New theme
+KIT_LITTLE.themes.yourself = { label: 'Being yourself', emoji: '🌈', acts: [
+    'A proud peacock strutted by. "You should be more like me," it said, fanning its tail. {Name} smiled. "Thank you," {he} said, "but I like being me." The peacock thought about it, and smiled too.',
+    '{friend} wished {fhe} could be bigger, or faster, or cleverer. "But we like you just the way you are," said {Name}. And {friend} felt as warm as toast.'],
+    echo: 'Everyone is different, and that\'s what makes the world so wonderful. {Name} was glad to be {him}self.' };
+// New way of getting there
+KIT_LITTLE.transport.broom = { label: 'Broomstick', emoji: '🧹', natural: ['witchland', 'forest', 'castle', 'mountain', 'fairyland', 'giantland'],
+    magic: ' Then they flew higher still, past the moon and the stars, further than any broomstick had ever been.',
+    setoff: '{Name} climbed onto a long broomstick, with {friend} holding on tight behind. "Up, please!" said {Name}, and whoosh! Up it went, over the rooftops and into the evening sky.',
+    journey: 'The broomstick swooped and swerved, and did one little loop-the-loop that made everyone giggle.{magic} Then it zoomed down, and landed {inPlace} with a gentle bump.',
+    home: 'Then everyone climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.' };
+// Re-ordering: places near, then far, then magical; travel magical first, then everyday
+const reorder = (obj, keys) => { const o = {}; keys.filter(k => obj[k]).forEach(k => { o[k] = obj[k]; }); Object.keys(obj).forEach(k => { if (!o[k]) o[k] = obj[k]; }); return o; };
+KIT_LITTLE.places = reorder(KIT_LITTLE.places, ['forest', 'beach', 'mountain', 'castle', 'desert', 'northpole', 'moon', 'space', 'fairyland', 'giantland', 'witchland', 'pudding']);
+KIT_LITTLE.transport = reorder(KIT_LITTLE.transport, ['secret', 'carpet', 'broom', 'balloon', 'rocket', 'car', 'bike', 'train', 'horse', 'tractor', 'boat', 'hovercraft', 'submarine', 'plane']);
+KIT_LITTLE.heroes = reorder(KIT_LITTLE.heroes, ['dragon', 'bunny', 'hedgehog', 'wolfy', 'buttercup', 'knight', 'pirate', 'robot']);
+// The adventures, grouped
+KIT_LITTLE.problemGroups = [['Finding', ['teddy', 'duckling', 'lullaby', 'treasure']], ['Magic', ['door', 'bean', 'wishes', 'rainbow', 'elves']], ['Helping', ['storm', 'birthday']]];
+
+// =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
 // are out of copyright; these words are new. The cruel bits are left out.
@@ -1499,7 +1572,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.41';
+const APP_VERSION = '0.42';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1510,7 +1583,7 @@ const MODES = {
     junior: { label: 'Juniors', ages: '8 to 12', emoji: '🧭', on: false },
     teen:   { label: 'Teens & Adults', ages: '13+', emoji: '📚', on: false }
 };
-const LENGTHS = { short: { label: 'Short', emoji: '🌙', n: 1 }, medium: { label: 'Medium', emoji: '🌙🌙', n: 2 }, long: { label: 'Long', emoji: '🌙🌙🌙', n: 3 } };
+const LENGTHS = { tiny: { label: 'Very short', emoji: '⭐', n: 1 }, short: { label: 'Short', emoji: '🌙', n: 1 }, medium: { label: 'Medium', emoji: '🌙🌙', n: 2 }, long: { label: 'Long', emoji: '🌙🌙🌙', n: 3 } };
 const CHILD_COLOURS = ['#ff9db3', '#8ee0c1', '#9fc2ff', '#ffd27a', '#d3a6ff', '#ffb38a'];
 
 // ---------------------------------------------------------------------
@@ -1753,9 +1826,10 @@ function buildStory(o) {
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
     const TR = kit.transport, others = Object.keys(TR).filter(k => !TR[k].gate);
-    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : (r => r < 0.7 ? 'secret' : r < 0.9 ? rnd(others) : null)(Math.random());
+    const tiny = len === 'tiny';   // a very short story: no journey unless one is chosen, and it ends asleep
+    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : tiny ? null : (r => r < 0.7 ? 'secret' : r < 0.9 ? rnd(others) : null)(Math.random());
     const conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
-    const endK = o.ending && kit.endingsList[o.ending] ? o.ending : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
+    const endK = o.ending && kit.endingsList[o.ending] ? o.ending : (len === 'tiny' || Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
     let P = kit.places[placeK]; const Q = kit.problems[probK], F = friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, C = conflictK ? kit.conflicts[conflictK] : null, E = kit.endingsList[endK];
 
@@ -1766,7 +1840,7 @@ function buildStory(o) {
     const inStory = new Set(names.concat(F.name, N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
     const residents = charsAll().filter(c => !c.spell && c.place === placeK && !inStory.has(c.name.trim().toLowerCase()));
     if (residents.length) { const c = rnd(residents), CT = kit.charTypes[c.type], nm = c.name.toLowerCase().includes(CT.noun) ? c.name : c.name + ' the ' + cap(CT.noun);
-        P = Object.assign({}, P, { helper: `${nm}, who lived in ${String(c.house || '').trim() || CT.house}`, helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
+        P = Object.assign({}, P, { helper: `${nm}, who lived in ${String(c.house || '').trim() || CT.house} ${P.inPlace}`, helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
     else if (P.helperAlt && inStory.has(P.helperShort.toLowerCase())) P = Object.assign({}, P, { helper: P.helperAlt, helperShort: P.helperAltShort, hshe: P.hsheAlt });
     const themes = (o.themes || []).filter(k => kit.themes && kit.themes[k]).slice(0, 2);
     const pron = sh.fiction ? H.pron : group ? 'they' : (ppl[0].pron === 'he' ? 'he' : 'she');
@@ -1815,7 +1889,7 @@ function buildStory(o) {
         naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
         naughtyBye: N ? '{naughty} waved goodbye too, smiling a big, new, friendly smile.' : '',
         nhe: nhe ? 'he' : 'she', nhim: nhe ? 'him' : 'her', nhis: nhe ? 'his' : 'her', NHe: nhe ? 'He' : 'She', NHis: nhe ? 'His' : 'Her', spellFull: N && N.spell ? N.spell.full : '',
-        cA: pair[0], cB: pair[1], magic: T && !T.natural.includes(placeK) ? T.magic : '',
+        cA: pair[0], cB: pair[1], magic: T && !T.natural.includes(placeK) ? T.magic : '', water: P.water || 'the deep, cool water',
         keeper: keeper ? keeper.name : '', khe: khe ? 'he' : 'she', khis: khe ? 'his' : 'her', chant: keeper ? keeper.chant : '',
         keeperFull: keeper ? keeper.name + (keeper.kind ? ', ' + keeper.kind : '') : '',
         papa: papa ? cap(String(papa.name).trim()) : '', papaHis: papa && papa.pron === 'she' ? 'her' : 'his',
@@ -1902,9 +1976,9 @@ function buildStory(o) {
     if (worryPlan && n >= 2) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.who), 'wwob.' + worryPlan.key);
     const skillKey = 'skill.' + (F.pal ? 'pal' : (F.petKind || F.charType || friendK));
     const skills = pickN(F.skill, skillKey, n === 3 ? 2 : 1);
-    if (n === 3 || !powerPlan.length) put(F.skill[skills[0]], skillKey + '#' + skills[0]);
+    if (n === 3 || (!powerPlan.length && !tiny)) put(F.skill[skills[0]], skillKey + '#' + skills[0]);
     const usedUse = {};
-    const powerUse = q => { const list = kit.powers[q.key].use; let i = Math.floor(Math.random() * list.length);
+    const powerUse = q => { const PW = kit.powers[q.key], list = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length; usedUse[q.key] = i;
         put(forWho(list[i], q.who), 'puse.' + q.key + '#' + i); };
     if (powerPlan[0]) powerUse(powerPlan[0]);
@@ -2164,15 +2238,19 @@ const rowNote = t => `<p style="color:var(--soft);font-size:15px;margin:8px 2px 
 function whoRowHtml() {
     const kit = MODES[S.mode].kit, p = peopleList(), chosen = choice.heroes || [], shown = uiHeroIds();
     const tile = (id, label, inner, on) => `<button class="tile ${on ? 'on' : ''}" onclick="choose('heroes','${id}')">${on && chosen.length > 1 ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
-    const people = Object.keys(p).map(id => { const x = p[id];
+    const personTile = id => { const x = p[id];
         const inner = x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
-        return tile(id, x.name, inner, chosen.includes(id) || (!chosen.length && shown.includes(id))); }).join('');
-    const HA = heroesAll(), chars = Object.keys(HA).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
+        return tile(id, x.name, inner, chosen.includes(id) || (!chosen.length && shown.includes(id))); };
+    const kidsT = Object.keys(p).filter(id => id.startsWith('kid:')).map(personTile).join(''), palsT = Object.keys(p).filter(id => id.startsWith('pal:')).map(personTile).join('');
+    const sub = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
+    const HA = heroesAll(), sbk = MODES[S.mode].kit.heroes;
+    const chars = Object.keys(HA).filter(k => !sbk[k]).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
+    const book = Object.keys(sbk).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
     const names = andList(uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean));
     const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
         : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Tap up to four to share a story: children, friends or characters.` : 'Tap up to four to share a story.')
         : 'Add your children (and their friends) in Grown-ups, and they can be the heroes.';
-    return `<h2 class="lab">Who?</h2><div class="grid g4">${people}${chars}</div>${note ? rowNote(note) : ''}`;
+    return `<h2 class="lab">Who?</h2>${sub('Children', kidsT)}${sub('Friends', palsT)}${sub('Our characters', chars)}${sub('Storybook', book)}${note ? rowNote(note) : ''}`;
 }
 function powerRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople(), own = [...new Set(hp.flatMap(x => (x.powers || []).filter(k => kit.powers[k])))];
@@ -2203,7 +2281,7 @@ function buildHtml() {
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b> at the bottom: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       ${whoRowHtml()}
       <h2 class="lab">Where?</h2>${tiles('place', kit.places, 'g3')}
-      <h2 class="lab">The adventure</h2>${tiles('problem', kit.problems, 'g3')}
+      <h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}
       <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
       <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, naughty one, theme, powers, ending and more</span></button>
       ${moreOpen ? `<div class="morebox">
