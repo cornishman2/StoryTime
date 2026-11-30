@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1230">
 <meta name="description" content="Calm, gentle bedtime stories for little ones, read aloud.">
-<title>StoryTime</title>
+<title>Story Fairy</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -2530,7 +2530,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.63';
+const APP_VERSION = '0.64';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3137,7 +3137,7 @@ function render() {
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
 function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
 function whoHtml() {
-    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>Who's listening tonight?</p></div>
+    return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Who's listening tonight?</p></div>
       <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who ${whoPicks.includes(c.id) ? 'on' : ''}" onclick="toggleWho('${c.id}')">${whoPicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
         <button class="tile who" onclick="pickChildren([])"><span class="kid" style="width:74px;height:74px;font-size:34px;background:#3b4490">✨</span><span>Someone else</span></button></div>
       <button class="go" ${whoPicks.length ? '' : 'disabled style="opacity:.45"'} onclick="pickChildren(whoPicks)">${whoPicks.length ? "Let's go, " + esc(andList(whoPicks.map(id => childById(id).name))) : 'Tap everyone who is listening'}</button>
@@ -3160,8 +3160,8 @@ function welcomeStart() { wz = { step: 0, name: '', inStory: true, pron: 'he', p
 function welcomeHtml() {
     const w = wz, dots = `<div class="wzdots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === w.step ? 'on' : ''}"></i>`).join('')}</div>`;
     const next = (label, fn) => `<button class="go" onclick="${fn}">${label}</button>`;
-    if (w.step === 0) return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>A brand-new bedtime story, every night</p></div>
-      <div class="card wz"><p>StoryTime makes up gentle bedtime stories with your children as the heroes, and reads them aloud. You can record your own voice reading them too.</p>
+    if (w.step === 0) return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Original stories, just like magic</p></div>
+      <div class="card wz"><p>Story Fairy makes up brand-new stories with your children as the heroes, and reads them aloud. You can record your own voice reading them, and send them to your children wherever they are: at home, in hospital, or while you're away.</p>
       <p>Setting up takes about a minute: who you are, a PIN, and the children's names.</p></div>
       ${next("Let's set up", 'wzGo(1)')}<div style="text-align:center"><button class="small" onclick="wzSkip()">Skip for now</button></div>${dots}`;
     if (w.step === 1) return `<div class="card wz"><h3>What do the children call you?</h3><p>For example Papa, Nanna, Grandad or Mummy.</p>
@@ -3209,9 +3209,9 @@ async function backupNow() {
             parts.push((i ? ',' : '') + JSON.stringify({ k, t: b.type || '', d: await blobToB64(b) })); }
         parts.push(']}');
         const day = new Date().toISOString().slice(0, 10);
-        const file = new File(parts, `StoryTime backup ${day}.json`, { type: 'application/json' });
+        const file = new File(parts, `Story Fairy backup ${day}.json`, { type: 'application/json' });
         const recs = saved.filter(s => s.voice).length, pics = saved.filter(s => s.pic).length;
-        await shareFile(file, 'StoryTime backup', `StoryTime backup, ${day}: ${saved.length} stories, ${recs} with recordings, ${pics} with pictures.`);
+        await shareFile(file, 'Story Fairy backup', `Story Fairy backup, ${day}: ${saved.length} stories, ${recs} with recordings, ${pics} with pictures.`);
         LS.set('lastBackup', Date.now()); render();
         toast(`Backup made (${(file.size / 1048576).toFixed(1)} MB). Keep it somewhere safe, like Google Drive.`);
     } catch (e) { toast("Couldn't make the backup: " + (e && e.message ? e.message : 'unknown problem')); }
@@ -3223,10 +3223,10 @@ function restoreAsk() {
 }
 async function restoreFrom(f) {
     let pack; try { pack = JSON.parse(await f.text()); } catch (e) { pack = null; }
-    if (!pack || pack.app !== 'StoryTime' || !pack.backup || !pack.ls || !Array.isArray(pack.files)) { toast("That isn't a StoryTime backup"); return; }
+    if (!pack || pack.app !== 'StoryTime' || !pack.backup || !pack.ls || !Array.isArray(pack.files)) { toast("That isn't a Story Fairy backup"); return; }
     const st = (() => { try { return JSON.parse(pack.ls.st_saved || '[]'); } catch (e) { return []; } })();
     const when = new Date(pack.made || 0).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    sheet('Restore this backup?', `Made on <b>${esc(when)}</b>, with ${st.length} stor${st.length === 1 ? 'y' : 'ies'} and ${pack.files.length} recordings and pictures.<br><br><b>Everything in StoryTime on this phone now will be replaced</b> by the backup. Trekta and Detekta are not affected.`, 'Restore', async () => {
+    sheet('Restore this backup?', `Made on <b>${esc(when)}</b>, with ${st.length} stor${st.length === 1 ? 'y' : 'ies'} and ${pack.files.length} recordings and pictures.<br><br><b>Everything in Story Fairy on this phone now will be replaced</b> by the backup. Trekta and Detekta are not affected.`, 'Restore', async () => {
         toast('Restoring...'); stopReading();
         try {
             Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
@@ -3240,7 +3240,7 @@ async function restoreFrom(f) {
     }, true);
 }
 function resetAsk() {
-    sheet('Wipe StoryTime and start again?', 'Everything in StoryTime on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone. Trekta and Detekta are not affected.', 'Wipe and start again', async () => {
+    sheet('Wipe Story Fairy and start again?', 'Everything in Story Fairy on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone. Trekta and Detekta are not affected.', 'Wipe and start again', async () => {
         stopReading();
         Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
         try { if (_db) { _db.close(); _db = null; } } catch (e) {}
@@ -3285,7 +3285,7 @@ function storyNow() {
 }
 function homeHtml() {
     const m = MODES[S.mode], ls = listeners(), ts = tonightStories();
-    return `<div class="hero"><div class="moon">🌙</div><h1>StoryTime</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
+    return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
         ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
       ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
       <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
@@ -3293,7 +3293,7 @@ function homeHtml() {
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
       <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
-      <div class="ver">StoryTime V${APP_VERSION}</div>`;
+      <div class="ver">Story Fairy V${APP_VERSION}</div>`;
 }
 function openBuild() { if (limitReached()) return go('limit'); go('build'); }
 // ---------------------------------------------------------------------
@@ -3477,7 +3477,7 @@ ${aiRules(s)}
 const aiFor = s => s && s.plan && s.plan.tell === 'rhyme' && !s.edited ? aiRhyme(s) : aiImprove(s);
 function storyDetails(s) {
     const p = s.plan || {}, kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : k || 'none';
-    const lines = [`StoryTime ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by StoryTime'}`];
+    const lines = [`Story Fairy ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by Story Fairy'}`];
     if (s.plan) lines.push(`Heroes: ${(p.heroes || []).join(', ')}`, `Friend: ${p.friend}`, `Where: ${lab(kit.places, p.place)}`, `Getting there: ${lab(kit.transport, p.transport)}`,
         `Adventure: ${lab(kit.problems, p.problem)}`, `Naughty one: ${p.naughty ? lab(naughtyAll(), p.naughty) : 'none'}`, `Conflict: ${lab(kit.conflicts, p.conflict)}`,
         `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Magic object: ${lab(kit.objects, p.object)}`, `Join-in line: ${p.join || 'none'}`, `Way of telling: ${lab(kit.tellings, p.tell)}`, `Questions: ${p.asks ? 'yes' : 'no'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
@@ -4174,7 +4174,7 @@ function savedHtml() {
       <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1;margin:0" onclick="exportAsk()">📤 Export</button><button class="btn" style="flex:1;margin:0" onclick="importAsk()">📥 Import</button></div>
       ${saved.some(s => s.voice) && (backupAge() === null || backupAge() > 14) ? `<button class="btn wide" style="margin-top:18px" onclick="backupNow()">💾 ${backupAge() === null ? 'Your recordings have never been backed up: back up now' : 'Not backed up for ' + backupAge() + ' days: back up now'}</button>` : ''}
       <button class="alt" style="margin-top:22px" onclick="openSent()">📩 Open a story someone sent</button>
-      <div class="ver">StoryTime V${APP_VERSION}</div>`;
+      <div class="ver">Story Fairy V${APP_VERSION}</div>`;
 }
 // ---------------------------------------------------------------------
 // V0.35: Export and Import stories (some stories, with recordings and pictures). Import adds; it never replaces.
@@ -4215,8 +4215,8 @@ async function exportStories(ids) {
         parts.push((first ? '' : ',') + JSON.stringify({ k, t: b.type || '', d: await blobToB64(b) })); first = false; }
     parts.push(']}');
     const day = new Date().toISOString().slice(0, 10), name = list.length === 1 ? list[0].title : `${list.length} stories`;
-    const file = new File(parts, `StoryTime - ${name.replace(/[^\p{L}\p{N} ,'\-]/gu, '')} ${day}.json`, { type: 'application/json' });
-    await shareFile(file, 'StoryTime stories', `${list.length} StoryTime ${list.length === 1 ? 'story' : 'stories'}. Open in StoryTime: Stories, then Import.`);
+    const file = new File(parts, `Story Fairy - ${name.replace(/[^\p{L}\p{N} ,'\-]/gu, '')} ${day}.json`, { type: 'application/json' });
+    await shareFile(file, 'Story Fairy stories', `${list.length} Story Fairy ${list.length === 1 ? 'story' : 'stories'}. Open in Story Fairy: Stories, then Import.`);
     libSel = null; render(); toast(`Exported ${list.length} stor${list.length === 1 ? 'y' : 'ies'}`);
 }
 function importAsk() {
@@ -4228,7 +4228,7 @@ async function importFile(f) {
     let pack; try { pack = JSON.parse(await f.text()); } catch (e) { pack = null; }
     if (pack && pack.app === 'StoryTime' && pack.story) return importStory({ files: [f], value: '' });   // a story someone sent: the usual listen-and-approve
     if (pack && pack.app === 'StoryTime' && pack.backup) { toast('That is a full backup: use More, then Restore'); return; }
-    if (!pack || pack.app !== 'StoryTime' || !pack.export || !Array.isArray(pack.stories)) { toast("That isn't a StoryTime stories file"); return; }
+    if (!pack || pack.app !== 'StoryTime' || !pack.export || !Array.isArray(pack.stories)) { toast("That isn't a Story Fairy stories file"); return; }
     const fresh = pack.stories.filter(s => s && s.id && Array.isArray(s.paras) && !saved.some(x => x.id === s.id));
     const dup = pack.stories.length - fresh.length;
     if (!fresh.length) { toast('All of these stories are already here'); return; }
@@ -4534,7 +4534,7 @@ function recFinish() {
     rec.kept = true; recClose(); const story = s; rec = null;
     cur = Object.assign({}, story, { fromSaved: true });
     const kids = (story.forKids || []).map(childById).filter(Boolean), names = andList(kids.map(k => k.name));
-    const ask = () => sheet('Send it to another phone?', `If ${kids.length ? esc(names) + (kids.length > 1 ? ' listen' : ' listens') : 'the children listen'} on someone else's phone, send it to them by WhatsApp or email: as a story for StoryTime, or just the audio, which plays on any phone.`, '📤 Send it', () => sendStory(story.id));
+    const ask = () => sheet('Send it to another phone?', `If ${kids.length ? esc(names) + (kids.length > 1 ? ' listen' : ' listens') : 'the children listen'} on someone else's phone, send it to them by WhatsApp or email: as a story for Story Fairy, or just the audio, which plays on any phone.`, '📤 Send it', () => sendStory(story.id));
     kids.forEach(k => { tonight[k.id] = story.id; }); LS.set('tonight', tonight);
     screen = 'story'; render();
     toast(kids.length ? `Ready for ${names} tonight 🌙` : 'Kept in My Stories ❤️');
@@ -4547,13 +4547,13 @@ function recFinish() {
 // ---------------------------------------------------------------------
 const blobToB64 = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(b); });
 const b64ToBlob = (b64, type) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type }); };
-/** Sending: a choice between the full story (for StoryTime) and one audio file that plays on any phone. */
+/** Sending: a choice between the full story (for Story Fairy) and one audio file that plays on any phone. */
 function sendStory(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
     const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have;
     document.getElementById('sheet-in').innerHTML = `<h3>How would you like to send it?</h3>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryApp('${id}')"><span class="e">📖</span><span><b>For the StoryTime app</b><span>The words and ${s.voice ? 'your voice' : 'the story'}, ready to open in StoryTime on their phone.</span></span></button>
-      <button class="row" style="margin:8px 0;${missing ? 'opacity:.6' : ''}" onclick="${missing ? `audioNotReady('${id}')` : `sheetClose();sendStoryAudio('${id}')`}"><span class="e">🎧</span><span><b>Just the audio</b><span>One sound file that plays on any phone, even without StoryTime.${missing
+      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryApp('${id}')"><span class="e">📖</span><span><b>For the Story Fairy app</b><span>The words and ${s.voice ? 'your voice' : 'the story'}, ready to open in Story Fairy on their phone.</span></span></button>
+      <button class="row" style="margin:8px 0;${missing ? 'opacity:.6' : ''}" onclick="${missing ? `audioNotReady('${id}')` : `sheetClose();sendStoryAudio('${id}')`}"><span class="e">🎧</span><span><b>Just the audio</b><span>One sound file that plays on any phone, even without Story Fairy.${missing
         ? ` <b style="color:var(--rose)">Every part needs your voice first: ${missing === total ? 'nothing is recorded yet' : missing === 1 ? '1 part still to record' : missing + ' parts still to record'}.</b>` : ''}</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryText('${id}')"><span class="e">📝</span><span><b>Just the words</b><span>The story as plain text, for a message or an email. Anyone can read it, with no app needed.</span></span></button>
       ${missing ? `<button class="btn" style="width:100%;margin:2px 0 4px" onclick="sheetClose();recordRest('${id}')">🎙️ Record the ${missing === total ? 'story' : 'missing parts'}</button>` : ''}
@@ -4626,13 +4626,13 @@ async function sendStoryApp(id) {
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
     const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
-    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in StoryTime: Stories, then "Open a story someone sent".`);
+    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in Story Fairy: Stories, then "Open a story someone sent".`);
 }
 function openSent() { requirePin(() => { pinOk = true; editKid = null; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('sent-card'); if (c) c.scrollIntoView({ block: 'start' }); const f = document.getElementById('openfile'); if (f) f.click(); }, 50); }, 'Type your PIN to open a story someone sent.'); }
 async function importStory(input) {
     const f = input.files && input.files[0]; input.value = ''; if (!f) return;
     let pack; try { pack = JSON.parse(await f.text()); } catch (e) { pack = null; }
-    if (!pack || pack.app !== 'StoryTime' || !pack.story || !Array.isArray(pack.story.paras)) { toast("That isn't a StoryTime story"); return; }
+    if (!pack || pack.app !== 'StoryTime' || !pack.story || !Array.isArray(pack.story.paras)) { toast("That isn't a Story Fairy story"); return; }
     const st = pack.story, id = newId('r');
     // Which child is it for? Match the name it was sent for, otherwise whoever is listening now.
     const sentFor = (Array.isArray(pack.forChildren) ? pack.forChildren : String(pack.forChild || '').split(/,\s*|\s+and\s+/)).map(x => String(x).trim().toLowerCase()).filter(Boolean);
@@ -4879,7 +4879,7 @@ function needStory() { if (!cur) { tourHadStory = false; choice.length = choice.
 function labGrid(text) { const hd = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === text); let e = hd && hd.nextElementSibling; while (e && !(e.classList.contains('grid'))) e = e.nextElementSibling; return e || hd; }
 const TOURS_LIST = [
   { id: 'start', emoji: '🧭', title: 'Getting started', sub: 'The four tabs, and who is listening', steps: [
-    { say: 'Welcome to StoryTime. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
+    { say: 'Welcome to Story Fairy. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
     { setup: goTab('saved'), target: () => $q('.tabs'), say: 'Along the bottom are four tabs: Story, Make, Stories and More.' },
     { target: () => tabBtn(0), say: 'Story shows the story that is open, like a book lying open on the bed. Whatever you make or choose opens here.' },
     { target: () => tabBtn(1), say: 'Make is where you make a new story, by choosing who is in it, where it happens, and what happens.' },
@@ -4905,7 +4905,7 @@ const TOURS_LIST = [
     { target: () => $q('#bar'), say: 'While it is reading, these buttons change into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
     { target: () => $q('.micbig') || $q('#bar .mic'), say: 'To read the story yourself, tap Record your own voice. You read one part at a time, and then the children hear you, instead of the phone.' },
     { target: () => $q('#bar .mic'), say: 'The pink Record button at the bottom does the same thing.' },
-    { target: () => [...document.querySelectorAll('#bar button')].pop(), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a StoryTime story, just the sound, or just the words.' },
+    { target: () => [...document.querySelectorAll('#bar button')].pop(), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a Story Fairy story, just the sound, or just the words.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
     { setup: () => { needStory(); goTab('story')(); }, target: () => [...document.querySelectorAll('#bar button')][0], say: 'Tap Improve to make a story better with an AI, and to add pictures.' },
@@ -4976,11 +4976,11 @@ function settingsHtml() {
     return `<div class="top"><h1>More</h1></div>
       ${S.children.length ? `<div class="card"><h3>Who's listening?</h3><p>Stories are about whoever is listening, unless you choose someone else in Make.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px">${S.children.map(c => `<button class="whochip ${activeIds.includes(c.id) ? 'on' : ''}" onclick="toggleListener('${c.id}')">${badge(c, 26)} ${esc(c.name)}</button>`).join('')}</div></div>` : ''}
-      <div class="card" id="help-card"><h3>❓ Help: how StoryTime works</h3><p>Short spoken tours. Each one lights up the buttons as it explains them.</p>
+      <div class="card" id="help-card"><h3>❓ Help: how Story Fairy works</h3><p>Short spoken tours. Each one lights up the buttons as it explains them.</p>
         ${TOURS_LIST.map(t => `<button class="row" style="margin:6px 0" onclick="tourStart('${t.id}')"><span class="e">${t.emoji}</span><span><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></span></button>`).join('')}</div>
       <div class="card" id="backup-card"><h3>💾 Backup</h3>${backupNote()}
         <p>One file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
-        <button class="btn" onclick="backupNow()">💾 Back up StoryTime</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
+        <button class="btn" onclick="backupNow()">💾 Back up Story Fairy</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
       <h2 class="lab moresec">The children and the stories</h2>
       <div class="card"><h3>The children</h3><p>Stories can be about them, and each has their own saved stories. Names stay on this phone.</p>
         ${S.children.map(kidCardHtml).join('')}
@@ -5009,12 +5009,12 @@ ${storybookCardHtml()}
       <h2 class="lab moresec">Other things</h2>
       ${hidden.segs.length || hidden.classics.length ? `<div class="card"><h3>👎 Story pieces turned off</h3><p>You've asked for some story pieces${hidden.classics.length ? ' or Classic Tales' : ''} not to be used again.</p>
         <button class="btn" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be used again')">Allow everything again</button></div>` : ''}
-      <div class="card"><h3>Help improve StoryTime</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
+      <div class="card"><h3>Help improve Story Fairy</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
-      <div class="card"><h3>Privacy</h3><p>StoryTime keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
-      <div class="card"><h3>Start StoryTime again</h3><p>Wipes StoryTime completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day. Trekta and Detekta are not touched.</p>
-        <button class="btn red" onclick="resetAsk()">Start StoryTime again</button></div>
-      <div class="ver">StoryTime V${APP_VERSION}</div>`;
+      <div class="card"><h3>Privacy</h3><p>Story Fairy keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
+      <div class="card"><h3>Start Story Fairy again</h3><p>Wipes Story Fairy completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day. Trekta and Detekta are not touched.</p>
+        <button class="btn red" onclick="resetAsk()">Start Story Fairy again</button></div>
+      <div class="ver">Story Fairy V${APP_VERSION}</div>`;
 }
 function leaveGrown() {
     S.children = S.children.filter(c => c.name.trim()); saveSettings(); pinOk = false; editKid = null;

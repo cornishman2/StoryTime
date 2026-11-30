@@ -1,7 +1,7 @@
 {
- "name": "StoryTime",
- "short_name": "StoryTime",
- "description": "Calm, gentle bedtime stories for little ones, read aloud.",
+ "name": "Story Fairy",
+ "short_name": "Story Fairy",
+ "description": "Original stories, just like magic: brand-new stories starring your child, read in your own voice, sent wherever they are.",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
