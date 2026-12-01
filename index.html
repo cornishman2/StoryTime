@@ -3195,7 +3195,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.01';
+const APP_VERSION = '1.02';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3769,7 +3769,7 @@ function buildStory(o) {
     sec = 'adventure';
     addStart();
     if (Q.refrain) glue(Q.refrain[0], 'refrain.' + pid + '#0');   // V0.96: the refrain, for joining in
-    if (friendTr && !tiny && MO[friendTr.mood] && !['birthday', 'oops', 'race'].includes(probK)) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
+    if (false && friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
     const nSearch = n >= 2 || len === 'short' ? Q.search.length : 1;   // V0.71: short stories have both steps of the adventure too
