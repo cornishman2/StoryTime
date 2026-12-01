@@ -3071,6 +3071,116 @@ KIT_LITTLE.problems.trick.fly = `{Name} tried flying over the top, but the wind 
 })();
 KIT_LITTLE.papaHero.push(`Then {papa} tripped over {tripOver}, and landed flat on {papaHis} tummy with a great big OOF. "I meant to do that," {papaHe} puffed, and everybody helped {papa} back up, giggling. {papa} was a hero, as always.`);
 
+// V1.06: naughty ones act like their names: their own voice, and their own way of making up for it
+(function () {
+    const N = KIT_LITTLE.naughty;
+    const voice = { troll: 'grumbled', goblin: 'snapped', fox: 'sniggered', giant: 'boomed', magpie: 'chattered' };
+    Object.keys(voice).forEach(k => { if (N[k]) N[k].said = voice[k]; });
+    if (N.troll) N.troll.helps = [`And now {naughty} turned out to be a big help. Trolls know every bridge and every path, and {nhe} knew exactly where to find {step}.`];
+    if (N.goblin) N.goblin.helps = [`And now {naughty} turned out to be a big help. "Please may I help?" {nhe} asked, very politely, and {nhe} found {step} in no time at all.`];
+    if (N.fox) N.fox.helps = [`And now {naughty} used {nhis} clever nose to help instead. Sniff, sniff, sniff... and {nhe} found {step} in a twinkling.`];
+    if (N.giant) N.giant.helps = [`And now {naughty} turned out to be a big help. {NHe} looked over the top of everything, ever so quietly, and spotted {step}.`];
+    if (N.magpie) N.magpie.helps = [`And now {naughty} turned out to be a big help. {NHe} flew up high, and with {nhis} sharp little eyes, {nhe} spotted {step}.`];
+    KIT_LITTLE.trickNaughty = KIT_LITTLE.trickNaughty.map(([a, b]) => [a, b.replace(/boomed/g, '{nsaid}')]);
+})();
+
+// V1.06: seven more things to grow through
+Object.assign(KIT_LITTLE.worries, {
+    jealous: { label: 'Gets jealous', emoji: '💚',
+        intro: `{Name} was a lovely, kind child, but sometimes, when somebody else had something nice, {he} felt a hot, prickly feeling inside, and wished it was {his}.`,
+        wobble: [`Somebody nearby had a beautiful shiny balloon, and {Name} felt that hot, prickly feeling. "I want one," {he} thought, and folded {his} arms. Then {he} took a big breath, and remembered: it's all right to wish, and it's lovely to be happy for someone else.`,
+                 `"That's not fair," said {Name}, when somebody else got the very first turn. The prickly feeling was back. But then {he} saw how happy the others looked, and before long, {he} was smiling too.`],
+        overcome: [`On the way home, {Name} said, "I felt jealous today, but then I was happy for them instead. And the prickly feeling went away." "That's very grown-up," said {friend}.`,
+                   `"Do you know," said {Name} sleepily, "being happy for other people feels much nicer than being jealous." And {he} was right.`] },
+    fibs: { label: 'Tells little fibs', emoji: '🤥',
+        intro: `{Name} was a kind child, but sometimes, when something went wrong, a little fib popped out before {he} could stop it.`,
+        wobble: [`Oops! {Name} knocked something over, and it spilled everywhere. "It wasn't me," {he} said quickly. Then {his} cheeks went pink, because it was.`,
+                 `"Did you do that?" somebody asked. "No," came the answer, quick as a flash. But straight away, a funny, wriggly feeling started up inside {Name}, because it wasn't true.`],
+        overcome: [`Before they went home, {Name} took a deep breath. "Earlier on, I told a fib," {he} said. "I'm sorry. I'll tell the truth from now on." And everyone smiled, because telling the truth is the bravest thing of all.`,
+                   `"I told the truth in the end, even though it was hard," said {Name} on the way home. "And the wriggly feeling went away." "I'm proud of you," said {friend}.`] },
+    unkind: { label: 'Says unkind things', emoji: '💬',
+        intro: `{Name} was a lovely child, but when {he} felt grumpy, unkind words sometimes came out, like little prickles.`,
+        wobble: [`When somebody got something wrong, {Name} said, "That's silly!" before {he} could stop {him}self. Their face fell, and {Name} saw it, and wished {he} could catch the words and put them back.`,
+                 `"You're too slow!" said {Name}, a bit crossly. Then {he} saw a sad little face, and {his} own tummy felt sad too.`],
+        overcome: [`On the way home, {Name} said, "I'm sorry I said an unkind thing. Kind words are much better." And all the prickles went away.`,
+                   `"Kind words are like sunshine," said {Name} sleepily, "and unkind words are like rain. I'm going to be sunshine."`] },
+    turns: { label: 'Finds taking turns hard', emoji: '🔄',
+        intro: `{Name} loved to be first. First on the swing, first down the slide, first at everything.`,
+        wobble: [`When it was time to take turns, {Name} pushed right to the front. "Me first!" {he} said. Then {he} saw the little ones waiting patiently at the back, and stopped.`,
+                 `"My turn! My turn!" said {Name}, again and again. But it wasn't {his} turn, and everyone knew it.`],
+        overcome: [`Later on, {Name} stepped back to let a little one go first. It felt strange, and then it felt lovely. "Taking turns is fair," {he} said, "and fair feels good."`,
+                   `On the way home, {Name} said, "Taking turns wasn't so hard after all. Everyone gets a go, and everyone is happy."`] },
+    showoff: { label: 'Likes showing off', emoji: '🌟',
+        intro: `{Name} was clever and good at lots of things, and {he} liked everyone to know it. Sometimes {he} showed off just a little bit too much.`,
+        wobble: [`"Watch me! Watch me!" said {Name}, and did a great big jump, and a twirl, and another jump. But nobody was watching, because everyone was busy helping.`,
+                 `"I can do it better than anybody," said {Name}, puffing out {his} chest. Then {he} noticed that everyone else had gone very quiet.`],
+        overcome: [`Later on, {Name} saw a little one trying something brand new. "Well done! You're really good at that," {he} said, and the little one beamed. Cheering for someone else, {Name} decided, felt even better than showing off.`,
+                   `"I didn't need to show off," said {Name} on the way home. "It's nicer when we all do well together."`] },
+    sorry: { label: 'Finds it hard to say sorry', emoji: '🫶',
+        intro: `{Name} was kind and fun, but saying sorry felt very hard. The word always got stuck, somewhere between {his} tummy and {his} mouth.`,
+        wobble: [`Oops! {Name} bumped into somebody, and they dropped what they were carrying. {Name} knew {he} should say sorry, but the word got stuck, so {he} looked at {his} feet instead.`,
+                 `{Name} had been grumpy with somebody, and {he} knew it. "Sorry" was right there, but it just wouldn't come out.`],
+        overcome: [`Before they went home, {Name} took a deep breath, and out it came at last: "I'm sorry." And it wasn't hard at all. Everybody smiled, and {Name} felt as light as a feather.`,
+                   `"Sorry is a little word," said {Name} sleepily, "but it makes a big difference."`] },
+    missing: { label: 'Missing someone', emoji: '💌',
+        intro: `{Name} was missing somebody very special, who was far away just now. Sometimes the missing felt like a little ache, right in the middle of {his} chest.`,
+        wobble: [`Looking up at the sky, {Name} thought about {his} special somebody, far away, and felt a little ache. "I miss them," {he} said quietly. {friend} snuggled up close. "They're looking at the very same sky," {fhe} said.`,
+                 `For a moment, {Name} went quiet. {He} was thinking about {his} special somebody, and wishing they were here too. Then {he} remembered: love stretches all the way, however far.`],
+        overcome: [`At bedtime, {Name} blew a goodnight kiss out of the window, all the way to {his} special somebody. "Missing someone just means you love them," {he} whispered, and the little ache felt warm instead.`,
+                   `"I'll tell them all about tonight's adventure," said {Name} sleepily. "They'll love it." And {he} drifted off, feeling loved from far away.`] } });
+
+// V1.06: strengths to celebrate: something good a child already is, and a moment where it matters
+KIT_LITTLE.strengths = {
+    kind: { label: 'Kind', emoji: '💗', intro: `{Name} had the kindest heart. {He} always noticed when somebody needed a little help.`,
+        moment: [`Just then, {Name} noticed a little creature sitting all alone, looking sad. Even though they were busy, {Name} stopped, knelt down, and said, "Would you like to come with us?" And the little creature's whole face lit up.`,
+                 `When everybody was tired and a bit grumpy, {Name} shared out {his} snack and told a very silly joke, and soon everyone was smiling again. Being kind, {Name} knew, makes everything a little bit easier.`],
+        end: `And all the way home, {Name} felt warm and glowy inside, like a little lantern.` },
+    honest: { label: 'Honest', emoji: '💎', intro: `{Name} always told the truth, even when it was hard.`,
+        moment: [`Then {Name} found something lying on the ground: a tiny purse, full of shiny buttons. It would have been easy to keep it. But {Name} called out, "Has anybody lost this?" "Me!" squeaked a little mouse, so happy. "Thank you for being so honest!"`,
+                 `"Did you eat the last berry?" somebody asked. {Name} could have said no. But {he} said, "Yes, it was me. I'm sorry." And because {Name} always told the truth, everybody trusted {him} completely.`],
+        end: `{Name} snuggled down with a clear, happy heart, because telling the truth always feels good.` },
+    goodfriend: { label: 'A good friend', emoji: '🤝', intro: `{Name} was the best friend anyone could wish for: always there, and always ready to listen.`,
+        moment: [`When somebody tripped and hurt their knee, {Name} was there in a flash. {He} sat with them, and held their hand, and stayed until they felt better. That's what good friends do.`,
+                 `Somebody was feeling left out. {Name} noticed straight away. "Come and play with us," {he} said, and made room. And from that moment on, nobody was left out at all.`],
+        end: `Being a good friend, {Name} thought, as {he} snuggled down, is the best thing of all.` },
+    patient: { label: 'Patient', emoji: '🐢', intro: `{Name} was wonderfully patient. {He} could wait, and wait, without a single grumble.`,
+        moment: [`It took a long, long time, and everybody else got fidgety. But {Name} waited patiently, and kept trying, gently, gently, until at last it worked. "Good things are worth waiting for," {he} said.`,
+                 `Everybody else wanted to rush. But {Name} said, "Let's slow down and do it carefully." And because {he} was so patient, nothing got broken, and nothing got missed.`],
+        end: `And {Name} fell asleep slowly and patiently, the very best way.` },
+    generous: { label: 'Generous', emoji: '🎁', intro: `{Name} had a generous heart. {He} loved giving things, just to see people smile.`,
+        moment: [`Somebody nearby was shivering. Without even stopping to think, {Name} took off {his} warm scarf and wrapped it round them. "Keep it," {he} said, and their smile was warmer than any scarf.`,
+                 `When the snacks came out, {Name} made sure everybody had some first, even the littlest one, before {he} took any for {him}self.`],
+        end: `Giving things away, {Name} had found, always comes back to you as smiles.` },
+    forgiving: { label: 'Forgiving', emoji: '🕊️', intro: `{Name} had a forgiving heart. When somebody said sorry, {he} always gave them another chance.`,
+        moment: [`Somebody bumped into {Name} and knocked {him} right over. "I'm so sorry," they said, looking worried. {Name} got up and smiled. "That's all right," {he} said. "Everyone makes mistakes." And they became friends on the spot.`,
+                 `When somebody who had been unkind came to say sorry, {Name} didn't stay cross. "Let's start again," said {Name}, holding out a hand. And starting again felt wonderful.`],
+        end: `Forgiving, {Name} had found, makes your heart feel light as a feather.` },
+    peacemaker: { label: 'A peacemaker', emoji: '☮️', intro: `{Name} was a peacemaker. Whenever anyone argued, {Name} could always find a way to make things right.`,
+        moment: [`Just then, two little creatures began to argue about whose turn it was. "Let's take turns," said {Name}, "and whoever goes second chooses the next game." The arguing stopped, and both of them smiled.`,
+                 `Voices were getting crosser and crosser. {Name} stepped in, as calm as anything. "Let's all take a big breath," {he} said, "and then listen to each other." And it worked.`],
+        end: `Wherever {Name} went, {he} left things a little bit calmer and kinder than before.` },
+    thankful: { label: 'Thankful', emoji: '🙏', intro: `{Name} was a thankful child. {He} always remembered to say thank you, and {he} meant it every time.`,
+        moment: [`Every time somebody helped, {Name} said a great big thank you. "Nobody ever says thank you to me," said a little voice, surprised. "Well, I do," said {Name}. "Thank you for being here."`,
+                 `{Name} stopped to say thank you to everyone who had helped, even the littlest one. And every thank-you made somebody smile, and every smile made the evening a little bit brighter.`],
+        end: `"Thank you for a lovely adventure," whispered {Name}, to nobody in particular, and to everybody.` },
+    countonme: { label: 'Someone you can count on', emoji: '🤞', intro: `{Name} was someone you could always count on. If {he} made a promise, {he} kept it.`,
+        moment: [`"Will you look after this for me, just for a moment?" somebody asked. "I promise," said {Name}. And {he} held it carefully the whole time, and gave it back safe and sound. Everyone knew they could count on {Name}.`,
+                 `{Name} had promised to help, and {he} did, right to the very end, even when {his} legs were tired and everybody else wanted to stop.`],
+        end: `A promise kept, {Name} thought sleepily, is one of the best things in the world.` } };
+
+// V1.06: feelings words: a feeling named at the hardest moment, with a kind reply; and a gentle "how do you feel?" near the end
+KIT_LITTLE.feelings = {
+    setback: [`"I feel disappointed," said {Name} quietly. {R} gave {him} a gentle squeeze. "It's all right to feel disappointed," {Rhe} said. "Feelings come, and then they go, like clouds."`,
+              `"Hmmph!" said {Name}. "I feel frustrated. When things are tricky, I go all fizzy inside." {R} nodded. "Let's take three big breaths," {Rhe} said. So they did, and the fizzy feeling began to settle.`,
+              `"I feel a bit worried," whispered {Name}. {R} smiled. "Thank you for telling me," {Rhe} said. "Saying how you feel makes it smaller, doesn't it?" And it did.`],
+    setbackAlone: [`"I feel disappointed," said {Name} quietly. Then {he} took a big breath. "It's all right to feel disappointed," {he} said. "Feelings come, and then they go, like clouds."`,
+                   `"Hmmph!" said {Name}. "I feel frustrated." So {he} took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle.`],
+    end: [`"How do you feel now?" asked {R}. "Proud," said {Name}, "and happy, and a tiny bit tired." "Me too," said {R}.`,
+          `"Do you know what I'm feeling?" said {Name}. "Proud. And happy. And just a little bit sleepy." {R} laughed. "That's the very best mixture of feelings," {Rhe} said.`],
+    endAlone: [`{Name} felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!`] };
+
+KIT_LITTLE.problems.den.plot2.step = 'a big pile of {sticks}'; KIT_LITTLE.problems.den.plot2.steps = ['a big pile of {sticks}'];
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3254,7 +3364,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.05';
+const APP_VERSION = '1.06';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3647,6 +3757,12 @@ function buildStory(o) {
         let qi = nm ? ppl.findIndex(x => x.name === nm) : -1; if (qi < 0) qi = Math.floor(Math.random() * ppl.length);
         quirkPlan = { key: o.quirk, who: group ? qi : null, Q: kit.quirks[o.quirk] };
     }
+    // V1.06: a strength to celebrate: something good they already are, and a moment where it matters
+    let strengthPlan = null;
+    if (o.strength && kit.strengths && kit.strengths[o.strength] && ppl.length) {
+        const nm = o.strengthWho && peopleList()[o.strengthWho] ? peopleList()[o.strengthWho].name : null, si = nm ? ppl.findIndex(x => x.name === nm) : -1;
+        strengthPlan = { key: o.strength, who: group && si >= 0 ? si : null, S: kit.strengths[o.strength] };
+    }
     if (worryPlan) worryPlan.wWho = worryPlan.who;   // V0.98: a worry for them all is shown, and outgrown, by them all
 
     // Who disagrees: two of the heroes, or the hero and the friend
@@ -3665,7 +3781,7 @@ function buildStory(o) {
     const keeperIn = keeper && (names.includes(keeper.name) || F.name === keeper.name);
     const khe = keeper && keeper.pron === 'he';
     let speaker = 0;
-    const tok = { tripOver: (kit.gates[placeK] && kit.gates[placeK].trip) || 'a little stone', We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm",
+    const tok = { nsaid: N && N.said || 'boomed', tripOver: (kit.gates[placeK] && kit.gates[placeK].trip) || 'a little stone', We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm",
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
@@ -3795,7 +3911,8 @@ function buildStory(o) {
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
     powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
-    if (quirkPlan) glue(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);   // V0.81: the quirk, mentioned at the start
+    if (quirkPlan) glue(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);
+    if (strengthPlan) glue(forWho(strengthPlan.S.intro, strengthPlan.who), 'sintro.' + strengthPlan.key);   // V0.81: the quirk, mentioned at the start
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
@@ -3838,6 +3955,8 @@ function buildStory(o) {
     const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + pid, Math.min(n === 3 ? 2 : 1, SBK.length)).sort((a, b) => a - b) : [];
     if (quirkPlan && !tiny) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
     if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + pid + '#' + sbi[0]);
+    const feelR = !F.none ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
+    if (sbi[0] != null && !tiny && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? kit.feelings.setback : kit.feelings.setbackAlone, feelR ? 'feel.set' : 'feel.setA', feelFill);   // V1.06: a feeling, named
     if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
@@ -3878,11 +3997,12 @@ function buildStory(o) {
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
-    if (N && !tiny && kit.naughtyHelps && !(probK === 'trick' && !N.spell) && !Q.arriveLast && probK !== 'tries') { const nh = pick(kit.naughtyHelps, 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
+    if (N && !tiny && kit.naughtyHelps && !(probK === 'trick' && !N.spell) && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
-    if (quirkPlan) putOne(quirkPlan.Q.save, 'qsave.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // …and then it saves the day
+    if (quirkPlan) putOne(quirkPlan.Q.save, 'qsave.' + quirkPlan.key, t => forWho(t, quirkPlan.who));
+    if (strengthPlan) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(t, strengthPlan.who));   // V1.06: the strength matters   // …and then it saves the day
     add(Q.helper, 'helper.' + pid);
     if (worryPlan && !tiny && worryPlan.key === 'shy') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V0.94: shy, just as someone new says hello
     if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
@@ -3891,6 +4011,7 @@ function buildStory(o) {
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
     put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
+    if (!tiny && kit.feelings && !(worryPlan && wobbled) && !strengthPlan && Math.random() < .25) putOne(feelR ? kit.feelings.end : kit.feelings.endAlone, feelR ? 'feel.end' : 'feel.endA', feelFill);
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (TL) add(TL.late, 'tllate.' + tellK);
@@ -3909,6 +4030,7 @@ function buildStory(o) {
         }
     }
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho));   // before setting off home
+    if (strengthPlan && strengthPlan.S.end && !(worryPlan && wobbled)) put(forWho(strengthPlan.S.end, strengthPlan.who), 'send.' + strengthPlan.key);
     sec = 'home';
     const homeAfter = !sh.fiction && chs.length && ppl.length ? members.filter(m => m.char && /garden/i.test(m.home || '')) : [];
     if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
@@ -3941,7 +4063,7 @@ function buildStory(o) {
       tidy(P.snug, P.snugShort, P.snugPrep); tidy(P.high, P.highShort, null);
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
+             plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -4257,6 +4379,14 @@ function quirkRowHtml() {
     return `<h2 class="lab">A little quirk</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
       ${rowNote(choice.quirk ? 'It gets them into a little trouble, and then it saves the day.' : 'Something that usually gets them into trouble, and this time saves the day.')}${who}`;
 }
+function strengthRowHtml() {
+    const kit = MODES[S.mode].kit; if (!kit.strengths) return '';
+    const list = Object.assign({ none: { label: 'None', emoji: '🙂' } }, kit.strengths), hp = uiHeroPeople();
+    const tile = (k, x) => `<button class="tile ${(choice.strength || 'none') === k ? 'on' : ''}" onclick="choice.strength='${k}'==='none'?null:'${k}';render()"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
+    const who = choice.strength && hp.length > 1 ? `<p class="subhead">Who is it? (leave it for all of them)</p><div class="grid g4">${hp.map(x => `<button class="tile ${choice.strengthWho === x.id ? 'on' : ''}" onclick="choice.strengthWho=choice.strengthWho==='${x.id}'?null:'${x.id}';render()"><span>${esc(x.name)}</span></button>`).join('')}</div>` : '';
+    return `<h2 class="lab">A strength to celebrate</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
+      ${rowNote(choice.strength ? 'Something good they already are, with a moment in the story where it really matters.' : 'Something good they already are, like kind or honest, with a moment where it matters.')}${who}`;
+}
 function worryRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople();
     const list = { none: { label: 'None', emoji: '😌' } }; Object.keys(kit.worries).forEach(k => { list[k] = kit.worries[k]; });
@@ -4296,6 +4426,7 @@ function buildHtml() {
         () => `<h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
       ${worryRowHtml()}
       ${quirkRowHtml()}
+      ${strengthRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px"><button class="small" style="margin:0" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button></div>`}</div>
@@ -4347,7 +4478,7 @@ function tellStory() {
     saveChoice(); go('story');
 }
 /** V0.85: the choices are kept, even after the app is closed, until you start fresh. */
-const CHOICE0 = () => ({ heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' });
+const CHOICE0 = () => ({ heroes: [], themes: [], strength: null, strengthWho: null, friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' });
 function saveChoice() { try { LS.set('choice', choice); } catch (e) { } }
 function startFresh() { choice = CHOICE0(); makeStep = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('Starting fresh'); }
 let recentFull = LS.get('recentFull', []);
@@ -4916,7 +5047,7 @@ function choseText(o, s) {
     return [L(kit.places, o.place), L(kit.problems, o.problem) + (kit.problems[o.problem] && kit.problems[o.problem].plot2 ? ` (storyline ${P.plot || 1} of 2)` : ''),
         P.friend ? 'friend: ' + P.friend : 'no friend', P.papa ? P.papa + ' comes too' : '', o.transport === 'secret' ? 'the Secret Way' : o.transport && kit.transport[o.transport] ? 'going by ' + (kit.transport[o.transport].label || o.transport).toLowerCase() : '', (o.ending || P.ending) && kit.endingsList[o.ending || P.ending] ? 'ending: ' + kit.endingsList[o.ending || P.ending].label + (o.ending ? '' : ' (picked by the app)') : '',
         o.naughty && o.naughty !== 'none' ? 'naughty one: ' + L(kit.naughty, o.naughty) : '', o.conflict && o.conflict !== 'none' ? 'falling out: ' + L(kit.conflicts, o.conflict) : '',
-        o.quirk ? 'quirk: ' + L(kit.quirks, o.quirk) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
+        o.quirk ? 'quirk: ' + L(kit.quirks, o.quirk) : '', o.strength ? 'strength: ' + L(kit.strengths, o.strength) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
 }
 // V0.92: the review instructions, with "does it make sense?" first
 function reviewText(stories) {
