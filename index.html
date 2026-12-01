@@ -295,6 +295,18 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 .msteps button{flex:1;max-width:76px;width:auto;height:auto;border-radius:14px;padding:6px 2px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:12px;color:var(--soft)}
 .msteps button .e{font-size:20px}
 .msteps button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
+/* V1.15: sheets fit the phone and scroll; the Story screen's four matching buttons */
+#sheet .s{max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sheet .acts.stick{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:#1d2357;padding:12px 0 calc(env(safe-area-inset-bottom) + 6px);margin-top:10px;z-index:2}
+.sbar4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 6px}
+.sbar4 .sb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:68px;padding:8px 4px;border-radius:16px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:inherit;font:inherit;font-size:13px;font-weight:700;line-height:1.15;text-align:center;cursor:pointer}
+.sbar4 .sb .e{font-size:22px;line-height:1}
+.sbar4 .sb.on{border-color:var(--gold);color:var(--gold)}
+.sbar4 .sb.glow{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,200,90,.25)}
+.shint{text-align:center;color:var(--soft);font-size:14px;margin:2px 0 12px}
+.tsize{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.tsize span{flex:1;color:var(--soft);font-weight:600}
+.tsize button{min-width:64px;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:inherit;font:inherit;font-weight:700}
 </style>
 </head>
 <body>
@@ -3440,6 +3452,10 @@ KIT_LITTLE.charTypes.giant.skill.push(`{X} peeped in through the very highest wi
     PS.northpole.push([/\bbranch\b/g, 'snowy ledge'], [/\bbeetle\b/g, 'lemming']);
     PS.sea.push([/\btiptoed\b/g, 'swam softly'], [/\btiptoeing\b/g, 'swimming softly'], [/\btiptoe\b/g, 'swim softly'], [/\bbush\b/g, 'clump of seaweed']); })();
 KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddling pool']);
+// V1.15: when they're following a trail, there's no arguing about which way to go
+(function () { const PR = KIT_LITTLE.problems;
+    PR.crown.plot2.avoid = 'crown wobbled|In the royal kitchen, the cook|fork in the path|which way'; PR.crown.avoid = 'crown wobbled|fork in the path|which way';
+    PR.teddy.avoid = 'fork in the path|which way'; PR.teddy.plot2.avoid = 'fork in the path|which way'; PR.treasure.avoid = 'fork in the path|which way'; })();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -3624,7 +3640,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.14';
+const APP_VERSION = '1.15';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5142,15 +5158,16 @@ function impSave() {
 function copyDetailsForClaude() { const s = cur || saved[0]; if (!s) { toast('Open a story first'); return; } copyText(storyText(s) + '\n\n---\n' + storyDetails(s), 'Copied, with the details'); }
 function storyTools() {
     if (!cur) return;
-    document.getElementById('sheet-in').innerHTML = `<h3>Copy or change this story</h3>
+    document.getElementById('sheet-in').innerHTML = `<h3>More for this story</h3>
+      <div class="tsize"><span>Text size</span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur),'Story copied')"><span class="e">📋</span><span><b>Copy the story</b><span>The words, ready to paste anywhere.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiNote(cur)+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();pictureHelp()"><span class="e">🎨</span><span><b>Copy picture request</b><span>For ChatGPT (best for pictures): describes everyone, so pictures stay the same.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
-      <div class="acts"><button onclick="sheetClose()">Close</button></div>`;
+      <div class="acts stick"><button onclick="sheetClose()">Close</button></div>`;
     document.getElementById('sheet').classList.add('show');
 }
 let editDraft = null;
@@ -5261,14 +5278,17 @@ function storyHtml() {
         ${cur.paras.map((p, i) => `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''}>${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
       <div class="bar" id="bar">${playing() ? playerBar() : reviewBar()}</div>`;
     return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? '📖 Classic Tale' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved'}</h1>
-        <div class="sacts"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button>
-          ${isSaved ? `<button class="savebtn" onclick="sendStory('${cur.id}')">📤 Send</button>` : `<button class="savebtn" onclick="toggleSave()">🤍 Save</button>`}
-          <button class="dots" onclick="storyTools()" aria-label="More: copy, picture request and other things">⋯</button></div></div>
+        <div class="sacts"><button class="dots" onclick="storyTools()" aria-label="More: text size, edit, copy">⋯</button></div></div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Improved · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
         ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
         ${whoLine(cur)}
-        ${needsImprove(cur) ? `<button class="nudge" onclick="openImprove()"><span class="e">✨</span><span><b>Not improved yet</b><span>Stories are much better after an AI has improved them. Tap to improve this one.</span></span></button>` : ''}
-        <div class="schips">${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? `<button class="rec" onclick="startRecord()">🎙️ Record again</button>` : `<button class="rec" onclick="startRecord()">🎙️ ${cur.voice ? 'Finish recording' : 'Record your voice'}</button>`}<button class="imp" onclick="openImprove()">✨ Improve${cur.edited ? ' again' : ''}</button></div>
+        <div class="sbar4">
+          <button class="sb${isSaved ? ' on' : ''}" onclick="${isSaved ? 'savedInfo()' : 'toggleSave()'}"><span class="e">${isSaved ? '✅' : '❤️'}</span><span>${isSaved ? 'Saved' : 'Save'}</span></button>
+          <button class="sb" onclick="startRecord()"><span class="e">🎙️</span><span>${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? 'Record again' : cur.voice ? 'Finish recording' : 'Record'}</span></button>
+          <button class="sb${needsImprove(cur) ? ' glow' : ''}" onclick="openImprove()"><span class="e">✨</span><span>${cur.edited ? 'Improve again' : 'Improve'}</span></button>
+          <button class="sb" onclick="sendFromStory()"><span class="e">📤</span><span>Send</span></button>
+        </div>
+        ${needsImprove(cur) ? `<p class="shint">✨ Stories are even better after <b>Improve</b>.</p>` : ''}
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
             return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
@@ -5571,6 +5591,18 @@ function saveInto() {
       <button class="btn wide" onclick="askText('New folder','','',n=>{const f={id:newId('f'),name:n,words:[]};folders.push(f);LS.set('folders',folders);__saveTo(f.id);})">➕ A new folder</button>
       <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
     document.getElementById('sheet').classList.add('show');
+}
+// V1.15: the Story screen's buttons
+function savedInfo() {
+    const s = saved.find(x => x.id === cur.id), f = s && folders.find(x => x.id === s.folder);
+    document.getElementById('sheet-in').innerHTML = `<h3>✅ Saved</h3><p>This story is in ${f ? 'the <b>' + esc(f.name) + '</b> folder in ' : ''}<b>Stories</b>, so you can find it again any time.</p>
+      <div class="acts stick"><button onclick="sheetClose()">OK</button><button class="red" onclick="sheetClose();toggleSave()">Remove it</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function sendFromStory() {
+    if (!cur) return;
+    if (!saved.some(s => s.id === cur.id)) { keepStory(cur); toast('Saved in Stories ❤️'); render(); }
+    sendStory(cur.id);
 }
 function toggleSave() {
     if (!saved.some(s => s.id === cur.id)) return saveInto();
@@ -6529,12 +6561,12 @@ const TOURS_LIST = [
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
     { target: () => $q('#readbtn'), say: 'Tap the round play button, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
     { target: () => $q('#bar'), say: 'While it is reading, the strip changes into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
-    { target: () => $q('.schips .rec'), say: 'To read the story yourself, tap Record your voice, just under the title. You read one part at a time, and then the children hear you, instead of the phone.' },
-    { target: () => $q('.sacts .dots'), say: 'The three dots at the top have everything else: copying the story, the picture request, and more.' },
-    { target: () => $q('.sacts .savebtn'), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can send your recording straight into WhatsApp, or copy the words.' },
+    { target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'To read the story yourself, tap Record, just under the title. You read one part at a time, and then the children hear your voice, instead of the reading voice.' },
+    { target: () => $q('.sacts .dots'), say: 'The three dots at the top have everything else: the text size, editing, copying the story and the picture request.' },
+    { target: () => $q('.sbar4 .sb:nth-child(4)'), say: 'Send lets you send your recording straight into WhatsApp, or copy the words. Save, the first button, keeps the story in Stories.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
-    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.schips .imp'), say: 'Tap Improve, just under the title, to make a story better with an AI, and to add pictures.' },
+    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(3)'), say: 'Tap Improve, just under the title, to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one: your story is here. Tap Copy the story for the AI.' },
     { target: () => $q('a.btn.wide'), say: 'Step two: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step three: come back here and tap Paste the reply here. A green line tells you it looks good.' },
