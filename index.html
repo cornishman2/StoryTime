@@ -3012,6 +3012,16 @@ KIT_LITTLE.papaHero.push(`{papa} held {Name}'s hand through the trickiest part, 
     KIT_LITTLE.partFirst = true;
 })();
 
+// V1.03: in the Clever Trick, a chosen naughty one takes Bertram's place
+KIT_LITTLE.trickNaughty = [
+    [/an enormous toad called Bertram, as big as an armchair and twice as lumpy/g, '{naughtyFull}'], [/biggest, best and cleverest toad in/g, 'biggest, best and cleverest one in'],
+    [/kept admiring himself in/g, 'kept admiring {nhim}self in'], [/puffing out his chest/g, 'puffing out {nhis} chest'], [/one big, lumpy foot/g, 'one big foot'],
+    [/and he puffed, and puffed, and PUFFED, until he was/g, 'and {nhe} puffed, and puffed, and PUFFED, until {nhe} was'], [/and he floated gently/g, 'and {nhe} floated gently'],
+    [/drifted down again, he saw how clever they had been, and he laughed so much that he forgot/g, 'drifted down again, {nhe} saw how clever they had been, and {nhe} laughed so much that {nhe} forgot'],
+    [/Bertram opened his eyes/g, 'Bertram opened {nhis} eyes'], [/a toad who loves to show off/g, 'someone who loves to show off'],
+    [/, he croaked/g, ', {nhe} boomed'], [/croaked Bertram/g, 'boomed Bertram'], [/croaked/g, 'boomed'], [/Croak, croak/g, 'Ho, ho'], [/Bertram/g, '{naughty}']];
+KIT_LITTLE.problems.trick.fly = `{Name} tried flying over the top, but the wind was much too strong, and it blew {him} gently back down again. "We'll have to be clever instead," said {Name}.`;
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3195,7 +3205,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.02';
+const APP_VERSION = '1.03';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3513,7 +3523,7 @@ function buildStory(o) {
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
     pickAvoid = noF ? /\{(friend|friendName|friendFull|friendHello|friendBed|a_friend|fhe|fhim|fhis|FHe|FHis)\}/ : null;
-    const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] && probK !== 'trick' ? o.naughty : null;   // V0.97: Bertram is naughty enough
+    const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] ? o.naughty : null;
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
     const TR = kit.transport, others = Object.keys(TR).filter(k => !TR[k].gate);
@@ -3533,7 +3543,7 @@ function buildStory(o) {
     const tellK = o.tell && kit.tellings && kit.tellings[o.tell] ? o.tell : null, asks = !!o.asks && !!kit.asks;
     const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
     let P = kit.places[placeK]; if (P.make) P = Object.assign({}, P, P.make());   // A Faraway Land: new every time
-    const Q0 = kit.problems[probK], PL = Q0.plot2 && !(Q0.plot2.places && !Q0.plot2.places.includes(placeK) && o.plot !== 2) && pickPlot(probK, o.plot) ? Q0.plot2 : null, pid = probK + (PL ? '2' : ''), Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, PL || {}, noF && (PL ? PL.alone : Q0.alone) || {}), [].concat(Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : [], (kit.placeSwap || {})[placeK] || [])), F =   // V0.71: and its no-friend version, if it has one
+    const Q0 = kit.problems[probK], PL = Q0.plot2 && !(Q0.plot2.places && !Q0.plot2.places.includes(placeK) && o.plot !== 2) && pickPlot(probK, o.plot) ? Q0.plot2 : null, pid = probK + (PL ? '2' : ''), Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, PL || {}, noF && (PL ? PL.alone : Q0.alone) || {}), [].concat(Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : [], (kit.placeSwap || {})[placeK] || [], probK === 'trick' && naughtyK && !NAUGHTY[naughtyK].spell ? kit.trickNaughty || [] : [])), F =   // V0.71: and its no-friend version, if it has one
         noF ? { name: '', pron: 'she', kind: '', full: '', hello: '', bed: '', skill: [], intros: [], none: true } : friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
     // V1.01: who's riding with them: a pony trots, a small friend rides in the bike's basket, and Papa comes along too
@@ -3811,14 +3821,14 @@ function buildStory(o) {
     let firstTake = true; const takeMoments = () => { const nP = firstTake ? moments.filter(m => /^puse/.test(m.id)).length : 0; firstTake = false; moments.splice(0, Math.max(share, nP)).forEach(m => put(m.t, m.id)); };
     takeMoments();   // after the first step
     // then the naughty one, a falling-out and the wobble, between the moments
-    if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
+    if (N && !(probK === 'trick' && !N.spell)) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
     for (let i = 1; i < nSearch; i++) { if (Q.arriveLast && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null && !Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
-    if (N && !tiny && kit.naughtyHelps) { const nh = pick(kit.naughtyHelps, 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
+    if (N && !tiny && kit.naughtyHelps && !(probK === 'trick' && !N.spell)) { const nh = pick(kit.naughtyHelps, 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
@@ -3865,7 +3875,7 @@ function buildStory(o) {
     if (asks) ask('end');
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
-    else { add(kit.goodnight, 'gnight'); if (endK === 'happily') put(kit.happilyLine, 'happily'); }
+    else { if (endK === 'happily') put(kit.happilyLine, 'happily'); add(kit.goodnight, 'gnight'); }   // V1.03: the goodnight is always last
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
     const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat(F.none ? [] : [{ name: F.name, look: lookOf(F.name, F) }]);
