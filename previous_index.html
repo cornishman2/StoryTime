@@ -762,7 +762,7 @@ KIT_LITTLE.worries = {
         intro: `{Name} didn't like the dark very much. At bedtime, {he} always wanted the little night-light on, just in case.`,
         wobble: [
 `As the sky grew darker, {Name} felt a shiver. "I don't like the dark," {he} whispered. {friend} held {his} hand. "Look up," {fhe} said. There were the stars, twinkling like tiny, friendly night-lights.`,
-`It began to get dark, and {Name}'s heart went thump, thump. But then {he} noticed that the dark was soft and quiet, like a big cosy blanket over everything.`],
+`It began to get dark. Thump, thump, went a little heart, and {Name} felt a bit scared. But then {he} noticed that the dark was soft and quiet, like a big cosy blanket over everything.`],
         overcome: [
 `As they went home in the dark, {Name} realised something. "The dark isn't scary at all," {he} said. "It's just the day having a rest." "That's right," said {friend}. "And you were very brave." {Name} felt warm and proud inside.`,
 `{Name} looked up at the dark sky and smiled. It was full of stars, and the moon, and sleepy dreams. "Night night, dark," {he} said. "I'm not scared of you now."`] },
@@ -971,7 +971,7 @@ KIT_LITTLE.transport = {
     hovercraft: { label: 'Hovercraft', emoji: '🛥️', natural: ['beach', 'castle', 'desert', 'northpole', 'pudding'], magic: ` When there was nowhere left to skim, the hovercraft simply floated up into the air, and skimmed across the clouds instead.`,
         setoff: `{Name} climbed into a bright orange hovercraft, with {friend} close behind. Its big skirt puffed up with air, and with a roar and a whoosh, it floated just above the ground and zoomed away.`,
         journey: `The hovercraft skimmed over water and sand, mud and puddles, as smooth as anything. Whoosh! Spray flew up on both sides, and everyone laughed.{magic} At last, it settled down with a big sigh of air, and they stepped out {inPlace}.`,
-        home: `Then the hovercraft carried them home, skimming softly over the dark water, with the stars reflected all around them.` },
+        home: `Then the hovercraft carried them home, skimming softly through the night, with the stars twinkling all around them.` },
     bike: { label: 'Bike', emoji: '🚲', natural: ['forest', 'beach', 'castle', 'desert', 'mountain', 'pudding'], magic: ` Then the bike gave a little wobble, the wheels lifted off the ground, and they pedalled up into the sky, past the moon-bright clouds.`,
         setoff: `{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off they pedalled, wheels whirring.`,
         journey: `They pedalled along the lanes, past hedges full of blackberries and fields of golden corn. {magic} At last, they got off their bikes {inPlace}.`,
@@ -1031,7 +1031,7 @@ KIT_LITTLE.endingsList = {
         scene: `Then the music began: a gentle, swaying tune. {Name} danced round and round, and {helper} danced too, a little bit wobbly but very happy. {naughtyJoin} They danced until their feet were tired and their hearts were full.`,
         more: `And the dancing went on, slower and slower, until everyone was yawning. {naughtyJoin}` },
     gifts: { label: 'Exchanging gifts', emoji: '🎁', festive: true,
-        scene: `Before it was time to go, everyone exchanged little gifts. {Name} gave {helper} a great big thank-you hug. In return, {helper} gave {Name} a tiny glowing star, so that {he} would always remember this day. {naughtyJoin}`,
+        scene: `Before it was time to go, everyone exchanged little gifts. {Name} gave {helper} a great big thank-you hug. In return, {helper} gave {Name} a tiny glowing star, so that {he} would always remember this night. {naughtyJoin}`,
         more: `And then everyone swapped little presents, to remember the day by. {naughtyJoin}` },
     picnic: { label: 'Picnic under the stars', emoji: '🧺', festive: true,
         scene: `Then they all sat down for a picnic, as the evening grew soft and still. There were jam sandwiches, warm drinks and sweet strawberries. Everyone sat close together, and {helper} told stories while they munched happily. {naughtyJoin}`,
@@ -1247,7 +1247,7 @@ KIT_LITTLE.naughty.witch = { label: 'Wicked Witch', emoji: '🧙‍♀️', spel
 KIT_LITTLE.startChars = [
     { id: 'c_grumble', name: 'Rumble', type: 'giant', pron: 'he', place: 'giantland', house: 'a huge house', quirk: 'his big tummy rumbles when he is hungry', spell: false, chant: '' },
     { id: 'c_grumble2', name: 'Grumble', type: 'giant', pron: 'he', place: 'giantland', house: 'a huge house next door to Rumble', quirk: "he is Rumble's brother", spell: false, chant: '' },
-    { id: 'c_spider', name: 'Mr Spider', type: 'spider', pron: 'he', place: 'fairyland', house: 'a long tunnel that goes all the way from Carn Marth in Cornwall to a mountainside', quirk: '', spell: false, chant: '' }];
+    { id: 'c_spider', name: 'Mr Spider', type: 'spider', pron: 'he', place: 'fairyland', house: 'a long tunnel that went all the way from Carn Marth in Cornwall to a mountainside', quirk: '', spell: false, chant: '' }];
 KIT_LITTLE.defaultChant = 'Down in the dark where the glow-worms gleam, follow the tunnel and follow the dream. Push the big door, and what will you see? Fairyland, Fairyland, waiting for me!';
 Object.assign(KIT_LITTLE.places.fairyland, {
     spots: ['a ring of toadstools', 'a little chocolate stream', 'a bush covered in sweets'],
@@ -1922,7 +1922,7 @@ Object.entries({
     kitten: `{friend} had soft grey fur, a little pink nose, and a purr like a tiny engine.`,
     teddy: `{friend} had a patched-up ear and a red bow tie. {FHe} had been hugged so much that {fhis} fur had gone all soft and fluffy, and {fhe} gave the very best cuddles in the whole world.`,
     owl: `{friend} had big round eyes that could see in the dark, and soft feathers the colour of toffee.`,
-    fairy: `{FHe} was no taller than a teacup, with wings that buzzed like a bumblebee's.`,
+    fairy: `{friend} was no taller than a teacup, with wings that buzzed like a bumblebee's.`,
     pony: `{friend} had a white star on {fhis} nose, a long swishy tail, and hooves that went clip-clop, clip-clop, wherever {fhe} went.`,
     hedgehog: `{friend} had tiny black eyes that twinkled like currants, and the softest prickles you ever felt.`
 }).forEach(([k, t]) => { if (KIT_LITTLE.friends[k]) KIT_LITTLE.friends[k].about = t; });
@@ -2909,6 +2909,46 @@ Object.assign(KIT_LITTLE.quirks, {
     PR.storm.helper = PR.storm.helper.map(t => t.replace('"Come and shelter by {snug},"', '"Come and shelter with me, by {snug},"'));
 })();
 
+
+// V0.98: lessons from review D
+(function () {
+    const PR = KIT_LITTLE.problems, G = KIT_LITTLE.gates;
+    // Papa: a trip that finds something (the family tradition), or carrying the sleepy ones; no more jokes that wake everyone up
+    KIT_LITTLE.papaHero = [
+`Then {papa} tripped over {tripOver}, and landed flat on {papaHis} tummy with a great big OOF. But from down there, nose to the ground, {papaHe} spotted {step}! "I meant to do that," {papaHe} puffed. {papa} was a hero, as always.`,
+KIT_LITTLE.papaHero[0]];
+    PR.den.papa = `{papa} carried {sticks}, puffing a bit, two at a time, and held them steady while everybody else fixed them in place. "Teamwork!" said {papa}. {papa} was a hero, as always.`;
+    PR.birthday.papa = `{papa} carried the great big cake, puffing a bit, very, very carefully, and didn't drop a single crumb. Well, only one, and {papaHe} ate that. {papa} was a hero, as always.`;
+    // Giant Land gets its magic change too
+    G.giantland.change = { many: 'tiny pixies', one: 'a tiny pixie', look: "no bigger than a giant's thumb, who could hide in a teacup",
+        papa: "{PapaHe} was still a bit fat, but now {papaHe} was no bigger than a giant's thumb, and {papaHe} could sit in a giant's teacup.", can: 'pixies can ride on the wind', go: 'floated' };
+    // creatures and things that suit the place
+    KIT_LITTLE.placeSwap = {
+        sea: [[/tiptoed after/g, 'swam softly after'], [/tiptoed away/g, 'swam softly away'], [/Tiptoe, tiptoe, quiet as a mouse/g, 'Softly, softly, quiet as a mouse'], [/very surprised beetle/g, 'very surprised crab'], [/a little mouse/g, 'a little fish'], [/a hedgehog/g, 'a starfish'], [/little beetle/g, 'little shrimp']],
+        northpole: [[/very surprised beetle/g, 'very surprised lemming'], [/a little mouse/g, 'an arctic hare'], [/a hedgehog/g, 'a baby seal'], [/The mouse fetched/g, 'The hare fetched'], [/the hedgehog fetched/g, 'the seal fetched'], [/little beetle/g, 'little lemming']],
+        moon: [[/very surprised beetle/g, 'very surprised moon-mouse']], space: [[/very surprised beetle/g, 'very surprised space-bug']], planet: [[/very surprised beetle/g, 'very surprised wobble-bug']],
+        toyshop: [[/very surprised beetle/g, 'very surprised wind-up mouse'], [/There was a shiny pebble\. "Too small,"/g, 'There was a tiny jigsaw piece. "Too small,"'], [/There was a great big leaf\. "Too floppy,"/g, 'There was a great big kite. "Too big,"']],
+        pudding: [[/very surprised beetle/g, 'very surprised jelly-bean']] };
+    // refrains that rhyme all the way through
+    PR.den.plot2.refrain = [`"Just right for us," said {Name}. "And if anyone knocks, we'll say: squeeze up, squeeze up, open the door, there's always room for one more!"`,
+        `"Squeeze up, squeeze up," said {Name}. But nobody could squeeze up any more.`,
+        `"Open the door, open it wide," laughed {Name}. "Now there's room for everyone inside!"`];
+    PR.den.plot2.search[1] = `Everybody sat in a giggly heap, big ones and small ones, and looked at each other. "Nobody should be left out," said {Name} firmly. "Not ever."`;
+    PR.den.plot2.step = 'just the right things to build a bigger den'; PR.den.plot2.steps = ['just the right things to build a bigger den'];
+    PR.birthday.refrain[2] = `"Happy birthday!" laughed {Name}. "No more hush and no more peep, that was the secret we had to keep!"`;
+    PR.crown.refrain[2] = `"Shiny, shiny, golden crown," whispered {Name}. "We found you: a nest, not a crown!"`;
+    PR.crown.plot2.refrain[2] = `"Flour and sugar, butter and eggs," laughed {Name}, "and a golden crown that didn't have legs!"`;
+    // the favourite-part question includes the main event
+    PR.birthday.part = 'The surprise party?'; PR.birthday.plot2.part = 'The birthday present?';
+    // the crown in the cake: they find the kitchen last, and don't visit it earlier for cherries
+    Object.assign(PR.crown.plot2, { arriveLast: true, avoid: 'crown wobbled|In the royal kitchen, the cook' });
+    // flying that fits: the star (too far), the race (fairness)
+    PR.star.fly = `{Name} flew up high, holding the little star, to see if it could reach the sky from there. But the sky was still much too far away. "We'll have to find another way," said {Name}.`;
+    PR.race.fly = `{Name} flew up high, just for a moment, and waved to everybody below. Then {he} floated back down to run with everyone else, because that was fairer.`;
+    PR.star.refrain[0] = `{Name} smiled at the little star. "Hold on tight, little light," {he} said. "We'll get you home tonight!"`;
+})();
+KIT_LITTLE.problems.teddy.notTeddy.push([/and gave him the biggest/g, 'and gave her the biggest']);
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3092,7 +3132,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.98';
+const APP_VERSION = '0.99';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3430,7 +3470,7 @@ function buildStory(o) {
     const tellK = o.tell && kit.tellings && kit.tellings[o.tell] ? o.tell : null, asks = !!o.asks && !!kit.asks;
     const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
     let P = kit.places[placeK]; if (P.make) P = Object.assign({}, P, P.make());   // A Faraway Land: new every time
-    const Q0 = kit.problems[probK], PL = Q0.plot2 && !(Q0.plot2.places && !Q0.plot2.places.includes(placeK) && o.plot !== 2) && pickPlot(probK, o.plot) ? Q0.plot2 : null, pid = probK + (PL ? '2' : ''), Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, PL || {}, noF && (PL ? PL.alone : Q0.alone) || {}), Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : null), F =   // V0.71: and its no-friend version, if it has one
+    const Q0 = kit.problems[probK], PL = Q0.plot2 && !(Q0.plot2.places && !Q0.plot2.places.includes(placeK) && o.plot !== 2) && pickPlot(probK, o.plot) ? Q0.plot2 : null, pid = probK + (PL ? '2' : ''), Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, PL || {}, noF && (PL ? PL.alone : Q0.alone) || {}), [].concat(Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : [], (kit.placeSwap || {})[placeK] || [])), F =   // V0.71: and its no-friend version, if it has one
         noF ? { name: '', pron: 'she', kind: '', full: '', hello: '', bed: '', skill: [], intros: [], none: true } : friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
 
@@ -3478,7 +3518,7 @@ function buildStory(o) {
         let qi = nm ? ppl.findIndex(x => x.name === nm) : -1; if (qi < 0) qi = Math.floor(Math.random() * ppl.length);
         quirkPlan = { key: o.quirk, who: group ? qi : null, Q: kit.quirks[o.quirk] };
     }
-    if (worryPlan) worryPlan.wWho = worryPlan.who == null && members.length > 1 ? rnd(members) : worryPlan.who;
+    if (worryPlan) worryPlan.wWho = worryPlan.who;   // V0.98: a worry for them all is shown, and outgrown, by them all
 
     // Who disagrees: two of the heroes, or the hero and the friend
     const papa = o.papa && S.papa && String(S.papa.name || '').trim() ? S.papa : null;   // V0.66: Papa comes when he's chosen, however they travel
@@ -3496,7 +3536,7 @@ function buildStory(o) {
     const keeperIn = keeper && (names.includes(keeper.name) || F.name === keeper.name);
     const khe = keeper && keeper.pron === 'he';
     let speaker = 0;
-    const tok = { We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm",
+    const tok = { tripOver: (kit.gates[placeK] && kit.gates[placeK].trip) || 'a little stone', We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm",
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
@@ -3578,7 +3618,7 @@ function buildStory(o) {
                 tok.changeMany ? `Turning into ${tok.changeMany}?` : '', E.scene ? `The ${endK === 'gifts' ? 'presents' : E.label.replace(/^A /, '').toLowerCase()} at the end?` : '', OB ? `The ${OB.label.toLowerCase()}?` : '',
                 `Meeting ${P.helperShort}?`, N ? `Meeting ${tok.naughty}?` : '', `Exploring ${P.place}?`, T && !T.gate && T.label ? `Going by ${T.label.toLowerCase()}?` : '', Q.part || `The ${Q.label.toLowerCase().replace(/^the /, '')}?`, F.none || probK === 'birthday' ? '' : `When ${F.name} helped?`].filter(Boolean);
             opts = kitP.sort(() => Math.random() - .5).slice(0, 3);
-        } else opts = A.opts.filter(x => !(F.none && pickAvoid.test(x))).sort(() => Math.random() - .5).slice(0, 3);
+        } else opts = A.opts.filter(x => !(F.none && pickAvoid.test(x)) && !(probK === 'birthday' && /\{friend\} will/.test(x))).sort(() => Math.random() - .5).slice(0, 3);
         opts = opts.sort(() => Math.random() - .5).concat(other);
         put(A.q + '\n' + opts.map(o => '• ' + o).join('\n'), p.id);
     };
@@ -3644,7 +3684,7 @@ function buildStory(o) {
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
-        put((papa ? kit.papaCame + ' ' : '') + (papa ? T.setoff.replace(/, with \{friend\}/, noF ? ', with {papa}' : ', with {papa} and {friend}') : T.setoff) + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
+        put((papa ? kit.papaCame + ' ' : '') + (papa ? T.setoff.replace(/, with \{friend\}/, noF ? ', with {papa}' : ', with {papa} and {friend}') : T.setoff).replace(/\{friend\} riding along(side| too)/, /pony|unicorn|horse/i.test(String(friendK) + ' ' + (F.kind || '')) ? '{friend} trotting alongside' : '{friend} riding along$1') + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
         if (T.onway) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
         if (n === 3 || tok.magic) put(T.journey, 'tjour.' + transK);   // V0.71: the ride itself, in a long story
         if (gateOn && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
@@ -3660,7 +3700,7 @@ function buildStory(o) {
     sec = 'adventure';
     addStart();
     if (Q.refrain) glue(Q.refrain[0], 'refrain.' + pid + '#0');   // V0.96: the refrain, for joining in
-    if (friendTr && !tiny && MO[friendTr.mood] && probK !== 'birthday' && probK !== 'oops') add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
+    if (friendTr && !tiny && MO[friendTr.mood] && !['birthday', 'oops', 'race'].includes(probK)) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
     const nSearch = n >= 2 || len === 'short' ? Q.search.length : 1;   // V0.71: short stories have both steps of the adventure too
@@ -3692,7 +3732,7 @@ function buildStory(o) {
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
     if (skills.length && (n === 3 || (!powerPlan.length && !tiny))) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
     if (papa && Q.papa) moments.push({ t: Q.papa, id: 'papahero.' + pid });   // V0.94
-    else if (papa) { const pp = pick(kit.papaHero.filter(t => !(powerPlan.some(q => q.key === 'strong') && /across the way/.test(t))).filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))), 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
+    else if (papa) { const pp = pick(kit.papaHero.filter(t => !(powerPlan.some(q => q.key === 'strong') && /across the way/.test(t)) && !(T && T.gate && /tripped over/.test(t))).filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))), 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
     powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
     if (false && friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
     if (false && heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
