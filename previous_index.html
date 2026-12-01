@@ -290,6 +290,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 .msteps button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
 .msteps button.done{background:#2f7d5b;color:#fff}
 .mstep{text-align:center;font-size:17px;margin:4px 0 6px}.mstep span{color:var(--soft);font-size:15px}
+.tile{position:relative}.tile .tick.small{position:absolute!important;top:5px!important;right:5px!important;width:22px!important;height:22px!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:50%!important;font-size:13px!important;line-height:22px!important;background:#2f7d5b!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;z-index:1}
 </style>
 </head>
 <body>
@@ -2714,7 +2715,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.73';
+const APP_VERSION = '0.75';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2915,10 +2916,10 @@ function storyHeroes(o) {
 }
 function chooseHero(id) {
     const kit = MODES[S.mode].kit; let h = (choice.heroes || []).slice();
-    if (!h.length) h = uiHeroIds().slice();   // the children shown as selected really are selected: tapping someone else adds to them
+    // V0.74: nobody starts ticked; tap who you want, and that's exactly who is in it
     if (h.includes(id)) h = h.filter(x => x !== id);   // children, friends and characters can share a story
     else { if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; } h.push(id); }
-    choice.heroes = h; choice.power = null; choice.worry = null;
+    choice.heroes = h; choice.power = null; choice.worry = null;   // V0.74: once you've tapped, what's ticked is exactly who's in
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;   // the friend can't also be a hero
     render();
 }
@@ -3558,10 +3559,10 @@ function choose(g, k) {
 const rowNote = t => `<p style="color:var(--soft);font-size:15px;margin:8px 2px 0">${t}</p>`;
 function whoRowHtml() {
     const kit = MODES[S.mode].kit, p = peopleList(), chosen = choice.heroes || [], shown = uiHeroIds();
-    const tile = (id, label, inner, on) => `<button class="tile ${on ? 'on' : ''}" onclick="choose('heroes','${id}')">${on && chosen.length > 1 ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
+    const tile = (id, label, inner, on) => `<button class="tile ${on ? 'on' : ''}" onclick="choose('heroes','${id}')">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
     const personTile = id => { const x = p[id];
         const inner = x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
-        return tile(id, x.name, inner, chosen.includes(id) || (!chosen.length && shown.includes(id))); };
+        return tile(id, x.name, inner, chosen.includes(id)); };
     const kidsT = Object.keys(p).filter(id => id.startsWith('kid:')).map(personTile).join(''), palsT = Object.keys(p).filter(id => id.startsWith('pal:')).map(personTile).join('');
     const sub = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
     const HA = heroesAll(), sbk = MODES[S.mode].kit.heroes;
@@ -3572,28 +3573,66 @@ function whoRowHtml() {
         : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Tap up to four to share a story: children, friends or characters.` : 'Tap up to four to share a story.')
         : 'Add your children (and their friends) in ⚙️ More, and they can be the heroes.';
     // V0.66: everyone who comes along is chosen here, at the top. Nobody else joins in, apart from the people who live in the place.
-    const fl = friendList(), one = (k, label, inner) => `<button class="tile ${choice.friend === k ? 'on' : ''}" onclick="choose('friend','${k}')"><span class="e">${inner}</span><span>${esc(label)}</span></button>`;
-    const petsT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => one(k, fl[k].label, fl[k].emoji)).join('');
-    const bookF = Object.keys(fl).filter(k => !k.startsWith('pet:') && !k.startsWith('pal:')).map(k => one(k, fl[k].label, fl[k].emoji)).join('');
+    const fl = friendList(), one = (k, label, inner) => `<button class="tile ${choice.friend === k ? 'on' : ''}" onclick="choose('friend','${k}')">${choice.friend === k ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
+    const petsT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => castTile(k, fl[k].label, fl[k].emoji)).join('');
+    const bookC = castList().map(c => castTile(c.id, c.label, c.emoji)).join('');
     const pn = S.papa && String(S.papa.name || '').trim() ? cap(String(S.papa.name).trim()) : '';
-    const grownT = pn ? `<button class="tile ${choice.papa ? 'on' : ''}" onclick="choose('papa')"><span class="e">🧔</span><span>${esc(pn)}</span></button>` : '';
+    const grownT = pn ? `<button class="tile ${choice.papa ? 'on' : ''}" onclick="choose('papa')">${choice.papa ? '<span class="tick small">✓</span>' : ''}<span class="e">🧔</span><span>${esc(pn)}</span></button>` : '';
     const kp = keeperFor(choice.place), gateOk = !choice.place || kp;
-    const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')"><span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
+    const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
     const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
-    const who = whoNames();
+    const who = whoNames() || '';
     return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, and they can come too.')}
-      ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook friends', bookF)}${petsT || bookF ? rowNote('One pet or storybook friend can come along.') : ''}
+      ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Tap as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
       ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Tap to go by the Secret Way, and meet the gatekeeper.')}
       <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
-      ${sub3('Or a storybook hero', chars + book)}
-      <div class="whosum">In this story: <b>${esc(who)}</b>${choice.place ? '' : ''}. Nobody else comes along, apart from the people who live there.</div>`;
+      <div class="whosum">${(choice.heroes || []).length ? '' : `<b>Nobody chosen yet</b>, so the story will be about ${esc(andList(uiHeroIds().map(id => (peopleList()[id] || {}).name).filter(Boolean)) || 'the children')}. Tap the ones you want.<br>`}In this story: <b>${esc(who)}</b>. Nobody else comes along, apart from the people who live there.</div>`;
+}
+/** V0.75: storybook characters in one row: everyone who can be a hero or a friend, once each. */
+function castList() {
+    const HA = heroesAll(), FR = allFriends(), seen = new Set(), out = [];
+    const add = (id, x) => { const n = String(x.name || x.label).toLowerCase(); if (seen.has(id) || seen.has(n)) return; seen.add(id); seen.add(n); out.push({ id, label: x.label, emoji: x.emoji }); };
+    Object.keys(HA).filter(k => k.startsWith('char:')).forEach(k => add(k, HA[k]));   // your own characters first
+    Object.keys(FR).filter(k => k.startsWith('char:')).forEach(k => add(k, FR[k]));
+    Object.keys(HA).filter(k => !k.startsWith('char:')).forEach(k => add(k, HA[k]));
+    Object.keys(FR).filter(k => !k.startsWith('char:') && !k.startsWith('pet:') && !k.startsWith('pal:')).forEach(k => add(k, FR[k]));
+    return out;
+}
+/** Every storybook friend, whoever the heroes are (friendList leaves out the ones who are heroes). */
+function allFriends() {
+    const kit = MODES[S.mode].kit, out = {};
+    charsAll().filter(c => !c.spell).forEach(c => { out['char:' + c.id] = charFriend(c); });
+    Object.keys(kit.friends).forEach(k => { out[k] = kit.friends[k]; });
+    return out;
+}
+const castOn = id => (choice.heroes || []).includes(id) || choice.friend === id;
+function castTile(id, label, inner) {
+    const on = castOn(id);
+    return `<button class="tile ${on ? 'on' : ''}" onclick="castTap('${id}')">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
+}
+/** Tap a pet or a storybook character: in, or out. Story Fairy decides the role:
+ *  the first who can be a friend comes along as the friend; the others are heroes. */
+function castTap(id) {
+    const HA = heroesAll(), FR = allFriends(), canHero = !!HA[id], canFriend = !!FR[id] || id.startsWith('pet:');
+    let hs = (choice.heroes || []).slice();
+    if (castOn(id)) { hs = hs.filter(x => x !== id); if (choice.friend === id) choice.friend = null; choice.heroes = hs; render(); return; }
+    const full = () => { toast(`Up to ${MAX_HEROES} heroes at once`); };
+    if (canFriend && !choice.friend) choice.friend = id;
+    else if (canHero) { if (hs.length >= MAX_HEROES) return full(); hs.push(id); }
+    else {   // only one friend can come along: if the one we have can be a hero instead, move them over; otherwise swap
+        const old = choice.friend;
+        if (old && HA[old] && hs.length < MAX_HEROES && !hs.includes(old)) { hs.push(old); choice.friend = id; }
+        else { const nm = (FR[old] || friendList()[old] || {}).label || 'The other friend'; choice.friend = id; toast(`Only one pet or friend like this can come along, so ${nm} stays at home this time`); }
+    }
+    choice.heroes = hs; choice.power = null; choice.worry = null; render();
 }
 /** Who's coming, as the children will hear it: "Frankie, Flora, Papa and Biscuit". */
 function whoNames() {
     const p = peopleList(), HA = heroesAll(), fl = friendList(), NL = naughtyList();
     const out = uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean);
     if (choice.papa && S.papa && String(S.papa.name || '').trim()) out.push(cap(String(S.papa.name).trim()));
-    if (choice.friend && fl[choice.friend]) out.push(fl[choice.friend].name);
+    const FR = Object.assign({}, allFriends(), fl);
+    if (choice.friend && FR[choice.friend]) out.push(FR[choice.friend].name);
     if (choice.transport === 'secret') out.push(keeperFor(choice.place) || 'the Gatekeeper');
     if (choice.naughty && choice.naughty !== 'none' && NL[choice.naughty]) out.push(NL[choice.naughty].name || NL[choice.naughty].label);
     return andList(out);
