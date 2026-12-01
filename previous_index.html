@@ -2719,7 +2719,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.76';
+const APP_VERSION = '0.77';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3366,7 +3366,7 @@ let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story'];
 function tabsHtml() {
-    const on = { story: ['story'], build: ['build', 'classics'], saved: ['saved', 'home'], grown: ['grown', 'who'] };
+    const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'] };
     const t = (scr, icon, label, fn) => `<button class="${on[scr].includes(screen) ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
     return `<nav class="tabs"><div class="in">${t('story', '📖', 'Story', "go('story')")}${t('build', '✨', 'Make', 'openBuild()')}${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
 }
@@ -3669,8 +3669,8 @@ function worryRowHtml() {
 /** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
 let makeStep = 0;
 const MAKE_STEPS = [
-    { t: "Who's in it", s: 'Who', e: '👥' }, { t: 'Where', s: 'Where', e: '🗺️' }, { t: 'Adventure', s: 'Adventure', e: '🧭' }, { t: 'How long', s: 'Length', e: '⏱️' },
-    { t: 'Journey and magic', s: 'Journey', e: '🪄' }, { t: 'Feelings and ending', s: 'Ending', e: '🌙' }];
+    { t: "Who's in it", s: 'Who', e: '👥' }, { t: 'Where', s: 'Where', e: '🗺️' }, { t: 'Adventure', s: 'Adventure', e: '🧭' }, { t: 'How it is told', s: 'Telling', e: '🗣️' },
+    { t: 'Journey and magic', s: 'Journey', e: '🪄' }, { t: 'Feelings', s: 'Feelings', e: '💛' }, { t: 'The ending', s: 'Ending', e: '🌙' }];
 function makeGo(n) { makeStep = Math.max(0, Math.min(MAKE_STEPS.length - 1, n)); render(); window.scrollTo(0, 0); }
 function buildHtml() {
     const kit = MODES[S.mode].kit;
@@ -3685,24 +3685,23 @@ function buildHtml() {
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${seasonTop() ? seasonRowHtml() : ''}`,
         () => `<h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
-        () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}`,
+        () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}
+      <h2 class="lab">Way of telling</h2>${tiles('tell', kit.tellings || {}, 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
+      ${joinRowHtml()}
+      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}`,
         () => `<h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Magic object</h2>${tiles('object', kit.objects || {}, 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
       ${powerRowHtml()}`,
         () => `<h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
       ${worryRowHtml()}
-      <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
-      <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
-      <h2 class="lab">Way of telling</h2>${tiles('tell', kit.tellings || {}, 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
-      ${joinRowHtml()}
-      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}`][st];
+      <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
+        () => `<h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
-      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 4 ? ' <span>(you can skip this)</span>' : ''}</p>
+      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
       ${page()}
-      ${st === 0 && !rs ? `<button class="alt" style="margin-top:22px" onclick="go('classics')">📖 Or choose a Classic Tale</button>` : ''}
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
       <div class="mknav"><div class="in">
@@ -4446,7 +4445,7 @@ function reviewBar() {
         <button class="pill" onclick="rejectStory()">🗑️ Delete</button></div>`;
 }
 function readBtnInner() { return (cur && cur.voice ? `<span class="e">▶️</span>${esc(cur.voice.by)}` : '<span class="e">🔊</span>Read to me'); }
-function leaveStory() { go(cur && (cur.fromSaved || cur.fromLib) ? 'saved' : cur && cur.kind === 'classic' ? 'classics' : 'build'); }
+function leaveStory() { go(cur && (cur.fromSaved || cur.fromLib) ? 'saved' : cur && cur.kind === 'classic' ? 'classics' : 'build'); }   // a classic goes back to its shelves (under Stories)
 function newStory() {
     if (cur.kind === 'classic') return go('classics');
     if (limitReached()) return go('limit');
@@ -4500,7 +4499,7 @@ function classicRowsHtml() {
         .map(c => `<button class="row" onclick="openClassic('${c.id}')"><span class="e">${c.emoji}</span><span><b>${esc(c.title)}</b><span>${esc(c.from)} · about ${storyMins(c.paras)} minutes</span></span></button>`).join('')).join('');
 }
 function classicsHtml() {
-    return `<div class="top"><h1>Classic Tales</h1></div>
+    return `<div class="top"><button class="back" onclick="go('saved')" aria-label="Back">←</button><h1>Classic Tales</h1></div>
       ${classicRowsHtml()}
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:16px">Old stories, gently retold for bedtime.</p>`;
 }
@@ -4684,6 +4683,7 @@ function savedHtml() {
     window.list2ids = () => (libFolder === 'recent' ? [] : inFolder(libFolder).map(s => s.id));
     const tile = (id, icon, name, n) => `<button class="folder" onclick="libFolder='${id}';render();window.scrollTo(0,0)"><span class="e">${icon}</span><span><b>${esc(name)}</b><span>${n} stor${n === 1 ? 'y' : 'ies'}</span></span></button>`;
     return `<div class="top"><h1>Stories</h1></div>${tonightHtml}
+      <button class="big" style="margin-bottom:14px" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Fairy tales, fables and Beatrix Potter, retold for bedtime</span></span></button>
       ${saved.some(s => !s.pending) ? `<div class="libsearch"><input class="inp" id="lib-q" type="search" autocomplete="off" placeholder="🔍 Search: a name, a place, any word" value="${esc(libQuery)}" oninput="libSearch(this.value)">
         ${libQuery ? `<button class="small" onclick="libQuery='';render()">Clear</button>` : ''}</div>
       <div id="lib-res">${searchResultsHtml()}</div>` : ''}
@@ -5412,10 +5412,10 @@ const TOURS_LIST = [
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Back goes back. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
-    { setup: () => makeGo(3), target: () => labGrid('How long?'), say: 'Then how long the story should be.' },
-    { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'The last two pages are extras, and you can skip them: how they get there, a special day, a magic object and special powers. Then a falling out, a worry, a theme, the ending, and the way of telling.' },
+    { setup: () => makeGo(3), target: () => labGrid('How long?'), say: 'Then how the story is told: how long it is, the way of telling, a line for the children to join in with, and questions for them to answer.' },
+    { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'From here on, the pages are extras, and you can skip them. The journey, with a special day, a magic object and special powers. Then feelings: a falling out, a worry, or a theme. And last of all, the ending.' },
     { setup: () => makeGo(0), target: () => $q('.top button.small'), say: 'Or tap Surprise, and everything is picked for you.' },
-    { target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And on the first page, you can choose a Classic Tale instead: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
+    { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
     { setup: goTab('saved'), target: () => tabBtn(0), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
