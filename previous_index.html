@@ -574,7 +574,7 @@ KIT_LITTLE.naughty = {
         join: `{naughty} the giant was there too, and {nhe} tiptoed in so softly that nobody heard {nhim} arrive.` },
     goblin: { label: 'Bossy Goblin', emoji: '😤', name: 'Gobbo', pron: 'he', full: 'a bossy little goblin called Gobbo',
         meet: [
-`Sitting right in the middle of the way was {naughtyFull}, with a big pile of toys and sweets all around {nhim}. "These are all MINE," {nhe} said bossily. "And this path is mine too. Go away!"`,
+`Sitting right in the middle of everything was {naughtyFull}, with a big pile of toys and sweets all around {nhim}. "These are all MINE," {nhe} said bossily. "And this spot is mine too. Go away!"`,
 `{naughtyFull} was standing on top of an upturned bucket, giving orders to everyone. "You, carry this! You, fetch that! And nobody is allowed to play with MY ball!"`],
         won: [
 `"Wouldn't it be more fun to share?" asked {Name}. "Share?" said {naughty}, puzzled. "What's that?" So {Name} showed {nhim}. {He} shared {his} snack, and {friend} shared a game, and {naughty} found that sharing felt warm and lovely inside. "I'm sorry I was bossy," {nhe} said. "I like sharing!"`,
@@ -2695,6 +2695,20 @@ Object.assign(KIT_LITTLE.quirks, {
         step: 'the floury footprints', steps: ['the floury footprints', 'the next floury footprint'] };
 })();
 
+// V0.91: adventures where nobody goes anywhere get moments that fit (no boulders "in the way", no "seeing the way")
+(function () {
+    ['den', 'poorly', 'tries', 'alien', 'elves', 'birthday'].forEach(k => { KIT_LITTLE.problems[k].stay = true; });
+    KIT_LITTLE.powers.strong.use.push(
+`There was one job that nobody else could do: something big and heavy needed moving. "Leave this with me," said {Name}. With {his} super strength, {he} lifted it as easily as a feather, and underneath it, {Name} found {step}!`,
+`{Name} rolled up {his} sleeves. With {his} super strength, {he} carried the heaviest things three at a time, and set them down ever so gently, so that nothing got broken. "Thank you!" said everyone. "We'd never have managed without you."`);
+    KIT_LITTLE.papaHero.push(
+`Then {papa} took a deep breath. "Leave the heavy bits to me," {papaHe} said, and puffing a bit, {papaHe} lifted and carried and held things steady, until everything was just right. "Hooray for {papa}!" said everyone. {papa} was a hero, as always.`,
+`{papa} had a good look round, puffing a bit, and spotted something that nobody else had noticed: {step}! "Well done, {papa}!" said {Name}. {papa} was a hero, as always.`);
+    KIT_LITTLE.friends.kitten.skill.push(`{friend} went pat, pat, pat with {fhis} little paw by {spot2}, and looked very pleased indeed. {FHe} had found {step}! "Clever {friend}," said {Name}, and {friend} purred and purred.`);
+    KIT_LITTLE.friends.fairy.skill.push(`{friend} waved {fhis} tiny hands, and a sprinkle of pixie dust floated down, twinkling like stardust. Everything it touched began to glow, and the brightest glow of all showed them {step}.`);
+    KIT_LITTLE.charTypes.pixie.skill.push(`{X} gave a special pixie whistle, and a sprinkle of glowing lights floated down, showing them just where to find {step}.`);
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2878,7 +2892,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.90';
+const APP_VERSION = '0.91';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3460,11 +3474,14 @@ function buildStory(o) {
     if (TL && TL.papa && papa && !tiny) add(TL.papa, 'tlpapa.' + tellK);
     // Everyone's moments (the children's powers, the friend's skill and best thing, Papa the hero), shared out between the steps
     // of the adventure rather than all in a row, so each one comes as part of what's happening.
+    if (Q.stay) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + STAYX.source, 'i') : STAYX;   // V0.91: nobody's going anywhere
     const skillKey = 'skill.' + (F.pal ? 'pal' : (F.petKind || F.charType || friendK));
     const skills = F.none ? [] : pickN(F.skill, skillKey, 1);   // V0.86: one, so it isn't one more finding beat
     const usedUse = {};
     const powerUse = q => { const PW = kit.powers[q.key], list = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
-        if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length; usedUse[q.key] = i;
+        if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
+        if (Q.stay && STAYX.test(list[i])) { const ok = list.map((t, j) => j).filter(j => !STAYX.test(list[j]) && j !== usedUse[q.key]); if (ok.length) i = ok[Math.floor(Math.random() * ok.length)]; }
+        usedUse[q.key] = i;
         return { t: forWho(list[i], q.who), id: 'puse.' + q.key + '#' + i }; };
     const moments = [], late = []; let wobbled = false;
     if (papa && T && T.gate) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
@@ -4457,6 +4474,7 @@ function learnTotals() {
     addIn(learn.me); Object.values(learn.others || {}).forEach(o => addIn(o.c)); return tot;
 }
 // V0.90: adventures with two storylines take turns, so the same one doesn't come twice in a row
+const STAYX = /\b(in the way|across the way|see the way|the way ahead|showed everyone the way|show(ed|ing|s)? (everyone |them |\{Name\} )?the way|lighting up the way|lead the way|pointed the way|which way to go|get past|slip past|follow me)\b/i;
 function pickPlot(k, want) { if (want === 1 || want === 2) return want === 2; const last = LS.get('plots', {}); const two = last[k] ? last[k] === 1 : Math.random() < .5; last[k] = two ? 2 : 1; LS.set('plots', last); return two; }
 function learnedAvoid() { const tot = learnTotals(); return new Set(Object.keys(tot).filter(k => tot[k][0] >= 3 && tot[k][0] >= 2 * tot[k][1])); }
 function learnFrom(old, title, paras, changes) {

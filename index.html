@@ -2892,7 +2892,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.91';
+const APP_VERSION = '0.92';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4521,32 +4521,57 @@ function testBatch() {
         const o = { heroes, themes: [], place: at(places, i), problem: at(probs, i + 3), length: lengths[(i + b) % lengths.length],
             friend: i % 3 === 1 ? null : at(fl, i + 1), papa: i % 2 === 0, transport: i % 3 === 0 ? 'secret' : null,
             naughty: i % 3 === 2 ? at(nk, i) : 'none', conflict: i % 4 === 1 ? at(ck, i) : 'none', asks: i % 3 === 0, quirk: i % 4 === 2 ? at(Object.keys(kit.quirks || {}), i) : null };
-        try { choice = Object.assign({}, o); const s = buildStory(o); stories.push({ n: i + 1, title: s.title, paras: s.paras, learn: (s.plan && s.plan.learn) || [], who: andList(whoList(s)) }); } catch (e) { console.log('batch story', e); }
+        try { choice = Object.assign({}, o); const s = buildStory(o); stories.push({ n: i + 1, title: s.title, paras: s.paras, learn: (s.plan && s.plan.learn) || [], who: andList(whoList(s)), chose: choseText(o, s) }); } catch (e) { console.log('batch story', e); }
     }
     choice = keep;
     LS.set('testBatch', { at: Date.now(), version: APP_VERSION, stories });
     learn.made = (learn.made || 0) + 1; LS.set('learn', learn);
-    const text = `I'm testing a children's bedtime story app called Story Fairy. It makes stories from hand-written pieces, so the same sentences come up again and again. Please check these ${stories.length} stories, so the app's pieces can be improved.
+    const text = reviewText(stories);
+    copyText(text, `${stories.length} test stories copied: paste them into Claude`);
+    render();
+}
+// V0.92: what the grown-up chose, so the reviewer can check the story against it
+function choseText(o, s) {
+    const kit = MODES[S.mode].kit, L = (m, k) => k && m && m[k] ? (m[k].label || k) : '', P = s.plan || {};
+    return [L(kit.places, o.place), L(kit.problems, o.problem) + (kit.problems[o.problem] && kit.problems[o.problem].plot2 ? ` (storyline ${P.plot || 1} of 2)` : ''),
+        P.friend ? 'friend: ' + P.friend : 'no friend', P.papa ? P.papa + ' comes too' : '', o.transport === 'secret' ? 'the Secret Way' : '',
+        o.naughty && o.naughty !== 'none' ? 'naughty one: ' + L(kit.naughty, o.naughty) : '', o.conflict && o.conflict !== 'none' ? 'falling out: ' + L(kit.conflicts, o.conflict) : '',
+        o.quirk ? 'quirk: ' + L(kit.quirks, o.quirk) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
+}
+// V0.92: the review instructions, with "does it make sense?" first
+function reviewText(stories) {
+    return `I'm testing a children's bedtime story app called Story Fairy. It builds stories from hand-written pieces chosen by a story engine, so the same sentences come up again and again, and sometimes a piece lands somewhere it doesn't fit. Please check these ${stories.length} stories, so the pieces and the engine can be improved. Each story starts with what the grown-up chose in the app: check the story against those choices too.
 
-For each story, list every sentence you would CUT (pointless, repetitive, confusing, doesn't fit, or leads nowhere) or REWRITE (clumsy, unclear, or hard to read aloud). Use exactly this format, one per line, quoting the original sentence word for word:
+What to look for, most important first:
+1. SENSE: anything that doesn't make sense, or couldn't happen. For example: something that doesn't belong in that place (birds or rain on the Moon, a boulder in a toyshop); someone speaking or acting before they've been introduced; someone in the story who wasn't chosen, or someone chosen who disappears; a problem that is never solved; a thing or person appearing from nowhere; events in the wrong order; two sentences that contradict each other; a moment that doesn't fit this adventure (like "finding the way" when nobody is going anywhere); the wrong name, he or she, or one or more.
+2. CUT: sentences that are pointless, repetitive, or lead nowhere.
+3. REWRITE: sentences that are clumsy, unclear, or hard to read aloud.
+
+Use exactly this format, one per line, quoting the original sentence word for word:
+SENSE [3.4] "the exact original sentence" | what's wrong -> how to fix it
 CUT [3.4] "the exact original sentence" | the reason
 REWRITE [3.5] "the exact original sentence" -> "your better version" | the reason
-[3.4] means story 3, paragraph 4. Leave out sentences that are fine. Don't rewrite whole stories.
+[3.4] means story 3, paragraph 4.
+
+To keep it short and useful:
+- Leave out sentences that are fine. Don't rewrite whole stories.
+- If the same sentence has the same problem in several stories, note it once and add "also in 5, 9, 12".
+- No more than 8 notes per story: the most important ones.
+- End each story with one line: SCORE 4/5 | the one change that would most improve this story.
 
 After all the stories, add:
+BEST BITS: up to 5 moments that work really well, so they are kept.
 PATTERNS: the problems you saw again and again, across the stories.
-SUGGESTED FIXES: the 10 changes to the app's sentences or story-making that would help most, most important first.
+SUGGESTED FIXES: the 10 changes to the pieces or the engine that would help most, most important first.
 
 Things that are deliberate, and should stay:
 - The stories are for children aged 3 to 6, read aloud at bedtime by a phone's speech engine or a grown-up. No sentence may end with the word "to", and "Shhh" is never used.
-- Family traditions: the Secret Way and its gatekeeper's chant, the big door that everyone pushes, Papa tripping over and being a hero, Papa being "a bit fat" (those exact words), animals learning to talk, and people changing into fairies, Martians and so on, then back again on the way home.
+- Family traditions: the Secret Way and its gatekeeper's chant, the big door that everyone pushes, Papa tripping over and being a hero, Papa being "a bit fat" (those exact words), animals and toys learning to talk, and people changing into fairies, elves, Martians and so on, then back again on the way home.
 - Paragraphs starting with 🤔 are questions for the listener: the reading pauses for an answer.
 - A calm, sleepy goodnight ending. British spelling.
 - Please don't suggest making the stories longer.
 
-` + stories.map(s => `=== STORY ${s.n}: ${s.title} ===\n(In it: ${s.who || 'the children'})\n` + s.paras.map((p, j) => `[${s.n}.${j + 1}] ${p}`).join('\n\n')).join('\n\n') + '\n';
-    copyText(text, `${stories.length} test stories copied: paste them into Claude`);
-    render();
+` + stories.map(s => `=== STORY ${s.n}: ${s.title} ===\n(Chosen: ${s.chose || '?'}. In it: ${s.who || 'the children'})\n` + s.paras.map((p, j) => `[${s.n}.${j + 1}] ${p}`).join('\n\n')).join('\n\n') + '\n';
 }
 function testReplyAsk() {
     const tb = LS.get('testBatch', null); if (!tb) { toast('Make a test batch first'); return; }
