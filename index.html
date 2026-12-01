@@ -696,7 +696,7 @@ KIT_LITTLE.powers = {
         have: `{Name} had a special power: {he} was super strong, strong enough to lift a tree trunk with one hand, although {he} always used {his} strength gently.`,
         use: [
 `Something big and heavy was in the way: a great big rock. "Leave this with me," said {Name}. {He} took a deep breath, and with {his} super strength, lifted the rock as easily as a feather, and set it gently aside.`,
-`Just then, a great big boulder came rolling down, and stopped right across the way. Nobody could get past. {Name} rolled up {his} sleeves. Heave! With {his} super strength, {he} lifted the boulder and set it gently aside. "That was easy," {he} said, dusting off {his} hands.`] },
+`Just then, a great big boulder came rolling down, and stopped right across the way. Nobody could get past. {Name} stood up tall. Heave! With {his} super strength, {he} lifted the boulder and set it gently aside. "That was easy," {he} said, dusting off {his} hands.`] },
     singing: { label: 'Lovely Singing', emoji: '🎶',
         have: `{Name} had a special gift: the loveliest singing voice in the world. When {he} sang, flowers opened, birds joined in, and everyone felt calm and happy.`,
         use: [
@@ -751,7 +751,7 @@ KIT_LITTLE.powers.magic = { label: 'Magical', emoji: '🪄',
 // =====================================================================
 KIT_LITTLE.worries = {
     shy: { label: 'A bit shy', emoji: '🙈',
-        intro: `{Name} was a little bit shy. Meeting new friends made {his} tummy feel fluttery, and sometimes {he} hid behind {friend} and didn't say a word.`,
+        intro: `{Name} was a little bit shy. Meeting new friends made {his} tummy feel fluttery, and sometimes {he} hid away and didn't say a word.`,
         wobble: [
 `When it was time to ask for help, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. "You can do it," {fhe} whispered.`,
 `There were new faces all around, and {Name} wanted to hide. But {he} remembered: everyone feels shy sometimes, and a little smile is a good place to start.`],
@@ -940,7 +940,7 @@ KIT_LITTLE.places.castle.there = [
 // --- Transport: the journey there, and home again the same way ---
 // 'natural' places need no magic; anywhere else, the 'magic' sentence makes the journey possible.
 const MAGIC_ROAD = ` When the road came to an end, something magical happened: a shimmering rainbow road appeared, and they carried on along it, up and up, all the way.`;
-const MAGIC_SKY = ` Then they went higher than anyone had ever gone before, up past the clouds and in among the twinkling stars.`;
+const MAGIC_SKY = ` Then they went higher than anyone had ever gone before, up past the clouds, where the evening sky glowed pink and gold.`;   // V0.79: no stars yet: they come out on the way home
 const MAGIC_SEA = ` When the water came to an end, they simply carried on through the air, as if the sky were water, gliding over the clouds.`;
 const EARTH = ['forest', 'beach', 'castle', 'desert', 'northpole', 'mountain', 'pudding'];
 KIT_LITTLE.transport = {
@@ -1003,7 +1003,7 @@ KIT_LITTLE.conflicts = {
 `{cA} wanted to look one way, but {cB} wanted to look the other way. "My idea is best," said {cA}. "No, mine is!" said {cB}. And for a little while, they were stuck.`],
         mend: [
 `"How about we take turns choosing?" said {cB}. "That's fair," said {cA}. So they shook hands, and from then on, they took turns, and everything went much better.`,
-`"What if we try your idea first, and then mine?" said {cA}. {cB} smiled. "That sounds fair." And trying both ideas turned out to be the best idea of all.`] },
+`"What if we try your idea first, and then mine?" said {cA}. {cB} smiled. "That sounds fair." So they tried both ideas, one after the other, and working together was much better than arguing.`] },
     fallingout: { label: 'Falling Out', emoji: '💔',
         start: [
 `{cA} and {cB} both wanted to carry the lantern. "It's my turn!" "No, it's mine!" Cross words were said, and they carried on in a grumpy silence, not looking at each other.`,
@@ -1025,22 +1025,22 @@ KIT_LITTLE.endingsList = {
     sleep: { label: 'Falling asleep', emoji: '😴' },
     happily: { label: 'Happily ever after', emoji: '🌈' },
     party: { label: 'A party', emoji: '🎉', festive: true,
-        scene: `Then it was time for a party! There were paper lanterns, tiny sandwiches, and a cake with pink icing. {friend} and {helper} were there, and so was everyone they had met that day. {naughtyJoin} They laughed and played games until the sky was full of stars.`,
+        scene: `Then it was time for a party! There were paper lanterns, tiny sandwiches, and a cake with pink icing. {helper} was there, and so was everyone they had met that day. {naughtyJoin} They laughed and played games until the sky turned rosy pink.`,
         more: `And the party went on long into the evening, with music, games, and more cake than anyone could eat. Everyone agreed it was the best party ever. {naughtyJoin}` },
     dance: { label: 'A dance', emoji: '💃', festive: true,
-        scene: `Then the music began: a gentle, swaying tune. {Name} danced with {friend}, round and round, and {helper} danced too, a little bit wobbly but very happy. {naughtyJoin} They danced until their feet were tired and their hearts were full.`,
+        scene: `Then the music began: a gentle, swaying tune. {Name} danced round and round, and {helper} danced too, a little bit wobbly but very happy. {naughtyJoin} They danced until their feet were tired and their hearts were full.`,
         more: `And the dancing went on, slower and slower, until everyone was yawning. {naughtyJoin}` },
     gifts: { label: 'Exchanging gifts', emoji: '🎁', festive: true,
-        scene: `Before it was time to go, everyone exchanged little gifts. {Name} gave {helper} a shiny pebble, and {friend} gave a pretty ribbon. In return, {helper} gave {Name} a tiny glowing star, so that {he} would always remember this day. {naughtyJoin}`,
+        scene: `Before it was time to go, everyone exchanged little gifts. {Name} gave {helper} a shiny pebble and a pretty ribbon. In return, {helper} gave {Name} a tiny glowing star, so that {he} would always remember this day. {naughtyJoin}`,
         more: `And then everyone swapped little presents, to remember the day by. {naughtyJoin}` },
     picnic: { label: 'Picnic under the stars', emoji: '🧺', festive: true,
-        scene: `Then they all sat down for a picnic under the stars. There were jam sandwiches, warm drinks and sweet strawberries. {friend} sat close by, and {helper} told stories while everyone munched happily. {naughtyJoin}`,
+        scene: `Then they all sat down for a picnic, as the sky turned pink and gold. There were jam sandwiches, warm drinks and sweet strawberries. Everyone sat close together, and {helper} told stories while they munched happily. {naughtyJoin}`,
         more: `And the picnic went on under the twinkling stars, with stories and laughter, until the very last crumb was gone. {naughtyJoin}` },
     fireworks: { label: 'Fireworks', emoji: '🎆', festive: true,
-        scene: `As night fell, the sky lit up with fireworks: gentle ones that went pop and fizz, and sparkled red, gold and green. {Name}, {friend} and {helper} sat together and said "Ooooh" and "Aaaah" at every one. {naughtyJoin}`,
+        scene: `As the sky grew dusky, it lit up with fireworks: gentle ones that went pop and fizz, and sparkled red, gold and green. Everyone sat together with {helper} and said "Ooooh" and "Aaaah" at every one. {naughtyJoin}`,
         more: `And then, to finish, there were fireworks: gentle ones that sparkled red, gold and green, while everyone said "Ooooh". {naughtyJoin}` },
     singsong: { label: 'A sing-song', emoji: '🎶', festive: true,
-        scene: `Then everyone gathered round for a sing-song. {helper} hummed the tune, {friend} clapped along, and the songs grew softer and sleepier, until everyone was swaying gently. {naughtyJoin}`,
+        scene: `Then everyone gathered round for a sing-song. {helper} hummed the tune, everyone clapped along, and the songs grew softer and sleepier, until everyone was swaying gently. {naughtyJoin}`,
         more: `And the singing went on, softer and softer, until everyone was yawning. {naughtyJoin}` },
     promise: { label: 'A promise to meet again', emoji: '🤝',
         scene: `When it was time to say goodbye, {Name} gave {helper} a big hug. "Will we see you again?" asked {Name}. "Of course," said {helper}. "Promise?" "I promise." And they linked little fingers, to make it a proper promise. {naughtyJoin}`,
@@ -1284,7 +1284,7 @@ KIT_LITTLE.change = {
     backAnimal: `{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time.` };
 KIT_LITTLE.papaHero = [
 `Then {papa} had a brilliant idea. {PapaHe} flapped {papaHis} little fairy wings as hard as {papaHe} could, and up {papaHe} went, wobbling a bit, because {papaHe} was still a bit fat. But {papaHe} flew just high enough to see the way. "Over there!" {papaHe} called. {papa} was a hero, as always.`,
-`Then they came to a big wooden gate, stuck fast, and nobody could open it. {papa} rolled up {papaHis} sleeves. "Leave this one with me," {papaHe} said, and with a great big heave, {papaHe} pushed it open. Creak! Everyone cheered. "Hooray for {papa}!" {papa} was a hero, as always.`,
+`Then they came to a big wooden gate, stuck fast, and nobody could open it. {papa} took a deep breath. "Leave this one with me," {papaHe} said, and with a great big heave, {papaHe} pushed it open. Creak! Everyone cheered. "Hooray for {papa}!" {papa} was a hero, as always.`,
 `When the little ones began to feel tired, {papa} scooped them up and carried them on {papaHis} shoulders, puffing and panting, but smiling all the way. "What would we do without {papa}?" said {Name}. {papa} was a hero, as always.`];
 // Fairyland: green hills and sunshine
 Object.assign(KIT_LITTLE.places.fairyland, {
@@ -2417,7 +2417,7 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was always a bit fat, but {
             `Then the light grew dim, and the rainbow began to fade. "Oh no!" said {Name}. "Don't go!" Everyone held their breath, and waited, and waited, until at last the colours came shining back again.`,
             `They walked, and walked, until their legs were tired. "Are we nearly there?" asked {Name}. But the end of the rainbow seemed just as far away as ever.`],
         duckling: [
-            `Then they heard a loud honk. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy goose, who flapped and hissed. "Not MY duckling!" The little duckling hid behind {Name}, trembling.`,
+            `Then they heard a loud honk. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy goose, who flapped and hissed. "Not MY duckling!" it honked crossly, and waddled away. The little duckling hid behind {Name}, trembling.`,
             `The duckling was getting tired, and its little feet were sore. "I can't waddle any more," it peeped, and sat down with a plop. So {Name} picked it up very gently, and carried it, snug and safe, while they kept on looking.`],
         lullaby: [
             `But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. "Oh no!" said {Name}. It took a long, long time to catch them all again.`,
@@ -2719,7 +2719,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.78';
+const APP_VERSION = '0.79';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3116,7 +3116,7 @@ function buildStory(o) {
         papa: papa ? cap(String(papa.name).trim()) : '', papaHis: papa && papa.pron === 'she' ? 'her' : 'his',
         papaWith: papa && T && T.gate ? (F.none ? kit.papaIntro.replace(/^, and /, ', with ') : kit.papaIntro) : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', tripOver: G ? G.trip : '', gateBack: G ? G.back : '',
-        changeWhen: G && G.when || 'as they went', changeMany: '', changeOne: '', changeLook: '', changePapa: '',
+        changeWhen: T && T.gate ? (G && G.when || 'as they went') : 'as they arrived',   // V0.79: the change happens when they get there changeMany: '', changeOne: '', changeLook: '', changePapa: '',
         changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', stepNo: 0, feel: group ? 'feel' : 'feels'
     };
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
@@ -3298,6 +3298,7 @@ function buildStory(o) {
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (N && !tiny && kit.naughtyHelps) { const nh = pick(kit.naughtyHelps, 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
+    if (C && conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK);   // V0.79: made up soon after, so they look together, before help comes
     if (worryPlan && !tiny && worryPlan.key === 'shy') putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // shyness, just as someone new arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
@@ -3309,7 +3310,6 @@ function buildStory(o) {
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones
-    if (C && conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK);   // made up before the ending
     if (TL) add(TL.late, 'tllate.' + tellK);
     // --- The ending ---
     sec = 'resolve';
