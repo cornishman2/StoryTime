@@ -597,7 +597,7 @@ Object.assign(KIT_LITTLE.problems, {
 `"Is this where we dig?" asked {Name}. {helper} came along with a little spade. "Treasure is always buried just a little bit deep," {hshe} said with a wink. "Let's dig together."`],
         solve: [
 `They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So {Name} shared it out, until everyone had something special.`,
-`Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box that played a sleepy tune. "The best treasure ever," said {Name}. And everyone had a chocolate coin, and listened to the music box, all together.`] },
+`They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box that played a sleepy tune. "The best treasure ever," said {Name}. And everyone had a chocolate coin, and listened to the music box, all together.`] },
     birthday: { label: 'Birthday Surprise', emoji: '🎂', title: '{Name} and the Birthday Surprise',
         start: [
 `{Name} had a secret. Today was {friend}'s birthday, and {Name} wanted to give {fhim} the best surprise ever. "I'll need a cake, some decorations, and lots of friends," {he} thought.`,
@@ -2503,7 +2503,7 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was a bit fat, but {papaHe}
             `Then a shower of tiny space pebbles came pinging past the window. Ping, ping, ping! "Hold on tight!" said {Name}, and the rocket wiggled this way and that, round every single one, until they were safely through.`],
         car: [
             `Then the little red car went bump, and then wobble, wobble, wobble. A flat tyre! "Oh no," said {Name}. So everyone climbed out and helped to change the wheel, turning the nuts round and round, until the new wheel was on, and off they drove again.`,
-            `Just round the bend, the road was full of sheep, all standing about and munching, with nowhere in particular to go. "Excuse me," said {Name}, very politely. The sheep just said "Baa." So everyone sang a gentle song, and one by one, the sheep wandered to the side, and the car could get through.`],
+            `Just round the bend, the road was full of sheep, all standing about and munching, with nowhere in particular to go. "Excuse me," said {Name}. The sheep just said "Baa." So everyone sang a gentle song, and one by one, the sheep wandered to the side, and the car could get through.`],
         bike: [
             `Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. "Oh no," said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off they pedalled again.`,
             `Then they came to a very steep hill. They pedalled and puffed, but the bike went slower, and slower, until it stopped. So {Name} got off and pushed it, step by step, all the way to the top. Then {he} hopped back on, and whizzed down the other side. Wheee!`],
@@ -3361,6 +3361,45 @@ KIT_LITTLE.charTypes.giant.skill.push(`{X} peeped in through the very highest wi
     PR.teddy.setback[0] = PR.teddy.setback[0].replace('peeping out from a little way off', 'peeping out from behind {heavy}');
 })();
 
+
+// V1.12: lessons from Random 15 (second). Fixed order, stay-put adventures, three tries, protected twists, giants with real jobs
+(function () {
+    const PR = KIT_LITTLE.problems, ST = KIT_LITTLE.strengths, PS = KIT_LITTLE.placeSwap, N = KIT_LITTLE.naughty;
+    // adventures where nobody travels anywhere: no bridges, forks or "which way"
+    ['oops', 'poorly', 'tries', 'den', 'elves', 'alien'].forEach(k => { PR[k].stay = true; });
+    if (N.troll) N.troll.meet.push(`In stomped {naughtyFull}, frowning a big frown. "All this noise is keeping me awake!" {nhe} grumbled. "Nobody, nobody, nobody is allowed to be happy here!"`);
+    // three tries means three: the powers, Papa and a giant help with the tries instead of being extra ones
+    PR.tries.fly = `{Name} flew up to have a closer look, and called down, "It's stuck right on the very edge!" Then {he} floated back down to help.`;
+    PR.tries.strong = `{Name} held the wobbly stone steady with {his} super strength, so that it couldn't tip over.`;
+    KIT_LITTLE.giantFor.tries = `{friend} knelt down, so that everybody could climb onto {fhis} great big hand, ready for the third try.`;
+    // giants: a real giant-sized job in every adventure
+    Object.assign(KIT_LITTLE.giantFor, {
+        teddy: `{friend} peeped over the tallest walls and hedges, where nobody else could see, and spotted a little trail of fluff leading on.`,
+        storm: `{friend} stood in front of everyone like a great big wall, so the wind couldn't reach them.`,
+        door: `When the path went through a gap far too small for a giant, {friend} lay down flat and peeped through, and the gap gave a magic stretch, just big enough.`,
+        bean: `{friend} held the bottom of the beanstalk steady with {fhis} great big hands, so that it wouldn't sway.`,
+        elves: `{friend} kept so still and quiet, for a giant, that the floorboards didn't creak once.`,
+        treasure: `{friend} turned over the heaviest stones as easily as the pages of a book, looking for the next clue.`,
+        rainbow: `{friend} lifted everyone up, as high as {fhis} great big arms could reach, and from up there, they could see exactly where the rainbow touched the ground.`,
+        duckling: `{friend} lifted the duckling up, very gently, so it could look out for its mummy from way up high.`,
+        lullaby: `{friend} hummed the lowest, softest giant hum, so low that the ground gently trembled, and everyone listened harder for the missing note.`,
+        trick: `{friend} could have stepped right over, but that would have been bossy, so {fhe} waited to see what clever idea the others would have.`,
+        oops: `{friend} looked on the very top shelves, where nobody else could reach. But the hat wasn't up there.`,
+        race: `{friend} took one giant step, and was nearly at the finish already! But {fhe} came back to run with everybody, because that was fairer.`,
+        alien: `{friend} held the little spaceship up to {fhis} great big eye, very gently, to see what was broken.`,
+        crown: `{friend} looked on top of the very tallest towers, where nobody else could reach.`,
+        egg: `{friend} cupped the egg in {fhis} great big hands, as warm as a nest, to keep it cosy.` });
+    PR.star.strong = `The little star was getting tired, so {Name} carried it in {his} strong arms, holding it up high, so its light could reach the sky.`;
+    // twins are two people: strengths and the shy moment
+    ST.peacemaker.intro = `{Name} loved making peace. Whenever anyone argued, {Name} could always find a way to make things right.`;
+    ST.countonme.intro = `You could always count on {Name}. If {Name} made a promise, it was kept.`;
+    ST.generous.intro = `{Name} loved giving things, just to see people smile.`;
+    ST.forgiving.intro = `When somebody said sorry, {Name} always gave them another chance.`;
+    ST.thankful.intro = `{Name} always remembered to say thank you, and meant it every time.`;
+    // under the sea, nobody has feet or takes steps
+    PS.sea.push([/came rolling to ([A-Z][a-z]+(?: and [A-Z][a-z]+)?)'s feet/g, "came bobbing past $1's tail"], [/Count ten steps, then look down\. One, two, three\.\.\. all the way to ten\./g, 'Swim ten swishes, then look down. One, two, three... all the way to ten.']);
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3544,7 +3583,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.11';
+const APP_VERSION = '1.12';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3883,7 +3922,7 @@ function buildStory(o) {
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
     const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
-    const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' ? 'sleep'
+    const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' || len === 'short' ? 'sleep'
         : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
     // The join-in line: one of the kit's, or the family's own words
     const JN = kit.joins || {}, joinK = o.join && JN[o.join] ? o.join : null;
@@ -4152,7 +4191,7 @@ function buildStory(o) {
     if (quirkPlan && !tiny && n >= 2) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
     if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + pid + '#' + sbi[0]);
     const petQuiet = !F.none && !F.pal && !F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK) && !tok.changeAnimal;
-    const feelR = !F.none && !petQuiet ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : petQuiet ? { n: '{friend}', he: '{fhe}', pet: true } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
+    const feelR = !F.none && !petQuiet && probK !== 'birthday' ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : petQuiet && probK !== 'birthday' ? { n: '{friend}', he: '{fhe}', pet: true } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
     if (sbi[0] != null && !tiny && n >= 2 && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? (feelR.pet ? kit.feelings.setbackPet : kit.feelings.setback) : kit.feelings.setbackAlone, feelR ? (feelR.pet ? 'feel.setP' : 'feel.set') : 'feel.setA', feelFill);   // V1.06: a feeling, named
     if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
@@ -4188,6 +4227,7 @@ function buildStory(o) {
     { const fk = String(F.petKind || F.charType || friendK || ''), FH = kit.friendHelp || {};
       const helpKind = /giant/i.test(fk) ? 'giant' : /dragon|unicorn|pony|knight|prince|horse/i.test(fk) ? 'big' : /fairy|pixie|witch|wizard|elf|mermaid/i.test(fk) ? 'magic' : /owl/i.test(fk) ? 'owl' : /puppy|dog/i.test(fk) ? 'puppy' : /kitten|cat/i.test(fk) ? 'kitten' : /teddy/i.test(fk) ? 'teddy' : 'small';
       const order = m => /^puse/.test(m.id) ? 0 : /^skill\./.test(m.id) ? 1 : /^papahero/.test(m.id) ? 2 : 3;
+      if (['oops', 'race'].includes(probK)) moments.forEach(m => { if (/^skill\./.test(m.id) && !/^skill\.gfor/.test(m.id) && FH[helpKind]) { m.t = FH[helpKind]; m.id = 'fhelp.' + helpKind; } });   // V1.12
       moments.slice().sort((a, b) => order(a) - order(b)).forEach(m => {
           if (!FINDER.test(m.t)) return;
           if (!finderTaken) { finderTaken = true; return; }
@@ -4205,26 +4245,29 @@ function buildStory(o) {
     if (N && probK !== 'trick') { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
-    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null && !Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
+    if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !['oops', 'race'].includes(probK) && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
+    const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm'];
+    const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t)));
+    if (quirkPlan && SEARCHY.includes(probK)) { const qp = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); moments.push({ t: forWho(qp.text, quirkPlan.who), id: qp.id }); }   // V1.12: before the find
+    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
-    if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
-    const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm'];
-    const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t)));
-    if (quirkPlan) putOne(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A'), t => forWho(t, quirkPlan.who));
-    if (strengthPlan) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(t, strengthPlan.who));   // V1.06: the strength matters   // …and then it saves the day
+    if (quirkPlan && !SEARCHY.includes(probK)) putOne(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A'), t => forWho(t, quirkPlan.who));
+    if (strengthPlan && strengthPlan.key !== 'thankful') putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(t, strengthPlan.who));   // V1.06: the strength matters   // …and then it saves the day
+    if (worryPlan && !tiny && worryPlan.key === 'shy' && probK === 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.12: shy, just before owning up
     add(Q.helper, 'helper.' + pid);
-    if (worryPlan && !tiny && worryPlan.key === 'shy') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V0.94: shy, just as someone new says hello
+    if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V0.94: shy, just as someone new says hello
     if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
     put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
+    if (strengthPlan && strengthPlan.key === 'thankful') putOne(strengthPlan.S.moment, 'smoment.thankful', t => forWho(t, strengthPlan.who));   // V1.12: thanks, once there's been help
     if (probK === 'trick' && N && N.spell) { add(N.won, 'nwon.' + naughtyK); tok.naughty = N.spell.name; }   // V1.07: the trickster was under a spell
     if (!tiny && n >= 2 && kit.feelings && !(worryPlan && wobbled) && !strengthPlan && Math.random() < .25) putOne(feelR && !feelR.pet ? kit.feelings.end : kit.feelings.endAlone, feelR && !feelR.pet ? 'feel.end' : 'feel.endA', feelFill);
     const solveHad = tags[solveI] || [];
@@ -4279,6 +4322,8 @@ function buildStory(o) {
           parts.forEach((t, i) => { parts[i] = t.replace(re, (m, by) => { const first = !seen[full]; seen[full] = true; return (by ? (prep || 'by') + ' ' : '') + (first ? full : short); }); }); };
       tidy(P.snug, P.snugShort, P.snugPrep); tidy(P.high, P.highShort, null);
       if (allNames.length === 1) parts.forEach((t, i) => { parts[i] = t.replace(/got off their bikes/g, 'got off the bike'); });
+      if (allNames.length === 1 && noF && !papa) parts.forEach((t, i) => { parts[i] = t.replace(/They buckled their seatbelts/g, fill('{He} buckled {his} seatbelt')); });
+      if (allNames.length > 1) parts.forEach((t, i) => { parts[i] = t.replace(/\b([Tt]heir) (tummy|heart|face|head|nose|mind)\b/g, (m, a, b) => a + ' ' + b + 's'); });
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
