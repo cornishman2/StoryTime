@@ -2795,6 +2795,88 @@ Object.assign(KIT_LITTLE.quirks, {
     PR.den.part = 'Making the den?';
 })();
 
+// V0.96: a refrain for every adventure: said at the start, again at the hardest moment, and with a happy twist at the end, so children can join in
+(function () {
+    const PR = KIT_LITTLE.problems;
+    const R = {
+        teddy: [`{Name} called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"`,
+                `But {Name} didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"`,
+                `"Mr Buttons, Mr Buttons, here you'll be," sang {Name} happily, "snuggled up safe, right here with me!"`],
+        storm: [`{Name} took a deep breath and said, very bravely, "Pitter, patter, rumble and roar, we're not scared of the storm any more!"`,
+                `When the thunder rumbled again, everyone said it together: "Pitter, patter, rumble and roar, we're not scared of the storm any more!"`,
+                `As the last cloud drifted away, {Name} whispered, "Pitter, patter, rumble and roar... and the storm isn't here any more."`],
+        door: [`"Little door, little door," whispered {Name}, "what are you for?"`,
+               `{Name} whispered it again, very softly: "Little door, little door, what are you for?"`,
+               `"Little door, little door," whispered {Name}, "now I know what you're for. You're for adventures!"`],
+        bean: [`{Name} looked up, and up, and up. "Up and up and up we climb," {he} said, "one leaf, two leaves, one at a time!"`,
+               `{Name} sang the beanstalk song again, and it made everyone feel braver: "Up and up and up we climb, one leaf, two leaves, one at a time!"`,
+               `And all the way back down, {Name} sang it the other way round: "Down and down and down we climb, one leaf, two leaves, one at a time!"`],
+        wishes: [`{Name} smiled at the little star. "Twinkle bright and twinkle high," {he} said, "we'll get you home into the sky!"`,
+                 `"Twinkle bright and twinkle high," said {Name} again, gently. "We'll get you home into the sky."`,
+                 `"Twinkle bright and twinkle high," whispered {Name}. "Goodnight, little star, up in the sky."`],
+        elves: [`"Snip and snap and stitch and sew," said {Name} sleepily. "Who could mend them? I'd love to know!"`,
+                `"Snip and snap and stitch and sew," whispered {Name}. "Who's been mending? I'd love to know!"`,
+                `And from far away came a tiny song: "Snip and snap and stitch and sew, thank you, thank you, now off we go!"`],
+        treasure: [`{Name} read out the words at the top of the map: "X marks the spot, X marks the spot, whatever is there, we'll find the lot!"`,
+                   `"X marks the spot," said {Name}, not giving up. "X marks the spot, whatever is there, we'll find the lot!"`,
+                   `"X marked the spot!" everybody cheered. "And we found the lot!"`],
+        birthday: [`{Name} put a finger to {his} lips. "Hush, hush, not a peep," {he} whispered. "The party is a secret we must keep!"`,
+                   `And everyone whispered it, all together: "Hush, hush, not a peep, the party is a secret we must keep!"`,
+                   `"No more hush, and no more peep," laughed {Name}. "Happy birthday! That was the secret we had to keep!"`],
+        rainbow: [`{Name} sang out, "Red and orange, yellow and green, the brightest rainbow we've ever seen!"`,
+                  `So they sang it again, to bring the colours back: "Red and orange, yellow and green, the brightest rainbow we've ever seen!"`,
+                  `"Red and orange, yellow and green," yawned {Name}, "the best adventure we've ever seen."`],
+        duckling: [`"Waddle, waddle, quack, quack, quack," sang {Name}. "We'll find your mummy and bring you back!"`,
+                   `The duckling gave a sad little peep, so {Name} said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"`,
+                   `"Waddle, waddle, quack, quack, quack," laughed {Name}. "You found your mummy, and now you're back!"`],
+        lullaby: [`{Name} hummed softly to {him}self, "La, loo and lee, where can the lost notes be?"`,
+                  `"La, loo and lee," sang {Name}, a little bit sadly. "Where can the lost notes be?"`,
+                  `"La, loo and lee," sang everyone, softly, softly. "Now we know where the notes should be."`],
+        trick: [`"Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"`,
+                `"Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"`,
+                `"Croak, croak," chuckled Bertram. "Well, you got past me, fair and square!"`],
+        tries: [`"Remember, Nibbles," said {Name}. "Once, twice, three times: try, try, try!"`,
+                `"Once, twice, three times," said {Name}. "Don't give up! Try, try, try!"`,
+                `"Once, twice, three times," said {Name} happily. "Try, try, try... and we did it!"`],
+        oops: [`"Hee hee," giggled {Name}. "Hide the hat, hide the hat, where's the hat? Nobody knows that!"`,
+               `{Name} didn't feel like giggling any more. "Hide the hat, hide the hat," {he} said in a small voice. "Where's the hat? I don't even know that!"`,
+               `"Hide the hat?" said {Name}. "No, thank you! Next time, I'll just give a hug instead."`],
+        star: [`{Name} cupped the little star in {his} hands. "Hold on tight, little light," {he} said. "We'll get you home tonight!"`,
+               `"Hold on tight, little light," said {Name} again. "We'll get you home tonight!"`,
+               `"Hold on tight, little light," whispered {Name}, as it twinkled away. "Goodnight!"`],
+        race: [`{Name} sang a little song to get ready: "Ready, steady, off we go, not too fast and not too slow!"`,
+               `{Name} sang it again, to keep going: "Ready, steady, off we go, not too fast and not too slow!"`,
+               `"Ready, steady, there we go," said {Name}. "Kindness wins, and now we know!"`],
+        den: [`"Bit by bit, and side by side," sang {Name}, "we'll build a den to snuggle inside!"`,
+              `"Bit by bit, and side by side," said {Name}, starting again. "We'll build a den to snuggle inside!"`,
+              `"Bit by bit, and side by side," whispered {Name}, "we built a den to snuggle inside."`],
+        poorly: [`{Name} tucked {helper} in. "Sniffle, sneeze, and a blow of the nose," {he} said, "we'll look after you, from your head to your toes!"`,
+                 `"Sniffle, sneeze, and a blow of the nose," said {Name} kindly. "We'll look after you, from your head to your toes!"`,
+                 `"No more sniffles, and no more sneeze," laughed {helper}. "I'm better from my head to my knees!"`],
+        alien: [`"Beep, boop, zoom, zoom," said {Name}. "We'll get you home, and soon, soon, soon!"`,
+                `"Beep, boop, zoom, zoom," said {Name}, patting the little spaceship. "We'll get you home, and soon, soon, soon!"`,
+                `"Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"`],
+        crown: [`"Shiny, shiny, golden crown," said {Name}. "Where are you? Are you upside down?"`,
+                `"Shiny, shiny, golden crown," said {Name}, not giving up. "Where are you? Are you upside down?"`,
+                `"Shiny, shiny, golden crown," sang {Name}. "We found you, and we didn't let the King down!"`],
+        egg: [`The egg gave a tiny tap from the inside. "Tap, tap, tap, who's in there?" whispered {Name}. "Tap, tap, tap, we'll take good care!"`,
+              `"Tap, tap, tap, who's in there?" whispered {Name}, holding the egg close. "Tap, tap, tap, we'll take good care!"`,
+              `"Tap, tap, tap," whispered {Name}, "and now we know who's in there!"`] };
+    Object.keys(R).forEach(k => { if (PR[k]) PR[k].refrain = R[k]; });
+    PR.teddy.plot2.refrain = [`"Tiptoe, tiptoe, quiet as a mouse," whispered {Name}. "Who's got Mr Buttons in their house?"`,
+        `So on they went, very softly: "Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?"`,
+        `And as they tiptoed away, {Name} whispered, "Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house."`];
+    PR.birthday.plot2.refrain = [`"Not too big and not too small," said {Name}, setting off. "The perfect present, best of all!"`,
+        `{Name} said it again, to keep everyone's spirits up: "Not too big and not too small, the perfect present, best of all!"`,
+        `"Not too big and not too small," said {Name}, smiling. "A present made with love is best of all."`];
+    PR.den.plot2.refrain = [`"Just right for us," said {Name}. "And if anyone comes, we'll say: squeeze up, squeeze up, there's always room for one more!"`,
+        `"Squeeze up, squeeze up," said {Name}. But nobody could squeeze up any more.`,
+        `"No more squeezing!" laughed {Name}. "Now there's room for everybody!"`];
+    PR.crown.plot2.refrain = [`"Flour and sugar, butter and eggs," said {Name}. "Where did that crown go, on its little legs?"`,
+        `"Flour and sugar, butter and eggs," said {Name}, puzzled. "Where did that crown go, on its little legs?"`,
+        `"Flour and sugar, butter and eggs," laughed {Name}, "and one golden crown, to finish it off!"`];
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2978,7 +3060,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.95';
+const APP_VERSION = '0.96';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3545,6 +3627,7 @@ function buildStory(o) {
     // --- The adventure ---
     sec = 'adventure';
     addStart();
+    if (Q.refrain) glue(Q.refrain[0], 'refrain.' + pid + '#0');   // V0.96: the refrain, for joining in
     if (friendTr && !tiny && MO[friendTr.mood] && probK !== 'birthday') add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
@@ -3554,6 +3637,7 @@ function buildStory(o) {
     const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + pid, Math.min(n === 3 ? 2 : 1, SBK.length)).sort((a, b) => a - b) : [];
     if (quirkPlan && !tiny) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
     if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + pid + '#' + sbi[0]);
+    if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
@@ -3606,6 +3690,7 @@ function buildStory(o) {
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
     put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
+    if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones
