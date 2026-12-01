@@ -291,6 +291,10 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 .msteps button.done{background:#2f7d5b;color:#fff}
 .mstep{text-align:center;font-size:17px;margin:4px 0 6px}.mstep span{color:var(--soft);font-size:15px}
 .tile{position:relative}.tile .tick.small{position:absolute!important;top:5px!important;right:5px!important;width:22px!important;height:22px!important;min-width:0!important;padding:0!important;margin:0!important;border-radius:50%!important;font-size:13px!important;line-height:22px!important;background:#2f7d5b!important;color:#fff!important;display:flex!important;align-items:center;justify-content:center;z-index:1}
+.msteps{display:flex;gap:4px;justify-content:center;margin:4px 0 6px}
+.msteps button{flex:1;max-width:76px;width:auto;height:auto;border-radius:14px;padding:6px 2px;background:var(--card);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:12px;color:var(--soft)}
+.msteps button .e{font-size:20px}
+.msteps button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
 </style>
 </head>
 <body>
@@ -2715,7 +2719,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.75';
+const APP_VERSION = '0.76';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3665,8 +3669,8 @@ function worryRowHtml() {
 /** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
 let makeStep = 0;
 const MAKE_STEPS = [
-    { t: "Who's in it", e: '👥' }, { t: 'Where', e: '🗺️' }, { t: 'Adventure', e: '🧭' }, { t: 'How long', e: '⏱️' },
-    { t: 'Journey and magic', e: '🪄' }, { t: 'Feelings and ending', e: '🌙' }];
+    { t: "Who's in it", s: 'Who', e: '👥' }, { t: 'Where', s: 'Where', e: '🗺️' }, { t: 'Adventure', s: 'Adventure', e: '🧭' }, { t: 'How long', s: 'Length', e: '⏱️' },
+    { t: 'Journey and magic', s: 'Journey', e: '🪄' }, { t: 'Feelings and ending', s: 'Ending', e: '🌙' }];
 function makeGo(n) { makeStep = Math.max(0, Math.min(MAKE_STEPS.length - 1, n)); render(); window.scrollTo(0, 0); }
 function buildHtml() {
     const kit = MODES[S.mode].kit;
@@ -3695,7 +3699,7 @@ function buildHtml() {
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}`][st];
     return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
-      <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''} ${done[k] && k !== st ? 'done' : ''}" onclick="makeGo(${k})" aria-label="${m.t}">${done[k] && k !== st ? '✓' : k + 1}</button>`).join('')}</div>
+      <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 4 ? ' <span>(you can skip this)</span>' : ''}</p>
       ${page()}
       ${st === 0 && !rs ? `<button class="alt" style="margin-top:22px" onclick="go('classics')">📖 Or choose a Classic Tale</button>` : ''}
@@ -5403,7 +5407,7 @@ const TOURS_LIST = [
     { say: 'That is the end of this tour. There are more tours in More, under Help: making a story, reading and your voice, improving a story, and keeping your stories safe.' }] },
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
-    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'Making a story is a few short pages. These numbers show which page you are on. A tick means you have chosen something there. Tap a number to jump straight to that page.' },
+    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
     { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you tap come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Back goes back. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
