@@ -3276,6 +3276,8 @@ KIT_LITTLE.problems.den.plot2.step = 'a big pile of {sticks}'; KIT_LITTLE.proble
     Object.assign(PR.poorly, { step: 'the warmest, softest blanket', steps: ['the warmest, softest blanket', 'a sunny spot by the window'] });
     PR.birthday.plot2.step = 'the perfect spot for a party'; PR.birthday.plot2.steps = ['the perfect spot for a party', 'a ribbon, just right for a bow'];
 })();
+// V1.08: a giant friend helps in a giant-sized way
+KIT_LITTLE.charTypes.giant.skill.push(`{X} peeped in through the very highest windows, where nobody else could reach, and spotted {step}. "Over there!" {xhe} whispered, as quietly as a giant possibly can.`);
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -3460,7 +3462,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.07';
+const APP_VERSION = '1.08';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3598,7 +3600,16 @@ function looksPhrase(looks) { const w = looksWords(looks); return [...w.adj, ...
 /** A line about one character: {X} is them, {xhe} {xhim} {xhis} {XHe} their pronouns. */
 function charLine(t, name, pron) { const he = pron === 'he'; return t.replace(/\{X\}/g, name).replace(/\{xhe\}/g, he ? 'he' : 'she').replace(/\{xhim\}/g, he ? 'him' : 'her').replace(/\{xhis\}/g, he ? 'his' : 'her').replace(/\{XHe\}/g, he ? 'He' : 'She'); }
 const charHome = c => { const kit = MODES[S.mode].kit, T = ctype(c); return (String(c.house || '').trim() || T.house) + ' ' + kit.places[c.place].inPlace; };
-const quirkOf = c => String(c.quirk || '').replace(/[{}]/g, '').trim().replace(/[.!\s]+$/, '');
+// V1.08: a character's special thing, told in the past tense like the rest of the story ("rumbles when he is hungry" becomes "rumbled when he was hungry")
+const PAST = { is: 'was', are: 'were', has: 'had', have: 'had', can: 'could', will: 'would', does: 'did', "isn't": "wasn't", "aren't": "weren't", "can't": "couldn't", "doesn't": "didn't", "won't": "wouldn't", "don't": "didn't",
+    goes: 'went', says: 'said', makes: 'made', gets: 'got', sings: 'sang', eats: 'ate', runs: 'ran', knows: 'knew', sleeps: 'slept', keeps: 'kept', thinks: 'thought', gives: 'gave', finds: 'found', tells: 'told', sees: 'saw', comes: 'came', swims: 'swam', flies: 'flew', wears: 'wore', brings: 'brought', hides: 'hid', feels: 'felt', holds: 'held', forgets: 'forgot', falls: 'fell', buys: 'bought', builds: 'built', sits: 'sat', stands: 'stood', wins: 'won', loses: 'lost', drinks: 'drank', draws: 'drew', writes: 'wrote', reads: 'read', rides: 'rode', hears: 'heard', speaks: 'spoke', laughs: 'laughed', puts: 'put', lets: 'let' };
+const ADV = /^(always|never|often|sometimes|still|really|usually|just)$/i;
+const pastTense = s => String(s).replace(/(?<=\b(?:he|she|it|they|and|tummy|nose|tail|ears|eyes|voice|always|never|often|sometimes|still|really|usually|just)\s)([a-z']+)\b/gi, w => {
+        const lw = w.toLowerCase(); if (ADV.test(lw)) return w; if (PAST[lw]) return PAST[lw];
+        if (/(ss|us|is)$/.test(lw) || lw.length < 4 || !/s$/.test(lw)) return w;
+        return lw.replace(/ies$/, 'ied').replace(/(sh|ch|x|z|ss)es$/, '$1ed').replace(/([^e])s$/, '$1ed').replace(/es$/, 'ed'); })
+    .replace(/\b(is|are|has|can|does|isn't|doesn't|can't|won't)\b/gi, w => PAST[w.toLowerCase()] || w);
+const quirkOf = c => pastTense(String(c.quirk || '').replace(/[{}]/g, '').trim().replace(/[.!\s]+$/, ''));
 function charHero(c) {
     const T = ctype(c), q = quirkOf(c);
     return { tr: traitsFor('char', null, c), label: c.name, emoji: T.emoji, a_hero: T.a_hero, name: c.name, pron: c.pron === 'he' ? 'he' : 'she', home: charHome(c), bed: T.bed,
@@ -4079,7 +4090,7 @@ function buildStory(o) {
     const moments = [], late = []; let wobbled = false;
     if (papa && T && T.gate) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
-    if (skills.length && (n === 3 || (!powerPlan.length && !tiny))) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
+    if (skills.length && !tiny) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
     if (papa && Q.papa) moments.push({ t: Q.papa, id: 'papahero.' + pid });   // V0.94
     else if (papa) { const papaOK = kit.papaHero.filter(t => !(powerPlan.some(q => q.key === 'strong') && /across the way/.test(t)) && !(T && T.gate && /tripped over/.test(t)) && !(quirkPlan && quirkPlan.key === 'clumsy' && /tripped over/.test(t))).filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))); const spotter = powerPlan.some(q => q.key === 'fly') || (quirkPlan && quirkPlan.key === 'clumsy'), papaBest = papaOK.filter(t => !/trickiest part/.test(t) && !(spotter && /\{step\}/.test(t))), pp = pick(papaBest.length ? papaBest : papaOK, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
     powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
@@ -4087,7 +4098,7 @@ function buildStory(o) {
     if (false && heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
     if (skills[1] != null && n === 3 && !(friendTr && BE[friendTr.best])) moments.push({ t: F.skill[skills[1]], id: skillKey + '#' + skills[1] });
     // V0.87: no more than three moments in the middle (Papa's trip and the child's power first), so none of them is a dead end
-    { const first = /^(ptrip|papahero|puse)/, keep = moments.filter(m => /^puse/.test(m.id)).concat(moments.filter(m => first.test(m.id) && !/^puse/.test(m.id))).concat(moments.filter(m => !first.test(m.id))).slice(0, Math.max(n === 3 ? 3 : 2, moments.filter(m => first.test(m.id)).length)); moments.splice(0, moments.length, ...moments.filter(m => keep.includes(m))); }
+    { const first = /^(ptrip|papahero|puse)/, keep = moments.filter(m => /^puse/.test(m.id)).concat(moments.filter(m => first.test(m.id) && !/^puse/.test(m.id))).concat(moments.filter(m => !first.test(m.id))).slice(0, Math.max(n === 3 ? 3 : 2, moments.filter(m => first.test(m.id)).length + (moments.some(m => /^skill\./.test(m.id)) ? 1 : 0))); moments.splice(0, moments.length, ...moments.filter(m => keep.includes(m))); }
     const gaps = nSearch >= 2 ? 3 : 2, share = Math.ceil(moments.length / gaps);
     let firstTake = true; const takeMoments = () => { const nP = firstTake ? moments.filter(m => /^puse/.test(m.id)).length : 0; firstTake = false; moments.splice(0, Math.max(share, nP)).forEach(m => put(m.t, m.id)); };
     takeMoments();   // after the first step
