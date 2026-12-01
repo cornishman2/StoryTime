@@ -3205,7 +3205,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.03';
+const APP_VERSION = '1.04';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4864,7 +4864,7 @@ function testBatch() {
 function choseText(o, s) {
     const kit = MODES[S.mode].kit, L = (m, k) => k && m && m[k] ? (m[k].label || k) : '', P = s.plan || {};
     return [L(kit.places, o.place), L(kit.problems, o.problem) + (kit.problems[o.problem] && kit.problems[o.problem].plot2 ? ` (storyline ${P.plot || 1} of 2)` : ''),
-        P.friend ? 'friend: ' + P.friend : 'no friend', P.papa ? P.papa + ' comes too' : '', o.transport === 'secret' ? 'the Secret Way' : '',
+        P.friend ? 'friend: ' + P.friend : 'no friend', P.papa ? P.papa + ' comes too' : '', o.transport === 'secret' ? 'the Secret Way' : o.transport && kit.transport[o.transport] ? 'going by ' + (kit.transport[o.transport].label || o.transport).toLowerCase() : '', o.ending && kit.endingsList[o.ending] ? 'ending: ' + kit.endingsList[o.ending].label : '',
         o.naughty && o.naughty !== 'none' ? 'naughty one: ' + L(kit.naughty, o.naughty) : '', o.conflict && o.conflict !== 'none' ? 'falling out: ' + L(kit.conflicts, o.conflict) : '',
         o.quirk ? 'quirk: ' + L(kit.quirks, o.quirk) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
 }
