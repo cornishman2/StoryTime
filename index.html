@@ -273,6 +273,23 @@ p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spa
 .bar .mini.player{justify-content:space-around;padding:8px 14px}
 .bar .mini button.pill{width:auto;flex:1;height:52px;border-radius:26px;font-size:16px;padding:0 12px}
 body.withtabs.onstory #app{padding-bottom:calc(env(safe-area-inset-bottom) + 130px)}
+.wholine{color:var(--soft);font-size:15px;margin:-2px 0 10px}
+.nudge{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;margin:0 0 10px;border-radius:16px;background:linear-gradient(135deg,#4a3a8c,#2f2766);border:2px solid var(--gold);color:#fff}
+.nudge .e{font-size:26px}.nudge b{display:block;font-size:16px;color:var(--gold)}.nudge span span{font-size:14px;color:#ddd}
+.whosum{margin:14px 2px 0;padding:10px 12px;border-radius:14px;background:var(--card);font-size:15px;color:var(--soft)}.whosum b{color:#fff}
+.recdone{text-align:center;font-weight:800;font-size:16px;margin:14px 0 6px}
+.wholine .leftout{color:var(--rose);font-size:14px}
+.mknav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:5;padding:16px 12px 6px;background:linear-gradient(180deg,rgba(12,18,48,0),rgba(12,18,48,.97) 35%)}
+.mknav .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
+.mknav .mb{flex:1;height:54px;border-radius:27px;background:var(--card);font-size:17px;font-weight:800;padding:0 8px}
+.mknav .mb[disabled]{opacity:.35}
+.mknav .mb.mk{flex:1.3;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
+body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160px)}
+.msteps{display:flex;gap:8px;justify-content:center;margin:4px 0 6px}
+.msteps button{width:40px;height:40px;border-radius:50%;background:var(--card);font-weight:800;font-size:16px;padding:0}
+.msteps button.on{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
+.msteps button.done{background:#2f7d5b;color:#fff}
+.mstep{text-align:center;font-size:17px;margin:4px 0 6px}.mstep span{color:var(--soft);font-size:15px}
 </style>
 </head>
 <body>
@@ -674,7 +691,7 @@ KIT_LITTLE.powers = {
         have: `{Name} had a special power: {he} was super strong, strong enough to lift a tree trunk with one hand, although {he} always used {his} strength gently.`,
         use: [
 `Something big and heavy was in the way: a great big rock. "Leave this with me," said {Name}. {He} took a deep breath, and with {his} super strength, lifted the rock as easily as a feather, and set it gently aside.`,
-`{Name} rolled up {his} sleeves. Heave! With {his} super strength, {he} pulled and pushed, until the way was clear. "That was easy," {he} said, dusting off {his} hands.`] },
+`Just then, a great big boulder came rolling down, and stopped right across the way. Nobody could get past. {Name} rolled up {his} sleeves. Heave! With {his} super strength, {he} lifted the boulder and set it gently aside. "That was easy," {he} said, dusting off {his} hands.`] },
     singing: { label: 'Lovely Singing', emoji: '🎶',
         have: `{Name} had a special gift: the loveliest singing voice in the world. When {he} sang, flowers opened, birds joined in, and everyone felt calm and happy.`,
         use: [
@@ -2360,6 +2377,160 @@ KIT_LITTLE.naughtyHelps = [`And now {naughty} turned out to be a big help. "I kn
                 `Suddenly, the moon disappeared behind the clouds. {storm} A little leak in the roof went drip, drip, drip. "I think we'd better find somewhere cosy to wait," said {Name}.`] };
 })();
 
+// V0.66: Papa comes along when he's chosen, however they travel
+KIT_LITTLE.papaCame = `And {papa} came too. {papa} was always a bit fat, but {papaHe} was always a hero.`;
+KIT_LITTLE.papaThere = `{papa} was there too. {papa} was always a bit fat, but {papaHe} was always a hero.`;
+
+// V0.71: a setback in the middle of every adventure: they try, it goes wrong, and then help comes (or they try again)
+(function () {
+    const SB = {
+        teddy: [
+            `Then {Name} spotted something brown and fluffy, peeping out from behind {spot2}. "Mr Buttons!" {he} cried, and ran to look. But it wasn't Mr Buttons at all. It was only a fluffy brown pom-pom from somebody's hat. "Oh," sighed {Name}. "I thought we'd found him."`,
+            `{Name} followed a little trail of brown fluff, round and round, this way and that, until it stopped. The trail had run out, and Mr Buttons was nowhere to be seen. {Name} sat down with a bump. "Oh, Mr Buttons," {he} whispered. "Where can you be?"`],
+        storm: [
+            `Then the storm grew louder and wilder, and everyone huddled close together. "Which way now?" asked {Name}. Nobody knew, and somewhere cosy still felt very far away.`,
+            `At last {Name} found a place that looked just right. But when {he} peeped inside, somebody was already fast asleep in there, snoring gently, and there was no room for anyone else. "Oh dear," whispered {Name}, tiptoeing away. "We'll have to keep looking."`],
+        door: [
+            `Then the path split into three, and every way looked the same. "Which way now?" wondered {Name}. {He} tried one way, but it went round in a big circle, right back where {he} had started. "Hmm," said {Name}. "That's not it."`,
+            `Just then, the tiny lanterns flickered, and one by one, they went out. It was very dark. "Hello?" called {Name}, in a small voice. Nobody answered. So {Name} stood very still, and waited bravely for {his} eyes to get used to the dark.`],
+        bean: [
+            `{Name} knocked on the cottage door. Knock, knock. Nobody came. {He} knocked again, a little louder. KNOCK, KNOCK. Still nobody came. "Perhaps nobody is at home," said {Name}, and {he} turned sadly away.`,
+            `The cloud was so bouncy that {Name} bounced right off the path, boing, boing, boing, and landed in a soft, fluffy heap. "Oops," giggled {Name}. But now the little cottage looked very small, and very far away, and the cloud was getting misty.`],
+        wishes: [
+            `Then the little star began to shiver. "I'm so tired," it whispered, "and my twinkle is going out." {Name} cupped it gently in {his} hands, to keep it warm. "Don't give up," said {Name}. "We'll think of something."`,
+            `{Name} threw the star up, very gently, like a ball. Up it went... and down it came again, right back into {his} hands. "It's no good," sighed the little star. "I'll never get home."`],
+        elves: [
+            `{Name} looked all round for whoever had done it. But there were no footprints, and no clues at all, only one tiny thread, glinting by {spot3}. "Whoever it was," said {Name}, "they're very good at hiding."`,
+            `{Name} stayed up late to watch, but nobody came. {He} waited, and waited, until {his} eyes grew heavy, and {his} head began to nod. "I'm not asleep," {he} mumbled. "I'm just resting my eyes."`],
+        treasure: [
+            `The second clue was tricky. They looked in a round flowerpot, but it was empty. They looked in a cosy old boot, but there was only a sleepy snail inside. "Hmm," said {Name}. "Cosy and round. Where can it be?"`,
+            `Then, whoosh! The map slipped out of {Name}'s hands and went tumbling away. They chased it this way, and that way, round and round, until at last it landed by {spot3} with a soft flump. "Got it!" puffed {Name}. "Now, where were we?"`],
+        birthday: [
+            `Then {Name} went to the hiding place, and oh no! Some hungry little birds had found the berries, and gobbled up every single one. "Never mind," said {Name}, taking a deep breath. "I'll find some more." And {he} did, though it took a very long time.`,
+            `Then, uh-oh! The pot of honey tipped over, and honey went everywhere: on the floor, on the berries, and all over {Name}'s fingers. "Oh no," said {Name}. Then {he} licked {his} fingers, and giggled. "Well, at least it's delicious."`],
+        rainbow: [
+            `Then the light grew dim, and the rainbow began to fade. "Oh no!" said {Name}. "Don't go!" Everyone held their breath, and waited, and waited, until at last the colours came shining back again.`,
+            `They walked, and walked, until their legs were tired. "Are we nearly there?" asked {Name}. But the end of the rainbow seemed just as far away as ever.`],
+        duckling: [
+            `Then they heard a loud honk. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy goose, who flapped and hissed. "Not MY duckling!" The little duckling hid behind {Name}, trembling.`,
+            `The duckling was getting tired, and its little feet were sore. "I can't waddle any more," it peeped, and sat down with a plop. So {Name} picked it up very gently, and carried it, snug and safe, while they kept on looking.`],
+        lullaby: [
+            `But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. "Oh no!" said {Name}. It took a long, long time to catch them all again.`,
+            `{Name} hummed the notes together, to see how they sounded. "Lee, la, loo." That wasn't right. "Loo, lee, la." That wasn't right either. "Something is still missing," said {Name}, puzzled.`],
+        trick: [
+            `Then {Name} tried tiptoeing round the side, very, very quietly. But Bertram stuck out one big, lumpy foot. "I SAW that!" he croaked. "NOBODY gets past me!"`,
+            `So {Name} tried going the long way round. But the long way was very long, and very bumpy, and when they got to the end of it... there was Bertram again, grinning. "Told you," he croaked.`],
+        tries: [
+            `Then the red ball wobbled, and rolled even higher, right up out of reach. "Oh no," sniffed Nibbles. "Now it's even further away." {Name} looked up, and up, and up. This was going to be very tricky indeed.`,
+            `{Name} tried throwing {his} sock up, to knock the ball down. Up it flew, up, up, up... and came floating straight back down, right on top of {Name}'s head. Nibbles couldn't help giggling, just a little.`],
+        oops: [
+            `Then {Name} had an idea. "I'm sure I hid it somewhere high," {he} said. So up {he} climbed, very carefully, and peeped over the top. But the hat wasn't there. There was only a surprised little bird, who flew away with a cross cheep.`,
+            `{Name} looked in all the cosy places, and all the dark places, and all the tall places. But the hat was nowhere at all. "What if we never find it?" {he} whispered.`],
+        den: [
+            `Then they found that the blanket was much too small for the roof. They tugged it one way, and the other side popped off. They tugged it the other way... pop! "Hmm," said {Name}. "This is trickier than I thought."`,
+            `Then, uh-oh! {Name} sneezed a great big ATCHOO, and the leaves on the roof went whirling away, every single one. "Come back!" laughed {Name}, running after them. But the roof was bare again.`],
+        star: [
+            `But the way up was steep and twisty, and soon {Name} wasn't sure which way to go. Was it this way? No. Was it that way? No. "I think we're lost," whispered the little star.`,
+            `Halfway up, the path was blocked by a big, prickly bush. {Name} tried to squeeze round it, but it was much too prickly. "Ouch," said {Name}. "We'll have to find another way."`],
+        race: [
+            `Then {Name}'s shoelace came undone, and {he} had to stop and tie it. Everyone else went whizzing past. "Oh no," said {Name}. "Now we're right at the back!" But {he} tied a double bow, jumped up, and ran on.`,
+            `Halfway round, {Name} took a wrong turn, and ran the wrong way round {spot2}! "Not that way!" everybody shouted. So {Name} turned round, and puffed back again, giggling.`],
+        poorly: [
+            `But oh dear, {helper}'s cold got worse. "Achoo! Achoo! ACHOO!" Three sneezes in a row, so big that the blanket flew right off the bed. {Name} tucked it back again, and gave {helper} a gentle pat.`,
+            `{Name} sang a little song, to help {helper} feel better. But {helper} just sniffed, and sneezed, and didn't smile at all. "Hmm," thought {Name}. "What else could help?"`],
+        alien: [
+            `{Name} pushed the bent wing, very carefully. Creak... it wouldn't move. {He} pushed a little harder. Still it wouldn't move. "Oh dear," said Pling, and all three of its eyes filled with tears.`,
+            `Then Pling pressed a button to test the engine. BANG! A big puff of purple smoke came out, and everyone coughed, and giggled. "Not ready yet," said Pling sadly.`],
+        crown: [
+            `Then {Name} saw something gold and shiny by {spot1}. "The crown!" {he} cried, and ran to look. But it was only a shiny bottle top, winking in the light. "Oh," said {Name}. "Not this time."`,
+            `The messenger began to worry. "The party starts soon," he puffed, "and the King will be so sad." {Name} took a deep breath. "We won't give up," {he} said. "Crowns don't just disappear."`],
+        egg: [
+            `Then somebody tripped over a stone, and the egg went wobbling right out of {Name}'s arms! Everyone gasped. But {Name} caught it, just in time. "Phew!" said {Name}. "That was close." The egg gave a little tap, as if to say thank you.`,
+            `The egg was getting colder. "Oh no," said {Name}. "It needs to stay warm." So {he} hugged it close, and everyone gathered round to keep it cosy. But still nobody knew whose egg it was.`]
+    };
+    Object.keys(SB).forEach(k => { if (KIT_LITTLE.problems[k]) KIT_LITTLE.problems[k].setback = SB[k]; });
+
+    // V0.71: the adventures that need a friend, for a story with nobody along as a friend
+    const AL = {
+        birthday: {
+            start: [`{Name} had a secret. Tomorrow was {helper}'s birthday, and {Name} wanted to give {hher} the best surprise ever. There would need to be a cake, some decorations, and lots of friends.`],
+            search: [`While {helper} was busy, {Name} gathered everything for a cake. {He} found sweet berries by {spot1}, and a little pot of honey by {spot2}. "Perfect," whispered {Name}, and {he} hid them carefully away.`,
+                `Next, {Name} tiptoed round, inviting everyone to the party. "It's a secret," {he} whispered to them all. And everyone smiled, and promised to keep the secret.`],
+            helper: [`Everyone helped with the decorations. They hung paper chains and little lanterns around {snug}, and together they made a cake, with {helper}'s name on top in pink icing.`],
+            solve: [`"Keep your eyes closed," said {Name}, leading {helper} slowly along. "Now... open them!" "SURPRISE!" shouted everyone. {helper} was so happy that {hshe} did a little dance. It was the best birthday party ever.`] },
+        tries: {
+            search: [`First, {Name} tried jumping. Boing! Boing! BOING! But that wasn't nearly high enough. Then {Name} tried standing on a big, wobbly stone, very carefully. Wibble, wobble... bump! Down {he} tumbled, giggling. That was two tries, and the ball was still stuck.`,
+                `"Shall we give up?" asked Nibbles in a small voice. "No," said {Name}. "When something is tricky, you take a deep breath, and you have one more try." So everyone sat down and had a good think.`],
+            solve: [`So for the third try, everybody helped. Nibbles held the stone steady, {Name} climbed up very carefully, {helper} held on tight, and they all stretched up, up, up... and got it! Down came the red ball, bounce, bounce, bounce, right into Nibbles's paws. "Third time lucky!" cheered everyone, and Nibbles did a little hop of joy.`] },
+        oops: {
+            solve: [`{helper} was quiet for a moment. Then {hshe} smiled. "Thank you for telling me the truth," {hshe} said. "That was very brave. Now, let's look together." And there it was, all along, perched on top of a sleepy snail, like a big floppy tent! Everyone laughed, even {helper}. {Name} gave the hat back very gently, with a big hug, and decided that the best jokes are the ones that make everyone laugh.`] },
+        poorly: {
+            search: [`{Name} plumped up the pillows, fetched a cosy blanket, and tucked {helper} in, nice and snug. Then {he} made a warm drink of honey and lemon, and blew on it, so it wasn't too hot.`,
+                `"What would make you feel better?" asked {Name}. "Some sunshine flowers," sniffed {helper}. "They grow by {spot3}, and they always make me smile." So off they went to pick a big bunch.`],
+            solve: [`So {Name} told {helper} a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. "I feel better already," {hshe} said. "Kindness is the best medicine of all."`] },
+        alien: {
+            search: [`"Don't worry," said {Name}. "We'll help you mend it." So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.`,
+                `They looked high and low, and at last {Name} spotted the big red button, shining by {spot2}. But one thing was still missing: the spaceship needed a little bit of starlight to make it go.`] },
+        crown: {
+            search: [`{Name} looked by {spot2}, but there was only a sleepy beetle. {Name} looked by {spot3}, but there was only an odd sock. "Where can a crown be?" said {Name}. "Crowns are big and shiny. Someone must have seen it."`,
+                `Then {Name} noticed something: a trail of tiny golden sparkles, leading away. "Crowns leave sparkles," whispered {Name}. "Let's follow them."`] },
+        race: {
+            search: [`"Ready, steady, GO!" Off they went, as fast as they could go. {Name} was near the front, laughing all the way.`,
+                `Round the bend they went, over {bridge}, puffing and panting. Everyone was getting tired, but they kept going, puff, puff, puff.`] },
+        den: {
+            search: [`So they gathered whatever they could find: sticks and leaves, stones and shells, and an old blanket for the roof. {Name} carried the big things and the little things, and bit by bit, the den began to grow.`,
+                `But then, uh-oh! Somebody leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. "Oh no!" said {Name}. Then everyone took a deep breath. "Never mind," said {Name}. "We'll build it again, even better."`],
+            solve: [`At last, the den was finished. It had a leafy roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {helper} too, and it was the cosiest place in the whole of {place}. "The best den ever," said {Name}, and it was.`] }
+    };
+    Object.keys(AL).forEach(k => { if (KIT_LITTLE.problems[k]) KIT_LITTLE.problems[k].alone = AL[k]; });
+})();
+
+// V0.73: something happens on the way, Bear Hunt style: a little problem, solved in a sentence or two
+(function () {
+    const OW = {
+        carpet: [
+            `Halfway there, the carpet gave a great big wobble, and began to sink, lower and lower. Then {Name} spotted the trouble: one corner had curled right up, like a sleepy cat's tail. {He} smoothed it flat, very gently, and up the carpet soared again, as proud as anything.`,
+            `Then a flock of geese came honking straight towards them! "Left, please!" called {Name}, and the carpet swerved just in time. The geese honked a cheery hello, and flew on by. "Thank you, carpet," said {Name}, and the carpet rippled happily.`],
+        broom: [
+            `Then a stray twig tickled the broomstick, and it gave a great big wriggle, and shot off the wrong way! "Not that way!" cried {Name}. {He} smoothed the bristles until they were tidy again, and the broomstick turned round, a little embarrassed, and zoomed back on course.`,
+            `Halfway there, the broomstick began to slow down, and down, and down. "I think it's tired," said {Name}. So everyone sang it a jolly song, and by the last verse, the broomstick was so cheerful that it put on a burst of speed. Whoosh!`],
+        balloon: [
+            `Then the wind changed, and the balloon began to drift the wrong way, towards a big grey cloud. "Oh no," said {Name}. "We need to go higher!" So {he} pulled the cord, whoosh went the burner, and up they rose, over the top of the cloud, and back on their way.`,
+            `Then a cheeky little bird landed on the edge of the basket, and began pecking at a rope. Peck, peck, peck! "Please don't," said {Name} politely. "That rope is holding us up." The bird looked at the rope, looked at {Name}, and flew off with a sorry little chirp.`],
+        rocket: [
+            `Then a red light began to flash. Beep, beep, beep! "Oh dear," said {Name}. "What does that mean?" {He} pressed the big green button, then the little blue one, and at last the beeping stopped. It was only the light that means "nearly bedtime". Everyone laughed.`,
+            `Then a shower of tiny space pebbles came pinging past the window. Ping, ping, ping! "Hold on tight!" said {Name}, and the rocket wiggled this way and that, round every single one, until they were safely through.`],
+        car: [
+            `Then the little red car went bump, and then wobble, wobble, wobble. A flat tyre! "Oh no," said {Name}. So everyone climbed out and helped to change the wheel, turning the nuts round and round, until the new wheel was on, and off they drove again.`,
+            `Just round the bend, the road was full of sheep, all standing about and munching, with nowhere in particular to go. "Excuse me," said {Name}, very politely. The sheep just said "Baa." So everyone sang a gentle song, and one by one, the sheep wandered to the side, and the car could get through.`],
+        bike: [
+            `Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. "Oh no," said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off they pedalled again.`,
+            `Then they came to a very steep hill. They pedalled and puffed, but the bikes went slower, and slower, until they stopped. So {Name} got off and pushed, step by step, all the way to the top. Then {he} hopped back on, and whizzed down the other side. Wheee!`],
+        train: [
+            `Then, with a long squeal, the train stopped. A cow was standing right in the middle of the line, chewing slowly, and looking at the train as if it had never seen one before. "Toot, toot!" went the whistle. The cow didn't move. So {Name} climbed down and offered it a handful of hay, and the cow followed {him} happily off the track.`,
+            `Then the train went into a long, dark tunnel, and the lights inside flickered out. It was very, very dark. "Don't worry," said {Name}. "Let's count." One, two, three... and by the time they got to ten, the train had come out the other side, into the soft evening light.`],
+        horse: [
+            `Then Chestnut stopped, and wouldn't go any further. In front of her was a big, splashy puddle, and Chestnut did not like puddles at all. "It's only water," said {Name} kindly, stroking her nose. Then {he} showed her the way round the side, and Chestnut stepped round it very carefully, with a happy snort.`,
+            `Then Chestnut spotted a tree full of juicy apples, and trotted straight over for a snack. "Chestnut, this isn't the way!" laughed {Name}. So {he} let her have just one apple, crunch, and then she trotted back onto the path, very pleased with herself.`],
+        tractor: [
+            `Then, squelch! The big back wheel sank deep into the mud, and the tractor wouldn't move. Brrrm, brrrm went the engine, but they were stuck. So {Name} found some old planks, and pushed them under the wheel, and with one more brrrm, out they came. Hooray!`,
+            `Then a mother hen and all her chicks stepped out in front of the tractor, one, two, three, four, five, six, walking very slowly across the lane. So {Name} stopped, and waited, and counted every chick, until they had all reached the other side.`],
+        boat: [
+            `Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. "Hmm," said {Name}. So everybody blew into the sail, as hard as they could, puff, puff, puff, until a friendly breeze came along and joined in, and off they sailed again.`,
+            `Then the boat gave a bump. Something big and grey was right in the way. It was a whale, fast asleep! "Excuse me," whispered {Name}, very gently. The whale opened one sleepy eye, gave a great big yawn, and slowly swam aside to let them pass.`],
+        hovercraft: [
+            `Then, pffft! The big puffy skirt began to go flat, and the hovercraft sank down with a sigh. "There's a little hole," said {Name}. {He} found a sticky patch and pressed it on, very firmly. Whoosh! Up puffed the skirt again, and away they zoomed.`,
+            `Then the hovercraft skimmed straight into a great cloud of bubbles, and nobody could see a thing. "Slow down!" laughed {Name}, and they drifted along very gently, until the bubbles popped, one by one, and the way was clear.`],
+        submarine: [
+            `Then a curious octopus wrapped all eight arms around the submarine, and gave it a big squeeze. The submarine stopped, and the lights went blink. "I think it wants to say hello," said {Name}, and waved through the round window. The octopus waved back with all eight arms, and let them go.`,
+            `Then the submarine got tangled in a great big bunch of seaweed, and it couldn't move forwards or backwards. "Hmm," said {Name}. So they turned the propeller round, very slowly, the other way, and bit by bit, the seaweed unwound, and they were free.`],
+        plane: [
+            `Then the plane flew into a big, bumpy cloud. Bump, bump, wobble! Everybody's tummy went up and down. "Hold on tight," said {Name}. "It's only a cloud." And soon they popped out the other side, into the calm, golden sky.`,
+            `Then, out of the window, they saw a little bird flying alongside, flapping as hard as it could, and looking very tired. "Can we help?" said {Name}. So the plane slowed right down, and the little bird hopped onto the wing, and rode along with them, all the way there.`]
+    };
+    Object.keys(OW).forEach(k => { if (KIT_LITTLE.transport[k]) KIT_LITTLE.transport[k].onway = OW[k]; });
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2543,7 +2714,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.65';
+const APP_VERSION = '0.73';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2799,9 +2970,14 @@ function aboutOne(t, person) {
 // nothing happens twice, you go home the way you came, everything is resolved
 // before the ending, and everyone who came is there at the end.
 // ---------------------------------------------------------------------
+let pickAvoid = null, pickKeys = {}, learnAvoid = new Set();   // V0.68: lines the AI keeps cutting are left out
+const lineKey = (key, text) => { let x = 5381; const s = String(text); for (let i = 0; i < s.length; i++) x = (x * 33 + s.charCodeAt(i)) >>> 0; return key + '~' + x.toString(36); };   // V0.66: in a story with nobody along as a friend, prefer the lines that don't need one
 function pick(list, key) {
     const ids = list.map((_, i) => key + '#' + i);
     let ok = ids.filter(id => !hidden.segs.includes(id)); if (!ok.length) ok = ids;
+    if (pickAvoid) { const free = ok.filter(id => !pickAvoid.test(String(list[+id.split('#')[1]]))); if (free.length) ok = free; }
+    if (learnAvoid.size) { const keep = ok.filter(id => !learnAvoid.has(lineKey(key, list[+id.split('#')[1]]))); if (keep.length) ok = keep; }
+    ok.forEach(id => { pickKeys[id] = lineKey(key, list[+id.split('#')[1]]); });
     const fresh = ok.filter(id => !usedSegs.includes(id));
     const id = rnd(fresh.length ? fresh : ok);
     return { id, text: list[+id.split('#')[1]] };
@@ -2809,7 +2985,25 @@ function pick(list, key) {
 function pickN(list, key, count) {
     let idx = list.map((t, i) => i).filter(i => !hidden.segs.includes(key + '#' + i));
     if (idx.length < count) idx = list.map((t, i) => i);
+    if (pickAvoid) { const free = idx.filter(i => !pickAvoid.test(String(list[i]))); if (free.length >= count) idx = free; }
+    if (learnAvoid.size) { const keep = idx.filter(i => !learnAvoid.has(lineKey(key, list[i]))); if (keep.length >= count) idx = keep; }
+    idx.forEach(i => { pickKeys[key + '#' + i] = lineKey(key, list[i]); });
     return idx.sort(() => Math.random() - .5).slice(0, count);
+}
+/** V0.66: a story with nobody along as a friend. Take the friend out of each sentence ("Frankie and Sparkle ran" → "Frankie ran"),
+ *  and leave out any sentence that still needs them (and a line of speech that only they answered). */
+function noFriend(s, group) {
+    const verb = (m, v) => group ? m : ({ were: ' was', are: ' is', have: ' has', "weren't": " wasn't", "aren't": " isn't", "haven't": " hasn't" }[v] || m);
+    s = s.replace(/,? with §F (close behind|right behind|beside \w+|by \w+ side|at \w+ side)(?=[.,!?]|\{| and)/g, '')
+         .replace(/ and §F(?!'s)( (were|are|have|weren't|aren't|haven't)\b)?/g, (m, a, v) => v ? verb(' ' + v, v) : '')
+         .replace(/(^|[.!?]"? )§F and ([A-Z][\w ]*?)( (were|are|have)\b)?/g, (m, a, b, c, v) => a + b + (v ? verb(' ' + v, v) : ''));
+    const bits = s.split(/(?<=[.!?…]["”]?)\s+(?=["“A-Z])/);
+    const keep = [];
+    bits.forEach(b => {
+        if (!b.includes('§') && !(!group && /§/.test(b))) return keep.push(b);
+        if (keep.length && /^["“][^"”]*["”]$/.test(keep[keep.length - 1].trim())) keep.pop();   // a question only they were asked
+    });
+    return keep.join(' ').trim();
 }
 function buildStory(o) {
     const kit = MODES[S.mode].kit, friends = friendList();
@@ -2818,7 +3012,10 @@ function buildStory(o) {
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
     const placeK = o.place || rnd(Object.keys(kit.places)), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans'))), len = o.length || 'medium';
-    const friendK = (o.friend && friends[o.friend]) ? o.friend : rnd(Object.keys(kit.friends).filter(k => friends[k]).concat(Object.keys(friends)).slice(0, 99));
+    // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
+    const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
+    pickKeys = {}; learnAvoid = learnedAvoid();
+    pickAvoid = noF ? /\{(friend|friendName|friendFull|friendHello|friendBed|a_friend|fhe|fhim|fhis|FHe|FHis)\}/ : null;
     const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] ? o.naughty : null;
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
@@ -2826,8 +3023,9 @@ function buildStory(o) {
     const tiny = len === 'tiny';   // a very short story: no journey unless one is chosen, and it ends asleep
     // Every story has a journey, unless "No journey" is chosen: mostly the Secret Way, otherwise a way of travelling that suits the place
     const suits = others.filter(k => (TR[k].natural || []).includes(placeK));
-    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : Math.random() < 0.7 ? 'secret' : rnd(suits.length && Math.random() < 0.8 ? suits : others);
-    const conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
+    // V0.66: the Secret Way (and its gatekeeper) only when chosen; otherwise a way of travelling that suits the place
+    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
+    let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
     const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
     const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' ? 'sleep'
@@ -2838,14 +3036,15 @@ function buildStory(o) {
     const tellK = o.tell && kit.tellings && kit.tellings[o.tell] ? o.tell : null, asks = !!o.asks && !!kit.asks;
     const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
     let P = kit.places[placeK]; if (P.make) P = Object.assign({}, P, P.make());   // A Faraway Land: new every time
-    const Q0 = kit.problems[probK], Q = Q0.at && Q0.at[placeK] ? Object.assign({}, Q0, Q0.at[placeK]) : Q0, F = friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
-    const T = transK ? kit.transport[transK] : null, C = conflictK ? kit.conflicts[conflictK] : null, E = kit.endingsList[endK];
+    const Q0 = kit.problems[probK], Q = Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, noF && Q0.alone || {}), F =   // V0.71: and its no-friend version, if it has one
+        noF ? { name: '', pron: 'she', kind: '', full: '', hello: '', bed: '', skill: [], intros: [], none: true } : friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
+    const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
 
     // The heroes' names, and how to talk about them
     let names = sh.fiction ? [H.name] : ppl.map(x => x.name).concat(chs.map(c => c.name));
     const allNames = names.slice();
     // The helper is whoever lives here (one of your characters), unless they're already in the story
-    const inStory = new Set(names.concat(F.name, N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
+    const inStory = new Set(names.concat(F.name || [], N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
     const residents = charsAll().filter(c => !c.spell && c.place === placeK && !inStory.has(c.name.trim().toLowerCase()));
     if (residents.length) { const c = rnd(residents), CT = ctype(c), nm = c.name.toLowerCase().includes(CT.noun) ? c.name : c.name + ' the ' + cap(CT.noun);
         P = Object.assign({}, P, { helper: `${nm}, who lived in ${String(c.house || '').trim() || CT.house} ${P.inPlace}`, helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
@@ -2881,31 +3080,36 @@ function buildStory(o) {
     if (worryPlan) worryPlan.wWho = worryPlan.who == null && members.length > 1 ? rnd(members) : worryPlan.who;
 
     // Who disagrees: two of the heroes, or the hero and the friend
-    const pair = group ? names.slice().sort(() => Math.random() - .5).slice(0, 2) : [names[0], F.name].sort(() => Math.random() - .5);
+    const papa = o.papa && S.papa && String(S.papa.name || '').trim() ? S.papa : null;   // V0.66: Papa comes when he's chosen, however they travel
+    const partner = !F.none ? F.name : papa ? cap(String(papa.name).trim()) : '';
+    const pair = group ? names.slice().sort(() => Math.random() - .5).slice(0, 2) : partner ? [names[0], partner].sort(() => Math.random() - .5) : null;
+    if (!pair) conflictK = null;   // a disagreement needs two people
     const spots = P.spots.slice().sort(() => Math.random() - .5);
     const fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     // The gatekeeper (one of your characters, if they guard this land; otherwise the land's own), and Papa
     const G = kit.gates[placeK] || null, gateOn = !!(T && G && (T.gate || !G.onlyGate));   // Albert only comes by the magic globe
     const ownKeeper = charsAll().find(c => !c.spell && c.gate && c.place === placeK);
-    const keeper = !G ? null : ownKeeper ? { name: ownKeeper.name, kind: kit.charTypes[ownKeeper.type].kind, pron: ownKeeper.pron, chant: String(ownKeeper.chant || '').replace(/[{}]/g, '').trim() || G.keeper.chant } : G.keeper;
+    const keeper = !G || !(T && T.gate) ? null :   // V0.66: the gatekeeper only comes with the Secret Way
+         ownKeeper ? { name: ownKeeper.name, kind: kit.charTypes[ownKeeper.type].kind, pron: ownKeeper.pron, chant: String(ownKeeper.chant || '').replace(/[{}]/g, '').trim() || G.keeper.chant } : G.keeper;
+    const C = conflictK ? kit.conflicts[conflictK] : null;
     const keeperIn = keeper && (names.includes(keeper.name) || F.name === keeper.name);
-    const khe = keeper && keeper.pron === 'he', papa = T && T.gate && S.papa && String(S.papa.name || '').trim() ? S.papa : null;   // Papa comes on the Secret Way
+    const khe = keeper && keeper.pron === 'he';
     let speaker = 0;
     const tok = {
         Name: andList(names), a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
         high: P.high, groundIn: P.groundIn, home: H.home, bed: group ? kit.person.bedMany : H.bed, bridge: P.bridge,
-        friend: F.name, friendName: F.name, a_friend: F.kind, friendFull: F.full, friendHello: F.hello, friendBed: F.bed,
-        fhe: fhe ? 'he' : 'she', fhim: fhe ? 'him' : 'her', fhis: fhe ? 'his' : 'her', FHe: fhe ? 'He' : 'She', FHis: fhe ? 'His' : 'Her',
+        friend: F.none ? '§F' : F.name, friendName: F.none ? '§F' : F.name, a_friend: F.kind, friendFull: F.full, friendHello: F.hello, friendBed: F.bed,
+        fhe: F.none ? '§F' : fhe ? 'he' : 'she', fhim: F.none ? '§F' : fhe ? 'him' : 'her', fhis: F.none ? '§F' : fhe ? 'his' : 'her', FHe: F.none ? '§F' : fhe ? 'He' : 'She', FHis: F.none ? '§F' : fhe ? 'His' : 'Her',
         naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
         naughtyBye: N ? '{naughty} waved goodbye too, smiling a big, new, friendly smile.' : '',
         nhe: nhe ? 'he' : 'she', nhim: nhe ? 'him' : 'her', nhis: nhe ? 'his' : 'her', NHe: nhe ? 'He' : 'She', NHis: nhe ? 'His' : 'Her', spellFull: N && N.spell ? N.spell.full : '',
-        cA: pair[0], cB: pair[1], magic: T && !T.natural.includes(placeK) ? T.magic : '', water: P.water || 'the deep, cool water',
+        cA: pair ? pair[0] : '', cB: pair ? pair[1] : '', magic: T && !T.natural.includes(placeK) ? T.magic : '', water: P.water || 'the deep, cool water',
         keeper: keeper ? keeper.name : '', khe: khe ? 'he' : 'she', khis: khe ? 'his' : 'her', chant: keeper ? keeper.chant : '',
         keeperFull: keeper ? keeper.name + (keeper.kind ? ', ' + keeper.kind : '') : '',
         papa: papa ? cap(String(papa.name).trim()) : '', papaHis: papa && papa.pron === 'she' ? 'her' : 'his',
-        papaWith: papa ? kit.papaIntro : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
+        papaWith: papa && T && T.gate ? (F.none ? kit.papaIntro.replace(/^, and /, ', with ') : kit.papaIntro) : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', tripOver: G ? G.trip : '', gateBack: G ? G.back : '',
         changeWhen: G && G.when || 'as they went', changeMany: '', changeOne: '', changeLook: '', changePapa: '',
         changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', stepNo: 0, feel: group ? 'feel' : 'feels'
@@ -2915,10 +3119,10 @@ function buildStory(o) {
     if (gateOn) {
         const ANIMALS = ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'], GT = kit.gateText, CH = G.change;
         const people = ppl.map(x => x.name).concat(F.pal ? [F.name] : []);   // only people change
-        animal = !F.pal && !F.charType && ANIMALS.includes(F.petKind || friendK) ? { name: F.name, pron: F.pron } : null;
+        animal = !F.none && !F.pal && !F.charType && ANIMALS.includes(F.petKind || friendK) ? { name: F.name, pron: F.pron } : null;
         const ch = [];
         if (CH) {
-            Object.assign(tok, { changeMany: CH.many, changeLook: CH.look, changeOne: papa && papa.pron === 'she' && CH.oneShe ? CH.oneShe : CH.one, changePapa: CH.papa });
+            Object.assign(tok, { changeMany: people.length === 1 && !papa && CH.one ? CH.one : CH.many, changeLook: people.length === 1 && !papa && CH.look ? CH.look.replace(/\btheir\b/g, () => (ppl[0] && ppl[0].pron === 'he' ? 'his' : 'her')) : CH.look, changeOne: papa && papa.pron === 'she' && CH.oneShe ? CH.oneShe : CH.one, changePapa: CH.papa });
             if (people.length) { ch.push(GT.people); if (papa) ch.push(GT.papa); } else if (papa) ch.push(GT.papaOnly);
         }
         if (animal) ch.push(GT.animal);
@@ -2943,11 +3147,17 @@ function buildStory(o) {
         return tok[k] != null ? tok[k] : m;
     });
     const fill = t => { let s = group ? pluralText(t) : t; nameSeen = 0; s = s.replace(/\{Name\}'s/g, '{NameS}'); for (let i = 0; i < 4 && /\{\w+\}/.test(s); i++) s = once(s);
+        if (F.none && s.includes('§')) s = noFriend(s, group);
         return s.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().replace(/(^|(?<!\.)[.!?]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()); };
     const parts = [], segs = [];
     let nameSeen = 0, bigNamed = 0;
-    const put = (text, id) => { parts.push(fill(text)); segs.push(id); };
-    const glue = (text, id) => { if (!parts.length) return put(text, id); parts[parts.length - 1] += ' ' + fill(text); segs.push(id); };   // joins the paragraph before (the opening reads as a story, not a list)
+    const dryFill = t => { const k = [helperNamed, speaker, tok.stepNo, nameSeen, bigNamed]; const r = fill(t); [helperNamed, speaker, tok.stepNo, nameSeen, bigNamed] = k; return r; };   // what a line would say, without using it up
+    const segInfo = [];   // V0.68: what each chosen line said, so the app can see later which ones an AI cut
+    const note = (id, f) => { if (pickKeys[id]) segInfo.push({ k: pickKeys[id], t: f.slice(0, 400) }); };
+    let sec = 'start'; const secWords = {};   // how many words each part of the story gets
+    const tally = f => { secWords[sec] = (secWords[sec] || 0) + f.split(/\s+/).length; };
+    const put = (text, id) => { const f = fill(text); if (!f) return; parts.push(f); segs.push(id); note(id, f); tally(f); };
+    const glue = (text, id) => { if (!parts.length) return put(text, id); const f = fill(text); if (!f) return; parts[parts.length - 1] += ' ' + f; segs.push(id); note(id, f); tally(f); };   // joins the paragraph before (the opening reads as a story, not a list)
     const glueAdd = (list, key) => { const p = pick(list, key); glue(p.text, p.id); };
     /** A question for the listener, with three possible answers (from the story, where it can), then "something else". */
     const ask = (key) => {
@@ -2955,18 +3165,24 @@ function buildStory(o) {
         const p = pick(list.map(a => a.q), 'ask.' + key), A = list[p.id.split('#')[1] | 0];
         let opts, other = 'Or something else?';
         if (A.opts === 'cast') {   // the real helper, and two others from the story
-            const others = [F.name, papa ? tok.papa : '', gateOn && keeper && !keeperIn ? keeper.name : '', N ? tok.naughty : ''].filter(x => x && x !== P.helperShort);
+            const others = [F.name || '', papa ? tok.papa : '', gateOn && keeper && !keeperIn ? keeper.name : '', N ? tok.naughty : ''].filter(x => x && x !== P.helperShort);
             opts = [P.helperShort].concat(others.sort(() => Math.random() - .5), ['A friendly bird', 'A wise old tortoise'].filter(x => x !== P.helperShort)).slice(0, 3).map(x => x + '?'); other = 'Or someone else?';
         } else if (A.opts === 'parts') {   // the best bits of this story
-            const kitP = [T && T.gate ? 'Going through the Secret Way?' : '', papa ? 'When Papa tripped over?' : '', animal ? `When ${F.name} began to talk?` : '',
+            const kitP = [T && T.gate ? 'Going through the Secret Way?' : '', papa && T && T.gate ? `When ${tok.papa} tripped over?` : '', animal ? `When ${F.name} began to talk?` : '',
                 tok.changeMany ? `Turning into ${tok.changeMany}?` : '', E.scene ? `The ${endK === 'gifts' ? 'presents' : E.label.replace(/^A /, '').toLowerCase()} at the end?` : '', OB ? `The ${OB.label.toLowerCase()}?` : '',
-                `Meeting ${P.helperShort}?`, N ? `Meeting ${tok.naughty}?` : '', `The ${Q.label.toLowerCase().replace(/^the /, '')}?`, `When ${F.name} helped?`].filter(Boolean);
+                `Meeting ${P.helperShort}?`, N ? `Meeting ${tok.naughty}?` : '', `Exploring ${P.place}?`, T && !T.gate && T.label ? `Going by ${T.label.toLowerCase()}?` : '', `The ${Q.label.toLowerCase().replace(/^the /, '')}?`, F.none ? '' : `When ${F.name} helped?`].filter(Boolean);
             opts = kitP.sort(() => Math.random() - .5).slice(0, 3);
-        } else opts = A.opts.slice().sort(() => Math.random() - .5).slice(0, 3);
+        } else opts = A.opts.filter(x => !(F.none && pickAvoid.test(x))).sort(() => Math.random() - .5).slice(0, 3);
         opts = opts.sort(() => Math.random() - .5).concat(other);
         put(A.q + '\n' + opts.map(o => '• ' + o).join('\n'), p.id);
     };
-    const add = (list, key) => { const p = pick(list, key); put(p.text, p.id); return p; };
+    /** One line from a list, made about someone; with no friend, one that still says something. */
+    const putOne = (list, key, xf) => { let p = pick(list, key);
+        if (F.none && !dryFill(xf(p.text))) { const alt = list.map((t, i) => ({ text: t, id: key + '#' + i })).find(x => dryFill(xf(x.text))); if (alt) p = alt; }
+        put(xf(p.text), p.id); };
+    const add = (list, key) => { let p = pick(list, key);
+        if (F.none && !dryFill(p.text)) { const alt = list.map((t, i) => ({ text: t, id: key + '#' + i })).find(x => dryFill(x.text)); if (alt) p = alt; }
+        put(p.text, p.id); return p; };
     const forWho = (text, who) => who == null ? text : aboutOne(text, typeof who === 'object' ? who : ppl[who]);   // who: everyone, a child by number, or one of the cast
     const n = LENGTHS[len].n;
     /** Switch who {Name}, {he} and so on mean: the whole cast, or just some of them. */
@@ -2993,10 +3209,10 @@ function buildStory(o) {
         pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(tr[i], key + '#' + i)); }
     if (H.quirkLine) glue(H.quirkLine, 'quirk');
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
-    const friendTr = F.pal ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
+    const friendTr = F.pal || F.none ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
     const MO = kit.moods || {}, BE = kit.bests || {};
     if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '', looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'htraits'); }
-    if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
+    if (F.none) { /* nobody along as a friend */ } else if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
     if (F.about && !F.petKind && !F.pal && !F.charType) glue(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
     if (F.quirkLine) glue(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [MO[friendTr.mood] ? charLine(MO[friendTr.mood].intro, F.name, F.pron) : '', looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'ftraits'); }
@@ -3007,33 +3223,42 @@ function buildStory(o) {
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
     const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : [];
+    if (papa && !T) glue(kit.papaThere, 'papathere');   // no journey: Papa is there from the start
     // --- The journey there ---
+    sec = 'journey';
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
         const GT = kit.gateText;
         put(G.start + ' ' + G.go + ' ' + (keeperIn ? GT.meetIn : GT.meet), 'tset.' + transK);
-        put([G.passage, GT.chant, G.obstacle, G.view].join(' '), 'tjour.' + transK);
-        put([G.run || GT.run, papa ? GT.trip : '', tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);
+        // In a longer story the place is described next, so no view.
+        put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
+        put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
         if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
-        put(T.setoff + ' ' + pick(kit.destText.filter(t => !(/\bOff they\b/.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK); if (n >= 2 || tok.magic) put(T.journey, 'tjour.' + transK);
-        if (gateOn) put([kit.gateText.greet, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // the gatekeeper welcomes them
+        put(T.setoff + (papa ? ' ' + kit.papaCame : '') + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
+        if (T.onway) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
+        if (n === 3 || tok.magic) put(T.journey, 'tjour.' + transK);   // V0.71: the ride itself, in a long story
+        if (gateOn && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
         if (P.shrink) put(/garden folk/.test(tok.changeLine) ? P.shrinkOthers : P.shrink, 'shrink');
         if (P.hello) put(P.hello, 'hello.' + placeK);
         add(P.there, 'there.' + placeK);
     }
     else { add(P.arrive, 'arrive.' + placeK); if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
-    if (n >= 2) { pickN(P.wander, 'wander.' + placeK, n === 3 ? 2 : 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i)); if (n === 3) add(kit.rest, 'rest'); }   // the sights, in one paragraph
+    if (n >= 2) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
     if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
     // --- The adventure ---
+    sec = 'adventure';
     add(Q.start, 'start.' + probK);
     if (friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     if (asks && !tiny) ask('start');   // a question for the listener, with a pause
-    const nSearch = n >= 2 ? Q.search.length : 1;
+    const nSearch = n >= 2 || len === 'short' ? Q.search.length : 1;   // V0.71: short stories have both steps of the adventure too
     put(Q.search[0], 'search.' + probK + '#0');
+    // V0.71: a setback: they try, and it goes wrong (two in a long story, the second after the next step)
+    const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + probK, n === 3 ? 2 : 1).sort((a, b) => a - b) : [];
+    if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + probK + '#' + sbi[0]);
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
@@ -3041,15 +3266,16 @@ function buildStory(o) {
     // Everyone's moments (the children's powers, the friend's skill and best thing, Papa the hero), shared out between the steps
     // of the adventure rather than all in a row, so each one comes as part of what's happening.
     const skillKey = 'skill.' + (F.pal ? 'pal' : (F.petKind || F.charType || friendK));
-    const skills = pickN(F.skill, skillKey, n === 3 ? 2 : 1);
+    const skills = F.none ? [] : pickN(F.skill, skillKey, n === 3 ? 2 : 1);
     const usedUse = {};
     const powerUse = q => { const PW = kit.powers[q.key], list = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length; usedUse[q.key] = i;
         return { t: forWho(list[i], q.who), id: 'puse.' + q.key + '#' + i }; };
     const moments = [], late = [];
+    if (papa && T && T.gate) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
-    if (n === 3 || (!powerPlan.length && !tiny)) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
-    if (papa) { const pp = pick(members.some(m => m.char) ? kit.papaHero.filter(t => !/tired/.test(t)) : kit.papaHero, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
+    if (skills.length && (n === 3 || (!powerPlan.length && !tiny))) moments.push({ t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
+    if (papa) { const pp = pick(kit.papaHero.filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))), 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
     powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
     if (friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
     if (heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
@@ -3060,14 +3286,14 @@ function buildStory(o) {
     // then the naughty one, a falling-out and the wobble, between the moments
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) add(C.start, 'cstart.' + conflictK);
-    if (worryPlan && n >= 2 && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) put(forWho(pick(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key).text, worryPlan.wWho), 'wwob.' + worryPlan.key);
-    for (let i = 1; i < nSearch; i++) { put(Q.search[i], 'search.' + probK + '#' + i); if (i === 1 && gaps === 3) takeMoments(); }
+    if (worryPlan && n >= 2 && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
+    for (let i = 1; i < nSearch; i++) { put(Q.search[i], 'search.' + probK + '#' + i); if (i === 1 && sbi[1] != null) put(SBK[sbi[1]], 'setback.' + probK + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (N && !tiny && kit.naughtyHelps) { const nh = pick(kit.naughtyHelps, 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
-    if (worryPlan && !tiny && worryPlan.key === 'shy') put(forWho(pick(kit.worries.shy.wobble, 'wwob.shy').text, worryPlan.wWho), 'wwob.shy');   // shyness, just as someone new arrives
+    if (worryPlan && !tiny && worryPlan.key === 'shy') putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // shyness, just as someone new arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     add(Q.helper, 'helper.' + probK);
@@ -3081,6 +3307,7 @@ function buildStory(o) {
     if (C && conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK);   // made up before the ending
     if (TL) add(TL.late, 'tllate.' + tellK);
     // --- The ending ---
+    sec = 'resolve';
     if (P.endWeather) put(P.endWeather, 'weather.' + placeK);   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);
@@ -3092,7 +3319,8 @@ function buildStory(o) {
             setCast(members.filter(m => !leave.includes(m)));
         }
     }
-    if (worryPlan) put(forWho(pick(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key).text, worryPlan.wWho), 'wover.' + worryPlan.key);   // before setting off home
+    if (worryPlan) putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho));   // before setting off home
+    sec = 'home';
     const homeAfter = !sh.fiction && chs.length && ppl.length ? members.filter(m => m.char && /garden/i.test(m.home || '')) : [];
     if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
     else if (T) { put(T.home, 'thome.' + transK); if (tok.changeBack) glue(tok.changeBack, 'gback'); }   // home the way they came, and the magic fades on the way
@@ -3104,22 +3332,21 @@ function buildStory(o) {
     if (SE) add(SE.end, 'send.' + seasonK);
     if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
-    if (n === 3) pickN(kit.sleepy, 'sleepy', 2).forEach(i => put(kit.sleepy[i], 'sleepy#' + i));
-    else if (tellK === 'cosy') add(kit.sleepy, 'sleepy');   // cosy: a little extra sleepiness
+    if (n === 3 || tellK === 'cosy') add(kit.sleepy, 'sleepy');   // V0.71: one sleepy paragraph, even in a long story   // cosy: a little extra sleepiness
     if (asks) ask('end');
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
     else { add(kit.goodnight, 'gnight'); if (endK === 'happily') put(kit.happilyLine, 'happily'); }
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
-    const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat([{ name: F.name, look: lookOf(F.name, F) }]);
+    const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat(F.none ? [] : [{ name: F.name, look: lookOf(F.name, F) }]);
     if (papa) cast.push({ name: tok.papa, look: [(S.papa.look || '').trim() || 'a kind grandad, a bit fat', looksPhrase(S.papa.looks)].filter(Boolean).join(', ') });
     if (gateOn && keeper && !keeperIn) cast.push({ name: keeper.name, look: lookOf(keeper.name) || keeper.kind });
     const changed = gateOn && G.change && (ppl.length || papa) ? { who: andList(ppl.map(x => x.name).concat(F.pal ? [F.name] : [], papa ? [tok.papa] : [])), many: G.change.many, look: G.change.look } : null;
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { heroes: allNames, place: placeK, problem: probK, friend: F.name, transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
+             plan: { secWords, learn: segInfo, heroes: allNames, place: placeK, problem: probK, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -3141,7 +3368,7 @@ function tabsHtml() {
 function render() {
     const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
-    document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story');
+    document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build');
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
     fillPics();
@@ -3308,7 +3535,7 @@ function homeHtml() {
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
       <div class="ver">Story Fairy V${APP_VERSION}</div>`;
 }
-function openBuild() { if (limitReached()) return go('limit'); go('build'); }
+function openBuild() { if (limitReached()) return go('limit'); if (screen !== 'build') makeStep = 0; go('build'); }
 // ---------------------------------------------------------------------
 // The Make a story screen
 // ---------------------------------------------------------------------
@@ -3321,6 +3548,9 @@ function choose(g, k) {
     if (g === 'heroes') return chooseHero(k);
     if (g === 'themes') { let t = (choice.themes || []).slice(); if (t.includes(k)) t = t.filter(x => x !== k); else { if (t.length >= 2) { toast('Up to two themes at once'); return; } t.push(k); } choice.themes = t; render(); return; }
     const noneRows = { naughty: 'none', conflict: 'none' }, TR = MODES[S.mode].kit.transport;
+    if (g === 'papa') { choice.papa = !choice.papa; render(); return; }
+    if (g === 'gate') { choice.transport = choice.transport === 'secret' ? null : 'secret'; render(); return; }   // the gatekeeper and the Secret Way go together
+    if (g === 'place' && choice.transport === 'secret' && !keeperFor(k)) { choice.transport = null; toast('No gatekeeper there, so they\'ll travel another way'); }
 
     choice[g] = choice[g] === k && g !== 'length' ? (noneRows[g] || null) : k;
     render();
@@ -3341,7 +3571,39 @@ function whoRowHtml() {
     const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
         : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Tap up to four to share a story: children, friends or characters.` : 'Tap up to four to share a story.')
         : 'Add your children (and their friends) in ⚙️ More, and they can be the heroes.';
-    return `<h2 class="lab">Who?</h2>${sub('Children', kidsT)}${sub('Friends', palsT)}${sub('Our characters', chars)}${sub('Storybook', book)}${note ? rowNote(note) : ''}`;
+    // V0.66: everyone who comes along is chosen here, at the top. Nobody else joins in, apart from the people who live in the place.
+    const fl = friendList(), one = (k, label, inner) => `<button class="tile ${choice.friend === k ? 'on' : ''}" onclick="choose('friend','${k}')"><span class="e">${inner}</span><span>${esc(label)}</span></button>`;
+    const petsT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => one(k, fl[k].label, fl[k].emoji)).join('');
+    const bookF = Object.keys(fl).filter(k => !k.startsWith('pet:') && !k.startsWith('pal:')).map(k => one(k, fl[k].label, fl[k].emoji)).join('');
+    const pn = S.papa && String(S.papa.name || '').trim() ? cap(String(S.papa.name).trim()) : '';
+    const grownT = pn ? `<button class="tile ${choice.papa ? 'on' : ''}" onclick="choose('papa')"><span class="e">🧔</span><span>${esc(pn)}</span></button>` : '';
+    const kp = keeperFor(choice.place), gateOk = !choice.place || kp;
+    const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')"><span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
+    const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
+    const who = whoNames();
+    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, and they can come too.')}
+      ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook friends', bookF)}${petsT || bookF ? rowNote('One pet or storybook friend can come along.') : ''}
+      ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Tap to go by the Secret Way, and meet the gatekeeper.')}
+      <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
+      ${sub3('Or a storybook hero', chars + book)}
+      <div class="whosum">In this story: <b>${esc(who)}</b>${choice.place ? '' : ''}. Nobody else comes along, apart from the people who live there.</div>`;
+}
+/** Who's coming, as the children will hear it: "Frankie, Flora, Papa and Biscuit". */
+function whoNames() {
+    const p = peopleList(), HA = heroesAll(), fl = friendList(), NL = naughtyList();
+    const out = uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean);
+    if (choice.papa && S.papa && String(S.papa.name || '').trim()) out.push(cap(String(S.papa.name).trim()));
+    if (choice.friend && fl[choice.friend]) out.push(fl[choice.friend].name);
+    if (choice.transport === 'secret') out.push(keeperFor(choice.place) || 'the Gatekeeper');
+    if (choice.naughty && choice.naughty !== 'none' && NL[choice.naughty]) out.push(NL[choice.naughty].name || NL[choice.naughty].label);
+    return andList(out);
+}
+/** The gatekeeper of a place (one of your characters, if they guard it), or '' if the place has none. */
+function keeperFor(place) {
+    const kit = MODES[S.mode].kit; if (!place) return '';
+    const G = kit.gates && kit.gates[place]; if (!G) return '';
+    const own = charsAll().find(c => !c.spell && c.gate && c.place === place);
+    return own ? own.name : G.keeper.name;
 }
 function powerRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople(), own = [...new Set(hp.flatMap(x => (x.powers || []).filter(k => kit.powers[k])))];
@@ -3361,6 +3623,12 @@ function worryRowHtml() {
                                          : 'Leave it, and the hero has a little worry, picked at random.';
     return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k ? 'on' : ''} ${mine.has(k) ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine.has(k) ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
 }
+/** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
+let makeStep = 0;
+const MAKE_STEPS = [
+    { t: "Who's in it", e: '👥' }, { t: 'Where', e: '🗺️' }, { t: 'Adventure', e: '🧭' }, { t: 'How long', e: '⏱️' },
+    { t: 'Journey and magic', e: '🪄' }, { t: 'Feelings and ending', e: '🌙' }];
+function makeGo(n) { makeStep = Math.max(0, Math.min(MAKE_STEPS.length - 1, n)); render(); window.scrollTo(0, 0); }
 function buildHtml() {
     const kit = MODES[S.mode].kit;
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
@@ -3368,34 +3636,37 @@ function buildHtml() {
     const conf = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.conflicts);
     const rs = remakeFrom && saved.find(s => s.id === remakeFrom);
     if (remakeFrom && !rs) remakeFrom = null;
-    return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1></div>
-      ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b> at the bottom: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
-      ${whoRowHtml()}
-      <h2 class="lab">Where?</h2>${placeTilesHtml(kit)}
-      ${seasonTop() ? seasonRowHtml() : ''}
-      <h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}
-      <h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}
-      <button class="more" onclick="moreOpen=!moreOpen;render()">${moreOpen ? '▴ Fewer choices' : `▾ More choices${moreCount() ? ` (${moreCount()} chosen)` : ''}`}<span>Friend, getting there, ${seasonTop() ? '' : 'special day, '}magic object, naughty one, powers, theme, ending, way of telling, join-in line and questions</span></button>
-      ${moreOpen ? `<div class="morebox">
-      <h2 class="lab">Friend</h2>${tiles('friend', friendList(), 'g4')}${choice.friend ? '' : rowNote('Leave it, and a friend is picked for you.')}
-      <h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : '') : rowNote('Leave it, and it\'s usually the Secret Way, with its gatekeeper.')}
+    const st = makeStep, last = MAKE_STEPS.length - 1;
+    const done = [true, !!choice.place, !!choice.problem, !!choice.length, !!(choice.transport || choice.object || (!seasonTop() && choice.season) || (choice.powers && choice.powers.length)), !!(choice.conflict && choice.conflict !== 'none' || choice.ending || choice.tell || (choice.themes || []).length)];
+    const page = [
+        () => whoRowHtml(),
+        () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${seasonTop() ? seasonRowHtml() : ''}`,
+        () => `<h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
+        () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}`,
+        () => `<h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Magic object</h2>${tiles('object', kit.objects || {}, 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
-      <h2 class="lab">Naughty one</h2>${tiles('naughty', naughtyList(), 'g3')}
-      <h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote('Always gentle, and always made up properly before the end.') : ''}
-      ${powerRowHtml()}
+      ${powerRowHtml()}`,
+        () => `<h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
       ${worryRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}
       <h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}
       <h2 class="lab">Way of telling</h2>${tiles('tell', kit.tellings || {}, 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
-      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}
-      </div>` : ''}
-      ${rs ? `<button class="go" onclick="remakeAsk()">✨ Make it</button><button class="alt" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : `<button class="go" onclick="tellStory()">Tell me a story</button>
-      <button class="alt" onclick="surprise()">🎲 Surprise me</button>
-      <h2 class="lab" style="margin-top:28px">Or a Classic Tale</h2>`}
-      ${rs ? '' : classicRowsHtml()}
-      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>`;
+      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}`][st];
+    return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button>`}</div>
+      ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
+      <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''} ${done[k] && k !== st ? 'done' : ''}" onclick="makeGo(${k})" aria-label="${m.t}">${done[k] && k !== st ? '✓' : k + 1}</button>`).join('')}</div>
+      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 4 ? ' <span>(you can skip this)</span>' : ''}</p>
+      ${page()}
+      ${st === 0 && !rs ? `<button class="alt" style="margin-top:22px" onclick="go('classics')">📖 Or choose a Classic Tale</button>` : ''}
+      ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>` : ''}
+      ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
+      <div class="mknav"><div class="in">
+        <button class="mb" ${st ? '' : 'disabled'} onclick="makeGo(${st - 1})">◀ Back</button>
+        ${st < last ? `<button class="mb" onclick="makeGo(${st + 1})">Next ▶</button>` : ''}
+        <button class="mb mk" onclick="${rs ? 'remakeAsk()' : 'tellStory()'}">✨ Make it</button>
+      </div></div>`;
 }
 let moreOpen = false;
 /** Where: in groups, near to far, then magical. */
@@ -3417,10 +3688,11 @@ function joinRowHtml() {
         : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;
 }
 function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinOwn', choice.joinOwn); }
-const moreCount = () => ['friend', 'transport', 'object', 'power', 'worry', 'ending', 'tell', 'join', 'asks'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0) + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
+const moreCount = () => ['transport', 'object', 'power', 'worry', 'ending', 'tell', 'join', 'asks'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
 function surprise() {
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
-    choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
+    const fk = Object.keys(friendList()).filter(k => !k.startsWith('pal:'));   // a surprise: who comes is picked too, and shown under the title
+    choice = { heroes: [], themes: [], friend: Math.random() < .65 ? rnd(fk) : null, papa: Math.random() < .4, place: null, transport: Math.random() < .4 ? 'secret' : null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
                problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: choice.asks, join: null, joinOwn: choice.joinOwn, length: choice.length };
     tellStory();
 }
@@ -3466,7 +3738,7 @@ ${aiRules(s)}
 `;
 const aiImprove = s => `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
-- Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending. Don't add new main characters, and don't change where anyone lives.
+- Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
 - If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
 - Papa is always "a bit fat": use those exact words, not softer ones.
 - Only the people (the children, their friends and Papa) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters stay as they are.
@@ -3529,7 +3801,7 @@ async function aiPasteBack(id) {
         const r = parseStory(t, s.title);
         if (t && r.paras.length >= 2) {   // looks like a story: use it straight away
             if (tooChoppy({ paras: r.paras })) r.paras = joinParts(r.paras, Math.max(s.paras.length, Math.ceil(r.paras.join(' ').split(/\s+/).length / 90)));
-            editDraft.title = r.title; editDraft.paras = r.paras;
+            editDraft.title = r.title; editDraft.paras = r.paras; editDraft.changes = r.changes || '';
             await editSave(true);
             if (r.changes) sheet('Improved version saved', `<b>What the AI changed:</b> ${esc(r.changes)}<br><br>To check or change it, tap 📋 and then Edit.`, 'Read it now', () => readFrom(0));
             else toast('Improved version saved');
@@ -3769,7 +4041,7 @@ function impSave() {
     const kept = saved.find(s => s.id === cur.id);
     const lost = textChanged && kept && kept.voice ? kept.voice.parts.filter(k => !(k === -1 ? st.title === kept.title : st.paras[k] === kept.paras[k])).length : 0;
     const go2 = () => noPin(async () => {
-        if (textChanged) { editDraft = { mode: 'edit', title: st.title, paras: st.paras }; await editSave(true); }
+        if (textChanged) { editDraft = { mode: 'edit', title: st.title, paras: st.paras, fromAI: true, changes: imp.changes || '' }; await editSave(true); }
         else { cur = Object.assign({}, keepCur(), { fromSaved: true }); }
         const s = saved.find(x => x.id === cur.id);
         if (imp && imp.pic) await addPicture(s.id, imp.pic);
@@ -3856,6 +4128,7 @@ async function editSave(quiet) {
     const d = editDraft, title = String(d.title || '').trim() || cur.title, paras = d.paras.map(p => String(p).replace(/\s+/g, ' ').trim()).filter(Boolean);
     if (!paras.length) { toast('A story needs at least one part'); return; }
     const old = cur, kept = saved.find(s => s.id === old.id);
+    if (d.fromAI && !old.edited) learnFrom(old, title, paras, d.changes || '');   // V0.68: see what the AI changed, the first time a story is improved
     let s;
     if (kept) {   // keep everything about the saved story, and the voice for parts that haven't changed
         s = Object.assign({}, kept, { title, paras, edited: true, changed: Date.now() });
@@ -3904,9 +4177,11 @@ function storyHtml() {
         <div class="sacts"><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button>
           ${isSaved ? `<button class="savebtn" onclick="sendStory('${cur.id}')">📤 Send</button>` : `<button class="savebtn" onclick="toggleSave()">🤍 Save</button>`}
           <button class="dots" onclick="storyTools()" aria-label="More: copy, picture request and other things">⋯</button></div></div>
-      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Edited · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
+      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Improved · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
         ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
-        <div class="schips">${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? `<button class="rec" onclick="startRecord()">🎙️ Record again</button>` : `<button class="rec" onclick="startRecord()">🎙️ ${cur.voice ? 'Finish recording' : 'Record your voice'}</button>`}<button class="imp" onclick="openImprove()">✨ Improve</button></div>
+        ${whoLine(cur)}
+        ${needsImprove(cur) ? `<button class="nudge" onclick="openImprove()"><span class="e">✨</span><span><b>Not improved yet</b><span>Stories are much better after an AI has improved them. Tap to improve this one.</span></span></button>` : ''}
+        <div class="schips">${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? `<button class="rec" onclick="startRecord()">🎙️ Record again</button>` : `<button class="rec" onclick="startRecord()">🎙️ ${cur.voice ? 'Finish recording' : 'Record your voice'}</button>`}<button class="imp" onclick="openImprove()">✨ Improve${cur.edited ? ' again' : ''}</button></div>
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
             return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
@@ -3915,6 +4190,193 @@ function storyHtml() {
       <div class="bar" id="bar">${playing() ? playerBar() : idleBar()}</div>`;
 }
 /** The player strip at the bottom of a story: what you'll hear, and one big round play button. */
+// ---------------------------------------------------------------------
+// V0.68: Story Fairy learns from improvements.
+// Each time an AI improves a story for the first time, the app checks which of its own lines the AI kept and which it cut.
+// A line the AI keeps cutting (3 times or more, and at least twice as often as it keeps it) is left out of new stories,
+// whenever there's another version to use instead. Other phones can share what they learned, by a message.
+let learn = LS.get('learn', { me: {}, others: {}, sample: {}, n: 0 });
+if (!learn.phone) { learn.phone = Math.random().toString(36).slice(2, 8); LS.set('learn', learn); }
+let improvLog = LS.get('improvLog', []);
+const LEARN_STOP = ['that', 'this', 'with', 'they', 'them', 'their', 'there', 'then', 'were', 'what', 'when', 'have', 'into', 'said', 'just', 'very', 'from', 'your', 'will', 'would', 'could', 'some', 'like', 'back', 'over', 'down', 'came', 'went', 'again', 'little', 'about', 'which', 'where', 'while', 'everyone', 'other'];
+const words4 = t => String(t).toLowerCase().replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(w => w.length >= 4 && !LEARN_STOP.includes(w));
+function learnTotals() {
+    const tot = {}; const addIn = c => Object.keys(c || {}).forEach(k => { const v = c[k]; tot[k] = tot[k] || [0, 0]; tot[k][0] += v[0] || 0; tot[k][1] += v[1] || 0; });
+    addIn(learn.me); Object.values(learn.others || {}).forEach(o => addIn(o.c)); return tot;
+}
+function learnedAvoid() { const tot = learnTotals(); return new Set(Object.keys(tot).filter(k => tot[k][0] >= 3 && tot[k][0] >= 2 * tot[k][1])); }
+function learnFrom(old, title, paras, changes) {
+    if (!old || !old.plan || !Array.isArray(old.plan.learn) || !old.plan.learn.length) return;
+    const names = new Set(words4((old.plan.heroes || []).concat(old.plan.friend || [], old.plan.papa || []).join(' ')));
+    const now = new Set(words4(title + ' ' + paras.join(' '))), cut = [];
+    old.plan.learn.forEach(({ k, t }) => {
+        const w = [...new Set(words4(t))].filter(x => !names.has(x)); if (w.length < 4) return;   // too short to tell
+        const kept = w.filter(x => now.has(x)).length / w.length;
+        const c = learn.me[k] = learn.me[k] || [0, 0];
+        if (kept < 0.4) { c[0]++; cut.push(t); if (!learn.sample[k]) learn.sample[k] = t.slice(0, 200); } else if (kept >= 0.6) c[1]++;
+    });
+    learn.n = (learn.n || 0) + 1; LS.set('learn', learn);
+    improvLog.push({ at: Date.now(), title: old.title, orig: old.paras, imp: paras, newTitle: title, changes, cut: cut.length });
+    improvLog = improvLog.slice(-30); LS.set('improvLog', improvLog);
+}
+function learnHtml() {
+    const avoid = learnedAvoid(), others = Object.values(learn.others || {}), fresh = improvLog.filter(e => !e.sent).length;
+    return `<div class="card" id="learn-card"><h3>🧠 Learning from improvements</h3>
+      <p>Each time an AI improves a story, Story Fairy notices which of its own lines the AI cut. Lines it keeps cutting are left out of new stories.</p>
+      <p><b>${learn.n || 0}</b> improved stor${learn.n === 1 ? 'y' : 'ies'} on this phone${others.length ? `, and what ${others.length === 1 ? '1 other phone' : others.length + ' other phones'} learned (${others.map(o => esc(o.name)).join(', ')})` : ''}. ${avoid.size ? `<b>${avoid.size}</b> line${avoid.size > 1 ? 's are' : ' is'} now left out.` : 'Nothing is left out yet.'}</p>
+      <button class="btn" onclick="learnShare()">📤 Share what this phone learned</button>
+      <button class="btn" onclick="learnAddAsk()">📥 Add what another phone learned</button>
+      <button class="btn" onclick="learnForClaude()">📋 Copy improvements for Claude${fresh ? ` (${fresh} new)` : ''}</button>
+      <h3 style="margin-top:16px">🧪 Test batch for an AI</h3>
+      <p>Story Fairy makes ${BATCH_N} test stories with a spread of different choices, for an AI like Claude to check. Paste them into Claude, then paste Claude's reply back here, and Story Fairy learns from it. Then send the same reply to Claude in the Story Fairy chat, for the bigger fixes.${learn.batches ? ` <b>${learn.batches}</b> batch${learn.batches > 1 ? 'es' : ''} checked so far.` : ''}</p>
+      <button class="btn" onclick="testBatch()">📋 Make a test batch, and copy it</button>
+      <button class="btn" onclick="testReplyAsk()">📥 Paste the AI's reply</button>
+      <button class="alt" style="margin-top:6px" onclick="learnReset()">Start learning again</button></div>`;
+}
+// --- V0.68: test batches. The app makes a spread of stories; an AI marks what it would cut or rewrite; the app learns from the cuts.
+const BATCH_N = 20;
+function testBatch() {
+    const kit = MODES[S.mode].kit, b = (learn.batches || 0) + (learn.made || 0);
+    const kids = S.children.filter(c => c.name.trim()).map(c => 'kid:' + c.id);
+    const fl = Object.keys(friendList()).filter(k => !k.startsWith('pal:'));
+    const places = Object.keys(kit.places), probs = Object.keys(kit.problems), nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
+    const lengths = ['short', 'medium', 'tiny', 'short', 'medium', 'long'];
+    const at = (list, i) => list.length ? list[(i * 7 + b * 13) % list.length] : null;   // a different spread each batch
+    const stories = [], keep = choice;
+    for (let i = 0; i < BATCH_N; i++) {
+        // one child on their own, all of them, or two: in turn
+        const heroes = !kids.length ? [] : i % 3 === 0 ? [kids[(i / 3) % kids.length]] : i % 3 === 1 ? kids.slice() : kids.slice(0, 2);
+        const o = { heroes, themes: [], place: at(places, i), problem: at(probs, i + 3), length: lengths[(i + b) % lengths.length],
+            friend: i % 3 === 1 ? null : at(fl, i + 1), papa: i % 2 === 0, transport: i % 3 === 0 ? 'secret' : null,
+            naughty: i % 3 === 2 ? at(nk, i) : 'none', conflict: i % 4 === 1 ? at(ck, i) : 'none' };
+        try { choice = Object.assign({}, o); const s = buildStory(o); stories.push({ n: i + 1, title: s.title, paras: s.paras, learn: (s.plan && s.plan.learn) || [], who: andList(whoList(s)) }); } catch (e) { console.log('batch story', e); }
+    }
+    choice = keep;
+    LS.set('testBatch', { at: Date.now(), version: APP_VERSION, stories });
+    learn.made = (learn.made || 0) + 1; LS.set('learn', learn);
+    const text = `I'm testing a children's bedtime story app called Story Fairy. It makes stories from hand-written pieces, so the same sentences come up again and again. Please check these ${stories.length} stories, so the app's pieces can be improved.
+
+For each story, list every sentence you would CUT (pointless, repetitive, confusing, doesn't fit, or leads nowhere) or REWRITE (clumsy, unclear, or hard to read aloud). Use exactly this format, one per line, quoting the original sentence word for word:
+CUT [3.4] "the exact original sentence" | the reason
+REWRITE [3.5] "the exact original sentence" -> "your better version" | the reason
+[3.4] means story 3, paragraph 4. Leave out sentences that are fine. Don't rewrite whole stories.
+
+After all the stories, add:
+PATTERNS: the problems you saw again and again, across the stories.
+SUGGESTED FIXES: the 10 changes to the app's sentences or story-making that would help most, most important first.
+
+Things that are deliberate, and should stay:
+- The stories are for children aged 3 to 6, read aloud at bedtime by a phone's speech engine or a grown-up. No sentence may end with the word "to", and "Shhh" is never used.
+- Family traditions: the Secret Way and its gatekeeper's chant, the big door that everyone pushes, Papa tripping over and being a hero, Papa being "a bit fat" (those exact words), animals learning to talk, and people changing into fairies, Martians and so on, then back again on the way home.
+- Paragraphs starting with 🤔 are questions for the listener: the reading pauses for an answer.
+- A calm, sleepy goodnight ending. British spelling.
+- Please don't suggest making the stories longer.
+
+` + stories.map(s => `=== STORY ${s.n}: ${s.title} ===\n(In it: ${s.who || 'the children'})\n` + s.paras.map((p, j) => `[${s.n}.${j + 1}] ${p}`).join('\n\n')).join('\n\n') + '\n';
+    copyText(text, `${stories.length} test stories copied: paste them into Claude`);
+    render();
+}
+function testReplyAsk() {
+    const tb = LS.get('testBatch', null); if (!tb) { toast('Make a test batch first'); return; }
+    document.getElementById('sheet-in').innerHTML = `<h3>📥 Paste the AI's reply</h3>
+      <p>Copy the AI's whole reply to the test batch, and paste it here. Story Fairy learns which of its sentences the AI would cut.</p>
+      <textarea id="tb-in" rows="6" style="width:100%" placeholder="Paste the reply here"></textarea>
+      <button class="go" style="margin-top:8px" onclick="testReply(document.getElementById('tb-in').value)">Learn from it</button>
+      <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function testReply(text) {
+    const tb = LS.get('testBatch', null); if (!tb || tb.done) { toast(tb ? 'That batch has been learned from already: make a new one' : 'Make a test batch first'); return; }
+    // CUT [3.4] "the sentence" | reason   (the sentence may have speech marks of its own, so take everything up to the | )
+    const cuts = [...String(text || '').matchAll(/^[\s*\-•]*\**CUT\**\s*\[(\d+)\.(\d+)\]\s*(.+)$/gim)].map(m => ({ n: +m[1], q: m[3].split(/\s+\|\s+|\s+[—–]\s+/)[0].trim().replace(/^["“'‘]|["”'’]$/g, '') })).filter(c => c.q.length >= 8);
+    const rewrites = (String(text || '').match(/REWRITE\**\s*\[\d+\.\d+\]/gi) || []).length;
+    if (!cuts.length && !rewrites) { toast("That doesn't look like the AI's reply to a test batch"); return; }
+    let matched = 0;
+    tb.stories.forEach(s => {
+        const mine = cuts.filter(c => c.n === s.n);
+        s.learn.forEach(({ k, t }) => {
+            const w = [...new Set(words4(t))]; if (w.length < 4) return;
+            const isCut = mine.some(c => { const q = new Set(words4(c.q)); return t.includes(c.q.slice(0, 30)) || (q.size >= 3 && w.filter(x => q.has(x)).length / Math.min(w.length, q.size) >= 0.7); });
+            const c = learn.me[k] = learn.me[k] || [0, 0];
+            if (isCut) { c[0]++; matched++; if (!learn.sample[k]) learn.sample[k] = t.slice(0, 200); } else c[1]++;
+        });
+    });
+    tb.done = true; LS.set('testBatch', tb);
+    learn.batches = (learn.batches || 0) + 1; LS.set('learn', learn);
+    sheetClose(); render();
+    sheet('Learned from the reply', `The AI would cut ${cuts.length} sentence${cuts.length === 1 ? '' : 's'} and rewrite ${rewrites}. ${matched} of the cuts matched Story Fairy's own lines, and were counted.<br><br>Now paste the same reply to Claude in the Story Fairy chat, for the rewrites and the bigger fixes. Then make another batch whenever you like.`, 'OK', () => {});
+}
+const b64e = s => btoa(unescape(encodeURIComponent(s))), b64d = s => decodeURIComponent(escape(atob(s)));
+async function learnShare() {
+    if (!(learn.n > 0)) { toast('Nothing learned yet: improve a story first'); return; }
+    const who = (S.reader || '').trim() || 'a phone';
+    const pack = { p: learn.phone, nm: who, n: learn.n, at: Date.now(), c: learn.me };
+    const text = `✨ What Story Fairy learned on ${who}'s phone, from ${learn.n} improved stor${learn.n === 1 ? 'y' : 'ies'}.\nTo add it: copy this whole message, then in Story Fairy tap More, then "Add what another phone learned".\nSFL1:${b64e(JSON.stringify(pack))}`;
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    copyText(text, 'Copied: paste it into WhatsApp');
+}
+function learnAddAsk() {
+    document.getElementById('sheet-in').innerHTML = `<h3>📥 Add what another phone learned</h3>
+      <p>In WhatsApp, press and hold the message from Story Fairy, tap Copy, then paste it here.</p>
+      <textarea id="learn-in" rows="5" style="width:100%" placeholder="Paste the message here"></textarea>
+      <button class="go" style="margin-top:8px" onclick="learnAdd(document.getElementById('learn-in').value)">Add it</button>
+      <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
+    document.getElementById('sheet').classList.add('show');
+}
+function learnAdd(text) {
+    const m = String(text || '').match(/SFL1:([A-Za-z0-9+/=]+)/); let pack = null;
+    try { pack = m && JSON.parse(b64d(m[1])); } catch (e) { pack = null; }
+    if (!pack || !pack.p || typeof pack.c !== 'object') { toast("That isn't a Story Fairy learning message"); return; }
+    if (pack.p === learn.phone) { toast("That's what this phone learned already"); return; }
+    learn.others[pack.p] = { name: String(pack.nm || 'another phone').slice(0, 40), n: pack.n || 0, at: pack.at || Date.now(), c: pack.c };   // a newer message from the same phone replaces the older one
+    LS.set('learn', learn); sheetClose(); render(); toast(`Added what ${learn.others[pack.p].name}'s phone learned`);
+}
+function learnForClaude() {
+    let list = improvLog.filter(e => !e.sent); const again = !list.length; if (again) list = improvLog.slice(-3);
+    if (!list.length) { toast('No improved stories yet'); return; }
+    const tot = learnTotals(), top = Object.keys(tot).filter(k => tot[k][0] >= 2).sort((a, b) => tot[b][0] - tot[a][0]).slice(0, 20);
+    let out = `Story Fairy improvements for Claude (version ${APP_VERSION}, ${(S.reader || '').trim() || 'this phone'}).\n`;
+    if (top.length) out += `\nLINES THE AI KEEPS CUTTING (cut / kept):\n` + top.map(k => `- ${tot[k][0]}/${tot[k][1]} [${k}] ${learn.sample[k] || ''}`).join('\n') + '\n';
+    const used = [];
+    for (const e of list) {
+        const one = `\n=== ${e.title} ===\nORIGINAL:\n${e.orig.join('\n\n')}\n\nIMPROVED (${e.newTitle}):\n${e.imp.join('\n\n')}\n${e.changes ? '\nAI CHANGES: ' + e.changes + '\n' : ''}`;
+        if (used.length && out.length + one.length > 55000) break;   // a WhatsApp message can't be much longer than this
+        out += one; used.push(e);
+    }
+    used.forEach(e => { e.sent = true; }); LS.set('improvLog', improvLog); render();
+    const left = improvLog.filter(e => !e.sent).length;
+    copyText(out, `Copied ${used.length} stor${used.length === 1 ? 'y' : 'ies'}${left ? `. ${left} more: paste these first, then tap again` : ''}`);
+}
+function learnReset() { sheet('Start learning again?', 'Story Fairy forgets what it learned, on this phone and from other phones, and uses all its lines again.', 'Start again', () => { learn = { me: {}, others: {}, sample: {}, n: 0, phone: learn.phone }; improvLog = []; LS.set('learn', learn); LS.set('improvLog', improvLog); render(); toast('Learning started again'); }, true); }
+
+/** V0.66: who's in the story, so the children can see they got who they asked for. */
+function whoList(s) {
+    const P = s && s.plan; if (!P || !P.heroes || s.kind === 'classic') return [];
+    const NA = naughtyAll(), nn = P.naughty && NA[P.naughty] ? (NA[P.naughty].spell ? NA[P.naughty].spell.name : NA[P.naughty].name) : '';
+    return [...new Set(P.heroes.concat(P.papa || [], P.friend || [], P.keeper || [], nn || []).filter(Boolean))];
+}
+/** Is this person still in the words? (After an AI has improved a story, someone may have been left out.) "The Cheeky Magpie" counts if "magpie" is there. */
+function stillIn(s, name) {
+    const t = (s.title + ' ' + s.paras.join(' ')).toLowerCase(), n = String(name).toLowerCase().replace(/^the /, '');
+    return t.includes(n) || t.includes(n.split(' ').pop());
+}
+function whoLine(s) {
+    const who = whoList(s); if (!who.length) return '';
+    const inIt = s.edited ? who.filter(n => stillIn(s, n)) : who, out = who.filter(n => !inIt.includes(n));
+    return `<div class="wholine">👥 ${esc(andList(inIt))}${out.length ? `<br><span class="leftout">The AI left out ${esc(andList(out))}. If the children want them, improve it again.</span>` : ''}</div>`;
+}
+/** A story Story Fairy made that hasn't been through an AI yet (classic tales and stories people send are already finished). */
+const needsImprove = s => !!s && s.kind !== 'classic' && !s.edited && !s.from && !s.reviewing && !!s.plan;
+/** Before recording or sending: a strong nudge to improve it first. */
+function improveFirst(s, go) {
+    if (!needsImprove(s)) return go();
+    document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve it first?</h3>
+      <p>Stories made by Story Fairy can still have little mistakes. After an AI has improved them, they're much better, and ${s.voice ? 'you\'ll' : 'you won\'t'} need to record ${s.voice ? 'again' : 'it twice'}.</p>
+      <button class="go" onclick="sheetClose();openImprove()">✨ Improve it first (recommended)</button>
+      <div class="acts"><button onclick="sheetClose();improveGo()">Carry on anyway</button></div>`;
+    window.improveGo = go;
+    document.getElementById('sheet').classList.add('show');
+}
 function idleBar() {
     const m = storyMins(cur.paras);
     return `<div class="in mini"><div class="mt"><b>${cur.voice ? 'Read by ' + esc(cur.voice.by) : 'Read to me'}</b><span>About ${m} minute${m > 1 ? 's' : ''}</span></div>
@@ -4083,7 +4545,8 @@ function startRemake(id) {
     c.naughty = c.naughty && c.naughty !== 'none' ? c.naughty : (p.naughty || 'none'); c.conflict = c.conflict && c.conflict !== 'none' ? c.conflict : (p.conflict || 'none');
     c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.object = c.object || p.object || null; c.tell = c.tell || p.tell || null; c.asks = c.asks != null ? c.asks : !!p.asks; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
     choice = c; if (!choice.friend) { const fl = friendList(); choice.friend = Object.keys(fl).find(k => fl[k].name === p.friend) || null; }
-    remakeFrom = id; moreOpen = true; go('build');
+    if (choice.papa == null) choice.papa = !!p.papa;
+    remakeFrom = id; makeStep = 0; go('build');
 }
 function remakeCancel() { const id = remakeFrom; remakeFrom = null; libFolder = (saved.find(s => s.id === id) || {}).folder || null; libOpen = id; go('saved'); }
 function remakeAsk() {   // always ask: keep the old one, or replace it
@@ -4183,9 +4646,7 @@ function savedHtml() {
       <div id="lib-res">${searchResultsHtml()}</div>` : ''}
       <div class="folders">${tile('recent', '🕘', 'Recently heard', inFolder('recent').length)}${tile('fav', '❤️', 'Favourites', inFolder('fav').length)}${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
         <button class="folder add" onclick="folderNew()"><span class="e">➕</span><span><b>New folder</b></span></button></div>
-      <div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1;margin:0" onclick="exportAsk()">📤 Export</button><button class="btn" style="flex:1;margin:0" onclick="importAsk()">📥 Import</button></div>
       ${saved.some(s => s.voice) && (backupAge() === null || backupAge() > 14) ? `<button class="btn wide" style="margin-top:18px" onclick="backupNow()">💾 ${backupAge() === null ? 'Your recordings have never been backed up: back up now' : 'Not backed up for ' + backupAge() + ' days: back up now'}</button>` : ''}
-      <button class="alt" style="margin-top:22px" onclick="openSent()">📩 Open a story someone sent</button>
       <div class="ver">Story Fairy V${APP_VERSION}</div>`;
 }
 // ---------------------------------------------------------------------
@@ -4232,7 +4693,7 @@ async function exportStories(ids) {
     libSel = null; render(); toast(`Exported ${list.length} stor${list.length === 1 ? 'y' : 'ies'}`);
 }
 function importAsk() {
-    requirePin(() => { go('saved');
+    requirePin(() => {
         const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json,.storytime';
         i.onchange = () => { const f = i.files && i.files[0]; if (f) importFile(f); }; i.click(); }, 'Type your PIN to import stories');
 }
@@ -4454,6 +4915,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && rea
 let rec = null;   // { story, i, on, have:{}, stream, ctx, node, chunks }
 function startRecord() {
     if (!cur) return;
+    if (needsImprove(cur) && !window.__skipImp) { window.__skipImp = false; return improveFirst(cur, () => { window.__skipImp = true; startRecord(); }); }
+    window.__skipImp = false;
     noPin(() => { screen = 'story'; startRecordNow(); }, 'Type your PIN to record your voice.');
 }
 function startRecordNow() {
@@ -4484,8 +4947,10 @@ function recordHtml() {
         <button class="btn" ${rec.have[i] && !rec.on ? '' : 'disabled'} onclick="recListen()">▶ Listen</button>
         <button class="btn" ${i >= n - 1 || rec.on ? 'disabled' : ''} onclick="recGoto(${i + 1})">Next →</button>
       </div>
-      <button class="go" ${done && !rec.on ? '' : 'disabled style="opacity:.5"'} onclick="recFinish()">✓ Finished: keep this story</button>
-      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:12px">Tap Record, read the words, then tap Stop. It moves on by itself. Any part you skip is read by the phone's voice.</p>`;
+      <p class="recdone">${done >= n + 1 ? '🎉 Every part is recorded' : `${done} of ${n + 1} parts recorded`}</p>
+      ${done >= n + 1 && !rec.on ? `<button class="go" onclick="recFinish()">✓ Finished: keep this story</button>`
+        : `<button class="alt" ${done && !rec.on ? '' : 'disabled style="opacity:.5"'} onclick="recFinish()">Stop for now, and finish later</button>`}
+      <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:12px">Tap Record, read the words, then tap Stop. It moves on by itself. Any part you haven't recorded yet is read by the phone's voice.</p>`;
 }
 async function recStart() {
     if (rec.i === -1 && !rec.by.trim()) { toast('Please add your name first'); return; }
@@ -4546,7 +5011,7 @@ function recFinish() {
     rec.kept = true; recClose(); const story = s; rec = null;
     cur = Object.assign({}, story, { fromSaved: true });
     const kids = (story.forKids || []).map(childById).filter(Boolean), names = andList(kids.map(k => k.name));
-    const ask = () => sheet('Send it to another phone?', `If ${kids.length ? esc(names) + (kids.length > 1 ? ' listen' : ' listens') : 'the children listen'} on someone else's phone, send it to them by WhatsApp or email: as a story for Story Fairy, or just the audio, which plays on any phone.`, '📤 Send it', () => sendStory(story.id));
+    const ask = () => sheet('Send it to another phone?', `If ${kids.length ? esc(names) + (kids.length > 1 ? ' listen' : ' listens') : 'the children listen'} on someone else's phone, send them the recording by WhatsApp. It plays straight from the message, on any phone.`, '📤 Send it', () => sendStory(story.id));
     kids.forEach(k => { tonight[k.id] = story.id; }); LS.set('tonight', tonight);
     screen = 'story'; render();
     toast(kids.length ? `Ready for ${names} tonight 🌙` : 'Kept in My Stories ❤️');
@@ -4560,14 +5025,14 @@ function recFinish() {
 const blobToB64 = b => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.readAsDataURL(b); });
 const b64ToBlob = (b64, type) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type }); };
 /** Sending: a choice between the full story (for Story Fairy) and one audio file that plays on any phone. */
-function sendStory(id) {
+function sendStory(id, sure) {
     const s = saved.find(x => x.id === id); if (!s) return;
+    if (!sure && needsImprove(s)) return improveFirst(s, () => sendStory(id, true));
     const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have;
-    document.getElementById('sheet-in').innerHTML = `<h3>How would you like to send it?</h3>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryApp('${id}')"><span class="e">📖</span><span><b>For the Story Fairy app</b><span>The words and ${s.voice ? 'your voice' : 'the story'}, ready to open in Story Fairy on their phone.</span></span></button>
-      <button class="row" style="margin:8px 0;${missing ? 'opacity:.6' : ''}" onclick="${missing ? `audioNotReady('${id}')` : `sheetClose();sendStoryAudio('${id}')`}"><span class="e">🎧</span><span><b>Just the audio</b><span>One sound file that plays on any phone, even without Story Fairy.${missing
+    document.getElementById('sheet-in').innerHTML = `<h3>Send this story</h3>
+      <button class="row" style="margin:8px 0;${missing ? 'opacity:.6' : ''}" onclick="${missing ? `audioNotReady('${id}')` : `sheetClose();sendStoryAudio('${id}')`}"><span class="e">🎧</span><span><b>Send the recording</b><span>Your voice reading the story, as one sound file. It goes straight into WhatsApp or a message, and plays on any phone.${missing
         ? ` <b style="color:var(--rose)">Every part needs your voice first: ${missing === total ? 'nothing is recorded yet' : missing === 1 ? '1 part still to record' : missing + ' parts still to record'}.</b>` : ''}</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryText('${id}')"><span class="e">📝</span><span><b>Just the words</b><span>The story as plain text, for a message or an email. Anyone can read it, with no app needed.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();sendStoryText('${id}')"><span class="e">📋</span><span><b>Copy the words</b><span>The story is copied, ready to paste into a message or an email.</span></span></button>
       ${missing ? `<button class="btn" style="width:100%;margin:2px 0 4px" onclick="sheetClose();recordRest('${id}')">🎙️ Record the ${missing === total ? 'story' : 'missing parts'}</button>` : ''}
       <div class="acts" style="margin-top:10px"><button onclick="sheetClose()">Cancel</button></div>`;
     document.getElementById('sheet').classList.add('show');
@@ -4575,16 +5040,14 @@ function sendStory(id) {
 /** Send just the words, through the phone's share menu (or copy them, where there's no share menu). */
 async function sendStoryText(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
-    const text = storyText(s) + '\n\nThe End';
-    try { if (navigator.share) { await navigator.share({ title: s.title, text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-    copyText(text, 'Story copied: paste it into a message or email');
+    copyText(storyText(s) + '\n\nThe End', 'Story copied: paste it into a message or email');   // V0.66: just copied, no files
 }
 /** "Just the audio" isn't ready: say why plainly, and offer to record what's missing. */
 function audioNotReady(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
     const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have, none = !have;
     document.getElementById('sheet-in').innerHTML = `<h3>🎧 First, record ${none ? 'the story' : 'the missing parts'}</h3>
-      <p>"Just the audio" sends one sound file of <b>your voice</b> reading the story. The phone's own reading voice can't be saved as a sound file, so every part needs recording first.</p>
+      <p>"Send the recording" sends one sound file of <b>your voice</b> reading the story. The phone's own reading voice can't be saved as a sound file, so every part needs recording first.</p>
       <p>${none ? `Nothing is recorded yet: the story has ${total} parts, including the title.` : `${have} of ${total} parts are recorded. ${missing === 1 ? '1 part still needs' : missing + ' parts still need'} your voice${s.edited ? ' (probably because the story was improved after recording)' : ''}.`}</p>
       <button class="go" style="margin-top:6px" onclick="sheetClose();recordRest('${id}')">🎙️ Record ${none ? 'the story' : missing === 1 ? 'the missing part' : 'the missing parts'} now</button>
       <div class="acts"><button onclick="sendStory('${id}')">Back</button><button onclick="sheetClose()">Not now</button></div>`;
@@ -4638,7 +5101,7 @@ async function sendStoryApp(id) {
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
     const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
-    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in Story Fairy: Stories, then "Open a story someone sent".`);
+    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in Story Fairy: More, then Import.`);
 }
 function openSent() { requirePin(() => { pinOk = true; editKid = null; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('sent-card'); if (c) c.scrollIntoView({ block: 'start' }); const f = document.getElementById('openfile'); if (f) f.click(); }, 50); }, 'Type your PIN to open a story someone sent.'); }
 async function importStory(input) {
@@ -4901,14 +5364,15 @@ const TOURS_LIST = [
     { say: 'That is the end of this tour. There are more tours in More, under Help: making a story, reading and your voice, improving a story, and keeping your stories safe.' }] },
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
-    { setup: goTab('build', () => { remakeFrom = null; moreOpen = false; render(); }), target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'This is what you see when you tap Make. First, who is the story about? The children who are listening are already chosen. Tap others to add them, up to four. They can be children, friends or characters.' },
-    { target: () => labGrid('Where?'), say: 'Then, where does the story happen? The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is different every time. In December, a row for Christmas and other special days appears just below.' },
-    { target: () => labGrid('The adventure'), say: 'Then, the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
-    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === 'How long?'); return h && h.nextElementSibling; }, say: 'And how long the story should be.' },
-    { target: () => $q('button.more'), say: 'More choices has the rest: the friend, how they get there, a special day like Christmas or a birthday, a magic object, a naughty one, special powers, a theme, and the ending. Then the way of telling: funny, cosy, a bit spooky, or in rhyme. A join-in line, for everyone to say together. And questions for the listener. Anything you leave alone is picked for you.' },
-    { target: () => $q('button.go'), say: 'When you are ready, tap Tell me a story. The new story opens in the Story tab.' },
-    { target: () => $q('button.alt'), say: 'Or tap Surprise me, and everything is picked for you.' },
-    { target: () => { const h = [...document.querySelectorAll('h2.lab')].find(x => /Classic Tale/.test(x.textContent)); return h; }, say: 'Further down are the Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
+    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'Making a story is a few short pages. These numbers show which page you are on. A tick means you have chosen something there. Tap a number to jump straight to that page.' },
+    { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you tap come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
+    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Back goes back. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
+    { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
+    { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
+    { setup: () => makeGo(3), target: () => labGrid('How long?'), say: 'Then how long the story should be.' },
+    { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'The last two pages are extras, and you can skip them: how they get there, a special day, a magic object and special powers. Then a falling out, a worry, a theme, the ending, and the way of telling.' },
+    { setup: () => makeGo(0), target: () => $q('.top button.small'), say: 'Or tap Surprise, and everything is picked for you.' },
+    { target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And on the first page, you can choose a Classic Tale instead: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
     { setup: goTab('saved'), target: () => tabBtn(0), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
@@ -4917,7 +5381,7 @@ const TOURS_LIST = [
     { target: () => $q('#bar'), say: 'While it is reading, the strip changes into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
     { target: () => $q('.schips .rec'), say: 'To read the story yourself, tap Record your voice, just under the title. You read one part at a time, and then the children hear you, instead of the phone.' },
     { target: () => $q('.sacts .dots'), say: 'The three dots at the top have everything else: copying the story, the picture request, and more.' },
-    { target: () => $q('.sacts .savebtn'), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can share it with another phone: as a Story Fairy story, just the sound, or just the words.' },
+    { target: () => $q('.sacts .savebtn'), say: 'Save keeps the story in a folder. Once it is saved, this button becomes Send, so you can send your recording straight into WhatsApp, or copy the words.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.schips .imp'), say: 'Tap Improve, just under the title, to make a story better with an AI, and to add pictures.' },
@@ -4933,10 +5397,10 @@ const TOURS_LIST = [
     { target: () => $q('#lib-q'), say: 'To find a story, type in the search box: a name, a place, an adventure, or any word from the story or your notes. Christmas, Japan or Spike, for example.' },
     { target: () => [...document.querySelectorAll('.folder')][1], say: 'Favourites collects every story you have given a heart.' },
     { target: () => $q('.folder.add'), say: 'Make as many folders as you like, with New folder.' },
-    { target: () => $q('button[onclick="exportAsk()"]') && $q('button[onclick="exportAsk()"]').parentElement, say: 'Export saves some stories into a file, to keep, or to move onto another phone. Import adds stories from a file.' },
     { setup: () => { libFolder = 'f_main'; libSel = null; libOpen = null; render(); }, target: () => $q('.sortbar'), say: 'Inside a folder, you can sort the stories, or tap Select, and then export, move or delete several at once.' },
     { target: () => $q('.srow .sact'), say: 'Tap the heart to make a story a favourite, and tap the stars to give it a score. The round button opens the story up, and shows how it was made, its pictures, and your notes. You can change the choices there too.' },
     { setup: goTab('grown'), target: () => $q('#backup-card'), say: 'And in More, Backup keeps everything safe, including your recordings. Make a backup now and then, and keep the file somewhere safe, like Google Drive.' },
+    { target: () => $q('#sent-card'), say: 'Further down More, Export and Import move stories onto another phone, with their recordings and pictures.' },
     { say: 'That is the end of this tour.' }] }];
 let tour = null;
 function tourStart(id) {
@@ -5013,10 +5477,11 @@ ${storybookCardHtml()}
         <button class="btn" style="margin-top:12px" onclick="tryVoice()">🔊 Try the voice</button></div>
       <div class="card"><h3>Age group</h3><p>Each age group has its own stories and its own rules. Only Little Ones is ready so far.</p>
         ${seg(Object.keys(MODES).map(k => [k, MODES[k].emoji + ' ' + MODES[k].label + (MODES[k].on ? '' : ' · soon'), !MODES[k].on]), S.mode, 'setMode')}</div>
-      <h2 class="lab moresec">Stories from other people</h2>
-      <div class="card" id="sent-card"><h3>📩 Stories sent to you</h3><p>When someone sends a story with their voice, save the file, then tap below and choose it. Only open stories from people you know. You'll listen to it before the children can.</p>
+      ${learnHtml()}
+      <h2 class="lab moresec">Moving stories</h2>
+      <div class="card" id="sent-card"><h3>📦 Export and Import</h3><p>Export puts stories, with their recordings and pictures, into one file, to move onto another phone. Import adds stories from a file like that, or from a story file someone sent you. Only open files from people you know.</p>
         ${pendingStories().map(s => `<div class="mini"><span>⏳</span><span class="t"><b>${esc(s.title)}</b><br><span style="color:var(--soft)">${s.voice ? 'Read by ' + esc(s.voice.by) + ' · ' : ''}waiting for you to listen</span></span><button class="btn" onclick="requirePin(()=>reviewStory('${s.id}'),'Type your PIN to listen to a story someone sent')">Listen</button></div>`).join('')}
-        <button class="btn" style="margin-top:8px" onclick="openSent()">Open a story file</button>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="exportAsk()">📤 Export</button><button class="btn" style="flex:1;margin:0" onclick="importAsk()">📥 Import</button></div>
         <input type="file" id="openfile" accept=".json,application/json,.storytime" style="display:none" onchange="importStory(this)"></div>
       <h2 class="lab moresec">Other things</h2>
       ${hidden.segs.length || hidden.classics.length ? `<div class="card"><h3>👎 Story pieces turned off</h3><p>You've asked for some story pieces${hidden.classics.length ? ' or Classic Tales' : ''} not to be used again.</p>
