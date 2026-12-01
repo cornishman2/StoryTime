@@ -3779,7 +3779,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.17';
+const APP_VERSION = '1.18';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5319,7 +5319,7 @@ function storyTools() {
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur),'Story copied')"><span class="e">📋</span><span><b>Copy the story</b><span>The words, ready to paste anywhere.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiNote(cur)+storyText(cur),'Copied, asking the AI to smooth the wording')"><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
+      <button class="row" style="display:none" onclick=""><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();pictureHelp()"><span class="e">🎨</span><span><b>Copy picture request</b><span>For ChatGPT (best for pictures): describes everyone, so pictures stay the same.</span></span></button>
       <div class="acts stick"><button onclick="sheetClose()">Close</button></div>`;
@@ -5433,7 +5433,7 @@ function storyHtml() {
         ${cur.paras.map((p, i) => `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''}>${esc(p)}</p>`).join('')}<div class="end">✨ The End ✨</div></div>
       <div class="bar" id="bar">${playing() ? playerBar() : reviewBar()}</div>`;
     return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? '📖 Classic Tale' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved'}</h1>
-        <div class="sacts"><button class="dots" onclick="storyTools()" aria-label="More: text size, edit, copy">⋯</button></div></div>
+</div>
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Improved · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
         ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
         ${whoLine(cur)}
@@ -5729,7 +5729,7 @@ function newStory() {
     cur = buildStoryChecked(cur.choice || choice); countStory(); remember(cur); go('story');
 }
 function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
-function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); }
+function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); const e = document.getElementById('tsz-demo'); if (e) e.style.fontSize = S.fontSize + 'px'; }
 function keepStory(st, extra) {
     const s = Object.assign({ id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now(), folder: (saved.find(x => x.id === st.id) || {}).folder || 'f_main' }, extra || {});
     saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
@@ -6717,7 +6717,6 @@ const TOURS_LIST = [
     { target: () => $q('#readbtn'), say: 'Tap the round play button, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
     { target: () => $q('#bar'), say: 'While it is reading, the strip changes into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
     { target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'To read the story yourself, tap Record, just under the title. You read one part at a time, and then the children hear your voice, instead of the reading voice.' },
-    { target: () => $q('.sacts .dots'), say: 'The three dots at the top have everything else: the text size, editing, copying the story and the picture request.' },
     { target: () => $q('.sbar4 .sb:nth-child(4)'), say: 'Send lets you send your recording straight into WhatsApp, or copy the words. Save, the first button, keeps the story in Stories.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
@@ -6808,6 +6807,9 @@ ${storybookCardHtml()}
         ${traitsEditorHtml('papa', null, true)}
         <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: a bit fat, white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
       <h2 class="lab moresec">Reading</h2>
+      <div class="card"><h3>Text size</h3><p>How big the words are on the Story screen.</p>
+        <div class="tsize"><span></span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>
+        <p style="font-family:Georgia,serif;font-size:${S.fontSize}px;line-height:1.5;margin:10px 0 0" id="tsz-demo">Once upon a time…</p></div>
       <div class="card"><h3>Reading voice</h3><p>When there's no recording, the phone reads the story. Some voices sound warmer than others: try a few.</p>
         ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
         <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
