@@ -940,7 +940,7 @@ KIT_LITTLE.places.castle.there = [
 // --- Transport: the journey there, and home again the same way ---
 // 'natural' places need no magic; anywhere else, the 'magic' sentence makes the journey possible.
 const MAGIC_ROAD = ` When the road came to an end, something magical happened: a shimmering rainbow road appeared, and they carried on along it, up and up, all the way.`;
-const MAGIC_SKY = ` Then they went higher than anyone had ever gone before, up past the clouds, where the evening sky glowed pink and gold.`;   // V0.79: no stars yet: they come out on the way home
+const MAGIC_SKY = ` Then they went higher than anyone had ever gone before, so high that the birds below looked like tiny dots.`;   // V0.79: no stars yet: they come out on the way home
 const MAGIC_SEA = ` When the water came to an end, they simply carried on through the air, as if the sky were water, gliding over the clouds.`;
 const EARTH = ['forest', 'beach', 'castle', 'desert', 'northpole', 'mountain', 'pudding'];
 KIT_LITTLE.transport = {
@@ -2541,6 +2541,30 @@ KIT_LITTLE.worries.shy.brave = [
     `And then {Name} did something brave. {He} took a deep breath, stepped out from behind everyone, and said, "Hello. Thank you for helping us." {His} voice was small, but it was there, and {helper} gave {him} the warmest smile.`,
     `This time, {Name} didn't hide. {He} looked up at {helper}, smiled a small smile, and said "Thank you" all on {his} own. {His} tummy still fluttered a little, but {he} felt a little bit taller.`];
 
+// V0.81: little quirks that turn out to help. Mentioned at the start, a little trouble in the middle, then they save the day.
+KIT_LITTLE.quirks = {
+    stubborn: { label: 'Stubborn', emoji: '🐂',
+        intro: `{Name} could be very stubborn. Once {he} had made up {his} mind, nothing in the world could change it.`,
+        trouble: [`"Let's go this way," everybody said. "No," said {Name}, folding {his} arms. "That way." And {he} wouldn't budge, not one tiny bit, until at last everyone agreed, just to keep the peace.`],
+        save: [`Everyone was ready to stop looking. "Not yet," said {Name}, folding {his} arms. "One more try." Everybody sighed, but {Name} wouldn't budge. So they tried one more time, and that's when {Name} spotted it: the very thing that showed them where to go next. Everybody laughed. "Sometimes it's good to be stubborn!"`] },
+    chatterbox: { label: 'Chatterbox', emoji: '🗣️',
+        intro: `{Name} was a chatterbox. {He} could talk to anyone about anything, from breakfast time until bedtime.`,
+        trouble: [`{Name} chatted all the way: about {his} favourite colour, and what {he} had for tea, and a funny dream about a pig in a hat. {He} chatted so much that {he} walked right past the turning, and they all had to go back. "Oh, {Name}!" everyone laughed.`],
+        save: [`{Name} chatted to everyone {he} met along the way, big and small. "Have you seen anything?" {he} asked each one, and told them all about the adventure too. Most of them shook their heads. But the very last one smiled and said, "I know someone who can help." All that chatting had paid off.`] },
+    clumsy: { label: 'Clumsy', emoji: '🙃',
+        intro: `{Name} was a little bit clumsy. {He} tripped over things, bumped into things and dropped things, but {he} always laughed about it.`,
+        trouble: [`Then {Name} tripped over a pebble, bumped into a bush and knocked over a little pile of leaves, all in one go. "Oh, {Name}!" everyone laughed. "I'm fine," said {Name}, and {he} was.`],
+        save: [`Then {Name} tripped over {his} own feet, and landed flat on {his} tummy with a bump. "Oh, {Name}!" everyone laughed. But down there, nose to the ground, {Name} saw something nobody else had noticed: a tiny clue, right in front of {him}. "Look!" {he} said. Sometimes falling over is the best way to find things.`] },
+    loud: { label: 'Loud', emoji: '📢',
+        intro: `{Name} had the loudest voice in the whole family. Even {his} whispers were loud.`,
+        trouble: [`"WOW!" shouted {Name}, so loudly that a flock of birds flew up in fright. "Not so loud," whispered everyone. "Sorry," whispered {Name}, quite loudly. It was very hard to be quiet when everything was so exciting.`],
+        save: [`They needed help, but there was nobody around. So {Name} took the biggest breath ever, and shouted "HELLOOOO!" so loudly that everyone covered their ears. And far, far away, somebody heard.`] },
+    pockets: { label: 'Messy pockets', emoji: '🎒',
+        intro: `{Name}'s pockets were always full of things: conkers, pebbles, bits of string, and crumbs from last week.`,
+        trouble: [`{Name}'s pockets went rattle, rattle, crinkle with every step. "What have you got in there?" everybody wondered. "Just useful things," said {Name}, and a conker fell out, then a crumb, then a very old sweet.`],
+        save: [`"If only we had something to help," everybody sighed. {Name} dug deep into {his} pockets, past the crumbs and the conkers and the very old sweet, and pulled out exactly the right thing: a long piece of string, a shiny button and a crumb for a hungry bird. Everybody laughed. "Your messy pockets have saved the day!"`] }
+};
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2724,7 +2748,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.80';
+const APP_VERSION = '0.81';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3087,6 +3111,13 @@ function buildStory(o) {
     else if (ppl.length) { const w = ppl.map((x, i) => ({ x, i })).filter(({ x }) => kit.worries[x.worry]); if (w.length) { const c = rnd(w); worryPlan = { key: c.x.worry, who: group ? c.i : null }; } }
     else worryPlan = { key: rnd(Object.keys(kit.worries)), who: null };
     // A worry for them all: one of them shows it during the story, and the same one grows through it at the end
+    // V0.81: a little quirk that helps: chosen for one child (or one is picked)
+    let quirkPlan = null;
+    if (o.quirk && kit.quirks && kit.quirks[o.quirk] && ppl.length) {
+        const nm = o.quirkWho && peopleList()[o.quirkWho] ? peopleList()[o.quirkWho].name : null;
+        let qi = nm ? ppl.findIndex(x => x.name === nm) : -1; if (qi < 0) qi = Math.floor(Math.random() * ppl.length);
+        quirkPlan = { key: o.quirk, who: group ? qi : null, Q: kit.quirks[o.quirk] };
+    }
     if (worryPlan) worryPlan.wWho = worryPlan.who == null && members.length > 1 ? rnd(members) : worryPlan.who;
 
     // Who disagrees: two of the heroes, or the hero and the friend
@@ -3229,6 +3260,7 @@ function buildStory(o) {
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
     if (n >= 2) powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
+    if (quirkPlan) glue(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);   // V0.81: the quirk, mentioned at the start
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
@@ -3268,6 +3300,7 @@ function buildStory(o) {
     put(Q.search[0], 'search.' + probK + '#0');
     // V0.71: a setback: they try, and it goes wrong (two in a long story, the second after the next step)
     const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + probK, n === 3 ? 2 : 1).sort((a, b) => a - b) : [];
+    if (quirkPlan && !tiny) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
     if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + probK + '#' + sbi[0]);
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
@@ -3307,6 +3340,7 @@ function buildStory(o) {
     if (worryPlan && !tiny && worryPlan.key === 'shy') putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // shyness, just as someone new arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
+    if (quirkPlan) putOne(quirkPlan.Q.save, 'qsave.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // …and then it saves the day
     add(Q.helper, 'helper.' + probK);
     if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
@@ -3357,7 +3391,7 @@ function buildStory(o) {
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { secWords, learn: segInfo, heroes: allNames, place: placeK, problem: probK, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
+             plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -3663,6 +3697,15 @@ function powerRowHtml() {
         : withPowers.length ? `Leave it, and ${esc(andList(withPowers))} ${withPowers.length > 1 ? 'each use one of their own powers' : 'uses one of their own powers'}.` : 'Leave it for a story with no special power.';
     return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
 }
+/** V0.81: a little quirk that turns out to help, and who has it. */
+function quirkRowHtml() {
+    const kit = MODES[S.mode].kit; if (!kit.quirks) return '';
+    const list = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.quirks), hp = uiHeroPeople();
+    const tile = (k, x) => `<button class="tile ${(choice.quirk || 'none') === k ? 'on' : ''}" onclick="choice.quirk='${k}'==='none'?null:'${k}';render()"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
+    const who = choice.quirk && hp.length > 1 ? `<p class="subhead">Who has it?</p><div class="grid g4">${hp.map(x => `<button class="tile ${choice.quirkWho === x.id ? 'on' : ''}" onclick="choice.quirkWho=choice.quirkWho==='${x.id}'?null:'${x.id}';render()"><span class="e">${x.kid ? badge(x.kid, 40) : '🙂'}</span><span>${esc(x.name)}</span></button>`).join('')}</div>${rowNote(choice.quirkWho ? '' : 'Leave it, and one is picked for you.')}` : '';
+    return `<h2 class="lab">A little quirk</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
+      ${rowNote(choice.quirk ? 'It gets them into a little trouble, and then it saves the day.' : 'Something that usually gets them into trouble, and this time saves the day.')}${who}`;
+}
 function worryRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople();
     const list = { none: { label: 'None', emoji: '😌' } }; Object.keys(kit.worries).forEach(k => { list[k] = kit.worries[k]; });
@@ -3701,6 +3744,7 @@ function buildHtml() {
       ${powerRowHtml()}`,
         () => `<h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
       ${worryRowHtml()}
+      ${quirkRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button>`}</div>
