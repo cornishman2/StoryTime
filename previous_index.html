@@ -2792,7 +2792,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.87';
+const APP_VERSION = '0.88';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3507,7 +3507,7 @@ function welcomeHtml() {
     const w = wz, dots = `<div class="wzdots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === w.step ? 'on' : ''}"></i>`).join('')}</div>`;
     const next = (label, fn) => `<button class="go" onclick="${fn}">${label}</button>`;
     if (w.step === 0) return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Original stories, just like magic</p></div>
-      <div class="card wz"><p>Story Fairy makes up brand-new stories with your children as the heroes, and reads them aloud. You can record your own voice reading them, and send them to your children wherever they are: at home, in hospital, or while you're away.</p>
+      <div class="card wz"><p>Story Fairy's story engine makes up a brand-new story every time, with your children as the heroes, and Story Fairy reads it aloud. You can record your own voice reading them, and send them to your children wherever they are: at home, in hospital, or while you're away.</p>
       <p>Setting up takes about a minute: who you are, a PIN, and the children's names.</p></div>
       ${next("Let's set up", 'wzGo(1)')}<div style="text-align:center"><button class="small" onclick="wzSkip()">Skip for now</button></div>${dots}`;
     if (w.step === 1) return `<div class="card wz"><h3>What do the children call you?</h3><p>For example Papa, Nanna, Grandad or Mummy.</p>
@@ -4381,7 +4381,7 @@ function learnFrom(old, title, paras, changes) {
 function learnHtml() {
     const avoid = learnedAvoid(), others = Object.values(learn.others || {}), fresh = improvLog.filter(e => !e.sent).length;
     return `<div class="card" id="learn-card"><h3>🧠 Learning from improvements</h3>
-      <p>Each time an AI improves a story, Story Fairy notices which of its own lines the AI cut. Lines it keeps cutting are left out of new stories.</p>
+      <p>Each time an AI improves a story, Story Fairy's story engine notices which of its own lines the AI cut. Lines it keeps cutting are left out of new stories, so the engine gets better as you use it.</p>
       <p><b>${learn.n || 0}</b> improved stor${learn.n === 1 ? 'y' : 'ies'} on this phone${others.length ? `, and what ${others.length === 1 ? '1 other phone' : others.length + ' other phones'} learned (${others.map(o => esc(o.name)).join(', ')})` : ''}. ${avoid.size ? `<b>${avoid.size}</b> line${avoid.size > 1 ? 's are' : ' is'} now left out.` : 'Nothing is left out yet.'}</p>
       <button class="btn" onclick="learnShare()">📤 Share what this phone learned</button>
       <button class="btn" onclick="learnAddAsk()">📥 Add what another phone learned</button>
@@ -5529,7 +5529,7 @@ const TOURS_LIST = [
     { say: 'That is the end of this tour. There are more tours in More, under Help: making a story, reading and your voice, improving a story, and keeping your stories safe.' }] },
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
-    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
+    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
     { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you tap come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Back goes back. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
