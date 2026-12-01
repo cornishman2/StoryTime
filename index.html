@@ -307,6 +307,12 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 .tsize{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
 .tsize span{flex:1;color:var(--soft);font-weight:600}
 .tsize button{min-width:64px;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:inherit;font:inherit;font-weight:700}
+/* V1.20: five buttons above the story; Play stands out; the player bar only while reading */
+.sbar4{grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 6px}
+.sbar4 .sb{font-size:12px;min-height:64px;padding:8px 2px}
+.sbar4 .sb.play{background:linear-gradient(180deg,#ffd27a,#f4a93b);color:#2a1c05;border-color:transparent}
+.sbar4 .sb.play .e{font-size:20px}
+#bar:empty{display:none}
 </style>
 </head>
 <body>
@@ -3836,7 +3842,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.19';
+const APP_VERSION = '1.20';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5494,22 +5500,23 @@ function storyHtml() {
       <div class="bar" id="bar">${playing() ? playerBar() : reviewBar()}</div>`;
     return `<div class="top"><h1 style="font-size:18px;color:var(--soft)">${cur.kind === 'classic' && !saved.some(s => s.id === cur.id) ? '📖 Classic Tale' : saved.some(s => s.id === cur.id) ? '📁 ' + esc((folders.find(f => f.id === (saved.find(s => s.id === cur.id) || {}).folder) || {}).name || 'Saved') : '🕘 Not saved'}</h1>
 </div>
+      <div class="sbar4">
+        <button class="sb${isSaved ? ' on' : ''}" onclick="${isSaved ? 'savedInfo()' : 'toggleSave()'}"><span class="e">${isSaved ? '✅' : '❤️'}</span><span>${isSaved ? 'Saved' : 'Save'}</span></button>
+        <button class="sb${needsImprove(cur) ? ' glow' : ''}" onclick="openImprove()"><span class="e">✨</span><span>${cur.edited ? 'Improve again' : 'Improve'}</span></button>
+        <button class="sb" onclick="startRecord()"><span class="e">🎙️</span><span>${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? 'Record again' : cur.voice ? 'Finish recording' : 'Record'}</span></button>
+        <button class="sb" onclick="sendFromStory()"><span class="e">📤</span><span>Send</span></button>
+        <button class="sb play" id="readbtn" onclick="paused ? resumeReading() : reading ? 0 : readFrom(0)" aria-label="${cur.voice ? 'Play ' + esc(cur.voice.by) + "'s reading" : 'Read to me'}"><span class="e">▶</span><span>Play</span></button>
+      </div>
+      ${needsImprove(cur) ? `<p class="shint">✨ Stories are even better after <b>Improve</b>.</p>` : ''}
       <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Improved · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
         ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
         ${whoLine(cur)}
-        <div class="sbar4">
-          <button class="sb${isSaved ? ' on' : ''}" onclick="${isSaved ? 'savedInfo()' : 'toggleSave()'}"><span class="e">${isSaved ? '✅' : '❤️'}</span><span>${isSaved ? 'Saved' : 'Save'}</span></button>
-          <button class="sb" onclick="startRecord()"><span class="e">🎙️</span><span>${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? 'Record again' : cur.voice ? 'Finish recording' : 'Record'}</span></button>
-          <button class="sb${needsImprove(cur) ? ' glow' : ''}" onclick="openImprove()"><span class="e">✨</span><span>${cur.edited ? 'Improve again' : 'Improve'}</span></button>
-          <button class="sb" onclick="sendFromStory()"><span class="e">📤</span><span>Send</span></button>
-        </div>
-        ${needsImprove(cur) ? `<p class="shint">✨ Stories are even better after <b>Improve</b>.</p>` : ''}
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
             return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
         <div class="end">✨ The End ✨</div>
 </div>
-      <div class="bar" id="bar">${playing() ? playerBar() : idleBar()}</div>`;
+      <div class="bar" id="bar">${playing() ? playerBar() : ''}</div>`;
 }
 /** The player strip at the bottom of a story: what you'll hear, and one big round play button. */
 // ---------------------------------------------------------------------
@@ -5774,7 +5781,7 @@ function playerBar() {
 }
 function updateBar() {
     const b = document.getElementById('bar'); if (!b || screen !== 'story' || !cur) return;
-    b.innerHTML = playing() ? playerBar() : cur.reviewing ? reviewBar() : idleBar();
+    b.innerHTML = playing() ? playerBar() : cur.reviewing ? reviewBar() : '';
 }
 function reviewBar() {
     return `<div class="in mini"><button class="read" id="readbtn" onclick="readFrom(0)" aria-label="Play it">▶</button>
@@ -6774,13 +6781,13 @@ const TOURS_LIST = [
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
     { setup: goTab('saved'), target: () => tabBtn(2), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
-    { target: () => $q('#readbtn'), say: 'Tap the round play button, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
-    { target: () => $q('#bar'), say: 'While it is reading, the strip changes into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
-    { target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'To read the story yourself, tap Record, just under the title. You read one part at a time, and then the children hear your voice, instead of the reading voice.' },
-    { target: () => $q('.sbar4 .sb:nth-child(4)'), say: 'Send lets you send your recording straight into WhatsApp, or copy the words. Save, the first button, keeps the story in Stories.' },
+    { target: () => $q('#readbtn'), say: 'Tap Play, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
+    { target: () => $q('#readbtn'), say: 'While it is reading, a strip appears at the bottom with Back, Pause, Stop and Next, and it goes away when the story stops. You can also tap any part of the story to start reading from there. Pause carries on from the same place. Stop goes back to the beginning.' },
+    { target: () => $q('.sbar4 .sb:nth-child(3)'), say: 'To read the story yourself, tap Record. You read one part at a time, and then the children hear your voice, instead of the reading voice.' },
+    { target: () => $q('.sbar4 .sb:nth-child(4)'), say: 'Send lets you send your recording straight into WhatsApp, or copy the words. Save, the first button, keeps the story in Stories. The buttons go in the usual order, left to right: improve the story before you record it.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
-    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(3)'), say: 'Tap Improve, just under the title, to make a story better with an AI, and to add pictures.' },
+    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'Tap Improve, at the top, to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one: your story is here. Tap Copy the story for the AI.' },
     { target: () => $q('a.btn.wide'), say: 'Step two: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step three: come back here and tap Paste the reply here. A green line tells you it looks good.' },
