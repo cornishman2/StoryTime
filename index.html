@@ -2768,7 +2768,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.84';
+const APP_VERSION = '0.85';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3422,7 +3422,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 // Screens
 // ---------------------------------------------------------------------
-let screen = 'home', cur = null, choice = { heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' }, pinOk = false, pinNext = null;
+let screen = 'home', cur = null, choice = Object.assign({ heroes: [], themes: [], length: 'short' }, LS.get('choice', {})), pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
 const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story'];
 function tabsHtml() {
@@ -3431,6 +3431,7 @@ function tabsHtml() {
     return `<nav class="tabs"><div class="in">${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('story', '📖', 'Story', "go('story')")}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
 }
 function render() {
+    if (screen === 'build' && !remakeFrom) saveChoice();
     const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
     document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build');
@@ -3767,7 +3768,7 @@ function buildHtml() {
       ${quirkRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
-    return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button>`}</div>
+    return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px"><button class="small" style="margin:0" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button></div>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
@@ -3811,8 +3812,14 @@ function surprise() {
 
 function tellStory() {
     if (limitReached()) return go('limit');
-    cur = buildStory(choice); countStory(); remember(cur); go('story');
+    cur = buildStory(choice); countStory(); remember(cur);
+    if (cur.plan) { const keep = makeStep; choiceFromStory(cur); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
+    saveChoice(); go('story');
 }
+/** V0.85: the choices are kept, even after the app is closed, until you start fresh. */
+const CHOICE0 = () => ({ heroes: [], themes: [], friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' });
+function saveChoice() { try { LS.set('choice', choice); } catch (e) { } }
+function startFresh() { choice = CHOICE0(); makeStep = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('Starting fresh'); }
 let recentFull = LS.get('recentFull', []);
 function remember(st) {
     const copy = { id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child, forKids: st.forKids, plan: st.plan, segs: st.segs, choice: st.choice, time: Date.now() };
@@ -4650,14 +4657,19 @@ async function setTitle(id, v) {
 }
 // --- remaking a story with changed choices: a new version (keeps the old one), or replace it ---
 let remakeFrom = null;
-function startRemake(id) {
-    const s = saved.find(x => x.id === id); if (!s || !s.plan) return;
+/** V0.85: the choices a story was made with, including everything the app picked: so changing one thing keeps the rest. */
+function choiceFromStory(s) {
     const p = s.plan, c = Object.assign({ heroes: [], themes: [] }, JSON.parse(JSON.stringify(s.choice || {})));
     c.place = c.place || p.place; c.problem = c.problem || p.problem; c.transport = c.transport || p.transport || 'none';
     c.naughty = c.naughty && c.naughty !== 'none' ? c.naughty : (p.naughty || 'none'); c.conflict = c.conflict && c.conflict !== 'none' ? c.conflict : (p.conflict || 'none');
     c.ending = c.ending || p.ending; c.season = c.season || p.season || null; c.object = c.object || p.object || null; c.tell = c.tell || p.tell || null; c.asks = c.asks != null ? c.asks : !!p.asks; c.themes = c.themes && c.themes.length ? c.themes : (p.themes || []); c.length = c.length || 'medium';
     choice = c; if (!choice.friend) { const fl = friendList(); choice.friend = Object.keys(fl).find(k => fl[k].name === p.friend) || null; }
     if (choice.papa == null) choice.papa = !!p.papa;
+    return choice;
+}
+function startRemake(id) {
+    const s = saved.find(x => x.id === id); if (!s || !s.plan) return;
+    choiceFromStory(s);
     remakeFrom = id; makeStep = 0; go('build');
 }
 function remakeCancel() { const id = remakeFrom; remakeFrom = null; libFolder = (saved.find(s => s.id === id) || {}).folder || null; libOpen = id; go('saved'); }
