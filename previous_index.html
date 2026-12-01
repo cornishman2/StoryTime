@@ -2636,6 +2636,65 @@ Object.assign(KIT_LITTLE.quirks, {
     Object.keys(KIT_LITTLE.places).forEach(k => { KIT_LITTLE.places[k].heavy = HEAVY[k] || 'a great big boulder'; });
 })();
 
+// V0.90: a second storyline for four adventures, so they don't always go the same way
+(function () {
+    const PR = KIT_LITTLE.problems;
+    PR.teddy.plot2 = { title: '{Name} and the Borrowed Teddy',
+        start: [`{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons, and tucked Mr Buttons up for a rest by {spot1}. But when {Name} came back, Mr Buttons was gone! In the very same spot lay a tiny shiny pebble, like a little thank-you. "Somebody has borrowed Mr Buttons," said {Name}. "I wonder who?"`,
+                `{Name} woke from a little rest and reached for Mr Buttons, {his} soft old teddy with one button eye. But Mr Buttons wasn't there. All that was left was a row of tiny footprints, no bigger than buttons, going away. "Somebody has borrowed Mr Buttons," said {Name}. "Let's find out who."`],
+        search: [`{Name} searched high and low, past {spot2} and round {spot3}. {sound} Then {he} heard something: a tiny voice, humming a lullaby, very softly, somewhere close by. "Listen," whispered {Name}. "Somebody is singing Mr Buttons to sleep."`,
+                 `They tiptoed after the humming, this way and that, as quiet as quiet can be. Sometimes it was close, and sometimes it was far away. "Mr Buttons is being well looked after," whispered {Name}. "Whoever it is, they're being very gentle."`],
+        setback: [`Then the humming stopped. {Name} stood very still and listened, but there was nothing to hear at all. "Oh," whispered {Name}. "Now which way do we go?"`,
+                  `By {spot1}, {Name} found a little bed of soft leaves, just the right size for Mr Buttons. But it was empty. "Somebody was here," said {Name}. "And not very long ago."`],
+        helper: [`Just then, {helper} came along. "Are you looking for Mr Buttons?" {hshe} asked, with a little smile. "I know who borrowed your friend. It was the littlest one {inPlace}. The little one is a bit afraid of the dark, you see, and needed something to cuddle. Come with me, but very quietly."`],
+        solve: [`And there, by {snug}, was someone very small, with big round eyes, holding Mr Buttons tight. "I'm sorry," whispered the little one. "I only borrowed your friend. It's so dark at night, and Mr Buttons is so cuddly." {Name} smiled a big, kind smile. "You can cuddle Mr Buttons until you fall asleep," said {Name}. So they all sat together while the little one drifted off. Then {Name} tucked a soft leaf blanket round the little one, and carried Mr Buttons home.`,
+                `By {snug}, fast asleep, was someone very small, with Mr Buttons in a great big hug. {Name} didn't have the heart to wake the little one, so {he} sat down and waited. When the little one woke up, {Name} said gently, "That's Mr Buttons. Mr Buttons lives with me, but you can come and visit whenever you like." The little one gave Mr Buttons one last squeeze, and gave {Name} a shy little smile. And from then on, they were the very best of friends.`],
+        step: 'the tiny humming sound', steps: ['the tiny humming sound', 'which way the humming was coming from'] };
+    PR.teddy.notTeddy.push([/\bBorrowed Teddy\b/g, 'Borrowed Toy'], [/soft old teddy with one button eye/g, 'soft old toy elephant with one floppy ear'], [/a soft brown bear called/g, 'a soft grey elephant called']);
+
+    PR.birthday.plot2 = { title: '{Name} and the Birthday Present',
+        start: [`It was {friend}'s birthday, and {Name} wanted to find {fhim} the most wonderful present in the world. "But what?" wondered {Name}. "It has to be something really, really special."`,
+                `"It's {friend}'s birthday today," whispered {Name}, "and I haven't found {fhim} a present yet!" So, while {friend} was busy, {Name} set off to find the perfect one.`],
+        search: [`First, {Name} looked by {spot1}. There was a shiny pebble. "Too small," said {Name}. Then {he} looked by {spot2}. There was a great big leaf. "Too floppy," said {Name}. "It has to be just right."`,
+                 `{Name} asked everyone along the way. "What's the best present in the world?" "Something sweet," said one. "Something shiny," said another. "Something you can bounce," said a third. "Oh dear," said {Name}. "Now I really don't know."`],
+        setback: [`At last, {Name} found something lovely by {spot3}: a beautiful bubble, shimmering with every colour. "Perfect!" said {Name}, and carried it ever so carefully. But then... pop! The bubble was gone. "Oh no," sighed {Name}.`,
+                  `Then {Name} picked a bunch of pretty flowers. But by the time {he} looked again, the flowers had gone all droopy and sleepy. "Oh," said {Name}. "They're tired too."`],
+        helper: [`Then {helper} came along, and saw {Name}'s worried face. "I can't find the perfect present," said {Name}. {helper} smiled. "Do you know," {hshe} said, "the very best presents aren't found at all. They're made, by someone who loves you."`],
+        solve: [`So {Name} made a present: a picture of {friend} and {Name} together, holding hands, with a big yellow sun and a heart in the corner. That evening, at the birthday party, {friend} opened it, and {fhis} eyes went wide. "You made this? For me?" {fhe} said. "It's the best present I've ever had." And {fhe} kept it for ever and ever.`,
+                `So {Name} made up a birthday song, all about {friend}, with a twirly bit in the middle and a great big "HOORAY!" at the end. At the party, everyone gathered round, and {Name} sang it, loud and proud. {friend} laughed and clapped, and joined in with the hooray. "Nobody has ever made me a song before," {fhe} said, and gave {Name} the biggest hug in the world.`],
+        solveTags: [['party'], ['party', 'singsong']],
+        step: 'just the right present', steps: ['just the right present', 'something special to make a present with'],
+        alone: {
+            start: [`It was the birthday of {helper}, and {Name} wanted to find {hher} the most wonderful present in the world. "But what?" wondered {Name}. "It has to be something really, really special."`],
+            helper: [`Then {Name} sat down to think, and remembered something {he} had once been told: the very best presents aren't found at all. They're made, by someone who loves you.`],
+            solve: [`So {Name} made a present: a picture of everyone together, holding hands, with a big yellow sun and a heart in the corner. That evening, at the birthday party, {helper} opened it, and {hhis} eyes went wide. "You made this? For me?" {hshe} said. "It's the best present I've ever had."`,
+                    `So {Name} made up a birthday song, all about {helper}, with a twirly bit in the middle and a great big "HOORAY!" at the end. At the party, {Name} sang it, loud and proud, and everyone joined in with the hooray. "Nobody has ever made me a song before," said {helper}, and gave {Name} the biggest hug in the world.`] } };
+
+    PR.den.plot2 = { title: '{Name} and the Den for Everyone',
+        start: [`"Let's build a den!" said {Name}. "A little den, right here by {spot1}." So they built a small, snug den, with a leafy roof and a tiny door, just big enough.`,
+                `{Name} had built a little den by {spot1}, all snug and cosy, just the right size. "Perfect," said {Name}, wriggling inside. Then there was a tiny knock at the door.`],
+        search: [`Knock, knock. It was a little mouse. "May I come in?" "Of course," said {Name}, and everyone squeezed up. Knock, knock. It was a hedgehog. "May I come in too?" "Of course!" Squeeze, squeeze. Knock, knock... Soon the den was very, very full.`,
+                 `"Everyone breathe in!" said {Name}. They all breathed in, and squeezed up tight, until there was a nose in somebody's ear and a tail tickling somebody's chin. Then everyone giggled, and the whole den shook.`],
+        setback: [`Then along came a great big, friendly someone, with great big furry paws. "Is there room for me?" {Name} looked at the little den, and looked at the great big paws. "Ummm," said {Name}.`,
+                  `Then, just as one last little beetle squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. "Oh dear," said {Name}. "Our den was much too small."`],
+        helper: [`{helper} came to see what all the giggling was about. "Oh my," {hshe} said. "What a lot of friends, and what a little den! But do you know, the more friends there are, the more paws and hands there are to help. Why not build a bigger one, all together?"`],
+        solve: [`So everybody helped. The mouse fetched twigs, the hedgehog fetched leaves, {Name} carried the long sticks, and {helper} showed everyone where they should go. Soon there was a great big den, with a leafy roof, a door wide enough for anybody, and room inside for everyone. "There's always room for one more," said {Name}, and they all snuggled down together.`,
+                `Together they built the biggest den {inPlace}: long and wide and tall, with lots of little windows and one great big door. Everyone found a cosy spot inside, big ones and small ones, and nobody was squashed at all. "The best den ever," said {Name}. "Because it's big enough for all our friends."`],
+        step: 'some long, strong sticks for a bigger den', steps: ['some long, strong sticks for a bigger den', 'a big, wide door for the den'] };
+
+    PR.crown.plot2 = { title: '{Name} and the Crown in the Cake',
+        start: [`"Oh dear, oh dear!" The King came hurrying by, with his slippers on the wrong feet. "My crown has gone!" he cried. "I was helping the Royal Cook make the cake for tonight's royal party, and when I looked up, it wasn't on my head any more!" "Don't worry," said {Name}. "We'll help you find it."`,
+                `The King was in a terrible fluster. "My crown!" he cried. "I had it this morning, when I was stirring the royal cake mixture. And now it's gone, and the royal party is tonight!" "Don't worry," said {Name}. "We'll help you find it."`],
+        search: [`{Name} looked by {spot2} and round {spot3}. No crown anywhere. But there was something else: a little trail of floury footprints. "Those are the King's footprints," said {Name}. "Let's see where he's been today."`,
+                 `The floury footprints went this way and that, all the way to the royal kitchen. It was warm, and smelled of sugar and lemons, and in the middle of the table sat a great big cake, cooling. "Mmm," said {Name}. "But still no crown."`],
+        setback: [`{Name} spotted something gold by {spot1}. "The crown!" But no, it was only the King's golden spoon, all sticky with cake mixture. "Well," said {Name}, "at least we know he came this way."`,
+                  `Tick, tock, went the royal clock. Soon the royal party would begin. "We must keep looking," said {Name}. "A King without a crown is like a cake without candles."`],
+        helper: [`{helper} was helping in the royal kitchen. "Funny thing," {hshe} said. "When this cake went into the oven, it made a great big CLONK. And it's ever so heavy. See for yourself."`],
+        solve: [`{Name} tried to lift the cake. It was as heavy as a sack of potatoes! "I think," said {Name} slowly, "the crown is inside the cake!" So the Royal Cook cut it open, very carefully, and there, right in the middle, was the King's crown, covered in crumbs. The King laughed so much that his tummy wobbled. He brushed off the crumbs, put the crown on, and said, "From now on, there will always be a surprise in the royal cake!"`,
+                `{Name} tapped the cake. Clink, clink! "Cakes don't go clink," said {Name}. So the Royal Cook cut a slice, and there was the crown, golden and crumby, baked right in the middle. Everyone laughed and laughed. The King put on his crown, a little bit sticky, and at the royal party, everyone had a slice of the famous Crown Cake.`],
+        step: 'the floury footprints', steps: ['the floury footprints', 'the next floury footprint'] };
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2819,7 +2878,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.89';
+const APP_VERSION = '0.90';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3157,7 +3216,7 @@ function buildStory(o) {
     const tellK = o.tell && kit.tellings && kit.tellings[o.tell] ? o.tell : null, asks = !!o.asks && !!kit.asks;
     const joinLine = !joinK ? '' : joinK === 'own' ? (cleanJoin(o.joinOwn) || JN.hooray.line) : JN[joinK].line;
     let P = kit.places[placeK]; if (P.make) P = Object.assign({}, P, P.make());   // A Faraway Land: new every time
-    const Q0 = kit.problems[probK], Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, noF && Q0.alone || {}), Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : null), F =   // V0.71: and its no-friend version, if it has one
+    const Q0 = kit.problems[probK], PL = Q0.plot2 && pickPlot(probK, o.plot) ? Q0.plot2 : null, pid = probK + (PL ? '2' : ''), Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, PL || {}, noF && (PL ? PL.alone : Q0.alone) || {}), Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : null), F =   // V0.71: and its no-friend version, if it has one
         noF ? { name: '', pron: 'she', kind: '', full: '', hello: '', bed: '', skill: [], intros: [], none: true } : friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
     const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
 
@@ -3313,7 +3372,7 @@ function buildStory(o) {
     const putOne = (list, key, xf) => { let p = pick(list, key);
         if (F.none && !dryFill(xf(p.text))) { const alt = list.map((t, i) => ({ text: t, id: key + '#' + i })).find(x => dryFill(xf(x.text))); if (alt) p = alt; }
         put(xf(p.text), p.id); };
-    const addStart = () => { const p = add(Q.start, 'start.' + probK); const i = +String(p.id).split('#')[1] || 0; Object.entries(Q.startTok || {}).forEach(([k, arr]) => { tok[k] = arr[i] || arr[0]; }); return p; };
+    const addStart = () => { const p = add(Q.start, 'start.' + pid); const i = +String(p.id).split('#')[1] || 0; Object.entries(Q.startTok || {}).forEach(([k, arr]) => { tok[k] = arr[i] || arr[0]; }); return p; };
     const add = (list, key) => { let p = pick(list, key);
         if (F.none && !dryFill(p.text)) { const alt = list.map((t, i) => ({ text: t, id: key + '#' + i })).find(x => dryFill(x.text)); if (alt) p = alt; }
         put(p.text, p.id); return p; };
@@ -3390,11 +3449,11 @@ function buildStory(o) {
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
     const nSearch = n >= 2 || len === 'short' ? Q.search.length : 1;   // V0.71: short stories have both steps of the adventure too
-    put(Q.search[0], 'search.' + probK + '#0');
+    put(Q.search[0], 'search.' + pid + '#0');
     // V0.71: a setback: they try, and it goes wrong (two in a long story, the second after the next step)
-    const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + probK, Math.min(n === 3 ? 2 : 1, SBK.length)).sort((a, b) => a - b) : [];
+    const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + pid, Math.min(n === 3 ? 2 : 1, SBK.length)).sort((a, b) => a - b) : [];
     if (quirkPlan && !tiny) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
-    if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + probK + '#' + sbi[0]);
+    if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + pid + '#' + sbi[0]);
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
@@ -3425,7 +3484,7 @@ function buildStory(o) {
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
-    for (let i = 1; i < nSearch; i++) { put(Q.search[i], 'search.' + probK + '#' + i); if (i === 1 && sbi[1] != null) put(SBK[sbi[1]], 'setback.' + probK + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
+    for (let i = 1; i < nSearch; i++) { put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
@@ -3435,12 +3494,12 @@ function buildStory(o) {
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     if (quirkPlan) putOne(quirkPlan.Q.save, 'qsave.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // …and then it saves the day
-    add(Q.helper, 'helper.' + probK);
+    add(Q.helper, 'helper.' + pid);
     if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
-    put(Q.solve[solveI], 'solve.' + probK + '#' + solveI);
+    put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones
@@ -3485,7 +3544,7 @@ function buildStory(o) {
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
     const kids = ppl.filter(x => x.kid).map(x => x.kid.id);
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
+             plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -4397,6 +4456,8 @@ function learnTotals() {
     const tot = {}; const addIn = c => Object.keys(c || {}).forEach(k => { const v = c[k]; tot[k] = tot[k] || [0, 0]; tot[k][0] += v[0] || 0; tot[k][1] += v[1] || 0; });
     addIn(learn.me); Object.values(learn.others || {}).forEach(o => addIn(o.c)); return tot;
 }
+// V0.90: adventures with two storylines take turns, so the same one doesn't come twice in a row
+function pickPlot(k, want) { if (want === 1 || want === 2) return want === 2; const last = LS.get('plots', {}); const two = last[k] ? last[k] === 1 : Math.random() < .5; last[k] = two ? 2 : 1; LS.set('plots', last); return two; }
 function learnedAvoid() { const tot = learnTotals(); return new Set(Object.keys(tot).filter(k => tot[k][0] >= 3 && tot[k][0] >= 2 * tot[k][1])); }
 function learnFrom(old, title, paras, changes) {
     if (!old || !old.plan || !Array.isArray(old.plan.learn) || !old.plan.learn.length) return;
