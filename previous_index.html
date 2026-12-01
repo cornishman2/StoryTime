@@ -2565,6 +2565,26 @@ KIT_LITTLE.quirks = {
         save: [`"If only we had something to help," everybody sighed. {Name} dug deep into {his} pockets, past the crumbs and the conkers and the very old sweet, and pulled out exactly the right thing: a long piece of string, a shiny button and a crumb for a hungry bird. Everybody laughed. "Your messy pockets have saved the day!"`] }
 };
 
+// V0.82: four more quirks
+Object.assign(KIT_LITTLE.quirks, {
+    nosy: { label: 'Nosy', emoji: '🔍',
+        intro: `{Name} was very nosy. {He} always wanted to know what was inside things, behind things and under things.`,
+        trouble: [`{Name} just had to peek inside a big, dark hole, to see what was in there. "Hello?" said a very sleepy badger, blinking. "Oh! Sorry," whispered {Name}, and tiptoed quickly away. "Oh, {Name}!" everyone giggled.`],
+        save: [`Then {Name} noticed a little door, half hidden, that nobody else had even seen. "I wonder what's behind it," {he} said, because {he} always wondered. {He} peeked inside, and there was exactly what they needed to know. Everybody laughed. "Sometimes it's good to be nosy!"`] },
+    daydreamer: { label: 'Daydreamer', emoji: '💭',
+        intro: `{Name} was a daydreamer. {He} was always far away in {his} head, imagining dragons and castles and cakes as big as houses.`,
+        trouble: [`"{Name}? {Name}!" everyone called. But {Name} was busy daydreaming about a flying teapot, and didn't hear a thing, until somebody gently tapped {him} on the shoulder. "Oh!" said {Name}. "Sorry. Were you talking to me?"`],
+        save: [`Everyone was stuck, and nobody knew what to do. {Name} went quiet, and gazed into the distance, the way {he} always did. "Oh, {Name} is daydreaming again," everyone sighed. But then {Name}'s face lit up. "I've just imagined the answer!" {he} said. And {he} had. Sometimes the best ideas come from daydreams.`] },
+    slowcoach: { label: 'Slowcoach', emoji: '🐌',
+        intro: `{Name} was a bit of a slowcoach. {He} liked to take {his} time, and look at everything along the way.`,
+        trouble: [`"Come on, slowcoach!" everyone called, because {Name} had stopped, again, to look at a ladybird. "Coming!" said {Name}, and hurried to catch up, and then stopped again to look at a snail.`],
+        save: [`Everyone else rushed on ahead, but {Name} took {his} time, as usual. And because {he} was going so slowly, {he} noticed something everyone else had rushed right past. "Wait!" {he} called. "Look at this!" Everybody came back, and laughed. "Being slow has its uses!"`] },
+    bossy: { label: 'Bossy', emoji: '👑',
+        intro: `{Name} could be a little bit bossy. {He} liked everyone to do things {his} way.`,
+        trouble: [`"Right," said {Name}. "You go there, you carry that, and you stand there, and nobody move until I say." Everyone looked at each other. "Please?" added {Name}, a little bit late. And everyone laughed.`],
+        save: [`Then everything went wrong at once, and everyone started talking at the same time, and running in circles. "STOP!" said {Name}. Everyone stopped. "We need a plan," said {Name}, and {he} made one, in a flash. And it worked. "Thank you," everybody said. "And now," said {Name}, smiling, "what do all of you think?" Because a good leader listens, too.`] }
+});
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2748,7 +2768,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.81';
+const APP_VERSION = '0.82';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
