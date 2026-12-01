@@ -358,7 +358,7 @@ places: {
 `That night, {Name} climbed into a little silver rocket. Three, two, one... whoosh! Up, up, up it went, past the clouds and the twinkling stars, until it landed softly on the Moon with a gentle bump.`,
 `A moonbeam came down from the sky, as smooth as a slide, and {Name} floated all the way up it to the Moon. Everything there was silver and quiet. When {Name} jumped, {he} floated, light as a feather.`],
         wander: [
-`{Name} bounced across the Moon in great big floaty jumps. Boing... boing... boing. Far away, the Earth looked like a beautiful blue and green marble, and {Name} waved to it.`,
+`{Name} bounced across the Moon in great big floaty jumps. Boing... boing... boing. {He} gave the faraway Earth a little wave.`,
 `{Name} found a crater full of glittering moon-pebbles. {He}{each} picked up a smooth one and put it in {his} {pocket}, to remember the Moon by.`,
 `The stars were so close that {Name} could hear them humming. Each star had its own tune, and together they made the softest music in the whole sky.`] },
     beach: { label: 'Beach', emoji: '🏖️', place: 'the beach', Place: 'The beach',
@@ -601,12 +601,12 @@ Object.assign(KIT_LITTLE.problems, {
     birthday: { label: 'Birthday Surprise', emoji: '🎂', title: '{Name} and the Birthday Surprise',
         start: [
 `{Name} had a secret. Today was {friend}'s birthday, and {Name} wanted to give {fhim} the best surprise ever. "I'll need a cake, some decorations, and lots of friends," {he} thought.`,
-`"It's {friend}'s birthday tomorrow," {Name} whispered to a little bird. "And I want to make a surprise party. But it has to be a secret!" The little bird nodded, and promised not to tell.`],
+`"It's {friend}'s birthday today," {Name} whispered to a little bird. "And I want to make a surprise party. But it has to be a secret!" The little bird nodded, and promised not to tell.`],
         search: [
 `While {friend} was having a little nap, {Name} gathered everything for a cake. {He} found sweet berries by {spot1}, and a little pot of honey by {spot2}. "Perfect," whispered {Name}, and {he} hid them carefully away.`,
 `Next, {Name} tiptoed round, inviting everyone to the party. "It's a secret," {he} whispered to them all. And everyone smiled, and promised to keep the secret.`],
         helper: [
-`{helper} helped with the decorations. They hung paper chains and little lanterns around {snug}, and {helper} baked the cake, with {friend}'s name on top in pink icing.`],
+`{helper} helped with the decorations. They hung paper chains and little lanterns around {snug}, and {helper} baked the cake, with the berries on top and {friend}'s name in pink icing.`],
         solve: [
 `"Keep your eyes closed," said {Name}, leading {friend} slowly along. "Now... open them!" "SURPRISE!" shouted everyone. {friend} was so happy that {fhe} did a little dance. It was the best birthday party ever.`,
 `When {friend} saw the lanterns, the cake and all {fhis} friends, {fhe} gasped. "Is this for me?" "Happy birthday!" everyone sang. {friend} blew out the candle and made a wish, and gave {Name} the biggest thank-you hug in the world.`] },
@@ -982,7 +982,7 @@ KIT_LITTLE.transport = {
         home: `Then the balloon carried them home, drifting slowly through the evening sky, as the sun went down and the first stars came out.` },
     boat: { label: 'Sailing Boat', emoji: '⛵', natural: ['forest', 'beach', 'castle', 'northpole', 'pudding'], magic: MAGIC_SEA,
         setoff: `{Name} climbed into a little sailing boat with a white sail, with {friend} close behind. The wind filled the sail, and off they sailed, bobbing gently over the waves.`,
-        journey: `Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello.{magic} At last, the boat bumped gently against the shore, and they stepped out {inPlace}.`,
+        journey: `Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello.{magic} At last, the boat bumped gently to a stop, and they stepped out {inPlace}.`,
         home: `Then they sailed home in the little boat, rocking gently on the dark sea, with the stars twinkling above and the waves whispering below.` },
     submarine: { label: 'Submarine', emoji: '🐠', natural: ['beach', 'northpole', 'pudding'], magic: ` Then the submarine gave a magical wiggle, and swam right out of the sea and up into the sky, as if the clouds were bubbles.`,
         setoff: `{Name} climbed down into a little yellow submarine, with {friend} close behind. The hatch closed with a clunk, and down, down, down they went, under the waves.`,
@@ -1351,7 +1351,7 @@ KIT_LITTLE.gates = {
         passage: `The cave was cool and echoey, and the walls sparkled with shells. Drip, drip, went the water.`,
         obstacle: `At the end of the cave was a giant clam shell, shut tight like a door. "Everybody push!" said {Name}. They pushed and pushed, and slowly, the great shell opened, and in came the fresh, salty smell of the sea.`,
         view: `There before them was a secret cove, with golden sand, rock pools and the waves twinkling in the evening light.`,
-        trip: 'a slippery bit of seaweed', change: { many: 'sea-sprites', one: 'a sea-sprite', look: 'with seaweed in their hair, who could swim like fishes', papa: `{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} could swim like a dolphin.` },
+        trip: 'a slippery bit of seaweed', change: { many: 'sea-sprites', one: 'a sea-sprite', look: 'with seaweed in their hair, who could swim like fish', papa: `{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} could swim like a dolphin.` },
         back: `they went back through the clam-shell door and along the sea cave{keeperBye}` },
     castle: { keeper: { name: 'Sergeant Snail', kind: 'a very slow snail in a tiny tin helmet', pron: 'he', chant: `Over the drawbridge and under the gate, knights and princesses, do not be late! Bow to the left and bow to the right, welcome, welcome, to the castle tonight!` },
         start: `There is a secret way to the magic castle, and only a few people know it. It starts at the bottom of the hill, where a little path winds down to the moat.`,
@@ -1550,13 +1550,13 @@ KIT_LITTLE.moods = {
     cheerful: { label: 'Cheerful', emoji: '😄', intro: '{X} was always cheerful, and made everyone smile wherever {xhe} went.',
         react: ['{X} gave a cheerful little skip. "Come on," {xhe} said. "Let\'s go and look!"', '{X} beamed. "We\'ll sort this out, you\'ll see," {xhe} said.'] },
     gentle: { label: 'Gentle', emoji: '🕊️', intro: '{X} was the gentlest friend you could ever meet, with the softest, kindest eyes.',
-        react: ['{X} stayed close to {Name}, quiet and kind, ready to help.', '{X} gave {Name} a gentle nudge, as if to say, "We can do this."'] },
+        react: ['{X} stayed close to {Name}. "I\'m right here," {xhe} said softly. "We can do this."', '{X} gave {Name} a gentle nudge. "We can do this," {xhe} whispered.'] },
     silly: { label: 'Silly', emoji: '🤪', intro: '{X} was wonderfully silly, and could make anyone laugh, even on a rainy day.',
         react: ['{X} pulled the silliest face anyone had ever seen, and everyone burst out laughing, which made them all feel braver.', '{X} stood on one leg and said, "This is my thinking position." Everyone giggled, and then they all stood on one leg too.'] },
     wise: { label: 'Wise', emoji: '🦉', intro: '{X} was very wise, and always knew just what to do.',
         react: ['{X} thought for a moment. "Let\'s not rush," {xhe} said. "Let\'s think about this carefully."', '"Every problem has an answer," said {X} wisely. "We just have to find it."'] },
     shy: { label: 'Shy', emoji: '🙈', intro: '{X} was a little bit shy, but very, very kind.',
-        react: ['{X} went a little bit pink, and hid behind {Name} for a moment. Then {xhe} gave a small, brave smile.', '{X} didn\'t say much, but {xhe} gave {Name} a little squeeze, and that said everything.'] },
+        react: ['{X} held on tight to {Name}\'s hand. "I feel braver when you\'re here," {xhe} whispered.', '"I\'m so glad we\'re together," whispered {X}, and gave {Name} a little squeeze.'] },
     clumsy: { label: 'Clumsy', emoji: '🤸', intro: '{X} was rather clumsy, and was always bumping into things, but nobody minded one bit.',
         react: ['{X} tripped over {xhis} own feet, bump! But {xhe} jumped straight up again, and laughed.', 'Oops! {X} knocked over a pile of pebbles. "Sorry!" {xhe} said, and everyone helped {xhim} pile them up again.'] },
     bossy: { label: 'Bossy but kind', emoji: '📣', intro: '{X} could be a little bit bossy, but {xhe} had a heart of gold.',
@@ -1851,13 +1851,13 @@ Object.assign(KIT_LITTLE.problems, {
         solve: [`{helper} was quiet for a moment. Then {hshe} smiled. "Thank you for telling me the truth," {hshe} said. "That was very brave. Now, let's look together." And there it was, all along, right on top of {friend}'s head! Everyone laughed, even {helper}. {Name} gave the hat back very gently, with a big hug, and decided that the best jokes are the ones that make everyone laugh.`,
                 `{helper} gave {Name} a big hug. "Everybody makes mistakes," {hshe} said. "Saying sorry is the brave part." Then everybody looked together, and soon {friend} found the hat, tucked away in {snug}. {Name} gave it back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh.`] },
     den: { label: 'Making a Den', emoji: '🏕️', title: '{Name} and the Best Den Ever',
-        start: [`"Let's build a den!" said {Name}. "The best den ever, right here by {spot1}." {friend} thought that was a wonderful idea.`,
+        start: [`"Let's build a den!" said {Name}. "The best den ever, right here by {spot1}." "What a wonderful idea!" said {friend}.`,
                 `{Name} had a wonderful idea: a den! A secret, cosy den {inPlace}, big enough for everyone.`],
-        search: [`So they gathered whatever they could find: long sticks for the walls, big leafy branches for the roof, and an old blanket for the floor. {Name} carried the big things, {friend} carried the little things, and bit by bit, the den began to grow.`,
+        search: [`So they gathered whatever they could find: {sticks} for the walls, {leafy} for the roof, and an old blanket for the floor. {Name} carried the big things, {friend} carried the little things, and bit by bit, the den began to grow.`,
                  `But then, uh-oh! Somebody leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. "Oh no!" said {Name}. Then everyone took a deep breath. "Never mind," said {Name}. "We'll build it again, even better."`],
         helper: [`{helper} came to see what all the busy noise was about. "A den!" {hshe} said. "Let me show you a trick. If you lean the sticks together, like this, they hold each other up." And {hshe} showed them how.`],
-        solve: [`At last, the den was finished. It had a leafy roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and it was the cosiest place in the whole of {place}. "The best den ever," said {Name}, and it was.`,
-                `They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with a little flag on the top made from a leaf. Everyone squeezed inside. "We made it together," said {Name}. "That's why it's the best."`] },
+        solve: [`At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and it was the cosiest place in the whole of {place}. "The best den ever," said {Name}, and it was.`,
+                `They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with a little flag flying from the top. Everyone squeezed inside. "We made it together," said {Name}. "That's why it's the best."`] },
     star: { label: 'Star Rescue', emoji: '🌟', title: '{Name} and the Fallen Star',
         start: [`Something was glowing by {spot1}. {Name} went closer, and found a little star, lying on the ground, with its light all flickery and faint. "I fell out of the sky," it said in a tiny, tinkly voice, "and I don't know the way back." "Don't worry," said {Name}. "We'll help you."`,
                 `Whoosh! Something small and bright came tumbling out of the sky and landed with a bump by {spot1}. It was a little star, and it looked very lost. "Please help me," it tinkled. "I need to get back into the sky before morning." "Don't worry," said {Name}. "We'll help you."`],
@@ -1922,9 +1922,9 @@ Object.entries({
     kitten: `{friend} had soft grey fur, a little pink nose, and a purr like a tiny engine.`,
     teddy: `{friend} had a patched-up ear and a red bow tie. {FHe} had been hugged so much that {fhis} fur had gone all soft and fluffy, and {fhe} gave the very best cuddles in the whole world.`,
     owl: `{friend} had big round eyes that could see in the dark, and soft feathers the colour of toffee.`,
-    fairy: `{friend} was a tiny pixie, no taller than a teacup, with wings that buzzed like a bumblebee's.`,
+    fairy: `{FHe} was no taller than a teacup, with wings that buzzed like a bumblebee's.`,
     pony: `{friend} had a white star on {fhis} nose, a long swishy tail, and hooves that went clip-clop, clip-clop, wherever {fhe} went.`,
-    hedgehog: `{friend} had a pointy nose that was always sniffing, and tiny black eyes that twinkled like currants.`
+    hedgehog: `{friend} had tiny black eyes that twinkled like currants, and the softest prickles you ever felt.`
 }).forEach(([k, t]) => { if (KIT_LITTLE.friends[k]) KIT_LITTLE.friends[k].about = t; });
 Object.assign(KIT_LITTLE.looks, { teddy: 'a big, soft brown teddy bear with a patched-up ear and a red bow tie', puppy: 'a waggy little golden dog with floppy ears',
     unicorn: 'a little white unicorn with a rainbow mane and a silver horn', pony: 'a little brown pony with a long, silky mane and a white star on its nose' });
@@ -2035,7 +2035,7 @@ Object.assign(KIT_LITTLE.places, {
                  '{Name} walked up the long, wide road to the palace, where the guards in their tall furry hats stood very still, and one of them gave {him} a tiny wink.'],
         there: ['The palace was enormous, with hundreds of windows glowing gold, a flag flying on the roof, and guards in red coats standing very straight by the gates.',
                 'Inside the palace, there were chandeliers that sparkled like stars, carpets as red as strawberries, and paintings of kings and queens from long, long ago.'],
-        wander: ['{Name} slid all the way down the grand banister. Wheee! The King laughed so much that his crown wobbled.', 'In the royal kitchen, the cook let {Name} put the cherries on top of the royal cakes.',
+        wander: ['{Name} slid all the way down the grand banister. Wheee! The King, watching from the stairs, laughed so much that his crown wobbled.', 'In the royal kitchen, the cook let {Name} put the cherries on top of the royal cakes.',
                  '{Name} sat on the throne, just for a moment, and it was very big, and very comfy.'] },
     planet: { label: 'Planet Wobble', emoji: '🟣', place: 'Planet Wobble', Place: 'Planet Wobble', inPlace: 'on Planet Wobble', water: 'the bubbling pink pond',
         helper: 'Blip, a friendly Wobbler with one big eye and a jelly-wobbly body', helperShort: 'Blip', hshe: 'she',
@@ -2118,7 +2118,7 @@ Object.assign(KIT_LITTLE.gates, {
         go: '{Name} crawled in, with {friend} close behind{papaWith}.', passage: 'The cupboard grew bigger and bigger, until it was a long corridor of shelves, full of sleeping toys, all softly snoring.',
         obstacle: 'At the end was a little wooden door with a bell on top. "Everybody push!" said {Name}. They pushed and pushed, and ding-a-ling! The door swung open.',
         view: 'There before them was the toyshop at night, glowing in the moonlight, with every toy waking up and stretching.', trip: 'a runaway marble',
-        change: { many: 'wind-up toys', one: 'a wind-up toy', look: 'with little silver keys in their backs, who whirred and clicked as they walked', papa: '{PapaHe} was still a bit fat, like a big, round spinning top, and when {papaHe} spun, {papaHe} hummed a happy tune.' },
+        change: { many: 'wind-up toys', one: 'a wind-up toy', look: 'with little silver keys in their backs, who whirred and clicked with every step', papa: '{PapaHe} was still a bit fat, like a big, round spinning top, and when {papaHe} spun, {papaHe} hummed a happy tune.' },
         back: 'they went back through the little wooden door{keeperBye}, along the corridor of shelves, and out of the toy cupboard at home' } });
 // Getting there without magic, where it makes sense
 [['river', ['boat', 'bike', 'car', 'train', 'horse', 'balloon']], ['park', ['bike', 'car', 'horse']], ['zoo', ['car', 'bike', 'train', 'balloon']],
@@ -2457,7 +2457,7 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was always a bit fat, but {
             start: [`{Name} had a secret. Today was the birthday of {helper}, and {Name} wanted to give {hher} the best surprise ever. There would need to be a cake, some decorations, and lots of friends.`],
             search: [`While {helper} was busy, {Name} gathered everything for a cake. {He} found sweet berries by {spot1}, and a little pot of honey by {spot2}. "Perfect," whispered {Name}, and {he} hid them carefully away.`,
                 `Next, {Name} tiptoed round, inviting everyone to the party. "It's a secret," {he} whispered to them all. And everyone smiled, and promised to keep the secret.`],
-            helper: [`Everyone helped with the decorations. They hung paper chains and little lanterns around {snug}, and together they made a cake, with {helper}'s name on top in pink icing.`],
+            helper: [`Everyone helped with the decorations. They hung paper chains and little lanterns around {snug}, and together they made a cake, with the berries on top and {helper}'s name in pink icing.`],
             solve: [`"Keep your eyes closed," said {Name}, leading {helper} slowly along. "Now... open them!" "SURPRISE!" shouted everyone. {helper} was so happy that {hshe} did a little dance. It was the best birthday party ever.`] },
         tries: {
             search: [`First, {Name} tried jumping. Boing! Boing! BOING! But that wasn't nearly high enough. Then {Name} tried standing on a big, wobbly stone, very carefully. Wibble, wobble... bump! Down {he} tumbled, giggling. That was two tries, and the ball was still stuck.`,
@@ -2479,9 +2479,9 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was always a bit fat, but {
             search: [`"Ready, steady, GO!" Off they went, as fast as they could go. {Name} was near the front, laughing all the way.`,
                 `Round the bend they went, over {bridge}, puffing and panting. Everyone was getting tired, but they kept going, puff, puff, puff.`] },
         den: {
-            search: [`So they gathered whatever they could find: long sticks for the walls, big leafy branches for the roof, and an old blanket for the floor. {Name} carried the big things and the little things, and bit by bit, the den began to grow.`,
+            search: [`So they gathered whatever they could find: {sticks} for the walls, {leafy} for the roof, and an old blanket for the floor. {Name} carried the big things and the little things, and bit by bit, the den began to grow.`,
                 `But then, uh-oh! Somebody leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. "Oh no!" said {Name}. Then everyone took a deep breath. "Never mind," said {Name}. "We'll build it again, even better."`],
-            solve: [`At last, the den was finished. It had a leafy roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {helper} too, and it was the cosiest place in the whole of {place}. "The best den ever," said {Name}, and it was.`] }
+            solve: [`At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {helper} too, and it was the cosiest place in the whole of {place}. "The best den ever," said {Name}, and it was.`] }
     };
     Object.keys(AL).forEach(k => { if (KIT_LITTLE.problems[k]) KIT_LITTLE.problems[k].alone = AL[k]; });
 })();
@@ -2514,7 +2514,7 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was always a bit fat, but {
             `Then Chestnut stopped, and wouldn't go any further. In front of her was a big, splashy puddle, and Chestnut did not like puddles at all. "It's only water," said {Name} kindly, stroking her nose. Then {he} showed her the way round the side, and Chestnut stepped round it very carefully, with a happy snort.`,
             `Then Chestnut spotted a tree full of juicy apples, and trotted straight over for a snack. "Chestnut, this isn't the way!" laughed {Name}. So {he} let her have just one apple, crunch, and then she trotted back onto the path, very pleased with herself.`],
         tractor: [
-            `Then, squelch! The big back wheel sank deep into the mud, and the tractor wouldn't move. Brrrm, brrrm went the engine, but they were stuck. So {Name} found some old planks, and pushed them under the wheel, and with one more brrrm, out they came. Hooray!`,
+            `Then, squelch! The big back wheel sank deep into the mud, and the tractor wouldn't move. Brrrm, brrrm went the engine, but they were stuck. So {Name} found some old planks, and pushed them under the wheel, and with one more brrrm, out the tractor came. Hooray!`,
             `Then a mother hen and all her chicks stepped out in front of the tractor, one, two, three, four, five, six, walking very slowly across the lane. So {Name} stopped, and waited, and counted every chick, until they had all reached the other side.`],
         boat: [
             `Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. "Hmm," said {Name}. So everybody blew into the sail, as hard as they could, puff, puff, puff, until a friendly breeze came along and joined in, and off they sailed again.`,
@@ -2709,6 +2709,68 @@ Object.assign(KIT_LITTLE.quirks, {
     KIT_LITTLE.charTypes.pixie.skill.push(`{X} gave a special pixie whistle, and a sprinkle of glowing lights floated down, showing them just where to find {step}.`);
 })();
 
+
+// V0.93: lessons from review A. Moments that belong to each adventure, steps that can be spotted, and fixes to the new storylines.
+(function () {
+    const PR = KIT_LITTLE.problems, PL = KIT_LITTLE.places;
+    // the strong and flying moments: one that fits each adventure (where the old ones didn't)
+    KIT_LITTLE.powers.strong.use = KIT_LITTLE.powers.strong.use.slice(0, 2).map(t => t.replace('lifted the rock as easily', 'lifted it as easily'));
+    KIT_LITTLE.powers.fly.use[1] = `"Hold on!" said {Name}, and up {he} flew, swooping and gliding like a bird. "I can see {step}!" {he} called, and floated gently back down to show everyone.`;
+    const lookUnder = what => `"I'll look underneath," said {Name}. With {his} super strength, {he} lifted {heavy} as easily as a feather, and peeped below. No ${what} there, only a very surprised beetle. {He} set it gently back down.`;
+    PR.teddy.strong = lookUnder('Mr Buttons');
+    PR.crown.strong = lookUnder('crown');
+    PR.den.strong = `{Name} carried the biggest, heaviest piece of all, as easily as a feather, and laid it right across the top, to hold the roof up. "Now that's a strong den," said {Name}.`;
+    PR.poorly.strong = `{Name} carried {helper}'s whole bed over to the window, as easily as a feather, so that {helper} could see the stars. "Oh, that's much better," sniffed {helper}.`;
+    PR.tries.strong = `{Name} used {his} super strength to roll a great big stone over, to stand on. But even standing on top, the red ball was still too high. "Hmm," said {Name}. "Even super strength can't do everything."`;
+    PR.alien.strong = `{Name} held the little spaceship steady with {his} super strength, while Pling peeped underneath. "Thank you," said Pling. "It's ever so heavy, for something so small."`;
+    PR.elves.strong = `{Name} lifted the great heavy workbench, as easily as a feather, and peeped underneath. There was a tiny thread, glinting. "The elves were here," whispered {Name}.`;
+    PR.birthday.strong = `{Name} carried the great big party table all by {him}self, as easily as a feather, and set it down by {snug}, ready for the party.`;
+    // steps that can be spotted, and that haven't been found already
+    PR.birthday.step = 'some pretty flowers for the party table'; PR.birthday.steps = ['some pretty flowers for the party table', 'a little lantern for the party'];
+    PR.crown.step = 'where the sparkly trail went next'; PR.crown.steps = ['where the sparkly trail went next'];
+
+    // the borrowed teddy: footprints to follow, and a little one you can picture
+    Object.assign(PR.teddy.plot2, {
+        start: [`{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons, and tucked Mr Buttons up for a rest by {spot1}. But when {Name} came back, Mr Buttons was gone! In the very same spot lay a tiny shiny pebble, like a little thank-you, and a row of tiny footprints, no bigger than buttons, going away. "Somebody has borrowed Mr Buttons," said {Name}. "Let's find out who."`,
+                `{Name} sat down for a little rest, with Mr Buttons, {his} soft old teddy with one button eye, beside {him}. But when {Name} looked round, Mr Buttons wasn't there! All that was left was a row of tiny footprints, no bigger than buttons, going away. "Somebody has borrowed Mr Buttons," said {Name}. "Let's find out who."`],
+        search: [`{Name} followed the tiny footprints, past {spot2} and round {spot3}. Then {he} heard something: a tiny voice, humming a lullaby, very softly, somewhere close by. "Listen," whispered {Name}. "Somebody is singing Mr Buttons to sleep."`,
+                 `They tiptoed after the tiny footprints, this way and that, as quiet as quiet can be. Soon they could hear the humming again, closer and closer. "Mr Buttons is being well looked after," whispered {Name}. "Whoever it is, they're being very gentle."`],
+        setback: [`Then the humming stopped. {Name} stood very still and listened, but there was nothing to hear at all. "Oh," whispered {Name}. "Now which way do we go?"`,
+                  `Then {Name} found a little bed, all soft and snug, just the right size for Mr Buttons. But it was empty. "Somebody was here," said {Name}. "And not very long ago."`],
+        helper: [`Just then, {helper} came along. "Are you looking for Mr Buttons?" {hshe} asked, with a little smile. "I know who borrowed your friend. It was my littlest cousin. My little cousin is a bit afraid of the dark, you see, and needed something to cuddle. Come with me, but very quietly."`],
+        solve: [`And there, by {snug}, was {helper}'s littlest cousin, very small, with big round eyes, holding Mr Buttons tight. "I'm sorry," whispered the little one. "I only borrowed your friend. It's so dark at night, and Mr Buttons is so cuddly." {Name} smiled a big, kind smile. "You can cuddle Mr Buttons until you fall asleep," said {Name}. So they all sat together while the little one drifted off. Then {Name} tucked a soft blanket round the little one, and tiptoed away with Mr Buttons.`,
+                `By {snug}, fast asleep, was {helper}'s littlest cousin, very small, with Mr Buttons in a great big hug. {Name} didn't have the heart to wake the little one, so {he} sat down and waited. When the little one woke up, {Name} said gently, "That's Mr Buttons. Mr Buttons lives with me, but you can come and visit whenever you like." The little one gave Mr Buttons one last squeeze, and gave {Name} a shy little smile. And from then on, they were the very best of friends.`],
+        step: 'some more tiny footprints', steps: ['some more tiny footprints', 'where the humming was coming from'] });
+    PR.teddy.notTeddy.push([/a button\. A button! But no, it was only an ordinary button\./g, 'a scrap of grey wool. Grey wool! But no, it was only an ordinary scrap of wool.'], [/soft old teddy with one button eye/g, 'soft old toy elephant with one floppy ear']);
+    // Mr Buttons's setback: not somewhere they've just looked
+    PR.teddy.setback[0] = PR.teddy.setback[0].replace('peeping out from behind {spot2}', 'peeping out from somewhere close by');
+
+    // the birthday present: a party that is set up, and pictures that make sense
+    const B2 = PR.birthday.plot2;
+    B2.search[1] = B2.search[1].replace('{Name} asked everyone along the way.', '{Name} asked all the creatures {inPlace}.');
+    const party = s => s.replace('That evening, at the birthday party,', 'Then, at a little birthday party {inPlace},').replace(', holding hands,', ', side by side,');
+    B2.solve = B2.solve.map(party); B2.alone.solve = B2.alone.solve.map(party);
+    B2.step = 'some pretty things for the birthday party'; B2.steps = ['some pretty things for the birthday party', 'something bright and colourful for the party'];
+    B2.strong = `With {his} super strength, {Name} lifted {heavy}, to see if there was a present hiding underneath. There wasn't, only a very surprised beetle. "No presents under there," giggled {Name}, and set it gently back down.`;
+
+    // the den for everyone: squeeze first, then it falls, and materials that fit the place
+    Object.assign(PR.den.plot2, {
+        start: [`"Let's build a den!" said {Name}. "A little den, right here by {spot1}." So they built a small, snug den, with a roof and a tiny door, just big enough.`, PR.den.plot2.start[1]],
+        search: [`Knock, knock. It was a little mouse. "May I come in?" "Of course," said {Name}, and everyone squeezed up. Knock, knock. It was a hedgehog. "May I come in too?" "Of course!" "Everyone breathe in!" said {Name}. They all breathed in, and squeezed up tight, until there was a nose in somebody's ear and a tail tickling somebody's chin.`,
+                 `"Oh dear," said {Name}, looking at all the friends, big and small. "Our den is much too small for everyone. But nobody should be left out."`],
+        solve: [`So everybody helped. The mouse fetched little bits and pieces, the hedgehog fetched {leafy}, {Name} carried {sticks}, and {helper} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. "There's always room for one more," said {Name}, and they all snuggled down together.`, PR.den.plot2.solve[1]],
+        strong: `"I'll make more room," said {Name}. With {his} super strength, {he} lifted one side of the den right up, so that everybody could wriggle in underneath. But even so, it was still a terrible squash.` });
+    const MAT = { toyshop: ['building blocks', "soft dolls' blankets"], palace: ['long curtain poles', 'soft velvet curtains'], castle: ['old broom handles', 'thick, cosy tapestries'],
+        moon: ['long silver moon-sticks', 'shiny silver sheets'], space: ['long silver space-poles', 'soft, fluffy star-blankets'], planet: ['long wobbly jelly-sticks', 'big floppy jelly-leaves'],
+        sea: ['long pieces of driftwood', 'great big floppy seaweed'], pudding: ['long crunchy breadsticks', 'big flat wafers'], northpole: ['big blocks of snow', 'soft, fluffy blankets'],
+        desert: ['long palm sticks', 'big palm leaves'], giantland: ["a giant's lost pencils", "a giant's spotty hanky"], beach: ['long pieces of driftwood', 'big beach towels'] };
+    Object.keys(MAT).forEach(p => { if (PL[p]) { PL[p].sticks = MAT[p][0]; PL[p].leafy = MAT[p][1]; } });
+
+    // the crown in the cake stays in the palace kitchen, and the crown doesn't wobble on the King's head when it's lost
+    Object.assign(PR.crown.plot2, { stay: true, step: 'where the floury footprints went next', steps: ['where the floury footprints went next'] });
+    PR.crown.avoid = 'crown wobbled';
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2892,7 +2954,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.92';
+const APP_VERSION = '0.93';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3306,7 +3368,7 @@ function buildStory(o) {
         naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
         naughtyBye: N ? '{naughty} waved goodbye too, smiling a big, new, friendly smile.' : '',
         nhe: nhe ? 'he' : 'she', nhim: nhe ? 'him' : 'her', nhis: nhe ? 'his' : 'her', NHe: nhe ? 'He' : 'She', NHis: nhe ? 'His' : 'Her', spellFull: N && N.spell ? N.spell.full : '',
-        heavy: P.heavy || 'a great big boulder', mended: '', cA: pair ? pair[0] : '', cB: pair ? pair[1] : '', magic: T && !T.natural.includes(placeK) ? T.magic : '', water: P.water || 'the deep, cool water',
+        heavy: P.heavy || 'a great big boulder', sticks: P.sticks || 'long sticks', leafy: P.leafy || 'big leafy branches', mended: '', cA: pair ? pair[0] : '', cB: pair ? pair[1] : '', magic: T && !T.natural.includes(placeK) ? T.magic : '', water: P.water || 'the deep, cool water',
         keeper: keeper ? keeper.name : '', khe: khe ? 'he' : 'she', khis: khe ? 'his' : 'her', chant: keeper ? keeper.chant : '',
         keeperFull: keeper ? keeper.name + (() => { const kd = keeper.kind || '', w = String(keeper.name).split(' ').pop().toLowerCase();
             const rest = kd.toLowerCase().includes(w) ? kd.replace(new RegExp('^an? [^,]*?\\b' + w + 's?\\b', 'i'), '').replace(/^[ ,]+/, '') : kd; return rest ? ', ' + rest : ''; })() : '',
@@ -3440,11 +3502,11 @@ function buildStory(o) {
         // In a longer story the place is described next, so no view.
         put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
         put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
-        if (P.shrink) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny
+        if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && noF && !papa)) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny (V0.93: if there's anyone else)
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
-        put((papa ? kit.papaCame + ' ' : '') + T.setoff + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
+        put((papa ? kit.papaCame + ' ' : '') + (papa ? T.setoff.replace(/, with \{friend\}/, noF ? ', with {papa}' : ', with {papa} and {friend}') : T.setoff) + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
         if (T.onway) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
         if (n === 3 || tok.magic) put(T.journey, 'tjour.' + transK);   // V0.71: the ride itself, in a long story
         if (gateOn && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
@@ -3459,7 +3521,7 @@ function buildStory(o) {
     // --- The adventure ---
     sec = 'adventure';
     addStart();
-    if (friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
+    if (friendTr && !tiny && MO[friendTr.mood] && probK !== 'birthday') add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
     const nSearch = n >= 2 || len === 'short' ? Q.search.length : 1;   // V0.71: short stories have both steps of the adventure too
@@ -3474,11 +3536,13 @@ function buildStory(o) {
     if (TL && TL.papa && papa && !tiny) add(TL.papa, 'tlpapa.' + tellK);
     // Everyone's moments (the children's powers, the friend's skill and best thing, Papa the hero), shared out between the steps
     // of the adventure rather than all in a row, so each one comes as part of what's happening.
-    if (Q.stay) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + STAYX.source, 'i') : STAYX;   // V0.91: nobody's going anywhere
+    if (Q.stay) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + STAYX.source, 'i') : STAYX;
+    if (Q.avoid) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + Q.avoid, 'i') : new RegExp(Q.avoid, 'i');   // V0.91: nobody's going anywhere
     const skillKey = 'skill.' + (F.pal ? 'pal' : (F.petKind || F.charType || friendK));
-    const skills = F.none ? [] : pickN(F.skill, skillKey, 1);   // V0.86: one, so it isn't one more finding beat
+    const skills = F.none || probK === 'birthday' ? [] : pickN(F.skill, skillKey, 1);   // V0.86: one, so it isn't one more finding beat
     const usedUse = {};
-    const powerUse = q => { const PW = kit.powers[q.key], list = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
+    const powerUse = q => { if (Q[q.key] && typeof Q[q.key] === 'string') return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
+        const PW = kit.powers[q.key], list = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
         if (Q.stay && STAYX.test(list[i])) { const ok = list.map((t, j) => j).filter(j => !STAYX.test(list[j]) && j !== usedUse[q.key]); if (ok.length) i = ok[Math.floor(Math.random() * ok.length)]; }
         usedUse[q.key] = i;
@@ -3493,7 +3557,7 @@ function buildStory(o) {
     if (false && heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
     if (skills[1] != null && n === 3 && !(friendTr && BE[friendTr.best])) moments.push({ t: F.skill[skills[1]], id: skillKey + '#' + skills[1] });
     // V0.87: no more than three moments in the middle (Papa's trip and the child's power first), so none of them is a dead end
-    { const first = /^(ptrip|papahero|puse)/, keep = moments.filter(m => first.test(m.id)).concat(moments.filter(m => !first.test(m.id))).slice(0, Math.max(n === 3 ? 3 : 2, moments.filter(m => /^(ptrip|papahero)/.test(m.id)).length + 1)); moments.splice(0, moments.length, ...moments.filter(m => keep.includes(m))); }
+    { const first = /^(ptrip|papahero|puse)/, keep = moments.filter(m => first.test(m.id)).concat(moments.filter(m => !first.test(m.id))).slice(0, Math.max(n === 3 ? 3 : 2, moments.filter(m => first.test(m.id)).length)); moments.splice(0, moments.length, ...moments.filter(m => keep.includes(m))); }
     const gaps = nSearch >= 2 ? 3 : 2, share = Math.ceil(moments.length / gaps);
     const takeMoments = () => moments.splice(0, share).forEach(m => put(m.t, m.id));
     takeMoments();   // after the first step
