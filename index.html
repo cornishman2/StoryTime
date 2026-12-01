@@ -3433,6 +3433,14 @@ KIT_LITTLE.charTypes.giant.skill.push(`{X} peeped in through the very highest wi
     KIT_LITTLE.friendHelp.magic = `{friend} waved {fhis} hand, and a soft, warm glow lit up all around them, as bright as a lantern, so that everyone could see properly.`;
 })();
 
+// V1.14: recurring slips, swapped at the source
+(function () { const PS = KIT_LITTLE.placeSwap;
+    PS.planet.push([/\bbeetle\b/g, 'wobble-bug'], [/\bsnail\b/g, 'jelly-slug']);
+    PS.moon.push([/\bbush\b/g, 'moon-rock']); PS.space.push([/\bbush\b/g, 'space-rock']);
+    PS.northpole.push([/\bbranch\b/g, 'snowy ledge'], [/\bbeetle\b/g, 'lemming']);
+    PS.sea.push([/\btiptoed\b/g, 'swam softly'], [/\btiptoeing\b/g, 'swimming softly'], [/\btiptoe\b/g, 'swim softly'], [/\bbush\b/g, 'clump of seaweed']); })();
+KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddling pool']);
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3616,7 +3624,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.13';
+const APP_VERSION = '1.14';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4772,7 +4780,7 @@ function surprise() {
 
 function tellStory() {
     if (limitReached()) return go('limit');
-    cur = buildStory(choice); countStory(); remember(cur);
+    cur = buildStoryChecked(choice); countStory(); remember(cur);
     if (cur.plan) { const keep = makeStep; choiceFromStory(cur); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
     saveChoice(); go('story');
 }
@@ -5285,6 +5293,28 @@ function learnTotals() {
 }
 // V0.90: adventures with two storylines take turns, so the same one doesn't come twice in a row
 const STAYX = /\b(in the way|across the way|see the way|the way ahead|showed everyone the way|show(ed|ing|s)? (everyone |them |\{Name\} )?the way|lighting up the way|lead the way|pointed the way|which way to go|get past|slip past|follow me)\b/i;
+// V1.14: the app checks each finished story for the slips the reviews found, and quietly keeps the best of a few tries
+const STORY_CHECKS = [
+    [10, /\{[a-zA-Z]+\}|§F|\bundefined\b|\bNaN\b/],
+    [3, /\b[Ss]omebody (got|was feeling|asked|tripped|bumped|else got)\b/],
+    [2, /\b(a lovely, kind child|the best friend anyone could wish for)\b/] ];
+const PLACE_CHECKS = { sea: /\b(tiptoe[ds]?|tiptoeing|bush|bushes)\b/i, northpole: /\b(branch|branches|snail|bush|bushes|beetle)\b/i, moon: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i,
+    space: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i, planet: /\b(snail|ant|hedgehog|beetle)\b/i, toyshop: /\b(pond|bush|bushes|shore)\b/i, desert: /\b(snowflake|icicle)\b/i };
+function storyFaults(s) {
+    const t = (s.paras || []).join(' '), P = s.plan || {}; let f = 0;
+    STORY_CHECKS.forEach(([w, re]) => { if (re.test(t)) f += w; });
+    if (PLACE_CHECKS[P.place] && PLACE_CHECKS[P.place].test(t)) f += 2;
+    const sents = t.split(/(?<=[.!?])\s+/).filter(x => x.length > 40 && !/^"/.test(x)), seen = new Set();   // the same sentence twice (refrains are in speech marks)
+    sents.forEach(x => { if (seen.has(x)) f += 3; seen.add(x); });
+    if ((P.heroes || []).length > 1 && /\b[Tt]heir (tummy|heart|face|mind)\b/.test(t)) f += 1;
+    if ((t.match(/\bspotted\b/g) || []).length > 2) f += 2;   // too many finds
+    return f;
+}
+function buildStoryChecked(o) {
+    let best = null, bf = 1e9;
+    for (let i = 0; i < 3; i++) { const s = buildStory(o), f = storyFaults(s); if (f < bf) { best = s; bf = f; } if (f === 0) break; }
+    return best;
+}
 function pickPlot(k, want) { if (want === 1 || want === 2) return want === 2; const last = LS.get('plots', {}); const two = last[k] ? last[k] === 1 : Math.random() < .5; last[k] = two ? 2 : 1; LS.set('plots', last); return two; }
 function learnedAvoid() { const tot = learnTotals(); return new Set(Object.keys(tot).filter(k => tot[k][0] >= 3 && tot[k][0] >= 2 * tot[k][1])); }
 function learnFrom(old, title, paras, changes) {
@@ -5521,7 +5551,7 @@ function leaveStory() { go(cur && (cur.fromSaved || cur.fromLib) ? 'saved' : cur
 function newStory() {
     if (cur.kind === 'classic') return go('classics');
     if (limitReached()) return go('limit');
-    cur = buildStory(cur.choice || choice); countStory(); remember(cur); go('story');
+    cur = buildStoryChecked(cur.choice || choice); countStory(); remember(cur); go('story');
 }
 function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
 function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); }
@@ -5680,7 +5710,7 @@ function remakeAsk() {   // always ask: keep the old one, or replace it
 function remakeNew() {
     const old = saved.find(s => s.id === remakeFrom); if (!old) { remakeFrom = null; return tellStory(); }
     if (limitReached()) return go('limit');
-    const st = buildStory(choice); countStory();
+    const st = buildStoryChecked(choice); countStory();
     const s = keepStory(st, { plan: st.plan, segs: st.segs, choice: st.choice, folder: old.folder });
     remakeFrom = null; cur = Object.assign({}, s, { fromSaved: true }); remember(cur); go('story');
     toast('New version saved in ' + ((folders.find(f => f.id === old.folder) || {}).name || 'the folder') + '. The old one is kept too.');
@@ -5690,7 +5720,7 @@ function remakeReplace() {
     const warn = [old.voice ? `<b>${esc(old.voice.by)}'s recording will be deleted</b>, because the words will be different.` : '',
         old.edited ? '<b>The improvements and edits will be lost.</b>' : '', old.pic ? 'The pictures are kept, but they may not match the new story.' : ''].filter(Boolean).join('<br>');
     sheet(`Replace "${esc(old.title)}"?`, `The story will be written again with the new choices. The old words can't be got back.${warn ? '<br><br>' + warn : ''}<br><br>To keep the old one, choose "Make a new version" instead.`, 'Replace it', async () => {
-        const st = buildStory(choice); countStory();
+        const st = buildStoryChecked(choice); countStory();
         if (old.voice) { for (const k of old.voice.parts) await audioDel(old.id + '|' + k); delete old.voice; }
         Object.assign(old, { title: st.title, emoji: st.emoji, paras: st.paras, plan: st.plan, segs: st.segs, choice: st.choice, edited: false, changed: Date.now() });
         LS.set('saved', saved); remakeFrom = null; cur = Object.assign({}, old, { fromSaved: true }); remember(cur); go('story'); toast('Story replaced');
