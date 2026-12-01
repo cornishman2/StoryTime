@@ -3279,6 +3279,51 @@ KIT_LITTLE.problems.den.plot2.step = 'a big pile of {sticks}'; KIT_LITTLE.proble
 // V1.08: a giant friend helps in a giant-sized way
 KIT_LITTLE.charTypes.giant.skill.push(`{X} peeped in through the very highest windows, where nobody else could reach, and spotted {step}. "Over there!" {xhe} whispered, as quietly as a giant possibly can.`);
 
+// V1.10: lessons from Random A. One finder per story; friends help without finding; giants fit; nothing vague
+(function () {
+    const PR = KIT_LITTLE.problems, QU = KIT_LITTLE.quirks, W = KIT_LITTLE.worries, ST = KIT_LITTLE.strengths, CT = KIT_LITTLE.charTypes, PS = KIT_LITTLE.placeSwap;
+    // a helping moment for each kind of friend that doesn't find anything (used when someone else is the finder)
+    KIT_LITTLE.friendHelp = {
+        big: `{friend} carried the littlest ones on {fhis} back whenever the going got hard, so nobody's legs got too tired.`,
+        giant: `{friend} lifted everyone up, as high as {fhis} great big arms could reach, so they could see right over the top. "Up you go!" {fhe} rumbled gently.`,
+        magic: `{friend} waved {fhis} hand, and a soft, warm glow lit up all around them, so that nobody felt worried any more.`,
+        owl: `{friend} flew just above them, keeping watch with {fhis} big round eyes, so everyone felt safe.`,
+        puppy: `{friend} trotted along beside them, wagging, and every wag made everyone smile and feel braver.`,
+        kitten: `{friend} rubbed round everyone's legs, purring like a little engine, and somehow that made everything feel easier.`,
+        teddy: `{friend} held {Name}'s hand the whole way, soft and warm, and gave the best cuddles whenever anyone needed one.`,
+        small: `{friend} stayed right beside {Name}, cheering everyone on, and never once let anybody feel alone.` };
+    // giants: no carrying "across" when there's nothing to cross
+    CT.giant.skill = CT.giant.skill.filter(t => !/they were across/.test(t));
+    // vague pieces, named
+    QU.bossy.trouble = [`"Right," said {Name}. "{pal}, you go over there. Everybody else, stand here, and nobody move until I say." Everyone looked at each other. "Please?" added {Name}, a little bit late. And everyone laughed.`];
+    QU.bossy.save = [`Then a thick white mist came rolling in, and everyone started talking at once and running in circles. "STOP!" said {Name}. Everyone stopped. "Everybody hold hands," said {Name}, "and follow the sound of my voice, one step at a time." And it worked. "Thank you," everybody said. "And now," said {Name}, smiling, "what do all of you think?" Because a good leader listens, too.`];
+    QU.nosy.trouble = [`{Name} just had to peek into a little round doorway, to see who lived there. "Hello?" said a very sleepy little mouse, blinking. "Oh! Sorry," whispered {Name}, and tiptoed quickly away. "Oh, {Name}!" everyone giggled.`];
+    QU.clumsy.saveAny = [`Then {Name} tripped over {his} own feet and landed with a bump. Everybody laughed so much that all the tiredness and worry went away. "Sometimes falling over is the best medicine," giggled {Name}.`];
+    W.cross.wobble = [`{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {R} said, "Let's take a big breath together." In... and out. And the crossness began to fizzle away.`.replace('{R}', '{pal}'),
+        `"It's not fair!" said {Name}, going red in the face. Then {he} stopped. {He} counted slowly: one, two, three, four, five. And by the time {he} got to five, {he} felt calm again.`];
+    ST.peacemaker.moment[0] = `{pal} and a little rabbit began to squabble over a shiny pebble. "Mine!" "No, mine!" {Name} stepped in, as calm as anything. "How about you take turns holding it?" {he} said. The squabbling stopped, and both of them smiled.`;
+    KIT_LITTLE.friends.puppy.skill = KIT_LITTLE.friends.puppy.skill.map(t => t.replace('"I think we\'re getting closer," {fhe} whispered.', '"I can hear something, far away," {fhe} whispered. "Let\'s go and see."'));
+    // the hidden hat stays a surprise; the egg's flight hears the mother; the star's tries are all different
+    PR.oops.fly = `{Name} flew up high to look for the hat. But from up there, everything looked tiny, and the hat was nowhere to be seen. "Oh dear," said {Name}, floating back down.`;
+    PR.egg.fly = `{Name} flew up high, and from up there, {he} heard something: a long, gentle call, far, far away. "I think someone is looking for this egg," {he} said, floating back down.`;
+    PR.wishes.fly = `{Name} flew up as high as {he} could, holding the little star very gently. But the sky was much too far away, even for flying.`;
+    PR.wishes.strong = `{Name} lifted everybody up onto {his} strong shoulders, so that the star could reach higher. But the sky was still much too far away.`;
+    // the Clever Trick: the failed tries come before the clever idea
+    PR.trick.sbBefore = true;
+    // the submarine: one sentence about leaving the water
+    KIT_LITTLE.transport.submarine.magic = ' Then, with a magical wiggle, the submarine swam on and on, through water that sparkled like stars.';
+    // the toyshop: indoor versions
+    PS.toyshop.push([/"The ducks live on the pond, just round the bend,"/g, '"Mummy Duck is on the bath-toy shelf, just round the corner,"'], [/behind a bush/g, 'behind the toy box'],
+        [/The wind blew so hard that everyone had to hold hands just to keep going\./g, 'The draught blew so hard across the floor that the little toys had to hold hands.'],
+        [/When a great gust of wind came whooshing by/g, 'When a great gust of draught came whooshing under the door'], [/little mouse/g, 'little wind-up mouse']);
+    PS.sea.push([/little mouse/g, 'little fish']); PS.northpole.push([/little mouse/g, 'little lemming']); PS.moon.push([/little mouse/g, 'little moon-mouse']);
+    PS.space.push([/little mouse/g, 'little space-mouse']); PS.planet.push([/little mouse/g, 'little jelly-bug']);
+    // number slips
+    KIT_LITTLE.worries.dark.wobble = KIT_LITTLE.worries.dark.wobble.map(t => t.replace('It began to get dark. Thump, thump, went a little heart, and {Name} felt a bit scared.', 'It began to get dark. Thump, thump! {Name} felt a bit scared.'));
+    KIT_LITTLE.feelings.setback[0] = `"I feel disappointed," said {Name}, in a small voice. {R} snuggled up close. "It's all right to feel disappointed," {Rhe} said. "Feelings come, and then they go, like clouds."`;
+    KIT_LITTLE.feelings.setbackPet = [`"I feel disappointed," said {Name}, in a small voice. {R} snuggled up close, warm and soft, and that helped a lot. Feelings come, and then they go, like clouds.`];
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3462,7 +3507,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.09';
+const APP_VERSION = '1.10';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3814,10 +3859,11 @@ function buildStory(o) {
     const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
     // V1.01: who's riding with them: a pony trots, a small friend rides in the bike's basket, and Papa comes along too
     const setoffFor = s => { const fk = String(friendK) + ' ' + (F.kind || '') + ' ' + (F.petKind || ''), trot = /pony|unicorn|horse/i.test(fk), basket = transK === 'bike' && /kitten|puppy|owl|hedgehog|teddy|fairy|pixie|cat|dog/i.test(fk);
+        if (/giant/i.test(fk)) s = s.replace(/with \{friend\} [a-z ]+?(?=[.!,])/, 'with {friend} striding alongside');
         s = s.replace(/\{friend\} riding along(side| too)/, /giant/i.test(fk) ? '{friend} striding alongside' : trot ? '{friend} trotting alongside' : basket ? '{friend} in the front basket' : '{friend} riding along$1');
         if (allNames.length > 1) s = s.replace('hopped onto a bike with a shiny bell', 'hopped onto their shiny bikes').replace('Ring, ring went the bell', 'Ring, ring went the bells');
         if (!papa) return s; if (noF) return s.replace(/, with \{friend\}/, ', with {papa}');
-        return /trotting alongside|front basket/.test(s) ? s.replace(/(trotting alongside|in the front basket)/, '$1, and {papa} close behind') : s.replace(/, with \{friend\}/, ', with {papa} and {friend}'); };
+        return /trotting alongside|front basket|striding alongside/.test(s) ? s.replace(/(trotting alongside|in the front basket|striding alongside)/, '$1, and {papa} close behind') : s.replace(/, with \{friend\}/, ', with {papa} and {friend}'); };
     if (Q.avoid) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + Q.avoid, 'i') : new RegExp(Q.avoid, 'i');   // V0.91: nobody's going anywhere
 
     // The heroes' names, and how to talk about them
@@ -3870,8 +3916,8 @@ function buildStory(o) {
         const nm = o.strengthWho && peopleList()[o.strengthWho] ? peopleList()[o.strengthWho].name : null, si = nm ? ppl.findIndex(x => x.name === nm) : -1;
         strengthPlan = { key: o.strength, who: group && si >= 0 ? si : null, S: kit.strengths[o.strength] };
     }
-    { const cap2 = len === 'tiny' ? 1 : len === 'short' ? 2 : 3; let k = [worryPlan, strengthPlan, quirkPlan].filter(Boolean).length;
-      if (k > cap2 && quirkPlan) { quirkPlan = null; k--; } if (k > cap2 && strengthPlan) { strengthPlan = null; k--; } }   // V1.07: two or three traits at most, so nobody sounds like a list
+    { const cap2 = len === 'tiny' ? 1 : len === 'short' ? 2 : 3; let k = [worryPlan, strengthPlan, quirkPlan].filter(Boolean).length + (len === 'short' ? (naughtyK ? 1 : 0) + (conflictK ? 1 : 0) : 0);
+      if (k > cap2 && quirkPlan) { quirkPlan = null; k--; } if (k > cap2 && strengthPlan) { strengthPlan = null; k--; } if (k > cap2 && len === 'short' && conflictK) { conflictK = null; k--; } }   // V1.10: a short story has room for two extras   // V1.07: two or three traits at most, so nobody sounds like a list
     if (worryPlan) worryPlan.wWho = worryPlan.who;   // V0.98: a worry for them all is shown, and outgrown, by them all
 
     // Who disagrees: two of the heroes, or the hero and the friend
@@ -4044,12 +4090,12 @@ function buildStory(o) {
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
         put((papa ? kit.papaCame + ' ' : '') + setoffFor(T.setoff) + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
-        if (T.onway) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
+        if (T.onway && n >= 2) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
         if (n === 3 || tok.magic) put(T.journey, 'tjour.' + transK);   // V0.71: the ride itself, in a long story
         if (gateOn && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
         if (P.shrink) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');
         if (P.hello) put(P.hello, 'hello.' + placeK);
-        add(P.there, 'there.' + placeK);
+        if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // V1.10: a short story keeps moving
     }
     else { add(P.arrive, 'arrive.' + placeK); if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
     if (n >= 2) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
@@ -4066,10 +4112,11 @@ function buildStory(o) {
     put(Q.search[0], 'search.' + pid + '#0');
     // V0.71: a setback: they try, and it goes wrong (two in a long story, the second after the next step)
     const SBK = Q.setback || [], sbi = SBK.length ? pickN(SBK, 'setback.' + pid, Math.min(n === 3 ? 2 : 1, SBK.length)).sort((a, b) => a - b) : [];
-    if (quirkPlan && !tiny) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
+    if (quirkPlan && !tiny && n >= 2) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
     if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + pid + '#' + sbi[0]);
-    const feelR = !F.none ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
-    if (sbi[0] != null && !tiny && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? kit.feelings.setback : kit.feelings.setbackAlone, feelR ? 'feel.set' : 'feel.setA', feelFill);   // V1.06: a feeling, named
+    const petQuiet = !F.none && !F.pal && !F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK) && !tok.changeAnimal;
+    const feelR = !F.none && !petQuiet ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : petQuiet ? { n: '{friend}', he: '{fhe}', pet: true } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
+    if (sbi[0] != null && !tiny && n >= 2 && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? (feelR.pet ? kit.feelings.setbackPet : kit.feelings.setback) : kit.feelings.setbackAlone, feelR ? (feelR.pet ? 'feel.setP' : 'feel.set') : 'feel.setA', feelFill);   // V1.06: a feeling, named
     if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
@@ -4097,8 +4144,22 @@ function buildStory(o) {
     if (false && friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
     if (false && heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
     if (skills[1] != null && n === 3 && !(friendTr && BE[friendTr.best])) moments.push({ t: F.skill[skills[1]], id: skillKey + '#' + skills[1] });
+    // V1.10: only one character finds something; anyone else who would have found something helps in another way
+    const FINDER = /\{step\}|I can see|Follow me|showed everyone the way|knew just where|found a trail|pointed the way/i;
+    let finderTaken = false;
+    { const fk = String(F.petKind || F.charType || friendK || ''), FH = kit.friendHelp || {};
+      const helpKind = /giant/i.test(fk) ? 'giant' : /dragon|unicorn|pony|knight|prince|horse/i.test(fk) ? 'big' : /fairy|pixie|witch|wizard|elf|mermaid/i.test(fk) ? 'magic' : /owl/i.test(fk) ? 'owl' : /puppy|dog/i.test(fk) ? 'puppy' : /kitten|cat/i.test(fk) ? 'kitten' : /teddy/i.test(fk) ? 'teddy' : 'small';
+      const order = m => /^puse/.test(m.id) ? 0 : /^skill\./.test(m.id) ? 1 : /^papahero/.test(m.id) ? 2 : 3;
+      moments.slice().sort((a, b) => order(a) - order(b)).forEach(m => {
+          if (!FINDER.test(m.t)) return;
+          if (!finderTaken) { finderTaken = true; return; }
+          if (/^skill\./.test(m.id) && FH[helpKind]) { m.t = FH[helpKind]; m.id = 'fhelp.' + helpKind; }
+          else if (/^papahero/.test(m.id)) { const safe = kit.papaHero.filter(t => /tripped over/.test(t) && !/\{step\}/.test(t)); if (safe.length) m.t = safe[0]; else m.drop = true; }
+          else m.drop = true; });
+      moments.splice(0, moments.length, ...moments.filter(m => !m.drop)); }
     // V0.87: no more than three moments in the middle (Papa's trip and the child's power first), so none of them is a dead end
-    { const first = /^(ptrip|papahero|puse)/, keep = moments.filter(m => /^puse/.test(m.id)).concat(moments.filter(m => first.test(m.id) && !/^puse/.test(m.id))).concat(moments.filter(m => !first.test(m.id))).slice(0, Math.max(n === 3 ? 3 : 2, moments.filter(m => first.test(m.id)).length + (moments.some(m => /^skill\./.test(m.id)) ? 1 : 0))); moments.splice(0, moments.length, ...moments.filter(m => keep.includes(m))); }
+    { const first = /^(ptrip|papahero|puse)/, keep = moments.filter(m => /^puse/.test(m.id)).concat(moments.filter(m => first.test(m.id) && !/^puse/.test(m.id))).concat(moments.filter(m => !first.test(m.id))).slice(0, Math.max(n === 3 ? 3 : 2, moments.filter(m => first.test(m.id)).length + (moments.some(m => /^(skill|fhelp)\./.test(m.id)) ? 1 : 0))); const keep2 = n === 1 ? moments.filter(m => /^puse/.test(m.id)).concat(moments.filter(m => /^(skill|fhelp)\./.test(m.id)), moments.filter(m => /^(papahero|ptrip)/.test(m.id))) : keep;   // V1.10: a short story keeps three: the children's powers and the friend first
+      moments.splice(0, moments.length, ...moments.filter(m => keep2.includes(m))); }
     const gaps = nSearch >= 2 ? 3 : 2, share = Math.ceil(moments.length / gaps);
     let firstTake = true; const takeMoments = () => { const nP = firstTake ? moments.filter(m => /^puse/.test(m.id)).length : 0; firstTake = false; moments.splice(0, Math.max(share, nP)).forEach(m => put(m.t, m.id)); };
     takeMoments();   // after the first step
@@ -4110,12 +4171,13 @@ function buildStory(o) {
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
-    if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
+    if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm'];
-    if (quirkPlan) putOne(SEARCHY.includes(probK) || !quirkPlan.Q.saveAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (SEARCHY.includes(probK) || !quirkPlan.Q.saveAny ? '' : 'A'), t => forWho(t, quirkPlan.who));
+    const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t)));
+    if (quirkPlan) putOne(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A'), t => forWho(t, quirkPlan.who));
     if (strengthPlan) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(t, strengthPlan.who));   // V1.06: the strength matters   // …and then it saves the day
     add(Q.helper, 'helper.' + pid);
     if (worryPlan && !tiny && worryPlan.key === 'shy') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V0.94: shy, just as someone new says hello
@@ -4126,7 +4188,7 @@ function buildStory(o) {
     put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
     if (probK === 'trick' && N && N.spell) { add(N.won, 'nwon.' + naughtyK); tok.naughty = N.spell.name; }   // V1.07: the trickster was under a spell
-    if (!tiny && kit.feelings && !(worryPlan && wobbled) && !strengthPlan && Math.random() < .25) putOne(feelR ? kit.feelings.end : kit.feelings.endAlone, feelR ? 'feel.end' : 'feel.endA', feelFill);
+    if (!tiny && n >= 2 && kit.feelings && !(worryPlan && wobbled) && !strengthPlan && Math.random() < .25) putOne(feelR && !feelR.pet ? kit.feelings.end : kit.feelings.endAlone, feelR && !feelR.pet ? 'feel.end' : 'feel.endA', feelFill);
     const solveHad = tags[solveI] || [];
     themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (TL) add(TL.late, 'tllate.' + tellK);
@@ -4134,11 +4196,11 @@ function buildStory(o) {
     sec = 'resolve';
     if (P.endWeather) put(P.endWeather, 'weather.' + placeK);   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
-    if (E.scene && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
+    if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones (V1.01: after the party or sing-song, not before)
     const wrapLater = [];
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho)); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
-    if (strengthPlan && strengthPlan.S.end && !(worryPlan && wobbled)) wrapLater.push({ t: forWho(strengthPlan.S.end, strengthPlan.who), id: 'send.' + strengthPlan.key });
+    if (strengthPlan && strengthPlan.S.end && n >= 2 && !(worryPlan && wobbled)) wrapLater.push({ t: forWho(strengthPlan.S.end, strengthPlan.who), id: 'send.' + strengthPlan.key });
     if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
         const nearby = m => ppl.length && /garden/i.test(m.home || '');   // lives in the children's garden: comes home with them
         const leave = ppl.length ? members.filter(m => m.char && !nearby(m)) : members.slice(1);
@@ -5164,8 +5226,8 @@ function choseText(o, s) {
     const kit = MODES[S.mode].kit, L = (m, k) => k && m && m[k] ? (m[k].label || k) : '', P = s.plan || {};
     return [L(kit.places, o.place), L(kit.problems, o.problem) + (kit.problems[o.problem] && kit.problems[o.problem].plot2 ? ` (storyline ${P.plot || 1} of 2)` : ''),
         P.friend ? 'friend: ' + P.friend : 'no friend', P.papa ? P.papa + ' comes too' : '', o.transport === 'secret' ? 'the Secret Way' : o.transport && kit.transport[o.transport] ? 'going by ' + (kit.transport[o.transport].label || o.transport).toLowerCase() : '', (o.ending || P.ending) && kit.endingsList[o.ending || P.ending] ? 'ending: ' + kit.endingsList[o.ending || P.ending].label + (o.ending ? '' : ' (picked by the app)') : '',
-        o.naughty && o.naughty !== 'none' ? 'naughty one: ' + L(kit.naughty, o.naughty) : '', o.conflict && o.conflict !== 'none' ? 'falling out: ' + L(kit.conflicts, o.conflict) : '',
-        o.quirk ? 'quirk: ' + L(kit.quirks, o.quirk) : '', o.strength ? 'strength: ' + L(kit.strengths, o.strength) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
+        o.naughty && o.naughty !== 'none' ? 'naughty one: ' + L(kit.naughty, o.naughty) : '', P.conflict ? 'falling out: ' + L(kit.conflicts, P.conflict) : '',
+        P.quirk ? 'quirk: ' + L(kit.quirks, P.quirk) : '', P.strength ? 'strength: ' + L(kit.strengths, P.strength) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
 }
 // V0.92: the review instructions, with "does it make sense?" first
 function reviewText(stories) {
