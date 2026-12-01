@@ -412,7 +412,7 @@ problems: {
     door: { label: 'Magic Door', emoji: '🚪', title: '{Name} and the Magic Door',
         start: [
 `Then {Name} noticed something very strange. There, beside {spot1}, was a little door. It was painted blue, with a round golden handle. "I've never seen that door before," {he} whispered. {He} knocked gently. Knock, knock. The door swung open with a friendly creak.`,
-`As the evening light faded, {Name} spotted a soft golden glow coming from {spot2}. {He} went closer, and found a tiny door with a key in the lock. On the door was a little sign. It said: Please come in.`],
+`As the evening light faded, {Name} spotted a soft golden glow coming from {spot2}. {He} went closer, and found a tiny door with a key in the lock. On the door was a little sign. It said: Please come in. So {Name} turned the key, and the little door swung open.`],
         search: [
 `Behind the door was a winding path lit by tiny lanterns. {Name} followed it, step by step, past flowers that glowed like night-lights, and over a little bridge that played a tune when {he} walked on it. Plink, plonk, plink.`,
 `Next, {Name} found a twisty staircase that went round and round. On every step there was something new: a painting that winked, a clock that yawned, and a window that showed a different sky each time {he} looked.`],
@@ -426,7 +426,7 @@ problems: {
 `On the ground, {Name} found something tiny and shiny. It was a bean, and it glowed a soft green, like a little night-light. "A magic bean!" said {Name}. {He} pressed it gently {groundIn}, gave it a sprinkle of water, and waited. Wiggle, wiggle... up popped a green shoot, and it grew, and grew, and GREW!`,
 `{Name} noticed a tiny bean lying by {spot2}. When {he} picked it up, it whispered, "Plant me!" So {Name} pressed it {groundIn}. And before you could say "beanstalk", a green stalk curled up and up, past {high}, all the way into the clouds.`],
         search: [
-`{Name} began to climb. Up, up, up {he} went, holding on to the big green leaves. At the very top was a fluffy white cloud, soft as a pillow. The cloud was bouncy, like walking on a giant marshmallow, and on it stood a little cottage with smoke curling from the chimney.`,
+`{Name} began to climb. Up, up, up {he} went, holding on to the big green leaves. At the very top was a fluffy white cloud, soft as a pillow. The cloud was bouncy, like walking on a giant marshmallow, and on it stood a tall, crooked cottage with smoke curling from the chimney.`,
 `From inside the cottage came a small sound. Sniff. Sniff. Someone was a little bit sad.`],
         helper: [
 `{helper} had climbed up the beanstalk too. "That's the Cloud Giant's house," {hshe} whispered. "She's very gentle, but she has no one to share her tea with, so she gets a little lonely."`],
@@ -642,7 +642,7 @@ Object.assign(KIT_LITTLE.problems, {
 `So {Name} went looking for the lost notes. The first was caught by {spot1}. It sounded like "La". The second was hiding by {spot2}. It sounded like "Loo". And the third was floating by {spot3}. It sounded like "Lee".`,
 `{Name} gathered up all the notes carefully, so as not to drop a single one. They tinkled softly in {his} hands, like tiny bells.`],
         helper: [
-`"There's one more," said {helper}. "The softest note of all. It always hides somewhere cosy." And there it was, curled up by {snug}, fast asleep. It sounded like "Hmmm".`],
+`{helper} came along, and smiled. "There's one more," {hshe} said. "The softest note of all. It always hides somewhere cosy." And there it was, curled up by {snug}, fast asleep. It sounded like "Hmmm".`],
         solve: [
 `{Name} gave all the notes back to the Lullaby Bird. She fluffed her feathers and began to sing: "La, loo, lee, hmmm..." It was the softest, sweetest song in the world, and one by one, everyone's eyes began to close.`,
 `The Lullaby Bird was so happy to have her song back. "Thank you," she sang. "This song is for you." And as she sang, the whole of {place} sighed a great, sleepy sigh, and settled down for the night.`] }
@@ -892,7 +892,7 @@ Object.assign(KIT_LITTLE.places, {
 `At the North Pole, a family of polar bear cubs came sliding past on their tummies, wheee, and a snowy owl hooted hello.`],
         wander: [
 `{Name} built a snowman with a carrot nose and a stripy scarf. It looked so friendly that {Name} gave it a hug.`,
-`A family of polar bear cubs came sliding past on their tummies, wheee! {Name} slid along with them, laughing.`,
+`{Name} lay down on {his} tummy and slid along the snow, wheee, all the way to the bottom, laughing.`,
 `Above, the northern lights danced across the sky in ribbons of green and pink, like a magical curtain.`] },
     mountain: { label: 'Mountain', emoji: '⛰️', place: 'the mountain', Place: 'The mountain', inPlace: 'on the mountain',
         helper: 'Gruff the mountain goat', helperShort: 'Gruff', hshe: 'he', spots: ['a mossy boulder', 'a little mountain stream', 'a patch of purple heather'], snug: 'a cosy cave with a view of the valley',
@@ -981,9 +981,9 @@ KIT_LITTLE.transport = {
         journey: `They floated over fields and forests, rivers and towns, so quietly that they could hear the birds singing below. People waved up at them, and they waved back.{magic} Then the balloon drifted gently down, and landed {inPlace} with a soft bump.`,
         home: `Then the balloon carried them home, drifting slowly through the evening sky, as the sun went down and the first stars came out.` },
     boat: { label: 'Sailing Boat', emoji: '⛵', natural: ['forest', 'beach', 'castle', 'northpole', 'pudding'], magic: MAGIC_SEA,
-        setoff: `{Name} climbed into a little sailing boat with a white sail, with {friend} close behind. The wind filled the sail, and off they sailed, bobbing gently over the waves.`,
+        setoff: `{Name} climbed into a little sailing boat with a white sail, with {friend} close behind. The wind filled the sail, and off they sailed, bobbing gently over the water.`,
         journey: `Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello.{magic} At last, the boat bumped gently to a stop, and they stepped out {inPlace}.`,
-        home: `Then they sailed home in the little boat, rocking gently on the dark sea, with the stars twinkling above and the waves whispering below.` },
+        home: `Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.` },
     submarine: { label: 'Submarine', emoji: '🐠', natural: ['beach', 'northpole', 'pudding'], magic: ` Then the submarine gave a magical wiggle, and swam right out of the sea and up into the sky, as if the clouds were bubbles.`,
         setoff: `{Name} climbed down into a little yellow submarine, with {friend} close behind. The hatch closed with a clunk, and down, down, down they went, under the waves.`,
         journey: `Through the round windows, they saw shoals of silver fish, waving seaweed, and a big, slow turtle who winked at them. Bubbles went blub, blub, blub.{magic} Then the submarine rose up, up, up, and popped out of the water, and they climbed out {inPlace}.`,
@@ -1031,7 +1031,7 @@ KIT_LITTLE.endingsList = {
         scene: `Then the music began: a gentle, swaying tune. {Name} danced round and round, and {helper} danced too, a little bit wobbly but very happy. {naughtyJoin} They danced until their feet were tired and their hearts were full.`,
         more: `And the dancing went on, slower and slower, until everyone was yawning. {naughtyJoin}` },
     gifts: { label: 'Exchanging gifts', emoji: '🎁', festive: true,
-        scene: `Before it was time to go, everyone exchanged little gifts. {Name} gave {helper} a shiny pebble and a pretty ribbon. In return, {helper} gave {Name} a tiny glowing star, so that {he} would always remember this day. {naughtyJoin}`,
+        scene: `Before it was time to go, everyone exchanged little gifts. {Name} gave {helper} a great big thank-you hug. In return, {helper} gave {Name} a tiny glowing star, so that {he} would always remember this day. {naughtyJoin}`,
         more: `And then everyone swapped little presents, to remember the day by. {naughtyJoin}` },
     picnic: { label: 'Picnic under the stars', emoji: '🧺', festive: true,
         scene: `Then they all sat down for a picnic, as the evening grew soft and still. There were jam sandwiches, warm drinks and sweet strawberries. Everyone sat close together, and {helper} told stories while they munched happily. {naughtyJoin}`,
@@ -1359,7 +1359,7 @@ KIT_LITTLE.gates = {
         passage: `They went over the creaky old drawbridge, across the moat, where the ducks were settling down for the night.`,
         obstacle: `On the other side stood the great wooden castle gate. "Everybody push!" said {Name}. They pushed and pushed, and creak... creak... the enormous gate swung open.`,
         view: `There before them was the castle courtyard, with flags fluttering from the towers and lanterns glowing in every window.`,
-        trip: 'a wobbly cobblestone', change: { many: 'little knights and princesses', one: 'a knight', oneShe: 'a princess', look: 'in shining armour and velvet cloaks', papa: `{PapaHe} was still a bit fat, and {papaHis} armour was a little bit tight around the middle, but {papaHe} looked very brave indeed.` },
+        trip: 'a wobbly cobblestone', change: { many: 'little knights and princesses', one: 'a knight', oneShe: 'a princess', look: 'in velvet cloaks and sparkly crowns', papa: `{PapaHe} was still a bit fat, and {papaHis} armour was a little bit tight around the middle, but {papaHe} looked very brave indeed.` },
         back: `they went back through the great wooden gate{keeperBye}, and over the drawbridge` },
     desert: { keeper: { name: 'Old Tortoise', kind: 'a very old tortoise, two hundred years old', pron: 'he', chant: `Slowly, slowly, over the sand, follow the tortoise to the golden land. Under the dune and through the stone, the desert will welcome you home!` },
         start: `There is a secret way to the magic desert, and only a few people know it. It starts under the biggest sand dune, where a cool tunnel goes deep into the sand.`,
@@ -1845,9 +1845,9 @@ Object.assign(KIT_LITTLE.problems, {
     oops: { label: 'Oops, Sorry!', emoji: '🙈', title: '{Name} and the Hidden Hat',
         start: [`When {Name} arrived, {helper} was having a little snooze by {spot1}, with {hhis} best hat beside {hher}. {Name} had a cheeky idea. "Let's hide the hat," {he} giggled. "Just for a joke!" So {Name} tiptoed over, picked up the hat, and hid it somewhere very clever.`,
                 `{Name} was feeling cheeky today. {helper} had dozed off by {spot1}, with {hhis} best hat beside {hher}, and {Name} crept up, took the hat, and ran off to hide it, giggling. "Just for a joke," {he} whispered.`],
-        search: [`But when {Name} went to fetch the hat, nobody could remember where it was hidden! Was it by {spot2}? No. Was it by {spot3}? No. "Oh dear," said {Name}. "Oops."`,
+        search: [`But when {Name} went to fetch the hat, {he} couldn't remember where it was hidden! Was it by {spot2}? No. Was it by {spot3}? No. "Oh dear," said {Name}. "Oops."`,
                  `{Name} looked everywhere, and the longer the looking went on, the more wobbly {he} felt inside. The joke didn't feel very funny any more.`],
-        helper: [`Then {helper} woke up, and looked all around. "My hat," {hshe} said sadly. "My special hat. It was a present from my grandma, and now it's gone." {Name} felt a big wobbly feeling inside, and took a deep breath. "We hid it," said {Name} in a small voice. "It was meant to be a joke. We're really sorry."`],
+        helper: [`Then {helper} woke up, and looked all around. "My hat," {hshe} said sadly. "My special hat. It was a present from my grandma, and now it's gone." {Name} felt a big wobbly feeling inside, and took a deep breath. "{We} hid it," said {Name} in a small voice. "It was meant to be a joke. {Were} really sorry."`],
         solve: [`{helper} was quiet for a moment. Then {hshe} smiled. "Thank you for telling me the truth," {hshe} said. "That was very brave. Now, let's look together." And there it was, all along, right on top of {friend}'s head! Everyone laughed, even {helper}. {Name} gave the hat back very gently, with a big hug, and decided that the best jokes are the ones that make everyone laugh.`,
                 `{helper} gave {Name} a big hug. "Everybody makes mistakes," {hshe} said. "Saying sorry is the brave part." Then everybody looked together, and soon {friend} found the hat, tucked away in {snug}. {Name} gave it back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh.`] },
     den: { label: 'Making a Den', emoji: '🏕️', title: '{Name} and the Best Den Ever',
@@ -2294,7 +2294,7 @@ Object.assign(KIT_LITTLE.problems, {
         start: [`By {spot1}, {Name} found an egg. It was big, as big as a football, speckled blue and gold, and warm. "Whose egg is this?" wondered {Name}. Just then, it gave a little wobble.`,
                 `Hidden by {spot1}, all on its own, was a big speckled egg, blue and gold, and as warm as toast. "It needs looking after," said {Name}, and picked it up, very, very gently.`],
         search: [`{Name} wrapped the egg in a soft scarf to keep it warm, and carried it carefully, carefully, the way you carry something very precious. Every now and then, it gave a little tap from the inside: tap, tap, tap.`,
-                 `They asked everyone they met: "Is this your egg?" But it wasn't the hen's egg, and it wasn't the duck's egg, and it wasn't anyone's egg at all. Then the egg wobbled and rocked, and a tiny crack appeared.`],
+                 `They asked everyone they met: "Is this your egg?" But nobody they asked had lost an egg. Then the egg wobbled and rocked, and a tiny crack appeared.`],
         helper: [`{helper} took one look and smiled. "Oh my," {hshe} said. "I think it's about to hatch. Quick, keep it nice and warm, and be very quiet."`],
         solve: [`Crack... crack... CRACK! Out popped a tiny dragon, green and gold, with little wings and big, sleepy eyes. It gave a tiny, happy hiccup, and out came a puff of warm, sparkly smoke. "Hello, little one," whispered {Name}. Then, from far away, came a gentle call, and a big, kind mother dragon came gliding down. "My baby!" she said. "Thank you for keeping my egg safe." And the little dragon snuggled under her wing, happy and home.`,
                 `Crack... crack... CRACK! Out tumbled a tiny baby dinosaur, with a stubby tail and the softest little squeak. It blinked, and snuggled into the scarf. Just then, the ground went thump, thump, and a big, gentle mother dinosaur came looking for her baby. She nuzzled the little one, and gave everyone a big, grateful nuzzle too. "Thank you for looking after my egg," she rumbled softly.`] } });
@@ -2518,7 +2518,7 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was a bit fat, but {papaHe}
             `Then a mother hen and all her chicks stepped out in front of the tractor, one, two, three, four, five, six, walking very slowly across the lane. So {Name} stopped, and waited, and counted every chick, until they had all reached the other side.`],
         boat: [
             `Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. "Hmm," said {Name}. So everybody blew into the sail, as hard as they could, puff, puff, puff, until a friendly breeze came along and joined in, and off they sailed again.`,
-            `Then the boat gave a bump. Something big and grey was right in the way. It was a whale, fast asleep! "Excuse me," whispered {Name}, very gently. The whale opened one sleepy eye, gave a great big yawn, and slowly swam aside to let them pass.`],
+            `Then the boat gave a bump. Something big and grey was right in the way. It was a big old turtle, fast asleep! "Excuse me," whispered {Name}, very gently. The turtle opened one sleepy eye, gave a great big yawn, and slowly swam aside to let them pass.`],
         hovercraft: [
             `Then, pffft! The big puffy skirt began to go flat, and the hovercraft sank down with a sigh. "There's a little hole," said {Name}. {He} found a sticky patch and pressed it on, very firmly. Whoosh! Up puffed the skirt again, and away they zoomed.`,
             `Then the hovercraft skimmed straight into a great cloud of bubbles, and nobody could see a thing. "Slow down!" laughed {Name}, and they drifted along very gently, until the bubbles popped, one by one, and the way was clear.`],
@@ -2632,7 +2632,7 @@ Object.assign(KIT_LITTLE.quirks, {
 (function () {
     const HEAVY = { toyshop: 'a great big wooden toy box', castle: 'an enormous old treasure chest', palace: 'an enormous royal treasure chest', moon: 'a great big moon rock', space: 'a great big space rock',
         planet: 'a great big wobbly jelly boulder', sea: 'a great big barnacly rock', pudding: 'an enormous chocolate boulder', giantland: "a giant's lost marble, as big as a car", garden: 'a fallen flowerpot, as big as a house',
-        northpole: 'a great big block of ice', dino: 'an enormous dinosaur egg, luckily empty', faraway: 'a great big boulder' };
+        northpole: 'a great big block of ice', dino: 'an enormous old dinosaur bone', faraway: 'a great big boulder' };
     Object.keys(KIT_LITTLE.places).forEach(k => { KIT_LITTLE.places[k].heavy = HEAVY[k] || 'a great big boulder'; });
 })();
 
@@ -2877,6 +2877,38 @@ Object.assign(KIT_LITTLE.quirks, {
         `"Flour and sugar, butter and eggs," laughed {Name}, "and one golden crown, to finish it off!"`];
 })();
 
+
+// V0.97: lessons from review C
+(function () {
+    const PR = KIT_LITTLE.problems;
+    // super strength that fits every adventure (the old "something heavy in the way" only where something is in the way)
+    Object.assign(PR.storm, { strong: `When a great gust of wind came whooshing by, {Name} held on tight to everyone with {his} super strength, so that nobody blew away.`, step: 'somewhere cosy to shelter', steps: ['somewhere cosy to shelter'] });
+    PR.door.strong = `Further along, a great stone gate was shut tight. With {his} super strength, {Name} pushed it open, as easily as a feather. Creak!`;
+    Object.assign(PR.bean, { strong: `When the beanstalk swayed in the wind, {Name} held on with {his} super strength, and held everybody else on too.`, step: 'the little cottage, peeping through the mist', steps: ['the little cottage, peeping through the mist'] });
+    PR.wishes.strong = `{Name} tried throwing the star up into the sky with {his} super strength, very gently. Up it went, higher than anything... and floated back down again. "Even super strength isn't enough," sighed the little star.`;
+    PR.treasure.strong = `"I think the next clue is under here," said {Name}, and with {his} super strength, {he} lifted {heavy} as easily as a feather. And there, underneath, was the next clue!`;
+    PR.rainbow.strong = `The way to the rainbow went up a steep hill, and everyone's legs grew tired. So {Name} carried everybody up, one at a time, as easily as a feather.`;
+    PR.duckling.strong = `A big, low branch was in the duckling's way. {Name} lifted it with {his} super strength, as easily as a feather, so the duckling could waddle through.`;
+    PR.lullaby.strong = `One of the lost notes had rolled under {heavy}. With {his} super strength, {Name} lifted it as easily as a feather, and there was the note, humming softly.`;
+    PR.trick.strong = `{Name} thought about lifting Bertram out of the way with {his} super strength. But that wouldn't be kind, and {Name} was always kind with {his} strength. "We'll think of something cleverer," {he} said.`;
+    PR.oops.strong = `{Name} lifted the biggest, heaviest things to look underneath, one after another, as easily as feathers. But the hat wasn't under any of them.`;
+    PR.star.strong = `The way up was steep, so {Name} carried everybody on {his} back, as easily as a feather, up and up and up.`;
+    PR.race.strong = `With {his} super strength, {Name} could have run faster than anyone. But {he} remembered: that wouldn't be fair. So {he} ran just like everybody else.`;
+    PR.egg.strong = `The egg was heavy, but {Name} carried it as easily as a feather with {his} super strength, gently, gently, so that it never wobbled once.`;
+    Object.assign(PR.egg, { step: 'someone who might know whose egg it was', steps: ['someone who might know whose egg it was'] });
+    // Papa doesn't guide or lift where nothing needs it: he's a hero in ways that fit anywhere
+    KIT_LITTLE.papaHero = [KIT_LITTLE.papaHero[2],
+`Then {papa} told such a funny joke that everybody laughed until their tummies hurt, and suddenly nobody felt tired any more. {papa} was a hero, as always.`,
+`When things felt a bit wobbly, {papa} gave everybody one of {papaHis} famous great big bear hugs, and everyone felt brave again. {papa} was a hero, as always.`];
+    // arriving comes last: no guides after they've got there
+    PR.rainbow.arriveLast = true; PR.treasure.arriveLast = true;
+    // refrain twists that still rhyme
+    PR.door.refrain[2] = `"Little door, little door," whispered {Name}, "now I know what you're for. You're for adventures, and so much more!"`;
+    PR.trick.refrain[2] = `"Croak, croak," chuckled Bertram. "You got past me, as clever as clever can be!"`;
+    PR.oops.refrain[2] = `"Hide the hat?" said {Name}, with a smile. "Never again, and that is that!"`;
+    PR.storm.helper = PR.storm.helper.map(t => t.replace('"Come and shelter by {snug},"', '"Come and shelter with me, by {snug},"'));
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3060,7 +3092,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.97';
+const APP_VERSION = '0.98';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3378,7 +3410,7 @@ function buildStory(o) {
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
     pickAvoid = noF ? /\{(friend|friendName|friendFull|friendHello|friendBed|a_friend|fhe|fhim|fhis|FHe|FHis)\}/ : null;
-    const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] ? o.naughty : null;
+    const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] && probK !== 'trick' ? o.naughty : null;   // V0.97: Bertram is naughty enough
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
     const TR = kit.transport, others = Object.keys(TR).filter(k => !TR[k].gate);
@@ -3464,7 +3496,7 @@ function buildStory(o) {
     const keeperIn = keeper && (names.includes(keeper.name) || F.name === keeper.name);
     const khe = keeper && keeper.pron === 'he';
     let speaker = 0;
-    const tok = {
+    const tok = { We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm",
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
@@ -3628,7 +3660,7 @@ function buildStory(o) {
     sec = 'adventure';
     addStart();
     if (Q.refrain) glue(Q.refrain[0], 'refrain.' + pid + '#0');   // V0.96: the refrain, for joining in
-    if (friendTr && !tiny && MO[friendTr.mood] && probK !== 'birthday') add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
+    if (friendTr && !tiny && MO[friendTr.mood] && probK !== 'birthday' && probK !== 'oops') add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
     const nSearch = n >= 2 || len === 'short' ? Q.search.length : 1;   // V0.71: short stories have both steps of the adventure too
@@ -3674,7 +3706,7 @@ function buildStory(o) {
     if (N) { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
     if (C) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
-    for (let i = 1; i < nSearch; i++) { if (i === 1 && sbi[1] != null && Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null && !Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
+    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null && !Q.sbBefore) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
