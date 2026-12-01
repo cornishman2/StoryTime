@@ -751,7 +751,7 @@ KIT_LITTLE.powers.magic = { label: 'Magical', emoji: '🪄',
 // =====================================================================
 KIT_LITTLE.worries = {
     shy: { label: 'A bit shy', emoji: '🙈',
-        intro: `{Name} was a little bit shy. Meeting new friends made {his} tummy feel fluttery, and sometimes {he} hid away and didn't say a word.`,
+        intro: `{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.`,
         wobble: [
 `When it was time to ask for help, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. "You can do it," {fhe} whispered.`,
 `There were new faces all around, and {Name} wanted to hide. But {he} remembered: everyone feels shy sometimes, and a little smile is a good place to start.`],
@@ -2536,6 +2536,11 @@ KIT_LITTLE.papaThere = `{papa} was there too. {papa} was always a bit fat, but {
     Object.keys(OW).forEach(k => { if (KIT_LITTLE.transport[k]) KIT_LITTLE.transport[k].onway = OW[k]; });
 })();
 
+// V0.80: the shy child's brave moment, just after help arrives
+KIT_LITTLE.worries.shy.brave = [
+    `And then {Name} did something brave. {He} took a deep breath, stepped out from behind everyone, and said, "Hello. Thank you for helping us." {His} voice was small, but it was there, and {helper} gave {him} the warmest smile.`,
+    `This time, {Name} didn't hide. {He} looked up at {helper}, smiled a small smile, and said "Thank you" all on {his} own. {His} tummy still fluttered a little, but {he} felt a little bit taller.`];
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -2719,7 +2724,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '0.79';
+const APP_VERSION = '0.80';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3303,6 +3308,7 @@ function buildStory(o) {
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     add(Q.helper, 'helper.' + probK);
+    if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
@@ -3368,7 +3374,7 @@ const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'stor
 function tabsHtml() {
     const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'] };
     const t = (scr, icon, label, fn) => `<button class="${on[scr].includes(screen) ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
-    return `<nav class="tabs"><div class="in">${t('story', '📖', 'Story', "go('story')")}${t('build', '✨', 'Make', 'openBuild()')}${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
+    return `<nav class="tabs"><div class="in">${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('story', '📖', 'Story', "go('story')")}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
 }
 function render() {
     const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
@@ -5398,10 +5404,10 @@ function labGrid(text) { const hd = [...document.querySelectorAll('h2.lab')].fin
 const TOURS_LIST = [
   { id: 'start', emoji: '🧭', title: 'Getting started', sub: 'The four tabs, and who is listening', steps: [
     { say: 'Welcome to Story Fairy. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
-    { setup: goTab('saved'), target: () => $q('.tabs'), say: 'Along the bottom are four tabs: Story, Make, Stories and More.' },
-    { target: () => tabBtn(0), say: 'Story shows the story that is open, like a book lying open on the bed. Whatever you make or choose opens here.' },
+    { setup: goTab('saved'), target: () => $q('.tabs'), say: 'Along the bottom are four tabs: Stories, Make, Story and More.' },
+    { target: () => tabBtn(0), say: 'Stories keeps all your saved stories, in folders, with their pictures and stars.' },
     { target: () => tabBtn(1), say: 'Make is where you make a new story, by choosing who is in it, where it happens, and what happens.' },
-    { target: () => tabBtn(2), say: 'Stories keeps all your saved stories, in folders, with their pictures and stars.' },
+    { target: () => tabBtn(2), say: 'Story shows the story that is open, like a book lying open on the bed. Whatever you make or choose opens here.' },
     { target: () => tabBtn(3), say: 'More has everything else: who is listening, the children, your own characters, backups, and these tours.' },
     { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap More. At the top, you choose who is listening tonight. The stories are about them.' },
     { say: 'That is the end of this tour. There are more tours in More, under Help: making a story, reading and your voice, improving a story, and keeping your stories safe.' }] },
@@ -5418,7 +5424,7 @@ const TOURS_LIST = [
     { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
-    { setup: goTab('saved'), target: () => tabBtn(0), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
+    { setup: goTab('saved'), target: () => tabBtn(2), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
     { target: () => $q('#readbtn'), say: 'Tap the round play button, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
     { target: () => $q('#bar'), say: 'While it is reading, the strip changes into Back, Pause, Stop and Next. Pause carries on from the same place. Stop goes back to the beginning.' },
@@ -5435,7 +5441,7 @@ const TOURS_LIST = [
     { target: () => $q('#imp-save'), say: 'Step five: save. If the story has your recording, you are told which parts need recording again.' },
     { setup: () => { imp = null; screen = 'story'; render(); }, say: 'That is the end of this tour.' }] },
   { id: 'keep', emoji: '📚', title: 'Stories, folders and backups', sub: 'Folders, stars, changing choices, keeping them safe', steps: [
-    { setup: goTab('story'), target: () => tabBtn(2), say: 'Next, we will go into Stories. To get there yourself, you tap Stories at the bottom.' },
+    { setup: goTab('story'), target: () => tabBtn(0), say: 'Next, we will go into Stories. To get there yourself, you tap Stories at the bottom.' },
     { setup: goTab('saved'), target: () => $q('.folders'), say: 'This is what you see when you tap Stories. Recently heard has the last five stories you have not saved. Your saved stories live in folders.' },
     { target: () => $q('#lib-q'), say: 'To find a story, type in the search box: a name, a place, an adventure, or any word from the story or your notes. Christmas, Japan or Spike, for example.' },
     { target: () => [...document.querySelectorAll('.folder')][1], say: 'Favourites collects every story you have given a heart.' },
