@@ -3457,6 +3457,93 @@ KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddl
     PR.crown.plot2.avoid = 'crown wobbled|In the royal kitchen, the cook|fork in the path|which way'; PR.crown.avoid = 'crown wobbled|fork in the path|which way';
     PR.teddy.avoid = 'fork in the path|which way'; PR.teddy.plot2.avoid = 'fork in the path|which way'; PR.treasure.avoid = 'fork in the path|which way'; })();
 
+// V1.16: lessons from the TEST 1 review
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, R = (o, k, a, b) => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else if (Array.isArray(o[k])) o[k] = o[k].map(t => typeof t === 'string' ? t.replace(a, b) : t); };
+    const all = (a, b) => { const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else walk(o[k]); }); }; walk(K); };
+    // the Clever Trick: no "on the way" once they're there; the blocker's first words aren't the refrain's words
+    PR.trick.start[0] = PR.trick.start[0].replace(`"NOBODY gets past me!" he croaked.`, `"Ahem!" he croaked.`);
+    PR.trick.start[1] = `Before long, {tThey} came to {bridge}, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "This is MY bridge!" he croaked.`;
+    PR.trick.refrain[2] = `"Croak, croak," chuckled Bertram. "You got past me, and so did the flea!"`;
+    PR.trick.fly = `{Name} tried flying over the top, but Bertram puffed out a great big breath, and blew {him} gently back down again. "We'll have to be clever instead," said {Name}.`;
+    // a chosen naughty one in Bertram's place: their own he or she, and no big lumpy foot on a magpie
+    K.trickNaughty.unshift([/stuck out one big, lumpy foot/g, 'jumped right in the way']);
+    K.trickNaughty.push([/(?<!\{)\bHe\b(?!\})/g, '{NHe}'], [/(?<!\{)\bhe\b(?!\})/g, '{nhe}'], [/(?<!\{)\bhis\b(?!\})/g, '{nhis}'], [/(?<!\{)\bhimself\b/g, '{nhim}self'], [/(?<!\{)\bhim\b(?!\})/g, '{nhim}']);   // whatever's left is about the blocker
+    PR.trick.search[0] = `{Name} tried asking nicely. "Please will you let {meUs} past?" "NO," croaked Bertram. So {Name} tried {his} biggest, friendliest smile. "NO!" croaked Bertram, even louder. "We'll have to be clever," whispered {Name}. "Very clever indeed."`;
+    if (PR.trick.withNaughty) PR.trick.withNaughty.search[0] = PR.trick.search[0];
+    // Grumble is his own giant
+    const gr = (K.startChars || []).find(c => c.id === 'c_grumble2'); if (gr) { gr.house = 'a huge house at the top of the hill'; gr.quirk = 'his laugh is so big it shakes the leaves on the trees'; gr.look = String(gr.look || '').replace(/^Rumble's brother: /, ''); }
+    (K.startChars || []).forEach(c => { if (/^Rumble's brother: /.test(c.look || '')) c.look = c.look.replace(/^Rumble's brother: /, ''); });
+    // the Secret Way into the park starts outside it
+    if (K.gates.park) { K.gates.park.start = K.gates.park.start.replace('It starts behind the bandstand, where', 'It starts at the end of Willow Lane, where'); K.gates.park.back = K.gates.park.back.replace('along the path behind the bandstand', 'all the way back up Willow Lane'); }
+    // the borrowed teddy: a little creature to match the tiny footprints, and the teddy is shared
+    all(`It was my littlest cousin. The little one is a bit afraid`, `It was Dot, the littlest dormouse of all. Dot is a bit afraid`);
+    all(`Mr Buttons lives with me, but`, `Mr Buttons lives with {meUs}, but`);
+    all(`and tucked Mr Buttons up for a rest`, `and tucked him up for a rest`);
+    // filler that moves nothing on
+    if (K.friendHelp) { K.friendHelp.big = `{friend} gave {Name} a ride on {fhis} back, so they could see much further.`; K.friendHelp.magic = `{friend} whispered a little spell, and everyone's tired legs felt as light as feathers.`; }
+    all(`{friend} stayed right beside {Name}, cheering everyone on, and never once let anybody feel alone.`, `{friend} held on tight to {Name}'s hand, so that {he} never once felt alone.`);
+    all(`"Let's all hold hands, so that nobody gets lost." And it was a very good idea indeed.`, `"Let's ask someone who knows this place," {fhe} hooted softly. And it was a very good idea indeed.`);
+    const clear = `{Name} lifted {heavy} out of the way, as easily as a feather, so that everyone could get past. "Thank you!" said everyone.`;
+    PR.teddy.strong = clear; PR.crown.strong = clear; PR.lullaby.strong = clear;
+    PR.rainbow.strong = `The way to the rainbow went up a steep hill, and legs grew tired. So {Name} carried {others} up, as easily as a feather.`;
+    PR.star.strong = `The way up was steep, so {Name} carried {others} on {his} back, as easily as a feather, up and up and up.`;
+    // clues that lead somewhere
+    all(`and it caught {step}. Everyone cheered`, `and it shone so brightly that everyone could see the way. Everyone cheered`);
+    all(`"Look, tracks!"`, `"Look, tiny footprints, going this way!"`);
+    all(`"I can hear something, far away," {fhe} whispered. "Let's go and see."`, `"I can hear music, far away," {fhe} whispered. "Let's go and see."`);
+    all(`{friend} pricked up {fhis} floppy ears and listened carefully.`, `{friend} lifted {fhis} floppy ears and listened.`);
+    if (PR.alien.step) { PR.alien.step = "something red, shining by {spot2}"; PR.alien.steps = ["something red, shining by {spot2}", 'the big red button']; }
+    // the lanterns go out: the friend is there in the dark
+    all(`"Hello?" called {Name}, in a small voice. Nobody answered.`, `"Hello?" called {Name}, in a small voice. {friend} pressed close, warm and soft.`);
+    all(`"I can see the next little lantern along the path!"`, `"I can see a light at the end of the path!"`);
+    if (PR.door) { if (PR.door.step === 'the next little lantern along the path') PR.door.step = 'a light at the end of the path'; }
+    all(`Next, {Name} found a twisty staircase`, `Next, {Name} and {friend} found a twisty staircase`);
+    // the crown: one clue that's followed, and a mother bird (not "someone")
+    all(`"Someone went whizzing past a while ago,"`, `"A mother bird went whizzing past a while ago,"`);
+    // an ogre is an ogre
+    all(`{he} asked. The giant tried.`, `{he} asked. {naughty} tried.`);
+    // the three wishes: a star falls where they can see it, nobody throws it, and every wish can come true tonight
+    all(`As {Name} looked up at the sky, a tiny star came tumbling down,`, `Then, out of the night sky, a tiny star came tumbling down,`);
+    if (PR.wishes) ['search', 'tries', 'setback'].forEach(k => PR.wishes[k] && Array.isArray(PR.wishes[k]) && (PR.wishes[k] = PR.wishes[k].filter(t => !/threw the star up/.test(t))));
+    Object.values(K.setbacks || {}).forEach(v => Array.isArray(v) && v.splice(0, v.length, ...v.filter(t => !/threw the star up/.test(t))));
+    all(`{Name} wished for a sunny day tomorrow,`, `{Name} wished for a sky full of twinkling stars tonight,`);
+    all(`"Let's go on an adventure together," said {Name}.`, ``);
+    // refrains: "again" only fits when it's the same person, so it goes
+    Object.values(PR).forEach(p => { if (Array.isArray(p.refrain)) p.refrain = p.refrain.map(t => t.replace(/ said \{Name\} again,/g, ' said {Name},').replace(/\{Name\} whispered it again:/g, '{Name} whispered softly:')); });
+    Object.keys(K.refrains || {}).forEach(k => { if (Array.isArray(K.refrains[k])) K.refrains[k] = K.refrains[k].map(t => t.replace(/ said \{Name\} again,/g, ' said {Name},').replace(/\{Name\} whispered it again:/g, '{Name} whispered softly:')); });
+    all(`So they sang it again, to bring the colours back: "Red and orange, yellow and green, the brightest rainbow we've ever seen!"`, `"Red and orange, yellow and green," they sang softly, "the brightest rainbow we've ever seen!"`);
+    all(`{Name} saw a rainbow, so close that it seemed to start right by {spot1}.`, `{Name} saw a moonbow, a rainbow made of moonlight, so close that it seemed to start right by {spot1}.`);
+    all(/a rainbow appeared over \{place\}/g, 'a moonbow, a rainbow made of moonlight, appeared over {place}');
+    // castles: who turned into what
+    if (K.gates.castle && K.gates.castle.change) K.gates.castle.change.manyShe = 'little princesses';
+    all(`'Sir Whiskers the castle cat'`, `'Sir Whiskers, the castle cat'`);
+    if (K.places.castle && K.places.castle.helper === 'Sir Whiskers the castle cat') K.places.castle.helper = 'Sir Whiskers, the castle cat';
+    // the lost lullaby: Grumble's armchair is inside his house
+    if (K.places.giantland) K.places.giantland.snug = 'a huge, cosy armchair by the fire in his house';
+    // the spaceship: test the engine without the missing button; the bent wing is straightened by someone
+    all(`Then Pling pressed a button to test the engine. BANG!`, `Then Pling tried the engine. BANG!`);
+    all(`"Not ready yet," said Pling sadly.`, `"Not ready yet," sighed Pling.`);
+    all(`So they made sure the wing was nice and straight, and pressed`, `So they gently bent the wing back until it was nice and straight, and pressed`);
+    all(`made sure the wing was straight, and popped`, `gently bent the wing back until it was straight, and popped`);
+    all(/"What a day," (\{he\}|\{Name\}) yawned/g, '"What a night," $1 yawned');
+    // jealous: the names once, and a "them" that means someone
+    all(`and {Name} wished it belonged to {him} instead.`, `and {he} wished it was {hisTheirs} instead.`);
+    all(`"I felt jealous today, but then I was happy for them instead.`, `"I felt jealous today, but then I was happy for my friends instead.`);
+    // walking and walking (it's said already); a hat hider mumbles
+    all(/ ?They walked, and walked, until their legs were tired\. /g, ' ');
+    if (PR.oops.refrain) PR.oops.refrain = PR.oops.refrain.map(t => t.replace(/(\{he\}|\{Name\}) said in a small voice/g, '$1 mumbled').replace(/said \{Name\} in a small voice/g, 'mumbled {Name}'));
+    PR.oops.search[1] = `{Name} sat down very still. "Think, think, think," {he} whispered. But the more {he} thought, the further away the hiding place seemed.`;
+    // shy: what they actually did; the thank-you comes from the one who says it
+    all(`{He} had felt shy, but {he} had said hello to someone brand new, all by {him}self!`, `{He} had felt shy, but {he} had been brave with someone brand new, all by {him}self!`);
+    all(`and you are our special guest."`, `and you are our special {guestS}."`);
+    all(`{Name} watched the fairies dancing in a ring, and they waved {him} in to join them for one twirl.`, `{Name} watched the fairies dancing in a ring, and the fairies waved {him} in for one twirl.`);
+    // everyone means everyone there
+    all(`"Come on, slowcoach!" everyone called,`, `"Come on, slowcoach!" called {others},`);
+    all(`{He} chatted so much that everybody else forgot what they were doing too!`, `{He} chatted so much that everyone {he} met forgot what they were doing!`);
+    K.destText = [`{TThey} {tWere} off to {dest}!`, `And where {tWere} {tThey} going? All the way to {dest}!`, `Off {tThey} went, all the way to {dest}.`];
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3640,7 +3727,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.15';
+const APP_VERSION = '1.16';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4073,7 +4160,8 @@ function buildStory(o) {
     const tok = { thanker: N ? N.name : 'a little mouse', waitFor: Q.waitFor || 'everything to be sorted out', oneName: names[0], pal: palF ? F.name : palP ? cap(String(papa.name).trim()) : 'a little mouse', palPoss: palF ? F.name + "'s" : palP ? cap(String(papa.name).trim()) + "'s" : "the little mouse's",
         palHis: palF ? (F.pron === 'he' ? 'his' : 'her') : palP ? (papa.pron === 'she' ? 'her' : 'his') : 'its', palHim: palF ? (F.pron === 'he' ? 'him' : 'her') : palP ? (papa.pron === 'she' ? 'her' : 'him') : 'it',
         tripper: palF ? F.name : palP ? cap(String(papa.name).trim()) : names[0], hard: Q.hard || 'It was long, and tricky, and very tiring.', others: noF ? (papa ? cap(String(papa.name).trim()) : 'everyone else') : papa ? 'everyone else' : F.name,
-        nsaid: N && (N.said || (N.spell ? 'cackled' : 'boomed')) || 'boomed', tripOver: Q.tripOver || (kit.gates[placeK] && kit.gates[placeK].trip) || 'a little stone', We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm",
+        nsaid: N && (N.said || (N.spell ? 'cackled' : 'boomed')) || 'boomed', tripOver: Q.tripOver || (kit.gates[placeK] && kit.gates[placeK].trip) || 'a little stone', We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm", meUs: allNames.length > 1 ? 'us' : 'me', guestS: allNames.length > 1 ? 'guests' : 'guest', hisTheirs: group ? 'theirs' : his === 'his' ? 'his' : 'hers',
+        tThey: (allNames.length > 1 || !F.none || papa) ? 'they' : he, TThey: (allNames.length > 1 || !F.none || papa) ? 'They' : He, tWere: (allNames.length > 1 || !F.none || papa || group) ? 'were' : 'was',
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
@@ -4222,7 +4310,7 @@ function buildStory(o) {
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
-        put((papa ? kit.papaCame + ' ' : '') + setoffFor(T.setoff) + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off they/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
+        put((papa ? kit.papaCame + ' ' : '') + setoffFor(T.setoff) + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
         if (T.onway && n >= 2) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
         if (n === 3 || tok.magic) put(T.journey, 'tjour.' + transK);   // V0.71: the ride itself, in a long story
         if (gateOn && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
@@ -4286,6 +4374,7 @@ function buildStory(o) {
       const order = m => /^puse/.test(m.id) ? 0 : /^skill\./.test(m.id) ? 1 : /^papahero/.test(m.id) ? 2 : 3;
       if (['oops', 'race'].includes(probK)) moments.forEach(m => { if (/^skill\./.test(m.id) && !/^skill\.gfor/.test(m.id) && FH[helpKind]) { m.t = FH[helpKind]; m.id = 'fhelp.' + helpKind; } });   // V1.12
       moments.slice().sort((a, b) => order(a) - order(b)).forEach(m => {
+          if (probK === 'trick' && /\{step\}/.test(m.t) && !/^puse/.test(m.id)) { m.drop = true; return; }   // V1.16: nothing to find in a clever trick
           if (!FINDER.test(m.t)) return;
           if (!finderTaken) { finderTaken = true; return; }
           if (/^skill\./.test(m.id) && FH[helpKind]) { m.t = FH[helpKind]; m.id = 'fhelp.' + helpKind; }
@@ -4322,6 +4411,8 @@ function buildStory(o) {
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
+    { let ii = -1; for (let k = parts.length - 1; k >= 0; k--) if (/"I've got an idea\."/.test(parts[k])) { ii = k; break; }   // V1.16: hints and moments come before "I've got an idea", not between it and the trick
+      if (probK === 'trick' && ii >= 0 && ii < parts.length - 1) parts.push(parts.splice(ii, 1)[0]); }
     put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
     if (strengthPlan && strengthPlan.key === 'thankful') putOne(strengthPlan.S.moment, 'smoment.thankful', t => forWho(t, strengthPlan.who));   // V1.12: thanks, once there's been help
@@ -4336,10 +4427,6 @@ function buildStory(o) {
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
     if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.' : 'And {friend}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.', 'bgift');   // V1.13
-    late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones (V1.01: after the party or sing-song, not before)
-    const wrapLater = [];
-    if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho)); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
-    if (strengthPlan && strengthPlan.S.end && n >= 2 && !(worryPlan && wobbled)) wrapLater.push({ t: forWho(strengthPlan.S.end, strengthPlan.who), id: 'send.' + strengthPlan.key });
     if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
         const nearby = m => ppl.length && /garden/i.test(m.home || '');   // lives in the children's garden: comes home with them
         const leave = ppl.length ? members.filter(m => m.char && !nearby(m)) : members.slice(1);
@@ -4357,6 +4444,11 @@ function buildStory(o) {
         put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
         setCast(members.filter(m => !m.char));
     }
+    // V1.16: once they're on their way home: Papa carries them, and what they learnt
+    late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones (V1.01: after the party or sing-song, not before)
+    const wrapLater = [];
+    if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^On the way home, (\w)/, (m, c) => 'Later, ' + c)); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
+    if (strengthPlan && strengthPlan.S.end && n >= 2 && !(worryPlan && wobbled)) wrapLater.push({ t: forWho(strengthPlan.S.end, strengthPlan.who), id: 'send.' + strengthPlan.key });
     if (SE) add(SE.end, 'send.' + seasonK);
     if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
@@ -4366,6 +4458,7 @@ function buildStory(o) {
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
     else { if (endK === 'happily') put(kit.happilyLine, 'happily'); add(kit.goodnight, 'gnight'); }   // V1.03: the goodnight is always last
+    if (parts.length && !/goodnight/i.test(parts[parts.length - 1])) glue('Goodnight, {NameAll}.', 'gnight+');   // V1.16: every story ends with a goodnight
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
     const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat(F.none ? [] : [{ name: F.name, look: lookOf(F.name, F) }]);
@@ -4384,6 +4477,7 @@ function buildStory(o) {
       if (allNames.length > 1) parts.forEach((t, i) => { parts[i] = t.replace(/\b([Tt]heir) (tummy|heart|face|head|nose|mind)\b/g, (m, a, b) => a + ' ' + b + 's'); });
       (Q.swap || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b); }));
       parts.forEach((t, i) => { parts[i] = t.replace(/([a-z]) with a soft bump/g, '$1, with a soft bump'); });
+      parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
