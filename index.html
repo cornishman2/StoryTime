@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.55';
+const APP_VERSION = '1.56';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5499,7 +5499,7 @@ function welcomeStart() { wz = { step: 0, name: '', inStory: true, pron: 'he', p
 function welcomeHtml() {
     const w = wz, dots = `<div class="wzdots">${[0, 1, 2, 3, 4].map(i => `<i class="${i === w.step ? 'on' : ''}"></i>`).join('')}</div>`;
     const next = (label, fn) => `<button class="go" onclick="${fn}">${label}</button>`;
-    const nav = (prev, fn) => `<div style="display:flex;gap:10px;align-items:stretch;margin-top:22px"><button class="btn" style="flex:1;margin:0;font-size:16px;white-space:nowrap;padding-left:8px;padding-right:8px" onclick="wzGo(${prev})">◀ Previous</button><button class="go" style="flex:2;margin:0" onclick="${fn}">Next ▶</button></div>`;   // V1.54: Previous and Next side by side
+    const nav = (prev, fn) => `<div style="display:flex;gap:10px;align-items:stretch;margin-top:22px"><button class="btn" style="flex:1;margin:0;font-size:20px;font-weight:800;white-space:nowrap;padding:16px 8px;border-radius:24px" onclick="wzGo(${prev})">◀ Previous</button><button class="go" style="flex:1;margin:0;font-size:20px;white-space:nowrap;padding:16px 8px" onclick="${fn}">Next ▶</button></div>`;   // V1.54: Previous and Next side by side
     if (w.step === 0) return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Original stories, just like magic</p></div>
       <div class="card wz"><p>Story Fairy's story engine makes up a brand-new story every time, with your children as the heroes, and Story Fairy reads it aloud. You can record your own voice reading them, and send them to your children wherever they are: at home, in hospital, or while you're away.</p>
       <p>It only takes a minute to set up. You'll add your name, choose a PIN, and add the children's names.</p></div>
