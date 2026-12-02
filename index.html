@@ -3913,7 +3913,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.21';
+const APP_VERSION = '1.22';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5572,6 +5572,7 @@ async function editSave(quiet) {
         }
         saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved);
     } else s = keepStory(Object.assign({}, old, { title, paras }), { edited: true, plan: old.plan, segs: old.segs, choice: old.choice });
+    stamp(s, d.fromAI || d.mode === 'paste' || d.pasted ? 'improved' : 'edited');   // V1.22
     if (s.aiAt && (quiet || editDraft.fromAI || d.mode === 'paste' || editDraft.pasted)) { delete s.aiAt; LS.set('saved', saved); }
     cur = Object.assign({}, s, { fromSaved: true }); editDraft = null; go('story');
     if (quiet) return;
@@ -5908,7 +5909,9 @@ function newStory() {
 function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
 function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); const e = document.getElementById('tsz-demo'); if (e) e.style.fontSize = S.fontSize + 'px'; }
 function keepStory(st, extra) {
-    const s = Object.assign({ id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now(), folder: (saved.find(x => x.id === st.id) || {}).folder || 'f_main' }, extra || {});
+    const was = saved.find(x => x.id === st.id), h = Object.assign({}, st.hist, was && was.hist);   // V1.22: the history carries on
+    if (!h.made) h.made = st.time || Date.now(); if (!h.saved) h.saved = was && was.time || Date.now();
+    const s = Object.assign({ hist: h,  id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now(), folder: (saved.find(x => x.id === st.id) || {}).folder || 'f_main' }, extra || {});
     saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
 }
 /** Save the open story: choose which folder it goes in. */
@@ -6033,6 +6036,8 @@ function expandHtml(s) {
         <button class="addpic" onclick="addPicFor('${s.id}','choose')">📷<span>Choose</span></button><button class="addpic" onclick="addPicFor('${s.id}','paste')">📋<span>Paste</span></button></div>
       <p class="hint" style="margin-top:2px">${pics.length > 1 ? 'The cover shows first; the others appear through the story as it is read.' : 'The first picture is the cover. More pictures appear through the story as it is read.'}</p>
       <label class="lab2">Notes</label><textarea class="inp" rows="2" maxlength="600" placeholder="Your own notes, for example: the girls loved the tunnel bit" onchange="setNotes('${s.id}',this.value)">${esc(s.notes || '')}</textarea>
+      <label class="lab2">History</label>
+      <div class="chtable">${historyRows(s).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="openSaved('${s.id}')">📖 Open</button><button class="btn" style="flex:1;margin:0" onclick="moveAsk('${s.id}')">📁 Move</button><button class="btn red" style="flex:1;margin:0" onclick="askRemoveSaved('${s.id}')">🗑️ Delete</button></div>
       ${(s.segs || []).length || s.kind === 'classic' ? `<button class="small" style="margin-top:10px" onclick="hideStory('${s.id}')">👎 ${s.kind === 'classic' ? 'Take off the Classic Tales shelf' : "Don't use these story pieces again"}</button>` : ''}
     </div>`;
@@ -6087,11 +6092,53 @@ function remakeReplace() {
         const st = buildStoryChecked(choice); countStory();
         if (old.voice) { for (const k of old.voice.parts) await audioDel(old.id + '|' + k); delete old.voice; }
         Object.assign(old, { title: st.title, emoji: st.emoji, paras: st.paras, plan: st.plan, segs: st.segs, choice: st.choice, edited: false, changed: Date.now() });
+        old.hist = Object.assign({}, old.hist, { remade: Date.now() }); delete old.hist.improved; delete old.hist.edited; delete old.hist.recorded;
         LS.set('saved', saved); remakeFrom = null; cur = Object.assign({}, old, { fromSaved: true }); remember(cur); go('story'); toast('Story replaced');
     }, true);
 }
 function whenText(t) { const d = new Date(t || Date.now()); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
 function touched(s) { if (s) { s.changed = Date.now(); LS.set('saved', saved); } }
+// V1.22: each saved story keeps its own history: made, saved, improved, edited, read, recorded, sent, received; "backed up" comes from the last backup
+function stamp(s, key, v) { if (!s) return; s.hist = Object.assign({}, s.hist, { [key]: v === undefined ? Date.now() : v }); LS.set('saved', saved); }
+function niceWhen(t) {
+    const d = new Date(t), now = new Date(), day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const diff = Math.round((day(now) - day(d)) / 86400000), hm = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    if (diff === 0) return 'Today ' + hm;
+    if (diff === 1) return 'Yesterday ' + hm;
+    if (d.getFullYear() === now.getFullYear()) return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '') + ', ' + hm;
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const niceWhenIn = t => niceWhen(t).replace(/^(Today|Yesterday)/, m => m.toLowerCase());   // inside a sentence: "last today 19:42"
+const timesText = n => n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times';
+function historyRows(s) {
+    const h = s.hist || {}, rows = [], savedAt = h.saved || s.time;
+    if (h.received) rows.push(['Received', (h.received.from ? 'from ' + h.received.from + ', ' : '') + niceWhenIn(h.received.at)]);
+    else if (h.made && savedAt && Math.abs(savedAt - h.made) > 5 * 60000) rows.push(['Created', niceWhen(h.made)]);
+    if (savedAt && !s.pending) rows.push(['Saved', niceWhen(savedAt)]);
+    if (h.remade) rows.push(['Choices changed', niceWhen(h.remade)]);
+    if (h.improved) rows.push(['Improved', niceWhen(h.improved)]);
+    if (h.edited) rows.push(['Edited', niceWhen(h.edited)]);
+    if (s.edited && !h.improved && !h.edited) rows.push(['Improved or edited', 'Yes (before dates were kept)']);
+    if (s.voice) rows.push(['Recorded', 'by ' + s.voice.by + (h.recorded ? ', ' + niceWhenIn(h.recorded) : '')]);
+    if (h.read) rows.push(['Read', `${timesText(h.read.n)}, last ${niceWhenIn(h.read.at)}${h.read.how ? ' (' + h.read.how + ')' : ''}`]);
+    if (h.sent) rows.push(['Sent', `${h.sent.how}, ${niceWhenIn(h.sent.at)}${h.sent.n > 1 ? ' (' + timesText(h.sent.n) + ')' : ''}`]);
+    const lb = LS.get('lastBackup', 0), last = Math.max(savedAt || 0, h.improved || 0, h.edited || 0, h.remade || 0, h.recorded || 0, h.received ? h.received.at : 0, s.changed || 0);
+    rows.push(['Backed up', !lb ? 'Not yet' : lb >= last ? '✓ ' + niceWhen(lb) : 'Not since it was changed']);
+    return rows;
+}
+function countRead(c) {   // counted once most of the story has been read, so a quick test doesn't count
+    const s = saved.find(x => x.id === c.id && !x.pending); if (!s) return;
+    const old = (s.hist || {}).read || {}, rec = s.voice && s.voice.parts.length > s.paras.length / 2;
+    stamp(s, 'read', { n: (old.n || 0) + 1, at: Date.now(), how: rec ? 'read by ' + s.voice.by : 'phone voice' });
+}
+function markSent(id, how) { const s = saved.find(x => x.id === id); if (!s) return; const old = (s.hist || {}).sent || {}; stamp(s, 'sent', { n: (old.n || 0) + 1, at: Date.now(), how }); }
+const cleanHist = h => {   // for stories coming in from a file
+    if (!h || typeof h !== 'object') return undefined; const o = {}, num = v => +v > 0 ? +v : 0, str = (v, n) => String(v || '').slice(0, n);
+    ['made', 'saved', 'improved', 'edited', 'remade', 'recorded'].forEach(k => { if (num(h[k])) o[k] = num(h[k]); });
+    ['read', 'sent'].forEach(k => { if (h[k] && num(h[k].at)) o[k] = { at: num(h[k].at), n: Math.max(1, Math.min(9999, +h[k].n || 1)), how: str(h[k].how, 40) }; });
+    if (h.received && num(h.received.at)) o.received = { at: num(h.received.at), from: str(h.received.from, 30) };
+    return o;
+};
 function setFav(id) { const s = saved.find(x => x.id === id); if (!s) return; s.fav = !s.fav; LS.set('saved', saved); render(); }
 function setStars(id, n) { const s = saved.find(x => x.id === id); if (!s) return; s.stars = s.stars === n ? 0 : n; LS.set('saved', saved); render(); }
 function libTick(id) { libSel = libSel.includes(id) ? libSel.filter(x => x !== id) : libSel.concat(id); render(); }
@@ -6228,7 +6275,7 @@ async function importFile(f) {
         const clean = t => String(t || '').slice(0, 4000);
         for (const s of fresh) {
             const n = { id: String(s.id).slice(0, 40), title: clean(s.title).slice(0, 120), emoji: [...String(s.emoji || '📖')].slice(0, 2).join(''), paras: s.paras.slice(0, 120).map(clean), kind: s.kind === 'classic' ? 'classic' : 'kit',
-                from: clean(s.from).slice(0, 60), plan: s.plan, choice: s.choice, segs: s.segs, edited: !!s.edited, fav: !!s.fav, stars: Math.max(0, Math.min(5, +s.stars || 0)), time: +s.time || Date.now(), folder: fmap[s.folder] || 'f_main' };
+                from: clean(s.from).slice(0, 60), plan: s.plan, choice: s.choice, segs: s.segs, edited: !!s.edited, fav: !!s.fav, stars: Math.max(0, Math.min(5, +s.stars || 0)), time: +s.time || Date.now(), folder: fmap[s.folder] || 'f_main', hist: cleanHist(s.hist) };
             if (s.voice && Array.isArray(s.voice.parts)) n.voice = { by: clean(s.voice.by).slice(0, 20) || 'Someone special', parts: s.voice.parts.map(Number).filter(k => k >= -1) };
             if (s.pic) n.pic = Date.now();
             if (Array.isArray(s.morePics)) n.morePics = s.morePics.filter(p => p && typeof p.k === 'string' && p.k.startsWith(n.id + '|p')).map(p => ({ k: p.k, t: Date.now() }));
@@ -6368,6 +6415,7 @@ function readFrom(i, resumeK) {
         document.querySelectorAll('.story p.now').forEach(p => p.classList.remove('now'));
         if (n >= cur.paras.length) { finished(g); return; }
         readAt = { n, k: k || 0 };
+        if (!cur.reviewing && !cur.readCounted && n >= Math.ceil(cur.paras.length * 0.75) - 1) { cur.readCounted = true; countRead(cur); }   // V1.22
         const el = document.getElementById('p' + n);
         const pic = document.getElementById('pp' + n);   // a picture comes up as the story reaches it
         if (el) { el.classList.add('now'); (pic || el).scrollIntoView({ behavior: 'smooth', block: pic ? 'start' : 'center' }); }
@@ -6376,7 +6424,7 @@ function readFrom(i, resumeK) {
     try { speechSynthesis.cancel(); } catch (e) {}
     updateBar();
     // Like a proper storyteller, the title is read first.
-    if (i === 0 && resumeK == null || i === -1) { readAt = { n: -1, k: 0 }; setTimeout(() => playPart(cur.id + '|-1', g, cur.title + '.', () => setTimeout(() => sayPara(0), 900)), 150); }
+    if (i === 0 && resumeK == null || i === -1) { cur.readCounted = false; readAt = { n: -1, k: 0 }; setTimeout(() => playPart(cur.id + '|-1', g, cur.title + '.', () => setTimeout(() => sayPara(0), 900)), 150); }
     else setTimeout(() => sayPara(i, resumeK), 150);
 }
 function pauseReading() {
@@ -6522,7 +6570,7 @@ function recFinish() {
     const by = cap((rec.by || 'Grown-up').trim()); S.reader = by; saveSettings();
     const parts = Object.keys(rec.have).map(Number).sort((a, b) => a - b);
     const s = keepStory(rec.story, { voice: { by, parts }, child: rec.story.child !== undefined ? rec.story.child : (child() ? child().id : null), forKids: (listeners().length ? listeners() : [childById(rec.story.child)].filter(Boolean)).map(k => k.id) });
-    rec.kept = true; recClose(); const story = s; rec = null;
+    stamp(s, 'recorded'); rec.kept = true; recClose(); const story = s; rec = null;
     cur = Object.assign({}, story, { fromSaved: true });
     const kids = (story.forKids || []).map(childById).filter(Boolean), names = andList(kids.map(k => k.name));
     const ask = () => sheet('Send it to another phone?', `If ${kids.length ? esc(names) + (kids.length > 1 ? ' listen' : ' listens') : 'the children listen'} on someone else's phone, send them the recording by WhatsApp. It plays straight from the message, on any phone.`, '📤 Send it', () => sendStory(story.id));
@@ -6555,6 +6603,7 @@ function sendStory(id, sure) {
 async function sendStoryText(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
     copyText(storyText(s) + '\n\nThe End', 'Story copied: paste it into a message or email');   // V0.66: just copied, no files
+    markSent(id, 'the words (copied)');
 }
 /** "Just the audio" isn't ready: say why plainly, and offer to record what's missing. */
 function audioNotReady(id) {
@@ -6569,11 +6618,11 @@ function audioNotReady(id) {
 /** Shares a file through the phone's share menu, or saves it to Downloads where there is none. */
 async function shareFile(file, title, text) {
     try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title, text }); return; }
-    } catch (e) { if (e && e.name === 'AbortError') return; }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title, text }); return true; }
+    } catch (e) { if (e && e.name === 'AbortError') return false; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-    toast('Saved to Downloads, ready to send');
+    toast('Saved to Downloads, ready to send'); return true;
 }
 /** All the recorded parts joined into one WAV file, in order, with a gentle pause between them. */
 function recordRest(id) { const s = saved.find(x => x.id === id); if (!s) return; cur = Object.assign({}, s, { fromSaved: true }); screen = 'story'; startRecord(); }
@@ -6601,7 +6650,7 @@ async function sendStoryAudio(id) {
     const kids = (s.forKids && s.forKids.length ? s.forKids : [s.child]).map(childById).filter(Boolean);
     const nice = (kids.length && !s.title.includes(kids[0].name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + ' (read by ' + s.voice.by + ')';
     const file = new File([out], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.wav', { type: 'audio/wav' });
-    await shareFile(file, s.title, `A bedtime story read by ${s.voice.by}. Tap to listen.`);
+    if (await shareFile(file, s.title, `A bedtime story read by ${s.voice.by}. Tap to listen.`)) markSent(id, 'the recording');
 }
 async function sendStoryApp(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
@@ -6611,11 +6660,11 @@ async function sendStoryApp(id) {
     let pic = null; if (s.pic) { const b = await audioGet(id + '|pic'); if (b) pic = { type: b.type || 'image/jpeg', data: await blobToB64(b) }; }
     const morePics = []; for (const p of s.morePics || []) { const b = await audioGet(p.k); if (b) morePics.push({ type: b.type || 'image/jpeg', data: await blobToB64(b) }); }
     const kids = (s.forKids && s.forKids.length ? s.forKids : [s.child]).map(childById).filter(Boolean), kid = kids[0] || null;
-    const pack = { pic, morePics, app: 'StoryTime', format: 1, sent: Date.now(), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
+    const pack = { pic, morePics, app: 'StoryTime', format: 1, sent: Date.now(), by: String(S.reader || '').slice(0, 30), forChild: andList(kids.map(k => k.name)), forChildren: kids.map(k => k.name),
         story: { title: s.title, emoji: s.emoji, paras: s.paras, kind: s.kind, from: s.from || '' }, voice: s.voice ? { by: s.voice.by, audio } : null };
     const nice = (kids.length && !s.title.includes(kid.name) ? andList(kids.map(k => k.name)) + ' - ' : '') + s.title + (s.voice ? ' (read by ' + s.voice.by + ')' : '');
     const file = new File([JSON.stringify(pack)], nice.replace(/[^\p{L}\p{N} ()'\-]/gu, '') + '.json', { type: 'application/json' });
-    await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in Story Fairy: More, then Import.`);
+    if (await shareFile(file, s.title, `A bedtime story${s.voice ? ' read by ' + s.voice.by : ''}. Open it in Story Fairy: More, then Import.`)) markSent(id, 'as a Story Fairy file');
 }
 function openSent() { requirePin(() => { pinOk = true; editKid = null; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('sent-card'); if (c) c.scrollIntoView({ block: 'start' }); const f = document.getElementById('openfile'); if (f) f.click(); }, 50); }, 'Type your PIN to open a story someone sent.'); }
 async function importStory(input) {
@@ -6640,7 +6689,9 @@ async function importStory(input) {
         if (!mp || !/^image\/(jpeg|png|webp)$/.test(mp.type || '') || String(mp.data || '').length > 4e6) continue;
         try { const k = id + '|p' + (Date.now() + j); await audioPut(k, b64ToBlob(mp.data, mp.type)); s.morePics = (s.morePics || []).concat({ k, t: Date.now() }); } catch (e) {} }
     // Nothing a child can hear until a grown-up has listened to it and approved it.
-    s.pending = true; s.forName = clean(pack.forChild).slice(0, 60); s.sentFor = sentFor.slice(0, 10); LS.set('saved', saved);
+    s.pending = true; s.forName = clean(pack.forChild).slice(0, 60); s.sentFor = sentFor.slice(0, 10);
+    s.hist = { received: { at: Date.now(), from: clean(pack.by || (pack.voice && pack.voice.by) || '').slice(0, 30) } };   // V1.22
+    LS.set('saved', saved);
     render();
     toast('Now listen to it, then approve it');
     setTimeout(() => reviewStory(s.id), 400);
@@ -6653,7 +6704,7 @@ function reviewStory(id) {
 function approveStory(kidIds) {
     const s = saved.find(x => x.id === cur.id); if (!s) return;
     kidIds = (kidIds || []).filter(id => childById(id));
-    s.pending = false; s.child = kidIds[0] || null; s.forKids = kidIds; s.time = Date.now(); LS.set('saved', saved);
+    s.pending = false; s.child = kidIds[0] || null; s.forKids = kidIds; s.time = Date.now(); s.hist = Object.assign({}, s.hist, { saved: s.time }); LS.set('saved', saved);
     kidIds.forEach(id => { tonight[id] = s.id; }); LS.set('tonight', tonight);
     if (kidIds.length) { activeIds = kidIds.slice(); starId = kidIds[0]; }
     cur = null; pinOk = false; go('home');
