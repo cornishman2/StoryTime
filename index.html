@@ -4344,6 +4344,59 @@ KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest bl
     // the answering voice is someone they then go to find
     K.quirks.loud.save = K.quirks.loud.save.map(t => t.replace(/And far, far away, a voice called back, "Over here!"[^.]*\.?/, 'And far, far away, somebody called back. Everyone listened hard, and set off towards the sound, to find out who it was.'));
 })();
+// V1.47: two new adventures for special days, written with everything the reviews have taught us:
+// place-proof pieces, one clear goal with a number a child can hold, trails that are followed, a found object that pays off in its own ending,
+// a helper who hints while the children work it out, and kindness at the turning point.
+(function () {
+    const K = KIT_LITTLE, PR = K.problems;
+    PR.christmas = { label: 'Christmas Eve', emoji: '🎄', title: '{Name} and the Missing Bell',
+        start: [`It was Christmas Eve, and something wonderful had happened: Father Christmas's sleigh had stopped {inPlace} for a little rest! But Father Christmas was looking worried. "My sleigh has twelve silver bells," he said, "and my reindeer can only fly when all twelve are jingling. Let's count them." So {Name} counted: one, two, three, all the way up to eleven. "Eleven!" said {Name}. "One bell is missing!"`,
+                `Late on Christmas Eve, there was a jingle and a whoosh, and Father Christmas's sleigh landed softly {inPlace}. "Oh dear, oh dear," said Father Christmas. "One of my twelve silver bells has fallen off, and without all twelve, my reindeer can't fly. And there are still so many presents to deliver!"`],
+        search: [`{Name} looked all around {place}, by {spot1} and behind {spot2}, listening hard for a jingle. But the little silver bell was nowhere to be seen.`,
+                 `Then, very faintly, {Name} heard something: jingle... jingle... "Listen!" whispered {Name}. "It's the bell! It's somewhere close." Everyone crept this way and that, following the tiny sound.`],
+        setback: [`They heard a clink, and hurried over. But it wasn't the bell at all. It was only a little stone, rolling and clinking along. "Oh," sighed {Name}. "Not this time."`,
+                  `Then the reindeer began to stamp their hooves. "We must hurry," said Father Christmas, looking at his big pocket watch. "There are children all over the world waiting for their presents, and the night won't last for ever."`,
+                  `Then Father Christmas sneezed, ATCHOO!, so loudly that all the reindeer jumped, and for a moment nobody could hear the jingle at all. "Oh dear, sorry," said Father Christmas. "Let's listen again, very, very carefully."`],
+        helper: [`{helper} came to see what all the jingling was about. "A missing bell?" {hshe} said. "Bells love a song. Sing a happy Christmas song together, and listen. A happy bell can never stay quiet when there's singing."`,
+                 `{helper} came hurrying over. "I heard a little jingle a moment ago," {hshe} said, "and every time somebody laughed, it jingled too. I think that bell loves happy noises. Why not sing it a song?"`],
+        helperFound: `{helper} came to see what all the jingling was about. "You've heard it too!" {hshe} said. "Bells love a song. Sing a happy Christmas song together, and listen, and it will ring right back."`,
+        solve: [`So everyone sang a happy Christmas song, as loud and as merry as could be. And from {snug} came an answer: jingle, jingle, jingle! There was the little silver bell, tucked right inside. {Name} carried it back, and Father Christmas tied it onto the sleigh, and counted: one, two, three, all the way to twelve! All twelve bells jingled at once, and the reindeer leapt into the sky. "Merry Christmas!" called Father Christmas, waving, as the sleigh flew high over {place}. "And thank you!"`,
+                `So everyone sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} picked it up, very gently, and gave it back. Father Christmas tied it on, and all twelve bells jingled together. "Ho ho ho!" he laughed. "Now we can fly!" And before he went, he gave {Name} a hug. "Thank you," he said. "Christmas is all about helping each other, and you helped me most of all."`],
+        steps: ['a tiny jingle, somewhere close by', 'a red ribbon from the sleigh, the very one that had held the bell'],
+        solveByStep: [['a red ribbon from the sleigh, the very one that had held the bell', `So everyone sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} tied it back onto the sleigh with the red ribbon, in a big, beautiful bow, just where it belonged. Father Christmas counted: one, two, three, all the way to twelve! All twelve bells jingled together, and the reindeer leapt into the sky. "Merry Christmas!" called Father Christmas, waving, as the sleigh flew high over {place}. "And thank you!"`]],
+        refrain: [`"Jingle, jingle, where can you be?" sang {Name}. "Little silver bell, come back to me!"`,
+                  `"Jingle, jingle, where can you be?" sang {Name}, a little bit louder. "Little silver bell, come back to me!"`,
+                  `"Jingle, jingle, now we can see," sang {Name}, "twelve silver bells, as happy as can be!"`],
+        strong: `Father Christmas's sack of presents was very, very heavy, so {Name} lifted it back onto the sleigh with {his} super strength, as easily as a feather. "Ho ho ho! Thank you!" laughed Father Christmas.`,
+        fly: `{Name} flew up beside the sleigh and counted the bells, one by one: one, two, three, all the way up to eleven. "Yes, one is definitely missing," {he} said, and floated gently back down.`,
+        hard: 'The jingle was so tiny, and Christmas Eve was ticking by.', part: 'Finding the bell?', waitFor: 'the sleigh to fly' };
+    PR.christmas.step = PR.christmas.steps[0];
+    PR.easter = { label: 'Easter Egg Hunt', emoji: '🐣', title: '{Name} and the Golden Egg',
+        start: [`It was Easter morning, and the Easter Bunny had come {inPlace} with a basket of eggs for the Easter egg hunt. "Seven painted eggs," she said, counting, "and one golden egg, for the littlest bunny of all. But oh dear! Where is the golden egg? I hid it somewhere special, and now I can't remember where!"`,
+                `On Easter morning, {Name} found the Easter Bunny sitting {inPlace}, looking very puzzled. "I hid eight eggs for the Easter egg hunt," she said, "seven painted ones, and one golden one, for my littlest bunny. The littlest bunny has found all seven painted ones. But nobody can find the golden egg, not even me!"`],
+        search: [`{Name} looked everywhere {inPlace}: by {spot1}, behind {spot2}, and in every nook and corner. {He} found a blue painted egg that somebody had already found, but no golden egg.`,
+                 `Then {Name} had an idea. "Let's ask the littlest bunny to help," {he} said. The littlest bunny was very small, with a very twitchy nose, and she hopped along beside them, sniffing at everything.`],
+        setback: [`Then {Name} spotted something golden, shining by {spot3}. "There it is!" {he} cried. But it was only a shiny yellow sweet wrapper, all crinkly and empty.`,
+                  `Then the littlest bunny sat down with a bump, and her ears drooped. "Maybe the golden egg is lost for ever," she sniffed. So {Name} gave her a gentle hug. "We won't stop looking," {he} said. "Not until we find it."`,
+                  `Then the Easter Bunny counted her basket again: one, two, three, four, five, six. "Six?" she gasped. "Now a painted one is missing too!" Everybody looked, and there it was, rolled under the basket all along. "Phew," laughed the Easter Bunny. "Just the golden one, then."`],
+        helper: [`{helper} came along, and listened to the whole story. "The Easter Bunny always hides the best egg in the place she likes best herself," {hshe} said, with a twinkle. "So where does a bunny like to be most of all?"`,
+                 `{helper} came by with a smile. "I saw the Easter Bunny early this morning," {hshe} said, "hopping about with something that sparkled. She looked very pleased with herself, and very sleepy. Now, where would a sleepy bunny go?"`],
+        helperFound: `{helper} came along and saw the tiny footprints. "Those are the Easter Bunny's own footprints," {hshe} said. "She always hides the best egg in the place she likes best herself. So think: where does a bunny like to be most of all?"`,
+        solve: [`"Somewhere cosy!" said {Name}. "Where a bunny would curl up for a nap!" And {he} ran to {snug}, and peeped inside, and there it was: the golden egg, shining like a little sun. {Name} carried it back very carefully and gave it to the littlest bunny, whose ears went straight up with joy. Then the littlest bunny did something kind. The golden egg was made of chocolate, so she broke it into pieces, and shared it with everyone. "Happy Easter!" said the Easter Bunny.`,
+                `"I know!" said {Name}. "Somewhere snug, for a sleepy bunny!" And there, tucked away in {snug}, was the golden egg. {Name} gave it to the littlest bunny, who hugged it tight. "Let's all share it," she said, and everyone had a little piece, even the Easter Bunny. "The best eggs," said the Easter Bunny, "are the ones we share."`],
+        steps: ['a trail of tiny bunny footprints', 'a little gold ribbon from the golden egg'],
+        solveByStep: [['a little gold ribbon from the golden egg', `"Somewhere cosy!" said {Name}. "Where a bunny would curl up for a nap!" And there, tucked away in {snug}, was the golden egg, shining like a little sun. {Name} tied the little gold ribbon back round it, in a big, beautiful bow, and gave it to the littlest bunny, whose ears went straight up with joy. Then the littlest bunny shared it with everyone, a little piece each. "Happy Easter!" said the Easter Bunny.`]],
+        refrain: [`"Hop, hop, hop, where can it be?" said {Name}. "Golden egg, golden egg, hiding from me!"`,
+                  `"Hop, hop, hop, where can it be?" said {Name}, hopping a little faster. "Golden egg, golden egg, hiding from me!"`,
+                  `"Hop, hop, hop, and now we can see," said {Name}, "a golden egg, for sharing, you and me!"`],
+        strong: `The Easter Bunny's basket was very heavy, so {Name} carried it with {his} super strength, as easily as a feather, and held it so steadily that not a single egg rolled about.`,
+        fly: `{Name} flew up high and looked down over {place}. From up there, {he} could see lots of little painted eggs, all found already, but not a glint of gold. "It must be tucked away somewhere," {he} said, and floated back down.`,
+        hard: 'The golden egg was hidden so well, and the littlest bunny was getting sad.', part: 'Finding the golden egg?', waitFor: 'the golden egg to be found' };
+    PR.easter.step = PR.easter.steps[0];
+    K.problemGroups.push(['Special days', ['christmas', 'easter']]);
+    // keep-outs written as "every adventure except these" now cover the new ones as well
+    K.keepOut.forEach(r => { if (r.problems && r.problems.length >= 15 && !r.problems.includes('teddy') === false && !['christmas', 'easter'].some(k => r.problems.includes(k))) r.problems.push('christmas', 'easter'); });
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4528,7 +4581,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.46';
+const APP_VERSION = '1.47';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4851,7 +4904,7 @@ function buildStory(o) {
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
-    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
+    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -4867,7 +4920,7 @@ function buildStory(o) {
     let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
-    const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
+    const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] && !['christmas', 'easter'].includes(probK) ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
     const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' || len === 'short' ? 'sleep'
         : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList)));
     // The join-in line: one of the kit's, or the family's own words
@@ -5226,7 +5279,7 @@ function buildStory(o) {
     if (C && !cLate) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
     if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !['oops', 'race'].includes(probK) && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
-    const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm'];
+    const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm', 'christmas', 'easter'];
     const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t)));
     if (quirkPlan && SEARCHY.includes(probK)) { const qp = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); moments.push({ t: forWho(qp.text, quirkPlan.who), id: qp.id }); }   // V1.12: before the find
     if (nSearch >= 2) {   // V1.17: the themes, the quirk's moment and the strength go in before the last step
@@ -5745,6 +5798,7 @@ function placeTilesHtml(kit) {
     return (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k]).map(k => [k, kit.places[k]])), 'g3')).join('');
 }
 /** In December, the special day sits with the main choices (Christmas is first in the list). */
+function isSeasonNow(k) { const d = new Date(window.__now || Date.now()), m = d.getMonth(), day = d.getDate(); return k === 'christmas' ? (m === 11 && day <= 26) : k === 'easter' ? (m === 2 && day >= 15) || (m === 3 && day <= 30) : false; }   // V1.47: special-day adventures are only picked at random near the day
 function seasonTop() { const d = new Date(window.__now || Date.now()); return d.getMonth() === 11 && d.getDate() <= 26; }
 function seasonRowHtml() {
     const SE = MODES[S.mode].kit.seasons || {};
