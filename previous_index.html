@@ -248,10 +248,10 @@ img.spic.inline{margin:18px 0}
 #tour .tdim{position:fixed;inset:0;background:rgba(6,8,30,.72)}
 #tour .tcard{display:block;min-height:0;position:fixed;left:12px;right:12px;max-width:540px;margin:0 auto;background:#fff7e6;color:#2a1d00;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #tour .tcard.bottom{bottom:calc(env(safe-area-inset-bottom) + 16px)}#tour .tcard.top{top:calc(env(safe-area-inset-top) + 16px)}#tour .tcard.mid{top:30%}
-#tour .thead{display:flex;align-items:center;gap:8px;font-size:14px}#tour .thead b{flex:1}#tour .thead span{color:#7a6a4a}#tour .thead button{font-size:20px}
+#tour .thead{display:flex;align-items:center;gap:8px;font-size:14px}#tour .thead b{flex:1}#tour .thead span{color:#7a6a4a}#tour .thead .tstep{color:#2a1d00;font-weight:800;font-size:15px;background:#ffe2a8;border-radius:10px;padding:2px 8px}#tour .thead button{font-size:20px}
 #tour p{margin:8px 0 12px;font-size:18px;line-height:1.45}
-#tour .tbtns{display:flex;gap:8px}#tour .tbtns button{flex:1;padding:12px 6px;border-radius:14px;background:#efe3c8;font-weight:700;font-size:16px;color:#2a1d00}
-#tour .tbtns .tnext{flex:1.4;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+#tour .tbtns{display:flex;gap:8px}#tour .tbtns button{flex:1.2;padding:12px 6px;border-radius:14px;background:#efe3c8;font-weight:700;font-size:16px;color:#2a1d00;white-space:nowrap}#tour .tbtns button:first-child{flex:.8}
+#tour .tbtns .tnext{flex:1.2;background:linear-gradient(180deg,var(--gold),var(--gold2))}
 h2.lab.moresec{margin:26px 2px 4px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 p.subhead{margin:12px 2px 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
 .tchips{display:flex;flex-wrap:wrap;gap:6px}
@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.61';
+const APP_VERSION = '1.62';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7831,7 +7831,7 @@ function tourShow() {
             const sT = r ? Math.max(8, r.top - 6) : 0, sB = r ? Math.min(innerHeight - 12, r.bottom + 6) : 0, sL = r ? Math.max(8, r.left - 6) : 0, sR = r ? Math.min(innerWidth - 8, r.right + 6) : 0;   // V1.60: the ring stays inside the screen
             const spot = r ? `<div class="tspot" style="left:${sL}px;top:${sT}px;width:${sR - sL}px;height:${sB - sT}px"></div>` : '<div class="tdim"></div>';
             const low = r && r.top + r.height / 2 > innerHeight * 0.55;
-            box.innerHTML = spot + `<div class="tcard ${r ? (low ? 'top' : 'bottom') : 'mid'}"><div class="thead"><b>${tour.t.emoji} ${esc(tour.t.title)}</b><span>${tour.i + 1} of ${tour.t.steps.length}</span>
+            box.innerHTML = spot + `<div class="tcard ${r ? (low ? 'top' : 'bottom') : 'mid'}"><div class="thead"><b>${tour.t.emoji} ${esc(tour.t.title)}</b><span class="tstep">Step ${tour.i + 1} of ${tour.t.steps.length}</span>
                 <button onclick="tour.mute=!tour.mute;LS.set('tourMute',tour.mute);tour.mute?speechSynthesis.cancel():tourSpeak(tour.t.steps[tour.i].say);tourShow()" aria-label="Sound">${tour.mute ? '🔇' : '🔊'}</button></div>
               <p>${esc(st.say)}</p>
               <div class="tbtns"><button onclick="tourEnd()">Stop</button>${tour.i ? '<button onclick="tourGo(-1)">◀ Previous</button>' : ''}<button class="tnext" onclick="${last ? 'tourEnd()' : 'tourGo(1)'}">${last ? 'Finish ✓' : 'Next ▶'}</button></div></div>`;
