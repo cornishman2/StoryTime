@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.64';
+const APP_VERSION = '1.65';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5185,8 +5185,9 @@ function buildStory(o) {
         setCast(members);
     } else add(kit.openings, 'open');
     if (SE) add(SE.intro, 'sintro.' + seasonK);   // Christmas Eve, a snowy day...
-    if (n >= 2) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');
+    if (n >= 2 || !sh.fiction) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');   // V1.65: short stories describe the child too
         pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(tr[i], key + '#' + i)); }
+    if (!SE && !/adventure/i.test(parts[parts.length - 1] || '')) glue(rnd(['And tonight, {he} had a feeling that an adventure was waiting.', 'And tonight was going to be a very special night.', 'And tonight, something exciting was about to happen.']), 'openbridge');   // V1.65: a reason to set off
     if (H.quirkLine) glue(H.quirkLine, 'quirk');
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
     const friendTr = F.pal || F.none ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
@@ -5444,6 +5445,7 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
+    if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived'); });   // V1.65: one child on their own
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
@@ -5459,7 +5461,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = Object.assign({ heroes: [], themes: [], length: 'short' }, LS.get('choice', {})), pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
-const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story'];
+const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story', 'allset'];
 function tabsHtml() {
     const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'] };
     const t = (scr, icon, label, fn) => `<button class="${on[scr].includes(screen) ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
@@ -5467,7 +5469,7 @@ function tabsHtml() {
 }
 function render() {
     if (screen === 'build' && !remakeFrom) saveChoice();
-    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, improve: improveHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
     document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build');
     if (screen === 'story') applyFont();
@@ -5612,15 +5614,29 @@ function wzGo(step) {
         if (wz.step === 3 && kid && kid.value.trim()) return say('Tap Add (she) or Add (he) to add ' + cap(kid.value.trim()) + ', or clear the box', 'wz-kid');
         if (wz.step === 3 && !wz.kids.length) { if (kid && kid.value.trim()) return say('Tap Add (she) or Add (he) to add ' + cap(kid.value.trim()), 'wz-kid'); return say("Please type a child's name, then tap Add", 'wz-kid'); }
     }
+    if (step === 4) { wzSave(); wz.step = 4; screen = 'allset'; render(); window.scrollTo(0, 0); return; }   // V1.65: saved now, so the tabs can show
     wz.step = step; render(); window.scrollTo(0, 0); setTimeout(() => { const i = document.querySelector('.wz .inp'); if (i && step !== 4) i.focus(); }, 60); }
 function wzSkip() { LS.set('welcomed', true); wz = null; go('home'); }
-function wzFinish() {
+/** V1.65: save the setup (again, if they came back to change it) without leaving the All set screen. */
+function wzSave() {
     const name = cap(wz.name.trim());
     S.reader = name; S.papa = { name: wz.inStory ? name : '', pron: wz.pron }; S.papaJoke = false; S.devTools = false; S.carnMarth = false;   // V1.52: new families start without the family joke and the testing tools
     LS.set('pin', hashPin(wz.pin)); pinFreshUntil = 0;
-    wz.kids.forEach(k => S.children.push({ id: newId('k'), name: k.name, pron: k.pron, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }));
-    saveSettings(); LS.set('welcomed', true);
-    const ids = S.children.map(c => c.id); wz = null; pickChildren(ids);
+    if (wz.savedIds) S.children = S.children.filter(c => !wz.savedIds.includes(c.id));
+    const ids = wz.kids.map(k => { const id = newId('k'); S.children.push({ id, name: k.name, pron: k.pron, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }); return id; });
+    wz.savedIds = ids; saveSettings(); LS.set('welcomed', true);
+    LS.set('who', ids); activeIds = ids.slice(); starId = ids[0] || null; whoPicks = ids.slice(); choice.friend = null; choice.heroes = [];
+}
+function wzFinish() { if (wz && !wz.savedIds) wzSave(); wz = null; go('saved'); }
+function allsetHtml() {
+    const kids = S.children.filter(c => activeIds.includes(c.id)).map(c => c.name);
+    return `<div class="hero"><div class="moon">🎉</div><h1>All set!</h1><p>${esc(andList(kids))} ${kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
+      <div class="card wz"><p>Along the bottom of the screen are four tabs: <b>Stories</b>, <b>Make</b>, <b>Story</b> and <b>More</b>. To make a story, tap the <b>Make</b> tab. The stories you save are kept in the <b>Stories</b> tab, and you can record your own voice reading any story.</p>
+      <p>Friends, pets, special powers and your own characters can be added any time in the <b>More</b> tab.</p>
+      <p>New to Story Fairy? A short tour shows you round the app, one tab at a time. It takes about a minute.</p></div>
+      <button class="go" onclick="wz=null;tourStart('start')">🧭 Start with the tour</button>
+      <div style="text-align:center"><button class="small" onclick="wz=null;openBuild()">✨ Make a story now</button></div>
+      ${wz ? `<div style="text-align:center"><button class="small" onclick="screen='welcome';wz.step=3;render()">◀ Previous</button></div>` : ''}`;
 }
 
 // --- 2. One tap for a story ---
@@ -7687,7 +7703,8 @@ function charCardHtml(c) {
 const charById = id => (S.chars || []).find(c => c.id === id);
 /** V1.52: the family's running joke (the grown-up is "a bit fat"), taken out for families who haven't switched it on. */
 function unFat(t) {
-    return String(t).replace(/\b([A-Z][\w' -]{0,20}?) was a bit fat, but (he|she) was always a hero/g, '$1 was always a hero')
+    return String(t).replace(/\b([A-Z][\w' -]{0,20}?) was (coming too|there too)\. \1 was a bit fat, but (he|she) was always a hero/g, '$1 was $2, because adventures are always better with $1')
+        .replace(/\b([A-Z][\w' -]{0,20}?) was a bit fat, but (he|she) was always a hero/g, '$1 was always a hero')
         .replace(/\b(He|She) was still a bit fat, and (his|her) [^,.]+ was a little bit tight around the middle, (but|and) /g, 'And ')
         .replace(/\b(He|She) was still a bit fat, like a big, round spinning top, and /g, 'And ')
         .replace(/\b(He|She) was still a bit fat, but a little bit slimmer than before, and /g, 'And ')
