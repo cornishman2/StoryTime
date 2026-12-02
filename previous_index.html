@@ -4199,6 +4199,27 @@ KIT_LITTLE.problems.crown.searchAlt = [null, 'So everyone followed the clues, al
 // V1.41: the Elves strength moment sets nothing up for later, so nothing is left unused
 KIT_LITTLE.problems.elves.strong = "With {his} super strength, {Name} lifted {heavy}, as easily as a feather, and peeped underneath, in case the elves were hiding there. But there was only a very surprised beetle, who blinked, and scuttled away.";
 KIT_LITTLE.worries.shy.brave = KIT_LITTLE.worries.shy.brave.map(t => /Hello/.test(t) ? t.replace('and {helper} gave {him} the warmest smile', 'and the friendly newcomer gave {him} the warmest smile') : t);
+// V1.42: fixes from Muse's review of TEST 13
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, PW = K.powers;
+    const deep = (o, f) => { if (Array.isArray(o)) return o.map(x => deep(x, f)); if (typeof o === 'string') return f(o); if (o && typeof o === 'object') { Object.keys(o).forEach(k => { o[k] = deep(o[k], f); }); } return o; };
+    // the den crew is whoever is already there, wherever the den is
+    deep(PR.den, t => t.replace('The mouse fetched little bits and pieces, the hedgehog fetched {leafy},', 'The littlest ones fetched little bits and pieces, the others fetched {leafy},'));
+    // the strong child carries what the den is really built from: driftwood under the sea, sticks in the forest
+    if (PR.den.plot2 && PR.den.plot2.strong) PR.den.plot2.strong = '{Name} carried the biggest, heaviest armful of {sticks}, as easily as a feather, ready for a new, bigger den.';
+    // Pudding Land: the lollipop is enjoyed straight away, as there is no "later" for it
+    deep(K.places.pudding, t => t.replace('picked a strawberry one, just a small one, to save for later.', 'picked a strawberry one, just a small one, and licked it all the way along the path.'));
+    // holding something up while everyone works underneath, only where there is work going on underneath
+    K.keepOut.push({ re: /while everyone else finished what they were doing underneath/, problems: Object.keys(PR).filter(k => !['den', 'storm', 'alien', 'oops', 'bean'].includes(k)) });
+    // the party flowers are on the party table
+    deep(PR.birthday, t => t.replace('They hung paper chains and little lanterns around {snug}, and', 'They hung paper chains and little lanterns around {snug}, put the pretty flowers in the middle of the party table, and'));
+    // a learning line on the way home isn't "all snuggled up"
+    deep(K.worries, t => t.replace(/,? all snuggled up,/, ' quietly,').replace(/said \{Name\}, all snuggled up\./, 'said {Name} quietly.'));
+    // the speed belongs to the finding
+    deep(K.naughty, t => t.replace(/\{nhe\} found \{step\} in no time at all\./, 'in no time at all, {nhe} had found {step}.'));
+})();
+// V1.42: when the softest blanket has been found, it goes straight onto the poorly friend
+KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest blanket snugly around {helper}, and then told a story, all about a brave little hero who went on an adventure, and {friend} did all the funny voices. By the end, {helper}\'s nose wasn\'t so red, and {hshe} was smiling a big smile. "I feel better already," {hshe} said, snuggling down under the blanket.';
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4383,7 +4404,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.41';
+const APP_VERSION = '1.42';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5075,7 +5096,8 @@ function buildStory(o) {
     takeMoments();   // after the first step
     // then the naughty one, a falling-out and the wobble, between the moments
     if (N && probK !== 'trick') { add(N.meet, 'nmeet.' + naughtyK); add(N.won, 'nwon.' + naughtyK); if (N.spell) tok.naughty = N.spell.name; }   // the spell is broken: now we know their real name
-    if (C) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
+    const cLate = C && !group && probK === 'birthday' && !papa && pair && pair.includes(P.helperShort);   // V1.42: a falling-out with the helper waits until the helper has arrived
+    if (C && !cLate) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
     if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !['oops', 'race'].includes(probK) && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm'];
@@ -5088,7 +5110,7 @@ function buildStory(o) {
     }
     for (let i = 1; i < nSearch; i++) { if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.searchAlt && Q.searchAlt[i] && Q.searchAltIf && parts.join(' ').includes(fill(Q.searchAltIf)) ? Q.searchAlt[i] : Q.search[i], 'search.' + pid + '#' + i);   /* V1.41: when the place is already found, the search just follows the clues there */ if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
-    if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
+    if (C && conflictK === 'struggle' && !cLate) add(C.mend, 'cmend.' + conflictK);
     if (nSearch < 2) themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.41: shy at an earlier meeting, so the brave hello can come when the helper arrives
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
@@ -5100,6 +5122,7 @@ function buildStory(o) {
     let braveP = null; if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) { braveP = pick(kit.worries.shy.brave, 'wbrave.shy'); if (/Hello/.test(braveP.text)) { put(forWho(braveP.text, worryPlan.wWho), braveP.id); braveP = null; } }   // V1.41: the brave hello comes as the helper arrives, before the helper speaks
     if (Q.helperFound && [Q.step].concat(Q.steps || []).some(x => x && parts.join(' ').toLowerCase().includes(fill(String(x)).toLowerCase()))) put(Q.helperFound, 'helper.' + pid + '#found');   // V1.40: the way is already found, so the helper walks beside them
     else add(Q.helper, 'helper.' + pid);
+    if (cLate) { add(C.start, 'cstart.' + conflictK); add(C.mend, 'cmend.' + conflictK); }
     if (braveP) put(forWho(braveP.text, worryPlan.wWho), braveP.id);   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve0 = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK)), okSolve = okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])).length ? okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])) : okSolve0;   // V1.40: the keep-out list for endings too
