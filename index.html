@@ -4436,6 +4436,8 @@ KIT_LITTLE.problems.easter.setback[2] = KIT_LITTLE.problems.easter.setback[2].re
 // V1.68: the Lost Crown follows the clues only when a clue was really found, and the line suits one child or several
 KIT_LITTLE.problems.crown.searchAltNeeds = 'footprints|feather|sparkle|trail';
 KIT_LITTLE.problems.crown.searchAlt = [null, 'So {Name} followed the clues, all the way to the foot of {high}. "The crown must be up there!" said {Name}, looking up, and up, and up.'];
+// V1.69: under the sea, the Lost Crown's babies and keepsake are seahorse ones in every line
+KIT_LITTLE.placeSwap.sea.push([/\bthe baby birds\b/g, 'the baby seahorses'], [/one small feather still stuck to it/g, 'one tiny curl of seaweed still stuck to it'], [/With a feather on top, and the right way round/g, 'With seaweed on top, and the right way round'], [/a tiny golden feather, floating down from/g, 'a tiny golden scale, drifting down from'], [/\btiny golden feather\b/g, 'tiny golden scale']);
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4620,7 +4622,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.68';
+const APP_VERSION = '1.69';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5449,12 +5451,13 @@ function buildStory(o) {
       if (placeK === 'sea' && !F.none && !/fish|mermaid|dolphin|octopus|turtle|crab|whale|seahorse|seal|duck|frog|shark/i.test(String(F.petKind || F.charType || friendK || '') + ' ' + (F.kind || ''))) {   // V1.17: a friend who can't breathe underwater gets a bubble
           let bi = parts.findIndex(t => /began to talk/.test(t)); if (bi < 0) bi = parts.findIndex(t => /under the sea/.test(t));
           if (bi >= 0 && !/bubble popped round/.test(parts.join(' '))) parts[bi] += ` And a shiny bubble popped round ${F.name}'s nose, so that ${fhe ? 'he' : 'she'} could breathe underwater too.`; }
-      if (placeK === 'sea') { const ai = parts.findIndex(t => /under the sea|under the waves/i.test(t)); if (ai >= 0 && !/everyone they met/.test(parts.join(' '))) parts[ai] += ' On a magic night like this, everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish.'; }   // V1.27
+      if (placeK === 'sea') { const ai = parts.findIndex(t => /under the sea|under the waves/i.test(t)); if (ai >= 0 && !/everyone they met/.test(parts.join(' '))) parts[ai] += (!group && noF && !papa) ? ' On a magic night like this, a shiny magic bubble popped round ' + tok.Name + ', so that ' + tok.he + ' could breathe as easily as a fish.' : ' On a magic night like this, everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish.'; }   // V1.27
       { const seen = {}; [/something is (still )?missing/i, /fork in the path/i].forEach((re, r) => { for (let i = 0; i < parts.length; i++) if (re.test(parts[i])) { if (seen[r]) { parts.splice(i, 1); i--; } else seen[r] = true; } }); }   // V1.17: one of each
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a ((?:\w+ )?)child\b/g, 'were $1children'); });   // V1.24
       parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b(got off their bikes?|got off|climbed out|stepped off) on the river\b/g, '$1 beside the river').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
-      ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
+      const homeAt = parts.findIndex((t, i) => i > 2 && /set off for home|time to go home|Home at last|all the way home|went home|back home|carried (her|him|them) home/.test(t));   // V1.69: home is always home, so the swaps stop here
+      ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { if (homeAt >= 0 && i >= homeAt && /tiptoe|flew|fly|flying|swoop|float|climb/i.test(String(a))) return; parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
     if (probK === 'crown' && /crown of flowers/.test(parts.join(' '))) parts.forEach((p, i) => { parts[i] = p.replace('"With a feather on top, and the right way round!"', '"A cosy nest tonight, upside down!"'); });   // V1.68: the twist matches the ending
     parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the top of /g, 'the foot of '); });   // V1.66: never 'the bottom of the top of'
@@ -5469,7 +5472,7 @@ function buildStory(o) {
             .replace(/\bEveryone held their breath\b/g, He + ' held ' + his + ' breath').replace(/"Are we nearly there\?"/g, '"Am I nearly there?"').replace(/\bthey sang softly\b/g, he + ' sang softly')
             .replace(/the brightest rainbow we've ever seen/g, "the brightest rainbow I've ever seen").replace(/the best adventure we've ever seen/g, "the best adventure I've ever seen").replace(/as if (she|he) had been waiting for them\./g, (m, w) => 'as if ' + w + ' had been waiting for ' + him + '.')
             .replace(/\bSo on they went, very softly/g, 'So on ' + he + ' went, very softly').replace(/\bThey looked in the (cosiest|roundest) (corner|place) they could find/g, (m, a, b) => He + ' looked in the ' + a + ' ' + b + ' ' + he + ' could find')
-            .replace(/"Just right for us," said/g, '"Just right for me," said').replace(/everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish\./g, 'everyone under the sea had a shiny magic bubble to share, so that ' + he + ' could breathe as easily as a fish.'); }); }   // V1.68: the rest of the solo checklist
+            .replace(/"Just right for us," said/g, '"Just right for me," said').replace(/\bThey chased it this way\b/g, He + ' chased it this way').replace(/\bclue by clue, they followed the dotted line/g, 'clue by clue, ' + he + ' followed the dotted line').replace(/\bSo they built a small, snug den\b/g, 'So ' + he + ' built a small, snug den'); }); }   // V1.68: the rest of the solo checklist
     if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived').replace(/\bAs they (set off for home|went),/g, (m, w) => 'As ' + tok.he + ' ' + w + ',').replace(/\beveryone turned back into themselves again/g, tok.he + ' turned back into ' + (tok.he === 'she' ? 'herself' : 'himself') + ' again'); });   // V1.65, V1.66: one child on their own
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
