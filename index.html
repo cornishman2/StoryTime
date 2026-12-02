@@ -4305,6 +4305,31 @@ KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest bl
     PR.crown.helperKnown = '{helper} came along, and looked up at {high}, and smiled. "I know who lives up there," {hshe} said. "A mother bird, with three little babies in her nest. And baby birds do love anything gold and shiny."';
     if (PR.crown.plot2) { PR.crown.plot2.helperKnown = null; PR.crown.plot2.helperKnownIf = null; }
 })();
+// V1.45: Muse's last piece reviews (Clever Trick, Oops, Sorry!) and an ending for each found thing that is an object
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, TR = PR.trick, OO = PR.oops;
+    TR.search[1] = "{Name} thought, and thought, and thought. Then {he} noticed something: Bertram kept puffing out his chest and turning this way and that, so that everybody could admire him properly. \"He loves showing off,\" whispered {Name}. \"I've got an idea.\"";
+    TR.setback.push("Then {Name} tried waiting. They waited, and waited, and waited, very politely. But Bertram just sat there, humming happily to himself, as if he had all day. Because he did.");
+    TR.helper.push("Just then, {helper} came by, and stopped to watch Bertram showing off. \"My, my,\" {hshe} said, with a little smile. \"Doesn't he love an audience? Bertram never could resist showing off for one.\"");
+    TR.solveByStep = [['the perfect trick for a toad who loves to show off', "{Name} had found the perfect trick for a toad who loves to show off. \"Bertram,\" said {Name}, \"you are much too splendid to sit in the middle of a path where nobody can see you properly. Hop up onto that stone, and let everyone admire you!\" Bertram puffed out his chest. \"Quite right!\" he croaked, and he hopped up onto the stone, and posed, and preened, while everyone walked past along the path. When Bertram hopped down again, he saw how clever they had been, and he laughed so much that he forgot to show off at all. \"You can come past any time you like,\" he chuckled."]];
+    OO.setback[0] = "Then {Name} had an idea. \"I'm sure {weI} hid it somewhere high,\" {he} said. So up {he} climbed {highUp}, very carefully, and peeped over the top. But the hat wasn't there. There was only an old, empty box, with nothing inside it at all.";
+    OO.solve[0] = "{helper} was quiet for a moment. Then {hshe} smiled. \"Thank you for telling me the truth,\" {hshe} said. \"That was very brave. Now, let's look together.\" And there it was, all along, hanging on {spot2}, in plain sight, where everyone had walked straight past it. Everyone laughed, even {helper}. {Name} gave the hat back very gently, and decided that the best jokes are the ones that make everyone laugh.";
+    OO.solve[1] = "{helper} gave {Name} a big hug. \"Everybody makes mistakes,\" {hshe} said. \"Saying sorry is the brave part.\" Then everybody looked together, and soon the hat was found, tucked away in {snug}, just where {Name} had left it. {Name} gave it back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh.";
+    OO.setback.push("Then the joke began to feel less and less funny. {Name}'s tummy felt all wobbly, and {his} eyes felt hot and prickly. \"This isn't a good joke any more,\" {he} whispered.");
+    OO.helper.push("Then {helper} woke up, and looked all around, and patted the ground beside {hher}. \"My hat,\" {hshe} said, in a small, sad voice. \"My special hat. It was a present from my grandma, and now it's gone.\" {Name} felt a big wobbly feeling inside, and took a deep breath. \"{We} hid it,\" said {Name} in a small voice. \"It was meant to be a joke. Please forgive {meUs}.\"");
+    OO.solveByStep = [['the little blue feather from the hat', "{helper} gave {Name} a big hug. \"Everybody makes mistakes,\" {hshe} said. \"Saying sorry is the brave part.\" Then {Name} held up the little blue feather, very carefully. \"This fell off your hat,\" said {Name}. \"So your hat must be somewhere near.\" And there it was, tucked away in {snug}, with one more little blue feather lying beside it. {Name} stuck both feathers safely back where they belonged, and gave the hat back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh."]];
+    // endings for found objects in the other adventures
+    PR.teddy.solveByStep = [["a little button, shining on the ground, just like Mr Buttons's eye", "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along, but one of his button eyes was missing! \"So that's where it went,\" laughed {Name}, and {he} pressed the little button back into place, click, just where it belonged. Then {he} scooped him up and gave him the biggest, squeeziest hug. \"Thank you, {helper},\" said {Name}. \"We're all together again.\""]];
+    if (PR.teddy.plot2) PR.teddy.plot2.solveByStep = null;
+    PR.elves.solveByStep = [['a tiny, tiny hat, dropped by an elf', "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. Then they all skipped all the way home."]];
+    PR.birthday.solveByStep = [['a tall candle for the birthday cake', "When {friend} saw the lanterns, the cake with the tall candle standing right in the middle of it, and all {fhis} friends, {fhe} gasped. \"Is this for me?\" \"Happy birthday!\" everyone sang. {friend} blew out the tall candle, and made a wish, and gave {Name} the biggest thank-you hug in the world."]];
+    PR.birthday.plot2.solveByStep = [['some paper and crayons, just right for making something', "So {Name} took the paper and crayons, and made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun and a heart in the corner. Then, at a little birthday party {inPlace}, {friend} opened it, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever."]];
+    PR.den.solveByStep = [['the best sticks for the den', "At last, the den was finished. The best sticks stood strong and straight all round for its walls, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was."],
+        ['a big, soft blanket to hang up as a door', "They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with the big, soft blanket hanging in the doorway for a door, that everyone could push aside and duck under. Everyone squeezed inside. \"We made it together,\" said {Name}. \"That's why it's the best.\""]];
+    PR.den.plot2.solveByStep = [['a big pile of {sticks}', "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried the big pile of {sticks}, armful after armful, and {helper} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together."]];
+    PR.crown.solveByStep = [['a tiny golden feather, floating down from {high}', "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn."]];
+    if (PR.crown.plot2) PR.crown.plot2.solveByStep = null;
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4489,7 +4514,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.44';
+const APP_VERSION = '1.45';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4992,6 +5017,7 @@ function buildStory(o) {
         if (k === 'Speaker') return names[speaker++ % names.length];
         return tok[k] != null ? tok[k] : m;
     });
+    if (Q.steps && Q.steps.length > 1) { tok.stepNo = Math.floor(Math.random() * Q.steps.length); tok.step = Q.steps[tok.stepNo]; }   // V1.45: either clue can be the one found, so each one's ending gets used
     const fill = t => { let s = String(t).replace(/, \{Name\}\./g, ', {NameAll}.').replace(/\{NameAll\}/g, tok.Name); s = group ? pluralText(s) : s; nameSeen = 0; s = s.replace(/\{Name\}'s/g, '{NameS}'); for (let i = 0; i < 4 && /\{\w+\}/.test(s); i++) s = once(s);
         if (F.none && s.includes('§')) s = noFriend(s, group);
         if (group) s = s.replace(/\btheir (chin|back|nose|head)\b(?!s)/g, 'their $1s');   // V0.86: three chins, not one
@@ -5216,7 +5242,9 @@ function buildStory(o) {
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
     { let ii = -1; for (let k = parts.length - 1; k >= 0; k--) if (/"I've got an idea\."/.test(parts[k])) { ii = k; break; }   // V1.16: hints and moments come before "I've got an idea", not between it and the trick
       if (probK === 'trick' && ii >= 0 && ii < parts.length - 1) parts.push(parts.splice(ii, 1)[0]); }
-    if (Q.solveStep && (Q.solveStepIf || Q.step) && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(Q.solveStepIf || Q.step)).replace(/^(a|an|the) /, '').toLowerCase())) put(Q.solveStep, 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
+    const byStep = (Q.solveByStep || []).find(([st]) => Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(st)).replace(/^(a|an|the|some) /i, '').toLowerCase()));   // V1.45: each found thing can have its own ending
+    if (byStep) put(byStep[1], 'solve.' + pid + '#by' + (Q.solveByStep.indexOf(byStep)));
+    else if (Q.solveStep && (Q.solveStepIf || Q.step) && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(Q.solveStepIf || Q.step)).replace(/^(a|an|the) /, '').toLowerCase())) put(Q.solveStep, 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
     else put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
     if (strengthPlan && strengthPlan.key === 'thankful') putOne(strengthPlan.S.moment, 'smoment.thankful', t => forWho(t, strengthPlan.mWho));   // V1.12: thanks, once there's been help
