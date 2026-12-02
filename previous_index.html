@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.60';
+const APP_VERSION = '1.61';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7765,7 +7765,7 @@ const TOURS_LIST = [
     { target: () => tabBtn(2), say: 'The Story tab shows the story you are reading, like a book lying open on the bed. Whatever story you make will be open here, in this tab.' },
     { target: () => tabBtn(3), say: 'The More tab has everything else. For example: who is listening, the children, your own characters, backups, and these tours.' },
     { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap the More tab. At the top, you choose who is listening tonight. The stories are about them.' },
-    { say: 'That is the end of this tour. You will find other tours in the More tab, under Help. They explain how to make a story, how to read and record with your own voice, how to improve a story, and how to keep your stories safe.' }] },
+    { say: 'That is the end of this tour. You will find other tours in the More tab, under Help. One shows you how to make a story. Another shows you how to read, and how to record your own voice. There are also tours on improving a story, and on keeping your stories safe.' }] },
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
