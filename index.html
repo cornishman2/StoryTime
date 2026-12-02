@@ -3771,6 +3771,22 @@ KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddl
     all(/When they got there, they learned some new words\./g, 'As they explored, they learned some new words.');
 })();
 
+// V1.27: lessons from the ChatGPT review of TEST 8
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, PS = K.placeSwap, SG = K.strengths;
+    const all = (a, b) => { const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else walk(o[k]); }); }; walk(K); };
+    // under the sea: the ride goes under by magic, and flying home stays flying home
+    PS.sea = PS.sea.map(([a, b]) => /went higher than anyone/.test(a.source) ? [/Then (they|he|she) went higher than anyone had ever gone before, so high that the birds below looked like tiny dots\./g, 'Then, with a sparkle of magic and a great big splash, $1 went right down under the waves, inside a shiny silver bubble, past shoals of silver fish.']
+        : /\(she\|he\|they\|\[A-Z\]\[a-z\]\+\) flew/.test(a.source) ? [/\b(she|he|they|[A-Z][a-z]+) flew\b(?! home| back)/g, '$1 swam'] : [a, b]);
+    PS.sea.push([/A big, low branch was in the duckling's way/g, "A big, wavy curtain of seaweed was in the duckling's way"], [/a big, low branch/g, 'a big, wavy curtain of seaweed']);
+    ['moon', 'space', 'planet', 'dino'].forEach(k => { PS[k] = (PS[k] || []).concat([[/upturned bucket/g, 'upturned rock']]); });
+    // the third try: they don't forget what they are; they realise it's just what's needed
+    PR.tries.magicSolve = PR.tries.magicSolve.replace('So for the third try, {Name} remembered something wonderful. In all the excitement, {he} had quite forgotten: tonight, {Name} was {changeMany}, and {changeCan}!',
+        'So for the third try, {Name} had a wonderful idea. Tonight, {Name} was {changeMany}, and {changeCan}! That was just what was needed.');
+    // patient children fall asleep in bed, not on an adventure
+    if (SG.patient) SG.patient.end = `And when the time came, {Name} drifted off to sleep slowly and patiently, the very best way.`;
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3954,7 +3970,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.26';
+const APP_VERSION = '1.27';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4425,6 +4441,7 @@ function buildStory(o) {
                 changeLook: people.length === 1 && CH.look ? lookOne(CH.look, ppl[0] && ppl[0].pron === 'he' ? 'his' : 'her') : CH.look, changeOne: papa && papa.pron === 'she' && CH.oneShe ? CH.oneShe : CH.one, changePapa: CH.papa, changeCan: CH.can || '', changeGo: CH.go || '' });
             if (probK === 'tries' && people.length && CH.can && Q.magicSolve) { Q.solve = [Q.magicSolve]; Q.helper = [Q.magicHelper]; }   // V0.89: the magic helps with the third try
             if (people.length) { ch.push(GT.people); if (papa) ch.push(GT.papa); } else if (papa) ch.push(GT.papaOnly);
+            if ((people.length || papa) && !F.none && !F.pal && !(!F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK))) ch.push('But {friend} stayed just the same, because {fhe} was perfect just as {fhe} was.');   // V1.27
         }
         if (animal) ch.push(GT.animal);
         tok.changeLine = ch.join(' '); tok.changePeople = andList(people);
@@ -4669,7 +4686,7 @@ function buildStory(o) {
     if (TL) add(TL.late, 'tllate.' + tellK);
     // --- The ending ---
     sec = 'resolve';
-    if (P.endWeather && (!P.endWeatherNeeds || new RegExp(P.endWeatherNeeds, 'i').test(parts.join(' ')))) put(P.endWeather, 'weather.' + placeK);   // V1.24: only after rain   // the rain stops, just in time
+    if (P.endWeather && probK !== 'storm' && (!P.endWeatherNeeds || new RegExp(P.endWeatherNeeds, 'i').test(parts.join(' ')))) put(P.endWeather, 'weather.' + placeK);   // V1.24: only after rain   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
     if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.' : 'And {friend}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.', 'bgift');   // V1.13
@@ -4752,9 +4769,10 @@ function buildStory(o) {
       if (placeK === 'sea' && !F.none && !/fish|mermaid|dolphin|octopus|turtle|crab|whale|seahorse|seal|duck|frog|shark/i.test(String(F.petKind || F.charType || friendK || '') + ' ' + (F.kind || ''))) {   // V1.17: a friend who can't breathe underwater gets a bubble
           let bi = parts.findIndex(t => /began to talk/.test(t)); if (bi < 0) bi = parts.findIndex(t => /under the sea/.test(t));
           if (bi >= 0 && !/bubble popped round/.test(parts.join(' '))) parts[bi] += ` And a shiny bubble popped round ${F.name}'s nose, so that ${fhe ? 'he' : 'she'} could breathe underwater too.`; }
+      if (placeK === 'sea') { const ai = parts.findIndex(t => /under the sea|under the waves/i.test(t)); if (ai >= 0 && !/everyone they met/.test(parts.join(' '))) parts[ai] += ' On a magic night like this, everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish.'; }   // V1.27
       { const seen = {}; [/something is (still )?missing/i, /fork in the path/i].forEach((re, r) => { for (let i = 0; i < parts.length; i++) if (re.test(parts[i])) { if (seen[r]) { parts.splice(i, 1); i--; } else seen[r] = true; } }); }   // V1.17: one of each
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a ((?:\w+ )?)child\b/g, 'were $1children'); });   // V1.24
-      parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
+      parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b(got off their bikes?|got off|climbed out|stepped off) on the river\b/g, '$1 beside the river').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
