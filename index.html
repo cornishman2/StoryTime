@@ -3913,7 +3913,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.22';
+const APP_VERSION = '1.23';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4850,7 +4850,7 @@ async function restoreFrom(f) {
     }, true);
 }
 function resetAsk() {
-    sheet('Wipe Story Fairy and start again?', 'Everything in Story Fairy on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone. Trekta and Detekta are not affected.', 'Wipe and start again', async () => {
+    sheet('Wipe Story Fairy and start again?', 'Everything in Story Fairy on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone.', 'Wipe and start again', async () => {
         stopReading();
         Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
         try { if (_db) { _db.close(); _db = null; } } catch (e) {}
@@ -7056,7 +7056,12 @@ ${storybookCardHtml()}
       <div class="card"><h3>Help improve Story Fairy</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
       <div class="card"><h3>Privacy</h3><p>Story Fairy keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
-      <div class="card"><h3>Start Story Fairy again</h3><p>Wipes Story Fairy completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day. Trekta and Detekta are not touched.</p>
+      <div class="card"><h3>More from the makers of Story Fairy</h3>
+        <p style="margin-bottom:6px"><b>🧭 Going on a trip?</b> Trekta maps your travels: the places you visit, the routes you take and your photos, all kept on your phone.</p>
+        <a class="btn" style="display:inline-block;text-decoration:none" href="https://cornishman2.github.io/trekta/" target="_blank" rel="noopener">Have a look at Trekta</a>
+        <p style="margin:14px 0 6px"><b>🪙 Into metal detecting?</b> Detekta keeps a log of your digs and finds, with maps of where you searched and what turned up.</p>
+        <a class="btn" style="display:inline-block;text-decoration:none" href="https://cornishman2.github.io/gps/" target="_blank" rel="noopener">Have a look at Detekta</a></div>
+      <div class="card"><h3>Start Story Fairy again</h3><p>Wipes Story Fairy completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day.</p>
         <button class="btn red" onclick="resetAsk()">Start Story Fairy again</button></div>
       <div class="ver">Story Fairy V${APP_VERSION}</div>`;
 }
