@@ -4836,7 +4836,7 @@ async function restoreFrom(f) {
     if (!pack || pack.app !== 'StoryTime' || !pack.backup || !pack.ls || !Array.isArray(pack.files)) { toast("That isn't a Story Fairy backup"); return; }
     const st = (() => { try { return JSON.parse(pack.ls.st_saved || '[]'); } catch (e) { return []; } })();
     const when = new Date(pack.made || 0).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    sheet('Restore this backup?', `Made on <b>${esc(when)}</b>, with ${st.length} stor${st.length === 1 ? 'y' : 'ies'} and ${pack.files.length} recordings and pictures.<br><br><b>Everything in Story Fairy on this phone now will be replaced</b> by the backup. Trekta and Detekta are not affected.`, 'Restore', async () => {
+    sheet('Restore this backup?', `Made on <b>${esc(when)}</b>, with ${st.length} stor${st.length === 1 ? 'y' : 'ies'} and ${pack.files.length} recordings and pictures.<br><br><b>Everything in Story Fairy on this phone now will be replaced</b> by the backup.`, 'Restore', async () => {
         toast('Restoring...'); stopReading();
         try {
             Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
