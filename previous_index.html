@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.56';
+const APP_VERSION = '1.57';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5520,9 +5520,9 @@ function welcomeHtml() {
       <input class="inp" id="wz-kid" maxlength="20" placeholder="${w.kids.length ? "Another child's name" : "A child's name"}">
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;margin:0" onclick="wzKid('she')">Add (she)</button><button class="btn" style="flex:1;margin:0" onclick="wzKid('he')">Add (he)</button></div></div>
       ${nav(2, 'wzGo(4)')}${dots}`;
-    return `<div class="hero"><div class="moon">✨</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
-      <div class="card wz"><p>Tap <b>✨ Make</b> at the bottom to make a story. Saved stories live in <b>📚 Stories</b>, and you can <b>🎙️ record your own voice</b> reading any story.</p>
-      <p>Friends, pets, special powers and your own characters can be added any time in <b>⚙️ More</b>.</p>
+    return `<div class="hero"><div class="moon">🎉</div><h1>All set!</h1><p>${esc(andList(w.kids.map(k => k.name)))} ${w.kids.length > 1 ? 'are' : 'is'} ready for a story.</p></div>
+      <div class="card wz"><p>When you start, you'll see four tabs along the bottom of the screen. To make a story, tap the <b>Make</b> tab. The stories you save are kept in the <b>Stories</b> tab, and you can record your own voice reading any story.</p>
+      <p>Friends, pets, special powers and your own characters can be added any time in the <b>More</b> tab.</p>
       <p>New to Story Fairy? A short tour shows you round the app, one tab at a time. It takes about a minute.</p></div>
       ${next('🧭 Start with the tour', "wzFinish();setTimeout(()=>tourStart('start'),300)")}<div style="text-align:center"><button class="small" onclick="wzFinish()">Start, without the tour</button></div><div style="text-align:center"><button class="small" onclick="wzGo(3)">◀ Previous</button></div>${dots}`;
 }
