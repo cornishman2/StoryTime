@@ -3862,6 +3862,42 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
     all(`{He} chatted so much that everyone {he} met forgot what they were doing!`, `{He} chatted so much that everything took twice as long!`);
 })();
 
+// V1.31: lessons from Muse's review of TEST 10
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, PS = K.placeSwap, N = K.naughty, QU = K.quirks, W = K.worries, ST = K.strengths;
+    const all = (a, b) => { const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else walk(o[k]); }); }; walk(K); };
+    // a turn at something you can picture
+    all(`But it was {palPoss} turn, and everyone knew it.`, `But it was {palPoss} turn to have a go, and everyone knew it.`);
+    all(`But it wasn't {his} turn, and everyone knew it.`, `But it wasn't {his} turn to have a go, and everyone knew it.`);
+    // what they learn happens before they set off home, so "later on" goes
+    all(/^Later on, /gm, 'Before they set off for home, ');
+    W.showoff.overcome = W.showoff.overcome.map(t => t.replace(/^(Before they set off for home|Later on), \{pal\} tried something brand new\./, 'Before they set off for home, {pal} tried balancing a pebble on {palHis} nose, for the very first time.'));
+    // the knot is for something
+    all(`{pal} was trying to tie a very tricky knot, and getting crosser and crosser.`, `{pal} was trying to tie a very tricky knot in {palHis} shoelace, and getting crosser and crosser.`);
+    // the Secret Way home: goodbyes in the right order (the star door, then Mister Maybe at the end of the path)
+    all(`they went back through the round door painted with stars, waving goodbye to Mister Maybe, along the path of lanterns, and out from under the bed.`, `they went back through the round door painted with stars, along the path of lanterns, waving goodbye to Mister Maybe, and out from under the bed.`);
+    // a tired little bird rides only as far as the clouds
+    all(`and the little bird hopped onto the wing, and rode along with them, all the way there.`, `and the little bird hopped onto the wing, and rode along with them as far as the clouds. Then it gave a cheerful chirp, and flew off home to its nest.`);
+    // the last biscuit is there before anyone asks about it
+    all(`"Did you take the last biscuit?" asked {pal}.`, `There was only one biscuit left in the snack bag, and then, suddenly, there wasn't. "Did you take the last biscuit?" asked {pal}.`);
+    // nothing underneath a trunk can be "high up": the crown's strength find is bird footprints leading up the tree
+    PR.crown.strong = `"I'll look underneath," said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and there, underneath, were tiny bird footprints, all leading towards the tallest tree!`;
+    // castles and toyshops have no low branches
+    ['castle', 'palace', 'toyshop'].forEach(k => { PS[k] = (PS[k] || []).concat([[/A big, low branch was in the duckling's way/g, "A big, low curtain pole had fallen across the duckling's way"], [/a big, low branch/g, 'a big, low curtain pole']]); });
+    // the puppy's "I can hear something" leads nowhere too often: it goes
+    Object.values(K.friends || {}).forEach(f => { if (f && Array.isArray(f.skill) && f.skill.length > 1) f.skill = f.skill.filter(t => !/I can hear something/.test(t)); });
+    // a boat into the sky has a reason
+    all(`When the water came to an end, they simply carried on through the air, as if the sky were water, gliding over the clouds.`, `When the water came to an end, a magic sky-wind filled the sail and lifted them up like a kite, and they sailed on through the air, gliding over the clouds.`);
+    // a flyer with empty hands comes back to tell, not to show
+    all(/floated gently back down to show everyone/g, 'floated gently back down to tell everyone');
+    // the nosy one says what they noticed
+    QU.nosy.saveAny = [`"What's this for?" asked {Name}, peering at everything, the way {he} always did. And because {he} was so nosy, {he} noticed something everybody else had missed: a tiny arrow, scratched on a stone, pointing the right way. "Sometimes it's good to be nosy!" everybody laughed.`];
+    all(`tiptoed in so softly that nobody heard {nhim} arrive.`, `tiptoed over so softly that nobody heard {nhim} coming.`);
+    all(`and tiptoed quickly away.`, `and crept away.`);
+    // a long place sentence in two breaths
+    all(/, and round, fluffy Bumblewumps, like balls of wool with little legs came out/g, '. Round, fluffy Bumblewumps, like balls of wool with little legs, came out');
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4045,7 +4081,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.30';
+const APP_VERSION = '1.31';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4459,6 +4495,7 @@ function buildStory(o) {
     }
     { const cap2 = (kit.traitCap || {})[len] || (len === 'tiny' ? 1 : len === 'short' ? 2 : 3); let k = [worryPlan, strengthPlan, quirkPlan].filter(Boolean).length + (len === 'short' ? (naughtyK ? 1 : 0) + (conflictK ? 1 : 0) : 0);
       if (k > cap2 && quirkPlan) { quirkPlan = null; k--; } if (k > cap2 && strengthPlan) { strengthPlan = null; k--; } if (k > cap2 && len === 'short' && conflictK) { conflictK = null; k--; } }   // V1.10: a short story has room for two extras   // V1.07: two or three traits at most, so nobody sounds like a list
+    if (worryPlan && strengthPlan && ({ patient: ['turns', 'waiting', 'cross'], honest: ['fibs'], kind: ['unkind'], goodfriend: ['unkind', 'sharing'], generous: ['sharing', 'greedy', 'jealous'], forgiving: ['cross'], peacemaker: ['cross'], countonme: ['forgetful'] }[strengthPlan.key] || []).includes(worryPlan.key)) strengthPlan = null;   // V1.31: not "wonderfully patient" and "finds taking turns hard" at once
     if (worryPlan) worryPlan.wWho = worryPlan.who;
     if (worryPlan && worryPlan.who == null && allNames.length > 1 && ['unkind', 'fibs', 'turns', 'showoff', 'sorry', 'jealous'].includes(worryPlan.key) && ppl.length > 1) worryPlan.wWho = Math.floor(Math.random() * ppl.length);   // V1.24: one child says it, and the same child says sorry   // V0.98: a worry for them all is shown, and outgrown, by them all
 
@@ -4765,6 +4802,10 @@ function buildStory(o) {
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
     if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.' : 'And {friend}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.', 'bgift');   // V1.13
+    // V1.31: what they learnt, before they set off home (sleepy lines still wait until they're home)
+    const wrapLater = [];
+    if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Later on|Later|When they got home), (\w)/, (m, a, c) => 'Before they set off for home, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
+    if (strengthPlan && strengthPlan.S.end && n >= 2 && !(worryPlan && wobbled)) wrapLater.push({ t: forWho(strengthPlan.S.end, strengthPlan.who), id: 'send.' + strengthPlan.key });
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones (V1.01: after the party or sing-song, not before)
     if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
         const nearby = m => ppl.length && /garden/i.test(m.home || '');   // lives in the children's garden: comes home with them
@@ -4783,10 +4824,6 @@ function buildStory(o) {
         put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
         setCast(members.filter(m => !m.char));
     }
-    // V1.16: once they're on their way home: Papa carries them, and what they learnt
-    const wrapLater = [];
-    if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Before they set off for home), (\w)/, (m, a, c) => 'Later, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
-    if (strengthPlan && strengthPlan.S.end && n >= 2 && !(worryPlan && wobbled)) wrapLater.push({ t: forWho(strengthPlan.S.end, strengthPlan.who), id: 'send.' + strengthPlan.key });
     if (SE) add(SE.end, 'send.' + seasonK);
     if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
     if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
@@ -4796,6 +4833,7 @@ function buildStory(o) {
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
     else { if (endK === 'happily') put(kit.happilyLine, 'happily'); add(kit.goodnight, 'gnight'); }   // V1.03: the goodnight is always last
+    if (/Keep it under your pillow/.test(parts.join(' ')) && parts.length && !/under (the|her|his|their) pillows?/.test(parts[parts.length - 1])) parts[parts.length - 1] = parts[parts.length - 1].replace(/(\s*(Goodnight|Night night|Sweet dreams)[^]*)?$/, m => ' And the little present was tucked safely under the pillow, ready for rainbow dreams.' + m);   // V1.31
     if (parts.length && !/\b(Good ?night|Night,? night|Sweet dreams),? [A-Z]/i.test(parts[parts.length - 1])) glue('Goodnight, {NameAll}.', 'gnight+');   // V1.17: exactly one goodnight to the children, at the end
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
@@ -5779,7 +5817,7 @@ function learnTotals() {
     addIn(learn.me); Object.values(learn.others || {}).forEach(o => addIn(o.c)); return tot;
 }
 // V0.90: adventures with two storylines take turns, so the same one doesn't come twice in a row
-const STAYX = /\b(hard to keep up|kept going, slowly but surely|nobody could get lost|in the dark, because|on (her|his|\{fhis\}) back|rush on ahead|slowcoach|crosses my bridge|this is my bridge|Halt! Who goes there|nose to the ground|in the way|across the way|see the way|the way ahead|showed everyone the way|show(ed|ing|s)? (everyone |them |\{Name\} )?the way|lighting up the way|lead the way|pointed the way|which way to go|get past|slip past|follow me)\b/i;
+const STAYX = /\b(Let's go this way|hard to keep up|kept going, slowly but surely|nobody could get lost|in the dark, because|on (her|his|\{fhis\}) back|rush on ahead|slowcoach|crosses my bridge|this is my bridge|Halt! Who goes there|nose to the ground|in the way|across the way|see the way|the way ahead|showed everyone the way|show(ed|ing|s)? (everyone |them |\{Name\} )?the way|lighting up the way|lead the way|pointed the way|which way to go|get past|slip past|follow me)\b/i;
 // V1.14: the app checks each finished story for the slips the reviews found, and quietly keeps the best of a few tries
 const STORY_CHECKS = [
     [10, /\{[a-zA-Z]+\}|§F|\bundefined\b|\bNaN\b/],
@@ -5867,6 +5905,10 @@ function storyRecord(s) {
     // a find that's already made is acted on, not made again: Papa's bed-moving waits for the sunny spot to be found
     { const bd = paras.findIndex(t => /bed over to the window/.test(t)), ss = paras.findIndex(t => /a sunny spot by the window/.test(t) && !/bed over to the window/.test(t));
       if (bd >= 0 && ss > bd) { const x = paras.splice(bd, 1)[0]; paras.splice(ss, 0, x); fault(0, 'mended: the sunny spot is found before the bed is moved', ss); } }
+    { const c1 = paras.findIndex(t => /carried (everyone|everybody|everyone else|[A-Z][a-z]+) (up|on (her|his) back), as easily/.test(t)), c2 = paras.findIndex((t, k) => k > c1 && /"Climb on my back,"/.test(t));
+      if (c1 >= 0 && c2 > c1 && paras[c2].length < 260) { paras.splice(c2, 1); fault(0, 'mended: only one carrier on the way', c2); } }
+    if (P.problem === 'tries') { const sv = paras.findIndex(t => /for the third try/i.test(t)); paras.forEach((t, k) => { if (sv > k && /this time, they did it!/.test(t)) { paras[k] = t.replace(/So they tried just once more, and this time, they did it!.*$/, '').trim(); fault(0, 'mended: nothing is solved before the third try', k); } });
+      for (let k = paras.length - 1; k >= 0; k--) if (!paras[k]) paras.splice(k, 1); }
     REC.twice.forEach(re => { const hits = paras.filter(t => re.test(t)); if (hits.length > 1) fault(2, 'the same thing happens twice', paras.indexOf(hits[1])); });
     // something spotted or found should matter later
     // something spotted from up high, or shown by a guide, should matter later
