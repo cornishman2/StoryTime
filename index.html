@@ -4397,6 +4397,18 @@ KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest bl
     // keep-outs written as "every adventure except these" now cover the new ones as well
     K.keepOut.forEach(r => { if (r.problems && r.problems.length >= 15 && !r.problems.includes('teddy') === false && !['christmas', 'easter'].some(k => r.problems.includes(k))) r.problems.push('christmas', 'easter'); });
 })();
+// V1.48: Muse's piece review of Christmas Eve and Easter Egg Hunt
+(function () {
+    const PR = KIT_LITTLE.problems, X = PR.christmas, E = PR.easter;
+    X.helperFound = "{helper} came to see what all the jingling was about. \"Oh, you are close now!\" {hshe} said. \"Bells love a song. Sing a happy Christmas song together, and listen, and it will ring right back.\"";
+    X.search.splice(1, 0, "{Name} tiptoed to {spot3}, and listened very hard. No jingle at all. Everything was quiet and still. \"Not here,\" whispered {Name}, and crept back again.");
+    X.papa = "{papa} wrapped a warm scarf round the littlest reindeer's neck, puffing a bit, and gave every reindeer a pat. \"We'll find that bell,\" said {papa}. {papa} was a hero, as always.";
+    E.start[0] = "It was Easter morning, and the Easter Bunny had come {inPlace} for the Easter egg hunt. \"I have hidden seven painted eggs,\" she said, \"and one golden egg, for the littlest bunny of all. But oh dear! The golden one, I hid it somewhere special, and now I can't remember where!\"";
+    E.setback[2] = "Then the Easter Bunny counted the painted eggs that everyone had found: one, two, three, four, five, six. \"Six?\" she gasped. \"There should be seven! One painted egg is missing too!\" Everybody looked, and there it was, rolled under the basket all along. \"Phew,\" laughed the Easter Bunny. \"Just the golden one, then.\"";
+    E.helperFound = "{helper} came along, and smiled. \"You are on the right track,\" {hshe} said. \"The Easter Bunny always hides the best egg in the place she likes best herself. So think: where does a bunny like to be most of all?\"";
+    E.search.splice(1, 0, "Then {Name} and the littlest bunny counted the painted eggs that had been found: one, two, three, four, five, six, seven. \"Seven,\" said {Name}. \"So only the golden one is still hiding.\"");
+    E.papa = "{papa} carried the basket for the found eggs, puffing a bit, and held it out, very steady, every time another painted egg was found. \"Nearly there,\" said {papa}. {papa} was a hero, as always.";
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4581,7 +4593,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.47';
+const APP_VERSION = '1.48';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
