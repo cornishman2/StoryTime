@@ -3749,7 +3749,26 @@ KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddl
     // unkind words are always followed by sorry, to the one who was hurt
     W.unkind.overcome[1] = `{Name} turned to {pal}. "I'm sorry I said that," {he} said. "Kind words are like sunshine, and unkind words are like rain. I'm going to be sunshine." And {pal} smiled the biggest smile.`;
     // Witch Land's weather line only after a storm
-    if (K.places.witchland && K.places.witchland.endWeather) K.places.witchland.endWeatherNeeds = 'storm|rain';
+    if (K.places.witchland && K.places.witchland.endWeather) K.places.witchland.endWeatherNeeds = '\\b(storm|stormy|rain|raining|rainy)\\b';
+})();
+
+// V1.25: lessons from the ChatGPT review of TEST 7
+(function () {
+    const K = KIT_LITTLE, PR = K.problems;
+    const all = (a, b) => { const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else walk(o[k]); }); }; walk(K); };
+    // the lost lullaby in order: three notes, nearly lost again, something's missing, and only then the hunt for the last one
+    PR.lullaby.arriveLast = false;
+    all(`It took a long, long time to catch them all again.`, `Luckily, they caught them all again before they floated too far.`);
+    all(`The first was caught by {spot1}.`, `The first was hiding near {spot1}.`);
+    // the lonely little creature is someone a child can picture
+    all(`A little creature was watching from the side, all alone, feeling left out.`, `A little hedgehog was watching from the side, all alone, feeling left out.`);
+    all(`{Name} noticed a little creature sitting all alone, looking sad.`, `{Name} noticed a little hedgehog sitting all alone, looking sad.`);
+    // a spell for tired legs only when legs are tired: it goes
+    if (K.friendHelp) delete K.friendHelp.magic;
+    // a cold gets better, not gone in a nap
+    all(`"My cold has gone!" {hshe} said.`, `"I feel so much better!" {hshe} said.`);
+    // they're already there
+    all(/When they got there, they learned some new words\./g, 'As they explored, they learned some new words.');
 })();
 
 // =====================================================================
@@ -3935,7 +3954,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.24';
+const APP_VERSION = '1.25';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4736,7 +4755,7 @@ function buildStory(o) {
       { const seen = {}; [/something is (still )?missing/i, /fork in the path/i].forEach((re, r) => { for (let i = 0; i < parts.length; i++) if (re.test(parts[i])) { if (seen[r]) { parts.splice(i, 1); i--; } else seen[r] = true; } }); }   // V1.17: one of each
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a ((?:\w+ )?)child\b/g, 'were $1children'); });   // V1.24
       parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
-      parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
+      parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     return { id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },

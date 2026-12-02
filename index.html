@@ -3954,7 +3954,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.25';
+const APP_VERSION = '1.26';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5706,9 +5706,75 @@ function storyFaults(s) {
     if ((t.match(/\bspotted\b/g) || []).length > 2) f += 2;   // too many finds
     return f;
 }
+// V1.26: the story record. The engine reads the finished story through, in order, keeping a note of what has happened so far:
+// what's been found, what's known to be missing, whether anyone is tired, whether it's dark, whether they've set off home,
+// whether the den has fallen down, what was started and needs finishing, and where the chosen friend is.
+// Small slips are mended on the spot (a carry home moved before the trip home, a squeeze into a fallen den dropped);
+// the rest count against the story, and the app makes a few and keeps the one with the fewest.
+const REC = {
+    reveal: /\b(knew (the way|just where to go|exactly where)|showing ([A-Z][a-z]+|them|everyone) the way|showed ([A-Z][a-z]+|them|everyone) the way|brightest glow of all showed them|found a trail|leading towards|I can see|spotted|there, (underneath|behind it), was|trotted off to show them)\b/i,
+    guideAgain: /\bknew (the way to|just where to go)\b/i,
+    tiredFix: /\b(everyone's tired legs|legs felt as light as feathers|carried (everyone|everybody|everyone else|[A-Z][a-z]+) (up|on (her|his) back), as easily)/,
+    tiredSet: /\b(tired|yawn|steep|puffing|weary|long, long way|heavy legs)\b/i,
+    light: /\b(so that everyone could see|like a little rainbow torch|lit up all around|as bright as a lantern)\b/i,
+    dark: /\b(dark|night|lanterns? (went|flickered) out|lights? went out|moon|stars?|dusk|shadow)/i,
+    homeGo: /\b((?<!Before they )set off (for )?home|flew (them )?home|went home|sailed home|chugged home|back home|landed softly in the garden|came gently down in the garden|all the way home)\b/i,
+    carryHome: /\b(for the rest of the way|carried (him|her|them) home)\b/i,
+    denDown: /\b(came tumbling down|fell (down )?flat|collapsed|fell down with a)\b/i,
+    denIn: /\b(squeeze in|wriggle in underneath|lifted one side of the den)\b/i,
+    lostAgain: /\bnext little lantern\b/i, lightBack: /\b(light glowed|lanterns? (came|flickered) back|lit up again)\b/i, lightsOut: /\blanterns? (went|flickered) out\b/i,
+    missing: /\b(something is (still )?missing|one is missing|one more)\b/i, lastFind: /\b(one more note|softest note|glow, coming from)\b/i,
+    opened: [[/WHERE ARE MY SLIPPERS/, /slippers|on my feet/i]],
+    twice: [/giggly heap/i, /carried (everyone|everybody|.{0,25}) on (her|his) back|"Climb on my back,"/i, /\bbent the wing (straight|back)/i, /\bknew (the way|just where to go)\b|showing them the way/i, /\b(found|spotted|see) (some )?tiny (webbed )?footprints\b/i, /\bit took a long, long time\b/i],
+};
+function storyRecord(s) {
+    const P = s.plan || {}, paras = s.paras, faults = [];
+    const fault = (w, why, i) => faults.push({ w, why, at: i + 1 });
+    const isAsk = t => /^🤔/.test(t);
+    let wayAt = -1, tired = false, dark = false, homeAt = -1, denDown = false, lightsOut = false, missingKnown = false;
+    for (let i = 0; i < paras.length; i++) {
+        const t = paras[i]; if (isAsk(t)) continue;
+        // a carry "for the rest of the way" after they've already set off home goes just before the trip home
+        if (homeAt >= 0 && REC.carryHome.test(t)) { paras.splice(i, 1); paras.splice(homeAt, 0, t); homeAt++; fault(0, 'mended: Papa\'s carry moved before the trip home', homeAt - 1); continue; }
+        // nobody squeezes into a den that has fallen down
+        if (denDown && REC.denIn.test(t) && t.length < 260) { paras.splice(i, 1); fault(0, 'mended: no squeezing into a fallen den', i); i--; continue; }
+        if (wayAt >= 0 && REC.guideAgain.test(t)) { paras[i] = t.replace(/\bknew (just where to go|the way to [^.]+)\./, 'came along to help.'); if (paras[i] !== t) fault(0, 'mended: a second guide now comes along to help', i); else fault(3, 'shown the way twice', i); }
+        if (REC.tiredFix.test(t) && !tired && !REC.tiredSet.test(t)) fault(2, 'helped with tired legs before anyone was tired', i);
+        if (REC.light.test(t) && !dark) fault(2, 'a light when it isn\'t dark', i);
+        if (lightsOut && REC.lostAgain.test(t)) fault(3, 'a lantern seen after the lanterns went out', i);
+        if (P.problem === 'lullaby' && REC.lastFind.test(t) && !missingKnown) { const mi = paras.findIndex((x, k) => k > i && REC.missing.test(x));
+            if (mi > i) { paras.splice(i, 1); paras.splice(mi, 0, t); fault(0, 'mended: the last note is found after they know it is missing', mi); i--; continue; } else fault(3, 'the last note found before anyone knew one was missing', i); }
+        if (REC.reveal.test(t) && wayAt < 0) wayAt = i;
+        if (REC.tiredSet.test(t)) tired = true;
+        if (REC.dark.test(t)) dark = true;
+        if (REC.lightsOut.test(t)) lightsOut = true; if (REC.lightBack.test(t)) lightsOut = false;
+        if (REC.missing.test(t)) missingKnown = true;
+        if (P.problem === 'den' && REC.denDown.test(t)) denDown = true;
+        if (homeAt < 0 && REC.homeGo.test(t)) homeAt = i;
+    }
+    const all = paras.join(' ');
+    // things started must be finished
+    REC.opened.forEach(([a, b]) => { const i = all.search(a); if (i >= 0 && !b.test(all.slice(i + 40))) fault(3, 'something started and never finished', paras.findIndex(t => a.test(t))); });
+    // the same kind of event twice
+    { const g = paras.findIndex(t => /glow, coming from/.test(t)), m = paras.findIndex(t => /One more note is out there/.test(t));   // hear the last note before finding where it's hiding
+      if (g >= 0 && m > g) { const x = paras.splice(m, 1)[0]; paras.splice(g, 0, x); } }
+    { let bent = false; paras.forEach((t, i) => { if (/\bbent the wing (straight|back)/.test(t)) { if (bent) { paras[i] = t.replace(/gently bent the wing back until it was straight, and /, ''); fault(0, 'mended: the wing is only mended once', i); } bent = true; } }); }
+    REC.twice.forEach(re => { const hits = paras.filter(t => re.test(t)); if (hits.length > 1) fault(2, 'the same thing happens twice', paras.indexOf(hits[1])); });
+    // something spotted or found should matter later
+    // something spotted from up high, or shown by a guide, should matter later
+    const STOPW = /^(little|tiny|soft|golden|big|very|something|shining|glinting|coming|from|with|that|over|there|just|cosy|bright|right|by|the)$/;
+    paras.forEach((t, i) => { const m = t.replace(/"[^"]*"/g, '').match(/\b(?:From high above[^.]*?spotted|showing them the way to|leading towards) (?:a |an |the |some )?([^.,!]+)/); if (!m) return;
+        const words = m[1].toLowerCase().split(/\s+/).filter(w => w.length > 3 && !STOPW.test(w)).map(w => w.replace(/(es|s)$/, '')), later = paras.slice(i + 1).join(' ');
+        if (words.length && !words.some(w => new RegExp('\\b' + w, 'i').test(later))) fault(1, 'found something that never matters', i); });
+    // the chosen friend is still there in the second half
+    if (P.friend && !/^no /.test(P.friend)) { const nm = String(P.friend).trim(); const half = paras.slice(Math.floor(paras.length / 2)).join(' ');
+        if (nm.length > 2 && !half.includes(nm)) fault(3, 'the friend disappears in the second half', paras.length - 1); }
+    s.record = faults;
+    return faults.reduce((n, f) => n + f.w, 0);
+}
 function buildStoryChecked(o) {
     let best = null, bf = 1e9;
-    for (let i = 0; i < 3; i++) { const s = buildStory(o), f = storyFaults(s); if (f < bf) { best = s; bf = f; } if (f === 0) break; }
+    for (let i = 0; i < 6; i++) { const s = buildStory(o), f = storyRecord(s) + storyFaults(s); if (f < bf) { best = s; bf = f; } if (f === 0) break; }   // V1.26: six tries, with the story record
     return best;
 }
 function pickPlot(k, want) { if (want === 1 || want === 2) return want === 2; const last = LS.get('plots', {}); const two = last[k] ? last[k] === 1 : Math.random() < .5; last[k] = two ? 2 : 1; LS.set('plots', last); return two; }
