@@ -3998,6 +3998,45 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
         { re: /began to feel tired, \{papa\} scooped/, problems: ['race'] }];
 })();
 
+// V1.36: quirks and strengths, rewritten with Muse's piece review
+(function () { const K = KIT_LITTLE;
+    K.quirks.stubborn.trouble[0] = "\"Let's do it like this,\" said {pal}. \"No,\" said {Name}, folding {his} arms. \"Like THIS.\" And {he} wouldn't budge, not one tiny bit, until at last {pal} agreed, just to keep the peace.";
+    K.quirks.stubborn.save[0] = "Everyone was ready to stop looking. \"Not yet,\" said {Name}, folding {his} arms. \"One more look.\" Everybody sighed, but {Name} wouldn't budge. So they all looked one more time, very carefully, and there it was: {step}! Everybody laughed. \"Sometimes it's good to be stubborn!\"";
+    K.quirks.stubborn.saveAny[0] = "It was very tricky, and everyone was ready to give up. \"Not yet,\" said {Name}, folding {his} arms. \"One more try.\" Everybody sighed, but {Name} wouldn't budge. So they tried just once more, all together, and this time the tricky part moved, just a tiny bit. \"See?\" said {Name}. \"We're getting there!\" Everybody laughed. \"Sometimes it's good to be stubborn!\"";
+    K.quirks.chatterbox.save[0] = "{Name} chatted to everyone {he} met, big and small. \"Have you seen anything?\" {he} asked each one, and told them all about the adventure too. Most of them shook their heads. But the very last one nodded. \"I saw something,\" it said. \"Look!\" And there was {step}! All that chatting had paid off.";
+    K.quirks.chatterbox.saveAny[0] = "{Name} chatted away to {pal}, about this and that and everything, telling {pal} the whole adventure from the very beginning. And right in the middle of the telling, {he} stopped. \"Ooh!\" {he} said. \"Nobody has tried doing it all together yet!\" So everybody joined in, all at once, and the tricky part felt much easier. All that chatting had paid off.";
+    K.quirks.clumsy.trouble[0] = "{Name} tried to carry everything at once, all piled up in {his} arms. Wibble, wobble... plip, plop, down it all came! \"Oh, {Name}!\" everyone laughed. \"I'm fine,\" said {Name}, picking everything up, one thing at a time.";
+    K.quirks.clumsy.saveAny[0] = "Then {Name} tripped over {his} own feet and landed with a bump. Everybody laughed so much that the whole adventure felt a little bit easier. \"Sometimes falling over is the best medicine,\" giggled {Name}.";
+    K.quirks.loud.trouble[0] = "\"WOW!\" shouted {Name}, so loudly that everybody jumped and covered their ears. \"Not so loud,\" whispered everyone. \"Sorry,\" whispered {Name}, quite loudly. It was very hard to be quiet when everything was so exciting.";
+    K.quirks.loud.save[0] = "Nobody knew what to do next. So {Name} took the biggest breath ever, and shouted \"HELLOOOO!\" so loudly that everyone covered their ears. And far, far away, a voice called back, \"Over here!\" Everyone turned to look, and there was {step}!";
+    K.quirks.loud.saveAny[0] = "They needed more help, and {Name} knew just what to do. {He} took the biggest breath ever, and called, in {his} very loudest voice, \"HELLOOO!\" And everyone nearby came running, and joined in, and with all those extra hands, the tricky part felt much easier.";
+    K.quirks.pockets.save[0] = "Then {Name} had an idea. {He} dug deep into {his} pockets, past the crumbs and the conkers and the very old sweet, and pulled out a long piece of string. {He} tied one end of the string round {his} own wrist, and everyone held on to the string as they looked, so nobody could wander off and no bit could be missed. And holding on tight, they looked and looked, until there was {step}! Everybody laughed. \"Your messy pockets have saved the day!\"";
+    K.quirks.nosy.trouble[0] = "{Name} just had to peek behind the nearest thing, to see what was there. \"Hello?\" said a very sleepy little voice. \"Oh! Sorry,\" whispered {Name}, and crept away. \"Oh, {Name}!\" everyone giggled.";
+    K.quirks.nosy.save[0] = "Then {Name} noticed a little hiding place that nobody else had even seen. \"I wonder what's inside,\" {he} said, because {he} always wondered. {He} peeked inside, and there was {step}, right in front of {him}. Everybody laughed. \"Sometimes it's good to be nosy!\"";
+    K.quirks.nosy.saveAny[0] = "Somebody small had lost something tiny, and everyone else was far too busy to look. But {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. \"Sometimes it's good to be nosy!\" everybody laughed.";
+    K.quirks.daydreamer.save[0] = "Everyone was stuck, and nobody knew what to do. {Name} went quiet, and gazed into the distance, the way {he} always did. \"Oh, {Name} is daydreaming again,\" everyone sighed. But then {Name}'s face lit up. \"In my daydream I went back to the beginning,\" {he} said, \"and I remembered! We went right past {step}, and nobody noticed!\" Sometimes the best ideas come from daydreams.";
+    K.quirks.slowcoach.trouble[0] = "\"Come on, slowcoach!\" called {others}, because {Name} had stopped, again, to look at something tiny and shiny. \"Coming!\" said {Name}, and came hurrying over, and then stopped again to look at something even tinier.";
+    K.quirks.slowcoach.save[0] = "Everyone else rushed on, but {Name} took {his} time, as usual. And because {he} was going so slowly, {he} noticed something everyone else had rushed right past. \"Wait!\" {he} called. \"Look! There's {step}!\" Everybody came back, and laughed. \"Being slow has its uses!\"";
+    K.quirks.bossy.save[0] = "Everyone was looking all at once, in the same places, over and over. \"STOP!\" said {Name}. Everyone stopped. \"You look there,\" said {Name}. \"You look here. And I'll look in the middle.\" And because everyone had their very own place to look, it wasn't long before somebody found it: {step}! \"Thank you,\" everybody said. \"And now,\" said {Name}, smiling, \"what do all of you think?\" Because a good leader listens, too.";
+    K.strengths.kind.moment[0] = "Just then, {Name} noticed a little creature sitting all alone, looking sad. Even though they were busy, {Name} stopped, and went over to it. \"Would you like to come with us?\" {he} asked. \"I'm waiting here,\" said the little creature, smiling, \"but I don't feel lonely any more.\" And its whole face lit up.";
+    K.strengths.honest.moment[0] = "Then {Name} found something lying on the ground: a little bag, full of shiny buttons. It would have been easy to keep it. But {Name} called out, \"Has anybody lost this?\" \"Me!\" called a little voice, so happily. \"Thank you for being so honest!\"";
+    K.strengths.honest.end = "{Name} smiled with {aClearHeart}, because telling the truth always feels good.";
+    K.strengths.goodfriend.moment[1] = "{pal} was watching from the side, all alone, feeling left out. {Name} noticed straight away. \"Come and join in,\" {he} said, and made room. And from that moment on, nobody was left out at all.";
+    K.strengths.goodfriend.end = "Being a good friend, {Name} thought, is the best thing of all.";
+    K.strengths.patient.moment[0] = "{pal} was finding the next job very hard, and getting slower and slower. But {Name} waited patiently, right beside {palHim}. \"There's no hurry,\" {he} said. \"We'll do it together.\"";
+    K.strengths.patient.moment[1] = "{pal} was trying to do something very fiddly, and getting crosser and crosser. {Name} sat down beside {palHim} and said, \"Let's do it slowly, one little bit at a time.\" And because {Name} was so patient, they got it in the end.";
+    K.strengths.generous.moment[1] = "{pal} had nothing to play with, so {Name} gave {palHim} one of {his} own favourite things to play with. \"You have it first,\" said {Name}. And {palPoss} smile was the biggest smile of the day.";
+    K.strengths.forgiving.moment[0] = "{pal} accidentally trod on {Name}'s toes. \"I'm so sorry!\" said {pal}. {Name} smiled. \"That's all right,\" {he} said. \"Everyone makes mistakes.\"";
+    K.strengths.peacemaker.moment[0] = "{pal} and a little creature began to squabble over something shiny. \"Mine!\" \"No, mine!\" {Name} stepped in, as calm as anything. \"How about you take turns holding it?\" {he} said. The squabbling stopped, and both of them smiled.";
+    K.strengths.peacemaker.moment[1] = "{pal} and a little creature began to squabble over what to do next. Voices got crosser and crosser. {Name} stepped in, as calm as anything. \"Let's all take a big breath,\" {he} said, \"and then listen to each other.\" And it worked.";
+    K.strengths.countonme.moment[1] = "{Name} had promised to help, and {he} kept on helping, even when it got tricky, and even when everybody else wanted to stop. \"I promised,\" said {Name}. \"So I'll keep going.\"";
+    K.strengths.countonme.end = "A promise kept, {Name} thought, is one of the best things in the world.";
+    K.quirks.pockets.saveAny = ["Something {Name} was carrying kept slipping and sliding everywhere. {Name} dug deep into {his} pockets, past the crumbs and the conkers and the very old sweet, and pulled out a long piece of string, and tied it all up safely into a bundle. Everybody laughed. \"Your messy pockets have saved the day!\""];
+    K.quirks.bossy.saveAny = ["Everything that needed carrying was in a great big muddle. \"Right,\" said {Name}. \"You carry this. You carry that. And you walk at the front.\" And with everybody carrying exactly one thing, nothing got dropped at all. \"Thank you,\" everybody said. \"And now,\" said {Name}, smiling, \"what do all of you think?\" Because a good leader listens, too."];
+    K.strengths.goodfriend.moment.push("{pal} had something to say, but everyone else was far too busy to listen. {Name} sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} everything, from the beginning to the end, and felt much better.");
+    K.keepOut.push({ re: /One more try\." Everybody sighed/, problems: ['tries'] });
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4181,7 +4220,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.35';
+const APP_VERSION = '1.36';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4446,12 +4485,13 @@ function aboutOne(t, person) {
 // nothing happens twice, you go home the way you came, everything is resolved
 // before the ending, and everyone who came is there at the end.
 // ---------------------------------------------------------------------
-let pickAvoid = null, pickKeys = {}, learnAvoid = new Set();   // V0.68: lines the AI keeps cutting are left out
+let pickAvoid = null, pickKO = null, pickKeys = {}, learnAvoid = new Set();   // V0.68: lines the AI keeps cutting are left out
 const lineKey = (key, text) => { let x = 5381; const s = String(text); for (let i = 0; i < s.length; i++) x = (x * 33 + s.charCodeAt(i)) >>> 0; return key + '~' + x.toString(36); };   // V0.66: in a story with nobody along as a friend, prefer the lines that don't need one
 function pick(list, key) {
     const ids = list.map((_, i) => key + '#' + i);
     let ok = ids.filter(id => !hidden.segs.includes(id)); if (!ok.length) ok = ids;
     if (pickAvoid) { const free = ok.filter(id => !pickAvoid.test(String(list[+id.split('#')[1]]))); if (free.length) ok = free; }
+    if (pickKO) { const free = ok.filter(id => !pickKO(String(list[+id.split('#')[1]]))); if (free.length) ok = free; }   // V1.36: the keep-out list, for every piece
     if (learnAvoid.size) { const keep = ok.filter(id => !learnAvoid.has(lineKey(key, list[+id.split('#')[1]]))); if (keep.length) ok = keep; }
     ok.forEach(id => { pickKeys[id] = lineKey(key, list[+id.split('#')[1]]); });
     const fresh = ok.filter(id => !usedSegs.includes(id));
@@ -4540,6 +4580,7 @@ function buildStory(o) {
         if (transK === 'car' && /^\{Name\} climbed into the little red car, with \{friend\} in the seat alongside\./.test(s)) return s.replace(/^\{Name\} climbed into the little red car, with \{friend\} in the seat alongside\./, `{papa} climbed into the driver's seat of the little red car, with {Name} and {friend} beside ${papa.pron === 'she' ? 'her' : 'him'}.`);   // V1.21: Papa drives
         return /trotting alongside|front basket|striding alongside|dangling over the rooftops|wading alongside|up to \{fhis\} chin/.test(s) ? s.replace(/(trotting alongside|in the front basket|striding alongside|dangling over the rooftops|wading alongside|knees up to \{fhis\} chin|up to \{fhis\} chin)/, '$1, and {papa} close behind') : s.replace(/, with \{friend\}/, ', with {papa} and {friend}'); };
     const soloTr = t => allNames.length === 1 && noF && !papa ? String(t || '').replace(/\bthey\b/g, '{tThey}').replace(/\bThey\b/g, '{TThey}').replace(/\bthem\b/g, '{tThem}').replace(/\bin their hair\b/g, 'in {tTheir} hair') : t;   // V1.21: one child on their own: she, not they
+    pickKO = t => (kit.keepOut || []).some(r => r.re.test(t) && ((r.problems || []).includes(probK) || (r.places || []).includes(placeK)));
     if (Q.avoid) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + Q.avoid, 'i') : new RegExp(Q.avoid, 'i');   // V0.91: nobody's going anywhere
 
     // The heroes' names, and how to talk about them
