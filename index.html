@@ -1855,6 +1855,7 @@ const KIT_LITTLE = {
                 []
             ],
             step: "the next clue",
+            powerStep: "an arrow scratched on a stone, pointing just the way the map said",
             steps: ["the next clue", "a tiny dotted line, just like the one on the map"],
             setback: [
                 "The second clue was tricky. {TThey} looked in the cosiest corner {tThey} could find, but it wasn't round. {TThey} looked in the roundest place {tThey} could find, but it wasn't cosy. \"Hmm,\" said {Name}. \"Cosy and round. Where can it be?\"",
@@ -2037,6 +2038,7 @@ const KIT_LITTLE = {
                 planet: null
             },
             step: "the very end of the rainbow, twinkling far away",
+            powerStep: "a shimmer of rainbow colours, showing the way",
             steps: [
                 "the very end of the rainbow, twinkling far away",
                 "a trail of tiny, coloured sparkles, sprinkled on the ground"
@@ -2128,7 +2130,7 @@ const KIT_LITTLE = {
             setback: [
                 "But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. \"Oh no!\" said {Name}. Luckily, {tThey} caught them all again before they floated too far.",
                 "{Name} hummed the notes together, to see how they sounded. \"Lee, la, loo.\" That wasn't right. \"Loo, lee, la.\" That wasn't right either. \"Something is still missing,\" said {Name}, puzzled.",
-                "But {tEvery} {tWere} so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."
+                "But {tEvery} was so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."
             ],
             refrain: [
                 "{Name} hummed softly to {him}self, \"La, loo and lee, where can the lost notes be?\"",
@@ -3147,7 +3149,7 @@ const KIT_LITTLE = {
             emoji: "📚",
             have: "{Name} could read wonderfully well. {He} could read anything at all: signposts, maps, old books, and even the tiny writing on the bottom of things.",
             use: [
-                "There was an old sign, covered in curly writing that nobody else could read. But {Name} could. \"It says: Look for {step} by {spot2},\" {he} read out. And there it was!",
+                "There was an old sign, covered in curly writing that nobody else could read. But {Name} could. \"It says: This way!\" {he} read out, and the arrow on the sign pointed straight to {step}.",
                 "{Name} found an old book with a golden cover. {He} turned the pages carefully and read every word. \"It says that nobody should give up,\" {he} said, \"and that the best answers often come at bedtime.\" And everyone felt a little bit braver."
             ]
         },
@@ -3174,7 +3176,7 @@ const KIT_LITTLE = {
             emoji: "🧠",
             have: "{Name} was very clever. {He} could solve any puzzle, count all the way up to a hundred, and always had a good idea when one was needed.",
             use: [
-                "{Name} thought very hard. {He} looked this way, and that way, and then {his} face lit up. \"I've got it!\" {he} said. \"If we all look together, very carefully...\" And they did, and there was {step}!",
+                "{Name} thought very hard. {He} looked this way, and that way, and then {his} face lit up. \"I've got it!\" {he} said. \"{tCleverLook}, and there was {step}!",
                 "\"Let's think about this,\" said {Name}. {He} counted, and looked for clues, and put everything together like a jigsaw. \"So that's where it is!\" {he} said. And there was {step}!"
             ]
         },
@@ -3193,7 +3195,7 @@ const KIT_LITTLE = {
             have: "{Name} had a wonderful power: {he} could talk to animals, and the animals could talk back. Birds, mice and even beetles told {him} all their news.",
             use: [
                 "{Name} asked a little mouse for help. \"Have you seen anything?\" The mouse squeaked, and pointed with its tiny paw. \"Thank you,\" said {Name}, and they went the way the mouse had shown them.",
-                "A wise old creature, who had lived there a very long time, came by. {Name} chatted with it happily, because {he} could talk to every creature there. \"I saw {step} not long ago,\" it said. \"You are looking in just the right sort of place.\" \"Thank you!\" said {Name}."
+                "A wise old creature, who had lived there a very long time, came by. {Name} chatted with it happily, because {he} could talk to every creature there. \"Not long ago, I saw {step},\" it said. \"You are looking in just the right sort of place.\" \"Thank you!\" said {Name}."
             ]
         },
         brave: {
@@ -3274,7 +3276,7 @@ const KIT_LITTLE = {
             intro: "{Name} was very kind, but {he} found sharing hard. When something belonged to {him}, {he} liked to keep it all for {him}self.",
             wobble: [
                 "When the snacks came out, {Name} held on tight to {his} biscuit. Then {he} saw that {friend} didn't have one. {Name} looked at the biscuit, and then at {friend}, and thought hard.",
-                "There were not quite enough biscuits to go round, and {Name} didn't want to share {his}. \"It's mine,\" {he} mumbled. Then {he} noticed how sad the others looked, and {his} tummy felt funny."
+                "There were not quite enough biscuits to go round, and {Name} didn't want to share {hisTheirs}. \"It's mine,\" {he} mumbled. Then {he} noticed how sad the others looked, and {his} tummy felt funny."
             ],
             overcome: [
                 "Before they set off for home, {Name} broke {his} last biscuit in half and gave a piece to {friend}. \"Sharing makes it taste even better,\" {he} said, surprised. \"That was really kind,\" said {friend}. {Name} felt proud and happy, right down to {his} toes.",
@@ -6846,7 +6848,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.80';
+const APP_VERSION = '1.81';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7288,7 +7290,7 @@ function buildStory(o) {
         tripper: palF ? F.name : palP ? cap(String(papa.name).trim()) : names[0], hard: Q.hard || 'It was long, and tricky, and very tiring.', others: noF ? (papa ? cap(String(papa.name).trim()) : 'everyone else') : papa ? 'everyone else' : F.name,
         nsaid: N && (N.said || (N.spell ? 'cackled' : 'boomed')) || 'boomed', tripOver: Q.tripOver || (G && G.trip && (T && T.gate || !/\bboat\b/.test(G.trip)) ? G.trip : 'a little stone'), We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm", meUs: allNames.length > 1 ? 'us' : 'me', wasW: group ? 'were' : 'was', theBikes: ppl.length + (papa ? 1 : 0) > 1 ? 'the bikes' : 'the bike', bikeLights: ppl.length + (papa ? 1 : 0) > 1 ? 'the bikes\' little lights' : 'the bike\'s little light', weI: allNames.length > 1 ? 'we' : 'I', highUp: 'towards ' + P.high, aClearHeart: group ? 'clear, happy hearts' : 'a clear, happy heart', guestS: allNames.length > 1 ? 'guests' : 'guest', hisTheirs: group ? 'theirs' : his === 'his' ? 'his' : 'hers',
         giftGive: ((kit.gifts || {})[placeK] || (kit.gifts || {}).default || ['a big hug', 'a big hug'])[0], giftGet: ((kit.gifts || {})[placeK] || (kit.gifts || {}).default || ['a big hug', 'a big hug'])[1], giftTo: probK === 'bean' ? 'the Cloud Giant' : '{helper}',
-        tThey: (allNames.length > 1 || !F.none || papa) ? 'they' : he, tThem: (allNames.length > 1 || !F.none || papa) ? 'them' : him, tTheir: (allNames.length > 1 || !F.none || papa) ? 'their' : his, TThey: (allNames.length > 1 || !F.none || papa) ? 'They' : He, tWere: (allNames.length > 1 || !F.none || papa || group) ? 'were' : 'was', tEvery: (allNames.length > 1 || !F.none || papa) ? 'everyone' : he, TEvery: (allNames.length > 1 || !F.none || papa) ? 'Everyone' : He, tEveryObj: (allNames.length > 1 || !F.none || papa) ? 'everyone' : him, tSelf: (allNames.length > 1 || !F.none || papa) ? 'themselves' : (he === 'she' ? 'herself' : 'himself'), tNoses: (allNames.length > 1 || !F.none || papa) ? 'noses' : 'nose', tAreWe: (allNames.length > 1 || !F.none || papa) ? 'Are we' : 'Am I', tWeve: (allNames.length > 1 || !F.none || papa) ? "we've" : "I've", tUs: (allNames.length > 1 || !F.none || papa) ? 'us' : 'me', tOffBikes: allNames.length === 1 ? 'the bike' : 'their bikes', tEverybody: (allNames.length > 1 || !F.none || papa) ? 'everybody' : he, tEverybodys: (allNames.length > 1 || !F.none || papa) ? "Everybody's" : PRONOUNS[he === 'he' ? 'he' : 'she'][4], tAllSaid: (() => { const c = allNames.length + (F.none ? 0 : 1) + (papa ? 1 : 0); return c === 1 ? he + ' said' : c === 2 ? 'they both said' : 'they all said'; })(), keepGoer: palF ? F.name : palP ? cap(String(papa.name).trim()) : allNames.length > 1 ? allNames[allNames.length - 1] : (P.helperShort || 'a little mouse'), tShareBerries: (allNames.length > 1 || !F.none || papa) ? 'shared them with everyone' : 'ate three, one by one, saving the rest for later', tGasped: (allNames.length > 1 || !F.none || papa) ? 'Everyone gasped.' : '{Name} gasped.', tEggCosy: (allNames.length > 1 || !F.none || papa) ? 'everyone gathered round to keep it cosy' : 'curled up round it to keep it cosy', tHelpedChange: (allNames.length > 1 || !F.none || papa) ? 'helped to change' : 'changed', tSaidTogether: (allNames.length > 1 || !F.none || papa) ? 'everyone said it together' : he + ' said it, all by ' + (he === 'she' ? 'herself' : 'himself'),   // V1.76: one version of each piece, for one child or company
+        tThey: (allNames.length > 1 || !F.none || papa) ? 'they' : he, tThem: (allNames.length > 1 || !F.none || papa) ? 'them' : him, tTheir: (allNames.length > 1 || !F.none || papa) ? 'their' : his, TThey: (allNames.length > 1 || !F.none || papa) ? 'They' : He, tWere: (allNames.length > 1 || !F.none || papa || group) ? 'were' : 'was', tEvery: (allNames.length > 1 || !F.none || papa) ? 'everyone' : he, TEvery: (allNames.length > 1 || !F.none || papa) ? 'Everyone' : He, tEveryObj: (allNames.length > 1 || !F.none || papa) ? 'everyone' : him, tSelf: (allNames.length > 1 || !F.none || papa) ? 'themselves' : (he === 'she' ? 'herself' : 'himself'), tNoses: (allNames.length > 1 || !F.none || papa) ? 'noses' : 'nose', tAreWe: (allNames.length > 1 || !F.none || papa) ? 'Are we' : 'Am I', tWeve: (allNames.length > 1 || !F.none || papa) ? "we've" : "I've", tUs: (allNames.length > 1 || !F.none || papa) ? 'us' : 'me', tOffBikes: allNames.length === 1 ? 'the bike' : 'their bikes', tEverybody: (allNames.length > 1 || !F.none || papa) ? 'everybody' : he, tEverybodys: (allNames.length > 1 || !F.none || papa) ? "Everybody's" : PRONOUNS[he === 'he' ? 'he' : 'she'][4], tAllSaid: (() => { const c = allNames.length + (F.none ? 0 : 1) + (papa ? 1 : 0); return c === 1 ? he + ' said' : c === 2 ? 'they both said' : 'they all said'; })(), keepGoer: palF ? F.name : palP ? cap(String(papa.name).trim()) : allNames.length > 1 ? allNames[allNames.length - 1] : (P.helperShort || 'a little mouse'), tCleverLook: (allNames.length > 1 || !F.none || papa) ? 'If we all look together, very carefully..." And they did' : 'I\'ll look very carefully, low and high..." And ' + he + ' did', tShareBerries: (allNames.length > 1 || !F.none || papa) ? 'shared them with everyone' : 'ate three, one by one, saving the rest for later', tGasped: (allNames.length > 1 || !F.none || papa) ? 'Everyone gasped.' : '{Name} gasped.', tEggCosy: (allNames.length > 1 || !F.none || papa) ? 'everyone gathered round to keep it cosy' : 'curled up round it to keep it cosy', tHelpedChange: (allNames.length > 1 || !F.none || papa) ? 'helped to change' : 'changed', tSaidTogether: (allNames.length > 1 || !F.none || papa) ? 'everyone said it together' : he + ' said it, all by ' + (he === 'she' ? 'herself' : 'himself'),   // V1.76: one version of each piece, for one child or company
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
@@ -7505,7 +7507,7 @@ function buildStory(o) {
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
         if (Q.stay && STAYX.test(list[i])) { const ok = list.map((t, j) => j).filter(j => !STAYX.test(list[j]) && j !== usedUse[q.key]); if (ok.length) i = ok[Math.floor(Math.random() * ok.length)]; }
         usedUse[q.key] = i;
-        return { t: forWho(list[i], q.who), id: 'puse.' + q.key + '#' + i }; };
+        return { t: forWho(Q.powerStep ? list[i].replace(/\{step\}/g, Q.powerStep) : list[i], q.who), id: 'puse.' + q.key + '#' + i }; };   // V1.81: a power points the way, never finds the goal or a clue nobody reads
     const moments = [], late = []; let wobbled = false;
     if (papa && T && T.gate && !(quirkPlan && quirkPlan.key === 'clumsy') && !sbi.some(i => /\btripped\b/.test(SBK[i]))) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
