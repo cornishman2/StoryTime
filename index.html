@@ -4330,6 +4330,20 @@ KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest bl
     PR.crown.solveByStep = [['a tiny golden feather, floating down from {high}', "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn."]];
     if (PR.crown.plot2) PR.crown.plot2.solveByStep = null;
 })();
+// V1.46: fixes from Muse's review of TEST 15
+(function () {
+    const K = KIT_LITTLE;
+    // through the Magic Door, the path can be seen whether the lanterns are lit or have gone out
+    K.problems.door.fly = "{Name} flew up above the winding path, and looked ahead. \"I can see the path, winding on and on, all the way!\" {he} called, and floated gently back down.";
+    // the bouncy friend cheers everyone up without needing anyone to be worried first
+    const sk = K.friends && K.friends.puppy ? K.friends.puppy.skill : null;
+    const fix = t => t.replace('everyone started laughing, and forgot to feel worried at all.', 'everyone started laughing, and felt even happier than before.');
+    Object.values(K.friends || {}).forEach(f => { if (Array.isArray(f.skill)) f.skill = f.skill.map(fix); });
+    // spray splashes, it never swims
+    Object.values(K.transport || {}).forEach(t => Object.keys(t).forEach(k => { if (typeof t[k] === 'string') t[k] = t[k].replace('Spray flew up on both sides', 'Spray splashed up on both sides'); }));
+    // the answering voice is someone they then go to find
+    K.quirks.loud.save = K.quirks.loud.save.map(t => t.replace(/And far, far away, a voice called back, "Over here!"[^.]*\.?/, 'And far, far away, somebody called back. Everyone listened hard, and set off towards the sound, to find out who it was.'));
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4514,7 +4528,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.45';
+const APP_VERSION = '1.46';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
