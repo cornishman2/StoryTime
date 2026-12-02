@@ -4037,6 +4037,48 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
     K.keepOut.push({ re: /One more try\." Everybody sighed/, problems: ['tries'] });
 })();
 
+// V1.37: the worries, rewritten with Muse's piece review
+(function () { const K = KIT_LITTLE;
+    K.worries.shy.wobble[1] = "There were new faces all around, and {Name} wanted to hide. A friendly new face smiled at {him}. \"Hello,\" it said. {Name} opened {his} mouth, but no words came out, so {he} just smiled a very small smile instead.";
+    K.worries.shy.brave[0] = "And then {Name} did something brave. {He} took a deep breath, lifted up {his} chin, and said, \"Hello.\" {His} voice was small, but it was there, and {helper} gave {him} the warmest smile.";
+    K.worries.shy.brave[1] = "This time, {Name} didn't hide. {He} looked up at {helper}, smiled a small smile, and said \"Hello\" all on {his} own. {His} tummy still fluttered a little, but {he} felt a little bit taller.";
+    K.worries.shy.overcome[1] = "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said.";
+    K.worries.dark.wobble[0] = "As it grew darker, {Name} felt a shiver. \"I don't like the dark,\" {he} whispered. {friend} snuggled up close. \"Listen,\" {fhe} said. And in the dark, everything sounded soft, and quiet, and friendly.";
+    K.worries.dark.overcome[0] = "Before they set off for home, {Name} realised something. \"The dark isn't scary at all,\" {he} said. \"It's just the day having a rest.\" \"That's right,\" said {friend}. \"And you were very brave.\" {Name} felt warm and proud inside.";
+    K.worries.dark.overcome[1] = "{Name} smiled at the dark, all around. \"Night night, dark,\" {he} said. \"I'm not scared of you now.\"";
+    K.worries.sharing.wobble[1] = "There were not quite enough biscuits to go round, and {Name} didn't want to share {his}. \"It's mine,\" {he} mumbled. Then {he} noticed how sad the others looked, and {his} tummy felt funny.";
+    K.worries.cross.wobble[1] = "\"It's not fair!\" said {Name}, going red in the face, when {pal} got the very first go. Then {he} stopped. {He} counted slowly: one, two, three, four, five. And by the time {he} got to five, {he} felt calm again.";
+    K.worries.cross.overcome[0] = "Before they set off for home, {Name} said, \"Tonight, I felt cross, but I stopped, and I calmed down all by myself.\" \"That was very grown-up,\" said {friend}. {Name} felt proud and calm, like a still pond.";
+    K.worries.cross.overcome[1] = "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. \"Good idea,\" said {friend}, and gave {him} a hug.";
+    K.worries.waiting.wobble[0] = "\"Is it time yet? Is it time yet?\" asked {Name}, hopping from foot to foot, because {he} wanted {waitFor} straight away. \"Not yet,\" said {friend}. So {Name} counted {his} heartbeats while {he} waited: one, two, three, four... and it made the waiting go much faster.";
+    K.worries.waiting.wobble[1] = "{Name} wanted to hurry, but this was a job for slow and careful. {He} took a deep breath, and waited, and watched. And waiting turned out to be not so bad after all.";
+    K.worries.giveup.overcome[0] = "\"I nearly gave up,\" said {Name}, as they got ready to go home, \"but I kept going, and it really helped!\" \"You did,\" said {friend}. \"You never gave up.\" {Name} felt as proud as a lion.";
+    K.worries.giveup.overcome[1] = "{Name} smiled a big smile. {He} had tried, and tried again, and all that trying had really helped. \"Keep going,\" {he} whispered. \"That's the secret.\"";
+    K.worries.stubborn.wobble[0] = "{friend} had a different idea. But {Name} folded {his} arms. \"No! {We} do it my way!\" {friend} waited quietly. \"My idea might be good too,\" {fhe} said gently. \"Shall we try both?\" {Name} thought about it, and slowly unfolded {his} arms. \"All right. Let's try both.\"";
+    K.worries.losing.wobble[0] = "They had a race, just for fun, and {friend} won. {Name} felt {his} cheeks go hot and cross. But then {he} took a deep breath, and said, \"Well done, {friend}! That was a good race.\"";
+    K.worries.losing.wobble[1] = "They played a quick game of hide and seek. {friend} won, and {Name} wanted to stamp {his} feet. Instead, {he} laughed. \"You're too good at hiding!\" {he} said.";
+    K.worries.greedy.wobble[0] = "{Name} had a handful of lovely things to eat, but {he} wanted more, and more, until {his} tummy felt quite uncomfortable. \"Maybe I have enough,\" {he} said slowly.";
+    K.worries.greedy.wobble[1] = "There was a big pile of shiny things. {Name} wanted them all! But then {he} saw how happy just one shiny thing made a little creature, and {he} smiled.";
+    K.worries.forgetful.wobble[0] = "\"Oh no,\" said {Name}. \"I've forgotten what we were doing!\" {friend} smiled. \"Let's make up a little rhyme, so we remember.\" And they did.";
+    K.worries.forgetful.wobble[1] = "{Name} nearly forgot the important thing. But {he} remembered {his} trick: say it three times, out loud, just to be sure. And it worked. {He} didn't forget again.";
+    K.worries.forgetful.overcome[0] = "\"A little rhyme, or saying it three times,\" said {Name}. \"That's the trick for remembering. I'm going to use it for everything now.\"";
+    K.worries.forgetful.overcome[1] = "{Name} had learned a clever trick: when there's something important, make up a little rhyme, or say it three times. Then even the most forgetful person remembers.";
+    K.worries.untidy.wobble[0] = "\"Where did I put my favourite thing?\" said {Name}, searching high and low. \"If only I'd put it away properly!\"";
+    K.worries.untidy.wobble[1] = "{friend} always put things back in exactly the right place, and found them again in a flash. \"That's clever,\" said {Name}. \"Maybe tidy is better.\"";
+    K.worries.jealous.wobble[0] = "{pal} found the shiniest thing of all, and {Name} felt that hot, prickly feeling. \"I want one,\" {he} thought, and folded {his} arms. Then {he} took a big breath, and remembered: it's all right to wish, and it's lovely to be happy for someone else.";
+    K.worries.jealous.wobble[1] = "Everyone wanted to hold the shiny thing, and {pal} got to hold it first. \"That's not fair,\" said {Name}. The prickly feeling was back. But then {he} saw how happy {pal} looked, and before long, {he} was smiling too.";
+    K.worries.jealous.overcome[0] = "Before they set off for home, {Name} said, \"I felt jealous today, but then I was happy for my friends instead. And the prickly feeling went away.\" \"That's very grown-up,\" said {friend}.";
+    K.worries.fibs.wobble[0] = "Oops! {Name} bumped into {pal}, and {palPoss} pile of things went everywhere. \"It wasn't me,\" {he} said quickly. Then {his} cheeks went pink, because it was.";
+    K.worries.fibs.overcome[1] = "\"I told a little fib today,\" said {Name}, all snuggled up, \"but then I told the truth, even though it was hard. And the wriggly feeling went away.\"";
+    K.worries.turns.wobble[0] = "When it was time for the next go, {Name} pushed right in front of {pal}. \"Me first!\" {he} said. Then {he} saw {palPoss} face, and stopped.";
+    K.worries.turns.wobble[1] = "\"My turn! My turn!\" said {Name}, again and again. But it wasn't {his} turn. It was {palPoss} turn to have a go, and everyone knew it.";
+    K.worries.showoff.overcome[0] = "Before they set off for home, {Name} thought about {pal}. \"You were really good today,\" {he} said, and {pal} beamed. Cheering for someone else, {Name} decided, felt even better than showing off.";
+    K.worries.missing.wobble[0] = "For a moment, {Name} thought about {his} special somebody, far away, and felt a little ache. \"I miss them,\" {he} whispered. {friend} snuggled up close. \"They love you, all the way from there,\" {fhe} said.";
+    K.worries.shy.brave.push("And then {Name} did something brave. {He} took a deep breath, and went over to the newest face of all. \"Hello,\" {he} said. \"Would you like to join in?\" {His} voice was small, but it was there.");
+    K.worries.untidy.wobble.push("{Name} stopped, and looked at the muddle {he} had made. \"Hang on,\" {he} said. And {he} put everything back, one thing at a time, until it was all tidy again.");
+    K.worries.missing.wobble.push("{Name} found something small and lovely, and kept it safe. \"I'm going to show this to my special somebody,\" {he} said. \"And tell them all about tonight.\" And the missing feeling felt a little bit smaller.");
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4220,7 +4262,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.36';
+const APP_VERSION = '1.37';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
