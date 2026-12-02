@@ -4438,6 +4438,16 @@ KIT_LITTLE.problems.crown.searchAltNeeds = 'footprints|feather|sparkle|trail';
 KIT_LITTLE.problems.crown.searchAlt = [null, 'So {Name} followed the clues, all the way to the foot of {high}. "The crown must be up there!" said {Name}, looking up, and up, and up.'];
 // V1.69: under the sea, the Lost Crown's babies and keepsake are seahorse ones in every line
 KIT_LITTLE.placeSwap.sea.push([/\bthe baby birds\b/g, 'the baby seahorses'], [/one small feather still stuck to it/g, 'one tiny curl of seaweed still stuck to it'], [/With a feather on top, and the right way round/g, 'With seaweed on top, and the right way round'], [/a tiny golden feather, floating down from/g, 'a tiny golden scale, drifting down from'], [/\btiny golden feather\b/g, 'tiny golden scale']);
+// V1.70: the last small words that didn't change with the place
+(function () {
+    const K = KIT_LITTLE, PS = K.placeSwap, PR = K.problems;
+    const deep = (o, f) => { if (Array.isArray(o)) return o.map(x => deep(x, f)); if (typeof o === 'string') return f(o); if (o && typeof o === 'object') { Object.keys(o).forEach(k => { o[k] = deep(o[k], f); }); } return o; };
+    PS.sea.push([/\band ran to look\b/g, 'and swam to look'], [/\ba sleepy beetle\b/g, 'a sleepy little crab'], [/\bskipped all the way home\b/g, 'swam all the way home']);
+    ['moon', 'space', 'planet'].forEach(k => { PS[k] = (PS[k] || []).concat([[/\bprickly moon-rock\b/g, 'jagged moon-rock'], [/it was much too prickly\. "Ouch,"/g, 'it was much too big and bumpy. "Oh dear,"'], [/\ba sleepy beetle\b/g, 'a sleepy little moon-bug']]); });
+    PS.northpole = (PS.northpole || []).concat([[/\ba sleepy beetle\b/g, 'a sleepy little snow hare']]);
+    // the den falls down into whatever it was built from there, and the grown-up's joke fits any grown-up
+    deep(PR.den, t => t.replace(/among the fallen sticks/g, 'among the fallen {sticks}').replace('big enough for a grandad too', 'big enough for me too'));
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4622,7 +4632,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.69';
+const APP_VERSION = '1.70';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5472,7 +5482,7 @@ function buildStory(o) {
             .replace(/\bEveryone held their breath\b/g, He + ' held ' + his + ' breath').replace(/"Are we nearly there\?"/g, '"Am I nearly there?"').replace(/\bthey sang softly\b/g, he + ' sang softly')
             .replace(/the brightest rainbow we've ever seen/g, "the brightest rainbow I've ever seen").replace(/the best adventure we've ever seen/g, "the best adventure I've ever seen").replace(/as if (she|he) had been waiting for them\./g, (m, w) => 'as if ' + w + ' had been waiting for ' + him + '.')
             .replace(/\bSo on they went, very softly/g, 'So on ' + he + ' went, very softly').replace(/\bThey looked in the (cosiest|roundest) (corner|place) they could find/g, (m, a, b) => He + ' looked in the ' + a + ' ' + b + ' ' + he + ' could find')
-            .replace(/"Just right for us," said/g, '"Just right for me," said').replace(/\bThey chased it this way\b/g, He + ' chased it this way').replace(/\bclue by clue, they followed the dotted line/g, 'clue by clue, ' + he + ' followed the dotted line').replace(/\bSo they built a small, snug den\b/g, 'So ' + he + ' built a small, snug den'); }); }   // V1.68: the rest of the solo checklist
+            .replace(/"Just right for us," said/g, '"Just right for me," said').replace(/\bThey chased it this way\b/g, He + ' chased it this way').replace(/\bclue by clue, they followed the dotted line/g, 'clue by clue, ' + he + ' followed the dotted line').replace(/\bSo they built a small, snug den\b/g, 'So ' + he + ' built a small, snug den').replace(/\bLuckily, they caught them all again\b/g, 'Luckily, ' + he + ' caught them all again'); }); }   // V1.68: the rest of the solo checklist
     if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived').replace(/\bAs they (set off for home|went),/g, (m, w) => 'As ' + tok.he + ' ' + w + ',').replace(/\beveryone turned back into themselves again/g, tok.he + ' turned back into ' + (tok.he === 'she' ? 'herself' : 'himself') + ' again'); });   // V1.65, V1.66: one child on their own
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
