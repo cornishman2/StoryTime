@@ -709,7 +709,7 @@ const KIT_LITTLE = {
                 "On the mountain, the air was fresh and cool, and eagles soared slowly overhead, round and round."
             ],
             wander: [
-                "{Name} found a patch of wild strawberries, tiny and sweet, and shared them with everyone.",
+                "{Name} found a patch of wild strawberries, tiny and sweet, and {tShareBerries}.",
                 "A mountain goat skipped past, hopping from rock to rock as if it were dancing.",
                 "{Name} shouted \"Hello!\" and the mountain shouted back, \"Hello, hello, hello!\" It was an echo, and it made {tEveryObj} giggle."
             ],
@@ -2348,8 +2348,8 @@ const KIT_LITTLE = {
                     "Everybody sat down among the fallen {sticks}, big ones and small ones, and looked at each other. \"Nobody should be left out,\" said {Name} firmly. \"Not ever.\""
                 ],
                 setback: [
-                    "Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. \"Oh dear,\" said {Name}. \"Our den was much too small.\"",
-                    "Then came another knock, and another, and another! Three more visitors had arrived, all hoping to come in, and the little den was already full to bursting. \"Oh dear,\" said {Name}. \"There is no room at all.\""
+                    "Then came another knock, and another, and another! Three more visitors had arrived, all hoping to come in, and the little den was already full to bursting. \"Oh dear,\" said {Name}. \"There is no room at all.\"",
+                    "Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. \"Oh dear,\" said {Name}. \"Our den was much too small.\""
                 ],
                 helper: [
                     "Just then, along came {helper}. \"Is there room for me?\" {hshe} asked, and everybody laughed, because there wasn't even room for a beetle. \"Oh my,\" {hshe} said. \"What a lot of friends, and what a little den! But do you know, the more friends there are, the more hands there are to help. Why not build a bigger one, all together?\"",
@@ -2715,7 +2715,7 @@ const KIT_LITTLE = {
                 "more of the great big footprints, leading away"
             ],
             setback: [
-                "Then {tripper} tripped over a stone, and the egg went wobbling right out of {Name}'s arms! Everyone gasped. But {Name} caught it, just in time. \"Phew!\" said {Name}. \"That was close.\" The egg gave a little tap, as if to say thank you.",
+                "Then {tripper} tripped over a stone, and the egg went wobbling right out of {Name}'s arms! {tGasped} But {Name} caught it, just in time. \"Phew!\" said {Name}. \"That was close.\" The egg gave a little tap, as if to say thank you.",
                 "The egg was getting colder. \"Oh no,\" said {Name}. \"It needs to stay warm.\" So {he} hugged it close, and {tEggCosy}. But still nobody knew whose egg it was.",
                 "Then the egg went very quiet and very still, and didn't tap at all. \"Oh dear,\" whispered {Name}. \"Are you all right in there?\" {He} held it close, and waited, and waited, and then, tap! There it was again."
             ],
@@ -3339,7 +3339,7 @@ const KIT_LITTLE = {
             intro: "{Name} didn't like trying new food. If it was green, or lumpy, or smelled funny, {he} would fold {his} arms and say, \"No, thank you!\"",
             wobble: [
                 "At snack time, there was something new to eat. {Name} folded {his} arms. \"No, thank you,\" {he} said. {friend} took a nibble. \"Mmm, it's yummy,\" {fhe} said. So {Name} took the tiniest nibble... and it was delicious!",
-                "Someone offered {Name} a strange-looking fruit. {He} wrinkled {his} nose. But then {he} thought, \"I'll just try one little bite.\" And do you know, it tasted like sunshine."
+                "At a little market stall, a smiling stallholder offered {Name} a strange-looking fruit. {He} wrinkled {his} nose. But then {he} thought, \"I'll just try one little bite.\" And do you know, it tasted like sunshine."
             ],
             overcome: [
                 "\"I tried something new today,\" said {Name} proudly, \"and I liked it!\" \"That was brave,\" said {friend}. {Name} decided that tomorrow, {he} might try something new again.",
@@ -6846,7 +6846,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.78';
+const APP_VERSION = '1.79';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7288,7 +7288,7 @@ function buildStory(o) {
         tripper: palF ? F.name : palP ? cap(String(papa.name).trim()) : names[0], hard: Q.hard || 'It was long, and tricky, and very tiring.', others: noF ? (papa ? cap(String(papa.name).trim()) : 'everyone else') : papa ? 'everyone else' : F.name,
         nsaid: N && (N.said || (N.spell ? 'cackled' : 'boomed')) || 'boomed', tripOver: Q.tripOver || (G && G.trip && (T && T.gate || !/\bboat\b/.test(G.trip)) ? G.trip : 'a little stone'), We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm", meUs: allNames.length > 1 ? 'us' : 'me', wasW: group ? 'were' : 'was', theBikes: ppl.length + (papa ? 1 : 0) > 1 ? 'the bikes' : 'the bike', bikeLights: ppl.length + (papa ? 1 : 0) > 1 ? 'the bikes\' little lights' : 'the bike\'s little light', weI: allNames.length > 1 ? 'we' : 'I', highUp: 'towards ' + P.high, aClearHeart: group ? 'clear, happy hearts' : 'a clear, happy heart', guestS: allNames.length > 1 ? 'guests' : 'guest', hisTheirs: group ? 'theirs' : his === 'his' ? 'his' : 'hers',
         giftGive: ((kit.gifts || {})[placeK] || (kit.gifts || {}).default || ['a big hug', 'a big hug'])[0], giftGet: ((kit.gifts || {})[placeK] || (kit.gifts || {}).default || ['a big hug', 'a big hug'])[1], giftTo: probK === 'bean' ? 'the Cloud Giant' : '{helper}',
-        tThey: (allNames.length > 1 || !F.none || papa) ? 'they' : he, tThem: (allNames.length > 1 || !F.none || papa) ? 'them' : him, tTheir: (allNames.length > 1 || !F.none || papa) ? 'their' : his, TThey: (allNames.length > 1 || !F.none || papa) ? 'They' : He, tWere: (allNames.length > 1 || !F.none || papa || group) ? 'were' : 'was', tEvery: (allNames.length > 1 || !F.none || papa) ? 'everyone' : he, TEvery: (allNames.length > 1 || !F.none || papa) ? 'Everyone' : He, tEveryObj: (allNames.length > 1 || !F.none || papa) ? 'everyone' : him, tSelf: (allNames.length > 1 || !F.none || papa) ? 'themselves' : (he === 'she' ? 'herself' : 'himself'), tNoses: (allNames.length > 1 || !F.none || papa) ? 'noses' : 'nose', tAreWe: (allNames.length > 1 || !F.none || papa) ? 'Are we' : 'Am I', tWeve: (allNames.length > 1 || !F.none || papa) ? "we've" : "I've", tUs: (allNames.length > 1 || !F.none || papa) ? 'us' : 'me', tOffBikes: allNames.length === 1 ? 'the bike' : 'their bikes', tEverybody: (allNames.length > 1 || !F.none || papa) ? 'everybody' : he, tEverybodys: (allNames.length > 1 || !F.none || papa) ? "Everybody's" : PRONOUNS[he === 'he' ? 'he' : 'she'][4], tAllSaid: (() => { const c = allNames.length + (F.none ? 0 : 1) + (papa ? 1 : 0); return c === 1 ? he + ' said' : c === 2 ? 'they both said' : 'they all said'; })(), tEggCosy: (allNames.length > 1 || !F.none || papa) ? 'everyone gathered round to keep it cosy' : 'curled up round it to keep it cosy', tHelpedChange: (allNames.length > 1 || !F.none || papa) ? 'helped to change' : 'changed', tSaidTogether: (allNames.length > 1 || !F.none || papa) ? 'everyone said it together' : he + ' said it, all by ' + (he === 'she' ? 'herself' : 'himself'),   // V1.76: one version of each piece, for one child or company
+        tThey: (allNames.length > 1 || !F.none || papa) ? 'they' : he, tThem: (allNames.length > 1 || !F.none || papa) ? 'them' : him, tTheir: (allNames.length > 1 || !F.none || papa) ? 'their' : his, TThey: (allNames.length > 1 || !F.none || papa) ? 'They' : He, tWere: (allNames.length > 1 || !F.none || papa || group) ? 'were' : 'was', tEvery: (allNames.length > 1 || !F.none || papa) ? 'everyone' : he, TEvery: (allNames.length > 1 || !F.none || papa) ? 'Everyone' : He, tEveryObj: (allNames.length > 1 || !F.none || papa) ? 'everyone' : him, tSelf: (allNames.length > 1 || !F.none || papa) ? 'themselves' : (he === 'she' ? 'herself' : 'himself'), tNoses: (allNames.length > 1 || !F.none || papa) ? 'noses' : 'nose', tAreWe: (allNames.length > 1 || !F.none || papa) ? 'Are we' : 'Am I', tWeve: (allNames.length > 1 || !F.none || papa) ? "we've" : "I've", tUs: (allNames.length > 1 || !F.none || papa) ? 'us' : 'me', tOffBikes: allNames.length === 1 ? 'the bike' : 'their bikes', tEverybody: (allNames.length > 1 || !F.none || papa) ? 'everybody' : he, tEverybodys: (allNames.length > 1 || !F.none || papa) ? "Everybody's" : PRONOUNS[he === 'he' ? 'he' : 'she'][4], tAllSaid: (() => { const c = allNames.length + (F.none ? 0 : 1) + (papa ? 1 : 0); return c === 1 ? he + ' said' : c === 2 ? 'they both said' : 'they all said'; })(), tShareBerries: (allNames.length > 1 || !F.none || papa) ? 'shared them with everyone' : 'ate three, one by one, saving the rest for later', tGasped: (allNames.length > 1 || !F.none || papa) ? 'Everyone gasped.' : '{Name} gasped.', tEggCosy: (allNames.length > 1 || !F.none || papa) ? 'everyone gathered round to keep it cosy' : 'curled up round it to keep it cosy', tHelpedChange: (allNames.length > 1 || !F.none || papa) ? 'helped to change' : 'changed', tSaidTogether: (allNames.length > 1 || !F.none || papa) ? 'everyone said it together' : he + ' said it, all by ' + (he === 'she' ? 'herself' : 'himself'),   // V1.76: one version of each piece, for one child or company
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
@@ -7675,6 +7675,13 @@ function buildStory(o) {
       if (allNames.length > 1) parts.forEach((t, i) => { parts[i] = t.replace(/\b([Tt]heir) (own )?(tummy|heart|face|head|nose|mind|mouth)\b/g, (m, a, o, b) => a + ' ' + (o || '') + (b === 'tummy' ? 'tummies' : b === 'mouth' ? 'mouths' : b + 's')); });   // V1.41: tummies, mouths
       (Q.swap || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b); }));
       parts.forEach((t, i) => { parts[i] = t.replace(/([a-z]) with a soft bump/g, '$1, with a soft bump'); });
+      if (allNames.length === 1 && F.none && !papa) {   // V1.79: a child on her own laughs by herself until someone else turns up
+          const who = [P.helperShort, P.helper, keeper && keeper.name, N && tok.naughty].filter(w => w && String(w).length > 1), nm = allNames[0], self = he === 'he' ? 'himself' : 'herself'; let met = false;
+          const fixR = x => x.replace(/^"Oh, [^"]+!" every(one|body) laughed\.$/, `${nm} laughed at ${self}.`).replace(/^("[^"]+") every(?:one|body) laughed\.$/, `$1 ${nm} laughed.`)
+              .replace(/^(And )?Every(?:one|body) (laughed|giggled)( and laughed)?\.$/, (m, a, v, x) => `${a || ''}${nm} ${v}${x || ''}.`).replace(/^Every(?:one|body) (laughed|giggled) so much that/, `${nm} $1 so much that`);
+          parts.forEach((t, i) => { if (met) return; const ss = t.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/); for (let j = 0; j < ss.length; j++) { if (who.some(w => ss[j].includes(w))) { met = true; break; } ss[j] = fixR(ss[j]); } parts[i] = ss.join(' '); }); }
+      if (!parts.some(t => /went flump/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/\bamong the fallen\b/g, 'among the spare'); });   // V1.79: nothing has fallen unless the den fell
+      if (parts.some(t => /Above, the northern lights danced/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ In the sky, the northern lights danced in ribbons of green and pink\./, ''); });   // V1.79: the lights once
       { let idea = 0, laugh = 0; parts.forEach((t, i) => { parts[i] = t.replace(/\bhad an idea\b/g, m => idea++ ? 'thought of something' : m).replace(/\b(Every(?:one|body)) laughed\b/g, (m, w) => laugh++ ? w + ' giggled' : m); }); }   // V1.78: the same moment only once
       if (placeK === 'sea' && !F.none && !/fish|mermaid|dolphin|octopus|turtle|crab|whale|seahorse|seal|duck|frog|shark/i.test(String(F.petKind || F.charType || friendK || '') + ' ' + (F.kind || ''))) {   // V1.17: a friend who can't breathe underwater gets a bubble
           let bi = parts.findIndex(t => /began to talk/.test(t)); if (bi < 0) bi = parts.findIndex(t => /under the sea/.test(t));
