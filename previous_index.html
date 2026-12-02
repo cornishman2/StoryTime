@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.52';
+const APP_VERSION = '1.53';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5501,12 +5501,12 @@ function welcomeHtml() {
     const next = (label, fn) => `<button class="go" onclick="${fn}">${label}</button>`;
     if (w.step === 0) return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Original stories, just like magic</p></div>
       <div class="card wz"><p>Story Fairy's story engine makes up a brand-new story every time, with your children as the heroes, and Story Fairy reads it aloud. You can record your own voice reading them, and send them to your children wherever they are: at home, in hospital, or while you're away.</p>
-      <p>Setting up takes about a minute: who you are, a PIN, and the children's names.</p></div>
+      <p>It only takes a minute to set up. You'll add your name, choose a PIN, and add the children's names.</p></div>
       ${next("Let's set up", 'wzGo(1)')}<div style="text-align:center"><button class="small" onclick="wzSkip()">Skip for now</button></div>${dots}`;
     if (w.step === 1) return `<div class="card wz"><h3>What do the children call you?</h3><p>For example Papa, Nanna, Grandad or Mummy.</p>
       <input class="inp" id="wz-name" maxlength="20" value="${esc(w.name)}" placeholder="Type a name here" oninput="wz.name=cleanName(this.value)">
       <p>In stories, say:</p>${seg([['he', 'he / him'], ['she', 'she / her']], w.pron, 'wzPron')}
-      <p>Would you like to be in the stories? You come along on the Secret Way adventures (and always trip over something).</p>${seg([['yes', 'Yes please'], ['no', 'No thanks']], w.inStory ? 'yes' : 'no', 'wzIn')}</div>
+      <p>Would you like to be in the stories too? Whenever you choose, you can come along on the children's adventures.</p>${seg([['yes', 'Yes please'], ['no', 'No thanks']], w.inStory ? 'yes' : 'no', 'wzIn')}</div>
       ${next('Next', 'wzGo(2)')}${dots}`;
     if (w.step === 2) return `<div class="card wz"><h3>Choose a 4-number PIN</h3><p>Only grown-ups can change settings, edit stories or open stories sent from other people.</p>
       <input class="inp pinin" id="wz-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(w.pin)}" oninput="wz.pin=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin;wzRefresh()">
@@ -7754,12 +7754,12 @@ const TOURS_LIST = [
   { id: 'start', emoji: '🧭', title: 'Getting started', sub: 'The four tabs, and who is listening', steps: [
     { say: 'Welcome to Story Fairy. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
     { setup: goTab('saved'), target: () => $q('.tabs'), say: 'Along the bottom are four tabs: Stories, Make, Story and More.' },
-    { target: () => tabBtn(0), say: 'Stories keeps all your saved stories, in folders, with their pictures and stars.' },
-    { target: () => tabBtn(1), say: 'Make is where you make a new story, by choosing who is in it, where it happens, and what happens.' },
-    { target: () => tabBtn(2), say: 'Story shows the story that is open, like a book lying open on the bed. Whatever you make or choose opens here.' },
-    { target: () => tabBtn(3), say: 'More has everything else: who is listening, the children, your own characters, backups, and these tours.' },
-    { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap More. At the top, you choose who is listening tonight. The stories are about them.' },
-    { say: 'That is the end of this tour. There are more tours in More, under Help: making a story, reading and your voice, improving a story, and keeping your stories safe.' }] },
+    { target: () => tabBtn(0), say: 'The Stories tab keeps all the stories you save, in folders.' },
+    { target: () => tabBtn(1), say: 'The Make tab is where you make a new story, by choosing who is in it, where it happens, and what happens.' },
+    { target: () => tabBtn(2), say: 'The Story tab shows the story you are reading, like a book lying open on the bed. Whatever story you make will be open here, in this tab.' },
+    { target: () => tabBtn(3), say: 'The More tab has everything else. For example: who is listening, the children, your own characters, backups, and these tours.' },
+    { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap the More tab. At the top, you choose who is listening tonight. The stories are about them.' },
+    { say: 'That is the end of this tour. There are more tours in the More tab, which explain things in more detail. For example, under Help you will find how to make a story, how to read and record with your own voice, how to improve a story, and how to keep your stories safe.' }] },
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
@@ -7837,7 +7837,8 @@ function tourEnd() {
     try { speechSynthesis.cancel(); } catch (e) {}
     const b = document.getElementById('tour'); if (b) b.remove();
     const id = tour && tour.t.id; tour = null; imp = null; libSel = null;
-    if (id === 'start' || id === 'keep') { pinOk = true; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('help-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 60); }
+    if (id === 'start') { screen = 'saved'; libFolder = null; render(); window.scrollTo(0, 0); }   // V1.53: the first tour ends on the first tab
+    else if (id === 'keep') { pinOk = true; screen = 'grown'; render(); setTimeout(() => { const c = document.getElementById('help-card'); if (c) c.scrollIntoView({ block: 'start' }); }, 60); }
     else if (id === 'make') { screen = 'build'; render(); window.scrollTo(0, 0); }
     else { screen = cur ? 'story' : 'saved'; render(); window.scrollTo(0, 0); }
 }
@@ -7862,7 +7863,7 @@ function settingsHtml() {
         ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
 ${storybookCardHtml()}
-      <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who comes along on the Secret Way (and always trips over something).</p>
+      <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who can come along on the children's adventures whenever you choose.</p>
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
         ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
         ${traitsEditorHtml('papa', null, true)}
