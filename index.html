@@ -283,7 +283,7 @@ body.withtabs.onstory #app{padding-bottom:calc(env(safe-area-inset-bottom) + 130
 .wholine .leftout{color:var(--rose);font-size:14px}
 .mknav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 74px);z-index:5;padding:16px 12px 6px;background:linear-gradient(180deg,rgba(12,18,48,0),rgba(12,18,48,.97) 35%)}
 .mknav .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
-.mknav .mb{flex:1;height:54px;border-radius:27px;background:var(--card);font-size:17px;font-weight:800;padding:0 8px}
+.mknav .mb{flex:1;height:54px;border-radius:27px;background:var(--card);font-size:16px;font-weight:800;padding:0 6px;white-space:nowrap}
 .mknav .mb[disabled]{opacity:.35}
 .mknav .mb.mk{flex:1.3;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#2a1d00}
 body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160px)}
@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.63';
+const APP_VERSION = '1.64';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5647,12 +5647,14 @@ function openBuild() { if (limitReached()) return go('limit'); if (screen !== 'b
 function tiles(group, obj, cls) {
     return `<div class="grid ${cls}">${Object.keys(obj).map(k => { const o = obj[k];
         const badgeHtml = o.pal ? `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(o.name.charAt(0))}</span>` : '';
-        return `<button class="tile ${choice[group] === k ? 'on' : ''}" onclick="choose('${group}','${k}')">${badgeHtml ? `<span class="e">${badgeHtml}</span>` : `<span class="e">${o.emoji}</span>`}<span>${esc(o.label)}</span></button>`; }).join('')}</div>`;
+        const on = choice[group] === k || (!choice[group] && (k === 'auto' || (k === 'none' && (group === 'naughty' || group === 'conflict'))));   // V1.64: the first option is selected until another is chosen
+        return `<button class="tile ${on ? 'on' : ''}" onclick="choose('${group}','${k}')">${badgeHtml ? `<span class="e">${badgeHtml}</span>` : `<span class="e">${o.emoji}</span>`}<span>${esc(o.label)}</span></button>`; }).join('')}</div>`;
 }
 function choose(g, k) {
     if (g === 'heroes') return chooseHero(k);
     if (g === 'themes') { let t = (choice.themes || []).slice(); if (t.includes(k)) t = t.filter(x => x !== k); else { if (t.length >= 2) { toast('Up to two themes at once'); return; } t.push(k); } choice.themes = t; render(); return; }
     const noneRows = { naughty: 'none', conflict: 'none' }, TR = MODES[S.mode].kit.transport;
+    if (k === 'auto' || k === 'own') { choice[g] = null; render(); return; }   // V1.64: picked for you, or their own
     if (g === 'papa') { choice.papa = !choice.papa; render(); return; }
     if (g === 'gate') { choice.transport = choice.transport === 'secret' ? null : 'secret'; render(); return; }   // the gatekeeper and the Secret Way go together
     if (g === 'place' && choice.transport === 'secret' && !keeperFor(k)) { choice.transport = null; toast('No gatekeeper there, so they\'ll travel another way'); }
@@ -5751,11 +5753,11 @@ function keeperFor(place) {
 function powerRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople(), own = [...new Set(hp.flatMap(x => (x.powers || []).filter(k => kit.powers[k])))];
     const keys = own.concat(Object.keys(kit.powers).filter(k => !own.includes(k)));
-    const list = { none: { label: 'None', emoji: '🚫' } }; keys.forEach(k => { list[k] = Object.assign({}, kit.powers[k], own.includes(k) ? { mine: true } : {}); });
+    const list = own.length ? { own: { label: 'Their own powers', emoji: '⭐' }, none: { label: 'None', emoji: '🚫' } } : { none: { label: 'None', emoji: '🚫' } }; keys.forEach(k => { list[k] = Object.assign({}, kit.powers[k], own.includes(k) ? { mine: true } : {}); });
     const withPowers = hp.filter(x => (x.powers || []).some(k => kit.powers[k])).map(x => x.name);
     const note = choice.power ? (hp.length > 1 && choice.power !== 'none' ? 'They all share this power.' : '')
         : withPowers.length ? `Leave it, and ${esc(andList(withPowers))} ${withPowers.length > 1 ? 'each use one of their own powers' : 'uses one of their own powers'}.` : 'Leave it for a story with no special power.';
-    return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
+    return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k || (!choice.power && k === (own.length ? 'own' : 'none')) ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
 }
 /** V0.81: a little quirk that turns out to help, and who has it. */
 function quirkRowHtml() {
@@ -5776,12 +5778,12 @@ function strengthRowHtml() {
 }
 function worryRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople();
-    const list = { none: { label: 'None', emoji: '😌' } }; Object.keys(kit.worries).forEach(k => { list[k] = kit.worries[k]; });
     const set = hp.filter(x => kit.worries[x.worry]);
+    const list = set.length ? { own: { label: 'Their own', emoji: '💛' }, none: { label: 'None', emoji: '😌' } } : { none: { label: 'None', emoji: '😌' } }; Object.keys(kit.worries).forEach(k => { list[k] = kit.worries[k]; });
     const mine = new Set(set.map(x => x.worry));
     const note = choice.worry ? '' : hp.length ? (set.length ? `Leave it, and ${esc(set[0].name)} grows through "${esc(kit.worries[set[0].worry].label.toLowerCase())}", as set by a grown-up.` : 'Leave it for a story with nothing to grow through.')
                                          : 'Leave it, and the hero has a little worry, picked at random.';
-    return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k ? 'on' : ''} ${mine.has(k) ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine.has(k) ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
+    return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k || (!choice.worry && hp.length && k === (set.length ? 'own' : 'none')) ? 'on' : ''} ${mine.has(k) ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine.has(k) ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
 }
 /** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
 let makeStep = 0;
@@ -5801,21 +5803,21 @@ function buildHtml() {
     const page = [
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${seasonTop() ? seasonRowHtml() : ''}`,
-        () => `<h2 class="lab">The adventure</h2>${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
         () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}
-      <h2 class="lab">Way of telling</h2>${tiles('tell', kit.tellings || {}, 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
+      <h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
-      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
-        () => `<h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
+      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
+        () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
-      <h2 class="lab">Magic object</h2>${tiles('object', kit.objects || {}, 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
+      <h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
       ${powerRowHtml()}`,
         () => `<h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
       ${worryRowHtml()}
       ${quirkRowHtml()}
       ${strengthRowHtml()}
-      <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
-        () => `<h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
+      <h2 class="lab">Theme</h2><div class="grid g3"><button class="tile ${(choice.themes || []).length ? '' : 'on'}" onclick="choice.themes=[];render()"><span class="e">🚫</span><span>None</span></button>${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
+        () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px;flex-shrink:0"><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="surprise()">🎲 Surprise</button></div>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
@@ -5832,19 +5834,19 @@ function buildHtml() {
 let moreOpen = false;
 /** Where: in groups, near to far, then magical. */
 function placeTilesHtml(kit) {
-    return (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k]).map(k => [k, kit.places[k]])), 'g3')).join('');
+    return tiles('place', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3') + (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k]).map(k => [k, kit.places[k]])), 'g3')).join('');
 }
 /** In December, the special day sits with the main choices (Christmas is first in the list). */
 function isSeasonNow(k) { const d = new Date(window.__now || Date.now()), m = d.getMonth(), day = d.getDate(); return k === 'christmas' ? (m === 11 && day <= 26) : k === 'easter' ? (m === 2 && day >= 15) || (m === 3 && day <= 30) : false; }   // V1.47: special-day adventures are only picked at random near the day
 function seasonTop() { const d = new Date(window.__now || Date.now()); return d.getMonth() === 11 && d.getDate() <= 26; }
 function seasonRowHtml() {
     const SE = MODES[S.mode].kit.seasons || {};
-    return `<h2 class="lab">Season or special day</h2>${tiles('season', SE, 'g3')}${choice.season ? '' : rowNote('Leave it for an ordinary day.')}`;
+    return `<h2 class="lab">Season or special day</h2>${tiles('season', Object.assign({ auto: { label: 'None', emoji: '📅' } }, SE), 'g3')}${choice.season ? '' : rowNote('Leave it for an ordinary day.')}`;
 }
 function joinRowHtml() {
     const JN = MODES[S.mode].kit.joins || {}, own = choice.join === 'own';
     const line = choice.join ? (own ? cleanJoin(choice.joinOwn) : JN[choice.join].line) : '';
-    return `<h2 class="lab">Join-in line</h2>${tiles('join', JN, 'g3')}
+    return `<h2 class="lab">Join-in line</h2>${tiles('join', Object.assign({ auto: { label: 'None', emoji: '🤐' } }, JN), 'g3')}
       ${own ? `<input class="inp" id="joinOwn" maxlength="120" placeholder="Your own words, for example: Wiggle and giggle, off we go!" value="${esc(choice.joinOwn || '')}" oninput="setJoinOwn(this.value)" style="margin-top:10px">` : ''}
       ${rowNote(!choice.join ? 'Leave it for no join-in line. Choose one, and everyone says it together a few times in the story, so the children can join in.'
         : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;

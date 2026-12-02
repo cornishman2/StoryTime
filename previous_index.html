@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.62';
+const APP_VERSION = '1.63';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5481,7 +5481,7 @@ function whoHtml() {
     return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Who's listening tonight?</p></div>
       <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who ${whoPicks.includes(c.id) ? 'on' : ''}" onclick="toggleWho('${c.id}')">${whoPicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
         <button class="tile who" onclick="pickChildren([])"><span class="kid" style="width:74px;height:74px;font-size:34px;background:#3b4490">✨</span><span>Someone else</span></button></div>
-      <button class="go" ${whoPicks.length ? '' : 'disabled style="opacity:.45"'} onclick="pickChildren(whoPicks)">${whoPicks.length ? "Let's go, " + esc(andList(whoPicks.map(id => childById(id).name))) : 'Tap everyone who is listening'}</button>
+      <button class="go" ${whoPicks.length ? '' : 'disabled style="opacity:.45"'} onclick="pickChildren(whoPicks)">${whoPicks.length ? "Let's go, " + esc(andList(whoPicks.map(id => childById(id).name))) : 'Select everyone who is listening'}</button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
 }
 function toggleWho(id) { whoPicks = whoPicks.includes(id) ? whoPicks.filter(x => x !== id) : whoPicks.concat(id); render(); }
@@ -5674,7 +5674,7 @@ function whoRowHtml() {
     const book = Object.keys(sbk).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
     const names = andList(uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean));
     const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
-        : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Tap up to four to share a story: children, friends or characters.` : 'Tap up to four to share a story.')
+        : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Select up to four to share a story: children, friends or characters.` : 'Select up to four to share a story.')
         : 'Add your children (and their friends) in ⚙️ More, and they can be the heroes.';
     // V0.66: everyone who comes along is chosen here, at the top. Nobody else joins in, apart from the people who live in the place.
     const fl = friendList(), one = (k, label, inner) => `<button class="tile ${choice.friend === k ? 'on' : ''}" onclick="choose('friend','${k}')">${choice.friend === k ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
@@ -5687,10 +5687,10 @@ function whoRowHtml() {
     const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
     const who = whoNames() || '';
     return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, and they can come too.')}
-      ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Tap as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
-      ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Tap to go by the Secret Way, and meet the gatekeeper.')}
+      ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Select as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
+      ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.')}
       <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
-      <div class="whosum">${(choice.heroes || []).length ? '' : `<b>Nobody chosen yet</b>, so the story will be about ${esc(andList(uiHeroIds().map(id => (peopleList()[id] || {}).name).filter(Boolean)) || 'the children')}. Tap the ones you want.<br>`}In this story: <b>${esc(who)}</b>. Nobody else comes along, apart from the people who live there.</div>`;
+      <div class="whosum">${(choice.heroes || []).length ? '' : `<b>Nobody chosen yet</b>, so the story will be about ${esc(andList(uiHeroIds().map(id => (peopleList()[id] || {}).name).filter(Boolean)) || 'the children')}. Select the ones you want.<br>`}In this story: <b>${esc(who)}</b>. Nobody else comes along, apart from the people who live there.</div>`;
 }
 /** V0.75: storybook characters in one row: everyone who can be a hero or a friend, once each. */
 function castList() {
@@ -5805,7 +5805,7 @@ function buildHtml() {
         () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}
       <h2 class="lab">Way of telling</h2>${tiles('tell', kit.tellings || {}, 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
-      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Tap to add a few questions, with a pause for an answer.')}`,
+      <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
         () => `<h2 class="lab">Getting there</h2>${tiles('transport', trans, 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Magic object</h2>${tiles('object', kit.objects || {}, 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
@@ -5821,7 +5821,7 @@ function buildHtml() {
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
       ${page()}
-      ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>` : ''}
+      ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
       <div class="mknav"><div class="in">
         <button class="mb" ${st ? '' : 'disabled'} onclick="makeGo(${st - 1})">◀ Previous</button>
@@ -7537,7 +7537,7 @@ function approveStory(kidIds) {
 let approvePicks = [];
 function approveToggle(id) { approvePicks = approvePicks.includes(id) ? approvePicks.filter(x => x !== id) : approvePicks.concat(id); approveSheet(); }
 function approveSheet() {
-    document.getElementById('sheet-in').innerHTML = `<h3>Who is it for?</h3><p>Tap everyone who should hear it. It becomes their story for tonight.</p>
+    document.getElementById('sheet-in').innerHTML = `<h3>Who is it for?</h3><p>Select everyone who should hear it. It becomes their story for tonight.</p>
       <div class="grid g2">${S.children.map(c => `<button class="tile who ${approvePicks.includes(c.id) ? 'on' : ''}" style="min-height:110px" onclick="approveToggle('${c.id}')">${approvePicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 52)}<span>${esc(c.name)}</span></button>`).join('')}</div>
       <div class="acts" style="margin-top:12px"><button onclick="sheetClose()">Cancel</button><button class="ok" ${approvePicks.length ? '' : 'disabled style="opacity:.5"'} onclick="sheetClose();approveStory(approvePicks)">Approve</button></div>`;
     document.getElementById('sheet').classList.add('show');
@@ -7618,7 +7618,7 @@ function kidCardHtml(c) {
       <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
       <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
       <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}
-      <p>Special powers (tap as many as you like). One is used in each story about ${esc(c.name || 'them')}, often to save the day.</p>
+      <p>Special powers (select as many as you like). One is used in each story about ${esc(c.name || 'them')}, often to save the day.</p>
       <div class="seg">${Object.keys(kit.powers).map(k => `<button class="${(c.powers || []).includes(k) ? 'on' : ''}" onclick="kidPower('${c.id}','${k}')">${kit.powers[k].emoji} ${esc(kit.powers[k].label)}</button>`).join('')}</div>
       <p>Something to grow through (optional). Only if it would help, for example being scared of the dark. Stories show ${esc(c.name || 'them')} managing it, and feeling proud.</p>
       ${seg([['', 'Nothing'], ...Object.keys(kit.worries).map(k => [k, kit.worries[k].emoji + ' ' + kit.worries[k].label])], c.worry || '', `kidWorry.bind(null,'${c.id}')`)}
@@ -7769,7 +7769,7 @@ const TOURS_LIST = [
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
-    { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you tap come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
+    { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you select come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Previous goes back a page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
