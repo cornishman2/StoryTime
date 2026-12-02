@@ -4220,6 +4220,73 @@ KIT_LITTLE.worries.shy.brave = KIT_LITTLE.worries.shy.brave.map(t => /Hello/.tes
 })();
 // V1.42: when the softest blanket has been found, it goes straight onto the poorly friend
 KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest blanket snugly around {helper}, and then told a story, all about a brave little hero who went on an adventure, and {friend} did all the funny voices. By the end, {helper}\'s nose wasn\'t so red, and {hshe} was smiling a big smile. "I feel better already," {hshe} said, snuggling down under the blanket.';
+// V1.43: Muse's piece reviews for Birthday Surprise, Poorly Friend, Making a Den, The Big Race, Lost Teddy, Big Storm, Magic Bean and The Mystery Egg
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, B = PR.birthday, B2 = B.plot2, D = PR.den, D2 = D.plot2, T = PR.teddy, T2 = T.plot2;
+    // Birthday Surprise, storyline 1
+    K.keepOut.push({ re: /whispered to a little bird, "It's \{friend\}'s birthday/, places: ['sea', 'moon', 'space'] });
+    B.helper[0] = "{helper} helped with the decorations. They hung paper chains and little lanterns around {snug}, and {helper} baked the cake, with the berries on top and {friend}'s name in pink icing.";
+    B.helper.push("{helper} came bustling in, smiling all over {hhis} face. \"A party!\" {hshe} said. \"Then you will need these!\" And {hshe} tied a bunch of bright balloons all round {snug}, so that the party place looked cheerful and ready.");
+    B.steps[1] = 'a tall candle for the birthday cake';
+    B.solveStep = "When {friend} saw the lanterns, the cake, the party table with the pretty flowers standing in the middle, and all {fhis} friends, {fhe} gasped. \"Is this for me?\" \"Happy birthday!\" everyone sang. {friend} blew out the candle and made a wish, and gave {Name} the biggest thank-you hug in the world.";
+    // Birthday Surprise, storyline 2
+    B2.search[0] = "First, {Name} looked by {spot1}. There was a shiny pebble. \"Too small,\" said {Name}. Then {he} looked by {spot2}. There was a great big floppy hat. \"Too floppy,\" said {Name}. \"It has to be just right.\"";
+    B2.steps[0] = 'some paper and crayons, just right for making something'; B2.step = B2.steps[0];
+    B2.solveStepIf = 'a ribbon, just right for a bow';
+    B2.solveStep = "So {Name} made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun and a heart in the corner, and tied it up with the ribbon, in a big, beautiful bow. Then, at a little birthday party {inPlace}, {friend} untied the bow, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever.";
+    B2.helper = B2.helper.concat(["Then {helper} came along, and saw how worried {Name} looked. \"I can't find the perfect present,\" said {Name}. {helper} smiled. \"The presents everyone remembers,\" {hshe} said, \"are the ones somebody made, just for them, with their very own hands.\""]);
+    // Poorly Friend
+    const P = PR.poorly;
+    P.steps = ['a pair of cosy bed socks']; P.step = P.steps[0];
+    P.solveStep = "So {Name} put the cosy bed socks on {helper}'s cold, shivery feet, and then told a story, all about a brave little hero who went on an adventure, and {friend} did all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said, snuggling down with warm, cosy toes.";
+    P.setback.push("Then the warm drink had gone quite cold, and {helper} didn't want it any more. So {Name} made a fresh one, warm and sweet, and blew on it, so it wasn't too hot.");
+    P.search.splice(1, 0, "{Name} fetched a big pile of soft tissues, and {helper} blew {hhis} nose, long and loud. \"Ahhh,\" {hshe} croaked. \"That's better.\"");
+    // Making a Den, storyline 1
+    D.helper[0] = "{helper} came to see what all the bustle was about. \"A den!\" {hshe} said. \"Let me show you a trick. If you lean the {sticks} together, like this, they hold each other up.\" And {hshe} showed them how.";
+    D.helper.push("{helper} came to see what all the bustle was about. \"A den!\" {hshe} said. \"The secret is to push every piece in deep, and wiggle it, until it sits firm and snug.\" And {hshe} showed them how.");
+    D.steps[1] = 'a big, soft blanket to hang up as a door';
+    D.setback.push("Then they found that none of the {sticks} was long enough to reach right across the top. \"Hmm,\" said {Name}. \"Then we'll tie two together, end to end!\"");
+    // Making a Den, storyline 2
+    D2.search[0] = "Knock, knock. It was a tiny little visitor, with bright, hopeful eyes. \"May I come in?\" \"Of course,\" said {Name}, and everyone squeezed up. Knock, knock. It was someone small and round and very polite. \"May I come in too?\" \"Of course!\" \"Everyone breathe in!\" said {Name}. They all breathed in, and squeezed up tight, until there was a nose in somebody's ear and a tail tickling somebody's chin.";
+    D2.setback[0] = "Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. \"Oh dear,\" said {Name}. \"Our den was much too small.\"";
+    D2.setback = D2.setback.concat(["Then came another knock, and another, and another! Three more visitors had arrived, all hoping to come in, and the little den was already full to bursting. \"Oh dear,\" said {Name}. \"There is no room at all.\""]);
+    D2.helper = D2.helper.concat(["Just then, along came {helper}, carrying a great big armful of {sticks}. \"I heard there was a bigger den to build,\" {hshe} said, \"so I have brought the longest, strongest pieces I could find.\""]);
+    // The Big Race
+    const R = PR.race;
+    R.setback[0] = "Then {Name} got a stitch, and had to stop and catch {his} breath. Everyone else went whizzing past. \"Oh no,\" said {Name}. \"Now I'm right at the back!\" But after a big deep breath, {he} was off again.";
+    R.solve[0] = "Then, just before the finishing line, a little runner tripped and fell down with a bump. Everyone else rushed past, but {Name} stopped. \"Are you all right?\" {he} asked, and helped the little runner up, and then they crossed the line together, the little runner too, right at the very back. But {helper} gave them the shiniest medals of all. \"These are for kindness,\" {hshe} said. \"And kindness is the best way to win.\"";
+    R.solve[1] = "Near the end, {Name} saw that a little runner had got stuck in a sticky patch. {Name} stopped, and gently lifted the little runner out, and set the little runner safely back on the path, and then they all crossed the line together, last of all, the little runner too. {helper} gave each of them a special gold medal. \"For the kindest runners in the whole race,\" {hshe} said, and everybody cheered.";
+    R.setback.push("Then {Name}'s legs felt heavier and heavier, and the finishing line seemed very far away. But {he} thought of everyone waiting and cheering, and kept going, one step, then another step, then another.");
+    R.helper.push("{helper} stood beside {bridge}, clapping and cheering for every single runner, fast ones and slow ones alike. \"You're doing wonderfully!\" {hshe} called, as {Name} puffed past, and {Name} found a little more puff, and ran on.");
+    // Lost Teddy, storyline 1
+    T.search[1] = "{Name} looked high and low, all over {place}. {He} asked everyone {he} met along the way, but nobody had seen Mr Buttons. \"Never mind,\" said {Name}. \"Somebody must know.\"";
+    T.setback[0] = "Then {Name} spotted something brown and fluffy, peeping out from behind {heavy}. \"Mr Buttons!\" {he} cried, and ran to look. But it wasn't Mr Buttons at all. It was only a fluffy brown pom-pom from somebody's hat. \"Oh,\" sighed {Name}. \"Not Mr Buttons after all.\"";
+    T.steps = ['more brown fluff, leading on and on', "a little button, shining on the ground, just like Mr Buttons's eye"]; T.step = T.steps[0];
+    T.helper.push("Just then, {helper} came along, with a big, kind smile. \"A lost teddy?\" {hshe} said. \"Teddies always find the cosiest spot to wait in, you know. Come along with me. I know just the spot to try.\"");
+    // Lost Teddy, storyline 2
+    T2.search[1] = "{Name} tiptoed after the tiny footprints, this way and that, as quiet as quiet can be. Soon {he} could hear the humming again, closer and closer. \"Mr Buttons is being well looked after,\" whispered {Name}. \"Whoever it is, they're being very gentle.\"";
+    T2.helper[0] = "Just then, {helper} came along. \"Are you looking for Mr Buttons?\" {hshe} asked, with a little smile. \"I know who borrowed your friend. It was my littlest cousin, the smallest of us all. My cousin is a bit afraid of the dark, you see, and needed something to cuddle. Come with me, but very quietly.\"";
+    T2.helper.push("Just then, {helper} came along, and stopped, and listened. \"That humming,\" {hshe} said softly. \"That is my littlest cousin, singing a lullaby. Come with me, but very quietly.\"");
+    T2.steps[1] = 'the humming, sounding a tiny bit closer';
+    T2.setback.push("Then the tiny footprints stopped, right in the middle of nowhere. There were no more footprints at all, not one. \"Oh,\" whispered {Name}. \"Now we shall have to listen instead.\"");
+    // Big Storm
+    const S = PR.storm;
+    S.helper[0] = "Then a friendly voice called out. \"Over here!\" It was {helper}. \"Come and shelter with me,\" {hshe} said. \"It's warm and snug, and there's room for everyone.\"";
+    S.helper.push("Just then, {helper} appeared, with a big, kind smile. \"I know somewhere warm and snug,\" {hshe} said, \"and there is room for every single one of you. Follow me, quickly now.\"");
+    S.steps = ['a little light, twinkling far away', 'a line of little footprints, hurrying away towards shelter']; S.step = S.steps[0];
+    S.setback.push("Then the storm gave a great big WHOOSH, and everyone had to stop where they were and hold on to each other until it passed. \"Is everyone all right?\" called {Name}, and everyone was.");
+    // Magic Bean
+    const MB = PR.bean;
+    MB.solve[0] = "{Name} knocked on the door. A gentle giant with a smile as wide as a rainbow opened it. \"Visitors!\" she cried happily. She made them tea in thimble-sized cups, and gave them slices of cake as big as pillows. They laughed and talked until the stars came out. \"Come back soon,\" said the Giant. \"We will,\" promised {Name}. Then {he} climbed all the way back down, one leaf at a time, until {his} feet touched the ground again.";
+    MB.setback.push("Then a big, soft cloud drifted slowly across the path, and {Name} couldn't see the little cottage at all. {He} waited, and waited, on the soft, bouncy cloud, until the mist drifted away again, and there the cottage was.");
+    MB.helper.push("{helper} had climbed up the beanstalk too. \"You've found the Cloud Giant's cottage,\" {hshe} said. \"Knock gently, and don't be frightened by her size. She is the kindest giant in the whole sky.\"");
+    // The Mystery Egg
+    const E = PR.egg;
+    E.strong = "The egg was heavy, but {Name} carried it as easily as a feather with {his} super strength, gently, gently, holding it safe and steady all the way.";
+    E.steps = ['a great big footprint, right beside where the egg had been lying', 'more of the great big footprints, leading away']; E.step = E.steps[0];
+    E.helper.push("{helper} came hurrying over. \"Oh!\" {hshe} said. \"I know that egg when I see it! Its mother has been looking everywhere for it. Stay here, keep it warm and safe, and she will come.\"");
+    E.setback.push("Then the egg went very quiet and very still, and didn't tap at all. \"Oh dear,\" whispered {Name}. \"Are you all right in there?\" {He} held it close, and waited, and waited, and then, tap! There it was again.");
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4404,7 +4471,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.42';
+const APP_VERSION = '1.43';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5129,7 +5196,7 @@ function buildStory(o) {
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
     { let ii = -1; for (let k = parts.length - 1; k >= 0; k--) if (/"I've got an idea\."/.test(parts[k])) { ii = k; break; }   // V1.16: hints and moments come before "I've got an idea", not between it and the trick
       if (probK === 'trick' && ii >= 0 && ii < parts.length - 1) parts.push(parts.splice(ii, 1)[0]); }
-    if (Q.solveStep && Q.step && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(String(Q.step).replace(/^(a|an|the) /, '').toLowerCase())) put(Q.solveStep, 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
+    if (Q.solveStep && (Q.solveStepIf || Q.step) && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(Q.solveStepIf || Q.step)).replace(/^(a|an|the) /, '').toLowerCase())) put(Q.solveStep, 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
     else put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
     if (strengthPlan && strengthPlan.key === 'thankful') putOne(strengthPlan.S.moment, 'smoment.thankful', t => forWho(t, strengthPlan.mWho));   // V1.12: thanks, once there's been help
