@@ -4187,6 +4187,18 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
 KIT_LITTLE.problems.crown.plot2.places = KIT_LITTLE.problems.crown.plot2.places.filter(p => p !== 'toyshop');
 // V1.40: each adventure's main clue is one of its listed clues
 Object.values(KIT_LITTLE.problems).forEach(p => [p, p.plot2].forEach(q => { if (q && Array.isArray(q.steps) && q.steps.length && !q.steps.includes(q.step)) q.step = q.steps[0]; }));
+// V1.41: the brave hello comes just as someone new arrives, before they speak
+KIT_LITTLE.worries.shy.brave = KIT_LITTLE.worries.shy.brave.map(t => /said "Hello" all on/.test(t) ? 'Then someone new came along. This time, {Name} didn\'t hide. {He} took a deep breath, smiled a small smile, and said "Hello!" all on {his} own, before anyone else could. {His} tummy still fluttered a little, but {he} felt a little bit taller.' : t);
+// V1.41: the child the magpie took the clip from is the one who asks for it back
+KIT_LITTLE.naughty.magpie.won = KIT_LITTLE.naughty.magpie.won.map(t => t.replace(/(hair clip|button) back\?" asked \{Name\}/, '$1 back?" asked {oneName}'));
+// V1.41: through the Magic Door the lantern path already lights the way, so nobody lights it again
+KIT_LITTLE.keepOut.push({ re: /everyone could see the way|lit the way|light the way|showed everyone the way/i, problems: ['door'] });
+// V1.41: the Lost Crown: once a clue has already pointed up high, nobody finds a third way there
+KIT_LITTLE.problems.crown.searchAltIf = '{high}';
+KIT_LITTLE.problems.crown.searchAlt = [null, 'So everyone followed the clues, all the way to the bottom of {high}. "The crown must be up there!" said {Name}, looking up, and up, and up.'];
+// V1.41: the Elves strength moment sets nothing up for later, so nothing is left unused
+KIT_LITTLE.problems.elves.strong = "With {his} super strength, {Name} lifted {heavy}, as easily as a feather, and peeped underneath, in case the elves were hiding there. But there was only a very surprised beetle, who blinked, and scuttled away.";
+KIT_LITTLE.worries.shy.brave = KIT_LITTLE.worries.shy.brave.map(t => /Hello/.test(t) ? t.replace('and {helper} gave {him} the warmest smile', 'and the friendly newcomer gave {him} the warmest smile') : t);
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4371,7 +4383,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.40';
+const APP_VERSION = '1.41';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4914,7 +4926,16 @@ function buildStory(o) {
     const add = (list, key) => { let p = pick(list, key);
         if (F.none && !dryFill(p.text)) { const alt = list.map((t, i) => ({ text: t, id: key + '#' + i })).find(x => dryFill(x.text)); if (alt) p = alt; }
         put(p.text, p.id); return p; };
-    const forWho = (text, who) => who == null ? text : aboutOne(text, typeof who === 'object' ? who : ppl[who]);   // who: everyone, a child by number, or one of the cast
+    const forWho = (text, who) => who == null ? text : aboutOne(text, typeof who === 'object' ? who : ppl[who]);
+    // V1.41: a peacemaker settles a squabble between people already in the story, never a stranger
+    const squabFix = text => { if (!/\{pal\} and a little (creature|rabbit)/.test(text)) return text;
+        const mw = strengthPlan ? strengthPlan.mWho : null, two = [];
+        if (!F.none && probK !== 'birthday') two.push(F.name);
+        if (papa) two.push(cap(String(papa.name).trim()));
+        ppl.forEach((x, i) => { if (mw != null && i !== mw && two.length < 2) two.push(x.name); });
+        if (two.length >= 2) return text.replace(/\{pal\} and a little (creature|rabbit)/, two[0] + ' and ' + two[1]);
+        if (two.length === 1) return `${two[0]} was getting crosser and crosser, because nothing was going right. {Name} sat down, as calm as anything. "Let's take a big breath together," {he} said, "and then work it out." And it worked, and soon they were smiling again.`;
+        return text.replace(/\{pal\} and a little (creature|rabbit)/, 'A little mouse and a little rabbit'); };   // who: everyone, a child by number, or one of the cast
     const n = LENGTHS[len].n;
     /** Switch who {Name}, {he} and so on mean: the whole cast, or just some of them. */
     const setCast = list => {
@@ -5020,7 +5041,9 @@ function buildStory(o) {
     if (papa && T && T.gate) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
     const giantF = /giant/i.test(String(F.charType || F.petKind || friendK || '')) && kit.giantFor && kit.giantFor[probK];   // V1.11: a giant friend's moment, made for this adventure
-    if (skills.length && !tiny) moments.push(giantF ? { t: giantF, id: 'skill.gfor.' + probK } : { t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
+    const LIFT = /\blifted \{heavy\}|lifted a great big|\{heavy\}.{0,40}lifted/;   // V1.41: one lifter per story
+    const kidLifts = powerPlan.some(q => q.key === 'strong'), giantOK = giantF && !(kidLifts && LIFT.test(giantF)) ? giantF : null;
+    if (skills.length && !tiny && !(kidLifts && !giantOK && LIFT.test(F.skill[skills[0]]))) moments.push(giantOK ? { t: giantOK, id: 'skill.gfor.' + probK } : { t: F.skill[skills[0]], id: skillKey + '#' + skills[0] });
     if (papa && Q.papa) moments.push({ t: Q.papa, id: 'papahero.' + pid });   // V0.94
     else if (papa) { const papaOK = kit.papaHero.filter(t => !KO(t)).filter(t => !(powerPlan.some(q => q.key === 'strong') && /across the way/.test(t)) && !(T && T.gate && /tripped over/.test(t)) && !(quirkPlan && quirkPlan.key === 'clumsy' && /tripped over/.test(t))).filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))); const spotter = powerPlan.some(q => q.key === 'fly') || (quirkPlan && quirkPlan.key === 'clumsy'), papaBest = papaOK.filter(t => !/trickiest part/.test(t) && !(spotter && /\{step\}/.test(t))), pp = pick(papaBest.length ? papaBest : papaOK, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
     powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
@@ -5061,22 +5084,23 @@ function buildStory(o) {
     if (nSearch >= 2) {   // V1.17: the themes, the quirk's moment and the strength go in before the last step
         themes.filter(k => !kit.themes[k].late).forEach(k => { const p = pick(kit.themes[k].acts, 'theme.' + k); if (p) moments.push({ t: p.text, id: p.id }); });
         if (quirkPlan && !SEARCHY.includes(probK)) { const p = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); if (p) moments.push({ t: forWho(p.text, quirkPlan.who), id: p.id }); }
-        if (strengthPlan && strengthPlan.key !== 'thankful') { const p = pick(strengthPlan.S.moment, 'smoment.' + strengthPlan.key); if (p) moments.push({ t: forWho(p.text, strengthPlan.mWho), id: p.id }); }
+        if (strengthPlan && strengthPlan.key !== 'thankful') { const p = pick(strengthPlan.S.moment, 'smoment.' + strengthPlan.key); if (p) moments.push({ t: forWho(squabFix(p.text), strengthPlan.mWho), id: p.id }); }
     }
-    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.search[i], 'search.' + pid + '#' + i); if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
+    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.searchAlt && Q.searchAlt[i] && Q.searchAltIf && parts.join(' ').includes(fill(Q.searchAltIf)) ? Q.searchAlt[i] : Q.search[i], 'search.' + pid + '#' + i);   /* V1.41: when the place is already found, the search just follows the clues there */ if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);
     if (nSearch < 2) themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
+    if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.41: shy at an earlier meeting, so the brave hello can come when the helper arrives
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
     if (asks && n >= 2) ask('next');
     if (quirkPlan && !SEARCHY.includes(probK) && nSearch < 2) putOne(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A'), t => forWho(t, quirkPlan.who));
-    if (strengthPlan && strengthPlan.key !== 'thankful' && nSearch < 2) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(t, strengthPlan.mWho));   // V1.06: the strength matters   // …and then it saves the day
+    if (strengthPlan && strengthPlan.key !== 'thankful' && nSearch < 2) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(squabFix(t), strengthPlan.mWho));   // V1.06: the strength matters   // …and then it saves the day
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK === 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.12: shy, just before owning up
+    let braveP = null; if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) { braveP = pick(kit.worries.shy.brave, 'wbrave.shy'); if (/Hello/.test(braveP.text)) { put(forWho(braveP.text, worryPlan.wWho), braveP.id); braveP = null; } }   // V1.41: the brave hello comes as the helper arrives, before the helper speaks
     if (Q.helperFound && [Q.step].concat(Q.steps || []).some(x => x && parts.join(' ').toLowerCase().includes(fill(String(x)).toLowerCase()))) put(Q.helperFound, 'helper.' + pid + '#found');   // V1.40: the way is already found, so the helper walks beside them
     else add(Q.helper, 'helper.' + pid);
-    if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V0.94: shy, just as someone new says hello
-    if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
+    if (braveP) put(forWho(braveP.text, worryPlan.wWho), braveP.id);   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], okSolve0 = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK)), okSolve = okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])).length ? okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])) : okSolve0;   // V1.40: the keep-out list for endings too
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
@@ -5100,7 +5124,7 @@ function buildStory(o) {
     // V1.31: what they learnt, before they set off home (sleepy lines still wait until they're home)
     const wrapLater = [];
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Later on|Later|When they got home), (\w)/, (m, a, c) => 'Before they set off for home, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
-    if (strengthPlan && strengthPlan.S.end && !(worryPlan && wobbled)) put(forWho(strengthPlan.S.end, strengthPlan.who), 'send.' + strengthPlan.key);   // V1.39: what they learned, before they set off home
+    if (strengthPlan && strengthPlan.S.end) put(forWho(strengthPlan.S.end, strengthPlan.who), 'send.' + strengthPlan.key);   // V1.39: what they learned, before they set off home
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones (V1.01: after the party or sing-song, not before)
     if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
         const nearby = m => ppl.length && /garden/i.test(m.home || '');   // lives in the children's garden: comes home with them
@@ -5129,7 +5153,7 @@ function buildStory(o) {
     if (endK === 'sleep') add(kit.endings, 'end');
     else { if (endK === 'happily') put(kit.happilyLine, 'happily'); add(kit.goodnight, 'gnight'); }   // V1.03: the goodnight is always last
     if (/Keep it under your pillow/.test(parts.join(' ')) && parts.length && !/under (the|her|his|their) pillows?/.test(parts[parts.length - 1])) parts[parts.length - 1] = parts[parts.length - 1].replace(/(\s*(Goodnight|Night night|Sweet dreams)[^]*)?$/, m => ' And the little present was tucked safely under the pillow, ready for rainbow dreams.' + m);   // V1.31
-    if (parts.length && !/\b(Good ?night|Night,? night|Sweet dreams),? [A-Z]/i.test(parts[parts.length - 1])) glue('Goodnight, {NameAll}.', 'gnight+');   // V1.17: exactly one goodnight to the children, at the end
+    if (parts.length && !/\b([Gg]ood ?night|[Nn]ight,? night|[Ss]weet dreams),? [A-Z]/.test(parts[parts.length - 1])) glue('Goodnight, {NameAll}.', 'gnight+');   // V1.17: exactly one goodnight to the children, at the end
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
     const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat(F.none ? [] : [{ name: F.name, look: lookOf(F.name, F) }]);
@@ -5171,7 +5195,7 @@ function buildStory(o) {
       tidy(P.snug, P.snugShort, P.snugPrep); tidy(P.high, P.highShort, null);
       if (allNames.length === 1) parts.forEach((t, i) => { parts[i] = t.replace(/got off their bikes/g, 'got off the bike'); });
       if (allNames.length === 1 && noF && !papa) parts.forEach((t, i) => { parts[i] = t.replace(/They buckled their seatbelts/g, fill('{He} buckled {his} seatbelt')); });
-      if (allNames.length > 1) parts.forEach((t, i) => { parts[i] = t.replace(/\b([Tt]heir) (tummy|heart|face|head|nose|mind)\b/g, (m, a, b) => a + ' ' + b + 's'); });
+      if (allNames.length > 1) parts.forEach((t, i) => { parts[i] = t.replace(/\b([Tt]heir) (own )?(tummy|heart|face|head|nose|mind|mouth)\b/g, (m, a, o, b) => a + ' ' + (o || '') + (b === 'tummy' ? 'tummies' : b === 'mouth' ? 'mouths' : b + 's')); });   // V1.41: tummies, mouths
       (Q.swap || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b); }));
       parts.forEach((t, i) => { parts[i] = t.replace(/([a-z]) with a soft bump/g, '$1, with a soft bump'); });
       if (placeK === 'sea' && !F.none && !/fish|mermaid|dolphin|octopus|turtle|crab|whale|seahorse|seal|duck|frog|shark/i.test(String(F.petKind || F.charType || friendK || '') + ' ' + (F.kind || ''))) {   // V1.17: a friend who can't breathe underwater gets a bubble
@@ -6144,7 +6168,7 @@ const REC = {
     tiredSet: /\b(tired|yawn|steep|puffing|weary|long, long way|heavy legs)\b/i,
     light: /\b(so that everyone could see|like a little rainbow torch|lit up all around|as bright as a lantern)\b/i,
     dark: /\b(dark|night|lanterns? (went|flickered) out|lights? went out|moon|stars?|dusk|shadow)/i,
-    homeGo: /\b((?<!Before they )set off (for )?home|flew (them )?home|went home|sailed home|chugged home|back home|landed softly in the garden|came gently down in the garden|all the way home)\b/i,
+    homeGo: /\b((?<!Before they )set off (for )?home|flew (them )?home|went home|sailed home|chugged home|back home|landed softly in the garden|came gently down in the garden|(?<!skipped |danced |hurried |scampered )all the way home)\b/i,
     carryHome: /\b(for the rest of the way|carried (him|her|them) home|scooped (him|her|them) up and carried (him|her|them) on (his|her) shoulders)\b/i,
     denDown: /\b(came tumbling down|fell (down )?flat|collapsed|fell down with a)\b/i,
     denIn: /\b(squeeze in|wriggle in underneath|lifted one side of the den)\b/i,
@@ -6161,7 +6185,7 @@ function storyRecord(s) {
     for (let i = 0; i < paras.length; i++) {
         const t = paras[i]; if (isAsk(t)) continue;
         // a carry "for the rest of the way" after they've already set off home goes just before the trip home
-        if (homeAt >= 0 && REC.carryHome.test(t)) { paras.splice(i, 1); paras.splice(homeAt, 0, t); homeAt++; fault(0, 'mended: Papa\'s carry moved before the trip home', homeAt - 1); continue; }
+        if (homeAt >= 0 && REC.carryHome.test(t) && !REC.homeGo.test(t)) { paras.splice(i, 1); paras.splice(homeAt, 0, t); homeAt++; fault(0, 'mended: Papa\'s carry moved before the trip home', homeAt - 1); continue; }
         // nobody squeezes into a den that has fallen down
         if (denDown && REC.denIn.test(t) && t.length < 260) { paras.splice(i, 1); fault(0, 'mended: no squeezing into a fallen den', i); i--; continue; }
         if (wayAt >= 0 && REC.guideAgain.test(t)) { paras[i] = t.replace(/\bknew (just where to go|the way to [^.]+)\. "Follow me," (he|she) said\. "There's a path that goes all the way up, and I know every twist and turn\."/, (m, a, pr) => `came along to help. "You found the way!" ${pr} said. "Follow me, and I'll help you up."`).replace(/\bknew (just where to go|the way to [^.]+)\./, 'came along to help.'); if (paras[i] !== t) fault(0, 'mended: a second guide now comes along to help', i); else fault(3, 'shown the way twice', i); }
