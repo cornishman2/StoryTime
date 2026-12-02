@@ -4079,6 +4079,35 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
     K.worries.missing.wobble.push("{Name} found something small and lovely, and kept it safe. \"I'm going to show this to my special somebody,\" {he} said. \"And tell them all about tonight.\" And the missing feeling felt a little bit smaller.");
 })();
 
+// V1.38: the naughty ones and the falling-outs, rewritten with Muse's piece review
+(function () { const K = KIT_LITTLE;
+    K.naughty.magpie.meet[0] = "Suddenly, swoosh! Down swooped {naughtyFull}. Quick as a flash, {nhe} snatched the shiny hair clip right off {oneName}'s head, and flew up to the highest place {nhe} could find. \"Mine, mine, all mine!\" {nhe} chattered.";
+    K.naughty.magpie.meet[1] = "From somewhere above came a chattering laugh. It was {naughtyFull}, who loved anything shiny. {NHe} had a secret stash of shiny things hidden away, and now {nhe} had swooped down and taken {oneName}'s shiny hair clip, right off {oneName}'s head!";
+    K.naughty.magpie.won[0] = "\"Please may I have my hair clip back?\" asked {Name}. \"But it's so shiny,\" said {naughty}. So {Name} found a smooth, sparkly stone and held it up. \"Would you like this instead? It's even sparklier.\" {naughty} was so pleased that {nhe} gave the hair clip back, and said sorry.";
+    K.naughty.magpie.won[1] = "{Name} didn't get cross. {He} looked up and said, \"You must really love shiny things.\" \"I do,\" said {naughty}, a bit surprised. \"But nobody ever wants to be my friend.\" \"I will,\" said {Name}. And {naughty} flew down, gave back the hair clip, and said sorry.";
+    K.naughty.magpie.helps[0] = "And now {naughty} turned out to be a big help. {NHe} flew up high, and with {nhis} sharp little eyes, {nhe} found {step}.";
+    K.naughty.troll.won[0] = "\"Why are you so grumpy?\" asked {Name} gently. {naughty}'s frown wobbled. \"Because everyone just hurries past,\" {nhe} said. \"Nobody ever stops to say hello.\" \"Hello, {naughty},\" said {Name}, with a big smile. And the grumpy troll smiled the biggest, happiest smile you've ever seen.";
+    K.naughty.troll.helps[0] = "And now {naughty} turned out to be a big help. {NHe} stood up tall, and peered over everything, where nobody else could see, and found {step}.";
+    K.naughty.fox.meet[0] = "Just then, {pal} cried, \"Oh! Where's the shiny thing I just found?\" It had vanished! Then they heard a giggle from nearby. It was {naughtyFull}, holding it up. \"Catch me if you can!\" {nhe} laughed.";
+    K.naughty.fox.meet[1] = "Somebody had been playing tricks. {Name}'s shoes had been hidden away, and nobody could find them anywhere. Then out popped {naughtyFull}, laughing. \"That was me!\" {nhe} said. \"Wasn't it funny?\"";
+    K.naughty.fox.won[0] = "\"Tricks are only funny if everyone is laughing,\" said {Name}. {naughty} looked down at {nhis} paws. \"I only wanted someone to play with,\" {nhe} mumbled. \"Then let's play properly,\" said {Name}. So {naughty} put everything right, said sorry, and they all played hide and seek.";
+    K.naughty.fox.won[1] = "{Name} laughed too. \"You're very clever, {naughty},\" {he} said. \"Why don't you use your cleverness to help us instead?\" Nobody had ever asked {naughty} to help before. \"All right,\" {nhe} said, and {nhe} put everything right, with a sorry little bow.";
+    K.naughty.giant.won[0] = "{Name} waved up at the ogre. \"Excuse me, {naughty},\" {he} called. \"Could you be a little bit quieter? Nobody can hear themselves think.\" {naughty} looked down at all the little faces. \"Oh dear,\" {nhe} whispered. \"I didn't know. I'm sorry.\" And from then on, {nhe} walked on tiptoe, very, very softly.";
+    K.naughty.giant.helps[0] = "And now {naughty} turned out to be a big help. {NHe} looked over the top of everything, ever so quietly, and found {step}.";
+    K.naughty.goblin.meet[1] = "{naughtyFull} was standing up as tall as {nhe} could, giving orders to everyone. \"You, carry this! You, fetch that! And nobody is allowed to play with MY ball!\"";
+    K.naughty.goblin.won[0] = "\"Wouldn't it be more fun to share?\" asked {Name}. \"Share?\" said {naughty}, puzzled. \"What's that?\" So {Name} showed {nhim}. {He} shared {his} snack, and gave {naughty} the first bite, and {naughty} found that sharing felt warm and lovely inside. \"I'm sorry I was bossy,\" {nhe} said. \"I like sharing!\"";
+    K.naughty.goblin.helps[0] = "And now {naughty} turned out to be a big help. {NHe} knew all the hiding places, because hiding things away was what {nhe} did best, and {nhe} found {step} in no time at all.";
+    K.spell.meet2 = "Just then, {naughtyFull} appeared. \"Go away!\" {nhe} snapped, and with a wave of {nhis} hand, a thick, prickly hedge sprang up all around {nhim}, so nobody could get close. \"I don't like anybody, and nobody likes me!\"";
+    K.conflicts.disagree.start[0] = "\"Let's do it my way,\" said {cA}. \"No, my way!\" said {cB}. They both stood still, frowning, and nobody did anything at all.";
+    K.conflicts.fallingout.start[1] = "While they were resting, {cA} built a little tower out of the things lying around, and {cB} accidentally knocked it over. \"You did that on purpose!\" said {cA}. \"I didn't!\" said {cB}. And they both turned away, feeling cross and sad.";
+    K.conflicts.fallingout.mend[1] = "{cB} found a little shiny thing and gave it to {cA}. \"Sorry,\" said {cB}. \"Sorry too,\" said {cA}, and they both smiled. Making up felt warm and lovely, like a cup of cocoa.";
+    K.conflicts.struggle.mend[0] = "But {Name} took a deep breath. \"Little steps,\" {he} said. And bit by bit, it got easier. \"We can do this,\" everyone said, and they kept going, together.";
+    K.conflicts.struggle.mend[1] = "\"Let's keep going,\" said {pal}. \"Little steps.\" So they kept going, slowly but surely, and bit by bit, the hardest part got easier. Hard things feel much better when you do them together.";
+    K.naughty.witch.helps = ["And now {naughty} turned out to be a big help. {NHe} waved {nhis} hand, and a shower of golden sparkles swirled all around {step}, so that nobody could miss it."];
+    K.conflicts.fallingout.start.push("{cA} and {cB} both wanted the same job. \"I saw it first!\" said {cA}. \"But I want a go!\" said {cB}. They said some cross words, and carried on in a grumpy silence, not looking at each other.");
+    K.conflicts.disagree.mend.push("\"What if we put both ideas together?\" said {cA}. So they did a bit of one idea, and a bit of the other, and the new idea was better than both of them. And they shook hands, and smiled.");
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4262,7 +4291,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.37';
+const APP_VERSION = '1.38';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
