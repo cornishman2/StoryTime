@@ -990,10 +990,10 @@ KIT_LITTLE.transport = {
         setoff: `{Name} climbed into a bright orange hovercraft, with {friend} close behind. Its big skirt puffed up with air, and with a roar and a whoosh, it floated just above the ground and zoomed away.`,
         journey: `The hovercraft skimmed over water and sand, mud and puddles, as smooth as anything. Whoosh! Spray flew up on both sides, and everyone laughed.{magic} At last, it settled down with a big sigh of air, and they stepped out {inPlace}.`,
         home: `Then the hovercraft carried them home, skimming softly through the night, with the stars twinkling all around them.` },
-    bike: { label: 'Bike', emoji: '🚲', natural: ['forest', 'beach', 'castle', 'desert', 'mountain', 'pudding'], magic: ` Then the bike gave a little wobble, the wheels lifted off the ground, and they pedalled up into the sky, past the moon-bright clouds.`,
+    bike: { label: 'Bike', emoji: '🚲', natural: ['forest', 'beach', 'castle', 'desert', 'mountain', 'pudding'], magic: ` Then {theBikes} gave a little wobble, the wheels lifted off the ground, and they pedalled up into the sky, past the moon-bright clouds.`,
         setoff: `{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off they pedalled, wheels whirring.`,
         journey: `They pedalled along the lanes, past hedges full of blackberries and fields of golden corn. {magic} At last, they got off their bikes {inPlace}.`,
-        home: `Then they went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.` },
+        home: `Then they went slowly home along the quiet lanes, with {bikeLights} twinkling and the owls hooting softly in the trees.` },
     balloon: { label: 'Hot-air Balloon', emoji: '🎈', natural: EARTH, magic: MAGIC_SKY,
         setoff: `{Name} climbed into the basket of a big, round hot-air balloon, striped red and yellow, with {friend} close behind. Whoosh went the burner, and the balloon rose gently up into the sky.`,
         journey: `They floated over fields and forests, rivers and towns, so quietly that they could hear the birds singing below. People waved up at them, and they waved back.{magic} Then the balloon drifted gently down, and landed {inPlace} with a soft bump.`,
@@ -3827,6 +3827,41 @@ KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddl
 // V1.29: the crown-in-the-cake ending already has the royal party, so the story doesn't add a second one
 KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
 
+// V1.30: lessons from Muse's review of TEST 9
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, PS = K.placeSwap, N = K.naughty, QU = K.quirks, W = K.worries;
+    const all = (a, b) => { const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else walk(o[k]); }); }; walk(K); };
+    // a poorly friend is in bed in their own little house, so there's a window
+    PR.poorly.start = PR.poorly.start.map(t => t.replace(`When {Name} got to {spot1}, there was {helper}, tucked up in bed`, `When {Name} got to {helper}'s little house by {spot1}, there was {helper}, tucked up in bed`));
+    // the magpie takes something every child has, whatever they've turned into
+    if (N.magpie) N.magpie.meet = N.magpie.meet.map(t => t.replace(`taken the shiny button from {oneName}'s coat!`, `taken {oneName}'s shiny hair clip, right off {oneName}'s head!`));
+    // a game is started before someone wins it
+    all(`{friend} won a game of hide and seek, and {Name} wanted to stamp`, `While they waited, they played a quick game of hide and seek. {friend} won, and {Name} wanted to stamp`);
+    // a loud shout brings help that arrives
+    all(`And far, far away, somebody heard, and came to help.`, `And everyone nearby came running to help.`);
+    // the unicorn's glow only when it's needed: it goes
+    Object.values(K.friends || {}).forEach(f => { if (f && Array.isArray(f.skill) && f.skill.length > 1) f.skill = f.skill.filter(t => !/"Now we can see properly,"/.test(t)); });
+    // a snack and a joke don't need everyone to be tired first
+    all(`When everybody was tired and a bit grumpy, {Name} shared out {his} snack and told a very silly joke, and soon everyone was smiling again.`, `Halfway through, {Name} shared out {his} snack and told a very silly joke, and everyone giggled.`);
+    all(`{helper} held on tight to everyone,`, `{helper} held them steady,`);
+    // the dreamer's answer is a real idea
+    all(`"I've just imagined the answer!" {he} said. "We can all do it together!" And {he} was right.`, `"I've just imagined the answer!" {he} said. "Let's look in the cosiest place we can think of!" And {he} was right.`);
+    all(`{He} asked a sleepy snail and a busy little ant, but nobody had seen Mr Buttons.`, `{He} asked a sleepy snail and a busy little ant, but neither of them had seen Mr Buttons.`);
+    // clues carry their content
+    if (PR.wishes) { PR.wishes.step = 'a picture of a star sliding home down a moonbeam'; if (PR.wishes.steps) PR.wishes.steps = PR.wishes.steps.map(s => s === 'a clue about how stars get home' ? 'a picture of a star sliding home down a moonbeam' : s); }
+    if (PR.birthday.plot2) { PR.birthday.plot2.step = 'a ribbon, just right for a bow'; }
+    PR.birthday.papa = `{papa} carried everything they had collected, puffing a bit, very, very carefully, and didn't drop a single thing. {papa} was a hero, as always.`;
+    all(`and saw how worried {Name} looked.`, `and saw how worried {he} looked.`);
+    // flying up to the ball doesn't solve it: it's wedged tight
+    PR.tries.fly = PR.tries.fly.replace(`"It's stuck fast, right on the very edge, and much too big for me to carry!"`, `"It's wedged tight, right on the very edge, and much too heavy for me to move on my own!"`);
+    PS.northpole = (PS.northpole || []).concat([[/bounce, bounce, bounce, right into/g, 'sliding down the ice, whee, right into']]);
+    // a toyshop: things are spiky toys, and a star comes in through the window
+    PS.toyshop = (PS.toyshop || []).concat([[/a big, prickly toy box/g, 'a big pile of spiky toy dinosaurs'], [/came tumbling out of the sky and landed with a bump by/g, 'came tumbling in through the open window and landed with a bump by'],
+        [/you can jump back into the sky/g, 'you can jump out of the high window, back into the sky']]);
+    // a chatterbox slows things down, but nobody forgets
+    all(`{He} chatted so much that everyone {he} met forgot what they were doing!`, `{He} chatted so much that everything took twice as long!`);
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4010,7 +4045,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.29';
+const APP_VERSION = '1.30';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4362,7 +4397,7 @@ function buildStory(o) {
     const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
     // V1.01: who's riding with them: a pony trots, a small friend rides in the bike's basket, and Papa comes along too
     const setoffFor = s => { const fk = String(friendK) + ' ' + (F.kind || '') + ' ' + (F.petKind || ''), trot = /pony|unicorn|horse/i.test(fk), basket = transK === 'bike' && /kitten|puppy|owl|hedgehog|teddy|fairy|pixie|cat|dog/i.test(fk);
-        if (/giant/i.test(fk)) s = s.replace(/with \{friend\} [a-z ]+?(?=[.!,])/, ['broom', 'carpet', 'balloon', 'rocket', 'plane'].includes(transK) ? (['rocket', 'plane'].includes(transK) ? 'with {friend} squeezed in the back, knees up to {fhis} chin' : (transK === 'balloon' ? 'with {friend} squeezed into the basket, knees up to {fhis} chin' : 'with {friend} holding on tight behind, {fhis} big feet dangling over the rooftops')) : ['boat', 'submarine', 'hovercraft'].includes(transK) ? (transK === 'submarine' ? 'with {friend} splashing along beside them, up to {fhis} chin' : 'with {friend} wading alongside') : 'with {friend} striding alongside');
+        if (/giant/i.test(fk)) s = s.replace(/with \{friend\} [a-z ]+?(?=[.!,])/, ['broom', 'carpet', 'balloon', 'rocket', 'plane'].includes(transK) ? (['rocket', 'plane'].includes(transK) ? 'with {friend} squeezed in the back, knees up to {fhis} chin' : (transK === 'balloon' ? 'with {friend} squeezed into the basket, knees up to {fhis} chin' : 'with {friend} holding on tight behind, {fhis} big feet dangling over the rooftops')) : ['boat', 'submarine', 'hovercraft'].includes(transK) ? (transK === 'submarine' ? 'with {friend} too big to fit inside, holding on to the back and swimming along like a great big friendly whale' : 'with {friend} wading alongside') : 'with {friend} striding alongside');
         s = s.replace(/\{friend\} riding along(side| too)/, /giant/i.test(fk) ? (transK === 'train' ? '{friend} squeezed into the last carriage, knees up to {fhis} chin' : transK === 'tractor' ? '{friend} sitting in the big trailer behind' : '{friend} striding alongside') : trot ? '{friend} trotting alongside' : basket ? '{friend} in the front basket' : '{friend} riding along$1');
         if (allNames.length > 1) s = s.replace('hopped onto a bike with a shiny bell', 'hopped onto their shiny bikes').replace('Ring, ring went the bell', 'Ring, ring went the bells');
         if (!papa) return s; if (noF && transK === 'car' && /^\{Name\} climbed into the little red car/.test(s)) return s.replace(/^\{Name\} climbed into the little red car, with \{friend\} in the seat alongside\./, `{papa} climbed into the driver's seat of the little red car, with {Name} beside ${papa.pron === 'she' ? 'her' : 'him'}.`); if (noF) return s.replace(/, with \{friend\}/, ', with {papa}');
@@ -4447,7 +4482,7 @@ function buildStory(o) {
     const tok = { thanker: N ? N.name : 'a little mouse', waitFor: Q.waitFor || 'everything to be sorted out', oneName: names[0], pal: palF ? F.name : palP ? cap(String(papa.name).trim()) : 'a little mouse', palPoss: palF ? F.name + "'s" : palP ? cap(String(papa.name).trim()) + "'s" : "the little mouse's",
         palHis: palF ? (F.pron === 'he' ? 'his' : 'her') : palP ? (papa.pron === 'she' ? 'her' : 'his') : 'its', palHim: palF ? (F.pron === 'he' ? 'him' : 'her') : palP ? (papa.pron === 'she' ? 'her' : 'him') : 'it',
         tripper: palF ? F.name : palP ? cap(String(papa.name).trim()) : names[0], hard: Q.hard || 'It was long, and tricky, and very tiring.', others: noF ? (papa ? cap(String(papa.name).trim()) : 'everyone else') : papa ? 'everyone else' : F.name,
-        nsaid: N && (N.said || (N.spell ? 'cackled' : 'boomed')) || 'boomed', tripOver: Q.tripOver || (G && G.trip && (T && T.gate || !/\bboat\b/.test(G.trip)) ? G.trip : 'a little stone'), We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm", meUs: allNames.length > 1 ? 'us' : 'me', weI: allNames.length > 1 ? 'we' : 'I', highUp: 'towards ' + P.high, aClearHeart: group ? 'clear, happy hearts' : 'a clear, happy heart', guestS: allNames.length > 1 ? 'guests' : 'guest', hisTheirs: group ? 'theirs' : his === 'his' ? 'his' : 'hers',
+        nsaid: N && (N.said || (N.spell ? 'cackled' : 'boomed')) || 'boomed', tripOver: Q.tripOver || (G && G.trip && (T && T.gate || !/\bboat\b/.test(G.trip)) ? G.trip : 'a little stone'), We: allNames.length > 1 ? 'We' : 'I', Were: allNames.length > 1 ? "We're" : "I'm", meUs: allNames.length > 1 ? 'us' : 'me', theBikes: ppl.length + (papa ? 1 : 0) > 1 ? 'the bikes' : 'the bike', bikeLights: ppl.length + (papa ? 1 : 0) > 1 ? 'the bikes\' little lights' : 'the bike\'s little light', weI: allNames.length > 1 ? 'we' : 'I', highUp: 'towards ' + P.high, aClearHeart: group ? 'clear, happy hearts' : 'a clear, happy heart', guestS: allNames.length > 1 ? 'guests' : 'guest', hisTheirs: group ? 'theirs' : his === 'his' ? 'his' : 'hers',
         giftGive: ((kit.gifts || {})[placeK] || (kit.gifts || {}).default || ['a big hug', 'a big hug'])[0], giftGet: ((kit.gifts || {})[placeK] || (kit.gifts || {}).default || ['a big hug', 'a big hug'])[1], giftTo: probK === 'bean' ? 'the Cloud Giant' : '{helper}',
         tThey: (allNames.length > 1 || !F.none || papa) ? 'they' : he, tThem: (allNames.length > 1 || !F.none || papa) ? 'them' : him, tTheir: (allNames.length > 1 || !F.none || papa) ? 'their' : his, TThey: (allNames.length > 1 || !F.none || papa) ? 'They' : He, tWere: (allNames.length > 1 || !F.none || papa || group) ? 'were' : 'was',
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
@@ -5824,7 +5859,14 @@ function storyRecord(s) {
     { let seen = false; paras.forEach((t, i) => { if (seen && /spotted the big red button/.test(t)) { paras[i] = t.replace(/spotted the big red button/, 'fetched the big red button'); fault(0, 'mended: the button is only found once', i); } if (/something red|big red button/.test(t)) seen = true; }); }
     // a friend who has "gone quiet again" after the magic doesn't speak again
     { const q = paras.findIndex(t => /went quiet again, until the next time/.test(t)); if (q >= 0) { const nm = (paras[q].match(/([A-Z][a-z]+) said one last goodnight in words/) || [])[1];
-        if (nm) paras.slice(q + 1).forEach((t, k) => { if (new RegExp('said ' + nm + '\\b|' + nm + ' said\\b').test(t)) fault(2, 'talks after the magic has gone', q + 1 + k); }); } }
+        if (nm) paras.slice(q + 1).forEach((t, k) => { if (new RegExp('said ' + nm + '\\b').test(t)) { paras[q + 1 + k] = t.replace(new RegExp('said ' + nm + '\\b', 'g'), 'said ' + nm + "'s shining eyes"); fault(0, 'mended: after the magic, the friend says it with shining eyes', q + 1 + k); }
+            else if (new RegExp(nm + ' said\\b').test(t)) fault(2, 'talks after the magic has gone', q + 1 + k); }); } }
+    // Papa holds everyone steady just before the climb, not before there's anything to climb
+    { const sp = paras.findIndex(t => /held everybody steady/.test(t)), cl = paras.findIndex(t => /stretched up, up, up|climbed up very carefully|for the third try/i.test(t));
+      if (sp >= 0 && cl > sp + 1) { const x = paras.splice(sp, 1)[0]; paras.splice(cl - 1, 0, x); fault(0, 'mended: Papa holds everyone steady just before the climb', cl - 1); } }
+    // a find that's already made is acted on, not made again: Papa's bed-moving waits for the sunny spot to be found
+    { const bd = paras.findIndex(t => /bed over to the window/.test(t)), ss = paras.findIndex(t => /a sunny spot by the window/.test(t) && !/bed over to the window/.test(t));
+      if (bd >= 0 && ss > bd) { const x = paras.splice(bd, 1)[0]; paras.splice(ss, 0, x); fault(0, 'mended: the sunny spot is found before the bed is moved', ss); } }
     REC.twice.forEach(re => { const hits = paras.filter(t => re.test(t)); if (hits.length > 1) fault(2, 'the same thing happens twice', paras.indexOf(hits[1])); });
     // something spotted or found should matter later
     // something spotted from up high, or shown by a guide, should matter later
