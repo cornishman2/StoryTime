@@ -4454,6 +4454,13 @@ KIT_LITTLE.placeSwap.sea.push([/\bthe baby birds\b/g, 'the baby seahorses'], [/o
     T.plane.setoff = T.plane.setoff.replace('They buckled their seatbelts, and with a whoosh', 'Seatbelts safely buckled, and with a whoosh');
     KIT_LITTLE.endingsList.party.scene = String(KIT_LITTLE.endingsList.party.scene).replace('everyone they had met', 'everyone they had met');
 })();
+// V1.72: in the on-the-way moments, "they" only ever means the children; the party table only has flowers that were gathered
+(function () {
+    const T = KIT_LITTLE.transport, PR = KIT_LITTLE.problems;
+    const deep = (o, f) => { if (Array.isArray(o)) return o.map(x => deep(x, f)); if (typeof o === 'string') return f(o); if (o && typeof o === 'object') { Object.keys(o).forEach(k => { o[k] = deep(o[k], f); }); } return o; };
+    deep(T, t => t.replace('smoothed the bristles until they were tidy again', 'smoothed the bristles until every one was tidy again').replace('found some old planks, and pushed them under the wheel', 'found some old planks, and pushed the planks under the wheel').replace('counted every chick, until they had all reached the other side', 'counted every chick, until the very last one had reached the other side'));
+    deep(PR.birthday, t => t.replace(' put the pretty flowers in the middle of the party table,', ''));
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4638,7 +4645,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.71';
+const APP_VERSION = '1.72';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4997,7 +5004,7 @@ function buildStory(o) {
         if (!papa) return s; if (noF && transK === 'car' && /^\{Name\} climbed into the little red car/.test(s)) return s.replace(/^\{Name\} climbed into the little red car, with \{friend\} in the seat alongside\./, `{papa} climbed into the driver's seat of the little red car, with {Name} beside ${papa.pron === 'she' ? 'her' : 'him'}.`); if (noF) return s.replace(/, with \{friend\}/, ', with {papa}');
         if (transK === 'car' && /^\{Name\} climbed into the little red car, with \{friend\} in the seat alongside\./.test(s)) return s.replace(/^\{Name\} climbed into the little red car, with \{friend\} in the seat alongside\./, `{papa} climbed into the driver's seat of the little red car, with {Name} and {friend} beside ${papa.pron === 'she' ? 'her' : 'him'}.`);   // V1.21: Papa drives
         return /trotting alongside|front basket|striding alongside|dangling over the rooftops|wading alongside|up to \{fhis\} chin/.test(s) ? s.replace(/(trotting alongside|in the front basket|striding alongside|dangling over the rooftops|wading alongside|knees up to \{fhis\} chin|up to \{fhis\} chin)/, '$1, and {papa} close behind') : s.replace(/, with \{friend\}/, ', with {papa} and {friend}'); };
-    const soloTr = t => allNames.length === 1 && noF && !papa ? String(t || '').replace(/\bthey\b/g, '{tThey}').replace(/\bThey\b/g, '{TThey}').replace(/\bthem\b/g, '{tThem}').replace(/\bin their hair\b/g, 'in {tTheir} hair') : t;   // V1.21: one child on their own: she, not they
+    const soloTr = t => allNames.length === 1 && noF && !papa ? String(t || '').replace(/\bthey were\b/g, '{tThey} {tWere}').replace(/\bThey were\b/g, '{TThey} {tWere}').replace(/\bthey\b/g, '{tThey}').replace(/\bThey\b/g, '{TThey}').replace(/\bthem\b/g, '{tThem}').replace(/\bin their hair\b/g, 'in {tTheir} hair') : t;   // V1.21: one child on their own: she, not they
     pickKO = t => (kit.keepOut || []).some(r => r.re.test(t) && ((r.problems || []).includes(probK) || (r.places || []).includes(placeK)));
     if (Q.avoid) pickAvoid = pickAvoid ? new RegExp(pickAvoid.source + '|' + Q.avoid, 'i') : new RegExp(Q.avoid, 'i');   // V0.91: nobody's going anywhere
 
@@ -5386,7 +5393,7 @@ function buildStory(o) {
     if (P.endWeather && probK !== 'storm' && (!P.endWeatherNeeds || new RegExp(P.endWeatherNeeds, 'i').test(parts.join(' ')))) put(P.endWeather, 'weather.' + placeK);   // V1.24: only after rain   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
-    if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.' : 'And {friend}, the birthday star, got the very best present of all: a big box, tied up with a bright red bow.', 'bgift');   // V1.13
+    if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.' : 'And {friend}, the birthday star, got the very best present of all: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.', 'bgift');   // V1.13
     // V1.31: what they learnt, before they set off home (sleepy lines still wait until they're home)
     const wrapLater = [];
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Later on|Later|When they got home), (\w)/, (m, a, c) => 'Before they set off for home, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
@@ -5467,7 +5474,7 @@ function buildStory(o) {
       if (placeK === 'sea' && !F.none && !/fish|mermaid|dolphin|octopus|turtle|crab|whale|seahorse|seal|duck|frog|shark/i.test(String(F.petKind || F.charType || friendK || '') + ' ' + (F.kind || ''))) {   // V1.17: a friend who can't breathe underwater gets a bubble
           let bi = parts.findIndex(t => /began to talk/.test(t)); if (bi < 0) bi = parts.findIndex(t => /under the sea/.test(t));
           if (bi >= 0 && !/bubble popped round/.test(parts.join(' '))) parts[bi] += ` And a shiny bubble popped round ${F.name}'s nose, so that ${fhe ? 'he' : 'she'} could breathe underwater too.`; }
-      if (placeK === 'sea') { const ai = parts.findIndex(t => /under the sea|under the waves/i.test(t)); if (ai >= 0 && !/everyone they met/.test(parts.join(' '))) parts[ai] += (!group && noF && !papa) ? ' On a magic night like this, a shiny magic bubble popped round ' + tok.Name + ', so that ' + tok.he + ' could breathe as easily as a fish.' : ' On a magic night like this, everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish.'; }   // V1.27
+      if (placeK === 'sea') { const ai0 = parts.findIndex(t => /under the sea|under the waves/i.test(t)), ai1 = parts.findIndex((t, i) => i >= ai0 && /\b(climbed|swam|stepped) out\b/.test(t)), ai = ai1 >= 0 ? ai1 : ai0;   /* V1.72: the bubble arrives when they climb out */ if (ai >= 0 && !/everyone they met/.test(parts.join(' '))) parts[ai] += (!group && noF && !papa) ? ' On a magic night like this, a shiny magic bubble popped round ' + tok.Name + ', so that ' + tok.he + ' could breathe as easily as a fish.' : ' On a magic night like this, everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish.'; }   // V1.27
       { const seen = {}; [/something is (still )?missing/i, /fork in the path/i].forEach((re, r) => { for (let i = 0; i < parts.length; i++) if (re.test(parts[i])) { if (seen[r]) { parts.splice(i, 1); i--; } else seen[r] = true; } }); }   // V1.17: one of each
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a ((?:\w+ )?)child\b/g, 'were $1children'); });   // V1.24
       parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b(got off their bikes?|got off|climbed out|stepped off) on the river\b/g, '$1 beside the river').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
