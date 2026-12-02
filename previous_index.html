@@ -2270,7 +2270,7 @@ const KIT_LITTLE = {
                 "Then {helper} woke up, and looked all around, and patted the ground beside {hher}. \"My hat,\" {hshe} said, in a small, sad voice. \"My special hat. It was a present from my grandma, and now it's gone.\" {Name} felt a big wobbly feeling inside, and took a deep breath. \"{We} hid it,\" said {Name} in a small voice. \"It was meant to be a joke. Please forgive {meUs}.\""
             ],
             solve: [
-                "{helper} was quiet for a moment. Then {hshe} smiled. \"Thank you for telling me the truth,\" {hshe} said. \"That was very brave. Now, let's look together.\" And there it was, all along, hanging on {spot2}, in plain sight, where everyone had walked straight past it. Everyone laughed, even {helper}. {Name} gave the hat back very gently, and decided that the best jokes are the ones that make everyone laugh.",
+                "{helper} was quiet for a moment. Then {hshe} smiled. \"Thank you for telling me the truth,\" {hshe} said. \"That was very brave. Now, let's look together.\" And there it was, all along, perched on {high}, in plain sight, where everyone had walked straight past underneath it. Everyone laughed, even {helper}. {Name} gave the hat back very gently, and decided that the best jokes are the ones that make everyone laugh.",
                 "{helper} gave {Name} a big hug. \"Everybody makes mistakes,\" {hshe} said. \"Saying sorry is the brave part.\" Then everybody looked together, and soon the hat was found, tucked away in {snug}, just where {Name} had left it. {Name} gave it back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh."
             ],
             step: "a clue to where the hat was hidden",
@@ -5925,7 +5925,7 @@ const KIT_LITTLE = {
     destText: ["{TThey} {tWere} off to {dest}!", "And where {tWere} {tThey} going? All the way to {dest}!"],
     naughtyHelps: [
         "And now {naughty} turned out to be a big help. \"I know where to find {step},\" said {naughty}. \"Follow me!\"",
-        "{naughty} wanted to make up for the trouble, so {nhe} went looking too, and came back with good news: {nhe} had found {step}."
+        "{naughty} wanted to make up for the trouble, so {nhe} went looking too, and came back with good news: {nhe} had asked everyone {nhe} met, and they all said the same thing. Keep going, you're nearly there!"
     ],
     papaCame: "{papa} was coming too. {papa} was a bit fat, but {papaHe} was always a hero.",
     papaThere: "{papa} was there too. {papa} was a bit fat, but {papaHe} was always a hero.",
@@ -5955,7 +5955,7 @@ const KIT_LITTLE = {
                 "{Name} chatted to everyone {he} met, big and small. \"Have you seen anything?\" {he} asked each one, and told them all about the adventure too. Most of them shook their heads. But the very last one nodded. \"I saw something,\" it said. \"Look!\" And there was {step}! All that chatting had paid off."
             ],
             saveAny: [
-                "{Name} chatted away to {pal}, about this and that and everything, telling {pal} the whole adventure from the very beginning. And right in the middle of the telling, {he} stopped. \"Ooh!\" {he} said. \"Nobody has tried doing it all together yet!\" So everybody joined in, all at once, and the tricky part felt much easier. All that chatting had paid off."
+                "{Name} chatted away to {pal}, about this and that and everything, telling {palHim} the whole adventure from the very beginning. And right in the middle of the telling, {he} stopped. \"Ooh!\" {he} said. \"Nobody has tried doing it all together yet!\" So everybody joined in, all at once, and the tricky part felt much easier. All that chatting had paid off."
             ]
         },
         clumsy: {
@@ -6848,7 +6848,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.82';
+const APP_VERSION = '1.83';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7300,7 +7300,7 @@ function buildStory(o) {
         naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
         naughtyBye: N ? '{naughty} waved goodbye too, smiling a big, new, friendly smile.' : '',
         nhe: nhe ? 'he' : 'she', nhim: nhe ? 'him' : 'her', nhis: nhe ? 'his' : 'her', NHe: nhe ? 'He' : 'She', NHis: nhe ? 'His' : 'Her', spellFull: N && N.spell ? N.spell.full : '',
-        papaClimb: papa ? `, with ${papa.name || 'Papa'} puffing along behind` : '', heavy: transK === 'secret' && /boulder/.test(P.heavy || 'boulder') ? 'a fallen tree trunk' : P.heavy || 'a great big boulder', sticks: P.sticks || 'long sticks', leafy: P.leafy || 'big leafy branches', mended: '', cA: pair ? pair[0] : '', cB: pair ? pair[1] : '', magic: T && !T.natural.includes(placeK) ? soloTr(T.magic) : '', water: P.water || 'the deep, cool water',
+        papaClimb: papa ? `, with ${papa.name || 'Papa'} puffing along behind` : '', heavy: transK === 'secret' && /boulder/.test(P.heavy || 'boulder') ? 'a fallen tree trunk' : P.heavy || 'a great big boulder', sticks: P.sticks || 'long sticks', leafy: P.leafy || 'big leafy branches', mended: '', cA: pair ? pair[0] : '', cB: pair ? pair[1] : '', magic: T && !T.natural.includes(placeK) && placeK !== 'sea' ? soloTr(T.magic) : '', water: P.water || 'the deep, cool water',
         keeper: keeper ? keeper.name : '', khe: khe ? 'he' : 'she', khis: khe ? 'his' : 'her', chant: keeper ? keeper.chant : '',
         keeperFull: keeper ? keeper.name + (() => { const kd = keeper.kind || '', w = String(keeper.name).split(' ').pop().toLowerCase();
             const rest = kd.toLowerCase().includes(w) ? kd.replace(new RegExp('^an? [^,]*?\\b' + w + 's?\\b', 'i'), '').replace(/^[ ,]+/, '') : kd; return rest ? ', ' + (/^(an?|the|who|with|in|on|from|and|as|so|one|two|three|four|five|six|seven|eight|nine|ten|hundreds?)\b/i.test(rest) ? rest : (/^[aeiou]/i.test(rest) ? 'an ' : 'a ') + rest) : ''; })() : '',
@@ -7680,13 +7680,16 @@ function buildStory(o) {
       if (allNames.length === 1 && F.none && !papa) {   // V1.79: a child on her own laughs by herself until someone else turns up
           const who = [P.helperShort, P.helper, keeper && keeper.name, N && tok.naughty].filter(w => w && String(w).length > 1), nm = allNames[0], self = he === 'he' ? 'himself' : 'herself'; let met = false;
           const fixR = x => x.replace(/^"Oh, [^"]+!" every(one|body) laughed\.$/, `${nm} laughed at ${self}.`).replace(/^("[^"]+") every(?:one|body) laughed\.$/, `$1 ${nm} laughed.`)
-              .replace(/^(And )?Every(?:one|body) (laughed|giggled)( and laughed)?\.$/, (m, a, v, x) => `${a || ''}${nm} ${v}${x || ''}.`).replace(/^Every(?:one|body) (laughed|giggled) so much that/, `${nm} $1 so much that`);
-          parts.forEach((t, i) => { if (met) return; const ss = t.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/); for (let j = 0; j < ss.length; j++) { if (who.some(w => ss[j].includes(w))) { met = true; break; } ss[j] = fixR(ss[j]); } parts[i] = ss.join(' '); }); }
+              .replace(/^(And )?Every(?:one|body) (laughed|giggled)( and laughed)?\.$/, (m, a, v, x) => `${a || ''}${nm} ${v}${x || ''}.`).replace(/^Every(?:one|body) (laughed|giggled) so much that/, `${nm} $1 so much that`)
+              .replace(/, so loudly that everybody jumped and covered their ears\.$/, ', so loudly that the birds flapped up in surprise.').replace(/^"Not so loud," whispered everyone\.$/, '"WOW, wow, wow," went the echo.')
+              .replace(/^(\S+) noticed that someone looked sad, and went to sit beside them\.$/, (m, w) => `${w} thought kind thoughts about everyone ${he} was trying to help, and that made ${he === 'he' ? 'him' : 'her'} feel braver.`).replace(/^"Can I help\?" (she|he) asked gently\.$/, '').replace(/^That little bit of kindness made all the difference, and soon everyone was helping each other\.$/, '');
+          parts.forEach((t, i) => { if (met) return; const ss = t.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/); for (let j = 0; j < ss.length; j++) { if (who.some(w => ss[j].includes(w))) { met = true; break; } ss[j] = fixR(ss[j]); } parts[i] = ss.filter(Boolean).join(' '); }); }
       if (pid === 'storm') {   // V1.82: the helper is found at the end of the trail the story has already found
           const hi = parts.findIndex(t => /^(Then a friendly voice called out\.|Just then, .{1,60}? appeared, with a big, kind smile\.)/.test(t));
           const before = hi > 0 ? parts.slice(0, hi).join(' ') : '', foot = /footprints, hurrying away towards shelter/.test(before), light = /little light, twinkling far away/.test(before);
           if (hi > 0 && (foot || light)) { const pre = foot ? `${tok.TThey} followed the little footprints, and at the end of them,` : `${tok.TThey} followed the little light, and when ${tok.tThey} reached it,`;
               parts[hi] = parts[hi].replace(/^Then a friendly voice called out\./, pre + ' a friendly voice called out.').replace(/^Just then, (.{1,60}?) appeared, with a big, kind smile\./, (m, w) => pre + ' there was ' + w.replace(/,+\s*$/, '') + '.'); } }
+      { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       if (!parts.some(t => /went flump/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/\bamong the fallen\b/g, 'among the spare'); });   // V1.79: nothing has fallen unless the den fell
       if (parts.some(t => /Above, the northern lights danced/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ In the sky, the northern lights danced in ribbons of green and pink\./, ''); });   // V1.79: the lights once
       { let idea = 0, laugh = 0; parts.forEach((t, i) => { parts[i] = t.replace(/\bhad an idea\b/g, m => idea++ ? 'thought of something' : m).replace(/\b(Every(?:one|body)) laughed\b/g, (m, w) => laugh++ ? w + ' giggled' : m); }); }   // V1.78: the same moment only once
