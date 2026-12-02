@@ -242,6 +242,8 @@ img.spic.inline{margin:18px 0}
 .selbar button{display:flex;flex-direction:column;align-items:center;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.08);font-size:20px}.selbar button b{font-size:12px}
 .selbar button.del{background:rgba(220,80,100,.25)}.selbar button:disabled{opacity:.35}
 #tour{position:fixed;inset:0;z-index:60}
+#tour.tin{animation:tourFade .8s ease}#tour.tin .tcard{animation:tourRise .8s ease}#tour .tcard{animation:tourCard .25s ease}
+@keyframes tourFade{from{opacity:0}to{opacity:1}}@keyframes tourRise{0%{opacity:0;transform:translateY(24px)}40%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}@keyframes tourCard{from{opacity:.4}to{opacity:1}}
 #tour .tspot{position:fixed;border-radius:16px;box-shadow:0 0 0 4px var(--gold),0 0 0 9999px rgba(6,8,30,.72);pointer-events:none;transition:all .25s}
 #tour .tdim{position:fixed;inset:0;background:rgba(6,8,30,.72)}
 #tour .tcard{display:block;min-height:0;position:fixed;left:12px;right:12px;max-width:540px;margin:0 auto;background:#fff7e6;color:#2a1d00;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -4607,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.58';
+const APP_VERSION = '1.59';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7824,7 +7826,7 @@ function tourShow() {
         if (el) el.scrollIntoView({ block: 'center' });
         setTimeout(() => {
             if (!tour) return;
-            let box = document.getElementById('tour'); if (!box) { box = document.createElement('div'); box.id = 'tour'; document.body.appendChild(box); }
+            let box = document.getElementById('tour'); if (!box) { box = document.createElement('div'); box.id = 'tour'; box.className = 'tin'; document.body.appendChild(box); setTimeout(() => box.classList.remove('tin'), 900); }   // V1.59: the tour fades in gently
             const r = el ? el.getBoundingClientRect() : null, last = tour.i === tour.t.steps.length - 1;
             const spot = r ? `<div class="tspot" style="left:${r.left - 6}px;top:${r.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px"></div>` : '<div class="tdim"></div>';
             const low = r && r.top + r.height / 2 > innerHeight * 0.55;
