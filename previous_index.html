@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.51';
+const APP_VERSION = '1.52';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5391,7 +5391,7 @@ function buildStory(o) {
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
     const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat(F.none ? [] : [{ name: F.name, look: lookOf(F.name, F) }]);
-    if (papa) cast.push({ name: tok.papa, look: [(S.papa.look || '').trim() || 'a kind grandad, a bit fat', looksPhrase(S.papa.looks)].filter(Boolean).join(', ') });
+    if (papa) cast.push({ name: tok.papa, look: [(S.papa.look || '').trim() || (S.papaJoke === false ? 'a kind grown-up' : 'a kind grandad, a bit fat'), looksPhrase(S.papa.looks)].filter(Boolean).join(', ') });
     if (gateOn && keeper && !keeperIn) cast.push({ name: keeper.name, look: lookOf(keeper.name) || keeper.kind });
     const changed = gateOn && G.change && (ppl.length || papa) ? { who: andList(ppl.map(x => x.name).concat(F.pal ? [F.name] : [], papa ? [tok.papa] : [])), many: G.change.many, look: G.change.look } : null;
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
@@ -5441,6 +5441,8 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b(got off their bikes?|got off|climbed out|stepped off) on the river\b/g, '$1 beside the river').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
+    if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
+    if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
@@ -5608,7 +5610,7 @@ function wzGo(step) {
 function wzSkip() { LS.set('welcomed', true); wz = null; go('home'); }
 function wzFinish() {
     const name = cap(wz.name.trim());
-    S.reader = name; S.papa = { name: wz.inStory ? name : '', pron: wz.pron };
+    S.reader = name; S.papa = { name: wz.inStory ? name : '', pron: wz.pron }; S.papaJoke = false; S.devTools = false; S.carnMarth = false;   // V1.52: new families start without the family joke and the testing tools
     LS.set('pin', hashPin(wz.pin)); pinFreshUntil = 0;
     wz.kids.forEach(k => S.children.push({ id: newId('k'), name: k.name, pron: k.pron, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }));
     saveSettings(); LS.set('welcomed', true);
@@ -5630,7 +5632,7 @@ function homeHtml() {
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
       <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
-      <div class="ver">Story Fairy V${APP_VERSION}</div>`;
+      <div class="ver" onclick="devToolsTap()">Story Fairy V${APP_VERSION}</div>`;
 }
 function openBuild() { if (limitReached()) return go('limit'); if (screen !== 'build') makeStep = 0; go('build'); }
 // ---------------------------------------------------------------------
@@ -6507,11 +6509,11 @@ function learnHtml() {
       <p><b>${learn.n || 0}</b> improved stor${learn.n === 1 ? 'y' : 'ies'} on this phone${others.length ? `, and what ${others.length === 1 ? '1 other phone' : others.length + ' other phones'} learned (${others.map(o => esc(o.name)).join(', ')})` : ''}. ${avoid.size ? `<b>${avoid.size}</b> line${avoid.size > 1 ? 's are' : ' is'} now left out.` : 'Nothing is left out yet.'}</p>
       <button class="btn" onclick="learnShare()">📤 Share what this phone learned</button>
       <button class="btn" onclick="learnAddAsk()">📥 Add what another phone learned</button>
-      <button class="btn" onclick="learnForClaude()">📋 Copy improvements for Claude${fresh ? ` (${fresh} new)` : ''}</button>
+      ${S.devTools === false ? '' : `<button class="btn" onclick="learnForClaude()">📋 Copy improvements for Claude${fresh ? ` (${fresh} new)` : ''}</button>
       <h3 style="margin-top:16px">🧪 Test batch for an AI</h3>
       <p>Story Fairy makes ${BATCH_N} test stories with a spread of different choices, for an AI like Claude to check. Paste them into Claude, then paste Claude's reply back here, and Story Fairy learns from it. Then send the same reply to Claude in the Story Fairy chat, for the bigger fixes.${learn.batches ? ` <b>${learn.batches}</b> batch${learn.batches > 1 ? 'es' : ''} checked so far.` : ''}</p>
       <button class="btn" onclick="testBatch()">📋 Make a test batch, and copy it</button>
-      <button class="btn" onclick="testReplyAsk()">📥 Paste the AI's reply</button>
+      <button class="btn" onclick="testReplyAsk()">📥 Paste the AI's reply</button>`}
       <button class="alt" style="margin-top:6px" onclick="learnReset()">Start learning again</button></div>`;
 }
 // --- V0.68: test batches. The app makes a spread of stories; an AI marks what it would cut or rewrite; the app learns from the cuts.
@@ -7024,7 +7026,7 @@ function savedHtml() {
       <div class="folders">${tile('recent', '🕘', 'Recently heard', inFolder('recent').length)}${tile('fav', '❤️', 'Favourites', inFolder('fav').length)}${folders.map(f => tile(f.id, '📁', f.name, inFolder(f.id).length)).join('')}
         <button class="folder add" onclick="folderNew()"><span class="e">➕</span><span><b>New folder</b></span></button></div>
       ${saved.some(s => s.voice) && (backupAge() === null || backupAge() > 14) ? `<button class="btn wide" style="margin-top:18px" onclick="backupNow()">💾 ${backupAge() === null ? 'Your recordings have never been backed up: back up now' : 'Not backed up for ' + backupAge() + ' days: back up now'}</button>` : ''}
-      <div class="ver">Story Fairy V${APP_VERSION}</div>`;
+      <div class="ver" onclick="devToolsTap()">Story Fairy V${APP_VERSION}</div>`;
 }
 // ---------------------------------------------------------------------
 // V0.35: Export and Import stories (some stories, with recordings and pictures). Import adds; it never replaces.
@@ -7675,7 +7677,21 @@ function charCardHtml(c) {
       <div style="margin-top:12px"><button class="btn" onclick="editChar=null;render()">Done</button><button class="btn red" onclick="charRemove('${c.id}')">Remove</button></div></div>`;
 }
 const charById = id => (S.chars || []).find(c => c.id === id);
+/** V1.52: the family's running joke (the grown-up is "a bit fat"), taken out for families who haven't switched it on. */
+function unFat(t) {
+    return String(t).replace(/\b([A-Z][\w' -]{0,20}?) was a bit fat, but (he|she) was always a hero/g, '$1 was always a hero')
+        .replace(/\b(He|She) was still a bit fat, and (his|her) [^,.]+ was a little bit tight around the middle, (but|and) /g, 'And ')
+        .replace(/\b(He|She) was still a bit fat, like a big, round spinning top, and /g, 'And ')
+        .replace(/\b(He|She) was still a bit fat, but a little bit slimmer than before, and /g, 'And ')
+        .replace(/\b(He|She) was still a bit fat, but that made /g, 'And that made ')
+        .replace(/\b(He|She) was still a bit fat, (but|and) /g, 'And ')
+        .replace(/, a bit fat\b/g, '');
+}
+function noCarnMarth(t) { return String(t).replace(/Carn Marth in Cornwall, behind a mossy old rock, where a long tunnel goes deep into the hill/g, 'the bottom of the garden, behind a mossy old rock, where a long tunnel goes deep, deep underground').replace(/from Carn Marth in Cornwall/g, 'from the bottom of the garden').replace(/Carn Marth in Cornwall/g, 'the bottom of the garden').replace(/Carn Marth/g, 'the bottom of the garden'); }
 function grownEmoji() { const n = String((S.papa && S.papa.name) || S.reader || '').toLowerCase(), she = S.papa && S.papa.pron === 'she'; return she ? (/nan|gran|oma|nonna|nain|mamgu|grandma/.test(n) ? '👵' : '👩') : '🧔'; }   // V1.51: the grown-up's picture follows she/he
+function papaJokeSet(v) { S.papaJoke = v === 'on'; saveSettings(); render(); }
+function devToolsTap() { devTaps = (devTaps || 0) + 1; if (devTaps >= 5) { devTaps = 0; S.devTools = S.devTools === false; saveSettings(); render(); toast(S.devTools ? 'Testing tools are on' : 'Testing tools are off'); } }
+let devTaps = 0;
 function papaPron(v) { S.papa = Object.assign({ name: '' }, S.papa, { pron: v }); saveSettings(); render(); }
 function charSet(id, k, v) { const c = charById(id); if (c) { c[k] = v; saveSettings(); } }
 function charGate(id, v) { const c = charById(id); if (!c) return; if (v === 'yes') (S.chars || []).forEach(x => { if (x.place === c.place) x.gate = false; }); c.gate = v === 'yes'; saveSettings(); render(); }
@@ -7842,7 +7858,7 @@ function settingsHtml() {
       <div class="card"><h3>The children</h3><p>Stories can be about them, and each has their own saved stories. Names stay on this phone.</p>
         ${S.children.map(kidCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="kidAdd()">+ Add a child</button></div>
-      <div class="card"><h3>Our characters</h3><p>Characters from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
+      <div class="card"><h3>Our characters</h3><p>Story Fairy's own characters to start you off, and any you add from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
         ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
 ${storybookCardHtml()}
@@ -7850,7 +7866,9 @@ ${storybookCardHtml()}
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
         ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
         ${traitsEditorHtml('papa', null, true)}
-        <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: a bit fat, white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
+        <p style="margin-top:10px">A running joke: ${esc((S.papa || {}).name || 'the grown-up')} is "a bit fat" (but always a hero)</p>
+        ${seg([['on', 'Yes, keep the joke'], ['off', 'No thanks']], S.papaJoke === false ? 'off' : 'on', 'papaJokeSet')}
+        <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
       <h2 class="lab moresec">Reading</h2>
       <div class="card"><h3>Text size</h3><p>How big the words are on the Story screen.</p>
         <div class="tsize"><span></span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>
@@ -7880,7 +7898,7 @@ ${storybookCardHtml()}
         <a class="btn" style="display:inline-block;text-decoration:none" href="https://cornishman2.github.io/gps/" target="_blank" rel="noopener">Have a look at Detekta</a></div>
       <div class="card"><h3>Start Story Fairy again</h3><p>Wipes Story Fairy completely: the children, settings, saved stories, recordings and pictures, so it opens with the welcome, as on the first day.</p>
         <button class="btn red" onclick="resetAsk()">Start Story Fairy again</button></div>
-      <div class="ver">Story Fairy V${APP_VERSION}</div>`;
+      <div class="ver" onclick="devToolsTap()">Story Fairy V${APP_VERSION}</div>`;
 }
 function leaveGrown() {
     S.children = S.children.filter(c => c.name.trim()); saveSettings(); pinOk = false; editKid = null;
