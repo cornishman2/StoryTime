@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.54';
+const APP_VERSION = '1.55';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5509,10 +5509,10 @@ function welcomeHtml() {
       <p>In stories, say:</p>${seg([['he', 'he / him'], ['she', 'she / her']], w.pron, 'wzPron')}
       <p>Would you like to be in the stories too? Whenever you choose, you can come along on the children's adventures.</p>${seg([['yes', 'Yes please'], ['no', 'No thanks']], w.inStory ? 'yes' : 'no', 'wzIn')}</div>
       ${nav(0, 'wzGo(2)')}${dots}`;
-    if (w.step === 2) return `<div class="card wz"><h3>Choose a 4-number PIN</h3><p>Only grown-ups can change settings, edit stories or open stories sent from other people.</p>
-      <input class="inp pinin" id="wz-pin" type="password" inputmode="numeric" maxlength="4" value="${esc(w.pin)}" oninput="wz.pin=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin;wzRefresh()">
-      <p>Type it again</p><input class="inp pinin" id="wz-pin2" type="password" inputmode="numeric" maxlength="4" value="${esc(w.pin2)}" oninput="wz.pin2=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin2;wzRefresh()">
-      <p class="hint" id="wz-pinmsg">${w.pin2.length === 4 && w.pin !== w.pin2 ? "The two PINs don't match" : ''}</p></div>
+    if (w.step === 2) return `<div class="card wz"><h3>Choose a 4-number PIN</h3><p>Only grown-ups can change settings, edit stories or open stories sent from other people. Choose 4 numbers you'll remember, and type them twice.</p>
+      <input class="inp pinin" id="wz-pin" type="text" autocomplete="off" style="letter-spacing:.4em;font-size:26px" inputmode="numeric" maxlength="4" value="${esc(w.pin)}" oninput="wz.pin=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin;wzRefresh()">
+      <p>Type it again</p><input class="inp pinin" id="wz-pin2" type="text" autocomplete="off" style="letter-spacing:.4em;font-size:26px" inputmode="numeric" maxlength="4" value="${esc(w.pin2)}" oninput="wz.pin2=this.value.replace(/\D/g,'').slice(0,4);this.value=wz.pin2;wzRefresh()">
+      <p class="hint" id="wz-pinmsg">${w.pin2.length === 4 ? (w.pin !== w.pin2 ? "The two PINs don't match" : '✓ The PINs match. Remember it!') : ''}</p></div>
       ${nav(1, 'wzGo(3)')}${dots}`;
     if (w.step === 3) return `<div class="card wz"><h3>Who are the stories for?</h3><p>Add each child. They'll be the heroes of their stories.</p>
       ${w.kids.map((k, i) => `<div class="mini"><span class="kid" style="width:36px;height:36px;font-size:17px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(k.name.charAt(0))}</span><span class="t"><b>${esc(k.name)}</b><br><span style="color:var(--soft)">${k.pron === 'he' ? 'he / him' : 'she / her'}</span></span><button class="btn red" onclick="wz.kids.splice(${i},1);render()">✕</button></div>`).join('')}
@@ -5590,7 +5590,7 @@ function resetAsk() {
         location.reload();
     }, true);
 }
-function wzRefresh() { const m = document.getElementById('wz-pinmsg'); if (m) m.textContent = wz.pin2.length === 4 && wz.pin !== wz.pin2 ? "The two PINs don't match" : ''; }
+function wzRefresh() { const m = document.getElementById('wz-pinmsg'); if (m) m.textContent = wz.pin2.length === 4 ? (wz.pin !== wz.pin2 ? "The two PINs don't match" : '✓ The PINs match. Remember it!') : ''; }
 function wzPron(v) { wz.pron = v; render(); }
 function wzIn(v) { wz.inStory = v === 'yes'; render(); }
 function wzKid(pron) {
