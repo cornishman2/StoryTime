@@ -547,7 +547,7 @@ const KIT_LITTLE = {
             emoji: "🛶",
             place: "the river",
             Place: "The river",
-            inPlace: "on the river",
+            inPlace: "by the river",
             water: "the river",
             helper: "Grandpa Vole, who had lived by the river all his life",
             helperShort: "Grandpa Vole",
@@ -1591,7 +1591,7 @@ const KIT_LITTLE = {
                 "Big grey clouds rolled in, soft and puffy like giant pillows. {storm} {Name} looked up at the sky. \"{We}'d better find somewhere cosy to wait,\" said {Name}."
             ],
             search: [
-                "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried the open side of {spot2}, but it was far too draughty. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
+                "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried {spot2}, but the wind whistled straight through it, and it was far too draughty. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
                 "Lots of little creatures were hurrying about, looking for somewhere safe and snug. \"Come with me,\" said {Name}. \"We'll find somewhere together.\" Soon {Name} had a little line of friends following behind."
             ],
             helper: [
@@ -1609,7 +1609,7 @@ const KIT_LITTLE = {
                         "Far above, at the top of the sea, big grey clouds were rolling in. {storm} \"I think we'd better find somewhere cosy to wait,\" said {Name}."
                     ],
                     search: [
-                        "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried the open side of {spot2}, but it was far too draughty. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
+                        "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried {spot2}, but the wind whistled straight through it, and it was far too draughty. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
                         "Lots of little creatures were hurrying about, looking for somewhere calm. \"Come with me,\" said {Name}. \"We'll find somewhere together.\" Soon {Name} had a little line of friends following behind."
                     ],
                     helper: [
@@ -2464,7 +2464,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "Then, just before the finishing line, a little runner tripped and fell down with a bump. Everyone else rushed past, but {Name} stopped. \"Are you all right?\" {he} asked, and helped the little runner up, and then they crossed the line together, the little runner too, right at the very back. But {helper} gave them the shiniest medals of all. \"These are for kindness,\" {hshe} said. \"And kindness is the best way to win.\"",
-                "Near the end, {Name} saw that a little runner had got stuck in a sticky patch. {Name} stopped, and gently lifted the little runner out, and set it safely back on the path, and then they all crossed the line together, last of all, the little runner too. {helper} gave each of them a special gold medal. \"For the kindest runners in the whole race,\" {hshe} said, and everybody cheered."
+                "Near the end, {Name} saw that a little runner had got stuck in a sticky patch. {Name} stopped, and gently lifted the little runner out, and set it safely back on the path, and then they all crossed the line together, right at the very back, the little runner too. {helper} gave {Name} and the little runner a special gold medal each. \"For stopping to help,\" {hshe} said. \"The kindest runners in the whole race!\" And everybody cheered."
             ],
             step: "the way round the course",
             steps: ["the way round the course", "the next flag on the course"],
@@ -2787,7 +2787,7 @@ const KIT_LITTLE = {
             emoji: "🐣",
             title: "{Name} and the Golden Egg",
             start: [
-                "It was Easter morning, and the Easter Bunny had come {inPlace} for the Easter egg hunt. \"I have hidden seven painted eggs,\" she said, \"and one golden egg, for the littlest bunny of all. But oh dear! The golden one, I hid it somewhere special, and now I can't remember where!\"",
+                "It was Easter morning, and the Easter Bunny had arrived {inPlace} for the Easter egg hunt. \"I have hidden seven painted eggs,\" she said, \"and one golden egg, for the littlest bunny of all. But oh dear! The golden one, I hid it somewhere special, and now I can't remember where!\"",
                 "On Easter morning, {Name} found the Easter Bunny sitting {inPlace}, looking very puzzled. \"I hid eight eggs for the Easter egg hunt,\" she said, \"seven painted ones, and one golden one, for my littlest bunny. The littlest bunny has found all seven painted ones. But nobody can find the golden egg, not even me!\""
             ],
             search: [
@@ -6854,7 +6854,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.89';
+const APP_VERSION = '1.90';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7698,10 +7698,11 @@ function buildStory(o) {
           if (hi > 0 && (foot || light)) { const pre = foot ? `${tok.TThey} followed the little footprints, and at the end of them,` : `${tok.TThey} followed the little light, and when ${tok.tThey} reached it,`;
               parts[hi] = parts[hi].replace(/^Then a friendly voice called out\./, pre + ' a friendly voice called out.').replace(/^Just then, (.{1,60}?) appeared, with a big, kind smile\./, (m, w) => pre + ' there was ' + w.replace(/,+\s*$/, '') + '.'); } }
       { const base = String(P.high || '').replace(/^the (very )?(top|tops) of (the )?/, ''); if (base) parts.forEach((t, i) => { parts[i] = t.replace(/\bthe foot of the (very )?top(?=[.,!?;:"\u201d]|$)/g, 'the foot of the ' + base.replace(/^the /, '')).replace(/\bthe foot of the (very )?top of (the )?/g, 'the foot of the ').replace(/\bthe foot of the treetops\b/g, 'the foot of the trees').replace(/\bthe foot of the top shelf\b/g, 'the foot of the shelves'); }); }   // V1.85: a top has no foot
-      if (probK === 'oops') { const hi = parts.findIndex(t => /perched on .*, in plain sight/.test(t)); if (hi > 0 && parts.slice(0, hi).some(t => /hat wasn't (there|up there)|highest places/.test(t))) parts[hi] = parts[hi].replace(/perched on [^,]*, in plain sight, where everyone had walked straight past underneath it/, 'tucked under a big leaf right beside the path, in plain sight, where everyone had walked straight past it'); }   // V1.86: never found where it was searched
+      if (probK === 'oops') { const hi = parts.findIndex(t => /perched on .*, in plain sight/.test(t)); if (hi > 0 && parts.slice(0, hi).some(t => /hat wasn't (there|up there)|highest places|tall places|high places/.test(t))) parts[hi] = parts[hi].replace(/perched on [^,]*, in plain sight, where everyone had walked straight past underneath it/, 'tucked under a big leaf right beside the path, in plain sight, where everyone had walked straight past it'); }   // V1.86: never found where it was searched
       parts.forEach((t, i) => { const before = parts.slice(0, i).join(' '); parts[i] = t.replace(/\b(some )?more of the ((?:great big|tiny|big webbed|little) footprints)/g, (m, s, w) => /footprint/.test(before) ? m : w).replace(/\bsome more (tiny footprints)/g, (m, w) => /footprint/.test(before) ? m : 'some ' + w); });   // V1.89: no sequel without a first find
       parts.forEach((t, i) => { const seen = {}; parts[i] = t.replace(/\b([Aa]) little (mouse|rabbit|fish|bird|creature|moon-mouse|space-mouse|jelly-bug)\b/g, (m, a, w) => { if (seen[w]) return (a === 'A' ? 'The' : 'the') + ' little ' + w; seen[w] = 1; return m; }).replace(/\b(sitting|waiting|standing) on the river\b/g, '$1 by the river'); });   // V1.89: the second mouse is the mouse; sit by the river
       parts.forEach((t, i) => { parts[i] = t.replace(/([A-Z][\w-]* whispered, )"\s*((?:And )?[Tt]he little present was tucked[^.]*\.)\s*/g, (m, w, s) => s.replace(/^And t/, 'T') + ' And ' + w.charAt(0).toLowerCase() === '' ? m : s.replace(/^And t/, 'T') + ' ' + w + '"'); });   // V1.89: narration out of the goodnight
+      if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a bit of an? (worrier|chatterbox|slowcoach|daydreamer|show-off)\b/g, (m, w) => 'were ' + (/x$|ch$/.test(w) ? w + 'es' : w + 's')); });   // V1.84: two worriers, not one
