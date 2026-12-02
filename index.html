@@ -1588,7 +1588,7 @@ const KIT_LITTLE = {
                 "Big grey clouds rolled in, soft and puffy like giant pillows. {storm} {Name} looked up at the sky. \"{We}'d better find somewhere cosy to wait,\" said {Name}."
             ],
             search: [
-                "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried {spot2}, but that didn't feel cosy at all. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
+                "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried the open side of {spot2}, but it was far too draughty. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
                 "Lots of little creatures were hurrying about, looking for somewhere safe and snug. \"Come with me,\" said {Name}. \"We'll find somewhere together.\" Soon {Name} had a little line of friends following behind."
             ],
             helper: [
@@ -1606,7 +1606,7 @@ const KIT_LITTLE = {
                         "Far above, at the top of the sea, big grey clouds were rolling in. {storm} \"I think we'd better find somewhere cosy to wait,\" said {Name}."
                     ],
                     search: [
-                        "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried {spot2}, but that didn't feel cosy at all. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
+                        "{Name} looked for a place to shelter. {He} tried {spot1}, but there was no room. {He} tried the open side of {spot2}, but it was far too draughty. \"Hmm,\" said {Name}. \"{We} need somewhere just right.\"",
                         "Lots of little creatures were hurrying about, looking for somewhere calm. \"Come with me,\" said {Name}. \"We'll find somewhere together.\" Soon {Name} had a little line of friends following behind."
                     ],
                     helper: [
@@ -6848,7 +6848,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.81';
+const APP_VERSION = '1.82';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7682,6 +7682,11 @@ function buildStory(o) {
           const fixR = x => x.replace(/^"Oh, [^"]+!" every(one|body) laughed\.$/, `${nm} laughed at ${self}.`).replace(/^("[^"]+") every(?:one|body) laughed\.$/, `$1 ${nm} laughed.`)
               .replace(/^(And )?Every(?:one|body) (laughed|giggled)( and laughed)?\.$/, (m, a, v, x) => `${a || ''}${nm} ${v}${x || ''}.`).replace(/^Every(?:one|body) (laughed|giggled) so much that/, `${nm} $1 so much that`);
           parts.forEach((t, i) => { if (met) return; const ss = t.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/); for (let j = 0; j < ss.length; j++) { if (who.some(w => ss[j].includes(w))) { met = true; break; } ss[j] = fixR(ss[j]); } parts[i] = ss.join(' '); }); }
+      if (pid === 'storm') {   // V1.82: the helper is found at the end of the trail the story has already found
+          const hi = parts.findIndex(t => /^(Then a friendly voice called out\.|Just then, .{1,60}? appeared, with a big, kind smile\.)/.test(t));
+          const before = hi > 0 ? parts.slice(0, hi).join(' ') : '', foot = /footprints, hurrying away towards shelter/.test(before), light = /little light, twinkling far away/.test(before);
+          if (hi > 0 && (foot || light)) { const pre = foot ? `${tok.TThey} followed the little footprints, and at the end of them,` : `${tok.TThey} followed the little light, and when ${tok.tThey} reached it,`;
+              parts[hi] = parts[hi].replace(/^Then a friendly voice called out\./, pre + ' a friendly voice called out.').replace(/^Just then, (.{1,60}?) appeared, with a big, kind smile\./, (m, w) => pre + ' there was ' + w.replace(/,+\s*$/, '') + '.'); } }
       if (!parts.some(t => /went flump/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/\bamong the fallen\b/g, 'among the spare'); });   // V1.79: nothing has fallen unless the den fell
       if (parts.some(t => /Above, the northern lights danced/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ In the sky, the northern lights danced in ribbons of green and pink\./, ''); });   // V1.79: the lights once
       { let idea = 0, laugh = 0; parts.forEach((t, i) => { parts[i] = t.replace(/\bhad an idea\b/g, m => idea++ ? 'thought of something' : m).replace(/\b(Every(?:one|body)) laughed\b/g, (m, w) => laugh++ ? w + ' giggled' : m); }); }   // V1.78: the same moment only once
