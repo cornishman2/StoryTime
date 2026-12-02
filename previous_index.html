@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.57';
+const APP_VERSION = '1.58';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5822,7 +5822,7 @@ function buildHtml() {
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Tap a choice again to unchoose it.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
       <div class="mknav"><div class="in">
-        <button class="mb" ${st ? '' : 'disabled'} onclick="makeGo(${st - 1})">◀ Back</button>
+        <button class="mb" ${st ? '' : 'disabled'} onclick="makeGo(${st - 1})">◀ Previous</button>
         ${st < last ? `<button class="mb" onclick="makeGo(${st + 1})">Next ▶</button>` : ''}
         <button class="mb mk" onclick="${rs ? 'remakeAsk()' : 'tellStory()'}">✨ Make it</button>
       </div></div>`;
@@ -7327,9 +7327,9 @@ function recordHtml() {
         <button class="recbig ${rec.on ? 'on' : ''}" onclick="${rec.on ? 'recStop()' : 'recStart()'}"><span>${rec.on ? '■' : '●'}</span>${rec.on ? 'Stop' : rec.have[i] ? 'Read again' : 'Record'}</button>
       </div>
       <div class="recrow">
-        <button class="btn" ${i === -1 ? 'disabled' : ''} onclick="recGoto(${i - 1})">← Back</button>
+        <button class="btn" ${i === -1 ? 'disabled' : ''} onclick="recGoto(${i - 1})">◀ Previous</button>
         <button class="btn" ${rec.have[i] && !rec.on ? '' : 'disabled'} onclick="recListen()">▶ Listen</button>
-        <button class="btn" ${i >= n - 1 || rec.on ? 'disabled' : ''} onclick="recGoto(${i + 1})">Next →</button>
+        <button class="btn" ${i >= n - 1 || rec.on ? 'disabled' : ''} onclick="recGoto(${i + 1})">Next ▶</button>
       </div>
       <p class="recdone">${done >= n + 1 ? '🎉 Every part is recorded' : `${done} of ${n + 1} parts recorded`}</p>
       ${done >= n + 1 && !rec.on ? `<button class="go" onclick="recFinish()">✓ Finished: keep this story</button>`
@@ -7768,7 +7768,7 @@ const TOURS_LIST = [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
     { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you tap come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
-    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Back goes back. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
+    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Previous goes back a page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
     { setup: () => makeGo(3), target: () => labGrid('How long?'), say: 'Then how the story is told: how long it is, the way of telling, a line for the children to join in with, and questions for them to answer.' },
@@ -7831,7 +7831,7 @@ function tourShow() {
             box.innerHTML = spot + `<div class="tcard ${r ? (low ? 'top' : 'bottom') : 'mid'}"><div class="thead"><b>${tour.t.emoji} ${esc(tour.t.title)}</b><span>${tour.i + 1} of ${tour.t.steps.length}</span>
                 <button onclick="tour.mute=!tour.mute;LS.set('tourMute',tour.mute);tour.mute?speechSynthesis.cancel():tourSpeak(tour.t.steps[tour.i].say);tourShow()" aria-label="Sound">${tour.mute ? '🔇' : '🔊'}</button></div>
               <p>${esc(st.say)}</p>
-              <div class="tbtns"><button onclick="tourEnd()">Stop</button>${tour.i ? '<button onclick="tourGo(-1)">◀ Back</button>' : ''}<button class="tnext" onclick="${last ? 'tourEnd()' : 'tourGo(1)'}">${last ? 'Finish ✓' : 'Next ▶'}</button></div></div>`;
+              <div class="tbtns"><button onclick="tourEnd()">Stop</button>${tour.i ? '<button onclick="tourGo(-1)">◀ Previous</button>' : ''}<button class="tnext" onclick="${last ? 'tourEnd()' : 'tourGo(1)'}">${last ? 'Finish ✓' : 'Next ▶'}</button></div></div>`;
             if (!tour.spoke || tour.spoke !== tour.i) { tour.spoke = tour.i; tourSpeak(st.say); }
         }, el ? 260 : 40);
     }, 120);
