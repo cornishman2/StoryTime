@@ -6026,6 +6026,9 @@ const KIT_LITTLE = {
             ],
             save: [
                 "Everyone was stuck, and nobody knew what to do. {Name} went quiet, and gazed into the distance, the way {he} always did. \"Oh, {Name} is daydreaming again,\" everyone sighed. But then {Name}'s face lit up. \"In my daydream I went back to the beginning,\" {he} said, \"and I remembered! We went right past {step}, and nobody noticed!\" Sometimes the best ideas come from daydreams."
+            ],
+            saveAny: [
+                "{Name} went quiet, and gazed into the distance, the way {he} always did. Then {his} face lit up. \"In my daydream, I could do all sorts of magical things,\" {he} said. \"Maybe tonight is a night for magic!\" And do you know, it was."
             ]
         },
         slowcoach: {
@@ -6851,7 +6854,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.86';
+const APP_VERSION = '1.87';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7558,7 +7561,7 @@ function buildStory(o) {
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
     if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !['oops', 'race'].includes(probK) && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
     const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm', 'christmas', 'easter'];
-    const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t)));
+    const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t))) || !!(Q.magicSolve && Q.solve[0] === Q.magicSolve && quirkPlan && quirkPlan.Q.saveAny);   // V1.87: no remembered step when magic makes the third try
     if (quirkPlan && SEARCHY.includes(probK)) { const qp = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); moments.push({ t: forWho(qp.text, quirkPlan.who), id: qp.id }); }   // V1.12: before the find
     if (nSearch >= 2) {   // V1.17: the themes, the quirk's moment and the strength go in before the last step
         themes.filter(k => !kit.themes[k].late).forEach(k => { const p = pick(kit.themes[k].acts, 'theme.' + k); if (p) moments.push({ t: p.text, id: p.id }); });
@@ -7697,6 +7700,7 @@ function buildStory(o) {
       { const base = String(P.high || '').replace(/^the (very )?(top|tops) of (the )?/, ''); if (base) parts.forEach((t, i) => { parts[i] = t.replace(/\bthe foot of the (very )?top(?=[.,!?;:"\u201d]|$)/g, 'the foot of the ' + base.replace(/^the /, '')).replace(/\bthe foot of the (very )?top of (the )?/g, 'the foot of the ').replace(/\bthe foot of the treetops\b/g, 'the foot of the trees').replace(/\bthe foot of the top shelf\b/g, 'the foot of the shelves'); }); }   // V1.85: a top has no foot
       if (probK === 'oops') { const hi = parts.findIndex(t => /perched on .*, in plain sight/.test(t)); if (hi > 0 && parts.slice(0, hi).some(t => /hat wasn't (there|up there)|highest places/.test(t))) parts[hi] = parts[hi].replace(/perched on [^,]*, in plain sight, where everyone had walked straight past underneath it/, 'tucked under a big leaf right beside the path, in plain sight, where everyone had walked straight past it'); }   // V1.86: never found where it was searched
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
+      parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a bit of an? (worrier|chatterbox|slowcoach|daydreamer|show-off)\b/g, (m, w) => 'were ' + (/x$|ch$/.test(w) ? w + 'es' : w + 's')); });   // V1.84: two worriers, not one
       { const fl = parts.findIndex(t => /went flump/.test(t)); parts.forEach((t, i) => { if (fl < 0 || i < fl) parts[i] = t.replace(/\bamong the fallen\b/g, 'among the spare'); }); }   // V1.84: nothing has fallen before the den falls
       if (!parts.some(t => /went flump/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/\bamong the fallen\b/g, 'among the spare'); });   // V1.79: nothing has fallen unless the den fell
