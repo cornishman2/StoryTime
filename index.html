@@ -6854,7 +6854,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.91';
+const APP_VERSION = '1.92';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7687,11 +7687,30 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/([a-z]) with a soft bump/g, '$1, with a soft bump'); });
       if (allNames.length === 1 && F.none && !papa) {   // V1.79: a child on her own laughs by herself until someone else turns up
           const who = [P.helperShort, P.helper, keeper && keeper.name, N && tok.naughty].filter(w => w && String(w).length > 1), nm = allNames[0], self = he === 'he' ? 'himself' : 'herself'; let met = false;
-          const fixR = x => x.replace(/^"Oh, [^"]+!" every(one|body) laughed\.$/, `${nm} laughed at ${self}.`).replace(/^("[^"]+") every(?:one|body) laughed\.$/, `$1 ${nm} laughed.`)
+          const fixR = x => x.replace(/^"Oh, [^"]+!" every(one|body) (?:laughed|giggled|sighed)\.$/, `${nm} laughed at ${self}.`).replace(/^("[^"]+") every(?:one|body) laughed\.$/, `$1 ${nm} laughed.`)
               .replace(/^(And )?Every(?:one|body) (laughed|giggled)( and laughed)?\.$/, (m, a, v, x) => `${a || ''}${nm} ${v}${x || ''}.`).replace(/^Every(?:one|body) (laughed|giggled) so much that/, `${nm} $1 so much that`)
               .replace(/, so loudly that everybody jumped and covered their ears\.$/, ', so loudly that the birds flapped up in surprise.').replace(/^"Not so loud," whispered everyone\.$/, '"WOW, wow, wow," went the echo.')
               .replace(/^(\S+) noticed that someone looked sad, and went to sit beside them\.$/, (m, w) => `${w} thought kind thoughts about everyone ${he} was trying to help, and that made ${he === 'he' ? 'him' : 'her'} feel braver.`).replace(/^"Can I help\?" (she|he) asked gently\.$/, '').replace(/^That little bit of kindness made all the difference, and soon everyone was helping each other\.$/, '');
-          parts.forEach((t, i) => { if (met) return; const ss = t.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/); for (let j = 0; j < ss.length; j++) { if (who.some(w => ss[j].includes(w))) { met = true; break; } ss[j] = fixR(ss[j]); } parts[i] = ss.filter(Boolean).join(' '); }); }
+          const him = he === 'he' ? 'him' : 'her', hisW = he === 'he' ? 'his' : 'her';
+          const fixP = p => p
+              .replace(/Everyone was ready to stop looking\. "Not yet," said (\S+?),/, `$1 was nearly ready to stop looking. "Not yet," $1 told ${self},`)
+              .replace(/It was very tricky, and everyone was ready to give up\. "Not yet," said (\S+?),/, `It was very tricky, and $1 was nearly ready to give up. "Not yet," $1 told ${self},`)
+              .replace(/ Everybody sighed, but \S+ wouldn't budge\./, '')
+              .replace(/So they all looked one more time/, `So ${he} looked one more time`).replace(/So they tried just once more, all together,/, `So ${he} tried just once more,`)
+              .replace(/"See\?" said (\S+?)\. "We're getting there!"/, `"See?" said $1. "I'm getting there!"`)
+              .replace(/Everybody laughed\. "Sometimes it's good to be stubborn!"/, `${nm} laughed. "Sometimes it's good to be stubborn!"`)
+              .replace(/so loudly that everyone covered their ears/, 'so loudly that the birds flapped up in surprise').replace(/Everyone listened hard, and set off/, `${nm} listened hard, and set off`)
+              .replace(/"What have you got in there\?" everybody wondered\. "Just useful things," said (\S+?),/, `"Just useful things," $1 whispered to ${self},`)
+              .replace(/"[^"?]+\? [^"!]+!" everyone called\. But (\S+) was busy daydreaming about a flying teapot, and didn't hear a thing, until somebody gently tapped \S+ on the shoulder\. "Oh!" said \S+?\. "Sorry\. Were you talking to me\?"/, `$1 was busy daydreaming about a flying teapot, and didn't notice a thing, until a leaf landed gently on ${hisW} nose. "Oh!" said $1. "Where was I?"`)
+              .replace(/Everyone was stuck, and nobody knew what to do\. (\S+) went quiet/, `$1 was stuck, and didn't know what to do. $1 went quiet`).replace(/ "Oh, [^"]+ is daydreaming again," everyone sighed\./, '').replace(/We went right past (.*?), and nobody noticed!"/, 'I went right past $1, and never noticed!"')
+              .replace(/Everyone else rushed on, but (\S+) took/, '$1 took').replace(/something everyone else had rushed right past\. "Wait!" (\S+) called\./, `something ${he} might easily have rushed right past. "Wait!" $1 said.`).replace(/Everybody came back, and laughed\. "Being slow has its uses!"/, `${nm} laughed. "Being slow has its uses!"`)
+              .replace(/Everyone else wanted to hurry, but (\S+) went slowly/, '$1 went slowly')
+              .replace(/"Come on, slowcoach!" called everyone else, because (\S+) had stopped, again, to look at something tiny and shiny\. "Coming!" said \S+?, and came hurrying over, and then stopped again to look at something even tinier\./, '$1 kept stopping to look at something tiny and shiny, and then stopping again to look at something even tinier.')
+              .replace(/"Right," said (\S+?)\. "(?:[Aa] little mouse|Little mouse|little mouse), you go over there\. Everybody else, stand here, and nobody move until I say\." Everyone looked at each other\. "Please\?" added \S+?, a little bit late\. And everyone laughed\./, `"Right," said $1 to a little mouse. "You go over there, and don't move until I say." The little mouse looked very surprised. "Please?" added $1, a little bit late. And the little mouse laughed.`)
+              .replace(/Everyone was looking all at once, in the same places, over and over\. "STOP!" said (\S+?)\. Everyone stopped\. "You look there," said \S+?\. "You look here\. And I'll look in the middle\." And because everyone had their very own place to look, it wasn't long before somebody found it:/, `$1 had been looking everywhere at once, in the same places, over and over. "STOP!" $1 told ${self}. "First there, then here, and then the middle." And because ${he} looked in each place just once, it wasn't long before ${he} found it:`)
+              .replace(/"Right," said (\S+?)\. "You carry this\. You carry that\. And you walk at the front\." And with everybody carrying exactly one thing, nothing got dropped at all\./, `"Right," said $1. "This goes here. That goes there. And I'll go at the front." And with everything in its own place, nothing got dropped at all.`)
+              .replace(/"Thank you," everybody said\. "And now," said (\S+?), smiling, "what do all of you think\?" Because a good leader listens, too\./, `"Good plan," $1 told ${self}, smiling. Because a good leader can lead ${self}, too.`);
+          parts.forEach((t, i) => { if (met) return; if (!who.some(w => t.includes(w))) t = fixP(t); const ss = t.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/); for (let j = 0; j < ss.length; j++) { if (who.some(w => ss[j].includes(w))) { met = true; break; } ss[j] = fixR(ss[j]); } parts[i] = ss.filter(Boolean).join(' '); }); }
       if (pid === 'storm') {   // V1.82: the helper is found at the end of the trail the story has already found
           const hi = parts.findIndex(t => /^(Then a friendly voice called out\.|Just then, .{1,60}? appeared, with a big, kind smile\.)/.test(t));
           const before = hi > 0 ? parts.slice(0, hi).join(' ') : '', foot = /footprints, hurrying away towards shelter/.test(before), light = /little light, twinkling far away/.test(before);
