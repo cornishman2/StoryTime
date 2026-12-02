@@ -4425,6 +4425,14 @@ KIT_LITTLE.problems.easter.setback[2] = KIT_LITTLE.problems.easter.setback[2].re
     // Christmas Eve: the quiet is a held breath, not a still world, whatever the weather
     K.problems.christmas.search[1] = "{Name} tiptoed to {spot3}, and listened very hard. Just for a moment, all {Name} could hear was {his} own breathing. No jingle at all. \"Not here,\" whispered {Name}, and crept back again.";
 })();
+// V1.67: pieces that work for one child or several, and the Poorly Friend opening unmerged
+(function () {
+    const K = KIT_LITTLE, PR = K.problems;
+    const deep = (o, f) => { if (Array.isArray(o)) return o.map(x => deep(x, f)); if (typeof o === 'string') return f(o); if (o && typeof o === 'object') { Object.keys(o).forEach(k => { o[k] = deep(o[k], f); }); } return o; };
+    deep(K.places, t => t.replace('As they explored, they learned some new words.', 'As {he} explored, {he} learned some new words.'));
+    deep(PR.egg, t => t.replace('They asked everyone they met: "Is this your egg?" But nobody they asked had lost an egg.', '{He} asked everyone {he} met: "Is this your egg?" But nobody had lost an egg.'));
+    deep(PR.poorly, t => t.replace("When {Name} got to {helper}'s little house by {spot1}, there was {helper}, tucked up in bed", 'When {Name} got to a little house by {spot1}, there was {helper}, tucked up in bed').replace('Inside, feeling poorly, was {helper}', 'There, feeling poorly, was {helper}'));
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4609,7 +4617,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.66';
+const APP_VERSION = '1.67';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5224,7 +5232,7 @@ function buildStory(o) {
         if (n === 3 || tok.magic) put(soloTr(T.journey), 'tjour.' + transK);   // V0.71: the ride itself, in a long story
         else { const land = String(soloTr(T.journey) || '').split('{magic}')[1]; if (land && land.trim()) glue(land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
         if ((gateOn || tok.talkOnly) && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
-        if (P.shrink) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');
+        if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && (noF || /stayed just the same/.test(parts.join(' '))) && !papa)) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // V1.67: nobody else to shrink
         if (P.hello) put(P.hello, 'hello.' + placeK);
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // V1.10: a short story keeps moving
     }
@@ -5446,6 +5454,16 @@ function buildStory(o) {
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
     parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the top of /g, 'the foot of '); });   // V1.66: never 'the bottom of the top of'
+    if (!group && noF && !papa) { const he = tok.he, He = cap(he), him = tok.him, his = tok.his, self = he === 'she' ? 'herself' : 'himself'; let saidAlone = false;   // V1.67: a solo pass, for one child on her own
+        parts.forEach((p, i) => { parts[i] = p
+            .replace(/\bThen everyone climbed back (onto|into)/g, 'Then ' + he + ' climbed back $1').replace(/\bcarried them home\b/g, 'carried ' + him + ' home')
+            .replace(/ ?\bAnd everyone else shrank too, until they were all as small as ladybirds\./g, '')
+            .replace(/\bit made everyone feel braver/g, 'it made ' + him + ' feel braver')
+            .replace(/\beveryone said it together:/, m => { if (saidAlone) return m; saidAlone = true; return he + ' said it, all by ' + self + ':'; })
+            .replace(/\bSo off they went to find it\./g, 'So off ' + he + ' went to find it.').replace(/\bEvery time they got close\b/g, 'Every time ' + he + ' got close').replace(/\bstep by step, they followed the colours/g, 'step by step, ' + he + ' followed the colours')
+            .replace(/\ball around them, like walking/g, 'all around ' + him + ', like walking').replace(/Red on their noses, yellow on their toes, and blue and green in their hair\. It tickled, and they giggled\./g, 'Red on ' + his + ' nose, yellow on ' + his + ' toes, and blue and green in ' + his + ' hair. It tickled, and ' + he + ' giggled.')
+            .replace(/\bEveryone held their breath\b/g, He + ' held ' + his + ' breath').replace(/"Are we nearly there\?"/g, '"Am I nearly there?"').replace(/\bthey sang softly\b/g, he + ' sang softly')
+            .replace(/the brightest rainbow we've ever seen/g, "the brightest rainbow I've ever seen").replace(/the best adventure we've ever seen/g, "the best adventure I've ever seen").replace(/as if (she|he) had been waiting for them\./g, (m, w) => 'as if ' + w + ' had been waiting for ' + him + '.'); }); }
     if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived').replace(/\bAs they (set off for home|went),/g, (m, w) => 'As ' + tok.he + ' ' + w + ',').replace(/\beveryone turned back into themselves again/g, tok.he + ' turned back into ' + (tok.he === 'she' ? 'herself' : 'himself') + ' again'); });   // V1.65, V1.66: one child on their own
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,

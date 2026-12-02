@@ -4433,6 +4433,9 @@ KIT_LITTLE.problems.easter.setback[2] = KIT_LITTLE.problems.easter.setback[2].re
     deep(PR.egg, t => t.replace('They asked everyone they met: "Is this your egg?" But nobody they asked had lost an egg.', '{He} asked everyone {he} met: "Is this your egg?" But nobody had lost an egg.'));
     deep(PR.poorly, t => t.replace("When {Name} got to {helper}'s little house by {spot1}, there was {helper}, tucked up in bed", 'When {Name} got to a little house by {spot1}, there was {helper}, tucked up in bed').replace('Inside, feeling poorly, was {helper}', 'There, feeling poorly, was {helper}'));
 })();
+// V1.68: the Lost Crown follows the clues only when a clue was really found, and the line suits one child or several
+KIT_LITTLE.problems.crown.searchAltNeeds = 'footprints|feather|sparkle|trail';
+KIT_LITTLE.problems.crown.searchAlt = [null, 'So {Name} followed the clues, all the way to the foot of {high}. "The crown must be up there!" said {Name}, looking up, and up, and up.'];
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4617,7 +4620,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.67';
+const APP_VERSION = '1.68';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5327,7 +5330,7 @@ function buildStory(o) {
         if (quirkPlan && !SEARCHY.includes(probK)) { const p = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); if (p && !(pickKO && pickKO(p.text))) moments.push({ t: forWho(p.text, quirkPlan.who), id: p.id }); }
         if (strengthPlan && strengthPlan.key !== 'thankful') { const p = pick(strengthPlan.S.moment, 'smoment.' + strengthPlan.key); if (p) moments.push({ t: forWho(squabFix(p.text), strengthPlan.mWho), id: p.id }); }
     }
-    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.searchAlt && Q.searchAlt[i] && Q.searchAltIf && seenIn(Q.searchAltIf) ? Q.searchAlt[i] : Q.search[i], 'search.' + pid + '#' + i);   /* V1.41: when the place is already found, the search just follows the clues there */ if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
+    for (let i = 1; i < nSearch; i++) { if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.searchAlt && Q.searchAlt[i] && Q.searchAltIf && seenIn(Q.searchAltIf) && (!Q.searchAltNeeds || new RegExp(Q.searchAltNeeds, 'i').test(parts.join(' '))) ? Q.searchAlt[i] : Q.search[i], 'search.' + pid + '#' + i);   /* V1.41: when the place is already found, the search just follows the clues there */ if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (nSearch < 2) themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.41: shy at an earlier meeting, so the brave hello can come when the helper arrives
@@ -5453,6 +5456,7 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
+    if (probK === 'crown' && /crown of flowers/.test(parts.join(' '))) parts.forEach((p, i) => { parts[i] = p.replace('"With a feather on top, and the right way round!"', '"A cosy nest tonight, upside down!"'); });   // V1.68: the twist matches the ending
     parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the top of /g, 'the foot of '); });   // V1.66: never 'the bottom of the top of'
     if (!group && noF && !papa) { const he = tok.he, He = cap(he), him = tok.him, his = tok.his, self = he === 'she' ? 'herself' : 'himself'; let saidAlone = false;   // V1.67: a solo pass, for one child on her own
         parts.forEach((p, i) => { parts[i] = p
@@ -5463,7 +5467,9 @@ function buildStory(o) {
             .replace(/\bSo off they went to find it\./g, 'So off ' + he + ' went to find it.').replace(/\bEvery time they got close\b/g, 'Every time ' + he + ' got close').replace(/\bstep by step, they followed the colours/g, 'step by step, ' + he + ' followed the colours')
             .replace(/\ball around them, like walking/g, 'all around ' + him + ', like walking').replace(/Red on their noses, yellow on their toes, and blue and green in their hair\. It tickled, and they giggled\./g, 'Red on ' + his + ' nose, yellow on ' + his + ' toes, and blue and green in ' + his + ' hair. It tickled, and ' + he + ' giggled.')
             .replace(/\bEveryone held their breath\b/g, He + ' held ' + his + ' breath').replace(/"Are we nearly there\?"/g, '"Am I nearly there?"').replace(/\bthey sang softly\b/g, he + ' sang softly')
-            .replace(/the brightest rainbow we've ever seen/g, "the brightest rainbow I've ever seen").replace(/the best adventure we've ever seen/g, "the best adventure I've ever seen").replace(/as if (she|he) had been waiting for them\./g, (m, w) => 'as if ' + w + ' had been waiting for ' + him + '.'); }); }
+            .replace(/the brightest rainbow we've ever seen/g, "the brightest rainbow I've ever seen").replace(/the best adventure we've ever seen/g, "the best adventure I've ever seen").replace(/as if (she|he) had been waiting for them\./g, (m, w) => 'as if ' + w + ' had been waiting for ' + him + '.')
+            .replace(/\bSo on they went, very softly/g, 'So on ' + he + ' went, very softly').replace(/\bThey looked in the (cosiest|roundest) (corner|place) they could find/g, (m, a, b) => He + ' looked in the ' + a + ' ' + b + ' ' + he + ' could find')
+            .replace(/"Just right for us," said/g, '"Just right for me," said').replace(/everyone they met under the sea had a shiny magic bubble, so that they could breathe as easily as fish\./g, 'everyone under the sea had a shiny magic bubble to share, so that ' + he + ' could breathe as easily as a fish.'); }); }   // V1.68: the rest of the solo checklist
     if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived').replace(/\bAs they (set off for home|went),/g, (m, w) => 'As ' + tok.he + ' ' + w + ',').replace(/\beveryone turned back into themselves again/g, tok.he + ' turned back into ' + (tok.he === 'she' ? 'herself' : 'himself') + ' again'); });   // V1.65, V1.66: one child on their own
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
