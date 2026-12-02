@@ -6854,7 +6854,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.88';
+const APP_VERSION = '1.89';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7699,6 +7699,9 @@ function buildStory(o) {
               parts[hi] = parts[hi].replace(/^Then a friendly voice called out\./, pre + ' a friendly voice called out.').replace(/^Just then, (.{1,60}?) appeared, with a big, kind smile\./, (m, w) => pre + ' there was ' + w.replace(/,+\s*$/, '') + '.'); } }
       { const base = String(P.high || '').replace(/^the (very )?(top|tops) of (the )?/, ''); if (base) parts.forEach((t, i) => { parts[i] = t.replace(/\bthe foot of the (very )?top(?=[.,!?;:"\u201d]|$)/g, 'the foot of the ' + base.replace(/^the /, '')).replace(/\bthe foot of the (very )?top of (the )?/g, 'the foot of the ').replace(/\bthe foot of the treetops\b/g, 'the foot of the trees').replace(/\bthe foot of the top shelf\b/g, 'the foot of the shelves'); }); }   // V1.85: a top has no foot
       if (probK === 'oops') { const hi = parts.findIndex(t => /perched on .*, in plain sight/.test(t)); if (hi > 0 && parts.slice(0, hi).some(t => /hat wasn't (there|up there)|highest places/.test(t))) parts[hi] = parts[hi].replace(/perched on [^,]*, in plain sight, where everyone had walked straight past underneath it/, 'tucked under a big leaf right beside the path, in plain sight, where everyone had walked straight past it'); }   // V1.86: never found where it was searched
+      parts.forEach((t, i) => { const before = parts.slice(0, i).join(' '); parts[i] = t.replace(/\b(some )?more of the ((?:great big|tiny|big webbed|little) footprints)/g, (m, s, w) => /footprint/.test(before) ? m : w).replace(/\bsome more (tiny footprints)/g, (m, w) => /footprint/.test(before) ? m : 'some ' + w); });   // V1.89: no sequel without a first find
+      parts.forEach((t, i) => { const seen = {}; parts[i] = t.replace(/\b([Aa]) little (mouse|rabbit|fish|bird|creature|moon-mouse|space-mouse|jelly-bug)\b/g, (m, a, w) => { if (seen[w]) return (a === 'A' ? 'The' : 'the') + ' little ' + w; seen[w] = 1; return m; }).replace(/\b(sitting|waiting|standing) on the river\b/g, '$1 by the river'); });   // V1.89: the second mouse is the mouse; sit by the river
+      parts.forEach((t, i) => { parts[i] = t.replace(/([A-Z][\w-]* whispered, )"\s*((?:And )?[Tt]he little present was tucked[^.]*\.)\s*/g, (m, w, s) => s.replace(/^And t/, 'T') + ' And ' + w.charAt(0).toLowerCase() === '' ? m : s.replace(/^And t/, 'T') + ' ' + w + '"'); });   // V1.89: narration out of the goodnight
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile
       parts.forEach((t, i) => { parts[i] = t.replace(/\bwere a bit of an? (worrier|chatterbox|slowcoach|daydreamer|show-off)\b/g, (m, w) => 'were ' + (/x$|ch$/.test(w) ? w + 'es' : w + 's')); });   // V1.84: two worriers, not one
