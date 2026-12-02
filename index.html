@@ -3787,6 +3787,15 @@ KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddl
     if (SG.patient) SG.patient.end = `And when the time came, {Name} drifted off to sleep slowly and patiently, the very best way.`;
 })();
 
+// V1.28: fewer side moments, so the adventure stays in charge
+(function () {
+    const K = KIT_LITTLE;
+    // the friend's filler lines (a ride to see further, wagging along, a clever owl's suggestion) go: when someone else has found the way, the friend just comes too
+    if (K.friendHelp) ['big', 'owl', 'puppy'].forEach(k => delete K.friendHelp[k]);
+    // the bird that pecks the balloon rope, and is never seen again
+    Object.values(K.transport).forEach(T => { if (Array.isArray(T.onway)) T.onway = T.onway.filter(t => !/pecking at a rope/.test(t)); });
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3970,7 +3979,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.27';
+const APP_VERSION = '1.28';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4566,7 +4575,7 @@ function buildStory(o) {
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
         put((papa ? kit.papaCame + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff they\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
-        if (T.onway && n >= 2) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
+        if (T.onway && T.onway.length && n === 3) { sec = 'onway'; add(T.onway, 'onway.' + transK); sec = 'journey'; }   // V0.73: something happens on the way
         if (n === 3 || tok.magic) put(soloTr(T.journey), 'tjour.' + transK);   // V0.71: the ride itself, in a long story
         else { const land = String(soloTr(T.journey) || '').split('{magic}')[1]; if (land && land.trim()) glue(land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
         if ((gateOn || tok.talkOnly) && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
@@ -4575,7 +4584,7 @@ function buildStory(o) {
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // V1.10: a short story keeps moving
     }
     else { add(P.arrive, 'arrive.' + placeK); if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
-    if (n >= 2) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
+    if (n === 3) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
     if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
     // --- The adventure ---
