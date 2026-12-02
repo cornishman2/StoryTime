@@ -4127,6 +4127,67 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
     ['castle', 'palace', 'toyshop'].forEach(k => { K.placeSwap[k] = (K.placeSwap[k] || []).concat([[/a big, prickly bush/g, 'a great big pile of cushions, all tumbled down']]); });
 })();
 
+// V1.40: Alien, Crown, Star Rescue, Three Wishes, Treasure, Magic Door, Elves and Rainbow, rewritten with Muse's piece review
+(function () { const K = KIT_LITTLE, PR = K.problems; const IN = ['castle', 'palace', 'toyshop'];
+    PR.alien.start[1] = "By {spot1}, {Name} found a little round spaceship, no bigger than a wheelbarrow, with one of its wings bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae, looking very sad. \"My spaceship won't go,\" sniffed Pling. \"And my mummy will be waiting for me.\"";
+    PR.alien.search[1] = "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing: the spaceship needed a little bit of starlight to make it go.";
+    PR.alien.helper[0] = "{helper} came to see what all the fuss was about. \"A spaceship!\" {hshe} said. \"Well, I can't mend spaceships, but I do know how to catch starlight. Hold up this jar to the first star of the evening, and wait.\" And {hshe} gave {Name} a little jar.";
+    PR.alien.strong = "{Name} pushed the bent wing with {his} super strength, gently, gently, and it moved, just a tiny bit. \"It's loosening!\" said Pling, and all three of its eyes shone. \"But it isn't straight yet.\"";
+    PR.alien.steps[0] = "the first star of the evening, twinkling just above {spot3}";
+    PR.alien.steps[1] = "a tiny sparkle of starlight, shining in the sky";
+    PR.crown.search[1] = "Then {friend} noticed something: a trail of tiny golden sparkles, leading away towards {high}. \"Crowns leave sparkles,\" whispered {friend}. \"Let's follow them.\"";
+    PR.crown.solve[0] = "And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it.";
+    PR.crown.strong = "\"I'll look underneath,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and there, underneath, were tiny bird footprints, all leading away towards {high}!";
+    PR.crown.steps[0] = "a tiny golden feather, floating down from {high}";
+    PR.crown.steps[1] = "some tiny bird footprints, leading away towards {high}";
+    PR.crown.plot2.search[0] = "{Name} looked by {spot2} and round {spot3}. No crown anywhere. But there was something else: a little trail of floury footprints. \"Those are the King's footprints,\" said {Name}. \"He was stirring the mixture, so his slippers will be floury too. Let's see where he's been today.\"";
+    PR.star.strong = "The way up was steep, so {Name} carried all the bags and bundles with {his} super strength, as easily as feathers, so that nobody else had to carry a thing.";
+    PR.star.steps[0] = "a little silvery trail of stardust, leading up and up";
+    PR.star.steps[1] = "a tiny, twinkling light, far above, showing where the little star's home was";
+    PR.wishes.solve[0] = "The little star hopped onto the moonbeam and floated up into the sky. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that everyone in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling.";
+    PR.wishes.steps[0] = "a trail of silvery stardust, sprinkled down from the sky";
+    PR.wishes.steps[1] = "a long, silvery moonbeam, shining far away";
+    PR.treasure.search[1] = "Step by step, clue by clue, they followed the dotted line, past {spot3}, round and round, until... there it was: a cosy, round place, just the place the clue had meant! And right beside it was a big red X.";
+    PR.treasure.setback[0] = "The second clue was tricky. They looked in the cosiest corner they could find, but it wasn't round. They looked in the roundest place they could find, but it wasn't cosy. \"Hmm,\" said {Name}. \"Cosy and round. Where can it be?\"";
+    PR.treasure.strong = "{Name} moved {heavy} out of the way, as easily as a feather, so that everyone could follow the dotted line again.";
+    PR.treasure.fly = "\"Hold on!\" said {Name}, and up {he} flew. From high above, {he} could see the dotted line, going on and on. \"It goes that way!\" {he} called, and floated gently back down to tell everyone.";
+    PR.treasure.steps[1] = "a tiny dotted line, just like the one on the map";
+    PR.door.search[1] = "Next, the path led indoors, into a tall, twisty tower, where a staircase went round and round. On every step there was something new: a painting that winked, a clock that yawned, and a window that showed a different sky each time {he} looked.";
+    PR.door.setback[1] = "Just then, the tiny lanterns flickered, and one by one, they went out. It was very dark. \"Hello?\" called {Name}, in a small voice. {friend} pressed close, warm and soft. So {Name} stood very still, and waited bravely for {his} eyes to get used to the dark. And very slowly, {he} could just see the path again, pale and grey.";
+    PR.elves.start[0] = "{Name} sat down for a rest and looked at {his} boots. Oh dear! There was a hole in the toe, and the laces were all tangled. \"These are my favourite boots,\" said {Name}. \"I don't know how to mend them.\" So {he} left them neatly by {spot2}, and curled up nearby to wait.";
+    PR.elves.search[1] = "So {Name} curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. \"Stitch and sew, stitch and sew, mend it up and off we go!\" they sang, very quietly.";
+    PR.elves.strong = "With {his} super strength, {Name} lifted {heavy}, as easily as a feather, and set it down to make a little table, just the right size for making tiny thank-you presents on.";
+    PR.elves.steps[0] = "tiny footprints, no bigger than a thimble, leading away from {spot2}";
+    PR.elves.steps[1] = "a tiny, tiny hat, dropped by an elf";
+    PR.rainbow.strong = "The way to the rainbow went up a steep hill, and the littlest legs grew tired. So {Name} carried the littlest one up, as easily as a feather.";
+    PR.rainbow.steps[0] = "the very end of the rainbow, twinkling far away";
+    PR.rainbow.steps[1] = "a trail of tiny, coloured sparkles, sprinkled on the ground";
+    PR.alien.setback.push("Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry, and my dinner is all the way at home.\" So {Name} shared a little snack, and Pling nibbled it, and felt a tiny bit braver.");
+    PR.alien.fly = "{Name} flew all the way round the little spaceship, looking at it from every side. \"The wing is the only bend,\" {he} called down. \"And I can see just where the button goes!\"";
+    PR.crown.setback.push("Just then, the party bells began to ring, far away. \"Oh no,\" said {Name}. \"The royal party is starting, and the King still has no crown!\"");
+    PR.crown.plot2.strong = "\"I'll look up high,\" said {Name}, and with {his} super strength, {he} lifted the King up, gently, gently, so he could peep on top of the tallest cupboard. \"Not here,\" said the King. \"But thank you for the lift!\"";
+    PR.star.setback.push("Then the little star rolled, very slowly, away down the slope, twinkle, twinkle, twinkle. \"Wait for us, little light!\" called {Name}, and hurried after it, and picked it up again, very gently.");
+    PR.star.helperFound = "{helper} came to see the little star. \"You found the way yourselves!\" {hshe} said, smiling. \"Then I will walk beside you, all the way to {high}, and keep you safe on the steep parts.\"";
+    PR.wishes.setback.push("Then a big, soft cloud drifted over the sky, and the little star couldn't see its home at all. \"Where is it?\" it whispered. \"Don't worry,\" said {Name}. \"Clouds always drift away again.\"");
+    PR.wishes.helper.push("{helper} had been watching all along. \"Stars are heavier than they look,\" {hshe} said, \"and lighter than they feel. What a star needs is a moonbeam \u2014 and one comes down here every night, just before bedtime. Watch.\" And sure enough, a long silver moonbeam came slanting down, right in front of them, shining like a slide.");
+    PR.treasure.helper.push("{helper} came along. \"Treasure is always tucked away somewhere cosy,\" {hshe} said with a wink. \"Let's look together, in all the hiding places.\"");
+    PR.treasure.solve.push("They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box that played a sleepy tune. \"The best treasure ever,\" said {Name}. And everyone had a chocolate coin, and listened to the music box, all together."); if (PR.treasure.solveTags) PR.treasure.solveTags.push([]);
+    PR.door.helper.push("{helper} came along the winding path, carrying a lantern. \"You found the little door!\" {hshe} said. \"Not many people do. Come along \u2014 it isn't far now, and something very special is waiting.\"");
+    PR.door.fly = "{Name} flew up above the winding path, and looked ahead. \"I can see the lanterns, twinkling all the way!\" {he} called, and floated gently back down.";
+    PR.elves.setback.push("Then {Name} heard a tiny sound, and sat up very fast. But it was only {his} own tummy, rumbling. \"Oh,\" whispered {Name}, and lay back down again, and waited.");
+    PR.elves.fly = "{Name} flew up a little way, very quietly, and hovered there, watching and watching, as still as could be. But nobody came, not while {he} was up in the air. So down {he} floated again, to wait on the ground.";
+    PR.rainbow.helper.push("{helper} was walking the rainbow path too. \"You've followed the colours all this way!\" {hshe} said. \"I'll walk with you for the last bit. It is the trickiest bit of all.\"");
+    PR.rainbow.fly = "{Name} flew up high, to see where the rainbow ended. But from up in the air, the rainbow had no end at all \u2014 it went round in a great big circle! \"We'll have to walk, then,\" said {Name}, and floated gently back down.";
+    // keep out of: digging indoors, the royal kitchen away from land; the indoor treasure pieces stay outdoors too, so outdoor hunts still dig
+    K.keepOut.push({ re: /\bdig|\bdug\b|spade/i, places: IN }, { re: /royal kitchen/, places: ['toyshop', 'sea', 'moon', 'space', 'planet'] },
+        { re: /Treasure is always tucked away somewhere cosy|They looked behind everything, and underneath everything, and in every cosy corner/, places: Object.keys(K.places).filter(p => !IN.includes(p)) });
+    K.indoorPlaces = IN; K.skyProblems = ['star', 'wishes'];   // the app won't choose an indoor place for a fallen star, or a fallen star for an indoor place
+})();
+// V1.40: the crown baked in a cake needs a royal kitchen, which a toyshop doesn't have
+KIT_LITTLE.problems.crown.plot2.places = KIT_LITTLE.problems.crown.plot2.places.filter(p => p !== 'toyshop');
+// V1.40: each adventure's main clue is one of its listed clues
+Object.values(KIT_LITTLE.problems).forEach(p => [p, p.plot2].forEach(q => { if (q && Array.isArray(q.steps) && q.steps.length && !q.steps.includes(q.step)) q.step = q.steps[0]; }));
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4310,7 +4371,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.39';
+const APP_VERSION = '1.40';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4633,7 +4694,7 @@ function buildStory(o) {
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
-    const placeK = o.place || rnd(Object.keys(kit.places)), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans'))), len = o.length || 'medium';
+    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -5012,15 +5073,16 @@ function buildStory(o) {
     if (quirkPlan && !SEARCHY.includes(probK) && nSearch < 2) putOne(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A'), t => forWho(t, quirkPlan.who));
     if (strengthPlan && strengthPlan.key !== 'thankful' && nSearch < 2) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(t, strengthPlan.mWho));   // V1.06: the strength matters   // …and then it saves the day
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK === 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.12: shy, just before owning up
-    add(Q.helper, 'helper.' + pid);
+    if (Q.helperFound && [Q.step].concat(Q.steps || []).some(x => x && parts.join(' ').toLowerCase().includes(fill(String(x)).toLowerCase()))) put(Q.helperFound, 'helper.' + pid + '#found');   // V1.40: the way is already found, so the helper walks beside them
+    else add(Q.helper, 'helper.' + pid);
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V0.94: shy, just as someone new says hello
     if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) putOne(kit.worries.shy.brave, 'wbrave.shy', t => forWho(t, worryPlan.wWho));   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
-    const tags = Q.solveTags || [], okSolve = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK));
+    const tags = Q.solveTags || [], okSolve0 = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK)), okSolve = okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])).length ? okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])) : okSolve0;   // V1.40: the keep-out list for endings too
     const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
     { let ii = -1; for (let k = parts.length - 1; k >= 0; k--) if (/"I've got an idea\."/.test(parts[k])) { ii = k; break; }   // V1.16: hints and moments come before "I've got an idea", not between it and the trick
       if (probK === 'trick' && ii >= 0 && ii < parts.length - 1) parts.push(parts.splice(ii, 1)[0]); }
-    if (Q.solveStep && Q.step && Q.solve[0] !== Q.magicSolve && parts.join(' ').includes(String(Q.step).replace(/^(a|an|the) /, ''))) put(Q.solveStep, 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
+    if (Q.solveStep && Q.step && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(String(Q.step).replace(/^(a|an|the) /, '').toLowerCase())) put(Q.solveStep, 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
     else put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
     if (Q.refrain) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
     if (strengthPlan && strengthPlan.key === 'thankful') putOne(strengthPlan.S.moment, 'smoment.thankful', t => forWho(t, strengthPlan.mWho));   // V1.12: thanks, once there's been help
@@ -6142,7 +6204,7 @@ function storyRecord(s) {
       if (c1 >= 0 && c2 > c1 && paras[c2].length < 260) { paras.splice(c2, 1); fault(0, 'mended: only one carrier on the way', c2); } }
     if (P.problem === 'tries') { const sv = paras.findIndex(t => /for the third try/i.test(t)); paras.forEach((t, k) => { if (sv > k && /this time, they did it!/.test(t)) { paras[k] = t.replace(/So they tried just once more, and this time, they did it!.*$/, '').trim(); fault(0, 'mended: nothing is solved before the third try', k); } });
       for (let k = paras.length - 1; k >= 0; k--) if (!paras[k]) paras.splice(k, 1); }
-    if (s.stepText && s.stepText.length > 8) { const st = s.stepText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); let first = -1;
+    if (s.stepText && s.stepText.length > 8) { const st = s.stepText.replace(/^(A|An|The) /, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); let first = -1;
       paras.forEach((t, i) => { if (!new RegExp(st, 'i').test(t)) return; if (first < 0) { first = i; return; }
         const t2 = t.replace(new RegExp('(found|spotted) ' + st, 'i'), 'checked that the way was clear'); if (t2 !== t) { paras[i] = t2; fault(0, 'mended: the clue is only found once', i); } }); }
     REC.twice.forEach(re => { const hits = paras.filter(t => re.test(t)); if (hits.length > 1) fault(2, 'the same thing happens twice', paras.indexOf(hits[1])); });
