@@ -4413,6 +4413,16 @@ KIT_LITTLE.problems.poorly.solveStep = 'So {Name} tucked the warmest, softest bl
 KIT_LITTLE.problems.easter.fly = "{Name} flew up high and looked down over {place}, and counted the painted eggs that had been found so far, all bright and shiny in the basket below: one, two, three, four, five, six, seven. \"Seven painted eggs!\" {he} called. \"So only the golden one is left.\" And {he} floated gently back down.";
 // the egg has just rolled out, so a count of seven earlier still makes sense
 KIT_LITTLE.problems.easter.setback[2] = KIT_LITTLE.problems.easter.setback[2].replace('there it was, rolled under the basket all along.', 'there it was, just rolled out and under the basket.');
+// V1.50: fixes from Muse's review of TEST 18 (shared pieces)
+(function () {
+    const K = KIT_LITTLE;
+    // a giant can't peep in at windows where there are no buildings
+    K.charTypes.giant.skill = K.charTypes.giant.skill.map(t => t.replace('{X} peeped in through the very highest windows, where nobody else could reach, and spotted {step}.', '{X} stretched up tall and peered over the very tops of everything, where nobody else could see, and spotted {step}.'));
+    // the fox takes something with a name
+    K.naughty.fox.meet[0] = "Just then, {pal} cried, \"Oh! Where's my shiny button? I had it a moment ago!\" It had vanished! Then they heard a giggle from nearby. It was {naughtyFull}, holding the shiny button up. \"Catch me if you can!\" {nhe} laughed.";
+    // Christmas Eve: the quiet is a held breath, not a still world, whatever the weather
+    K.problems.christmas.search[1] = "{Name} tiptoed to {spot3}, and listened very hard. Just for a moment, all {Name} could hear was {his} own breathing. No jingle at all. \"Not here,\" whispered {Name}, and crept back again.";
+})();
 
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
@@ -4597,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.49';
+const APP_VERSION = '1.50';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5202,7 +5212,7 @@ function buildStory(o) {
         // In a longer story the place is described next, so no view.
         put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
         put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
-        if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && noF && !papa)) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny (V0.93: if there's anyone else)
+        if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && (noF || /stayed just the same/.test(parts.join(' '))) && !papa))   /* V1.50: nobody left to shrink when the friend stayed the same */ put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny (V0.93: if there's anyone else)
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
