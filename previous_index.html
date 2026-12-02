@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.59';
+const APP_VERSION = '1.60';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7765,7 +7765,7 @@ const TOURS_LIST = [
     { target: () => tabBtn(2), say: 'The Story tab shows the story you are reading, like a book lying open on the bed. Whatever story you make will be open here, in this tab.' },
     { target: () => tabBtn(3), say: 'The More tab has everything else. For example: who is listening, the children, your own characters, backups, and these tours.' },
     { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap the More tab. At the top, you choose who is listening tonight. The stories are about them.' },
-    { say: 'That is the end of this tour. There are more tours in the More tab, which explain things in more detail. For example, under Help you will find how to make a story, how to read and record with your own voice, how to improve a story, and how to keep your stories safe.' }] },
+    { say: 'That is the end of this tour. You will find other tours in the More tab, under Help. They explain how to make a story, how to read and record with your own voice, how to improve a story, and how to keep your stories safe.' }] },
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
@@ -7828,7 +7828,8 @@ function tourShow() {
             if (!tour) return;
             let box = document.getElementById('tour'); if (!box) { box = document.createElement('div'); box.id = 'tour'; box.className = 'tin'; document.body.appendChild(box); setTimeout(() => box.classList.remove('tin'), 900); }   // V1.59: the tour fades in gently
             const r = el ? el.getBoundingClientRect() : null, last = tour.i === tour.t.steps.length - 1;
-            const spot = r ? `<div class="tspot" style="left:${r.left - 6}px;top:${r.top - 6}px;width:${r.width + 12}px;height:${r.height + 12}px"></div>` : '<div class="tdim"></div>';
+            const sT = r ? Math.max(8, r.top - 6) : 0, sB = r ? Math.min(innerHeight - 12, r.bottom + 6) : 0, sL = r ? Math.max(8, r.left - 6) : 0, sR = r ? Math.min(innerWidth - 8, r.right + 6) : 0;   // V1.60: the ring stays inside the screen
+            const spot = r ? `<div class="tspot" style="left:${sL}px;top:${sT}px;width:${sR - sL}px;height:${sB - sT}px"></div>` : '<div class="tdim"></div>';
             const low = r && r.top + r.height / 2 > innerHeight * 0.55;
             box.innerHTML = spot + `<div class="tcard ${r ? (low ? 'top' : 'bottom') : 'mid'}"><div class="thead"><b>${tour.t.emoji} ${esc(tour.t.title)}</b><span>${tour.i + 1} of ${tour.t.steps.length}</span>
                 <button onclick="tour.mute=!tour.mute;LS.set('tourMute',tour.mute);tour.mute?speechSynthesis.cancel():tourSpeak(tour.t.steps[tour.i].say);tourShow()" aria-label="Sound">${tour.mute ? '🔇' : '🔊'}</button></div>
