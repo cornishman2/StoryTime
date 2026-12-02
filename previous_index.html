@@ -4609,7 +4609,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.65';
+const APP_VERSION = '1.66';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5445,7 +5445,8 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       ((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => parts.forEach((t, i) => { parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
-    if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived'); });   // V1.65: one child on their own
+    parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the top of /g, 'the foot of '); });   // V1.66: never 'the bottom of the top of'
+    if (!group && noF && !papa) parts.forEach((p, i) => { parts[i] = p.replace(/\b(She|He) buckled their seatbelts/g, (m, w) => w + ' buckled ' + (w === 'She' ? 'her' : 'his') + ' seatbelt').replace(/\bAnd as they arrived\b/g, 'And as ' + tok.he + ' arrived').replace(/\bAs they (set off for home|went),/g, (m, w) => 'As ' + tok.he + ' ' + w + ',').replace(/\beveryone turned back into themselves again/g, tok.he + ' turned back into ' + (tok.he === 'she' ? 'herself' : 'himself') + ' again'); });   // V1.65, V1.66: one child on their own
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
@@ -6474,7 +6475,7 @@ function storyRecord(s) {
     for (let i = paras.length - 1; i >= 0; i--) { const before = paras.slice(0, i).join(' '), t = paras[i];
         if ((/held the wobbly stone steady/.test(t) && !/\bstone\b/.test(before)) || (/held everybody steady/.test(t) && !/standing on|climb(ed)? onto|stood on|on (his|her) back|tower/i.test(before))) { if (t.length < 220) { paras.splice(i, 1); fault(0, 'mended: a piece with nothing set up for it was taken out', i); } else fault(2, 'a piece with nothing set up for it', i); } }
     // one discovery each: once something red has been spotted, the button is fetched, not spotted again
-    { let seen = false; paras.forEach((t, i) => { if (seen && /spotted the big red button/.test(t)) { paras[i] = t.replace(/spotted the big red button/, 'fetched the big red button'); fault(0, 'mended: the button is only found once', i); } if (/something red|big red button/.test(t)) seen = true; }); }
+    { let seen = false; paras.forEach((t, i) => { if (seen && /spotted the big red button/.test(t)) { paras[i] = t.replace(/spotted the big red button/, 'picked up the big red button'); fault(0, 'mended: the button is only found once', i); } if (/something red|big red button/.test(t)) seen = true; }); }
     // a friend who has "gone quiet again" after the magic doesn't speak again
     { const q = paras.findIndex(t => /went quiet again, until the next time/.test(t)); if (q >= 0) { const nm = (paras[q].match(/([A-Z][a-z]+) said one last goodnight in words/) || [])[1];
         if (nm) paras.slice(q + 1).forEach((t, k) => { if (new RegExp('said ' + nm + '\\b').test(t)) { paras[q + 1 + k] = t.replace(new RegExp('said ' + nm + '\\b', 'g'), 'said ' + nm + "'s shining eyes"); fault(0, 'mended: after the magic, the friend says it with shining eyes', q + 1 + k); }
@@ -7710,7 +7711,10 @@ function unFat(t) {
         .replace(/\b(He|She) was still a bit fat, but a little bit slimmer than before, and /g, 'And ')
         .replace(/\b(He|She) was still a bit fat, but that made /g, 'And that made ')
         .replace(/\b(He|She) was still a bit fat, (but|and) /g, 'And ')
-        .replace(/, a bit fat\b/g, '');
+        .replace(/, a bit fat\b/g, '')
+        .replace(/, just a little bit, if (he|she) flapped very hard/g, '').replace(/, if it was a big one/g, '').replace(/, as long as it was a strong one/g, '')
+        .replace(/like a big, happy cork/g, 'like a happy cork').replace(/the biggest, friendliest dinosaur/g, 'the friendliest dinosaur').replace(/like a big, fluffy cloud/g, 'like a fluffy cloud')
+        .replace(/\bAnd that made (his|her) bounce the biggest of all, and /g, 'And ');   // V1.66: no size jokes left behind
 }
 function noCarnMarth(t) { return String(t).replace(/Carn Marth in Cornwall, behind a mossy old rock, where a long tunnel goes deep into the hill/g, 'the bottom of the garden, behind a mossy old rock, where a long tunnel goes deep, deep underground').replace(/from Carn Marth in Cornwall/g, 'from the bottom of the garden').replace(/Carn Marth in Cornwall/g, 'the bottom of the garden').replace(/Carn Marth/g, 'the bottom of the garden'); }
 function grownEmoji() { const n = String((S.papa && S.papa.name) || S.reader || '').toLowerCase(), she = S.papa && S.papa.pron === 'she'; return she ? (/nan|gran|oma|nonna|nain|mamgu|grandma/.test(n) ? '👵' : '👩') : '🧔'; }   // V1.51: the grown-up's picture follows she/he
