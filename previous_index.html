@@ -3796,6 +3796,37 @@ KIT_LITTLE.placeSwap.toyshop.push([/\bbush\b/g, 'toy box'], [/\bpond\b/g, 'paddl
     Object.values(K.transport).forEach(T => { if (Array.isArray(T.onway)) T.onway = T.onway.filter(t => !/pecking at a rope/.test(t)); });
 })();
 
+// V1.29: lessons from Muse's review of TEST 8
+(function () {
+    const K = KIT_LITTLE, PR = K.problems, PS = K.placeSwap, N = K.naughty, SG = K.strengths;
+    const all = (a, b) => { const walk = o => { if (!o || typeof o !== 'object') return; Object.keys(o).forEach(k => { if (typeof o[k] === 'string') o[k] = o[k].replace(a, b); else walk(o[k]); }); }; walk(K); };
+    // under the sea, every verb works underwater
+    PS.sea = PS.sea.concat([
+        [/waddle, waddle, waddle/g, 'paddle, paddle, paddle'], [/\bwaddled\b/g, 'paddled'], [/\bwaddle through\b/g, 'paddle through'],
+        [/There, on the pond, were Mummy Duck/g, 'There, in a quiet, sheltered lagoon, were Mummy Duck'], [/\bon the pond\b/g, 'in the quiet lagoon'], [/The ducks live on the pond/g, 'The ducks live in the quiet lagoon'],
+        [/bounce, bounce, bounce, right into/g, 'drifting slowly, slowly down, right into'],
+        [/floated gently up into the air/g, 'floated gently up through the water'], [/everyone walked right past underneath/g, 'everyone swam right past underneath'],
+        [/rose up, up, up, and popped out of a magic pool under the sea, and they climbed out/g, 'settled gently down on the soft sand under the sea, and they swam out']]);
+    // the Moon has no evening sky for fireworks, and no window
+    ['moon', 'space', 'planet'].forEach(k => { PS[k] = (PS[k] || []).concat([
+        [/As the sky grew dusky, it lit up with fireworks: gentle ones that went pop and fizz, and sparkled red, gold and green\./g, 'Then shooting stars came whizzing silently across the sky, red, gold and green, like the quietest fireworks ever.'],
+        [/over to the window, as easily as a feather, so that/g, 'up to the top of a little hill, as easily as a feather, so that']]); });
+    // a flight to somewhere nearby isn't "higher than anyone had ever gone"
+    all(/ ?Then they went higher than anyone had ever gone before, so high that the birds below looked like tiny dots\./g, ' Then they went higher and higher, so high that the birds below looked like tiny dots.');
+    PS.sea = PS.sea.map(([a, b]) => /went higher than anyone/.test(a.source) ? [/Then (they|he|she) went higher and higher, so high that the birds below looked like tiny dots\./g, b] : [a, b]);
+    // read-aloud
+    all(`The submarine stopped, and the lights went blink.`, `The submarine stopped, and the lights flickered.`);
+    // a naughty one's ending matches what they learned; Rusty gives back what he took
+    if (N.goblin) N.goblin.join = `{naughty} the goblin was there too, being kind and fair to everyone, all evening.`;
+    all(`So {naughty} gave everything back, said sorry,`, `So {naughty} gave back what {nhe} had taken, said sorry,`);
+    // a patient child doesn't fall asleep in the middle of the adventure
+    if (SG.patient) SG.patient.end = `{Name} had learned that slow and steady is often the very best way.`;
+    // Papa's carry isn't "the rest of the way" when nobody is going anywhere
+    all(`When {Name} began to feel tired, {papa} scooped {him} up and carried {him} on {papaHis} shoulders for the rest of the way,`, `When {Name} began to feel tired, {papa} scooped {him} up and carried {him} on {papaHis} shoulders,`);
+})();
+// V1.29: the crown-in-the-cake ending already has the royal party, so the story doesn't add a second one
+KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -3979,7 +4010,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.28';
+const APP_VERSION = '1.29';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5713,7 +5744,7 @@ function learnTotals() {
     addIn(learn.me); Object.values(learn.others || {}).forEach(o => addIn(o.c)); return tot;
 }
 // V0.90: adventures with two storylines take turns, so the same one doesn't come twice in a row
-const STAYX = /\b(nobody could get lost|in the dark, because|on (her|his|\{fhis\}) back|rush on ahead|slowcoach|crosses my bridge|this is my bridge|Halt! Who goes there|nose to the ground|in the way|across the way|see the way|the way ahead|showed everyone the way|show(ed|ing|s)? (everyone |them |\{Name\} )?the way|lighting up the way|lead the way|pointed the way|which way to go|get past|slip past|follow me)\b/i;
+const STAYX = /\b(hard to keep up|kept going, slowly but surely|nobody could get lost|in the dark, because|on (her|his|\{fhis\}) back|rush on ahead|slowcoach|crosses my bridge|this is my bridge|Halt! Who goes there|nose to the ground|in the way|across the way|see the way|the way ahead|showed everyone the way|show(ed|ing|s)? (everyone |them |\{Name\} )?the way|lighting up the way|lead the way|pointed the way|which way to go|get past|slip past|follow me)\b/i;
 // V1.14: the app checks each finished story for the slips the reviews found, and quietly keeps the best of a few tries
 const STORY_CHECKS = [
     [10, /\{[a-zA-Z]+\}|§F|\bundefined\b|\bNaN\b/],
@@ -5746,7 +5777,7 @@ const REC = {
     light: /\b(so that everyone could see|like a little rainbow torch|lit up all around|as bright as a lantern)\b/i,
     dark: /\b(dark|night|lanterns? (went|flickered) out|lights? went out|moon|stars?|dusk|shadow)/i,
     homeGo: /\b((?<!Before they )set off (for )?home|flew (them )?home|went home|sailed home|chugged home|back home|landed softly in the garden|came gently down in the garden|all the way home)\b/i,
-    carryHome: /\b(for the rest of the way|carried (him|her|them) home)\b/i,
+    carryHome: /\b(for the rest of the way|carried (him|her|them) home|scooped (him|her|them) up and carried (him|her|them) on (his|her) shoulders)\b/i,
     denDown: /\b(came tumbling down|fell (down )?flat|collapsed|fell down with a)\b/i,
     denIn: /\b(squeeze in|wriggle in underneath|lifted one side of the den)\b/i,
     lostAgain: /\bnext little lantern\b/i, lightBack: /\b(light glowed|lanterns? (came|flickered) back|lit up again)\b/i, lightsOut: /\blanterns? (went|flickered) out\b/i,
@@ -5786,6 +5817,14 @@ function storyRecord(s) {
     { const g = paras.findIndex(t => /glow, coming from/.test(t)), m = paras.findIndex(t => /One more note is out there/.test(t));   // hear the last note before finding where it's hiding
       if (g >= 0 && m > g) { const x = paras.splice(m, 1)[0]; paras.splice(g, 0, x); } }
     { let bent = false; paras.forEach((t, i) => { if (/\bbent the wing (straight|back)/.test(t)) { if (bent) { paras[i] = t.replace(/gently bent the wing back until it was straight, and /, ''); fault(0, 'mended: the wing is only mended once', i); } bent = true; } }); }
+    // pieces that need something set up first: no "wobbly stone" without a stone, no "held everybody steady" without something to stand on
+    for (let i = paras.length - 1; i >= 0; i--) { const before = paras.slice(0, i).join(' '), t = paras[i];
+        if ((/held the wobbly stone steady/.test(t) && !/\bstone\b/.test(before)) || (/held everybody steady/.test(t) && !/standing on|climb(ed)? onto|stood on|on (his|her) back|tower/i.test(before))) { if (t.length < 220) { paras.splice(i, 1); fault(0, 'mended: a piece with nothing set up for it was taken out', i); } else fault(2, 'a piece with nothing set up for it', i); } }
+    // one discovery each: once something red has been spotted, the button is fetched, not spotted again
+    { let seen = false; paras.forEach((t, i) => { if (seen && /spotted the big red button/.test(t)) { paras[i] = t.replace(/spotted the big red button/, 'fetched the big red button'); fault(0, 'mended: the button is only found once', i); } if (/something red|big red button/.test(t)) seen = true; }); }
+    // a friend who has "gone quiet again" after the magic doesn't speak again
+    { const q = paras.findIndex(t => /went quiet again, until the next time/.test(t)); if (q >= 0) { const nm = (paras[q].match(/([A-Z][a-z]+) said one last goodnight in words/) || [])[1];
+        if (nm) paras.slice(q + 1).forEach((t, k) => { if (new RegExp('said ' + nm + '\\b|' + nm + ' said\\b').test(t)) fault(2, 'talks after the magic has gone', q + 1 + k); }); } }
     REC.twice.forEach(re => { const hits = paras.filter(t => re.test(t)); if (hits.length > 1) fault(2, 'the same thing happens twice', paras.indexOf(hits[1])); });
     // something spotted or found should matter later
     // something spotted from up high, or shown by a guide, should matter later
