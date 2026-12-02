@@ -244,7 +244,7 @@ img.spic.inline{margin:18px 0}
 #tour{position:fixed;inset:0;z-index:60}
 #tour .tspot{position:fixed;border-radius:16px;box-shadow:0 0 0 4px var(--gold),0 0 0 9999px rgba(6,8,30,.72);pointer-events:none;transition:all .25s}
 #tour .tdim{position:fixed;inset:0;background:rgba(6,8,30,.72)}
-#tour .tcard{position:fixed;left:12px;right:12px;max-width:540px;margin:0 auto;background:#fff7e6;color:#2a1d00;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tour .tcard{display:block;min-height:0;position:fixed;left:12px;right:12px;max-width:540px;margin:0 auto;background:#fff7e6;color:#2a1d00;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #tour .tcard.bottom{bottom:calc(env(safe-area-inset-bottom) + 16px)}#tour .tcard.top{top:calc(env(safe-area-inset-top) + 16px)}#tour .tcard.mid{top:30%}
 #tour .thead{display:flex;align-items:center;gap:8px;font-size:14px}#tour .thead b{flex:1}#tour .thead span{color:#7a6a4a}#tour .thead button{font-size:20px}
 #tour p{margin:8px 0 12px;font-size:18px;line-height:1.45}
@@ -4607,7 +4607,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.50';
+const APP_VERSION = '1.51';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5673,7 +5673,7 @@ function whoRowHtml() {
     const petsT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => castTile(k, fl[k].label, fl[k].emoji)).join('');
     const bookC = castList().map(c => castTile(c.id, c.label, c.emoji)).join('');
     const pn = S.papa && String(S.papa.name || '').trim() ? cap(String(S.papa.name).trim()) : '';
-    const grownT = pn ? `<button class="tile ${choice.papa ? 'on' : ''}" onclick="choose('papa')">${choice.papa ? '<span class="tick small">✓</span>' : ''}<span class="e">🧔</span><span>${esc(pn)}</span></button>` : '';
+    const grownT = pn ? `<button class="tile ${choice.papa ? 'on' : ''}" onclick="choose('papa')">${choice.papa ? '<span class="tick small">✓</span>' : ''}<span class="e">${grownEmoji()}</span><span>${esc(pn)}</span></button>` : '';
     const kp = keeperFor(choice.place), gateOk = !choice.place || kp;
     const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
     const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
@@ -5808,7 +5808,7 @@ function buildHtml() {
       ${strengthRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3">${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', kit.endingsList, 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
-    return `<div class="top"><h1>${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px"><button class="small" style="margin:0" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0" onclick="surprise()">🎲 Surprise</button></div>`}</div>
+    return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px;flex-shrink:0"><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="surprise()">🎲 Surprise</button></div>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
@@ -6684,7 +6684,7 @@ const needsImprove = s => !!s && s.kind !== 'classic' && !s.edited && !s.from &&
 function improveFirst(s, go) {
     if (!needsImprove(s)) return go();
     document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve it first?</h3>
-      <p>Stories made by Story Fairy can still have little mistakes. After an AI has improved them, they're much better, and ${s.voice ? 'you\'ll' : 'you won\'t'} need to record ${s.voice ? 'again' : 'it twice'}.</p>
+      <p>Stories made by Story Fairy can still have little mistakes. After an AI has improved them, they're much better. ${s.voice ? 'You\'ll need to record it again afterwards, though.' : 'It\'s best to do it before you record or send the story, so you only do it once.'}</p>
       <button class="go" onclick="sheetClose();openImprove()">✨ Improve it first (recommended)</button>
       <div class="acts"><button onclick="sheetClose();improveGo()">Carry on anyway</button></div>`;
     window.improveGo = go;
@@ -7675,6 +7675,7 @@ function charCardHtml(c) {
       <div style="margin-top:12px"><button class="btn" onclick="editChar=null;render()">Done</button><button class="btn red" onclick="charRemove('${c.id}')">Remove</button></div></div>`;
 }
 const charById = id => (S.chars || []).find(c => c.id === id);
+function grownEmoji() { const n = String((S.papa && S.papa.name) || S.reader || '').toLowerCase(), she = S.papa && S.papa.pron === 'she'; return she ? (/nan|gran|oma|nonna|nain|mamgu|grandma/.test(n) ? '👵' : '👩') : '🧔'; }   // V1.51: the grown-up's picture follows she/he
 function papaPron(v) { S.papa = Object.assign({ name: '' }, S.papa, { pron: v }); saveSettings(); render(); }
 function charSet(id, k, v) { const c = charById(id); if (c) { c[k] = v; saveSettings(); } }
 function charGate(id, v) { const c = charById(id); if (!c) return; if (v === 'yes') (S.chars || []).forEach(x => { if (x.place === c.place) x.gate = false; }); c.gate = v === 'yes'; saveSettings(); render(); }
