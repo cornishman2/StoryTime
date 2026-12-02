@@ -3914,6 +3914,19 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
     T.step = 'a higher step, a little further along the ledge'; T.steps = ['a higher step, a little further along the ledge'];
 })();
 
+// V1.33: The Lost Lullaby, rewritten with Muse's piece review (no sleepy mouse, four notes counted, clues that drift away rather than giving away the hiding place, a second helper and a third setback)
+(function () {
+    const L = KIT_LITTLE.problems.lullaby;
+    L.start[0] = `Everyone {inPlace} was yawning, but nobody could get to sleep. "What's wrong?" asked {Name}. "I have lost my song," said the Lullaby Bird, very sleepily. "Without my lullaby, nobody can drift off."`;
+    L.search[1] = `{Name} lined the three notes up in a row, La, loo and lee, and counted them, very carefully. "One, two, three," said {Name}. "But a lullaby needs four. There is one more note to find!"`;
+    L.solve[1] = `The Lullaby Bird was so happy to have her song back. "Thank you," she sang. "This song is for you." And as she sang, everyone {inPlace} sighed a great, sleepy sigh, and settled down for the night.`;
+    L.strong = `"I'll look behind this," said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and from behind it came {step}!`;
+    L.step = 'a soft, sleepy glow, drifting away into the distance'; L.steps = ['a soft, sleepy glow, drifting away into the distance', 'a tiny humming sound, fading away into the distance'];
+    L.hard = 'The last note was still missing, and nobody knew where it was hiding.';
+    L.helper.push(`{helper} came along, and smiled. "The softest note of all always hides in the cosiest place," {hshe} said. "So where is the cosiest place {inPlace}?" {Name} knew at once, and led the way to {snug}. And there it was, curled up fast asleep. It sounded like "Hmmm".`);
+    L.setback.push(`But everyone was so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} yawned a great big yawn, and rubbed {his} eyes.`);
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4097,7 +4110,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.32';
+const APP_VERSION = '1.33';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5871,7 +5884,7 @@ const REC = {
     denDown: /\b(came tumbling down|fell (down )?flat|collapsed|fell down with a)\b/i,
     denIn: /\b(squeeze in|wriggle in underneath|lifted one side of the den)\b/i,
     lostAgain: /\bnext little lantern\b/i, lightBack: /\b(light glowed|lanterns? (came|flickered) back|lit up again)\b/i, lightsOut: /\blanterns? (went|flickered) out\b/i,
-    missing: /\b(something is (still )?missing|one is missing|one more)\b/i, lastFind: /\b(one more note|softest note|glow, coming from)\b/i,
+    missing: /\b(something is (still )?missing|one is missing|one more|needs four)\b/i, lastFind: /\b(softest note|curled up fast asleep|glow, coming from)\b/i,
     opened: [[/WHERE ARE MY SLIPPERS/, /slippers|on my feet/i]],
     twice: [/giggly heap/i, /carried (everyone|everybody|.{0,25}) on (her|his) back|"Climb on my back,"/i, /\bbent the wing (straight|back)/i, /\bknew (the way|just where to go)\b|showing them the way/i, /\b(found|spotted|see) (some )?tiny (webbed )?footprints\b/i, /\bit took a long, long time\b/i],
 };

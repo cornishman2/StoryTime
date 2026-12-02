@@ -3927,6 +3927,23 @@ KIT_LITTLE.problems.crown.plot2.solveTags = [[], ['party', 'picnic']];
     L.setback.push(`But everyone was so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} yawned a great big yawn, and rubbed {his} eyes.`);
 })();
 
+// V1.34: The Lost Duckling, rewritten with Muse's piece review (no waddling, ponds, geese or branches, so it works everywhere without swaps; the duckling's following or carried state survives every piece; the helper confirms the call)
+(function () {
+    const D = KIT_LITTLE.problems.duckling;
+    D.search[0] = `So off they went together, the duckling following close behind {Name}. "Is this the way?" asked {Name}. "I'm not sure," peeped the duckling. They looked all around, but Mummy Duck wasn't there.`;
+    D.setback = [`Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind {Name}, trembling.`,
+        `The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So {Name} picked it up very gently, and carried it, snug and safe, while they kept on looking.`,
+        `The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So everyone stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again.`];
+    D.search[1] = `"Listen," said {Name}. Everyone stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"`;
+    D.helper = [`{helper} came along, and listened too. "You heard her!" {hshe} said. "She is only a little way further on. Follow me. It isn't far."`,
+        `{helper} came hurrying over. "I heard her too!" {hshe} said. "Come on, this way, before she stops calling!"`];
+    D.solve = [`At the end of the way, there was Mummy Duck, looking everywhere for her duckling. "Mummy!" peeped the duckling. And Mummy Duck hurried over, and gathered her baby under her wing. "Thank you for bringing my baby home," said Mummy Duck. "You are very kind."`,
+        `At the end of the way, there they all were: Mummy Duck and all the brothers and sisters, waiting together. They quacked and flapped with joy. The little duckling snuggled under its mummy's wing, and gave {Name} a tiny, sleepy "peep" to say thank you.`];
+    D.strong = `Something big and heavy had fallen right across the way, and nobody could get past. {Name} lifted it with {his} super strength, as easily as a feather, and set it down safely to one side, so that everyone could carry on.`;
+    D.fly = `{Name} flew up high, where it was quieter, and listened very hard. "The calling is coming from over there!" {he} called down. "Now we know which way!"`;
+    D.step = 'some big webbed footprints, much too big to be the duckling\'s'; D.steps = [D.step];
+})();
+
 // =====================================================================
 // CLASSIC TALES - gentle retellings for Little Ones, written fresh.
 // The old tales (Andersen, the Brothers Grimm, Aesop, English folk tales)
@@ -4110,7 +4127,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.33';
+const APP_VERSION = '1.34';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
