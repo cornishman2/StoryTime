@@ -6854,7 +6854,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.92';
+const APP_VERSION = '1.93';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7752,7 +7752,7 @@ function buildStory(o) {
 
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
-             plan: { secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
+             plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -8252,7 +8252,7 @@ ${aiRules(s)}
 const aiFor = s => s && s.plan && s.plan.tell === 'rhyme' && !s.edited ? aiRhyme(s) : aiImprove(s);
 function storyDetails(s) {
     const p = s.plan || {}, kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : k || 'none';
-    const lines = [`Story Fairy ${APP_VERSION}`, `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by Story Fairy'}`];
+    const lines = [`Story Fairy ${APP_VERSION}`, ...(s.plan && s.plan.ver ? [`Made with: Story Fairy ${s.plan.ver}`] : []), `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by Story Fairy'}`];
     if (s.plan) lines.push(`Heroes: ${(p.heroes || []).join(', ')}`, `Friend: ${p.friend}`, `Where: ${lab(kit.places, p.place)}`, `Getting there: ${lab(kit.transport, p.transport)}`,
         `Adventure: ${lab(kit.problems, p.problem)}`, `Naughty one: ${p.naughty ? lab(naughtyAll(), p.naughty) : 'none'}`, `Conflict: ${lab(kit.conflicts, p.conflict)}`,
         `Themes: ${(p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'none'}`, `Ending: ${lab(kit.endingsList, p.ending)}`, `Season: ${lab(kit.seasons, p.season)}`, `Magic object: ${lab(kit.objects, p.object)}`, `Join-in line: ${p.join || 'none'}`, `Way of telling: ${lab(kit.tellings, p.tell)}`, `Questions: ${p.asks ? 'yes' : 'no'}`, `Helper: ${p.helper || ''}`, `Length: ${(s.choice || {}).length || ''}`);
@@ -8827,7 +8827,7 @@ function learnFrom(old, title, paras, changes) {
         if (kept < 0.4) { c[0]++; cut.push(t); if (!learn.sample[k]) learn.sample[k] = t.slice(0, 200); } else if (kept >= 0.6) c[1]++;
     });
     learn.n = (learn.n || 0) + 1; LS.set('learn', learn);
-    improvLog.push({ at: Date.now(), title: old.title, orig: old.paras, imp: paras, newTitle: title, changes, cut: cut.length });
+    improvLog.push({ at: Date.now(), ver: (old.plan && old.plan.ver) || '', impVer: APP_VERSION, title: old.title, orig: old.paras, imp: paras, newTitle: title, changes, cut: cut.length });
     improvLog = improvLog.slice(-30); LS.set('improvLog', improvLog);
 }
 function learnHtml() {
@@ -8982,7 +8982,7 @@ function learnForClaude() {
     if (top.length) out += `\nLINES THE AI KEEPS CUTTING (cut / kept):\n` + top.map(k => `- ${tot[k][0]}/${tot[k][1]} [${k}] ${learn.sample[k] || ''}`).join('\n') + '\n';
     const used = [];
     for (const e of list) {
-        const one = `\n=== ${e.title} ===\nORIGINAL:\n${e.orig.join('\n\n')}\n\nIMPROVED (${e.newTitle}):\n${e.imp.join('\n\n')}\n${e.changes ? '\nAI CHANGES: ' + e.changes + '\n' : ''}`;
+        const one = `\n=== ${e.title} ===${e.ver ? ' (made with V' + e.ver + ')' : ''}\nORIGINAL:\n${e.orig.join('\n\n')}\n\nIMPROVED (${e.newTitle}):\n${e.imp.join('\n\n')}\n${e.changes ? '\nAI CHANGES: ' + e.changes + '\n' : ''}`;
         if (used.length && out.length + one.length > 55000) break;   // a WhatsApp message can't be much longer than this
         out += one; used.push(e);
     }
