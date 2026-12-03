@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.00';
+const APP_VERSION = '2.01';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1214,6 +1214,14 @@ function buildStory(o) {
           .replace(/\b(\S+) carried the big things, ((?:Grumble|Rumble|Bodger|Big Bertha|the giant)\b[^,]*) carried the little things/g, '$2 carried the big things, $1 carried the little things')
           .replace(/"([a-z])( little [\w-]+), you go over there/g, (m, a, w) => '"L' + w.slice(2) + ', you go over there')
           .replace(/^(.*)$/, s => /^(moon|space|planet)$/.test(placeK) ? s.replace(/picked a bunch of pretty flowers/g, 'collected a handful of pretty, sparkly moon pebbles').replace(/the flowers had gone all droopy and sleepy\./g, 'the pebbles had gone all dull and dusty.') : s); });   // V1.91: TEST 42 seams
+      if (Q0.stepSense === 'sound') {   // V2.01: a find that is heard, not seen (an echo, a bell): friends and helpers listen for it
+          const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).map(esc).join('|');
+          parts.forEach((t, i) => { parts[i] = t
+              .replace(/snuffled along the ground with (his|her|its|their) little pointy nose\. Snuffle, snuffle, snuffle\.\.\. and there, right under \1 nose, (was|were) /g, (m, w, v) => `pricked up ${w} ears and trotted towards the sound. Snuffle, snuffle, snuffle... and there it was again, right over ${w} head: `)
+              .replace(/right under (his|her|its|their) (?:little )?nose, (was|were) /g, 'right over $1 head, $2 ')
+              .replace(/put (his|her|its) nose down and sniffed\. Sniff, sniff, sniff\. (She|He|It) sniffed here, and (she|he|it) sniffed there,/g, 'pricked up $1 ears and listened, very still. $2 listened here, and $3 listened there,').replace(/hurried over to look\b/g, 'hurried over to listen').replace(/peered over everything, where nobody else could see,/g, 'listened over everything, where nobody else could hear,').replace(/peeped into all the corners nobody else could get close to, and there was /g, 'crept into all the corners nobody else could get close to, and listened, and there was ')
+              .replace(/looked over the top of everything, ever so quietly, and found /g, 'stood very still, ever so quietly, and listened over the top of everything, and heard ')
+              .replace(new RegExp('\\b(spotted|found|saw|noticed|sniffed out|could see|discovered|spied)( just)? (' + S + ')', 'g'), 'heard$2 $3'); }); }
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile

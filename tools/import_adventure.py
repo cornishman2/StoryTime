@@ -112,6 +112,7 @@ def to_js(got):
         o[key] = v if kind == 'list' else ([x.strip() for x in v[0].split(',')] if key == 'ages' else v[0])
     w = re.findall(r'[A-Za-z]+', re.split(r'\bto\b', (got.get('WAIT FOR') or [''])[0])[0])
     if w: o['keep'] = w[-1].lower()   # the goal word: place word-swaps never change it
+    if re.search(r'\b(echo|echoes|sound|ring|ringing|rings|tinkle|chime|chimes|song|voice|ticking|tune|hum|humming|whistle|jingle)\b', ' '.join([o.get('step', '')] + o.get('steps', [])), re.I): o['stepSense'] = 'sound'   # found by ear
     return o
 
 def main():

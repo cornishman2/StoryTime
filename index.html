@@ -1473,6 +1473,56 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        echo: {
+            "label": "The Echo",
+            "emoji": "👻",
+            "title": "{Name} and the Echo",
+            "part": "Finding the night door key?",
+            "waitFor": "the night door key to be found",
+            "hard": "The voice knew every word {Name} said, the light was going, and the night door stood open.",
+            "step": "an echo that answered twice",
+            "steps": [
+                "an echo that answered twice",
+                "a strange echo that answered twice"
+            ],
+            "refrain": [
+                "\"Call, call, who can it be?\" said {Name}. \"Voice in the dark, answer me!\"",
+                "\"Call, call, who can it be?\" said {Name}, very quietly. \"Voice in the dark, answer me!\"",
+                "\"Call, call, now I can see!\" sang {Name}. \"The voice in the dark was an echo of me!\""
+            ],
+            "start": [
+                "Just after tea, there was hushed and worrying news {inPlace}: the little silver key of the night door was lost, and if {Name} could not find it before moonrise, the night door could not be locked, and the dark would keep wandering in and out all night, putting its cold feet on everything.",
+                "That evening, {Name} was helping to look for the little silver key of the night door, lost somewhere {inPlace}, when a voice spoke out of the shadows by {spot1}. \"Who is there?\" called {Name}. \"There!\" answered the voice. \"Show yourself!\" called {Name}. \"Yourself!\" answered the voice, exactly like {Name}, only thinner."
+            ],
+            "search": [
+                "{Name} searched {inPlace} by listening, which is searching with your eyes shut: by {spot1}, behind {spot2}, and near {spot3}, calling softly and listening hard. Mostly, nothing answered at all.",
+                "Then {Name} called out near {spot3}: \"Is anyone there?\" And back came the answer, not once but twice: \"There... there!\" {He} had found {step}, and it seemed to come from two places at the same time.",
+                "Then {Name} tried an experiment, because experiments are how you argue with a spooky thing. \"Hello, echo!\" {he} called. \"Echo!\" said the voice. \"Bananas!\" called {Name}. \"Bananas!\" said the voice, in exactly the same voice, only thinner and further away."
+            ],
+            "setback": [
+                "{Name} heard the voice call from by {spot1} and hurried there, heart thumping, but the shadows were empty, and a moment later the voice spoke from somewhere else entirely, as if it could be anywhere it liked.",
+                "\"Stop following me!\" called {Name}, crossly. \"Following me!\" said the voice, at once. The voice could not start anything. It could only finish things, and somehow, that was the spookiest part of all.",
+                "Then the light began to thin, and the night door stood open, and a cold little draught came wandering in and put its cold feet on everything it passed. If the key was not found by moonrise, the draught would have the whole night to wander in."
+            ],
+            "helper": [
+                "{helper} came along and listened to the voice for a while, smiling. \"That is no ghost,\" {hshe} said. \"That is your own voice, coming home the long way round. An echo cannot tell you anything you did not say first. But listen to how it comes back, and count. One answer is a wall. What are two answers?\"",
+                "{helper} came by just as the voice called \"Me!\" back at {Name}. \"It only ever says the end of what you say,\" {hshe} said. \"So try ending with something useful. And if it ever says it twice, follow that. Twice is a place talking, not a voice.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"There it is,\" {hshe} said, with enormous satisfaction. \"One echo is a wall bouncing your voice. Two echoes mean a hollow, bouncing it twice, and a hollow is exactly the size and shape of a hiding place.\"",
+            "solve": [
+                "{Name} went back to the place where the echo doubled, and called out once, clearly: \"Key!\" \"Key... key!\" came the answer, and the second, smaller answer lived in {snug}. {Name} peeped in, and there, tucked deep, was the little silver key, shining dully. {He} lifted it out, ran to the night door, and turned it in the lock: click. Locked, safe, and bedtime could begin.",
+                "{Name} climbed up to {high}, where the echoes were clearest, and called down: \"Bedtime!\" \"Bedtime... bedtime!\" sang the dark, and the second voice, the small one, was coming from a hollow just below, at the perfect height for hiding. {He} climbed down to it, reached in, and there was the little silver key. One turn in the night door's lock, click, and the wandering dark could wander no more."
+            ],
+            "strong": "A heavy fallen beam had blocked the old listening hollow at {bridge}, and every echo came out muffled and muddled. {Name} lifted it with {his} super strength, set it down softly, and the very next call came back clear and true.",
+            "fly": "{Name} flew up high and called down over {place}: \"Hello!\" And two hellos came back, one a breath after the other, overlapping like a round in a song. \"It answers twice,\" {he} said, and floated gently back down.",
+            "papa": "{papa} stood at {spot1} and called out in a big, round voice: \"Little key, little key!\" and then stood perfectly still while {Name} did the listening. \"A good caller,\" said {papa}, \"is like a lighthouse: loud when it matters, and never moving.\"",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "key",
+            "stepSense": "sound"
+        },
         upsidedown: {
             "label": "The Upside-Down Map",
             "emoji": "🗺️",
@@ -5301,7 +5351,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["upsidedown", "clockwork", "comet"]],
+        ["For older children", ["echo", "upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
@@ -7010,7 +7060,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.00';
+const APP_VERSION = '2.01';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7887,6 +7937,14 @@ function buildStory(o) {
           .replace(/\b(\S+) carried the big things, ((?:Grumble|Rumble|Bodger|Big Bertha|the giant)\b[^,]*) carried the little things/g, '$2 carried the big things, $1 carried the little things')
           .replace(/"([a-z])( little [\w-]+), you go over there/g, (m, a, w) => '"L' + w.slice(2) + ', you go over there')
           .replace(/^(.*)$/, s => /^(moon|space|planet)$/.test(placeK) ? s.replace(/picked a bunch of pretty flowers/g, 'collected a handful of pretty, sparkly moon pebbles').replace(/the flowers had gone all droopy and sleepy\./g, 'the pebbles had gone all dull and dusty.') : s); });   // V1.91: TEST 42 seams
+      if (Q0.stepSense === 'sound') {   // V2.01: a find that is heard, not seen (an echo, a bell): friends and helpers listen for it
+          const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).map(esc).join('|');
+          parts.forEach((t, i) => { parts[i] = t
+              .replace(/snuffled along the ground with (his|her|its|their) little pointy nose\. Snuffle, snuffle, snuffle\.\.\. and there, right under \1 nose, (was|were) /g, (m, w, v) => `pricked up ${w} ears and trotted towards the sound. Snuffle, snuffle, snuffle... and there it was again, right over ${w} head: `)
+              .replace(/right under (his|her|its|their) (?:little )?nose, (was|were) /g, 'right over $1 head, $2 ')
+              .replace(/put (his|her|its) nose down and sniffed\. Sniff, sniff, sniff\. (She|He|It) sniffed here, and (she|he|it) sniffed there,/g, 'pricked up $1 ears and listened, very still. $2 listened here, and $3 listened there,').replace(/hurried over to look\b/g, 'hurried over to listen').replace(/peered over everything, where nobody else could see,/g, 'listened over everything, where nobody else could hear,').replace(/peeped into all the corners nobody else could get close to, and there was /g, 'crept into all the corners nobody else could get close to, and listened, and there was ')
+              .replace(/looked over the top of everything, ever so quietly, and found /g, 'stood very still, ever so quietly, and listened over the top of everything, and heard ')
+              .replace(new RegExp('\\b(spotted|found|saw|noticed|sniffed out|could see|discovered|spied)( just)? (' + S + ')', 'g'), 'heard$2 $3'); }); }
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile

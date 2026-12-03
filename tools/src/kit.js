@@ -1139,6 +1139,56 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        echo: {
+            "label": "The Echo",
+            "emoji": "👻",
+            "title": "{Name} and the Echo",
+            "part": "Finding the night door key?",
+            "waitFor": "the night door key to be found",
+            "hard": "The voice knew every word {Name} said, the light was going, and the night door stood open.",
+            "step": "an echo that answered twice",
+            "steps": [
+                "an echo that answered twice",
+                "a strange echo that answered twice"
+            ],
+            "refrain": [
+                "\"Call, call, who can it be?\" said {Name}. \"Voice in the dark, answer me!\"",
+                "\"Call, call, who can it be?\" said {Name}, very quietly. \"Voice in the dark, answer me!\"",
+                "\"Call, call, now I can see!\" sang {Name}. \"The voice in the dark was an echo of me!\""
+            ],
+            "start": [
+                "Just after tea, there was hushed and worrying news {inPlace}: the little silver key of the night door was lost, and if {Name} could not find it before moonrise, the night door could not be locked, and the dark would keep wandering in and out all night, putting its cold feet on everything.",
+                "That evening, {Name} was helping to look for the little silver key of the night door, lost somewhere {inPlace}, when a voice spoke out of the shadows by {spot1}. \"Who is there?\" called {Name}. \"There!\" answered the voice. \"Show yourself!\" called {Name}. \"Yourself!\" answered the voice, exactly like {Name}, only thinner."
+            ],
+            "search": [
+                "{Name} searched {inPlace} by listening, which is searching with your eyes shut: by {spot1}, behind {spot2}, and near {spot3}, calling softly and listening hard. Mostly, nothing answered at all.",
+                "Then {Name} called out near {spot3}: \"Is anyone there?\" And back came the answer, not once but twice: \"There... there!\" {He} had found {step}, and it seemed to come from two places at the same time.",
+                "Then {Name} tried an experiment, because experiments are how you argue with a spooky thing. \"Hello, echo!\" {he} called. \"Echo!\" said the voice. \"Bananas!\" called {Name}. \"Bananas!\" said the voice, in exactly the same voice, only thinner and further away."
+            ],
+            "setback": [
+                "{Name} heard the voice call from by {spot1} and hurried there, heart thumping, but the shadows were empty, and a moment later the voice spoke from somewhere else entirely, as if it could be anywhere it liked.",
+                "\"Stop following me!\" called {Name}, crossly. \"Following me!\" said the voice, at once. The voice could not start anything. It could only finish things, and somehow, that was the spookiest part of all.",
+                "Then the light began to thin, and the night door stood open, and a cold little draught came wandering in and put its cold feet on everything it passed. If the key was not found by moonrise, the draught would have the whole night to wander in."
+            ],
+            "helper": [
+                "{helper} came along and listened to the voice for a while, smiling. \"That is no ghost,\" {hshe} said. \"That is your own voice, coming home the long way round. An echo cannot tell you anything you did not say first. But listen to how it comes back, and count. One answer is a wall. What are two answers?\"",
+                "{helper} came by just as the voice called \"Me!\" back at {Name}. \"It only ever says the end of what you say,\" {hshe} said. \"So try ending with something useful. And if it ever says it twice, follow that. Twice is a place talking, not a voice.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"There it is,\" {hshe} said, with enormous satisfaction. \"One echo is a wall bouncing your voice. Two echoes mean a hollow, bouncing it twice, and a hollow is exactly the size and shape of a hiding place.\"",
+            "solve": [
+                "{Name} went back to the place where the echo doubled, and called out once, clearly: \"Key!\" \"Key... key!\" came the answer, and the second, smaller answer lived in {snug}. {Name} peeped in, and there, tucked deep, was the little silver key, shining dully. {He} lifted it out, ran to the night door, and turned it in the lock: click. Locked, safe, and bedtime could begin.",
+                "{Name} climbed up to {high}, where the echoes were clearest, and called down: \"Bedtime!\" \"Bedtime... bedtime!\" sang the dark, and the second voice, the small one, was coming from a hollow just below, at the perfect height for hiding. {He} climbed down to it, reached in, and there was the little silver key. One turn in the night door's lock, click, and the wandering dark could wander no more."
+            ],
+            "strong": "A heavy fallen beam had blocked the old listening hollow at {bridge}, and every echo came out muffled and muddled. {Name} lifted it with {his} super strength, set it down softly, and the very next call came back clear and true.",
+            "fly": "{Name} flew up high and called down over {place}: \"Hello!\" And two hellos came back, one a breath after the other, overlapping like a round in a song. \"It answers twice,\" {he} said, and floated gently back down.",
+            "papa": "{papa} stood at {spot1} and called out in a big, round voice: \"Little key, little key!\" and then stood perfectly still while {Name} did the listening. \"A good caller,\" said {papa}, \"is like a lighthouse: loud when it matters, and never moving.\"",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "key",
+            "stepSense": "sound"
+        },
         upsidedown: {
             "label": "The Upside-Down Map",
             "emoji": "🗺️",
@@ -4967,7 +5017,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["upsidedown", "clockwork", "comet"]],
+        ["For older children", ["echo", "upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
