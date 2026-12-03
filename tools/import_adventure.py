@@ -108,6 +108,8 @@ def to_js(got):
         v = got.get(head)
         if not v or key == 'key': continue
         o[key] = v if kind == 'list' else ([x.strip() for x in v[0].split(',')] if key == 'ages' else v[0])
+    w = re.findall(r'[A-Za-z]+', re.split(r'\bto\b', (got.get('WAIT FOR') or [''])[0])[0])
+    if w: o['keep'] = w[-1].lower()   # the goal word: place word-swaps never change it
     return o
 
 def main():

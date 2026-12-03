@@ -1139,6 +1139,55 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        clockwork: {
+            "label": "The Clockwork Mouse",
+            "emoji": "🐭",
+            "title": "{Name} and the Clockwork Mouse",
+            "part": "Finding the clockwork mouse?",
+            "waitFor": "the clockwork mouse to be found",
+            "hard": "The tiny tracks went round and round in circles, and the ticking was getting fainter and slower.",
+            "step": "a trail of tiny zigzag tracks",
+            "steps": [
+                "a trail of tiny zigzag tracks",
+                "a neat trail of tiny zigzag tracks"
+            ],
+            "refrain": [
+                "\"Tick, tock, tick, can you hear the sound?\" said {Name}. \"Little mouse, little mouse, where are you bound?\"",
+                "\"Tick, tock, tick, it is a fainter sound,\" said {Name}, very quietly. \"Little mouse, little mouse, where are you bound?\"",
+                "\"Tick, tock, tick, you are safe and sound!\" sang {Name}. \"Little mouse, little mouse, homeward bound!\""
+            ],
+            "start": [
+                "Just after supper, there was worrying news {inPlace}: the little clockwork mouse, who carries the bedtime goodnight notes, had a tiny scarf knotted on one side, and now it could only turn left. If {Name} could not find it before its key ran down, it would stop wherever it stopped, all alone in the dark.",
+                "That evening, {Name} saw the little clockwork mouse set off on its Bedtime Round with a tiny scarf knotted on one side, and watched it turn left, and left, and left again, and vanish {inPlace}, going round and round instead of straight home."
+            ],
+            "search": [
+                "{Name} searched {inPlace} properly, the way detectives and very determined owls do: by {spot1}, behind {spot2}, and near every small sound that turned out to be something else: a clicking beetle, a chiming bell, and somebody's heart going thump with excitement.",
+                "Then {Name} stopped following sounds and started following signs instead; there, crossing {bridge}, was {step}, neat as stitching, turning left, and left, and left again.",
+                "Then {Name} stood very still and listened with both ears. A faint ticking came from near {spot3}, then faded, then came again from somewhere completely different, as if the mouse were walking in a great big ring and passing every side of it in turn."
+            ],
+            "setback": [
+                "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: back at {spot1}, where the search had started, with the tracks marching on past as if nothing had happened.",
+                "Then, all at once, the ticking stopped. {Name} held {his} breath and counted ten whole seconds of silence. Then, far away and very faint, it started again, slower than before. The key was running down.",
+                "The tiny tracks crossed over themselves so often that {Name} followed the same loop twice without knowing, and only realised when {spot3} came round for the second time, from the wrong side."
+            ],
+            "helper": [
+                "{helper} came along and listened to the whole story. \"A clockwork mouse with a draggy scarf does not run away in straight lines,\" {hshe} said, twirling one finger round and round. \"So stop chasing its tail. What does a circle always do, sooner or later?\"",
+                "{helper} came by and sat down for a rest. \"You have walked that loop three times now,\" {hshe} said kindly. \"The mouse is walking it too. If chasing has not worked, what is the laziest way to meet somebody on a round path?\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"Look how it curves,\" {hshe} said. \"Tracks that curve are telling you the whole story. Somebody on a circle passes every point on it, even the point where somebody patient is standing.\"",
+            "solve": [
+                "{Name} picked the place where the tracks crossed thickest, by {spot3}, and sat down there to wait, quiet as a stone. Round came the ticking, nearer and nearer, and round came the little clockwork mouse, turning left straight up to {Name}, who scooped it up as gently as an egg. {He} untied the draggy scarf, wound the key up tight, and set the mouse down facing home, and off it ran, straight as a ruler, with its tail high.",
+                "\"{We} shall go the lazy way,\" said {Name}, and {he} set off round the loop the opposite way, against the tracks. Halfway round, a ticking came towards {tThem}: the little clockwork mouse, turning left as always, on its way to meet {tThem}. {Name} gathered it up, untied the scarf, and wound the key up tight, and the mouse ran home in a line so straight that it looked surprised at itself."
+            ],
+            "strong": "When a heavy fallen beam blocked the way at {bridge}, {Name} lifted it with {his} super strength, held it steady while a faint ticking went on somewhere beyond, and set it down softly, well out of the way.",
+            "fly": "{Name} flew up high and looked down at the tracks below: loop upon loop upon loop, crossing and re-crossing like the scribbles of a very determined spider. \"It is not running away in lines at all,\" {he} said, and floated gently back down.",
+            "papa": "{papa} brought a cushion and a flask of hot chocolate, sat down where the tracks crossed thickest to keep the meeting-place watched, and never once called out, because {papaHe} understood about waiting quietly for small clockwork things.",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "mouse"
+        },
         comet: {
             "label": "The Backwards Comet",
             "emoji": "☄️",
@@ -4869,7 +4918,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["comet"]],
+        ["For older children", ["clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
