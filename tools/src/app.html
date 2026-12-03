@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.38';
+const APP_VERSION = '2.39';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1001,11 +1001,11 @@ function buildStory(o) {
     const usedUse = {};
     const pStep = t => Q.powerStep ? String(t).replace(/\{step\}/g, Q.powerStep) : t;   // V2.17: friends, quirks and powers point the way, never find the goal
     let flyAlt = null; const powerUse = q => { if (q.key === 'fly' && Q.flyEarly && typeof Q.fly === 'string') flyAlt = forWho(Q.flyEarly, q.who); if (Q[q.key] && typeof Q[q.key] === 'string' && !(q.key === 'strong' && /giant/i.test(String(F.charType || F.petKind || friendK || '')) && /carried/.test(Q[q.key]))) return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
-        const PW = kit.powers[q.key], list0 = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use, list = list0.filter(t => !KO(t)).length ? list0.filter(t => !KO(t)) : list0; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
+        const PW = kit.powers[q.key], list0 = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use, list = list0.filter(t => !KO(t)).length ? list0.filter(t => !KO(t)) : PW.dry && list0 !== PW.dry ? PW.dry : list0;   /* V2.39: every piece kept out: the power's dry version */ /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
         if (Q.stay && STAYX.test(list[i])) { const ok = list.map((t, j) => j).filter(j => !STAYX.test(list[j]) && j !== usedUse[q.key]); if (ok.length) i = ok[Math.floor(Math.random() * ok.length)]; }
         usedUse[q.key] = i;
-        return { t: forWho(Q.powerStep ? list[i].replace(/\{step\}/g, Q.powerStep) : list[i], q.who), id: 'puse.' + q.key + '#' + i }; };   // V1.81: a power points the way, never finds the goal or a clue nobody reads
+        return { t: forWho(Q.powerStep ? list[i].replace(/\{step\}/g, Q.powerStep) : list[i], q.who), id: 'puse.' + q.key + '#' + (list0.indexOf(list[i]) >= 0 ? list0.indexOf(list[i]) : 'd' + i) }; };   // V2.39: the id names the real piece, even when some are kept out   // V1.81: a power points the way, never finds the goal or a clue nobody reads
     const moments = [], late = []; let wobbled = false;
     if (papa && T && T.gate && !(quirkPlan && quirkPlan.key === 'clumsy') && !sbi.some(i => /\btripped\b/.test(SBK[i]))) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
     if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));

@@ -6759,6 +6759,10 @@ const KIT_LITTLE = {
     },
     keepOut: [
         {
+            re: /dived into \{water\}/,
+            problems: ["bean"]
+        },
+        {
             re: /old sign, covered in curly writing/,
             places: ["sea", "moon", "space", "planet", "desert", "dino"]
         },
