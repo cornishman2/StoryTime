@@ -15,7 +15,8 @@ You are writing one adventure for Story Fairy, an app that builds bedtime storie
 - Pieces can come in any order during the search, so only the SOLVE lines may find or touch the thing being searched for. STRONG, FLY, PAPA, SEARCH and SETBACK may help the searching (move something in the way, look from above, carry things, hear or glimpse it), but never rescue, catch or reach it.
 - Every place must fit: stories happen in gardens, forests, space, under the sea and indoors. Don't build in leaves, grass, dew, puddles, trees or weather. Use "by", "behind" or "near" before a spot word, never "under" or "inside" (a spot can be a stream or a ring of space dust).
 - Use {inPlace} at most once in a piece. Some places have long names.
-- The STEPS must be twins of STEP (same opening words), so one trail keeps one name all story, e.g. "a trail of silver sparks" and "a trail of silver sparks, still warm".
+- The STEPS must be twins of STEP, so one trail keeps one name all story. Put any extra word before the noun, and no commas: "a trail of silver sparks" and "a warm trail of silver sparks".
+- {high} is always the top of something: say "up to {high}" or "at {high}", never "against {high}".
 
 ## The self-adjusting words you may use
 - `{Name}`: the hero's name (or 'Tula and Sam')

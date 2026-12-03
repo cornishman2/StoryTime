@@ -1,0 +1,39 @@
+Here it is — written to the brief, but pitched at 7–10, with the trail itself as the twist:
+```
+KEY: comet
+LABEL: The Backwards Comet
+EMOJI: ☄️
+TITLE: {Name} and the Backwards Comet
+PART: Finding the little comet before moonrise?
+WAIT FOR: the little comet to be found
+HARD: The moon was climbing fast, the little comet's light was fading, and the spark trail seemed to point the wrong way.
+STEP: a trail of silver sparks
+STEPS:
+- a trail of silver sparks
+- a warm trail of silver sparks
+REFRAIN:
+- "Trail of silver, spark and gleam," said {Name}. "Find the comet, chase the dream!"
+- "Trail of silver, spark and gleam," said {Name}, very quietly. "Find the comet, chase the dream."
+- "Trail of silver, spark and gleam," sang {Name}. "Found the comet, bright as a dream!"
+START:
+- Just after tea, alarming news arrived: the little comet that pulls the first starlight across the sky had slipped its silver harness, shot past {bridge}, and hidden somewhere {inPlace}; if {Name} could not find it before moonrise, the whole sky would have to manage without its brightest beginner.
+- {Name} heard three tiny sneezes overhead, a shower of silver sparks, and then a very embarrassed silence from behind {spot1}; the little comet had come down far too fast, lost its nerve, and hidden {inPlace} with its tail tucked under itself like a frightened cat.
+SEARCH:
+- {Name} searched {inPlace} properly, the way detectives and very determined owls do: by {spot1}, behind {spot2}, and inside every shadow that looked even slightly comet-shaped, but every sparkle turned out to be something else: a shiny pebble, a lamp, or one extremely pleased beetle.
+- Then {Name} stopped walking and started noticing, which is often the cleverer half of searching; {step} stretched away towards {spot3}, twinkling as if it were pointing with great confidence.
+- {Name} tried calling in a voice suitable for comets, royalty, and cats stuck up trees: "Little comet! {We} come in peace, and {weI} have brought a blanket!" Only the echo answered, plus a small sneeze from nowhere in particular, which was encouraging and completely unhelpful.
+SETBACK:
+- Then the moon heaved itself over {bridge}, the light grew thinner, and {step} faded until only every third spark still winked; if {Name} waited much longer, the little comet would be too sleepy to fly and would have to spend the night away from home.
+- {Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: a notice board, a locked gate, and a view of the very place {tThey} had started from.
+- At {spot2} came a tremendous sneeze, achoo! and a puff of silver dust burst out, but by the time {Name} reached the spot, the little comet had hiccupped itself somewhere else and left only warm air smelling faintly of toasted marshmallow.
+HELPER:
+- {helper} arrived with a lantern, a long scarf, and the calm expression of someone who has lost umbrellas in three separate centuries. "Comets are honest creatures," {hshe} said, "but frightened comets fly tail-first; follow a frightened comet's trail backwards, and you follow it home."
+- {helper} listened, nodded, and pointed at {step}. "Everyone follows a trail forwards," {hshe} said, "which is splendid for ants, processions, and ducks; a scared comet lays its sparks down backwards, so the end is really the beginning wearing a disguise."
+HELPER FOUND: {helper} came along just as {Name} was studying {step}. "Backwards," {hshe} said at once, with enormous satisfaction. "Frightened comet. Comets always do it. Start where the sparks stop, and walk the way they came."
+SOLVE:
+- {Name} turned round and followed {step} backwards, past {spot3} and {spot2}, until the sparks grew brighter and stopped at {snug}; there sat the little comet, tail first, nose last, pretending to be a very sparkly stone. "I was not hiding," it said. "I was practising being lost." {Name} sat beside it until the trembling stopped, then pointed gently skywards; with a hiccup and a brave wiggle, it rose into the dark and drew one silver line home.
+- At {high}, {Name} tried the trail the other way and found the sparks thickening under {tTheir} feet; behind a curtain of sparks sat the little comet, holding its own tail like a teddy. "The dark is very big," it whispered. "Then stay close to my light," said {Name}, though {tThey} had no light, only courage, which turned out to be close enough; the comet practised three small loops, then one enormous one, and streaked home with its tail streaming properly behind it.
+STRONG: When a fallen star-beam as long as a bus blocked the way at {bridge}, {Name} lifted it with {his} super strength, held it while the sparks streamed past underneath, and set it down so gently that not one spark was squashed.
+FLY: {Name} flew up above {place}, not to follow the trail forwards like everyone else, but to look down and spot where the sparks stopped being a line and started being a hiding place.
+PAPA: {papa} arrived with a flask of hot chocolate, a very long ladder, and no questions at all, set the ladder up to {high} so {Name} could search for sparks from above, and held it steady as a lighthouse while pretending not to mind the view.
+```
