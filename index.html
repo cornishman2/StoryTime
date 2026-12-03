@@ -3150,14 +3150,14 @@ const KIT_LITTLE = {
             ],
             search: [
                 "{Name} looked by {spot2}, but there was only a sleepy beetle. {Name} looked by {spot3}, but there was only an odd sock. \"Where can a crown be?\" said {Name}. \"Crowns are big and shiny. Someone must have seen it.\"",
-                "Then {friend} noticed something: a trail of tiny golden sparkles, leading away towards {high}. \"Crowns leave sparkles,\" whispered {friend}. \"Let's follow them.\""
+                "Then {friend} noticed something: a trail of tiny golden sparkles, leading away towards {high}. \"Crowns leave sparkles,\" whispered {friend}. \"Let's follow them.\" And from somewhere up at {high} came the faintest little sound: cheep, cheep, cheep, like somebody very small, asking for breakfast."
             ],
             helper: [
-                "{helper} had seen something. \"A mother bird went whizzing past a while ago,\" {hshe} said, \"carrying something gold and shiny, all the way up to {high}.\""
+                "{helper} had seen the trail too. \"And sparkles are not the only things that have gone up,\" {hshe} said. \"A button off my line, a spoon off my step, a shiny ring-pull: all taken, all upwards, and I never saw what took them.\" \"Sparkles going up, and cheeping at the top!\" said {Name}. \"Something that flies has been collecting shiny things, and a crown is the shiniest thing of all. A bird! A bird has carried it up to {high}, and the cheeping is her babies!\" \"My button, my spoon, and a crown for a cradle,\" said {helper}. \"She has been furnishing a nursery.\""
             ],
             solve: [
-                "And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it.",
-                "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn."
+                "And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\"",
+                "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""
             ],
             step: "a tiny golden feather, floating down from {high}",
             steps: [
@@ -3172,7 +3172,7 @@ const KIT_LITTLE = {
             alone: {
                 search: [
                     "{Name} looked by {spot2}, but there was only a sleepy beetle. {Name} looked by {spot3}, but there was only an odd sock. \"Where can a crown be?\" said {Name}. \"Crowns are big and shiny. Someone must have seen it.\"",
-                    "Then {Name} noticed something: a trail of tiny golden sparkles, leading away. \"Crowns leave sparkles,\" whispered {Name}. \"Let's follow them.\""
+                    "Then {Name} noticed something: a trail of tiny golden sparkles, leading away towards {high}. \"Crowns leave sparkles,\" whispered {Name}. \"Let's follow them.\" And from somewhere up at {high} came the faintest little sound: cheep, cheep, cheep, like somebody very small, asking for breakfast."
                 ]
             },
             plot2: {
@@ -3236,10 +3236,7 @@ const KIT_LITTLE = {
             helperKnownIf: "{high}",
             helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest. And baby birds do love anything gold and shiny.\"",
             solveByStep: [
-                [
-                    "a tiny golden feather, floating down from {high}",
-                    "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn."
-                ]
+                ["a tiny golden feather, floating down from {high}", "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""]
             ],
             searchAltNeeds: "footprints|feather|sparkle|trail"
         },
@@ -7408,7 +7405,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.39';
+const APP_VERSION = '2.40';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
