@@ -10,6 +10,7 @@ Below this brief is one adventure's current pieces, numbered. Rewrite only the p
 2. FAIR: the idea must come from something the story has already shown (a clue, a sound, a colour, a thing found), so a listening child could have guessed it.
 3. KEEPER: add one line the family might say again at breakfast. Make it a line of its own, not the hero's discovery or the helper's confirmation (those already count as HERO and HEART). One per adventure is plenty.
 4. WONDER: if you can, add one picture a child would remember. One per adventure is plenty.
+6. NO STOCK PHRASES: each adventure's helper confirms in words of their own, made for that adventure. "Beaten by you, and glad of it!" belongs to the Rainbow now; don't reuse it, or any line from another adventure.
 5. LAUGH and HEART: the adventure's own pieces should carry at least one small laugh and one small heart moment, so a 4 doesn't depend on the luck of the draw. The SOLVEs are the best place: the helper glad to be beaten to the answer (HEART), something funny with what is found (LAUGH).
 
 KEEP TO THE RULES YOU KNOW
