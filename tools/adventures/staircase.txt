@@ -1,0 +1,40 @@
+KEY: staircase
+LABEL: The Staircase That Counts Wrong
+EMOJI: 🪜
+TITLE: {Name} and the Staircase That Counts Wrong
+PART: Finding the last step?
+WAIT FOR: the last step to be found
+HARD: The staircase was climbed, the lamp was waiting, and the last step was nowhere to be found.
+STEP: a silent painted step
+STEPS:
+- a silent painted step
+- a flat silent painted step
+REFRAIN:
+- "Step by step, and count with care," said {Name}. "One step's missing, one step's not there!"
+- "Step by step, and count with care," said {Name}, very quietly. "One step's hiding, one step's not there!"
+- "Step by step, and count with care!" sang {Name}. "We found the step that wasn't there!"
+START:
+- Just after tea, there was a worried crowd {inPlace} at the foot of the great staircase, which climbs and climbs to the night lamp at the top. The lamp-lighter had climbed it three times, and counted it three times, and every time the staircase came up one step short, and the lamp stayed out of reach, and unlit. If the lamp was not lit before moonrise, nobody in the place would find their way home in the dark. "Steps do not just vanish," said {Name}. "Not whole ones."
+- That evening, {Name} stood {inPlace} at the foot of the great staircase and looked up. The staircase climbed to the night lamp, and the night lamp called everyone home, and tonight the lamp could not be lit, because the staircase, which has a hundred steps, had counted itself at ninety-nine. "A staircase cannot lose a step," said {Name}. "But it might be able to hide one."
+SEARCH:
+- {Name} searched {inPlace} the way counters do: at the foot of the staircase by {spot1}, halfway up by {spot2}, and near the top by {spot3}, counting every step out loud. A hundred going up. Ninety-nine coming down. A hundred going up again, very slowly, touching each one. The staircase could not agree with itself.
+- Then {Name} climbed the staircase the way detectives do: tapping. Every step answered back, tock, tock, tock, all the way up, except one: there, near the top, was {step}, still as a picture, and thin as a page, and when {Name} pressed it, it did not feel like a step at all. It felt like paint. "Found you," said {Name}. "You are not a step. You are a painting of one."
+- {Name} tried the shadow test, which is the scientific way to check a step: look at the shadows. Every real step threw a small, neat shadow of its own. But the painted step threw a shadow as big and dark as a doorway, far too big for a flat painting, as if something solid were hiding inside it, holding its breath.
+SETBACK:
+- {Name} climbed all the way to the top of the staircase, and stopped. The lamp was right there, close enough to wave at, and the staircase simply ended, one step too soon, with a gap too wide to jump and too high to climb. Near enough to see. Nowhere near enough to reach.
+- {Name} tried counting the steps in twos, and got fifty pairs and one left over, and tried counting them in a song, and the song came out one note short, and tried counting them backwards, and lost count at the silent step, because there was nothing there to count. The staircase kept its secret in every direction.
+- Then the light began to thin, and the lamps in the windows below were lit one by one, and the great lamp at the top stayed dark. If it was not lit by moonrise, the whole place would feel its way home like moles, bumping into the furniture of the world.
+SETBACK AFTER FIND: 2
+HELPER:
+- {helper} came along and climbed ten steps, listening. "Count with your ears," {hshe} said. "Eyes can be painted for. A real step answers back when you knock. The one that says nothing is the one that is lying."
+- {helper} came by and stood at the foot, looking up. "I have painted a step in my time," {hshe} said, "to mend the look of a staircase. But I never heard of anyone painting one to hide the real one underneath the paint's own shadow. Somebody, once, was very clever, and a little bit naughty."
+HELPER FOUND:
+- {helper} came along just as {Name} was studying {step}. "A painted step cannot hold you up," {hshe} said. "But a shadow can hide the step that can. Step where the shadow is darkest, step once, and step carefully."
+SOLVE:
+- {Name} climbed to the silent step, and did not step on it. {He} stepped beside it, into its big dark shadow, and the shadow held. It was a real step all along, folded flat against the staircase and painted to look like nothing but shade. Up {he} went, one last step, to the very top, and lit the night lamp, and the light went out over {place} like a yawn of gold, and everybody below looked up and started for home.
+- {Name} climbed to the silent step and pressed it, gently, the way you press a secret. The painted step folded down, click, into a real one, solid and true, because it had been a real step all along, hinged and hidden under its own painting. Up went {Name}, one last step, to the very top, and lit the night lamp, and from below came a great cheer, and the sound of a whole place setting off for home at once.
+STRONG: The lamp-lighter's spare lamp oil had been stored in a great barrel at {bridge}, and the barrel had rolled across the path and wedged itself fast, far too heavy to shift. {Name} lifted it with {his} super strength, stood it upright, and rolled it kindly to the side of the path.
+FLY: {Name} flew up high and looked down over {place}: the staircase climbed in a long zigzag, and every step threw its little shadow, except one place near the top where the shadow was as big as a doorway, all on its own. "There," {he} said. "One of those shadows is not a shadow." And {he} floated gently back down.
+FLY EARLY: {Name} flew up high and looked down over {place}, but from above, the staircase was all zigzag and evening, and every step looked exactly like every other step, and the wrong one kept its secret. "Steps are for climbing, not for flying over," {he} said, and floated gently back down.
+PAPA: {papa} climbed the staircase counting out loud, very grandly, and arrived at the top one step short, and sat down on the highest step to think. "Ninety-nine," said {papa}. "I have counted it with my own feet, and my feet are never wrong." Then {papa} counted {papaHis} feet, just to check, and there were two, and {papaHe} felt much better.
+AGES: junior, older

@@ -86,6 +86,11 @@ def check(got):
                 if head != 'WAIT FOR' and not re.match(r'^(a|an|the|some|two|three)\b', t): fix.append(f'{where}: please start with "a", "an", "the" or "some", e.g. a trail of tiny footprints.')
             elif head not in ('TITLE', 'PART'):
                 if not re.search(r'[.!?]"?$', t): fix.append(f'{where}: please end with a full stop, ! or ?.')
+            if head in ('SEARCH', 'HELPER', 'SOLVE') and '{step}' in t:   # the step's own describing words must not be said again next to it
+                for tw in (got.get('STEPS') or []) + (got.get('STEP') or []):
+                    for w in re.findall(r'[a-z]+', tw.lower()):
+                        if w not in ('a','an','the','some','of','and','with','too','for','to','in','on') and w not in core.split() and re.search(r'\b' + w + r'\b', t.lower().replace('{step}', '')):
+                            fix.append(f'{where}: "{w}" is one of the step\'s own words (from STEP/STEPS), so next to {{step}} it can come out twice. Please describe it with other words.'); break
             if head == 'PART' and not t.endswith('?'): fix.append('PART: should be a short question, e.g. Finding the golden egg?')
             if head == 'REFRAIN' and '"' not in t: fix.append(f'{where}: the refrain is something said aloud, so it needs speech marks.')
             if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY', 'FLY EARLY') and re.search(GROUP, re.sub(r'"[^"]*"', '', t), re.I):

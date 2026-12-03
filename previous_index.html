@@ -1473,6 +1473,56 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        compass: {
+            "label": "The Compass That Points to Jam",
+            "emoji": "🧭",
+            "title": "{Name} and the Compass That Points to Jam",
+            "part": "Finding the hamper?",
+            "waitFor": "the hamper to be found",
+            "hard": "The hamper was missing, the picnic was waiting, and the only compass in the place pointed at jam.",
+            "step": "a line of jammy paw prints",
+            "steps": [
+                "a line of jammy paw prints",
+                "a sticky line of jammy paw prints"
+            ],
+            "refrain": [
+                "\"Needle, needle, point the way,\" said {Name}. \"Point to jam, and save the day!\"",
+                "\"Needle, needle, point the way,\" said {Name}, very quietly. \"Point to jam, and don't go astray!\"",
+                "\"Needle, needle, point the way!\" sang {Name}. \"You pointed to jam, and you saved the day!\""
+            ],
+            "start": [
+                "Just after tea, there was a dreadful discovery {inPlace}: the great picnic hamper, packed for tonight's Picnic Under the Stars, had vanished from where it was left, hamper, cloth, sandwiches and all, and in its place was one jammy paw print. If the hamper was not found before moonrise, there would be no picnic, and somebody, somewhere, would be eating it all alone. There was one hope of tracking it: the old compass, whose needle had never in its life pointed north. It pointed to jam.",
+                "That evening, {Name} held the old compass {inPlace} and watched its needle swing, and stop, and point, as steady as a finger. It did not point north. It had never pointed north. It pointed to the nearest jam, wherever the nearest jam might be, and tonight that was either a disaster or a map, depending on how you looked at it. The picnic hamper was lost, and the hamper was full of jam, and the Picnic Under the Stars could not start without it."
+            ],
+            "search": [
+                "{Name} searched {inPlace} the way compasses do: by {spot1}, behind {spot2}, and near {spot3}, holding the compass flat and following its needle. It pointed to a jam sandwich on a windowsill. It pointed to a jam tart on a stall. It pointed to one jammy thumbprint on a gate. All jam, all small, all somebody else's.",
+                "Then the needle did something new: it tipped, and pointed down at the ground at {Name}'s feet, as if the jam were underneath. And there, pressed into the path, was {step}, going away in a dotted, sticky line, each print fresh and shining and smelling of strawberries.",
+                "{Name} tried the leaning test, which is the scientific way to read a jam compass: walk slowly, and watch the needle. For a smear, it trembled. For a tart, it twitched. But every few steps it leaned, hard, in one particular direction, the way a dog leans towards a walk. \"That lean,\" said {Name}, \"is a jar.\""
+            ],
+            "setback": [
+                "Then {Name} passed the place where the picnic things were kept, and the needle gave up entirely and spun in happy circles, because there was jam in jars all around, in every direction at once, and a compass can only point one way at a time.",
+                "{Name} followed the needle to a perfect jam sandwich, sitting on a wall all by itself, and for one hopeful moment the search was over. But the sandwich was somebody's tea, left to cool, and its owner came back for it, and the needle swung on, past it, still leaning, still looking.",
+                "Then the light began to thin, and the picnic rugs were spread in rows, and the plates were laid out with nothing to put on them. If the hamper was not found by moonrise, there would be no Picnic Under the Stars, and somewhere out there, a small somebody would eat a whole picnic alone, which is the loneliest meal there is."
+            ],
+            "helper": [
+                "{helper} came along and watched the needle trembling over a jammy thumbprint. \"It is not broken,\" {hshe} said. \"It is honest. It points to all jam, the great and the small. Your job is not to follow it. Your job is to read how hard it pulls.\"",
+                "{helper} came by, and held the compass, and walked ten slow steps with it, frowning. \"There,\" {hshe} said at last. \"Did you feel it lean? A smear tickles. A tart twitches. But a whole jar, in a hamper, with sandwiches: that leans like a dog on a lead.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"Prints and a leaning needle,\" {hshe} said. \"You have a trail on the ground and a trail in your hand, and they agree. Follow the pair of them, and mind you wipe your chin first.\"",
+            "solve": [
+                "{Name} followed the jammy paw prints and the leaning needle all the way to {snug}, and there was the hamper, and there was a little bear, with the cloth spread neatly and the sandwiches in a row, eating one jam sandwich very slowly, to make it last. \"I found it,\" said the bear. \"And then nobody came, so I thought the picnic was just for me.\" \"It is for everyone,\" said {Name}, \"and especially for you.\" And the Picnic Under the Stars had a bear at the head of the cloth, where a bear should be.",
+                "{Name} followed the jammy paw prints up, and up, to {high}, and there, at the very top, was the hamper, and a little bear sitting beside it with the cloth spread out like a table, looking out over {place} and watching for somebody to share it with. \"You are late,\" said the bear, with enormous relief. \"The jam was getting lonely.\" So they spread the cloth at the top of the world, and the whole place climbed up, and the picnic began under the stars exactly on time."
+            ],
+            "strong": "An enormous jar of pickles for the picnic had rolled off the cart and settled squarely in the middle of the path at {bridge}, far too heavy to roll away and too big to climb over. {Name} lifted it with {his} super strength, carried it to the side and set it down the right way up, with all the pickles still swimming.",
+            "fly": "{Name} flew up high and looked down over {place}: the jammy paw prints shone in the low light, a sticky dotted line that curled away across the ground, stopping and starting where the carrier had stopped and tasted. \"It is a map you could read with your tongue,\" {he} said, and floated gently back down.",
+            "flyEarly": "{Name} flew up high with the compass, but up there the needle could smell jam in every direction at once, and spun like a top. \"It is a walking compass,\" {he} said. \"It only works with your feet on the ground.\" And {he} floated gently back down.",
+            "papa": "{papa} held the compass very carefully, and the needle swung round and pointed at {papa}, dead on, and would not budge. \"I have jam on my chin,\" said {papa}, with dignity. \"From tea. The compass is quite right.\"",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "hamper"
+        },
         bell: {
             "label": "The Bell Nobody Can Hear",
             "emoji": "🔔",
@@ -5602,7 +5652,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["bell", "postbox", "shrinkgiant", "shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
+        ["For older children", ["compass", "bell", "postbox", "shrinkgiant", "shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
@@ -7311,7 +7361,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.07';
+const APP_VERSION = '2.08';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
