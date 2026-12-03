@@ -1948,7 +1948,7 @@ const KIT_LITTLE = {
                 "{Name} sang the beanstalk song again, and it made {tEveryObj} feel braver: \"Up and up and up we climb, one leaf, two leaves, one at a time!\"",
                 "And all the way back down, {Name} sang it the other way round: \"Down and down and down we climb, one leaf, two leaves, one at a time!\""
             ],
-            strong: "When the cloud gave a great big bounce, {Name} held on to everybody with {his} super strength, so that nobody bounced off.",
+            strong: "When the cloud gave a great big bounce, {Name} held on tight with {his} super strength, and the cloud bounced and bounced, but nobody fell off.",
             hard: "The beanstalk swayed and wobbled in the wind, and the cloud still looked very far away.",
             tripOver: "a lumpy bit of cloud",
             part: "Tea with the Cloud Giant?",
