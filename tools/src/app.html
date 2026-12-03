@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.97';
+const APP_VERSION = '1.98';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -654,13 +654,18 @@ function noFriend(s, group) {
     });
     return keep.join(' ').trim();
 }
+/** V1.98: age groups. A story is pitched at its youngest hero. */
+const AGES = ['little', 'junior', 'older', 'adult'], AGE_LABEL = { little: '🧒 Little one (3–6)', junior: '🧑‍🎓 Junior (7–10)', older: '🧑 Older child (11+)', adult: '🧑‍🦳 Grown-up' };
+const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult' : 'little');
+const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
+const probOk = (k, aud) => { const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
 function buildStory(o) {
     const kit = MODES[S.mode].kit, friends = friendList();
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
-    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
+    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -1606,7 +1611,7 @@ function buildHtml() {
     const page = [
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${seasonTop() ? seasonRowHtml() : ''}`,
-        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k]).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes }))).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
         () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}
       <h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
@@ -1735,7 +1740,9 @@ const ADULT_INTRO = 'Please improve this story for grown-ups to enjoy. It is a l
 const forAdult = (s, t) => !storyIsAdult(s) ? t : t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', ADULT_INTRO)
     .replace('a calm, sleepy ending', 'a happy, cosy ending').replace(" Don't make it longer: it's a bedtime story.", " Don't make it longer.")
     .replace('- Keep the last two paragraphs (the goodnight ending) as they are, in the same order.\n', '- You may rework the goodnight ending to suit a grown-up.\n').replace('Keep the time of day consistent (it\'s evening).', 'Keep the time of day consistent.').replace('Keep the gentle tone and use British spelling.', 'Keep it warm and affectionate, and use British spelling.');
-const aiImprove = s => forAdult(s, aiImprove0(s));
+const storyAge = s => { const hs = (s && s.plan && s.plan.heroes) || []; const ks = hs.map(n => (S.children || []).find(c => c.name.trim().toLowerCase() === String(n).trim().toLowerCase())).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
+const forAge = (s, t) => { const a = storyAge(s); if (a !== 'junior' && a !== 'older') return t; return t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', a === 'junior' ? 'Please improve this story for children aged 7 to 10, so that it is a better story and reads well aloud: livelier words, a little gentle peril, humour, and a clever twist, with a kind ending.' : 'Please improve this story for children aged 11 and over, so that it is a better story and reads well aloud: a proper plot, real suspense, wit, and a satisfying ending.').replace(" Don't make it longer: it's a bedtime story.", " Don't make it much longer."); };
+const aiImprove = s => forAdult(s, forAge(s, aiImprove0(s)));
 const aiImprove0 = s => `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
 - Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
@@ -3573,6 +3580,7 @@ function kidWorry(id, k) { kidSet(id, 'worry', k || null); render(); }
 function kidPower(id, k) { const c = childById(id); if (!c) return; c.powers = c.powers || []; c.powers = c.powers.includes(k) ? c.powers.filter(x => x !== k) : c.powers.concat(k); saveSettings(); render(); }
 function kidPron(id, v) { kidSet(id, 'pron', v); render(); }
 function kidAdult(id, v) { kidSet(id, 'adult', v === 'adult'); render(); }
+function kidAgeSet(id, v) { kidSet(id, 'age', v); kidSet(id, 'adult', v === 'adult'); render(); }
 function kidPetKind(id, v) { kidPet(id, 'kind', v); render(); }
 function kidPetPron(id, v) { kidPet(id, 'pron', v); render(); }
 function kidLimit(id, v) { kidSet(id, 'limit', v); render(); }
@@ -3584,7 +3592,7 @@ function openPeople() { openWorld('people'); }
 function personRowHtml(c) {
     const pic = (c.pics || [])[0];
     const face = pic ? `<img class="pface" data-pk="${pic.k}" data-v="${pic.t}" alt="">` : badge(c, 44);
-    const bits = [c.adult ? '🧑 Grown-up' : '🧒 Child', c.pron === 'he' ? 'he' : 'she', c.pet && c.pet.name ? '🐾 ' + esc(c.pet.name) : '', (c.pics || []).length ? '📷 ' + c.pics.length : ''].filter(Boolean).join(' · ');
+    const bits = [AGE_LABEL[ageOf(c)].replace(/ \(.*\)/, ''), c.pron === 'he' ? 'he' : 'she', c.pet && c.pet.name ? '🐾 ' + esc(c.pet.name) : '', (c.pics || []).length ? '📷 ' + c.pics.length : ''].filter(Boolean).join(' · ');
     return `<button class="prow" onclick="personOpen('${c.id}')">${face}<span class="t"><b>${esc(c.name || 'New person')}</b><br><span>${bits}</span></span><span class="chev">▾</span></button>`;
 }
 function personPart(id, key, title, body) {
@@ -3600,8 +3608,8 @@ function personCardHtml(c) {
       
       ${personPart(c.id, 'about', '👤 About', `<p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
         <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
-        <p>This person is:</p>${seg([['', '🧒 A child'], ['adult', '🧑 A grown-up']], c.adult ? 'adult' : '', `kidAdult.bind(null,'${c.id}')`)}
-        <p class="hint" style="margin-top:4px">For a grown-up, Improve with AI rewrites the story for adults to enjoy.</p>
+        <p>Age group:</p>${seg(AGES.map(k => [k, AGE_LABEL[k]]), ageOf(c), `kidAgeSet.bind(null,'${c.id}')`)}
+        <p class="hint" style="margin-top:4px">Stories and Improve with AI are pitched at the youngest hero. Some adventures are only for older children.</p>
         <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
         ${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}`)}
       ${personPart(c.id, 'pics', `📷 Pictures${(c.pics || []).length ? ' (' + c.pics.length + ')' : ''}`, `<p class="hint" style="margin-top:0">Pictures stay on this phone. The main one is ${nm}'s badge. To make a story picture look like ${nm}, attach one when you ask ChatGPT.</p>

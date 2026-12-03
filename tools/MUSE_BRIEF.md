@@ -93,6 +93,7 @@ SOLVE:
 STRONG: one sentence where super strength helps
 FLY: (optional) one sentence where flying helps
 PAPA: (optional) one sentence where the grown-up helps
+AGES: (optional) who it is for, from little, junior, older, adult, e.g. junior, older. Leave it out for everyone.
 ```
 
 ## An example (the real Easter Egg Hunt, in this form)

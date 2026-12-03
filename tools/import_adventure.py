@@ -26,7 +26,7 @@ FIELDS = [  # form heading, kit key, kind, how many lines
  ('PART', 'part', 'one', 1), ('WAIT FOR', 'waitFor', 'one', 1), ('HARD', 'hard', 'one', 1), ('STEP', 'step', 'one', 1),
  ('STEPS', 'steps', 'list', 2), ('REFRAIN', 'refrain', 'list', 3), ('START', 'start', 'list', 2), ('SEARCH', 'search', 'list', 3),
  ('SETBACK', 'setback', 'list', 3), ('HELPER', 'helper', 'list', 2), ('HELPER FOUND', 'helperFound', 'opt1', 1), ('SOLVE', 'solve', 'list', 2),
- ('STRONG', 'strong', 'one', 1), ('FLY', 'fly', 'opt1', 1), ('PAPA', 'papa', 'opt1', 1)]
+ ('STRONG', 'strong', 'one', 1), ('FLY', 'fly', 'opt1', 1), ('PAPA', 'papa', 'opt1', 1), ('AGES', 'ages', 'opt1', 1)]
 US = r'\b(color|colors|colored|colorful|favorite|favorites|mom|mommy|gray|center|neighbor|neighbors|flavor|cozy|pajamas|candy|traveled|traveling|jewelry|realize|realized|organize|apologize|apologized|airplane|cookie|cookies|sidewalk|vacation)\b'
 GROUP = r'\b(everyone|everybody|they|their|them|themselves|each other)\b'
 
@@ -66,6 +66,9 @@ def check(got):
                 if not re.fullmatch(r'[a-z]{3,16}', t): fix.append('KEY: one word, small letters only, e.g. dragon.')
                 continue
             if head in ('LABEL', 'EMOJI'): continue
+            if head == 'AGES':
+                if not re.fullmatch(r'(little|junior|older|adult)(\s*,\s*(little|junior|older|adult))*', t.strip()): fix.append('AGES: a list from little, junior, older, adult, e.g. junior, older')
+                continue
             if t.count('"') % 2: fix.append(f'{where}: the speech marks don\'t pair up (an opening " without a closing one, or the other way round).')
             if re.search(r'\bto[.!?,]*"?\s*$', t) or re.search(r'\bto[.!?]', t): fix.append(f'{where}: a sentence ends with "to". Please reword it.')
             if re.search(r'\bs+h+h+\b', t, re.I): fix.append(f'{where}: please don\'t use "Shhh".')
@@ -104,7 +107,7 @@ def to_js(got):
     for head, key, kind, n in FIELDS:
         v = got.get(head)
         if not v or key == 'key': continue
-        o[key] = v if kind == 'list' else v[0]
+        o[key] = v if kind == 'list' else ([x.strip() for x in v[0].split(',')] if key == 'ages' else v[0])
     return o
 
 def main():
@@ -118,8 +121,9 @@ def main():
     i = kit.index('    problems: {') + len('    problems: {')
     kit = kit[:i] + f'\n        {key}: {body},' + kit[i:]
     j = kit.index('    problemGroups: [') + len('    problemGroups: [')
-    if '"New adventures"' in kit: kit = re.sub(r'("New adventures",\s*\[)', r'\1"' + key + '", ', kit, 1)
-    else: kit = kit[:j] + f'\n        ["New adventures", ["{key}"]],' + kit[j:]
+    grp = 'For older children' if o.get('ages') and 'little' not in o['ages'] else 'New adventures'
+    if f'"{grp}"' in kit: kit = re.sub(r'("' + grp + r'",\s*\[)', r'\1"' + key + '", ', kit, 1)
+    else: kit = kit[:j] + f'\n        ["{grp}", ["{key}"]],' + kit[j:]
     open(KIT, 'w', encoding='utf-8').write(kit)
     print(f'Added "{o["label"]}" to the pieces. Building and testing...')
     subprocess.run([sys.executable, os.path.join(HERE, 'build.py')], check=True)

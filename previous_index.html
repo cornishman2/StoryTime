@@ -6862,7 +6862,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.96';
+const APP_VERSION = '1.97';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -10122,7 +10122,7 @@ function personCardHtml(c) {
     const pics = (c.pics || []).map((p, i) => `<div class="pthumb"><img data-pk="${p.k}" data-v="${p.t}" alt="">${i ? `<button onclick="personPicFirst('${c.id}',${i})" aria-label="Make this the main picture">⭐</button>` : '<span class="main">Main</span>'}<button onclick="personPicRemove('${c.id}',${i})" aria-label="Remove this picture">✕</button></div>`).join('');
     return `<div class="pcard">
       <div class="ptop">${personRowHtml(c).replace('<button class="prow"', '<button class="prow open"').replace('▾', '▴')}</div>
-      <div class="pbtns"><button class="go" style="margin:0" onclick="personClose()">Save and close</button></div>
+      
       ${personPart(c.id, 'about', '👤 About', `<p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
         <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
         <p>This person is:</p>${seg([['', '🧒 A child'], ['adult', '🧑 A grown-up']], c.adult ? 'adult' : '', `kidAdult.bind(null,'${c.id}')`)}
@@ -10198,7 +10198,7 @@ function charCard2(c) {
     const row = rowHtml(open, `thingOpen('${c.id}')`, face, esc(c.name || 'No name yet'), bits);
     if (!open) return row;
     const P = (key, title, body) => personPart(c.id, key, title, body);
-    return `<div class="pcard"><div class="ptop">${row}</div><div class="pbtns"><button class="go" style="margin:0" onclick="thingClose()">Save and close</button></div>
+    return `<div class="pcard"><div class="ptop">${row}</div>
       ${P('about', '🧚 About', `<p>Name</p><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="For example Grumble" oninput="charSet('${c.id}','name',cleanName(this.value))">
         <p>What are they?</p>${seg(Object.keys(kit.charTypes).map(k => [k, kit.charTypes[k].emoji + ' ' + kit.charTypes[k].label]), c.type, `charType.bind(null,'${c.id}')`)}
         ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="For example badger, rabbit, fox or mouse" oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
@@ -10219,19 +10219,19 @@ function placeCard(k) {
     const bits = [placeOff(k) ? '🚫 Hidden' : '✅ In stories', h && (h.pics || []).length ? '📷 ' + h.pics.length : ''].filter(Boolean).join(' · ');
     const row = rowHtml(open, `thingOpen('place:${k}')`, face, esc(p.label), bits);
     if (!open) return row;
-    return `<div class="pcard"><div class="ptop">${row}</div><div class="pbtns"><button class="go" style="margin:0" onclick="thingClose()">Save and close</button></div>
+    return `<div class="pcard"><div class="ptop">${row}</div>
       ${personPart('place:' + k, 'about', '🗺️ In stories', `<p class="hint" style="margin-top:0">Hidden places are never picked for you, and don't show in Make.</p>${seg([['on', '✅ Use in stories'], ['off', '🚫 Hide']], placeOff(k) ? 'off' : 'on', `placeUse.bind(null,'${k}')`)}`)}
-      ${personPart('place:' + k, 'pics', `📷 Pictures${h && (h.pics || []).length ? ' (' + h.pics.length + ')' : ''}`, picsPartBody('place', k, p.label, 'Pictures stay on this phone. The main one shows in this list.'))}</div>`;
+      ${personPart('place:' + k, 'pics', `📷 Pictures${h && (h.pics || []).length ? ' (' + h.pics.length + ')' : ''}`, picsPartBody('place', k, p.label, 'Pictures stay on this phone. The main one shows in this list.'))}<div class="pbtns"><button class="btn" onclick="thingClose()">Save and close</button></div></div>`;
 }
 function homeCard() {
     const open = openThing === 'place:home', h = (S.placePics || {}).home, kit = MODES[S.mode].kit;
     const row = rowHtml(open, "thingOpen('place:home')", faceOf(h, `<span class="kid" style="width:44px;height:44px;font-size:24px;background:#7a4a2c">🏠</span>`), 'Home', esc(homeText() || kit.person.home));
     if (!open) return row;
-    return `<div class="pcard"><div class="ptop">${row}</div><div class="pbtns"><button class="go" style="margin:0" onclick="thingClose()">Save and close</button></div>
+    return `<div class="pcard"><div class="ptop">${row}</div>
       ${personPart('place:home', 'about', '🏠 Your home in stories', `<p class="hint" style="margin-top:0">Stories start and end here. Write it as the story would say it, starting with "the", for example: the little white cottage by the sea. Leave it empty for ${esc(kit.person.home)}.</p>
         <input class="inp" maxlength="60" value="${esc(S.homeText || '')}" placeholder="${esc(kit.person.home)}" oninput="S.homeText=this.value.replace(/[{}<>]/g,'');saveSettings();document.getElementById('home-ok').textContent=homeText()||S.homeText.trim()===''?'':'Please start with the, a or our.'">
         <p class="hint" id="home-ok" style="color:var(--gold)"></p>`)}
-      ${personPart('place:home', 'pics', `📷 Pictures${h && (h.pics || []).length ? ' (' + h.pics.length + ')' : ''}`, picsPartBody('place', 'home', 'Home', 'Pictures stay on this phone. The main one shows in this list.'))}</div>`;
+      ${personPart('place:home', 'pics', `📷 Pictures${h && (h.pics || []).length ? ' (' + h.pics.length + ')' : ''}`, picsPartBody('place', 'home', 'Home', 'Pictures stay on this phone. The main one shows in this list.'))}<div class="pbtns"><button class="btn" onclick="thingClose()">Save and close</button></div></div>`;
 }
 function placeUse(k, v) { S.placeOff = (S.placeOff || []).filter(x => x !== k); if (v === 'off') S.placeOff.push(k); saveSettings(); render(); }
 function thingOpen(id) { openThing = openThing === id ? null : id; openPart = 'about'; editChar = openThing; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }

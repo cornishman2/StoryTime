@@ -36,4 +36,4 @@ SOLVE:
 STRONG: When a fallen star-beam as long as a bus blocked the way at {bridge}, {Name} lifted it with {his} super strength, held it while the sparks streamed past underneath, and set it down so gently that not one spark was squashed.
 FLY: {Name} flew up above {place}, not to follow the trail forwards like everyone else, but to look down and spot where the sparks stopped being a line and started being a hiding place.
 PAPA: {papa} arrived with a flask of hot chocolate, a very long ladder, and no questions at all, set the ladder up to {high} so {Name} could search for sparks from above, and held it steady as a lighthouse while pretending not to mind the view.
-```
+AGES: junior, older, adult
