@@ -19,7 +19,7 @@ START:
 SEARCH:
 - {Name} searched {inPlace} the sensible way first, map or no map: by {spot1}, behind {spot2}, and near {spot3}, listening for the smallest tinkle. There were plenty of small sounds, but not one of them was a bell.
 - Then {Name} followed the map exactly, step by step: across {bridge}, past {spot2}, and straight to the X by {spot1}. {He} looked, and peered, and patted all around, and there was nothing there at all, except {step}, pointing back the way {tThey} had come.
-- Then {Name} sat down and compared the map with the real place, thing by thing. On the map, {spot3} was drawn where {spot1} ought to be, and {bridge} crossed in quite the wrong direction. "It is all backwards," said {Name}. "Every single thing."
+- Then {Name} sat down and compared the map with the real place, thing by thing. On the map, {spot3} stood where {spot1} ought to be, and {bridge} crossed in quite the wrong direction. "It is all backwards," said {Name}. "Every single thing."
 SETBACK:
 - The writing on the map was the hardest part of all. {Name} turned the map sideways to read a wobbly label, and the X jumped away to a whole new place. Turned it back, and the X jumped home again. Reading it was like trying to read a book on a merry-go-round.
 - {Name} followed the map's path in the map's own order, from the first drawing to the last, and arrived, very exactly, back where {tThey} had started, with the whole search still to do. The map had led {tThem} in a perfect, useless circle.

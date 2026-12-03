@@ -1473,6 +1473,55 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        upsidedown: {
+            "label": "The Upside-Down Map",
+            "emoji": "🗺️",
+            "title": "{Name} and the Upside-Down Map",
+            "part": "Finding the bedtime bell?",
+            "waitFor": "the bedtime bell to be found",
+            "hard": "The map was backwards, the light was going, and bedtime was coming with no bell to ring it in.",
+            "step": "a little stone arrow",
+            "steps": [
+                "a little stone arrow",
+                "a mossy little stone arrow"
+            ],
+            "refrain": [
+                "\"Show {meUs} the way, show {meUs} the way,\" said {Name}. \"Little lost bell, {weI} will find you today!\"",
+                "\"Show {meUs} the way, show {meUs} the way,\" said {Name}, very quietly. \"Bedtime is coming, at the end of the day!\"",
+                "\"{We} found the way, {weI} found the way!\" sang {Name}. \"Little gold bell, you are ringing today!\""
+            ],
+            "start": [
+                "Just after tea, a very old map was delivered {inPlace}, smelling of dust and secrets. It showed the whole place, with an X by {spot1}, and underneath, in wobbly letters: THE BEDTIME BELL. Long ago, the first Keeper had hidden the little golden bell, and if {Name} could not find it before moonrise, nobody would hear the bedtime bell, and nobody would know when bedtime was.",
+                "The map had been drawn a hundred years ago by the first Keeper of {place}, who hid the little golden bedtime bell and marked its place with an X. {Name} unfolded it eagerly, and frowned. On the map, {bridge} was on quite the wrong side, and nothing at all was where the map said it should be."
+            ],
+            "search": [
+                "{Name} searched {inPlace} the sensible way first, map or no map: by {spot1}, behind {spot2}, and near {spot3}, listening for the smallest tinkle. There were plenty of small sounds, but not one of them was a bell.",
+                "Then {Name} followed the map exactly, step by step: across {bridge}, past {spot2}, and straight to the X by {spot1}. {He} looked, and peered, and patted all around, and there was nothing there at all, except {step}, pointing back the way {tThey} had come.",
+                "Then {Name} sat down and compared the map with the real place, thing by thing. On the map, {spot3} was drawn where {spot1} ought to be, and {bridge} crossed in quite the wrong direction. \"It is all backwards,\" said {Name}. \"Every single thing.\""
+            ],
+            "setback": [
+                "The writing on the map was the hardest part of all. {Name} turned the map sideways to read a wobbly label, and the X jumped away to a whole new place. Turned it back, and the X jumped home again. Reading it was like trying to read a book on a merry-go-round.",
+                "{Name} followed the map's path in the map's own order, from the first drawing to the last, and arrived, very exactly, back where {tThey} had started, with the whole search still to do. The map had led {tThem} in a perfect, useless circle.",
+                "Then the light began to thin, and somewhere far off, a clock struck the hour before bedtime. If the bell was not found by moonrise, there would be no bedtime bell at all, and {place} would stay up far too late and be very grumpy in the morning."
+            ],
+            "helper": [
+                "{helper} came along and studied the map for a long moment. \"Mapmakers draw truly,\" {hshe} said. \"If everything on a true map is in the wrong place, perhaps the map is not the thing that is wrong. Perhaps the wrong thing is the way it is being held.\"",
+                "{helper} came by, took one look at the map, and tilted {hhis} head sideways, like a puzzled owl. \"When I cannot read a thing,\" {hshe} said, \"I turn it over and try again. Some things are only upside down because nobody has turned them yet.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"A stone arrow never lies,\" {hshe} said. \"It points the way the mapmaker truly walked. What happens to your map if you turn it until the drawn path points that way too?\"",
+            "solve": [
+                "{Name} turned the map upside down, and everything clicked into place, like a key turning. The bridge was on the right side, the spots stood in the right order, and the X sat squarely on {snug}. {He} ran there and peeped in, and there was the little golden bell, bright as a polished penny. {Name} lifted it out and rang it, ting-a-ling, and from every corner of {place} came a great, sleepy sigh: bedtime, at last.",
+                "{Name} laid the map flat, walked round to the other side of it, and read it from there, and laughed out loud, because from that side, everything was the right way up. The X pointed up, up, up to {high}. {He} climbed up to {high}, and there was the little golden bell, waiting as patiently as a bell can wait. {Name} rang it all the way down, ting-a-ling, ting-a-ling, so that everybody below could hear bedtime coming."
+            ],
+            "strong": "The last marker stone on the mapmaker's path had tipped over and lay face down, far too heavy to budge. {Name} lifted it with {his} super strength, set it upright with a grunt of satisfaction, and its carved arrow pointed on.",
+            "fly": "{Name} flew up high and looked down over {place}. From above, {bridge} lay on the other side, and {spot1} and {spot2} had quite swapped places, exactly as if the whole place had been turned like a page. \"It is not the place that is wrong,\" {he} said, and floated gently back down.",
+            "papa": "{papa} spread the map flat, put a smooth pebble on each corner to keep it still, and turned it round and round, very slowly, while {Name} watched, because {papaHe} said maps, like pancakes, sometimes need turning over.",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "bell"
+        },
         clockwork: {
             "label": "The Clockwork Mouse",
             "emoji": "🐭",
@@ -5252,7 +5301,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["clockwork", "comet"]],
+        ["For older children", ["upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
