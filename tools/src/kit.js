@@ -2280,7 +2280,7 @@ const KIT_LITTLE = {
                 "\"Red and orange, yellow and green,\" {tThey} sang softly, \"the brightest rainbow {tWeve} ever seen!\"",
                 "\"Red and orange, yellow and green,\" yawned {Name}, \"the best adventure {tWeve} ever seen.\""
             ],
-            strong: "The way to the rainbow went up a steep hill, and the littlest legs grew tired. So {Name} carried the littlest one up, as easily as a feather.",
+            strong: "The way to the rainbow went up a steep hill, and steep enough to make anybody's legs tired. So {Name} carried all the heavy things up, as easily as a feather, and the climb felt as light as a skip.",
             arriveLast: true,
             sbBefore: true,
             hard: "The rainbow kept moving further away, however far they walked.",
@@ -2689,7 +2689,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "Then, just before the finishing line, a little runner tripped and fell down with a bump. Everyone else rushed past, but {Name} stopped. \"Are you all right?\" {he} asked, and helped the little runner up, and then they crossed the line together, the little runner too, right at the very back. But {helper} gave them the shiniest medals of all. \"These are for kindness,\" {hshe} said. \"And kindness is the best way to win.\"",
-                "Near the end, {Name} saw that a little runner had got stuck in a sticky patch. {Name} stopped, and gently lifted the little runner out, and set it safely back on the path, and then they all crossed the line together, right at the very back, the little runner too. {helper} gave {Name} and the little runner a special gold medal each. \"For stopping to help,\" {hshe} said. \"The kindest runners in the whole race!\" And everybody cheered."
+                "Near the end, {Name} saw that a little runner had got stuck in a sticky patch. {Name} stopped, and gently lifted the little runner out, and set them safely back on the path, and then they all crossed the line together, right at the very back, the little runner too. {helper} gave {Name} and the little runner a special gold medal each. \"For stopping to help,\" {hshe} said. \"The kindest runners in the whole race!\" And everybody cheered."
             ],
             step: "the way round the course",
             steps: ["the way round the course", "the next flag on the course"],
