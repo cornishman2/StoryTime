@@ -2466,7 +2466,7 @@ const KIT_LITTLE = {
             magicHelper: "Then {helper} came along, and saw the problem. \"Two tries already?\" {hshe} said, with a twinkle in {hhis} eye. \"Well, the third try is often the lucky one. Is there anything special about you tonight, I wonder?\"",
             magicSolve: "So for the third try, {Name} had a wonderful idea. Tonight, {Name} {wasW} {changeMany}, and {changeCan}! That was just what was needed. Up {he} {changeGo}, up, up, up, while Nibbles and {helper} cheered from below... and got it! Then down {he} came again, and put the red ball gently into Nibbles's paws. \"Third time lucky!\" cheered everyone, and Nibbles did a little hop of joy. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\"",
             stay: true,
-            strong: "{Name} tried lifting the whole ledge with {his} super strength. Heave! But it was stuck fast, and it didn't budge, not even a tiny bit. \"Even super strength can't do everything,\" {he} laughed. \"We'll have to try something else.\"",
+            strong: "While everyone thought about the next try, {Name} gave the whole ledge a good push with {his} super strength, just to check it was safe. Heave! It didn't budge, not even a tiny bit. \"Good,\" {he} said. \"Nice and solid for climbing.\"",
             papa: "{papa} stood right underneath the ledge, ready in case anyone wobbled. \"Careful now,\" {papaHe} said, puffing a bit. {papa} was a hero, as always.",
             fly: "{Name} flew up to have a closer look, and called down, \"It's right on the very edge, and too big for me to carry all by myself while I fly!\" Then {he} floated back down to help.",
             refrain: [
