@@ -2640,7 +2640,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
-                "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. \"That's it exactly!\" said {helper}. And the duckling snuggled under its mummy's wing."
+                "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
             ],
             step: "some big webbed footprints, much too big to be the duckling's",
             steps: ["some big webbed footprints, much too big to be the duckling's"],
@@ -7414,7 +7414,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.20';
+const APP_VERSION = '2.21';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8318,6 +8318,11 @@ function buildStory(o) {
                   : trail ? (/listening\.\.\. and there (was|were) /.test(t) ? t.replace(/listening\.\.\. and there (was|were) .*$/, 'listening... and somewhere up ahead, very faint, something was still on the move.') : t.replace(/I know where to find (.*?)(,"|\."|!")/, (m, s, e) => 'I can see where ' + s + ' goes next' + e).replace(V, (m, v, j, s) => (v === 'found' ? 'spotted' : v) + ' ' + s + ' again, further on, further than anyone had followed it yet').replace(/ yet in a twinkling\./, ' yet, in a twinkling.'))
                   : t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go next$2').replace(V, (m, v) => vv(v) + ' the way to go next'); }); }
       if (probK === 'bean') { const k = parts.findIndex(t => /all the way to the little cottage, and knocked/.test(t)), c = parts.findIndex(t => /path of stepping-stone clouds/.test(t)); if (k >= 0 && c > k) parts.splice(k, 0, parts.splice(c, 1)[0]); }   // V2.11: the cloud path is found before it is walked
+      if (!(Q0.ages && !Q0.ages.includes('little')) && Q.step && probK !== 'trick') {   // V2.21: in the little ones' adventures too, a second finder finds "the same" thing, not a new one
+          const esc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).map(x => { const f = fill(x); return f.charAt(0).toLowerCase() + f.slice(1); }).filter((x, k, a) => a.indexOf(x) === k).sort((x, y) => y.length - x.length).map(esc).join('|');
+          const V = new RegExp('\\b(found|spotted|there was|there were|where to find|showed them|I\'ve found)( just)? (' + S + ')', 'g'); let seen = {};
+          const ownS = [].concat(Q.solve || [], Q.solveStep || [], (Q.solveByStep || []).map(z => z[1]), Q.helper || [], Q.search || []).filter(z => typeof z === 'string').map(z => String(z).split(/\{[^}]+\}/).map(y => y.trim()).filter(y => y.length >= 15).sort((p1, p2) => p2.length - p1.length)[0]).filter(Boolean);
+          parts.forEach((t, i) => { if (ownS.some(c => t.includes(c))) return; parts[i] = t.replace(V, (m, v, j, x) => { if (!seen[x]) { seen[x] = 1; return m; } return v.replace(/^there was$/, 'there were').replace(/^where to find$/, 'where to find') + (j || '') + ' the same ' + x.replace(/^(a|an|some|the) /, ''); }); }); }
       if (Q.powerStep && /^(a|an) /.test(Q.powerStep)) { const ps = String(Q.powerStep); let seen = 0; parts.forEach((t, i) => { parts[i] = t.split(ps).map((x, k, arr) => k < arr.length - 1 ? x + (seen++ ? 'the same ' + ps.replace(/^(a|an) /, '') : ps) : x).join(''); }); }   // V2.16: the way shown twice is the same way
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed

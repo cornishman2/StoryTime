@@ -2306,7 +2306,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
-                "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. \"That's it exactly!\" said {helper}. And the duckling snuggled under its mummy's wing."
+                "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
             ],
             step: "some big webbed footprints, much too big to be the duckling's",
             steps: ["some big webbed footprints, much too big to be the duckling's"],
