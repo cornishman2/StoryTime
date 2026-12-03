@@ -2586,7 +2586,7 @@ const KIT_LITTLE = {
                     "Just then, along came {helper}, carrying an armful of {sticks}. \"I heard a crash,\" {hshe} said, \"and brought the strongest pieces I could find, to mend it.\" \"Don't mend it!\" said {Name}. \"Build it bigger! Every knocking friend is another pair of hands, and nobody should be left out. Not ever.\" \"Bigger, then!\" said {helper}. \"My armful is only the start.\""
                 ],
                 solve: [
-                    "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried {sticks}, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle.",
+                    "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried {sticks}, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. \"The best part of a den is the door,\" said {Name}, \"because it opens.\"",
                     "Together they built the biggest den {inPlace}: long and wide and tall, with lots of little windows and one great big door. Everyone found a cosy spot inside, big ones and small ones, and nobody was squashed at all. \"The best den ever,\" said {Name}. \"Because it's big enough for all our friends. The best part of a den is the door, because it opens.\""
                 ],
                 step: "a big pile of {sticks}",
@@ -2602,7 +2602,7 @@ const KIT_LITTLE = {
                 hard: "More and more friends kept coming, and the den was much too small.",
                 part: "Building the den for everyone?",
                 solveByStep: [
-                    ["a big pile of {sticks}", "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried the big pile of {sticks}, armful after armful, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle."]
+                    ["a big pile of {sticks}", "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried the big pile of {sticks}, armful after armful, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. \"The best part of a den is the door,\" said {Name}, \"because it opens.\""]
                 ]
             },
             stay: true,
