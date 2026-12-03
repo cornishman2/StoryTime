@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Story Fairy: plug a new adventure from Muse into the story engine, safely.
+
+Usage:  python3 tools/import_adventure.py form.txt
+  - Checks every line of the form against the rules.
+  - If anything is wrong, nothing is changed, and it prints a FIX LIST to paste back to Muse.
+  - If it is all right, it adds the adventure to tools/src/kit.js, builds the app into tools/out/current,
+    makes 3,000 test stories with the new adventure and runs the checks on them.
+"""
+import sys, os, re, json, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+KIT = os.path.join(HERE, 'src', 'kit.js')
+
+# the self-adjusting words a new adventure may use, and what they become
+TOKENS = {
+ '{Name}': "the hero's name (or 'Tula and Sam')", '{He}': 'She / He / They', '{he}': 'she / he / they', '{his}': 'her / his / their', '{him}': 'her / him / them', '{His}': 'Her / His / Their',
+ '{tThey}': "she or they (they only when there's company)", '{TThey}': 'She or They', '{tTheir}': 'her or their', '{tThem}': 'her or them', '{tWere}': 'was or were',
+ '{tEvery}': 'she or everyone', '{TEvery}': 'She or Everyone', '{tEveryObj}': 'her or everyone', '{We}': 'I or We (in speech)', '{weI}': 'I or we (in speech)', '{meUs}': 'me or us (in speech)', '{tUs}': 'me or us (in speech)',
+ '{helper}': "the helper's name", '{hshe}': "the helper's she/he", '{hhis}': "the helper's her/his", '{hher}': "the helper's her/him",
+ '{place}': 'the place, e.g. the Forest', '{inPlace}': 'in the place, e.g. in the Forest', '{spot1}': 'a spot in the place', '{spot2}': 'another spot', '{spot3}': 'a third spot',
+ '{snug}': 'a cosy spot in the place', '{high}': 'a high spot in the place', '{bridge}': 'a crossing in the place', '{groundIn}': 'on the ground there', '{step}': 'the first thing found (from STEP)',
+}
+PAPA_TOKENS = {'{papa}': "the grown-up's name", '{papaHe}': "the grown-up's she/he"}
+FIELDS = [  # form heading, kit key, kind, how many lines
+ ('KEY', 'key', 'one', 1), ('LABEL', 'label', 'one', 1), ('EMOJI', 'emoji', 'one', 1), ('TITLE', 'title', 'one', 1),
+ ('PART', 'part', 'one', 1), ('WAIT FOR', 'waitFor', 'one', 1), ('HARD', 'hard', 'one', 1), ('STEP', 'step', 'one', 1),
+ ('STEPS', 'steps', 'list', 2), ('REFRAIN', 'refrain', 'list', 3), ('START', 'start', 'list', 2), ('SEARCH', 'search', 'list', 3),
+ ('SETBACK', 'setback', 'list', 3), ('HELPER', 'helper', 'list', 2), ('HELPER FOUND', 'helperFound', 'opt1', 1), ('SOLVE', 'solve', 'list', 2),
+ ('STRONG', 'strong', 'one', 1), ('FLY', 'fly', 'opt1', 1), ('PAPA', 'papa', 'opt1', 1)]
+US = r'\b(color|colors|colored|colorful|favorite|favorites|mom|mommy|gray|center|neighbor|neighbors|flavor|cozy|pajamas|candy|traveled|traveling|jewelry|realize|realized|organize|apologize|apologized|airplane|cookie|cookies|sidewalk|vacation)\b'
+GROUP = r'\b(everyone|everybody|they|their|them|themselves|each other)\b'
+
+def parse(text):
+    text = text.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'").replace('—', ', ').replace('–', ', ')
+    heads = {f[0]: f for f in FIELDS}; got = {}; cur = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line: continue
+        m = re.match(r'^([A-Z][A-Z ]+):\s*(.*)$', line)
+        if m and m.group(1).strip() in heads:
+            cur = m.group(1).strip(); got[cur] = []
+            if m.group(2).strip(): got[cur].append(m.group(2).strip())
+        elif cur:
+            got[cur].append(re.sub(r'^[-*•]\s*', '', line))
+    return got
+
+WARN = []
+def check(got):
+    fix = []
+    for head, key, kind, n in FIELDS:
+        v = got.get(head)
+        if not v:
+            if kind != 'opt1': fix.append(f'{head}: missing. Please add it.')
+            continue
+        if kind in ('one', 'opt1') and len(v) != 1: fix.append(f'{head}: should be one line, but has {len(v)}.')
+        if kind == 'list' and len(v) != n: fix.append(f'{head}: needs exactly {n} lines (one per line, starting with "- "), but has {len(v)}.')
+        for i, t in enumerate(v, 1):
+            where = f'{head}' + (f' line {i}' if kind == 'list' else '')
+            ok = dict(TOKENS, **(PAPA_TOKENS if head == 'PAPA' else {}))
+            for tk in re.findall(r'\{[^}]*\}', t):
+                if tk not in ok: fix.append(f'{where}: {tk} is not one of the self-adjusting words. Please use only the ones in the list.')
+            if t.count('{') != t.count('}'): fix.append(f'{where}: a curly bracket is not closed.')
+            if head in ('KEY',):
+                if not re.fullmatch(r'[a-z]{3,16}', t): fix.append('KEY: one word, small letters only, e.g. dragon.')
+                continue
+            if head in ('LABEL', 'EMOJI'): continue
+            if t.count('"') % 2: fix.append(f'{where}: the speech marks don\'t pair up (an opening " without a closing one, or the other way round).')
+            if re.search(r'\bto[.!?,]*"?\s*$', t) or re.search(r'\bto[.!?]', t): fix.append(f'{where}: a sentence ends with "to". Please reword it.')
+            if re.search(r'\bs+h+h+\b', t, re.I): fix.append(f'{where}: please don\'t use "Shhh".')
+            for w in re.findall(US, t, re.I): fix.append(f'{where}: "{w}" is American spelling or wording. Please use the British form.')
+            if head in ('STEP', 'STEPS', 'WAIT FOR'):
+                if re.search(r'[.!?]$', t): fix.append(f'{where}: this is a phrase that goes inside a sentence, so no full stop at the end.')
+                if head != 'WAIT FOR' and not re.match(r'^(a|an|the|some|two|three)\b', t): fix.append(f'{where}: please start with "a", "an", "the" or "some", e.g. a trail of tiny footprints.')
+            elif head not in ('TITLE', 'PART'):
+                if not re.search(r'[.!?]"?$', t): fix.append(f'{where}: please end with a full stop, ! or ?.')
+            if head == 'PART' and not t.endswith('?'): fix.append('PART: should be a short question, e.g. Finding the golden egg?')
+            if head == 'REFRAIN' and '"' not in t: fix.append(f'{where}: the refrain is something said aloud, so it needs speech marks.')
+            if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY') and re.search(GROUP, re.sub(r'"[^"]*"', '', t), re.I):
+                WARN.append(f'{where}: uses a group word ({", ".join(sorted(set(x.lower() for x in re.findall(GROUP, re.sub(chr(34)+"[^"+chr(34)+"]*"+chr(34), "", t), re.I))))}). Fine if someone else is there in that moment. If the child could be on her own, use {{tThey}}, {{tTheir}}, {{tThem}} or {{tEvery}} instead.')
+            if len(t) > 650: fix.append(f'{where}: too long ({len(t)} letters). Please keep each piece under 650.')
+    return fix
+
+def to_js(got):
+    o = {}
+    for head, key, kind, n in FIELDS:
+        v = got.get(head)
+        if not v or key == 'key': continue
+        o[key] = v if kind == 'list' else v[0]
+    return o
+
+def main():
+    got = parse(open(sys.argv[1], encoding='utf-8').read()); fix = check(got)
+    kit = open(KIT, encoding='utf-8').read(); key = (got.get('KEY') or [''])[0]
+    if key and re.search(r'\n        ' + re.escape(key) + r': \{', kit): fix.append(f'KEY: "{key}" is already used. Please choose another.')
+    if fix:
+        print('NOT ADDED. Nothing has changed.\n\n---- FIX LIST: paste this back to Muse ----\nPlease correct these and send the whole form again:'); [print('- ' + f) for f in fix]; sys.exit(1)
+    if WARN: print('Worth a look (not stopping the import):'); [print('  - ' + w) for w in WARN]; print()
+    o = to_js(got); body = json.dumps(o, ensure_ascii=False, indent=4).replace('\n', '\n        ')
+    i = kit.index('    problems: {') + len('    problems: {')
+    kit = kit[:i] + f'\n        {key}: {body},' + kit[i:]
+    j = kit.index('    problemGroups: [') + len('    problemGroups: [')
+    if '"New adventures"' in kit: kit = re.sub(r'("New adventures",\s*\[)', r'\1"' + key + '", ', kit, 1)
+    else: kit = kit[:j] + f'\n        ["New adventures", ["{key}"]],' + kit[j:]
+    open(KIT, 'w', encoding='utf-8').write(kit)
+    print(f'Added "{o["label"]}" to the pieces. Building and testing...')
+    subprocess.run([sys.executable, os.path.join(HERE, 'build.py')], check=True)
+    js = open(os.path.join(HERE, 'checks', 'adventure_check.js')).read().replace('__KEY__', key)
+    open('/tmp/_adv.js', 'w').write(js)
+    subprocess.run([sys.executable, os.path.join(HERE, 'checks', 'pagecheck.py'), '/tmp/_adv.js', '/tmp/_adv.json'], check=True)
+    r = json.load(open('/tmp/_adv.json'))
+    print(f"\nTest stories made: {r['n']}  (errors: {r['err']})")
+    HARD = ['unfilled word', 'undefined or NaN', 'unmatched speech marks', 'sentence ends with to', 'Shhh', 'same sentence twice']
+    bad = {k: v for k, v in r['c'].items() if v and k in HARD}; look = {k: v for k, v in r['c'].items() if v and k not in HARD}
+    for k, v in look.items(): print(f'Worth a look: {k} ({v} stories). Fine if another character is there, e.g. {r["ex"].get(k, "")[:200]}')
+    if not bad and not r['err']: print('\nALL HARD CHECKS PASSED. Ready for a Muse batch.'); return
+    print('\nFAILED. Please fix before a batch:')
+    for k, v in bad.items(): print(f'  {k}: {v} stories   e.g. {r["ex"].get(k, "")[:220]}')
+    if r['err']: print('  stories that could not be made:', r['err'], r.get('errEx'))
+    sys.exit(2)
+main()
