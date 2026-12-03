@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.40';
+const APP_VERSION = '2.41';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -904,10 +904,10 @@ function buildStory(o) {
                   : t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go next$2').replace(V, (m, v) => vv(v) + ' the way to go next'); }); }
       if (probK === 'bean') { const k = parts.findIndex(t => /all the way to the little cottage, and knocked/.test(t)), c = parts.findIndex(t => /path of stepping-stone clouds/.test(t)); if (k >= 0 && c > k) parts.splice(k, 0, parts.splice(c, 1)[0]); }   // V2.11: the cloud path is found before it is walked
       if (!(Q0.ages && !Q0.ages.includes('little')) && Q.step && probK !== 'trick') {   // V2.21: in the little ones' adventures too, a second finder finds "the same" thing, not a new one
-          const esc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).map(x => { const f = fill(x); return f.charAt(0).toLowerCase() + f.slice(1); }).filter((x, k, a) => a.indexOf(x) === k).sort((x, y) => y.length - x.length).map(esc).join('|');
-          const V = new RegExp('\\b(found|spotted|there was|there were|where to find|showed them|I\'ve found)( just)? (' + S + ')', 'g'); let seen = {};
+          const esc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).flatMap(x => /\{/.test(x) && x.split('{')[0].trim().length >= 12 ? [x, x.split('{')[0].trim()] : [x]).map(x => { const f = /\{/.test(x) ? fill(x) : x; return f.charAt(0).toLowerCase() + f.slice(1); }).filter((x, k, a) => a.indexOf(x) === k).sort((x, y) => y.length - x.length).map(esc).join('|');
+          const V = new RegExp('\\b(found|spotted|there(?:, [a-z ]{1,20},)? (?:was|were)|where to find|showed them|I\'ve found)( just)? (' + S + ')', 'gi'); let seen = {};
           const ownS = [].concat(Q.solve || [], Q.solveStep || [], (Q.solveByStep || []).map(z => z[1]), Q.helper || [], Q.search || []).filter(z => typeof z === 'string').map(z => String(z).split(/\{[^}]+\}/).map(y => y.trim()).filter(y => y.length >= 15).sort((p1, p2) => p2.length - p1.length)[0]).filter(Boolean);
-          parts.forEach((t, i) => { if (ownS.some(c => t.includes(c))) return; parts[i] = t.replace(V, (m, v, j, x) => { if (!seen[x]) { seen[x] = 1; return m; } return v.replace(/^there was$/, 'there were').replace(/^where to find$/, 'where to find') + (j || '') + ' the same ' + x.replace(/^(a|an|some|the) /, ''); }); }); }
+          parts.forEach((t, i) => { if (ownS.some(c => t.includes(c))) return; parts[i] = t.replace(V, (m, v, j, x) => { const key = x.toLowerCase().replace(/^(a|an|some|the) /, '').slice(0, 18); if (!seen[key]) { seen[key] = 1; return m; } const pl = /^(some|two|three) /i.test(x) || /s$/.test(x.split(',')[0].trim()); return (pl ? v.replace(/\bwas$/i, 'were') : v.replace(/\bwere$/i, 'was')) + (j || '') + ' the same ' + x.replace(/^(a|an|some|the) /i, ''); }); }); }
       if (Q.powerStep && /^(a|an) /.test(Q.powerStep)) { const ps = String(Q.powerStep); let seen = 0; parts.forEach((t, i) => { parts[i] = t.split(ps).map((x, k, arr) => k < arr.length - 1 ? x + (seen++ ? 'the same ' + ps.replace(/^(a|an) /, '') : ps) : x).join(''); }); }   // V2.16: the way shown twice is the same way
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed

@@ -2884,7 +2884,7 @@ const KIT_LITTLE = {
                 helperKnownIf: null,
                 solveByStep: null
             },
-            strong: "\"I'll look underneath,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and there, underneath, were tiny bird footprints, all leading away towards {high}!",
+            strong: "\"I'll look underneath,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and there, underneath, were some tiny bird footprints, leading away towards {high}!",
             avoid: "crown wobbled|fork in the path|which way",
             refrain: [
                 "\"Shiny, shiny, golden crown,\" said {Name}. \"Where are you? Are you upside down?\"",
@@ -2899,8 +2899,8 @@ const KIT_LITTLE = {
                 null,
                 "So {Name} followed the clues, all the way to the foot of {high}. \"The crown must be up there!\" said {Name}, looking up, and up, and up."
             ],
-            helperKnownIf: "{high}",
-            helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest. And baby birds do love anything gold and shiny.\"",
+            helperKnownIf: "bottle top",
+            helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest.\" \"Then the cheeping is her babies!\" said {Name}. \"And the bottle top, and the sparkles going up: she's been collecting shiny things for her nest, and a crown is the shiniest thing of all!\" \"A crown for a cradle,\" said {helper}, laughing. \"Well, I never.\"",
             solveByStep: [
                 ["a tiny golden feather, floating down from {high}", "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""]
             ],
