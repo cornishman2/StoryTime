@@ -79,6 +79,7 @@ h2.lab{font-size:20px;margin:18px 2px 8px;color:var(--gold)}
 .card h3{margin:0 0 6px;font-size:19px;color:var(--gold)}
 .card p{margin:4px 0 10px;color:var(--soft);font-size:15px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
+.feel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.feel>span{min-width:112px;font-weight:600}.feel .seg{gap:4px;flex-wrap:nowrap}.feel .seg button{padding:6px 9px;font-size:.85em}
 .seg button{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:16px;font-weight:700;border:2px solid transparent}
 .seg button.on{border-color:var(--gold);background:rgba(255,210,122,.15)}
 .seg button:disabled{opacity:.45}
@@ -6854,7 +6855,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.93';
+const APP_VERSION = '1.94';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8226,7 +8227,34 @@ ${aiRules(s)}
 - Reply with only the story: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings, notes or bold text.
 
 `;
-const aiImprove = s => `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
+/** V1.94: a story is for grown-ups when every hero is a grown-up. */
+const storyIsAdult = s => { const hs = (s && s.plan && s.plan.heroes) || []; return hs.length > 0 && hs.every(n => (S.children || []).some(c => c.adult && c.name.trim().toLowerCase() === String(n).trim().toLowerCase())); };
+const FEELS = [['funny', 'Funny', '😄'], ['exciting', 'Exciting', '⚡'], ['naughty', 'Naughty', '😈'], ['spooky', 'Spooky', '👻'], ['mysterious', 'Mysterious', '🔍']];
+const FEEL_TEXT = {
+    kid: { funny: ['Make it a little calmer and less silly.', 'Make it funnier: more silly moments and playful jokes that a young child will giggle at.'],
+        exciting: ['Make it gentler and less exciting: cosy and calm all the way through.', 'Make it more exciting: a bit more suspense, or a race against time, but never real danger.'],
+        naughty: ['Make it less naughty: any mischief stays small and is quickly put right.', 'Make the naughty moments naughtier: cheeky mischief, never unkind or hurtful, and always put right with a proper sorry before the end.'],
+        spooky: ['Take out anything even slightly spooky.', 'Make it a little spooky: shadows, creaks and whispers that turn out to be friendly. A little shivery, never scary.'],
+        mysterious: ['Make it simpler and clearer, with no puzzles.', 'Add a little more mystery: a puzzle or a secret that is solved by the end.'] },
+    adult: { funny: ['Make it gentler, with fewer jokes.', 'Make it much funnier for grown-ups: witty, with affectionate teasing about their real habits and traits.'],
+        exciting: ['Make it calmer and cosier.', 'Make it more thrilling, with real suspense.'],
+        naughty: ['Make it less naughty.', 'Make them properly naughty: mischievous and cheeky, still affectionate, never cruel.'],
+        spooky: ['Take out anything spooky.', 'Make it properly spooky, in a fun ghost-story way.'],
+        mysterious: ['Make it simpler, with no puzzles.', 'Add a proper mystery, with a twist at the end.'] } };
+const feelSummary = i => i ? FEELS.filter(f => (i.dials || {})[f[0]]).map(f => (i.dials[f[0]] > 0 ? 'more ' : 'less ') + f[0]).concat((i.extra || '').trim() ? ['"' + i.extra.trim() + '"'] : []).join(', ') : '';
+const feelText = (s, i) => {
+    const T = FEEL_TEXT[storyIsAdult(s) ? 'adult' : 'kid'], d = (i && i.dials) || {}, ex = ((i && i.extra) || '').replace(/[<>{}]/g, '').trim();
+    const lines = FEELS.filter(f => d[f[0]]).map(f => '- ' + T[f[0]][d[f[0]] > 0 ? 1 : 0]);
+    if (ex) lines.push('- The person asking also says: ' + ex);
+    if (!lines.length) return '';
+    return 'The person asking would like these changes:\n' + lines.join('\n') + '\n' + (storyIsAdult(s) ? '- Whatever they ask, keep it affectionate, never cruel, and nothing rude or crude: it must be safe to show anyone.\n' : '- Whatever they ask, it is still a bedtime story for a young child: never frightening, never unkind, and the ending stays calm and sleepy.\n') + '\n';
+};
+const ADULT_INTRO = 'Please improve this story for grown-ups to enjoy. It is a light-hearted, affectionate story about a real adult friend, made with a children\'s story app, so rewrite it for an adult reader: witty and warm, gently teasing their real traits, and good to read aloud.';
+const forAdult = (s, t) => !storyIsAdult(s) ? t : t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', ADULT_INTRO)
+    .replace('a calm, sleepy ending', 'a happy, cosy ending').replace(" Don't make it longer: it's a bedtime story.", " Don't make it longer.")
+    .replace('- Keep the last two paragraphs (the goodnight ending) as they are, in the same order.\n', '- You may rework the goodnight ending to suit a grown-up.\n').replace('Keep the time of day consistent (it\'s evening).', 'Keep the time of day consistent.').replace('Keep the gentle tone and use British spelling.', 'Keep it warm and affectionate, and use British spelling.');
+const aiImprove = s => forAdult(s, aiImprove0(s));
+const aiImprove0 = s => `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
 - Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
 - If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
@@ -8234,6 +8262,7 @@ const aiImprove = s => `Please improve this bedtime story for young children, so
 - Only the people (the children, their friends and Papa) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters stay as they are.
 ${aiRules(s)}
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
+- If the story has a short rhyming refrain, keep it, and keep it rhyming.
 - Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed.
 
 `;
@@ -8449,11 +8478,11 @@ function pictureBox(s) {   // under the story: get a picture, or add one
 // V0.23: one Improve page: Copy for AI, the story, the picture, Save or Cancel.
 // =====================================================================
 let imp = null;   // { text, pic (a new picture), picUrl, noPic (remove it), changes }
-function openImprove() { if (!cur) return; stopReading(); imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; go('improve'); }
+function openImprove() { if (!cur) return; stopReading(); imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false, dials: {}, extra: '' }; go('improve'); }
 const impStory = () => { const r = parseStory(imp.text, cur.title); return { title: r.title, paras: r.paras }; };
 function copyForAI() {
     const st = cur;
-    const text = aiFor(st) + `Here is the story:\n\n` + storyText(st);   // the words only: the picture is a separate step, in ChatGPT
+    const text = aiFor(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);   // the words only: the picture is a separate step, in ChatGPT
     copyText(text, 'Story copied for the AI'); imp.copied = true; render();
 }
 async function impPasteStory() {
@@ -8498,20 +8527,25 @@ function improveHtml() {
     const step = (n, t) => `<h2 class="step"><span>${n}</span>${t}</h2>`;
     return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Improve the story</h1></div>
       ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 This story is to be told in rhyme: the AI will turn it into verse.</div>` : ''}
-      ${step(1, 'Copy your story')}
+      ${step(1, 'Choose the feel (optional)')}
+      <p class="hint" style="margin-top:0">Leave these alone for the usual improvements. ${storyIsAdult(cur) ? 'This story is about a grown-up, so the AI writes it for adults.' : 'Even on More, it stays a gentle bedtime story.'}</p>
+      ${FEELS.map(([k, l, e]) => `<div class="feel"><span>${e} ${l}</span>${seg([[-1, 'Less'], [0, 'As it is'], [1, 'More']], (imp.dials || {})[k] || 0, `impDial.bind(null,'${k}')`)}</div>`).join('')}
+      <input class="inp" maxlength="140" placeholder="Anything else? For example: make her even naughtier" value="${esc(imp.extra || '')}" oninput="imp.extra=this.value;imp.copied=false">
+      ${step(2, 'Copy your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
       <button class="btn wide" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Copy the story for the AI'}</button>
       <p class="hint">This copies the story, with instructions for the AI to improve it.</p>
-      ${step(2, 'Ask the AI')}
+      ${step(3, 'Ask the AI')}
       <p class="hint" style="margin-top:0"><b>Claude is best for the words:</b> it keeps the story the right length and keeps your family traditions. Open it, start a new chat, paste into the message box and send. When it has replied, tap the copy button under its reply.</p>
       <a class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
       <p class="hint">Claude can't draw pictures. For a picture, see step 4.</p>
-      ${step(3, 'Paste the improved story')}
+      ${step(4, 'Paste the improved story')}
+      <p class="hint" style="margin-top:0">⚠️ The AI rewrites the story. Please read it ${storyIsAdult(cur) ? 'before sharing it' : 'before reading it aloud'}.</p>
       <button class="btn wide" onclick="impPasteStory()">📥 Paste the AI's reply here</button>
       <textarea class="inp" id="imp-text" rows="10" placeholder="The improved story will appear here." oninput="impTyped(this.value)">${esc(imp.text)}</textarea>
       <p class="hint" id="imp-status">${impStatus()}</p>
       <button class="small" style="margin-top:2px" onclick="impMyself()">✏️ Or edit the story myself</button>
-      ${step(4, 'Add the picture')}
+      ${step(5, 'Add the picture')}
       <p class="hint" style="margin-top:0"><b>ChatGPT is best for the picture.</b> Tap the button below to copy the picture request, paste it into ChatGPT and send. When it has drawn the picture, press and hold it and tap Save (or Copy), then come back here.</p>
       <button class="btn wide" onclick="copyText(picturePrompt(cur),'Picture request copied')">🎨 Copy the picture request</button>
       <a class="btn wide" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a>
@@ -8520,10 +8554,11 @@ function improveHtml() {
       <button class="btn wide" onclick="impPastePic()">📥 Paste the AI's picture here</button>
       <button class="btn wide" onclick="impChoosePic()">📷 Choose a picture from my phone</button>
       ${imp.picUrl ? `<button class="small" style="margin-top:8px" onclick="impRemovePic()">Don't add this picture</button>` : ''}
-      ${step(5, 'Save')}
+      ${step(6, 'Save')}
       <button class="go" id="imp-save" onclick="impSave()">Save</button>
       <button class="alt" onclick="impCancel()">Cancel: keep the story as it was</button>`;
 }
+function impDial(k, v) { imp.dials = imp.dials || {}; imp.dials[k] = v; imp.copied = false; render(); }
 function impCancel() { if (imp && imp.picUrl) URL.revokeObjectURL(imp.picUrl); imp = null; go('story'); }
 function impSave() {
     const textChanged = impHasStory(), picChanged = impHasPic(), st = textChanged ? impStory() : cur;
@@ -8827,7 +8862,7 @@ function learnFrom(old, title, paras, changes) {
         if (kept < 0.4) { c[0]++; cut.push(t); if (!learn.sample[k]) learn.sample[k] = t.slice(0, 200); } else if (kept >= 0.6) c[1]++;
     });
     learn.n = (learn.n || 0) + 1; LS.set('learn', learn);
-    improvLog.push({ at: Date.now(), ver: (old.plan && old.plan.ver) || '', impVer: APP_VERSION, title: old.title, orig: old.paras, imp: paras, newTitle: title, changes, cut: cut.length });
+    improvLog.push({ at: Date.now(), feel: feelSummary(imp), adult: storyIsAdult(old), ver: (old.plan && old.plan.ver) || '', impVer: APP_VERSION, title: old.title, orig: old.paras, imp: paras, newTitle: title, changes, cut: cut.length });
     improvLog = improvLog.slice(-30); LS.set('improvLog', improvLog);
 }
 function learnHtml() {
@@ -8982,7 +9017,7 @@ function learnForClaude() {
     if (top.length) out += `\nLINES THE AI KEEPS CUTTING (cut / kept):\n` + top.map(k => `- ${tot[k][0]}/${tot[k][1]} [${k}] ${learn.sample[k] || ''}`).join('\n') + '\n';
     const used = [];
     for (const e of list) {
-        const one = `\n=== ${e.title} ===${e.ver ? ' (made with V' + e.ver + ')' : ''}\nORIGINAL:\n${e.orig.join('\n\n')}\n\nIMPROVED (${e.newTitle}):\n${e.imp.join('\n\n')}\n${e.changes ? '\nAI CHANGES: ' + e.changes + '\n' : ''}`;
+        const one = `\n=== ${e.title} ===${e.ver ? ' (made with V' + e.ver + ')' : ''}${e.adult ? ' (grown-up)' : ''}${e.feel ? '\nFEEL ASKED FOR: ' + e.feel : ''}\nORIGINAL:\n${e.orig.join('\n\n')}\n\nIMPROVED (${e.newTitle}):\n${e.imp.join('\n\n')}\n${e.changes ? '\nAI CHANGES: ' + e.changes + '\n' : ''}`;
         if (used.length && out.length + one.length > 55000) break;   // a WhatsApp message can't be much longer than this
         out += one; used.push(e);
     }
@@ -9937,6 +9972,8 @@ function kidCardHtml(c) {
     return `<div class="kidedit">
       <p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
       <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
+      <p>This person is:</p>${seg([['', 'A child'], ['adult', 'A grown-up']], c.adult ? 'adult' : '', `kidAdult.bind(null,'${c.id}')`)}
+      <p class="hint" style="margin-top:4px">For a grown-up, Improve with AI rewrites the story for adults to enjoy.</p>
       <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
       <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
       <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}
@@ -10053,6 +10090,7 @@ function kidPalRemove(id, i) { const c = childById(id); if (!c) return; c.friend
 function kidWorry(id, k) { kidSet(id, 'worry', k || null); render(); }
 function kidPower(id, k) { const c = childById(id); if (!c) return; c.powers = c.powers || []; c.powers = c.powers.includes(k) ? c.powers.filter(x => x !== k) : c.powers.concat(k); saveSettings(); render(); }
 function kidPron(id, v) { kidSet(id, 'pron', v); render(); }
+function kidAdult(id, v) { kidSet(id, 'adult', v === 'adult'); render(); }
 function kidPetKind(id, v) { kidPet(id, 'kind', v); render(); }
 function kidPetPron(id, v) { kidPet(id, 'pron', v); render(); }
 function kidLimit(id, v) { kidSet(id, 'limit', v); render(); }
