@@ -85,6 +85,7 @@ h2.lab{font-size:20px;margin:18px 2px 8px;color:var(--gold)}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pbtns .btn{margin:0}
 .ppart{border-top:1px solid rgba(255,255,255,.08)}.phead{display:flex;justify-content:space-between;width:100%;padding:12px 2px;color:inherit;font-size:16px;font-weight:700;text-align:left}.ppart.on .phead{color:var(--gold)}.pbody{padding:0 2px 12px}.pbody p{margin:12px 0 6px}
 .pthumbs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.pthumb{position:relative;width:84px;height:84px}.pthumb img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:rgba(255,255,255,.1)}.pthumb button{position:absolute;top:2px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px}.pthumb button:last-child{right:2px}.pthumb button:first-of-type:not(:last-child){left:2px}.pthumb .main{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:8px}
+.wbig{padding:18px 14px;margin:10px 0}.wbig .e{font-size:34px}
 .feel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.feel>span{min-width:112px;font-weight:600}.feel .seg{gap:4px;flex-wrap:nowrap}.feel .seg button{padding:6px 9px;font-size:.85em}
 .seg button{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:16px;font-weight:700;border:2px solid transparent}
 .seg button.on{border-color:var(--gold);background:rgba(255,210,122,.15)}
@@ -6861,7 +6862,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.95';
+const APP_VERSION = '1.96';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7184,7 +7185,7 @@ function buildStory(o) {
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
-    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
+    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -7308,7 +7309,7 @@ function buildStory(o) {
         Name: andList(names), each: group ? ' each' : '', itThem: group ? 'them' : 'it', pocket: group ? 'pockets' : 'pocket', a_hero: aHero, he, him, his, He, His, place: P.place, Place: P.Place, inPlace: P.inPlace,
         hshe: P.hshe, HShe: cap(P.hshe), hher: P.hshe === 'he' ? 'him' : 'her', hhis: P.hshe === 'he' ? 'his' : 'her',
         spot1: spots[0], spot2: spots[1], spot3: spots[2], snug: P.snug, sound: P.sound, storm: P.storm,
-        high: P.high, groundIn: P.groundIn, home: H.home, bed: group ? kit.person.bedMany : H.bed, bridge: P.bridge,
+        high: P.high, groundIn: P.groundIn, home: sh.fiction ? H.home : (homeText() || H.home), bed: group ? kit.person.bedMany : H.bed, bridge: P.bridge,
         friend: F.none ? '§F' : F.name, friendName: F.none ? '§F' : F.name, a_friend: F.kind, friendFull: F.full, friendHello: F.hello, friendBed: F.bed,
         fhe: F.none ? '§F' : fhe ? 'he' : 'she', fhim: F.none ? '§F' : fhe ? 'him' : 'her', fhis: F.none ? '§F' : fhe ? 'his' : 'her', FHe: F.none ? '§F' : fhe ? 'He' : 'She', FHis: F.none ? '§F' : fhe ? 'His' : 'Her',
         naughty: N ? N.name : '', naughtyFull: N ? N.full : '', naughtyJoin: N ? N.join : '',
@@ -7427,7 +7428,7 @@ function buildStory(o) {
         const pr = group ? 'they' : list[0].pron === 'he' ? 'he' : 'she', [a, b, c, d, e] = PRONOUNS[pr];
         const single = !group && list[0].char ? list[0] : null;
         Object.assign(tok, { Name: andList(names), he: a, him: b, his: c, He: d, His: e, a_hero: castPhrase(list),
-            home: single ? single.home : kit.person.home, bed: single ? single.bed : group ? kit.person.bedMany : kit.person.bed });
+            home: single ? single.home : (homeText() || kit.person.home), bed: single ? single.bed : group ? kit.person.bedMany : kit.person.bed });
     };
 
     // --- Beginning ---
@@ -7772,15 +7773,15 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = Object.assign({ heroes: [], themes: [], length: 'short' }, LS.get('choice', {})), pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
-const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story', 'allset', 'people'];
+const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story', 'allset', 'people', 'world'];
 function tabsHtml() {
-    const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'], people: ['people'] };
+    const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'], people: ['people'], world: ['world'] };
     const t = (scr, icon, label, fn) => `<button class="${on[scr].includes(screen) ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
-    return `<nav class="tabs"><div class="in">${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('story', '📖', 'Story', "go('story')")}${t('people', '👥', 'People', 'openPeople()')}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
+    return `<nav class="tabs"><div class="in">${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('story', '📖', 'Story', "go('story')")}${t('world', '🌍', 'World', 'openWorld()')}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
 }
 function render() {
     if (screen === 'build' && !remakeFrom) saveChoice();
-    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml, people: peopleHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml, people: peopleHtml, world: worldHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
     document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build');
     if (screen === 'story') applyFont();
@@ -8161,7 +8162,7 @@ function buildHtml() {
 let moreOpen = false;
 /** Where: in groups, near to far, then magical. */
 function placeTilesHtml(kit) {
-    return tiles('place', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3') + (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k]).map(k => [k, kit.places[k]])), 'g3')).join('');
+    return tiles('place', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3') + (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k] && !placeOff(k)).map(k => [k, kit.places[k]])), 'g3')).join('');
 }
 /** In December, the special day sits with the main choices (Christmas is first in the list). */
 function isSeasonNow(k) { const d = new Date(window.__now || Date.now()), m = d.getMonth(), day = d.getDate(); return k === 'christmas' ? (m === 11 && day <= 26) : k === 'easter' ? (m === 2 && day >= 15) || (m === 3 && day <= 30) : false; }   // V1.47: special-day adventures are only picked at random near the day
@@ -10104,7 +10105,7 @@ function kidResetNight(id) { const t = LS.get('told', {}); if (t.counts) { delet
 function kidAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }; S.children.push(c); saveSettings(); editKid = c.id; render(); setTimeout(() => { const i = document.querySelector('.kidedit .inp'); if (i) i.focus(); }, 50); }
 // V1.95: the People tab. One list, like Places in Trekta: tap a person to open them, each part folds out, pictures kept on this phone.
 let openPerson = null, openPart = 'about';
-function openPeople() { requirePin(() => { pinOk = true; pinThen = null; editKid = null; go('people'); }, 'Type your PIN to see the people'); }
+function openPeople() { openWorld('people'); }
 function personRowHtml(c) {
     const pic = (c.pics || [])[0];
     const face = pic ? `<img class="pface" data-pk="${pic.k}" data-v="${pic.t}" alt="">` : badge(c, 44);
@@ -10166,6 +10167,91 @@ function personPicAdd(id) {
 }
 function personPicFirst(id, n) { const c = childById(id); if (!c || !c.pics || !c.pics[n]) return; const p = c.pics.splice(n, 1)[0]; c.pics.unshift(p); saveSettings(); render(); toast('That is now the main picture'); }
 function personPicRemove(id, n) { const c = childById(id); if (!c || !c.pics || !c.pics[n]) return; sheet('Remove this picture?', 'Only the picture is removed.', 'Remove', async () => { const p = c.pics.splice(n, 1)[0]; await audioDel(p.k); saveSettings(); render(); }); }
+
+// V1.96: the World tab: People, Characters and Places, all in the same style. Places only take safe changes: hide one, add pictures, name your home.
+let worldSec = '', openThing = null;
+function openWorld(sec) { requirePin(() => { pinOk = true; pinThen = null; editKid = null; editChar = null; openPerson = null; openThing = null; worldSec = sec || ''; go('world'); }, 'Type your PIN to open the story world'); }
+const placeOff = k => (S.placeOff || []).includes(k);
+const homeText = () => { const t = String(S.homeText || '').trim().replace(/[.!?,;:]+$/, '').replace(/[{}<>]/g, ''); return /^(the|a|an|our|my) \S/i.test(t) && t.length <= 60 ? t.charAt(0).toLowerCase() + t.slice(1) : ''; };
+/** Pictures for anything in the World: a person, a character or a place. */
+const picHolder = (kind, id) => kind === 'kid' ? childById(id) : kind === 'char' ? charById(id) : ((S.placePics = S.placePics || {})[id] = S.placePics[id] || { pics: [] });
+function thingPicAdd(kind, id) {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
+    i.onchange = async () => { const h = picHolder(kind, id); if (!h) return; h.pics = h.pics || [];
+        for (const f of Array.from(i.files || [])) { const small = await shrinkPicture(f); if (!small) continue; const k = kind + '|' + id + '|' + Date.now() + Math.random().toString(36).slice(2, 6); await audioPut(k, small); h.pics.push({ k, t: Date.now() }); }
+        saveSettings(); render(); toast('Picture added'); };
+    i.click();
+}
+function thingPicFirst(kind, id, n) { const h = picHolder(kind, id); if (!h || !h.pics || !h.pics[n]) return; h.pics.unshift(h.pics.splice(n, 1)[0]); saveSettings(); render(); toast('That is now the main picture'); }
+function thingPicRemove(kind, id, n) { const h = picHolder(kind, id); if (!h || !h.pics || !h.pics[n]) return; sheet('Remove this picture?', 'Only the picture is removed.', 'Remove', async () => { const p = h.pics.splice(n, 1)[0]; await audioDel(p.k); saveSettings(); render(); }); }
+function picsPartBody(kind, id, name, note) {
+    const h = picHolder(kind, id) || {}, ps = h.pics || [];
+    const th = ps.map((p, i) => `<div class="pthumb"><img data-pk="${p.k}" data-v="${p.t}" alt="">${i ? `<button onclick="thingPicFirst('${kind}','${id}',${i})" aria-label="Make this the main picture">⭐</button>` : '<span class="main">Main</span>'}<button onclick="thingPicRemove('${kind}','${id}',${i})" aria-label="Remove this picture">✕</button></div>`).join('');
+    return `<p class="hint" style="margin-top:0">${note || `Pictures stay on this phone. The main one is ${esc(name)}'s badge.`}</p><div class="pthumbs">${th || '<span style="color:var(--soft)">No pictures yet</span>'}</div><button class="btn" onclick="thingPicAdd('${kind}','${id}')">📷 Add pictures</button>`;
+}
+const faceOf = (h, fallback) => { const p = h && (h.pics || [])[0]; return p ? `<img class="pface" data-pk="${p.k}" data-v="${p.t}" alt="">` : fallback; };
+function rowHtml(open, onclick, face, title, bits) { return `<button class="prow${open ? ' open' : ''}" onclick="${onclick}">${face}<span class="t"><b>${title}</b><br><span>${bits}</span></span><span class="chev">${open ? '▴' : '▾'}</span></button>`; }
+function charCard2(c) {
+    const kit = MODES[S.mode].kit, T = kit.charTypes[c.type] || kit.charTypes.giant, pl = kit.places[c.place], open = openThing === c.id;
+    const face = faceOf(c, `<span class="kid" style="width:44px;height:44px;font-size:24px;background:#c7c2e8">${T.emoji}</span>`);
+    const bits = [esc(T.label), pl ? 'lives ' + esc(pl.inPlace) : '', c.gate ? '🗝️ gatekeeper' : '', c.spell ? '🪄 under a spell' : '', (c.pics || []).length ? '📷 ' + c.pics.length : ''].filter(Boolean).join(' · ');
+    const row = rowHtml(open, `thingOpen('${c.id}')`, face, esc(c.name || 'No name yet'), bits);
+    if (!open) return row;
+    const P = (key, title, body) => personPart(c.id, key, title, body);
+    return `<div class="pcard"><div class="ptop">${row}</div><div class="pbtns"><button class="go" style="margin:0" onclick="thingClose()">Save and close</button></div>
+      ${P('about', '🧚 About', `<p>Name</p><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="For example Grumble" oninput="charSet('${c.id}','name',cleanName(this.value))">
+        <p>What are they?</p>${seg(Object.keys(kit.charTypes).map(k => [k, kit.charTypes[k].emoji + ' ' + kit.charTypes[k].label]), c.type, `charType.bind(null,'${c.id}')`)}
+        ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="For example badger, rabbit, fox or mouse" oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
+        <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `charPick.bind(null,'${c.id}','pron')`)}`)}
+      ${P('home', '🏡 Where they live', `<p class="hint" style="margin-top:0">Stories set there will have them as the helper.</p>${seg(Object.keys(kit.places).filter(k => !kit.places[k].make).map(k => [k, kit.places[k].emoji + ' ' + kit.places[k].label]), c.place, `charPick.bind(null,'${c.id}','place')`)}
+        <p>Their home</p><input class="inp" maxlength="40" value="${esc(c.house || '')}" placeholder="${esc(T.house)}" oninput="charSet('${c.id}','house',this.value.replace(/[{}<>]/g,''))">`)}
+      ${P('pics', `📷 Pictures${(c.pics || []).length ? ' (' + c.pics.length + ')' : ''}`, picsPartBody('char', c.id, c.name || 'them') + `<p>What they look like, in words (for AI pictures)</p><input class="inp" maxlength="200" value="${esc(c.look || '')}" placeholder="${esc((kit.charTypes[c.type] || {}).look || '')}" oninput="charSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">`)}
+      ${P('char', '🎭 Character', `<p>Something special about them (optional). Write it as you'd say it, for example: his big tummy grumbles when he is hungry</p><input class="inp" maxlength="80" value="${esc(c.quirk || '')}" oninput="charSet('${c.id}','quirk',this.value.replace(/[{}<>]/g,''))">
+        ${traitsEditorHtml('char:' + c.id, (kit.traitDefaults.type || {})[c.type])}
+        <p>Kind, or under a spell? A spellbound character behaves badly as the Naughty one, until kindness breaks the spell and they're good again.</p>${seg([['kind', '😊 Kind'], ['spell', '🪄 Under a spell']], c.spell ? 'spell' : 'kind', `charSpell.bind(null,'${c.id}')`)}`)}
+      ${P('gate', '🗝️ The Secret Way', `<p class="hint" style="margin-top:0">A gatekeeper looks after the Secret Way into where they live, and chants as everyone goes through.</p>${seg([['no', 'No'], ['yes', '🗝️ Gatekeeper']], c.gate ? 'yes' : 'no', `charGate.bind(null,'${c.id}')`)}
+        <p>Their chant (optional)</p><input class="inp" maxlength="240" value="${esc(c.chant || '')}" placeholder="Leave empty for none" oninput="charSet('${c.id}','chant',this.value.replace(/[{}<>]/g,''))">`)}
+      <div class="pbtns"><button class="btn" onclick="thingClose()">Save and close</button><button class="btn red" onclick="charRemove('${c.id}')">Delete ${esc(c.name || 'them')}</button></div></div>`;
+}
+function placeCard(k) {
+    const kit = MODES[S.mode].kit, p = kit.places[k], open = openThing === 'place:' + k, h = (S.placePics || {})[k];
+    const face = faceOf(h, `<span class="kid" style="width:44px;height:44px;font-size:24px;background:#2c3a7a">${p.emoji}</span>`);
+    const bits = [placeOff(k) ? '🚫 Hidden' : '✅ In stories', h && (h.pics || []).length ? '📷 ' + h.pics.length : ''].filter(Boolean).join(' · ');
+    const row = rowHtml(open, `thingOpen('place:${k}')`, face, esc(p.label), bits);
+    if (!open) return row;
+    return `<div class="pcard"><div class="ptop">${row}</div><div class="pbtns"><button class="go" style="margin:0" onclick="thingClose()">Save and close</button></div>
+      ${personPart('place:' + k, 'about', '🗺️ In stories', `<p class="hint" style="margin-top:0">Hidden places are never picked for you, and don't show in Make.</p>${seg([['on', '✅ Use in stories'], ['off', '🚫 Hide']], placeOff(k) ? 'off' : 'on', `placeUse.bind(null,'${k}')`)}`)}
+      ${personPart('place:' + k, 'pics', `📷 Pictures${h && (h.pics || []).length ? ' (' + h.pics.length + ')' : ''}`, picsPartBody('place', k, p.label, 'Pictures stay on this phone. The main one shows in this list.'))}</div>`;
+}
+function homeCard() {
+    const open = openThing === 'place:home', h = (S.placePics || {}).home, kit = MODES[S.mode].kit;
+    const row = rowHtml(open, "thingOpen('place:home')", faceOf(h, `<span class="kid" style="width:44px;height:44px;font-size:24px;background:#7a4a2c">🏠</span>`), 'Home', esc(homeText() || kit.person.home));
+    if (!open) return row;
+    return `<div class="pcard"><div class="ptop">${row}</div><div class="pbtns"><button class="go" style="margin:0" onclick="thingClose()">Save and close</button></div>
+      ${personPart('place:home', 'about', '🏠 Your home in stories', `<p class="hint" style="margin-top:0">Stories start and end here. Write it as the story would say it, starting with "the", for example: the little white cottage by the sea. Leave it empty for ${esc(kit.person.home)}.</p>
+        <input class="inp" maxlength="60" value="${esc(S.homeText || '')}" placeholder="${esc(kit.person.home)}" oninput="S.homeText=this.value.replace(/[{}<>]/g,'');saveSettings();document.getElementById('home-ok').textContent=homeText()||S.homeText.trim()===''?'':'Please start with the, a or our.'">
+        <p class="hint" id="home-ok" style="color:var(--gold)"></p>`)}
+      ${personPart('place:home', 'pics', `📷 Pictures${h && (h.pics || []).length ? ' (' + h.pics.length + ')' : ''}`, picsPartBody('place', 'home', 'Home', 'Pictures stay on this phone. The main one shows in this list.'))}</div>`;
+}
+function placeUse(k, v) { S.placeOff = (S.placeOff || []).filter(x => x !== k); if (v === 'off') S.placeOff.push(k); saveSettings(); render(); }
+function thingOpen(id) { openThing = openThing === id ? null : id; openPart = 'about'; editChar = openThing; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
+function thingClose() { const c = charById(openThing); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openThing = null; editChar = null; saveSettings(); render(); toast('Saved'); }
+function charAdd2() { charsAll(); const c = { id: newId('c'), name: '', type: 'fairy', pron: 'she', place: 'fairyland', house: '', quirk: '', spell: false }; S.chars.push(c); saveSettings(); openThing = c.id; editChar = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
+function worldHtml() {
+    const kit = MODES[S.mode].kit, back = `<button class="back" onclick="worldSec='';openPerson=null;openThing=null;editKid=null;editChar=null;render()" aria-label="Back">←</button>`;
+    if (worldSec === 'people') return peopleHtml().replace('<div class="top"><h1>People</h1></div>', `<div class="top">${back}<h1>👥 People</h1></div>`);
+    if (worldSec === 'chars') { charsAll(); S.chars = S.chars.filter(c => c.name.trim() || c.id === openThing);
+        return `<div class="top">${back}<h1>🧚 Characters</h1></div><p class="hint" style="margin:0 4px 10px">Story Fairy's own characters, and any you add. They can be heroes or friends, and they're always the helper where they live.</p>
+        <button class="btn wide" onclick="charAdd2()">+ Add a character</button><div class="plist">${S.chars.map(charCard2).join('')}</div>`; }
+    if (worldSec === 'places') return `<div class="top">${back}<h1>🗺️ Places</h1></div><p class="hint" style="margin:0 4px 10px">Where stories happen. You can hide places, add pictures, and say what your home is like.</p>
+        <div class="plist">${homeCard()}${(kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + ks.filter(k => kit.places[k]).map(placeCard).join('')).join('')}</div>`;
+    const n = (S.children || []).filter(c => c.name.trim()).length, nc = (charsAll(), S.chars).filter(c => c.name.trim()).length, np = Object.keys(kit.places).length - (S.placeOff || []).length;
+    const big = (sec, e, t, sub) => `<button class="row wbig" onclick="worldSec='${sec}';render()"><span class="e">${e}</span><span><b>${t}</b><span>${sub}</span></span></button>`;
+    return `<div class="top"><h1>🌍 World</h1></div><p class="hint" style="margin:0 4px 10px">Everyone and everywhere your stories can include.</p>
+      ${big('people', '👥', 'People', `${n} ${n === 1 ? 'person' : 'people'}: children and grown-ups the stories are about`)}
+      ${big('chars', '🧚', 'Characters', `${nc} characters: giants, fairies, animals and more`)}
+      ${big('places', '🗺️', 'Places', `${np} places in stories, and your home`)}`;
+}
 
 function kidRemove(id) {
     const c = childById(id); if (!c) return;
@@ -10299,10 +10385,8 @@ function settingsHtml() {
         <button class="btn" onclick="backupNow()">💾 Back up Story Fairy</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
       <h2 class="lab moresec">The children and the stories</h2>
       <div class="card"><h3>👥 People</h3><p>The children and grown-ups the stories are about now live in their own tab.</p>
-        <button class="btn" onclick="pinOk=true;openPerson=null;go('people')">👥 Open People</button></div>
-      <div class="card"><h3>Our characters</h3><p>Story Fairy's own characters to start you off, and any you add from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
-        ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
-        <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
+        <button class="btn" onclick="pinOk=true;openPerson=null;worldSec='people';go('world')">🌍 Open the World tab</button></div>
+      <div class="card"><h3>🧚 Characters and 🗺️ Places</h3><p>These now live in the World tab too.</p><button class="btn" onclick="pinOk=true;worldSec='chars';go('world')">🧚 Characters</button><button class="btn" onclick="pinOk=true;worldSec='places';go('world')">🗺️ Places</button></div>
 ${storybookCardHtml()}
       <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who can come along on the children's adventures whenever you choose.</p>
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
