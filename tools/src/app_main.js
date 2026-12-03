@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.30';
+const APP_VERSION = '2.31';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
