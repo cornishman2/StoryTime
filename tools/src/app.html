@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.16';
+const APP_VERSION = '2.17';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -999,6 +999,7 @@ function buildStory(o) {
     const KO = t => (kit.keepOut || []).some(r => r.re.test(t) && ((r.problems || []).includes(probK) || (r.places || []).includes(placeK)));   // V1.35: pieces kept out of some adventures and places
     const skills = F.none || probK === 'birthday' ? [] : pickN(F.skill, skillKey, 1).map(i => !KO(F.skill[i]) ? i : F.skill.findIndex(t => !KO(t))).filter(i => i >= 0);   // V0.86: one, so it isn't one more finding beat
     const usedUse = {};
+    const pStep = t => Q.powerStep ? String(t).replace(/\{step\}/g, Q.powerStep) : t;   // V2.17: friends, quirks and powers point the way, never find the goal
     let flyAlt = null; const powerUse = q => { if (q.key === 'fly' && Q.flyEarly && typeof Q.fly === 'string') flyAlt = forWho(Q.flyEarly, q.who); if (Q[q.key] && typeof Q[q.key] === 'string' && !(q.key === 'strong' && /giant/i.test(String(F.charType || F.petKind || friendK || '')) && /carried/.test(Q[q.key]))) return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
         const PW = kit.powers[q.key], list0 = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use, list = list0.filter(t => !KO(t)).length ? list0.filter(t => !KO(t)) : list0; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
@@ -1014,13 +1015,13 @@ function buildStory(o) {
         return /And in the quiet, there was \{step\}!/.test(t) && !/jingle|hum|sound|quack|call|song|note|tap/i.test(nx) ? t.replace('And in the quiet, there was {step}!', '"Look!" {fhe} whispered, pointing. And there, in the quiet, was {step}!') : t; };
     const LIFT = /\blifted \{heavy\}|lifted a great big|\{heavy\}.{0,40}lifted/;   // V1.41: one lifter per story
     const kidLifts = powerPlan.some(q => q.key === 'strong'), giantOK = giantF && !(kidLifts && LIFT.test(giantF)) ? giantF : null;
-    if (skills.length && !tiny && !(kidLifts && !giantOK && LIFT.test(F.skill[skills[0]]))) moments.push(giantOK ? { t: giantOK, id: 'skill.gfor.' + probK } : { t: hearOrSee(F.skill[skills[0]]), id: skillKey + '#' + skills[0] });
+    if (skills.length && !tiny && !(kidLifts && !giantOK && LIFT.test(F.skill[skills[0]]))) moments.push(giantOK ? { t: giantOK, id: 'skill.gfor.' + probK } : { t: pStep(hearOrSee(F.skill[skills[0]])), id: skillKey + '#' + skills[0] });
     if (papa && Q.papa) moments.push({ t: Q.papa, id: 'papahero.' + pid });   // V0.94
     else if (papa) { const papaOK = kit.papaHero.filter(t => !KO(t)).filter(t => !(powerPlan.some(q => q.key === 'strong') && /across the way/.test(t)) && !(T && T.gate && /tripped over/.test(t)) && !(quirkPlan && quirkPlan.key === 'clumsy' && /tripped over/.test(t)) && !(sbi.some(i => /\btripped\b/.test(SBK[i])) && /tripped over/.test(t)) && !(probK === 'egg' && /\{step\}/.test(t))).filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))); const spotter = powerPlan.some(q => q.key === 'fly') || (quirkPlan && quirkPlan.key === 'clumsy'), papaBest = papaOK.filter(t => !/trickiest part/.test(t) && !(spotter && /\{step\}/.test(t))), pp = pick(papaBest.length ? papaBest : papaOK, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
     powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
     if (false && friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
     if (false && heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
-    if (skills[1] != null && n === 3 && !(friendTr && BE[friendTr.best])) moments.push({ t: F.skill[skills[1]], id: skillKey + '#' + skills[1] });
+    if (skills[1] != null && n === 3 && !(friendTr && BE[friendTr.best])) moments.push({ t: pStep(F.skill[skills[1]]), id: skillKey + '#' + skills[1] });
     // V1.10: only one character finds something; anyone else who would have found something helps in another way
     const FINDER = /\{step\}|I can see|Follow me|showed everyone the way|knew just where|found a trail|pointed the way/i;
     let finderTaken = false;
@@ -1049,8 +1050,8 @@ function buildStory(o) {
     const cLate = C && !group && probK === 'birthday' && !papa && pair && pair.includes(P.helperShort);   // V1.42: a falling-out with the helper waits until the helper has arrived
     if (C && !cLate) { add(C.start, 'cstart.' + conflictK); if (conflictK !== 'struggle') add(C.mend, 'cmend.' + conflictK); }   // V0.86: made up straight away
     if (worryPlan && !tiny && worryPlan.key !== 'shy' && !(worryPlan.key === 'giveup' && conflictK === 'struggle')) wobbled = true, putOne(kit.worries[worryPlan.key].wobble, 'wwob.' + worryPlan.key, t => forWho(t, worryPlan.wWho));
-    if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !['oops', 'race'].includes(probK) && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: nh.text, id: nh.id }); }   // forgiven, and now helping
-    const qStep = t => Q.powerStep ? String(t).replace(/\{step\}/g, Q.powerStep) : t;   // V2.15: a quirk, like a power, points the way and never finds the goal itself
+    if (N && !tiny && kit.naughtyHelps && probK !== 'trick' && !['oops', 'race'].includes(probK) && !finderTaken && !Q.arriveLast && probK !== 'tries') { const nh = pick(N.helps || kit.naughtyHelps, N.helps ? 'nhelp.' + naughtyK : 'nhelp'); moments.push({ t: pStep(nh.text), id: nh.id }); }   // forgiven, and now helping
+    const qStep = pStep;   // V2.15: a quirk, like a power, points the way and never finds the goal itself
     const SEARCHY = ['teddy', 'duckling', 'treasure', 'crown', 'oops', 'lullaby', 'elves', 'egg', 'rainbow', 'star', 'storm', 'christmas', 'easter'];
     const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t))) || !!(Q.magicSolve && Q.solve[0] === Q.magicSolve && quirkPlan && quirkPlan.Q.saveAny);   // V1.87: no remembered step when magic makes the third try
     if (quirkPlan && SEARCHY.includes(probK)) { const qp = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); moments.push({ t: forWho(qStep(qp.text), quirkPlan.who), id: qp.id }); }   // V1.12: before the find
