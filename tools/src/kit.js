@@ -2164,12 +2164,12 @@ const KIT_LITTLE = {
                     "Then {Name} picked a bunch of pretty flowers. But by the time {he} looked again, the flowers had gone all droopy and sleepy. \"Oh,\" said {Name}. \"They're tired too.\""
                 ],
                 helper: [
-                    "Then {helper} came along, and saw how worried {he} looked. \"I can't find the perfect present,\" said {Name}. {helper} smiled. \"Do you know,\" {hshe} said, \"the very best presents aren't found at all. They're made, by someone who loves you.\"",
-                    "Then {helper} came along, and saw how worried {Name} looked. \"I can't find the perfect present,\" said {Name}. {helper} smiled. \"The presents everyone remembers,\" {hshe} said, \"are the ones somebody made, just for them, with their very own hands.\""
+                    "Then {helper} came along, and saw how worried {he} looked. \"I can't find the perfect present,\" said {Name}. {helper} smiled, and showed {him} a very old card, a bit faded, with a wobbly drawing on it. \"A friend made this for me when I was small,\" {hshe} said. \"I keep it by my bed.\" \"You kept it!\" said {Name}. \"Not the sweet things, not the shiny things: the made thing! The perfect present isn't found at all. It's made, just for one person!\" \"Made for me, and kept for ever,\" said {helper}. \"That is the whole of it.\"",
+                    "Then {helper} came along, and saw how worried {he} looked. \"I can't find the perfect present,\" said {Name}. {helper} smiled. {hshe} was wearing a very wonky scarf, with one end longer than the other. \"A friend made this for me,\" {hshe} said. \"It is my favourite thing I own.\" \"Your favourite, and it's wonky!\" said {Name}. \"Because it was made for you! That's it. I don't have to find the perfect present. I have to make one, just for {friend}!\" \"Wonky, and worn every single day,\" said {helper}. \"Made things are like that.\""
                 ],
                 solve: [
-                    "So {Name} made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun and a heart in the corner. Then, at a little birthday party {inPlace}, {friend} opened it, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever.",
-                    "So {Name} made up a birthday song, all about {friend}, with a twirly bit in the middle and a great big \"HOORAY!\" at the end. At the party, everyone gathered round, and {Name} sang it, loud and proud. {friend} laughed and clapped, and joined in with the hooray. \"Nobody has ever made me a song before,\" {fhe} said, and gave {Name} the biggest hug in the world."
+                    "So {Name} made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun, a heart in the corner, and {friend}'s ears drawn much too big. Then, at a little birthday party {inPlace}, {friend} opened it, and laughed and laughed at the ears, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\"",
+                    "So {Name} made up a birthday song, all about {friend}, with a twirly bit in the middle and a great big \"HOORAY!\" at the end. At the party, everyone gathered round, and {Name} sang it, loud and proud, and at the twirly bit, everyone twirled. {friend} laughed and clapped, and joined in with the hooray. \"Nobody has ever made me a song before,\" {fhe} said, and gave {Name} the biggest hug in the world. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\""
                 ],
                 solveTags: [
                     ["party"],
@@ -2182,11 +2182,11 @@ const KIT_LITTLE = {
                         "It was the birthday of {helper}, and {Name} wanted to find {hher} the most wonderful present in the world. \"But what?\" wondered {Name}. \"It has to be something really, really special.\""
                     ],
                     helper: [
-                        "Then {Name} sat down to think, and remembered something {he} had once been told: the very best presents aren't found at all. They're made, by someone who loves you."
+                        "Then {Name} sat down to think, about the pebble that was too small, and the hat that was too floppy, and the bubble that went pop. \"None of them were for anybody,\" said {Name} slowly. \"The perfect present isn't found at all. It's made, just for one person!\""
                     ],
                     solve: [
-                        "So {Name} made a present: a picture of everyone together, side by side, with a big yellow sun and a heart in the corner. Then, at a little birthday party {inPlace}, {helper} opened it, and {hhis} eyes went wide. \"You made this? For me?\" {hshe} said. \"It's the best present I've ever had.\"",
-                        "So {Name} made up a birthday song, all about {helper}, with a twirly bit in the middle and a great big \"HOORAY!\" at the end. At the party, {Name} sang it, loud and proud, and everyone joined in with the hooray. \"Nobody has ever made me a song before,\" said {helper}, and gave {Name} the biggest hug in the world."
+                        "So {Name} made a present: a picture of everyone together, side by side, with a big yellow sun and a heart in the corner. Then, at a little birthday party {inPlace}, {helper} opened it, and {hhis} eyes went wide. \"You made this? For me?\" {hshe} said. \"It's the best present I've ever had.\" \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\"",
+                        "So {Name} made up a birthday song, all about {helper}, with a twirly bit in the middle and a great big \"HOORAY!\" at the end. At the party, {Name} sang it, loud and proud, and everyone joined in with the hooray. \"Nobody has ever made me a song before,\" said {helper}, and gave {Name} the biggest hug in the world. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\""
                     ]
                 },
                 strong: "With {his} super strength, {Name} lifted {heavy}, to see if there was a present hiding underneath. There wasn't, only a very surprised beetle. \"No presents under there,\" giggled {Name}, and set it gently back down.",
@@ -2198,12 +2198,9 @@ const KIT_LITTLE = {
                 part: "The birthday present?",
                 hard: "Nothing seemed quite right for a present.",
                 solveStepIf: "a ribbon, just right for a bow",
-                solveStep: "So {Name} made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun and a heart in the corner, and tied it up with the ribbon, in a big, beautiful bow. Then, at a little birthday party {inPlace}, {friend} untied the bow, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever.",
+                solveStep: "So {Name} made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun, a heart in the corner, and {friend}'s ears drawn much too big, and tied it up with the ribbon, in a big, beautiful bow. Then, at a little birthday party {inPlace}, {friend} untied the bow, and laughed and laughed at the ears, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\"",
                 solveByStep: [
-                    [
-                        "some paper and crayons, just right for making something",
-                        "So {Name} took the paper and crayons, and made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun and a heart in the corner. Then, at a little birthday party {inPlace}, {friend} opened it, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever."
-                    ]
+                    ["some paper and crayons, just right for making something", "So {Name} took the paper and crayons, and made a present: a picture of {friend} and {Name} together, side by side, with a big yellow sun, a heart in the corner, and {friend}'s ears drawn much too big. Then, at a little birthday party {inPlace}, {friend} opened it, and laughed and laughed at the ears, and {fhis} eyes went wide. \"You made this? For me?\" {fhe} said. \"It's the best present I've ever had.\" And {fhe} kept it for ever and ever. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\""]
                 ]
             },
             stay: true,
