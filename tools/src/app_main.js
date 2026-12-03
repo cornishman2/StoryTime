@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.26';
+const APP_VERSION = '2.27';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -745,7 +745,7 @@ function buildStory(o) {
     { let ii = -1; for (let k = parts.length - 1; k >= 0; k--) if (/"I've got an idea\."/.test(parts[k])) { ii = k; break; }   // V1.16: hints and moments come before "I've got an idea", not between it and the trick
       if (probK === 'trick' && ii >= 0 && ii < parts.length - 1) parts.push(parts.splice(ii, 1)[0]); }
     const byStep = (Q.solveByStep || []).find(([st]) => Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(st)).replace(/^(a|an|the|some) /i, '').toLowerCase()));   // V1.45: each found thing can have its own ending
-    const noFr = t => (F.none && (pid === 'birthday2' || pid === 'birthday')) ? String(t).replace(/\{friend\}/g, '{helper}').replace(/\{fhis\}/g, '{hhis}').replace(/\{fhe\}/g, '{hshe}') : t;   // V1.85: no friend, so the present is for the helper
+    const noFr = t => F.none && /\{friend\} and \{helper\}/.test(String(t)) ? String(t).replace(/\{friend\} and \{helper\}/g, '{helper}') : (F.none && (pid === 'birthday2' || pid === 'birthday')) ? String(t).replace(/\{friend\}/g, '{helper}').replace(/\{fhis\}/g, '{hhis}').replace(/\{fhe\}/g, '{hshe}') : t;   // V1.85: no friend, so the present is for the helper
     if (byStep) put(noFr(byStep[1]), 'solve.' + pid + '#by' + (Q.solveByStep.indexOf(byStep)));
     else if (Q.solveStep && (Q.solveStepIf || Q.step) && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(Q.solveStepIf || Q.step)).replace(/^(a|an|the) /, '').toLowerCase())) put(noFr(Q.solveStep), 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
     else put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);

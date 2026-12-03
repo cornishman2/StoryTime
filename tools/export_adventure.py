@@ -3,7 +3,8 @@
 Usage: python3 tools/export_adventure.py KEY  -> prints the pieces"""
 import sys, os, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); key = sys.argv[1]
-open('/tmp/_exp.js', 'w').write("()=>JSON.stringify(KIT_LITTLE.problems['%s'])" % key)
+k0, _, sub = key.partition(':')
+open('/tmp/_exp.js', 'w').write("()=>JSON.stringify(KIT_LITTLE.problems['%s']%s)" % (k0, ('.' + sub) if sub else ''))
 subprocess.run([sys.executable, os.path.join(HERE, 'checks', 'pagecheck.py'), '/tmp/_exp.js', '/tmp/_exp.json'], check=True, capture_output=True)
 q = json.loads(json.load(open('/tmp/_exp.json')))
 out = [f"ADVENTURE: {key} ({q.get('label')})", f"STEP: {q.get('step', '')}"]
