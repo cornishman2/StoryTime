@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.36';
+const APP_VERSION = '2.37';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -761,7 +761,7 @@ function buildStory(o) {
     if (P.endWeather && probK !== 'storm' && (!P.endWeatherNeeds || new RegExp(P.endWeatherNeeds, 'i').test(parts.join(' ')))) put(P.endWeather, 'weather.' + placeK);   // V1.24: only after rain   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
-    if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.' : 'And {friend}, the birthday star, got the very best present of all: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.', 'bgift');   // V1.13
+    if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got one more present too: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.' : 'And {friend}, the birthday star, got one more present too: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.', 'bgift');   // V1.13
     // V1.31: what they learnt, before they set off home (sleepy lines still wait until they're home)
     const wrapLater = [];
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Later on|Later|When they got home), (\w)/, (m, a, c) => 'Before they set off for home, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home

@@ -2519,8 +2519,8 @@ const KIT_LITTLE = {
                         "Then {Name} sat down to think, about the pebble that was too small, and the hat that was too floppy, and the bubble that went pop. \"None of them were for anybody,\" said {Name} slowly. \"The perfect present isn't found at all. It's made, just for one person!\""
                     ],
                     solve: [
-                        "So {Name} made a present: a picture of everyone together, side by side, with a big yellow sun and a heart in the corner. Then, at a little birthday party {inPlace}, {helper} opened it, and {hhis} eyes went wide. \"You made this? For me?\" {hshe} said. \"It's the best present I've ever had.\" \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\"",
-                        "So {Name} made up a birthday song, all about {helper}, with a twirly bit in the middle and a great big \"HOORAY!\" at the end. At the party, {Name} sang it, loud and proud, and everyone joined in with the hooray. \"Nobody has ever made me a song before,\" said {helper}, and gave {Name} the biggest hug in the world. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\""
+                        "So {Name} made a present: a picture of everyone together, side by side, with a big yellow sun, a heart in the corner, and {helper}'s ears drawn much too big. Then, at a little birthday party {inPlace}, {helper} opened it, and laughed and laughed at the ears, and {hhis} eyes went wide. \"You made this? For me?\" {hshe} said. \"It's the best present I've ever had.\" \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\"",
+                        "So {Name} made up a birthday song, all about {helper}, with a twirly bit in the middle and a great big \"HOORAY!\" at the end. At the party, {Name} sang it, loud and proud, and at the twirly bit, everyone twirled, {helper} too, and everyone joined in with the hooray. \"Nobody has ever made me a song before,\" said {helper}, and gave {Name} the biggest hug in the world. \"Found is for anybody,\" said {Name}, happily. \"Made is for somebody.\""
                     ]
                 },
                 strong: "With {his} super strength, {Name} lifted {heavy}, to see if there was a present hiding underneath. There wasn't, only a very surprised beetle. \"No presents under there,\" giggled {Name}, and set it gently back down.",
@@ -7404,7 +7404,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.36';
+const APP_VERSION = '2.37';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8166,7 +8166,7 @@ function buildStory(o) {
     if (P.endWeather && probK !== 'storm' && (!P.endWeatherNeeds || new RegExp(P.endWeatherNeeds, 'i').test(parts.join(' ')))) put(P.endWeather, 'weather.' + placeK);   // V1.24: only after rain   // the rain stops, just in time
     if (n === 3 && !E.festive && !solveHad.length && endK !== 'promise') add(kit.celebrate, 'party');
     if (E.scene && (n >= 2 || o.ending) && !(probK === 'birthday' && /party|picnic/.test(endK))) put(solveHad.includes(endK) && E.more ? E.more : E.scene, 'end.' + endK);   // V0.86: no picnic straight after the party
-    if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got the very best present of all: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.' : 'And {friend}, the birthday star, got the very best present of all: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.', 'bgift');   // V1.13
+    if (probK === 'birthday' && endK === 'gifts' && E.scene) glue(F.none ? 'And {helper}, the birthday star, got one more present too: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.' : 'And {friend}, the birthday star, got one more present too: a big box from everyone, tied up with a bright red bow, and inside was a birthday crown, just the right size.', 'bgift');   // V1.13
     // V1.31: what they learnt, before they set off home (sleepy lines still wait until they're home)
     const wrapLater = [];
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Later on|Later|When they got home), (\w)/, (m, a, c) => 'Before they set off for home, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
