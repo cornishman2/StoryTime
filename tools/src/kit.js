@@ -1139,6 +1139,55 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        recipe: {
+            "label": "The Blank Recipe",
+            "emoji": "🧁",
+            "title": "{Name} and the Blank Recipe",
+            "part": "Finding the secret ingredient?",
+            "waitFor": "the secret ingredient to be found",
+            "hard": "The page was blank, the bowls were ready, and moonrise was coming with no secret in the cake.",
+            "step": "a blank recipe page",
+            "steps": [
+                "a blank recipe page",
+                "a smooth blank recipe page"
+            ],
+            "refrain": [
+                "\"Turn the page, turn the page, let {meUs} take a look,\" said {Name}. \"Secret, secret, hiding in the book!\"",
+                "\"Turn the page, turn the page, let {meUs} take a look,\" said {Name}, very quietly. \"Secret, secret, still hiding in the book!\"",
+                "\"Turned the page, turned the page, and {weI} took a look!\" sang {Name}. \"Secret, secret, out of the book!\""
+            ],
+            "start": [
+                "Just after tea, there was a delicious smell and a dreadful muddle {inPlace}: tonight was the Night of the Big Bake, and the sleepy cake could not be finished, because the first Cook's recipe ended with the words ADD THE SECRET INGREDIENT, and nobody alive knew what it was. If the cake was not baked before moonrise, there would be no sleepy cake, and nobody would dream a single dream all night.",
+                "{Name} had been chosen to help with the Big Bake {inPlace}, and the bowls were ready, and the spoons were ready, and the first Cook's recipe book lay open at the page that said ADD THE SECRET INGREDIENT, in enormous letters, with a great empty space underneath and nothing else at all. \"A space is not an ingredient,\" said {Name}."
+            ],
+            "search": [
+                "{Name} searched {inPlace} the way cooks and detectives do: by {spot1}, behind {spot2}, and near {spot3}, opening every jar, tin and pot that would open. There were jams, and beans, and a very surprising number of buttons, but no secret ingredient.",
+                "Then {Name} went back to the recipe book and turned the pages one by one, looking for a page that behaved differently. And there, right at the back, was {step}, pale and empty, except for one faint, lemony smell.",
+                "Then {Name} tried reading the page in every way a page can be read: forwards, backwards, sideways, and with one eye shut. {He} held it up, held it down, and shook it gently, in case the words were hiding. The page stayed blank, and ever so slightly smug."
+            ],
+            "setback": [
+                "Somebody had spilled a drop of water on the recipe book, and for one exciting moment a brownish mark spread across the blank page. But it was only a watermark, and it faded, and the page was blanker than ever.",
+                "{Name} read the recipe aloud from the beginning, very slowly, in case the secret was hiding in an ordinary word. Flour: check. Honey: check. Three yawns and a pinch of quiet: check. The list ended, and the secret was not in it.",
+                "Then the light began to thin, and the bowls stood ready, and the empty cake tin sat waiting like an open mouth. If the cake was not in the oven by moonrise, there would be no sleepy cake, and no dreams, and a great many disappointed yawns."
+            ],
+            "helper": [
+                "{helper} came along, sniffed the blank page, and smiled a cook's smile. \"Lemon,\" {hshe} said. \"The first Cook wrote secrets in lemon juice, the way cooks have always done. Lemon writing sleeps until it is warm. So: what warms a page, gently, without burning it?\"",
+                "{helper} came by, carrying a mug of something warm, and held it for a moment before setting it down. \"Funny thing,\" {hshe} said. \"Hold a cold page near a warm mug, and the page starts to look different. Almost as if it were remembering something.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"A blank page in a recipe book is not an empty page,\" {hshe} said. \"It is a page keeping a secret. Warm it slowly, the way you would warm cold hands, and let it tell you.\"",
+            "solve": [
+                "{Name} held the blank page in the warm lamplight, close but not too close, and waited. Slowly, slowly, brown letters bloomed across the page like toast browning: MOON-MINT, it said. IN THE JAR AT, and an arrow, pointing up. {He} climbed up to {high}, and there was the little jar, dusty and patient. One spoonful went into the cake, the cake went into the oven, and the smell that came out was the smell of dreams beginning.",
+                "{Name} wrapped the blank page round a mug of hot chocolate, warm as warm, and watched. Brown letters crept across it, one by one: THE SECRET, they said, SLEEPS WHERE IT LIKES BEST. {He} ran to {snug}, and there, tucked away, was a little jar labelled MOON-MINT in wobbly letters. One spoonful went into the cake, and by moonrise the whole place smelled of baking and bedtime."
+            ],
+            "strong": "The big mixing bowl, full to the brim, was far too heavy to carry across to the oven. {Name} lifted it with {his} super strength, carried it steady as a table, and not one bubble of the mixture so much as wobbled.",
+            "fly": "{Name} flew up high and looked down over {place} at all the jars, tins and pots below, lined up like a small, shiny city. \"If I were a secret ingredient,\" {he} said, \"I would not hide in the open.\" And {he} floated gently back down.",
+            "papa": "{papa} arrived with a flask of hot chocolate, poured {Name} a mug to warm {tTheir} hands on, and held the recipe book open at the blank page, very patiently, for as long as {Name} needed. \"Take your time,\" said {papa}. \"Secrets keep.\"",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "ingredient"
+        },
         echo: {
             "label": "The Echo",
             "emoji": "👻",
@@ -5017,7 +5066,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["echo", "upsidedown", "clockwork", "comet"]],
+        ["For older children", ["recipe", "echo", "upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
