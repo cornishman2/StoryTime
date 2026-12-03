@@ -18,7 +18,7 @@ subprocess.run([sys.executable, os.path.join(HERE, 'checks', 'pagecheck.py'), '/
 st = json.load(open('/tmp/_batch.json')); lines = [f'Story Fairy review for Muse {name}', '', 'Please grade each story out of 5 (5 = ready to read tonight), quoting paragraph numbers like [3.10] for any slip, with a suggested rewrite. Then BEST BITS, PATTERNS and SUGGESTED FIXES.', '']
 for i, s in enumerate(st, 1):
     o = s['o']; who = 'two children' if len(o['heroes']) > 1 else 'one child'
-    lines += [f'STORY {i}', f"Chosen: {who}, {o['place']}, {o['problem']}, {o['length']}" + (', with the grown-up' if o['papa'] else '') + (f", friend {o['friend']}" if o['friend'] else ''), s['title'].replace('Frankie', 'Tula').replace('Flora', 'Sam'), '']
+    lines += [f'STORY {i}', f"Chosen: {who}, {o['place']}, {o['problem']}" + (', with the grown-up' if o['papa'] else '') + (f", friend {o['friend']}" if o['friend'] else ''), s['title'].replace('Frankie', 'Tula').replace('Flora', 'Sam'), '']
     lines += [f'[{i}.{j}] ' + p.replace('Frankie', 'Tula').replace('Flora', 'Sam') for j, p in enumerate(s['paras'], 1)] + ['']
 os.makedirs(os.path.join(HERE, 'out'), exist_ok=True); f = os.path.join(HERE, 'out', name + '.txt'); open(f, 'w').write('\n'.join(lines))
 print('Written', f, len('\n'.join(lines).split()), 'words')

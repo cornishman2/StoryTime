@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.11';
+const APP_VERSION = '2.12';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -328,7 +328,7 @@ function buildStory(o) {
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
-    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = o.length || 'medium';
+    const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -1294,13 +1294,12 @@ function buildHtml() {
     const rs = remakeFrom && saved.find(s => s.id === remakeFrom);
     if (remakeFrom && !rs) remakeFrom = null;
     const st = makeStep, last = MAKE_STEPS.length - 1;
-    const done = [true, !!choice.place, !!choice.problem, !!choice.length, !!(choice.transport || choice.object || (!seasonTop() && choice.season) || (choice.powers && choice.powers.length)), !!(choice.conflict && choice.conflict !== 'none' || choice.ending || choice.tell || (choice.themes || []).length)];
+    const done = [true, !!choice.place, !!choice.problem, !!(choice.tell || choice.join || choice.asks), !!(choice.transport || choice.object || (!seasonTop() && choice.season) || (choice.powers && choice.powers.length)), !!(choice.conflict && choice.conflict !== 'none' || choice.ending || choice.tell || (choice.themes || []).length)];
     const page = [
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${seasonTop() ? seasonRowHtml() : ''}`,
         () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes }))).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
-        () => `<h2 class="lab">How long?</h2>${tiles('length', LENGTHS, 'g3 len')}${rowNote('Every story finishes calm and sleepy, ready for bed.')}
-      <h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
+        () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
         () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
@@ -1320,11 +1319,23 @@ function buildHtml() {
       ${page()}
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
-      <div class="mknav"><div class="in">
+      <div class="mknav"><div style="text-align:center;margin:0 0 6px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div><div class="in">
         <button class="mb" ${st ? '' : 'disabled'} onclick="makeGo(${st - 1})">◀ Previous</button>
         ${st < last ? `<button class="mb" onclick="makeGo(${st + 1})">Next ▶</button>` : ''}
         <button class="mb mk" onclick="${rs ? 'remakeAsk()' : 'tellStory()'}">✨ Make it</button>
       </div></div>`;
+}
+/** V2.12: how long the story will take to read aloud, from a few quiet test builds of the current choices (nothing is remembered from them). */
+let minutesKey = '', minutesText = '';
+function storyMinutes() {
+    const key = JSON.stringify(choice) + S.mode;
+    if (key === minutesKey) return minutesText;
+    const keepU = usedSegs.slice(), keepC = choice; let words = 0, n = 0;
+    try { for (let i = 0; i < 6; i++) { try { const st = buildStory(Object.assign({}, choice)); words += st.paras.join(' ').split(/\s+/).length; n++; } catch (e) { } } }
+    finally { usedSegs = keepU; LS.set('used', usedSegs); choice = keepC; }
+    const m = n ? Math.max(2, Math.round(words / n / 130)) : 0;
+    minutesKey = key; minutesText = m ? m + ' minutes' : 'a few minutes';
+    return minutesText;
 }
 let moreOpen = false;
 /** Where: in groups, near to far, then magical. */
@@ -2086,7 +2097,7 @@ function choseText(o, s) {
     return [L(kit.places, o.place), L(kit.problems, o.problem) + (kit.problems[o.problem] && kit.problems[o.problem].plot2 ? ` (storyline ${P.plot || 1} of 2)` : ''),
         P.friend ? 'friend: ' + P.friend : 'no friend', P.papa ? P.papa + ' comes too' : '', ((tk, pk) => tk === 'secret' ? 'the Secret Way' + pk : tk && kit.transport[tk] ? 'going by ' + (kit.transport[tk].label || tk).toLowerCase() + pk : '')(o.transport || P.transport, !o.transport && P.transport ? ' (picked by the app)' : ''), (o.ending || P.ending) && kit.endingsList[o.ending || P.ending] ? 'ending: ' + kit.endingsList[o.ending || P.ending].label + (o.ending ? '' : ' (picked by the app)') : '',
         o.naughty && o.naughty !== 'none' ? 'naughty one: ' + L(kit.naughty, o.naughty) : '', P.conflict ? 'falling out: ' + L(kit.conflicts, P.conflict) : '',
-        P.quirk ? 'quirk: ' + L(kit.quirks, P.quirk) : '', P.strength ? 'strength: ' + L(kit.strengths, P.strength) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : '', (o.length || 'medium') + ' length'].filter(Boolean).join(', ');
+        P.quirk ? 'quirk: ' + L(kit.quirks, P.quirk) : '', P.strength ? 'strength: ' + L(kit.strengths, P.strength) : '', o.worry && o.worry !== 'none' ? 'worry: ' + L(kit.worries, o.worry) : '', o.asks ? 'questions for the listener' : ''].filter(Boolean).join(', ');
 }
 // V0.92: the review instructions, with "does it make sense?" first
 function reviewText(stories) {
@@ -2377,7 +2388,7 @@ function choicesFull(s) {
         ['Theme', (p.themes || []).map(k => lab(kit.themes, k)).join(', ') || 'None'],
         ['Special power', (p.powers || []).map(q => lab(kit.powers, q.key) + (q.who != null && hs[q.who] ? ` (${hs[q.who]})` : '')).join(', ') || 'None'],
         ['To grow through', p.worry ? lab(kit.worries, p.worry.key) + (p.worry.who != null && hs[p.worry.who] ? ` (${hs[p.worry.who]})` : '') : 'None'],
-        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Magic object', p.object ? lab(kit.objects, p.object) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['Way of telling', p.tell ? lab(kit.tellings, p.tell) : ''], ['Questions', p.asks ? 'Yes' : ''], ['How long', (LENGTHS[(s.choice || {}).length] || {}).label || ''], ['Helper', p.helper || '']].filter(r => r[1]);
+        ['Season or special day', p.season ? lab(kit.seasons, p.season) : ''], ['Magic object', p.object ? lab(kit.objects, p.object) : ''], ['Ending', lab(kit.endingsList, p.ending)], ['Join-in line', p.join || ''], ['Way of telling', p.tell ? lab(kit.tellings, p.tell) : ''], ['Questions', p.asks ? 'Yes' : ''], ['Reading time', s.paras && s.paras.length ? 'About ' + Math.max(2, Math.round(s.paras.join(' ').split(/\s+/).length / 130)) + ' minutes' : ''], ['Helper', p.helper || '']].filter(r => r[1]);
 }
 function expandHtml(s) {
     const pics = (s.pic ? [{ k: s.id + '|pic', t: s.pic, cover: true }] : []).concat((s.morePics || []).map(p => Object.assign({}, p)));
@@ -3464,7 +3475,7 @@ const TOURS_LIST = [
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Previous goes back a page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
-    { setup: () => makeGo(3), target: () => labGrid('How long?'), say: 'Then how the story is told: how long it is, the way of telling, a line for the children to join in with, and questions for them to answer.' },
+    { setup: () => makeGo(3), target: () => labGrid('Way of telling'), say: 'Then how the story is told: the way of telling, a line for the children to join in with, and questions for them to answer. The time at the bottom shows how long the story will take to read aloud.' },
     { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'From here on, the pages are extras, and you can skip them. The journey, with a special day, a magic object and special powers. Then feelings: a falling out, a worry, or a theme. And last of all, the ending.' },
     { setup: () => makeGo(0), target: () => $q('.top button.small'), say: 'Or tap Surprise, and everything is picked for you.' },
     { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },

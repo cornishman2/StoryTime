@@ -98,7 +98,7 @@ with sync_playwright() as p:
           if (o.join==='own' && o.joinOwn && jl!==(/[.!?]$/.test(o.joinOwn)?o.joinOwn:o.joinOwn+'!')) B('own words wrong: '+jl);
           if (/,,|, ,|years old [a-z]|house on her back [a-z]/.test(t)) B('helper comma: '+(t.match(/.{30}(,,|, ,|years old [a-z]|on her back [a-z]).{10}/)||[''])[0]);
         }
-        { const TL=kit.tellings[P.tell], qs=s.paras.filter(x=>/^🤔/.test(x)).length, want=(o.length==='tiny'||o.length==='short')?1:2;
+        { const TL=kit.tellings[P.tell], qs=s.paras.filter(x=>/^🤔/.test(x)).length, want=2;   /* V2.12: one length for every story */
           if (o.tell && P.tell!==o.tell) B('tell not used');
           if (TL && !TL.ai && !seg.some(x=>x.startsWith('tllate.'+P.tell))) B('no telling moment');
           if ((!TL || TL.ai) && seg.some(x=>x.startsWith('tl'))) B('telling moment without telling');
