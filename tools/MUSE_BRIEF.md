@@ -12,6 +12,10 @@ You are writing one adventure for Story Fairy, an app that builds bedtime storie
 - Every find must be used: something found in SEARCH or STEP should be followed or used later. Don't let a search rule out a place that a later piece finds the thing in.
 - The refrain is 3 short rhyming lines said aloud: at the start, at the hardest moment, and with a happy twist at the end. Keep it rhyming.
 - Keep each piece under about 80 words.
+- Pieces can come in any order during the search, so only the SOLVE lines may find or touch the thing being searched for. STRONG, FLY, PAPA, SEARCH and SETBACK may help the searching (move something in the way, look from above, carry things, hear or glimpse it), but never rescue, catch or reach it.
+- Every place must fit: stories happen in gardens, forests, space, under the sea and indoors. Don't build in leaves, grass, dew, puddles, trees or weather. Use "by", "behind" or "near" before a spot word, never "under" or "inside" (a spot can be a stream or a ring of space dust).
+- Use {inPlace} at most once in a piece. Some places have long names.
+- The STEPS must be twins of STEP (same opening words), so one trail keeps one name all story, e.g. "a trail of silver sparks" and "a trail of silver sparks, still warm".
 
 ## The self-adjusting words you may use
 - `{Name}`: the hero's name (or 'Tula and Sam')
@@ -44,7 +48,6 @@ You are writing one adventure for Story Fairy, an app that builds bedtime storie
 - `{snug}`: a cosy spot in the place
 - `{high}`: a high spot in the place
 - `{bridge}`: a crossing in the place
-- `{groundIn}`: on the ground there
 - `{step}`: the first thing found (from STEP)
 - In the PAPA line only: `{papa}` (the grown-up's name) and `{papaHe}`.
 

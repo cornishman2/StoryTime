@@ -18,7 +18,7 @@ TOKENS = {
  '{tEvery}': 'she or everyone', '{TEvery}': 'She or Everyone', '{tEveryObj}': 'her or everyone', '{We}': 'I or We (in speech)', '{weI}': 'I or we (in speech)', '{meUs}': 'me or us (in speech)', '{tUs}': 'me or us (in speech)',
  '{helper}': "the helper's name", '{hshe}': "the helper's she/he", '{hhis}': "the helper's her/his", '{hher}': "the helper's her/him",
  '{place}': 'the place, e.g. the Forest', '{inPlace}': 'in the place, e.g. in the Forest', '{spot1}': 'a spot in the place', '{spot2}': 'another spot', '{spot3}': 'a third spot',
- '{snug}': 'a cosy spot in the place', '{high}': 'a high spot in the place', '{bridge}': 'a crossing in the place', '{groundIn}': 'on the ground there', '{step}': 'the first thing found (from STEP)',
+ '{snug}': 'a cosy spot in the place', '{high}': 'a high spot in the place', '{bridge}': 'a crossing in the place', '{step}': 'the first thing found (from STEP)',
 }
 PAPA_TOKENS = {'{papa}': "the grown-up's name", '{papaHe}': "the grown-up's she/he"}
 FIELDS = [  # form heading, kit key, kind, how many lines
@@ -70,6 +70,8 @@ def check(got):
             if re.search(r'\bto[.!?,]*"?\s*$', t) or re.search(r'\bto[.!?]', t): fix.append(f'{where}: a sentence ends with "to". Please reword it.')
             if re.search(r'\bs+h+h+\b', t, re.I): fix.append(f'{where}: please don\'t use "Shhh".')
             for w in re.findall(US, t, re.I): fix.append(f'{where}: "{w}" is American spelling or wording. Please use the British form.')
+            if head == 'STEPS' and got.get('STEP') and not t.lower().startswith(' '.join(got['STEP'][0].lower().split()[:4])):
+                fix.append(f'{where}: should be a twin of STEP (start with the same words), so one trail keeps one name all story. For example: {got["STEP"][0]}, still warm')
             if head in ('STEP', 'STEPS', 'WAIT FOR'):
                 if re.search(r'[.!?]$', t): fix.append(f'{where}: this is a phrase that goes inside a sentence, so no full stop at the end.')
                 if head != 'WAIT FOR' and not re.match(r'^(a|an|the|some|two|three)\b', t): fix.append(f'{where}: please start with "a", "an", "the" or "some", e.g. a trail of tiny footprints.')
@@ -79,8 +81,19 @@ def check(got):
             if head == 'REFRAIN' and '"' not in t: fix.append(f'{where}: the refrain is something said aloud, so it needs speech marks.')
             if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY') and re.search(GROUP, re.sub(r'"[^"]*"', '', t), re.I):
                 WARN.append(f'{where}: uses a group word ({", ".join(sorted(set(x.lower() for x in re.findall(GROUP, re.sub(chr(34)+"[^"+chr(34)+"]*"+chr(34), "", t), re.I))))}). Fine if someone else is there in that moment. If the child could be on her own, use {{tThey}}, {{tTheir}}, {{tThem}} or {{tEvery}} instead.')
+            if t.count('{inPlace}') > 1: fix.append(f'{where}: uses {{inPlace}} twice. Some places have long names, so please use it once at most.')
+            if re.search(r'\b(under|inside|into|on top of)\s+\{(spot1|spot2|spot3|snug|bridge)\}', t): fix.append(f'{where}: "under/inside/into" before a spot. Spots can be streams, rings of space dust or rooms, so please use "by", "behind" or "near" instead.')
+            if head in ('STRONG', 'PAPA', 'FLY') and key_word(got) and re.search(r'\b' + re.escape(key_word(got)) + r'\b', t, re.I) and re.search(r'\b(free|freed|rescue|rescued|coax|caught|catch|carried|lift(ed)? (it|the))\b', t, re.I):
+                fix.append(f'{where}: this piece seems to rescue or catch the thing being searched for, but it can come in the middle of the search. Please let it help the searching (move something in the way, look from above, carry things) without touching the goal.')
+            if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY', 'PAPA') and re.search(r'\b(leaves|grass|dew|puddles?|mud|trees?|flowers|bushes|hedge|rain)\b', t, re.I):
+                WARN.append(f'{where}: mentions {", ".join(sorted(set(w.lower() for w in re.findall(r"\b(leaves|grass|dew|puddles?|mud|trees?|flowers|bushes|hedge|rain)\b", t, re.I))))}. Stories can be in space, under the sea or indoors, so make sure it fits anywhere.')
             if len(t) > 650: fix.append(f'{where}: too long ({len(t)} letters). Please keep each piece under 650.')
     return fix
+
+def key_word(got):
+    w = re.findall(r"[A-Za-z]+", ((got.get('WAIT FOR') or [''])[0]))
+    w = [x for x in w if x.lower() not in ('the','a','an','little','baby','to','be','found','lost','back','home','its','his','her','their')]
+    return w[0] if w else ''
 
 def to_js(got):
     o = {}
