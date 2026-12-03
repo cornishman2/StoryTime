@@ -2682,10 +2682,10 @@ const KIT_LITTLE = {
                 ["singsong"],
                 ["singsong"]
             ],
-            step: "a soft, sleepy glow: the last lost note, drifting off to find somewhere cosy to sleep",
+            step: "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
             steps: [
-                "a soft, sleepy glow: the last lost note, drifting off to find somewhere cosy to sleep",
-                "a tiny humming sound: the last lost note, drifting off to find somewhere cosy to sleep"
+                "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
+                "a tiny humming sound: the last lost note, drifting away, too quick and too quiet to follow"
             ],
             setback: [
                 "But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. \"Oh no!\" said {Name}. Luckily, {tThey} caught them all again before they floated too far.",
@@ -2698,7 +2698,7 @@ const KIT_LITTLE = {
                 "\"La, loo and lee,\" sang everyone, softly, softly. \"Now we know where the notes should be.\""
             ],
             strong: "\"I'll look behind this,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and from behind it came {step}!",
-            hard: "The last note was still missing, and nobody knew where it was hiding.",
+            hard: "The last note had slipped away, and nobody knew where it had gone.",
             part: "Finding the lost notes?",
             waitFor: "to find the last note",
             fly: "{Name} flew up high and listened very hard. Far, far away, there was the softest little hum. \"One more note is out there somewhere,\" {he} said.",
@@ -7402,7 +7402,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.45';
+const APP_VERSION = '2.46';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7835,7 +7835,7 @@ function buildStory(o) {
     const pair = group ? names.slice().sort(() => Math.random() - .5).slice(0, 2) : partner ? [names[0], partner].sort(() => Math.random() - .5) : null;
     if (!pair) conflictK = null;   // a disagreement needs two people
     const spots = P.spots.slice().sort(() => Math.random() - .5);
-    if (probK === 'storm') { const sn = String(P.snug || '').toLowerCase(), clash = x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very'].includes(w) && sn.includes(w)) ? 1 : 0; spots.sort((a, b) => clash(a) - clash(b)); }   // V2.13: the shelter that works is never the one already tried
+    if (probK === 'storm' || probK === 'lullaby') { const sn = String(P.snug || '').toLowerCase(), clash = x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very'].includes(w) && sn.includes(w)) ? 1 : 0; spots.sort((a, b) => clash(a) - clash(b)); }   // V2.13: the shelter that works is never the one already tried
     const fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     // The gatekeeper (one of your characters, if they guard this land; otherwise the land's own), and Papa
     const G = kit.gates[placeK] || null, gateOn = !!(T && G && (T.gate || !G.onlyGate));   // Albert only comes by the magic globe
