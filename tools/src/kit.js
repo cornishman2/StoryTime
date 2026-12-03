@@ -1997,7 +1997,8 @@ const KIT_LITTLE = {
             part: "Making the wishes?",
             fly: "{Name} flew up as high as {he} could, holding the little star very gently. But the sky was much too far away, even for flying.",
             arriveLast: true,
-            waitFor: "the little star to get home"
+            waitFor: "the little star to get home",
+            papa: "{papa} fetched the tallest ladder, climbed to the very top, and stretched {papaHis} hand up on tiptoe, as high as it would go. \"Still not touching,\" {papaHe} puffed. \"The sky is even higher than a ladder.\" And {papaHe} climbed down again, and stayed to watch, because {papaHe} was not going to miss the star going home."
         },
         elves: {
             label: "Night-time Elves",
@@ -2770,14 +2771,14 @@ const KIT_LITTLE = {
             ],
             search: [
                 "\"Don't worry,\" said {Name}. \"We'll help you mend it.\" So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
-                "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing: the spaceship needed a little bit of starlight to make it go."
+                "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
             ],
             helper: [
-                "{helper} came to see what all the fuss was about. \"A spaceship!\" {hshe} said. \"Well, I can't mend spaceships, but I do know how to catch starlight. Hold up this jar to the first star of the evening, and wait.\" And {hshe} gave {Name} a little jar."
+                "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer.\" And {hshe} set down the jar {hshe} was carrying. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"I never knew it was a star-catcher.\""
             ],
             solve: [
-                "So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up a little jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! \"Thank you!\" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it.",
-                "So they caught a jarful of starlight, gently bent the wing back until it was straight, and popped the red button back into place, and soon the spaceship was as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum. \"Come and visit one day!\" called Pling, and up it went. Zoom! Higher and higher, until it was just one more twinkling star. And every night after that, a little light winked from the sky, just for {Name}."
+                "So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! \"Thank you!\" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. \"Blink, blink,\" said {Name}. \"Home safe.\"",
+                "So they caught a jarful of starlight, gently bent the wing back until it was straight, and popped the red button back into place, and soon the spaceship was as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum, and did one little loop-the-loop, just to show off. \"Come and visit one day!\" called Pling, and up it went. Zoom! Higher and higher, until it was just one more twinkling star. And every night after that, a little light winked from the sky, just for {Name}. \"Blink, blink,\" whispered {Name}. \"Home safe.\""
             ],
             step: "the first star of the evening, twinkling just above {spot3}",
             steps: [
@@ -2792,7 +2793,7 @@ const KIT_LITTLE = {
             alone: {
                 search: [
                     "\"Don't worry,\" said {Name}. \"We'll help you mend it.\" So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
-                    "They looked high and low, and at last {Name} spotted the big red button, shining by {spot2}. But one thing was still missing: the spaceship needed a little bit of starlight to make it go."
+                    "They looked high and low, and at last {Name} spotted the big red button, shining by {spot2}. But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
                 ]
             },
             stay: true,
