@@ -2237,12 +2237,12 @@ const KIT_LITTLE = {
                 "At last, the colours were all around {tThem}, like walking through a soft, glowing mist. Red on {tTheir} {tNoses}, yellow on {tTheir} toes, and blue and green in {tTheir} hair. It tickled, and {tThey} giggled."
             ],
             helper: [
-                "{helper} was there, as if {hshe} had been waiting for {tThem}. \"Welcome to the end of the rainbow,\" {hshe} said. \"Not many find their way here. Come and see.\"",
-                "{helper} was walking the rainbow path too. \"You've followed the colours all this way!\" {hshe} said. \"I'll walk with you for the last bit. It is the trickiest bit of all.\""
+                "{helper} was following the colours too, and had been since morning. \"I have followed this rainbow further than anyone,\" {hshe} said, \"and its end has stepped away from me every single time. If you find it, I should very much like to see it.\"",
+                "{helper} was walking the rainbow path too, looking up, and down, and all around. \"The end never comes,\" {hshe} said, \"and yet the colours are all around me. Whatever can it mean?\""
             ],
             solve: [
-                "At the very end of the rainbow was a pot, but it wasn't full of gold. It was full of colours, bright and swirly. \"Paint something lovely,\" said {helper}. So {Name} painted a picture of everyone {he} loved, and it shone like a rainbow.",
-                "There, at the end of the rainbow, was a little pot of rainbow drops, each one a different colour. \"Take one,\" said {helper}. \"Keep it under your pillow, and you'll have rainbow dreams.\" {Name} chose the softest, sleepiest colours of all."
+                "Then {Name} stopped. \"The colours are all over {tUs},\" {he} said slowly. \"The end isn't running away. The end is where the rainbow comes down, and it has come down here.\" \"That's it exactly!\" said {helper}. And there, right in front of {tThem}, was a pot, full not of gold but of colours, bright and swirly, each one slowly turning into the next. {Name} painted a picture of everyone {he} loved, and it shone like a rainbow.",
+                "Then {Name} stopped. \"The colours are all over {tUs},\" {he} said slowly. \"The end isn't running away. The end is where the rainbow comes down, and it has come down here.\" \"That's it exactly!\" said {helper}. And there, right in front of {tThem}, was a little pot of rainbow drops, each one a different colour, and inside every drop its colour turned slowly into the next, like the sky at bedtime. {Name} chose the softest, sleepiest colours of all, to keep under {his} pillow for rainbow dreams."
             ],
             at: {
                 sea: {
@@ -2280,7 +2280,7 @@ const KIT_LITTLE = {
                 "\"Red and orange, yellow and green,\" {tThey} sang softly, \"the brightest rainbow {tWeve} ever seen!\"",
                 "\"Red and orange, yellow and green,\" yawned {Name}, \"the best adventure {tWeve} ever seen.\""
             ],
-            strong: "The way to the rainbow went up a steep hill, and steep enough to make anybody's legs tired. So {Name} carried all the heavy things up, as easily as a feather, and the climb felt as light as a skip.",
+            strong: "The way to the rainbow went up a steep hill, steep enough to make anybody's legs tired. So {Name} carried all the heavy things up, as easily as a feather, and the climb felt as light as a skip.",
             arriveLast: true,
             sbBefore: true,
             hard: "The rainbow kept moving further away, however far they walked.",
