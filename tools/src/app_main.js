@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.04';
+const APP_VERSION = '2.05';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -884,6 +884,18 @@ function buildStory(o) {
               .replace(/put (his|her|its) nose down and sniffed\. Sniff, sniff, sniff\. (She|He|It) sniffed here, and (she|he|it) sniffed there,/g, 'pricked up $1 ears and listened, very still. $2 listened here, and $3 listened there,').replace(/hurried over to look\b/g, 'hurried over to listen').replace(/peered over everything, where nobody else could see,/g, 'listened over everything, where nobody else could hear,').replace(/peeped into all the corners nobody else could get close to, and there was /g, 'crept into all the corners nobody else could get close to, and listened, and there was ')
               .replace(/looked over the top of everything, ever so quietly, and found /g, 'stood very still, ever so quietly, and listened over the top of everything, and heard ')
               .replace(new RegExp('\\b(spotted|found|saw|noticed|sniffed out|could see|discovered|spied)( just)? (' + S + ')', 'g'), 'heard$2 $3'); }); }
+      if (Q0.ages && !Q0.ages.includes('little')) {   // V2.05: the adventure's own search makes the find; nobody else finds it twice. Before it, others point the way; after it, they spot where it goes next
+          const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).sort((a, b) => b.length - a.length).map(esc).join('|');
+          const chunk = t => String(t).split(/\{[^}]+\}/).map(s => s.trim()).filter(s => s.length >= 15).sort((a, b) => b.length - a.length)[0];
+          const own = [].concat(Q.start || [], Q.search || [], Q.setback || [], Q.helper || [], Q.helperFound || [], Q.solve || [], Q.papa || [], Q.strong || [], Q.fly || [], Q.hard || [], Q.refrain || []).filter(t => typeof t === 'string').map(chunk).filter(Boolean);
+          const finds = (Q.search || []).filter(t => /\{step\}/.test(t)).map(t => { const a = t.split('{step}')[1] || ''; return (a.split('{')[0] || '').slice(0, 25); }).filter(s => s.length >= 6);
+          const at = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t)));
+          const trail = /footprint|prints|tracks|trail|sparks|line of/i.test(Q.step); const vv = v => ({ heard: 'found', saw: 'found', noticed: 'found', 'could see': 'found', were: 'was', 'there were': 'there was' })[v] || v;
+          const V = new RegExp('\\b(found|spotted|discovered|spied|sniffed out|could see|saw|noticed|heard|showed them|showed everyone|there was|there were|was|were|swirled all around|where to find)( just)? (' + S + ')', 'g');
+          if (at >= 0) parts.forEach((t, i) => { if (i === at || own.some(c => t.includes(c)) || !V.test(t)) return; V.lastIndex = 0;
+              parts[i] = i < at ? t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go$2').replace(/showing them just where to find /, 'showing them ').replace(V, (m, v, j) => vv(v) + ' the way to go').replace(/"So that's where it is!"(.{0,40}the way to go)/, '"So that\'s it!"$1')
+                  : trail ? (/listening\.\.\. and there (was|were) /.test(t) ? t.replace(/listening\.\.\. and there (was|were) .*$/, 'listening... and somewhere up ahead, very faint, something was still on the move.') : t.replace(/I know where to find (.*?)(,"|\."|!")/, (m, s, e) => 'I can see where ' + s + ' goes next' + e).replace(V, (m, v, j, s) => (v === 'found' ? 'spotted' : v) + ' ' + s + ' again, further on, further than anyone had followed it yet').replace(/ yet in a twinkling\./, ' yet, in a twinkling.'))
+                  : t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go next$2').replace(V, (m, v) => vv(v) + ' the way to go next'); }); }
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile
