@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.15';
+const APP_VERSION = '2.16';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -902,6 +902,7 @@ function buildStory(o) {
                   : trail ? (/listening\.\.\. and there (was|were) /.test(t) ? t.replace(/listening\.\.\. and there (was|were) .*$/, 'listening... and somewhere up ahead, very faint, something was still on the move.') : t.replace(/I know where to find (.*?)(,"|\."|!")/, (m, s, e) => 'I can see where ' + s + ' goes next' + e).replace(V, (m, v, j, s) => (v === 'found' ? 'spotted' : v) + ' ' + s + ' again, further on, further than anyone had followed it yet').replace(/ yet in a twinkling\./, ' yet, in a twinkling.'))
                   : t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go next$2').replace(V, (m, v) => vv(v) + ' the way to go next'); }); }
       if (probK === 'bean') { const k = parts.findIndex(t => /all the way to the little cottage, and knocked/.test(t)), c = parts.findIndex(t => /path of stepping-stone clouds/.test(t)); if (k >= 0 && c > k) parts.splice(k, 0, parts.splice(c, 1)[0]); }   // V2.11: the cloud path is found before it is walked
+      if (Q.powerStep && /^(a|an) /.test(Q.powerStep)) { const ps = String(Q.powerStep); let seen = 0; parts.forEach((t, i) => { parts[i] = t.split(ps).map((x, k, arr) => k < arr.length - 1 ? x + (seen++ ? 'the same ' + ps.replace(/^(a|an) /, '') : ps) : x).join(''); }); }   // V2.16: the way shown twice is the same way
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile
