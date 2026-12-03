@@ -26,7 +26,7 @@ FIELDS = [  # form heading, kit key, kind, how many lines
  ('PART', 'part', 'one', 1), ('WAIT FOR', 'waitFor', 'one', 1), ('HARD', 'hard', 'one', 1), ('STEP', 'step', 'one', 1),
  ('STEPS', 'steps', 'list', 2), ('REFRAIN', 'refrain', 'list', 3), ('START', 'start', 'list', 2), ('SEARCH', 'search', 'list', 3),
  ('SETBACK', 'setback', 'list', 3), ('HELPER', 'helper', 'list', 2), ('HELPER FOUND', 'helperFound', 'opt1', 1), ('SOLVE', 'solve', 'list', 2),
- ('STRONG', 'strong', 'one', 1), ('FLY', 'fly', 'opt1', 1), ('PAPA', 'papa', 'opt1', 1), ('AGES', 'ages', 'opt1', 1)]
+ ('STRONG', 'strong', 'one', 1), ('FLY', 'fly', 'opt1', 1), ('FLY EARLY', 'flyEarly', 'opt1', 1), ('SETBACK AFTER FIND', 'setbackAfter', 'opt1', 1), ('PAPA', 'papa', 'opt1', 1), ('AGES', 'ages', 'opt1', 1)]
 US = r'\b(color|colors|colored|colorful|favorite|favorites|mom|mommy|gray|center|neighbor|neighbors|flavor|cozy|pajamas|candy|traveled|traveling|jewelry|realize|realized|organize|apologize|apologized|airplane|cookie|cookies|sidewalk|vacation)\b'
 GROUP = r'\b(everyone|everybody|they|their|them|themselves|each other)\b'
 
@@ -66,6 +66,9 @@ def check(got):
                 if not re.fullmatch(r'[a-z]{3,16}', t): fix.append('KEY: one word, small letters only, e.g. dragon.')
                 continue
             if head in ('LABEL', 'EMOJI'): continue
+            if head == 'SETBACK AFTER FIND':
+                if not re.fullmatch(r'[123](\s*,\s*[123])*', t.strip()): fix.append('SETBACK AFTER FIND: the numbers of the setbacks that need the find first, e.g. 1')
+                continue
             if head == 'AGES':
                 if not re.fullmatch(r'(little|junior|older|adult)(\s*,\s*(little|junior|older|adult))*', t.strip()): fix.append('AGES: a list from little, junior, older, adult, e.g. junior, older')
                 continue
@@ -85,16 +88,16 @@ def check(got):
                 if not re.search(r'[.!?]"?$', t): fix.append(f'{where}: please end with a full stop, ! or ?.')
             if head == 'PART' and not t.endswith('?'): fix.append('PART: should be a short question, e.g. Finding the golden egg?')
             if head == 'REFRAIN' and '"' not in t: fix.append(f'{where}: the refrain is something said aloud, so it needs speech marks.')
-            if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY') and re.search(GROUP, re.sub(r'"[^"]*"', '', t), re.I):
+            if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY', 'FLY EARLY') and re.search(GROUP, re.sub(r'"[^"]*"', '', t), re.I):
                 WARN.append(f'{where}: uses a group word ({", ".join(sorted(set(x.lower() for x in re.findall(GROUP, re.sub(chr(34)+"[^"+chr(34)+"]*"+chr(34), "", t), re.I))))}). Fine if someone else is there in that moment. If the child could be on her own, use {{tThey}}, {{tTheir}}, {{tThem}} or {{tEvery}} instead.')
             if re.search(r'\b(against|beside|behind|under)\s+\{high\}', t): fix.append(f'{where}: {{high}} is always the top of something, so use "up to {{high}}" or "at {{high}}".')
             if re.search(r"\b(the|a|an|The|A|An|map's|its|their|his|her)\s+\{(spot1|spot2|spot3|snug|high|bridge|place|step)\}", t): fix.append(f'{where}: "the", "a" or a possessive just before a place word. Those words already start with their own "a" or "the" (e.g. a wooden bridge), so it would read "the a wooden bridge". Please reword it.')
             if re.search(r"\{(spot1|spot2|spot3|snug|high|bridge)\}\s+(was|is|has|looks|seems)\b", t): fix.append(f'{where}: a verb right after a place word. Some place words are plural (the monkey trees), so please use a verb that works either way, e.g. stood, lay, sat, or reword it.')
             if t.count('{inPlace}') > 1: fix.append(f'{where}: uses {{inPlace}} twice. Some places have long names, so please use it once at most.')
             if re.search(r'\b(under|inside|into|on top of)\s+\{(spot1|spot2|spot3|snug|bridge)\}', t): fix.append(f'{where}: "under/inside/into" before a spot. Spots can be streams, rings of space dust or rooms, so please use "by", "behind" or "near" instead.')
-            if head in ('STRONG', 'PAPA', 'FLY') and key_word(got) and re.search(r'\b' + re.escape(key_word(got)) + r'\b', t, re.I) and re.search(r'\b(free|freed|rescue|rescued|coax|caught|catch|carried|lift(ed)? (it|the))\b', t, re.I):
+            if head in ('STRONG', 'PAPA', 'FLY', 'FLY EARLY') and key_word(got) and re.search(r'\b' + re.escape(key_word(got)) + r'\b', t, re.I) and re.search(r'\b(free|freed|rescue|rescued|coax|caught|catch|carried|lift(ed)? (it|the))\b', t, re.I):
                 fix.append(f'{where}: this piece seems to rescue or catch the thing being searched for, but it can come in the middle of the search. Please let it help the searching (move something in the way, look from above, carry things) without touching the goal.')
-            if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY', 'PAPA') and re.search(r'\b(leaves|grass|dew|puddles?|mud|trees?|flowers|bushes|hedge|rain)\b', t, re.I):
+            if head in ('START', 'SEARCH', 'SETBACK', 'HARD', 'STRONG', 'FLY', 'FLY EARLY', 'PAPA') and re.search(r'\b(leaves|grass|dew|puddles?|mud|trees?|flowers|bushes|hedge|rain)\b', t, re.I):
                 WARN.append(f'{where}: mentions {", ".join(sorted(set(w.lower() for w in re.findall(r"\b(leaves|grass|dew|puddles?|mud|trees?|flowers|bushes|hedge|rain)\b", t, re.I))))}. Stories can be in space, under the sea or indoors, so make sure it fits anywhere.')
             if len(t) > 650: fix.append(f'{where}: too long ({len(t)} letters). Please keep each piece under 650.')
     return fix
@@ -109,7 +112,7 @@ def to_js(got):
     for head, key, kind, n in FIELDS:
         v = got.get(head)
         if not v or key == 'key': continue
-        o[key] = v if kind == 'list' else ([x.strip() for x in v[0].split(',')] if key == 'ages' else v[0])
+        o[key] = v if kind == 'list' else ([x.strip() for x in v[0].split(',')] if key == 'ages' else [int(x) for x in re.findall(r'\d', v[0])] if key == 'setbackAfter' else v[0])
     w = re.findall(r'[A-Za-z]+', re.split(r'\bto\b', (got.get('WAIT FOR') or [''])[0])[0])
     if w: o['keep'] = w[-1].lower()   # the goal word: place word-swaps never change it
     if re.search(r'\b(echo|echoes|sound|ring|ringing|rings|tinkle|chime|chimes|song|voice|ticking|tune|hum|humming|whistle|jingle)\b', ' '.join([o.get('step', '')] + o.get('steps', [])), re.I): o['stepSense'] = 'sound'   # found by ear

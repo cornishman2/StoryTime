@@ -1,0 +1,40 @@
+KEY: postbox
+LABEL: The Postbox to Yesterday
+EMOJI: 📮
+TITLE: {Name} and the Postbox to Yesterday
+PART: Posting the warning?
+WAIT FOR: the warning to be posted
+HARD: The warning was written, the stone was waiting, and the postbox to yesterday was nowhere to be found.
+STEP: a trail of dropped letters
+STEPS:
+- a trail of dropped letters
+- a scattered trail of dropped letters
+REFRAIN:
+- "Post it, post it, back a day," said {Name}. "Send the warning on its way!"
+- "Post it, post it, back a day," said {Name}, very quietly. "Yesterday is slipping away!"
+- "Post it, post it, back a day!" sang {Name}. "And the warning is on its way!"
+START:
+- Just after tea, {Name} heard the story of the morning {inPlace}, and it was not a happy one: the storyteller, on the way to practise by the fire, had tripped over a loose stone by the gate, and gone home with a sore foot, and tonight there would be no story. There was one hope: the old postbox, the one that delivers every letter one day early. A warning posted tonight would arrive this morning, before the stone. But nobody had seen the postbox for weeks, because it had been taken away to be mended, and nobody knew where it had been put.
+- That evening, {Name} sat by the cold fire {inPlace} and thought about the morning. This morning, the storyteller had tripped over a loose stone by the gate on the way to practise, and there would be no story tonight, and a night without a story is like a sky without a moon. "Yesterday is not finished," said {Name} suddenly. "Not if the postbox is found. A letter posted tonight arrives yesterday morning, in time to warn about the stone."
+SEARCH:
+- {Name} searched {inPlace} the way postmen do: by {spot1}, behind {spot2}, and near {spot3}, looking for a postbox that was not where it should be. {He} found three ordinary postboxes, bright and smug, and every one of them delivered tomorrow, which was no use at all.
+- Then {Name} found {step}, lying in a dotted line that led away from the old postbox corner, where the sack had torn as the box was carried off to be mended. Every letter in the trail was addressed, in wobbly writing, to Yesterday.
+- {Name} read one of the letters, just the outside, which is allowed. "To the Keeper," it said. "From the Keeper. You will lose your keys today. Look under the mat." {Name} put it back very carefully. "It worked," {he} whispered. "It really worked."
+SETBACK:
+- Then the trail of letters stopped, dead, by {spot2}, because the sack had been mended for a stretch of the way. No letters, no dots, no clues at all: just a long, empty stretch where the box had been carried and nothing had fallen out.
+- A loose letter lifted in a little wind and fluttered ahead of {Name}, always one corner away, and led {him} in a wide, silly circle all the way back to the old postbox corner, where {he} had started. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.
+- Then the light began to thin, and the fire stood unlit, and the cushions were laid out in a sad, empty circle. If the warning was not posted before moonrise, this morning would stay exactly as it was, and the sore foot would be sore for ever, in the past, where nobody could rub it better.
+HELPER:
+- {helper} came along and picked up one of the dropped letters and turned it over. "Do not look for where the postbox is," {hshe} said. "Look for where the letters fell. Things that travel in time are shy, and they always travel by the untidy road."
+- {helper} came by and read the address on a fallen letter, and nodded slowly. "Yesterday," {hshe} said. "In wobbly writing. You are on the right road. Nobody writes to Yesterday by accident."
+HELPER FOUND:
+- {helper} came along just as {Name} was studying {step}. "Count the dates," {hshe} said. "Every letter fell on the day it was carried, and the trail gets younger as it goes. Follow it towards today, and you will find the box at the end of the carrying."
+SOLVE:
+- {Name} followed the trail of letters all the way to {snug}, and there stood the old postbox, freshly mended, with its mouth open like a yawn. {Name} wrote the warning in {his} best writing: DEAR STORYTELLER, MIND THE LOOSE STONE BY THE GATE THIS MORNING. LOVE FROM TONIGHT. In it went, with a soft whoomph, like a sigh going backwards. And that evening, the storyteller arrived at the fire with two good feet, saying, "Funniest thing. I stepped clean over that stone, as if somebody had warned me in a dream."
+- {Name} followed the trail of letters up, and up, to {high}, where the old postbox had been put out of the way while the path was swept. {Name} wrote the warning in {his} best writing: DEAR STORYTELLER, MIND THE LOOSE STONE BY THE GATE THIS MORNING. LOVE FROM TONIGHT. In it went, with a soft whoomph, like a sigh going backwards. And when the storyteller came to the fire that night, the foot was not sore at all, and there was a neat chalk ring round the stone by the gate, and the story went on for hours.
+STRONG: The postman's cart had tipped its whole load of letter-sacks across the path at {bridge}, and the sacks were far too heavy to drag and far too full to climb over. {Name} lifted them one by one with {his} super strength and stacked them neatly at the side, and not one of them was addressed to today.
+FLY: {Name} flew up high and looked down over {place}: the dropped letters made a dotted line across the ground, dot, dot, dot, like the start of a picture waiting to be joined up, and the dots led away from the old corner and off towards somewhere new. "It is a map," {he} said, "drawn by accident." And {he} floated gently back down.
+FLY EARLY: {Name} flew up high and looked down over {place}. Far below there were pale dots scattered across the ground, too small to read and too many to be an accident, all drifting away from the old corner towards somewhere new. "Something has been dropping things," {he} said, and floated gently back down.
+SETBACK AFTER FIND: 1
+PAPA: {papa} wrote a letter to {papa}, from {papa}, and posted it in an ordinary postbox, to see what would happen. DEAR ME, it said. DO NOT EAT THE THIRD BISCUIT. "It will arrive tomorrow," said {papa} sadly, "which is exactly one day too late to do me any good at all."
+AGES: junior, older

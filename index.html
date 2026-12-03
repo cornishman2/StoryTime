@@ -1473,6 +1473,59 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        postbox: {
+            "label": "The Postbox to Yesterday",
+            "emoji": "📮",
+            "title": "{Name} and the Postbox to Yesterday",
+            "part": "Posting the warning?",
+            "waitFor": "the warning to be posted",
+            "hard": "The warning was written, the stone was waiting, and the postbox to yesterday was nowhere to be found.",
+            "step": "a trail of dropped letters",
+            "steps": [
+                "a trail of dropped letters",
+                "a scattered trail of dropped letters"
+            ],
+            "refrain": [
+                "\"Post it, post it, back a day,\" said {Name}. \"Send the warning on its way!\"",
+                "\"Post it, post it, back a day,\" said {Name}, very quietly. \"Yesterday is slipping away!\"",
+                "\"Post it, post it, back a day!\" sang {Name}. \"And the warning is on its way!\""
+            ],
+            "start": [
+                "Just after tea, {Name} heard the story of the morning {inPlace}, and it was not a happy one: the storyteller, on the way to practise by the fire, had tripped over a loose stone by the gate, and gone home with a sore foot, and tonight there would be no story. There was one hope: the old postbox, the one that delivers every letter one day early. A warning posted tonight would arrive this morning, before the stone. But nobody had seen the postbox for weeks, because it had been taken away to be mended, and nobody knew where it had been put.",
+                "That evening, {Name} sat by the cold fire {inPlace} and thought about the morning. This morning, the storyteller had tripped over a loose stone by the gate on the way to practise, and there would be no story tonight, and a night without a story is like a sky without a moon. \"Yesterday is not finished,\" said {Name} suddenly. \"Not if the postbox is found. A letter posted tonight arrives yesterday morning, in time to warn about the stone.\""
+            ],
+            "search": [
+                "{Name} searched {inPlace} the way postmen do: by {spot1}, behind {spot2}, and near {spot3}, looking for a postbox that was not where it should be. {He} found three ordinary postboxes, bright and smug, and every one of them delivered tomorrow, which was no use at all.",
+                "Then {Name} found {step}, lying in a dotted line that led away from the old postbox corner, where the sack had torn as the box was carried off to be mended. Every letter in the trail was addressed, in wobbly writing, to Yesterday.",
+                "{Name} read one of the letters, just the outside, which is allowed. \"To the Keeper,\" it said. \"From the Keeper. You will lose your keys today. Look under the mat.\" {Name} put it back very carefully. \"It worked,\" {he} whispered. \"It really worked.\""
+            ],
+            "setback": [
+                "Then the trail of letters stopped, dead, by {spot2}, because the sack had been mended for a stretch of the way. No letters, no dots, no clues at all: just a long, empty stretch where the box had been carried and nothing had fallen out.",
+                "A loose letter lifted in a little wind and fluttered ahead of {Name}, always one corner away, and led {him} in a wide, silly circle all the way back to the old postbox corner, where {he} had started. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.",
+                "Then the light began to thin, and the fire stood unlit, and the cushions were laid out in a sad, empty circle. If the warning was not posted before moonrise, this morning would stay exactly as it was, and the sore foot would be sore for ever, in the past, where nobody could rub it better."
+            ],
+            "helper": [
+                "{helper} came along and picked up one of the dropped letters and turned it over. \"Do not look for where the postbox is,\" {hshe} said. \"Look for where the letters fell. Things that travel in time are shy, and they always travel by the untidy road.\"",
+                "{helper} came by and read the address on a fallen letter, and nodded slowly. \"Yesterday,\" {hshe} said. \"In wobbly writing. You are on the right road. Nobody writes to Yesterday by accident.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"Count the dates,\" {hshe} said. \"Every letter fell on the day it was carried, and the trail gets younger as it goes. Follow it towards today, and you will find the box at the end of the carrying.\"",
+            "solve": [
+                "{Name} followed the trail of letters all the way to {snug}, and there stood the old postbox, freshly mended, with its mouth open like a yawn. {Name} wrote the warning in {his} best writing: DEAR STORYTELLER, MIND THE LOOSE STONE BY THE GATE THIS MORNING. LOVE FROM TONIGHT. In it went, with a soft whoomph, like a sigh going backwards. And that evening, the storyteller arrived at the fire with two good feet, saying, \"Funniest thing. I stepped clean over that stone, as if somebody had warned me in a dream.\"",
+                "{Name} followed the trail of letters up, and up, to {high}, where the old postbox had been put out of the way while the path was swept. {Name} wrote the warning in {his} best writing: DEAR STORYTELLER, MIND THE LOOSE STONE BY THE GATE THIS MORNING. LOVE FROM TONIGHT. In it went, with a soft whoomph, like a sigh going backwards. And when the storyteller came to the fire that night, the foot was not sore at all, and there was a neat chalk ring round the stone by the gate, and the story went on for hours."
+            ],
+            "strong": "The postman's cart had tipped its whole load of letter-sacks across the path at {bridge}, and the sacks were far too heavy to drag and far too full to climb over. {Name} lifted them one by one with {his} super strength and stacked them neatly at the side, and not one of them was addressed to today.",
+            "fly": "{Name} flew up high and looked down over {place}: the dropped letters made a dotted line across the ground, dot, dot, dot, like the start of a picture waiting to be joined up, and the dots led away from the old corner and off towards somewhere new. \"It is a map,\" {he} said, \"drawn by accident.\" And {he} floated gently back down.",
+            "flyEarly": "{Name} flew up high and looked down over {place}. Far below there were pale dots scattered across the ground, too small to read and too many to be an accident, all drifting away from the old corner towards somewhere new. \"Something has been dropping things,\" {he} said, and floated gently back down.",
+            "setbackAfter": [
+                1
+            ],
+            "papa": "{papa} wrote a letter to {papa}, from {papa}, and posted it in an ordinary postbox, to see what would happen. DEAR ME, it said. DO NOT EAT THE THIRD BISCUIT. \"It will arrive tomorrow,\" said {papa} sadly, \"which is exactly one day too late to do me any good at all.\"",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "warning"
+        },
         shrinkgiant: {
             "label": "The Shrinking Giant",
             "emoji": "👣",
@@ -5498,7 +5551,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["shrinkgiant", "shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
+        ["For older children", ["postbox", "shrinkgiant", "shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
@@ -7207,7 +7260,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.05';
+const APP_VERSION = '2.06';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7868,7 +7921,7 @@ function buildStory(o) {
     const KO = t => (kit.keepOut || []).some(r => r.re.test(t) && ((r.problems || []).includes(probK) || (r.places || []).includes(placeK)));   // V1.35: pieces kept out of some adventures and places
     const skills = F.none || probK === 'birthday' ? [] : pickN(F.skill, skillKey, 1).map(i => !KO(F.skill[i]) ? i : F.skill.findIndex(t => !KO(t))).filter(i => i >= 0);   // V0.86: one, so it isn't one more finding beat
     const usedUse = {};
-    const powerUse = q => { if (Q[q.key] && typeof Q[q.key] === 'string' && !(q.key === 'strong' && /giant/i.test(String(F.charType || F.petKind || friendK || '')) && /carried/.test(Q[q.key]))) return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
+    let flyAlt = null; const powerUse = q => { if (q.key === 'fly' && Q.flyEarly && typeof Q.fly === 'string') flyAlt = forWho(Q.flyEarly, q.who); if (Q[q.key] && typeof Q[q.key] === 'string' && !(q.key === 'strong' && /giant/i.test(String(F.charType || F.petKind || friendK || '')) && /carried/.test(Q[q.key]))) return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
         const PW = kit.powers[q.key], list0 = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use, list = list0.filter(t => !KO(t)).length ? list0.filter(t => !KO(t)) : list0; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
         if (Q.stay && STAYX.test(list[i])) { const ok = list.map((t, j) => j).filter(j => !STAYX.test(list[j]) && j !== usedUse[q.key]); if (ok.length) i = ok[Math.floor(Math.random() * ok.length)]; }
@@ -8100,6 +8153,8 @@ function buildStory(o) {
           const at = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t)));
           const trail = /footprint|prints|tracks|trail|sparks|line of/i.test(Q.step); const vv = v => ({ heard: 'found', saw: 'found', noticed: 'found', 'could see': 'found', were: 'was', 'there were': 'there was' })[v] || v;
           const V = new RegExp('\\b(found|spotted|discovered|spied|sniffed out|could see|saw|noticed|heard|showed them|showed everyone|there was|there were|was|were|swirled all around|where to find)( just)? (' + S + ')', 'g');
+          if (at >= 0 && flyAlt && Q.fly) { const c = chunk(Q.fly), fi = parts.findIndex(t => t.includes(c)); if (fi >= 0 && fi < at) parts[fi] = fill(flyAlt); }   // V2.06: from the air, before the find, only a glimpse
+          if (at >= 0 && Q.setbackAfter) Q.setbackAfter.forEach(k => { const c = chunk((Q.setback || [])[k - 1] || ''), si = c ? parts.findIndex(t => t.includes(c)) : -1, a2 = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t))); if (si >= 0 && si < a2) parts.splice(a2, 0, parts.splice(si, 1)[0]); });   // V2.06: a setback about the find waits until it has been found
           if (at >= 0) parts.forEach((t, i) => { if (i === at || own.some(c => t.includes(c)) || !V.test(t)) return; V.lastIndex = 0;
               parts[i] = i < at ? t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go$2').replace(/showing them just where to find /, 'showing them ').replace(V, (m, v, j) => vv(v) + ' the way to go').replace(/"So that's where it is!"(.{0,40}the way to go)/, '"So that\'s it!"$1')
                   : trail ? (/listening\.\.\. and there (was|were) /.test(t) ? t.replace(/listening\.\.\. and there (was|were) .*$/, 'listening... and somewhere up ahead, very faint, something was still on the move.') : t.replace(/I know where to find (.*?)(,"|\."|!")/, (m, s, e) => 'I can see where ' + s + ' goes next' + e).replace(V, (m, v, j, s) => (v === 'found' ? 'spotted' : v) + ' ' + s + ' again, further on, further than anyone had followed it yet').replace(/ yet in a twinkling\./, ' yet, in a twinkling.'))

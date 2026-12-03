@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.05';
+const APP_VERSION = '2.06';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -998,7 +998,7 @@ function buildStory(o) {
     const KO = t => (kit.keepOut || []).some(r => r.re.test(t) && ((r.problems || []).includes(probK) || (r.places || []).includes(placeK)));   // V1.35: pieces kept out of some adventures and places
     const skills = F.none || probK === 'birthday' ? [] : pickN(F.skill, skillKey, 1).map(i => !KO(F.skill[i]) ? i : F.skill.findIndex(t => !KO(t))).filter(i => i >= 0);   // V0.86: one, so it isn't one more finding beat
     const usedUse = {};
-    const powerUse = q => { if (Q[q.key] && typeof Q[q.key] === 'string' && !(q.key === 'strong' && /giant/i.test(String(F.charType || F.petKind || friendK || '')) && /carried/.test(Q[q.key]))) return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
+    let flyAlt = null; const powerUse = q => { if (q.key === 'fly' && Q.flyEarly && typeof Q.fly === 'string') flyAlt = forWho(Q.flyEarly, q.who); if (Q[q.key] && typeof Q[q.key] === 'string' && !(q.key === 'strong' && /giant/i.test(String(F.charType || F.petKind || friendK || '')) && /carried/.test(Q[q.key]))) return { t: forWho(Q[q.key], q.who), id: 'puse.' + q.key + '.' + pid };   // V0.93: this adventure's own moment
         const PW = kit.powers[q.key], list0 = PW.dry && (kit.dryPlaces || []).includes(placeK) ? PW.dry : PW.use, list = list0.filter(t => !KO(t)).length ? list0.filter(t => !KO(t)) : list0; /* no water here: the underwater power can't be used */ let i = Math.floor(Math.random() * list.length);
         if (usedUse[q.key] != null && list.length > 1) i = (usedUse[q.key] + 1) % list.length;
         if (Q.stay && STAYX.test(list[i])) { const ok = list.map((t, j) => j).filter(j => !STAYX.test(list[j]) && j !== usedUse[q.key]); if (ok.length) i = ok[Math.floor(Math.random() * ok.length)]; }
@@ -1230,6 +1230,8 @@ function buildStory(o) {
           const at = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t)));
           const trail = /footprint|prints|tracks|trail|sparks|line of/i.test(Q.step); const vv = v => ({ heard: 'found', saw: 'found', noticed: 'found', 'could see': 'found', were: 'was', 'there were': 'there was' })[v] || v;
           const V = new RegExp('\\b(found|spotted|discovered|spied|sniffed out|could see|saw|noticed|heard|showed them|showed everyone|there was|there were|was|were|swirled all around|where to find)( just)? (' + S + ')', 'g');
+          if (at >= 0 && flyAlt && Q.fly) { const c = chunk(Q.fly), fi = parts.findIndex(t => t.includes(c)); if (fi >= 0 && fi < at) parts[fi] = fill(flyAlt); }   // V2.06: from the air, before the find, only a glimpse
+          if (at >= 0 && Q.setbackAfter) Q.setbackAfter.forEach(k => { const c = chunk((Q.setback || [])[k - 1] || ''), si = c ? parts.findIndex(t => t.includes(c)) : -1, a2 = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t))); if (si >= 0 && si < a2) parts.splice(a2, 0, parts.splice(si, 1)[0]); });   // V2.06: a setback about the find waits until it has been found
           if (at >= 0) parts.forEach((t, i) => { if (i === at || own.some(c => t.includes(c)) || !V.test(t)) return; V.lastIndex = 0;
               parts[i] = i < at ? t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go$2').replace(/showing them just where to find /, 'showing them ').replace(V, (m, v, j) => vv(v) + ' the way to go').replace(/"So that's where it is!"(.{0,40}the way to go)/, '"So that\'s it!"$1')
                   : trail ? (/listening\.\.\. and there (was|were) /.test(t) ? t.replace(/listening\.\.\. and there (was|were) .*$/, 'listening... and somewhere up ahead, very faint, something was still on the move.') : t.replace(/I know where to find (.*?)(,"|\."|!")/, (m, s, e) => 'I can see where ' + s + ' goes next' + e).replace(V, (m, v, j, s) => (v === 'found' ? 'spotted' : v) + ' ' + s + ' again, further on, further than anyone had followed it yet').replace(/ yet in a twinkling\./, ' yet, in a twinkling.'))
