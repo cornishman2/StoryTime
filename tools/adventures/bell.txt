@@ -1,0 +1,39 @@
+KEY: bell
+LABEL: The Bell Nobody Can Hear
+EMOJI: 🔔
+TITLE: {Name} and the Bell Nobody Can Hear
+PART: Finding the bell?
+WAIT FOR: the bell to be found
+HARD: The bell was ringing, the dark was coming, and not one grown-up in the place could hear it.
+STEP: a ringing too high for grown-up ears
+STEPS:
+- a ringing too high for grown-up ears
+- a thin ringing too high for grown-up ears
+REFRAIN:
+- "Ring, ring, ring, too high to hear," said {Name}. "Only the youngest ears are near!"
+- "Ring, ring, ring, too high to hear," said {Name}, very quietly. "Follow the sound, for home is near!"
+- "Ring, ring, ring, too high to hear!" sang {Name}. "We found the bell, and home is near!"
+START:
+- Just after tea, there was a most peculiar muddle {inPlace}: the little home bell, which is rung every evening to call everyone in before dark, had been taken down to be polished, and now nobody could find where it had been put, and the grown-ups said it did not matter, because when they shook it, it made no sound at all. But {Name} could hear it: a thin, high ringing, somewhere far away, still swinging, still calling. If the bell was not found and rung before moonrise, nobody would be called home, and the whole place would be out in the dark past bedtime.
+- That evening, {Name} stood very still {inPlace} and listened, and heard what no grown-up could hear: a thin, high ringing, far away. The little home bell had been taken down in the morning to be polished, and the polisher, who was a grown-up, had hung it up again wherever he happened to finish, and gone home. He could not hear it ringing, so he could not find it by ear, and by teatime he had forgotten where he had left it. And a bell that is not found cannot call anybody home.
+SEARCH:
+- {Name} searched {inPlace} the way listeners do: by {spot1}, behind {spot2}, and near {spot3}, standing very still in every place and listening with both ears. The grown-ups heard nothing at all, anywhere. But in every place, {Name} heard the same thin ringing, far away and high, like a thread of sound, and it never came from the place {he} was standing.
+- Then {Name} stopped walking and started turning, slowly, like a lighthouse, listening all the way round. One way, the ringing was a thread. Round a little more, it was a ribbon. Round a little more, it was a rope, strong and clear. "It is not everywhere any more," said {Name}. "It is from somewhere." And it was: {step}, pouring out of one particular somewhere, as if it had been waiting to be listened at properly.
+- {Name} tried the two-ear test, which is the scientific way to find a sound: listen, cover one ear, listen, cover the other. With both ears, the ringing had a direction. With one, it was just a weather of sound, everywhere and nowhere. "Two ears," said {Name}, "are a compass."
+SETBACK:
+- Then the band began to warm up for the evening, all together and all at once, with drums, and for a whole minute the thin ringing was drowned as completely as a whisper in a waterfall. When the band stopped to breathe, the thread of sound was still there, but {Name} had lost the way of it, and had to start turning all over again.
+- High sounds play tricks. They bounce off hard things and arrive from the wrong direction, smiling. Twice {Name} followed the ringing all the way to {spot2}, and twice it was not there at all: it had bounced, and the real ringing was somewhere else entirely, being quiet and high and pleased with itself.
+- Then the light began to thin, and the lamps were lit one by one, and still nobody had been called home. If the bell was not found and rung by moonrise, the whole place would be out past bedtime in the dark, growing colder and tireder and more and more lost, and the dark does not give directions.
+HELPER:
+- {helper} came along, and listened, and heard nothing at all, and was not a bit surprised. "My ears are too old for the top of hearing," {hshe} said. "Young ears reach higher, the way young legs reach further. I will follow your face, and you follow the sound, and between us we shall manage."
+- {helper} came by and tilted {hhis} head, first one way, then the other. "I can hear it," {hshe} said, very surprised. "Thin as a thread, and pulling that way. I did not know my ears could still do that." And {hshe} pointed, and the pointing was right.
+HELPER FOUND:
+- {helper} came along just as {Name} was listening to {step}. "Do not chase it," {hshe} said. "A sound is not a rabbit. Stand still, turn slowly, and let your two ears argue about it. Where they agree, that is the way."
+SOLVE:
+- {Name} followed the ringing, thread to ribbon to rope, all the way to {snug}, and there hung the little home bell, polished and shining, still swinging in the draught and ringing its high, thin note. {Name} took hold of the rope and rang it out, clear and strong, and from every corner of {place} the children and the animals came hurrying home, and the grown-ups, who had not heard a single note, followed the children, and everybody was in before dark.
+- {Name} followed the ringing up, and up, to {high}, and there hung the little home bell, where the polisher had left it, swinging gently and ringing at the very top of hearing. {Name} rang it out from the top, clear and high, and below, in {place}, the children and the animals turned for home all at once, and the grown-ups turned with them, not knowing why, only that home felt suddenly and exactly right.
+STRONG: The polisher's cart had tipped over across the path at {bridge}, loaded with polishing cloths and buckets and one extremely heavy tin of polish that nobody had ever finished. {Name} lifted it with {his} super strength, set it back on its wheels, and rolled it kindly out of the way.
+FLY: {Name} flew up high and listened over {place}: from up there, the ringing spread out in a ring, like the ripples when a stone drops into a pond, and a ring must have a middle, and the middle was the place to look. "It makes a picture you can only see by hearing," {he} said, and floated gently back down.
+FLY EARLY: {Name} flew up high and listened over {place}, but up in the wind the ringing was only a thread that came and went, and twice it blew away altogether. "Ears work better down low," {he} said, and floated gently back down.
+PAPA: {papa} listened with all {papaHis} might, with one hand cupped round each ear, and heard nothing at all, and laughed out loud. "Not a squeak," said {papa}. "My ears are too old and too sensible. Yours are new. Lead on, and I will follow, and try not to trip over anything."
+AGES: junior, older

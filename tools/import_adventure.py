@@ -20,7 +20,7 @@ TOKENS = {
  '{place}': 'the place, e.g. the Forest', '{inPlace}': 'in the place, e.g. in the Forest', '{spot1}': 'a spot in the place', '{spot2}': 'another spot', '{spot3}': 'a third spot',
  '{snug}': 'a cosy spot in the place', '{high}': 'a high spot in the place', '{bridge}': 'a crossing in the place', '{step}': 'the first thing found (from STEP)',
 }
-PAPA_TOKENS = {'{papa}': "the grown-up's name", '{papaHe}': "the grown-up's she/he"}
+PAPA_TOKENS = {'{papa}': "the grown-up's name", '{papaHis}': "the grown-up's her/his", '{papaHe}': "the grown-up's she/he"}
 FIELDS = [  # form heading, kit key, kind, how many lines
  ('KEY', 'key', 'one', 1), ('LABEL', 'label', 'one', 1), ('EMOJI', 'emoji', 'one', 1), ('TITLE', 'title', 'one', 1),
  ('PART', 'part', 'one', 1), ('WAIT FOR', 'waitFor', 'one', 1), ('HARD', 'hard', 'one', 1), ('STEP', 'step', 'one', 1),

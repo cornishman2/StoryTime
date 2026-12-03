@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.06';
+const APP_VERSION = '2.07';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1217,6 +1217,7 @@ function buildStory(o) {
       if (Q0.stepSense === 'sound') {   // V2.01: a find that is heard, not seen (an echo, a bell): friends and helpers listen for it
           const esc = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).map(esc).join('|');
           parts.forEach((t, i) => { parts[i] = t
+              .replace(/"Have you seen anything\?"/g, '"Have you heard anything?"').replace(/"I saw something," it said\. "Look!"/g, '"I heard something," it said. "Listen!"')   // V2.07: asking about a sound
               .replace(/snuffled along the ground with (his|her|its|their) little pointy nose\. Snuffle, snuffle, snuffle\.\.\. and there, right under \1 nose, (was|were) /g, (m, w, v) => `pricked up ${w} ears and trotted towards the sound. Snuffle, snuffle, snuffle... and there it was again, right over ${w} head: `)
               .replace(/right under (his|her|its|their) (?:little )?nose, (was|were) /g, 'right over $1 head, $2 ')
               .replace(/put (his|her|its) nose down and sniffed\. Sniff, sniff, sniff\. (She|He|It) sniffed here, and (she|he|it) sniffed there,/g, 'pricked up $1 ears and listened, very still. $2 listened here, and $3 listened there,').replace(/hurried over to look\b/g, 'hurried over to listen').replace(/peered over everything, where nobody else could see,/g, 'listened over everything, where nobody else could hear,').replace(/peeped into all the corners nobody else could get close to, and there was /g, 'crept into all the corners nobody else could get close to, and listened, and there was ')
