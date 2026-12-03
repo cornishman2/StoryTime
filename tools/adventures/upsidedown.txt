@@ -15,7 +15,7 @@ REFRAIN:
 - "{We} found the way, {weI} found the way!" sang {Name}. "Little gold bell, you are ringing today!"
 START:
 - Just after tea, a very old map was delivered {inPlace}, smelling of dust and secrets. It showed the whole place, with an X by {spot1}, and underneath, in wobbly letters: THE BEDTIME BELL. Long ago, the first Keeper had hidden the little golden bell, and if {Name} could not find it before moonrise, nobody would hear the bedtime bell, and nobody would know when bedtime was.
-- The map had been drawn a hundred years ago by the first Keeper of {place}, who hid the little golden bedtime bell and marked its place with an X. {Name} unfolded it eagerly, and frowned. On the map, {bridge} was on quite the wrong side, and nothing at all was where the map said it should be.
+- The map had been drawn a hundred years ago by the first Keeper of {place}, who hid the little golden bedtime bell and marked its place with an X. {Name} unfolded it eagerly, and frowned. On the map, {bridge} lay on quite the wrong side, and nothing at all was where the map said it should be.
 SEARCH:
 - {Name} searched {inPlace} the sensible way first, map or no map: by {spot1}, behind {spot2}, and near {spot3}, listening for the smallest tinkle. There were plenty of small sounds, but not one of them was a bell.
 - Then {Name} followed the map exactly, step by step: across {bridge}, past {spot2}, and straight to the X by {spot1}. {He} looked, and peered, and patted all around, and there was nothing there at all, except {step}, pointing back the way {tThey} had come.
