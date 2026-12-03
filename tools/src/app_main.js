@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.44';
+const APP_VERSION = '2.45';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -370,6 +370,7 @@ function buildStory(o) {
 
     // The heroes' names, and how to talk about them
     let names = sh.fiction ? [H.name] : ppl.map(x => x.name).concat(chs.map(c => c.name));
+    const pplNames = ppl.map(x => x.name);   // V2.45: the children speak the big ideas, not a character who has come along
     const allNames = names.slice();
     // The helper is whoever lives here (one of your characters), unless they're already in the story
     const inStory = new Set(names.concat(F.name || [], N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
@@ -507,7 +508,7 @@ function buildStory(o) {
         if (k === 'helperS') { helperNamed = true; return P.helperShort || P.helper; }   // V1.21: just the name, mid-scene
         if (k === 'helper') { const v = helperNamed ? P.helperShort : P.helper; helperNamed = true;
             return v.includes(', ') && /^ \w/.test(str.slice(off + m.length, off + m.length + 2)) ? v + ',' : v; }
-        if (k === 'Speaker') return names[speaker++ % names.length];
+        if (k === 'Speaker') { const sp = names.filter(x => pplNames.includes(x)); const L = sp.length ? sp : names; return L[speaker++ % L.length]; }
         return tok[k] != null ? tok[k] : m;
     });
     if (Q.steps && Q.steps.length > 1) { tok.stepNo = Math.floor(Math.random() * Q.steps.length); tok.step = Q.steps[tok.stepNo]; }   // V1.45: either clue can be the one found, so each one's ending gets used
@@ -2980,7 +2981,7 @@ function sendStory(id, sure) {
 /** Send just the words, through the phone's share menu (or copy them, where there's no share menu). */
 async function sendStoryText(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
-    copyText(storyText(s) + '\n\nThe End', 'Story copied: paste it into a message or email');   // V0.66: just copied, no files
+    copyText(storyText(s), 'Story copied: paste it into a message or email');   // V0.66: just copied, no files
     markSent(id, 'the words (copied)');
 }
 /** "Just the audio" isn't ready: say why plainly, and offer to record what's missing. */

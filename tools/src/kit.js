@@ -3540,7 +3540,7 @@ const KIT_LITTLE = {
             intro: "{Name} was a bit of a worrier. {He} worried about all sorts of things: what if it rains, what if we get lost, what if something goes wrong?",
             wobble: [
                 "\"What if it all goes wrong?\" worried {Name}. {friend} smiled. \"What if it all goes right?\" {fhe} said. {Name} thought about that: what if it all goes right? And the worry began to shrink, smaller and smaller.",
-                "A worry popped into {Name}'s head, like a little grey cloud. But {he} said it out loud to {friend}, and somehow, once it was said, it didn't feel so big any more."
+                "A worry popped into {Name}'s head, like a little grey cloud. But {he} said it out loud, and somehow, once it was said, it didn't feel so big any more."
             ],
             overcome: [
                 "\"I was worried,\" said {Name}, as they got ready to go home, \"but it all turned out fine.\" \"It usually does,\" said {friend}. {Name} felt light and happy, as if all {his} worries had floated away like balloons.",
