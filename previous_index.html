@@ -79,6 +79,12 @@ h2.lab{font-size:20px;margin:18px 2px 8px;color:var(--gold)}
 .card h3{margin:0 0 6px;font-size:19px;color:var(--gold)}
 .card p{margin:4px 0 10px;color:var(--soft);font-size:15px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
+.plist{margin-top:8px}.prow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;margin:8px 0;border-radius:16px;background:rgba(255,255,255,.05);color:inherit;font-size:16px}.prow .t{flex:1}.prow .t span{color:var(--soft);font-size:13px}.prow .chev{color:var(--soft);font-size:18px}.prow.open{margin:0;background:none;padding:4px 0}
+.pface,.kidpic{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:rgba(255,255,255,.1)}
+.pcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,210,122,.35);border-radius:18px;padding:10px 12px;margin:8px 0}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.pbtns .btn{margin:0}
+.ppart{border-top:1px solid rgba(255,255,255,.08)}.phead{display:flex;justify-content:space-between;width:100%;padding:12px 2px;color:inherit;font-size:16px;font-weight:700;text-align:left}.ppart.on .phead{color:var(--gold)}.pbody{padding:0 2px 12px}.pbody p{margin:12px 0 6px}
+.pthumbs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.pthumb{position:relative;width:84px;height:84px}.pthumb img{width:84px;height:84px;object-fit:cover;border-radius:12px;background:rgba(255,255,255,.1)}.pthumb button{position:absolute;top:2px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px}.pthumb button:last-child{right:2px}.pthumb button:first-of-type:not(:last-child){left:2px}.pthumb .main{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:8px}
 .feel{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}.feel>span{min-width:112px;font-weight:600}.feel .seg{gap:4px;flex-wrap:nowrap}.feel .seg button{padding:6px 9px;font-size:.85em}
 .seg button{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);font-size:16px;font-weight:700;border:2px solid transparent}
 .seg button.on{border-color:var(--gold);background:rgba(255,210,122,.15)}
@@ -6855,7 +6861,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '1.94';
+const APP_VERSION = '1.95';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7766,15 +7772,15 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = Object.assign({ heroes: [], themes: [], length: 'short' }, LS.get('choice', {})), pinOk = false, pinNext = null;
 function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
-const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story', 'allset'];
+const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story', 'allset', 'people'];
 function tabsHtml() {
-    const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'] };
+    const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'], people: ['people'] };
     const t = (scr, icon, label, fn) => `<button class="${on[scr].includes(screen) ? 'on' : ''}" onclick="${fn}"><span class="e">${icon}</span>${label}</button>`;
-    return `<nav class="tabs"><div class="in">${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('story', '📖', 'Story', "go('story')")}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
+    return `<nav class="tabs"><div class="in">${t('saved', '📚', 'Stories', "libFolder=null;go('saved')")}${t('build', '✨', 'Make', 'openBuild()')}${t('story', '📖', 'Story', "go('story')")}${t('people', '👥', 'People', 'openPeople()')}${t('grown', '⚙️', 'More', 'openGrown()')}</div></nav>`;
 }
 function render() {
     if (screen === 'build' && !remakeFrom) saveChoice();
-    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml }[screen] || homeHtml;
+    const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml, people: peopleHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
     document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build');
     if (screen === 'story') applyFont();
@@ -7783,7 +7789,7 @@ function render() {
     if (screen === 'improve') { const b = document.getElementById('imp-save'); if (b) impSaveBtn(b); }
 }
 function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; }
-function badge(c, size) { const i = S.children.indexOf(c); return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
+function badge(c, size) { const i = S.children.indexOf(c); const p = (c.pics || [])[0]; if (p) return `<img class="kid kidpic" data-pk="${p.k}" data-v="${p.t}" style="width:${size}px;height:${size}px" alt="">`; return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
 function whoHtml() {
     return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Who's listening tonight?</p></div>
       <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who ${whoPicks.includes(c.id) ? 'on' : ''}" onclick="toggleWho('${c.id}')">${whoPicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
@@ -10096,12 +10102,77 @@ function kidPetPron(id, v) { kidPet(id, 'pron', v); render(); }
 function kidLimit(id, v) { kidSet(id, 'limit', v); render(); }
 function kidResetNight(id) { const t = LS.get('told', {}); if (t.counts) { delete t.counts[id]; LS.set('told', t); } render(); toast('Tonight starts again'); }
 function kidAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }; S.children.push(c); saveSettings(); editKid = c.id; render(); setTimeout(() => { const i = document.querySelector('.kidedit .inp'); if (i) i.focus(); }, 50); }
+// V1.95: the People tab. One list, like Places in Trekta: tap a person to open them, each part folds out, pictures kept on this phone.
+let openPerson = null, openPart = 'about';
+function openPeople() { requirePin(() => { pinOk = true; pinThen = null; editKid = null; go('people'); }, 'Type your PIN to see the people'); }
+function personRowHtml(c) {
+    const pic = (c.pics || [])[0];
+    const face = pic ? `<img class="pface" data-pk="${pic.k}" data-v="${pic.t}" alt="">` : badge(c, 44);
+    const bits = [c.adult ? '🧑 Grown-up' : '🧒 Child', c.pron === 'he' ? 'he' : 'she', c.pet && c.pet.name ? '🐾 ' + esc(c.pet.name) : '', (c.pics || []).length ? '📷 ' + c.pics.length : ''].filter(Boolean).join(' · ');
+    return `<button class="prow" onclick="personOpen('${c.id}')">${face}<span class="t"><b>${esc(c.name || 'New person')}</b><br><span>${bits}</span></span><span class="chev">▾</span></button>`;
+}
+function personPart(id, key, title, body) {
+    const on = openPart === key;
+    return `<div class="ppart${on ? ' on' : ''}"><button class="phead" onclick="openPart=openPart==='${key}'?'':'${key}';render()"><span>${title}</span><span>${on ? '▴' : '▾'}</span></button>${on ? `<div class="pbody">${body}</div>` : ''}</div>`;
+}
+function personCardHtml(c) {
+    if (openPerson !== c.id) return personRowHtml(c);
+    const kit = MODES[S.mode].kit, t = toldTonight(c.id), nm = esc(c.name || 'them');
+    const pics = (c.pics || []).map((p, i) => `<div class="pthumb"><img data-pk="${p.k}" data-v="${p.t}" alt="">${i ? `<button onclick="personPicFirst('${c.id}',${i})" aria-label="Make this the main picture">⭐</button>` : '<span class="main">Main</span>'}<button onclick="personPicRemove('${c.id}',${i})" aria-label="Remove this picture">✕</button></div>`).join('');
+    return `<div class="pcard">
+      <div class="ptop">${personRowHtml(c).replace('<button class="prow"', '<button class="prow open"').replace('▾', '▴')}</div>
+      <div class="pbtns"><button class="go" style="margin:0" onclick="personClose()">Save and close</button></div>
+      ${personPart(c.id, 'about', '👤 About', `<p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
+        <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
+        <p>This person is:</p>${seg([['', '🧒 A child'], ['adult', '🧑 A grown-up']], c.adult ? 'adult' : '', `kidAdult.bind(null,'${c.id}')`)}
+        <p class="hint" style="margin-top:4px">For a grown-up, Improve with AI rewrites the story for adults to enjoy.</p>
+        <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
+        ${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}`)}
+      ${personPart(c.id, 'pics', `📷 Pictures${(c.pics || []).length ? ' (' + c.pics.length + ')' : ''}`, `<p class="hint" style="margin-top:0">Pictures stay on this phone. The main one is ${nm}'s badge. To make a story picture look like ${nm}, attach one when you ask ChatGPT.</p>
+        <div class="pthumbs">${pics || '<span style="color:var(--soft)">No pictures yet</span>'}</div>
+        <button class="btn" onclick="personPicAdd('${c.id}')">📷 Add pictures</button>
+        <p>What ${esc(c.name || 'they')} look${c.name ? 's' : ''} like, in words (for AI pictures). For example: curly brown hair, freckles, a yellow dress.</p>
+        <input class="inp" maxlength="160" value="${esc(c.look || '')}" placeholder="${c.adult ? (c.pron === 'he' ? 'A man with...' : 'A woman with...') : (c.pron === 'he' ? 'A little boy with...' : 'A little girl with...')}" oninput="kidSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">`)}
+      ${personPart(c.id, 'pet', '🐾 Pet or favourite toy', `<p class="hint" style="margin-top:0">To be the Friend in stories (optional).</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
+        <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
+        <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}`)}
+      ${personPart(c.id, 'powers', '✨ Special powers', `<p class="hint" style="margin-top:0">Select as many as you like. One is used in each story about ${nm}, often to save the day.</p>
+        <div class="seg">${Object.keys(kit.powers).map(k => `<button class="${(c.powers || []).includes(k) ? 'on' : ''}" onclick="kidPower('${c.id}','${k}')">${kit.powers[k].emoji} ${esc(kit.powers[k].label)}</button>`).join('')}</div>`)}
+      ${personPart(c.id, 'grow', '🌱 Something to grow through', `<p class="hint" style="margin-top:0">Optional. Only if it would help, for example being scared of the dark. Stories show ${nm} managing it, and feeling proud.</p>
+        ${seg([['', 'Nothing'], ...Object.keys(kit.worries).map(k => [k, kit.worries[k].emoji + ' ' + kit.worries[k].label])], c.worry || '', `kidWorry.bind(null,'${c.id}')`)}`)}
+      ${personPart(c.id, 'char', '🎭 Character', traitsEditorHtml('kid:' + c.id, null, true))}
+      ${personPart(c.id, 'friends', '👫 Real friends', `<p class="hint" style="margin-top:0">They can be heroes too, or the Friend in a story.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${(c.friends || []).map((f, i) => `<span class="palchip">${esc(f.name)} <small>${f.pron === 'he' ? 'he' : 'she'}</small><button onclick="kidPalRemove('${c.id}',${i})" aria-label="Remove ${esc(f.name)}">✕</button></span>`).join('') || '<span style="color:var(--soft)">None yet</span>'}</div>
+        <div style="display:flex;gap:6px;margin-top:8px;align-items:center"><input class="inp" id="pal-${c.id}" maxlength="20" placeholder="A friend's name" style="flex:1;min-width:0">
+        <button class="btn" style="margin:0" onclick="kidPalAdd('${c.id}','she')">Add (she)</button><button class="btn" style="margin:0" onclick="kidPalAdd('${c.id}','he')">Add (he)</button></div>`)}
+      <div class="pbtns"><button class="btn" onclick="personClose()">Save and close</button><button class="btn red" onclick="kidRemove('${c.id}')">Delete ${nm}</button></div></div>`;
+}
+function peopleHtml() {
+    S.children = S.children.filter(c => c.name.trim() || c.id === openPerson);
+    return `<div class="top"><h1>People</h1></div>
+      <p class="hint" style="margin:0 4px 10px">Everyone the stories can be about: children and grown-ups. Names and pictures stay on this phone.</p>
+      <button class="btn wide" onclick="personAdd()">+ Add a person</button>
+      <div class="plist">${S.children.map(personCardHtml).join('') || '<p class="hint">No one yet. Tap + Add a person.</p>'}</div>`;
+}
+function personOpen(id) { openPerson = openPerson === id ? null : id; openPart = 'about'; editKid = openPerson; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
+function personClose() { const c = childById(openPerson); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openPerson = null; editKid = null; saveSettings(); render(); toast('Saved'); }
+function personAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
+function personPicAdd(id) {
+    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
+    i.onchange = async () => { const c = childById(id); if (!c) return; c.pics = c.pics || [];
+        for (const f of Array.from(i.files || [])) { const small = await shrinkPicture(f); if (!small) continue; const k = 'person|' + id + '|' + Date.now() + Math.random().toString(36).slice(2, 6); await audioPut(k, small); c.pics.push({ k, t: Date.now() }); }
+        saveSettings(); render(); toast('Picture added'); };
+    i.click();
+}
+function personPicFirst(id, n) { const c = childById(id); if (!c || !c.pics || !c.pics[n]) return; const p = c.pics.splice(n, 1)[0]; c.pics.unshift(p); saveSettings(); render(); toast('That is now the main picture'); }
+function personPicRemove(id, n) { const c = childById(id); if (!c || !c.pics || !c.pics[n]) return; sheet('Remove this picture?', 'Only the picture is removed.', 'Remove', async () => { const p = c.pics.splice(n, 1)[0]; await audioDel(p.k); saveSettings(); render(); }); }
+
 function kidRemove(id) {
     const c = childById(id); if (!c) return;
     sheet(`Remove ${esc(c.name || 'this child')}?`, 'Their saved stories will stay in My Stories.', 'Remove', () => {
         S.children = S.children.filter(k => k.id !== id); saveSettings(); delete tonight[id]; LS.set('tonight', tonight);
         saved.forEach(s => { if (s.child === id) s.child = null; }); LS.set('saved', saved);
-        activeIds = activeIds.filter(k => k !== id); editKid = null; render();
+        activeIds = activeIds.filter(k => k !== id); editKid = null; openPerson = null; (c.pics || []).forEach(p => audioDel(p.k)); render();
     }, true);
 }
 function toggleListener(id) {
@@ -10227,9 +10298,8 @@ function settingsHtml() {
         <p>One file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
         <button class="btn" onclick="backupNow()">💾 Back up Story Fairy</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
       <h2 class="lab moresec">The children and the stories</h2>
-      <div class="card"><h3>The children</h3><p>Stories can be about them, and each has their own saved stories. Names stay on this phone.</p>
-        ${S.children.map(kidCardHtml).join('')}
-        <button class="btn" style="margin-top:10px" onclick="kidAdd()">+ Add a child</button></div>
+      <div class="card"><h3>👥 People</h3><p>The children and grown-ups the stories are about now live in their own tab.</p>
+        <button class="btn" onclick="pinOk=true;openPerson=null;go('people')">👥 Open People</button></div>
       <div class="card"><h3>Our characters</h3><p>Story Fairy's own characters to start you off, and any you add from your own stories. They can be heroes or friends, and they're always the helper where they live.</p>
         ${(charsAll(), S.chars).filter(c => c.name.trim() || c.id === editChar).map(charCardHtml).join('')}
         <button class="btn" style="margin-top:10px" onclick="charAdd()">+ Add a character</button></div>
