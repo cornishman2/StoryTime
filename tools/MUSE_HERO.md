@@ -8,7 +8,7 @@ Below this brief is one adventure's current pieces, numbered. Rewrite only the p
 1. HERO: the child in the story notices, works out or says the key idea, in their own words, before anyone tells them.
    The helper may only confirm it ("That's it exactly!"), add a reason, or help carry it out. The helper never has the idea first.
 2. FAIR: the idea must come from something the story has already shown (a clue, a sound, a colour, a thing found), so a listening child could have guessed it.
-3. KEEPER: if you can, add one line the family might say again at breakfast. One per adventure is plenty.
+3. KEEPER: add one line the family might say again at breakfast. Make it a line of its own, not the hero's discovery or the helper's confirmation (those already count as HERO and HEART). One per adventure is plenty.
 4. WONDER: if you can, add one picture a child would remember. One per adventure is plenty.
 5. LAUGH and HEART: the adventure's own pieces should carry at least one small laugh and one small heart moment, so a 4 doesn't depend on the luck of the draw. The SOLVEs are the best place: the helper glad to be beaten to the answer (HEART), something funny with what is found (LAUGH).
 
