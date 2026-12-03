@@ -31,11 +31,13 @@ US = r'\b(color|colors|colored|colorful|favorite|favorites|mom|mommy|gray|center
 GROUP = r'\b(everyone|everybody|they|their|them|themselves|each other)\b'
 
 def parse(text):
-    text = text.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'").replace('—', ', ').replace('–', ', ')
+    text = re.sub(r'\s*[—–]\s*([^—–.!?]{1,40}[!?])\s*[—–]\s*', r', \1 ', text)   # aside between dashes: ', achoo! and'
+    text = re.sub(r'\s*[—–]\s*', ', ', text)
+    text = text.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'")
     heads = {f[0]: f for f in FIELDS}; got = {}; cur = None
     for raw in text.splitlines():
         line = raw.strip()
-        if not line: continue
+        if not line or line.startswith('```'): continue
         m = re.match(r'^([A-Z][A-Z ]+):\s*(.*)$', line)
         if m and m.group(1).strip() in heads:
             cur = m.group(1).strip(); got[cur] = []
