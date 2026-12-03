@@ -1473,6 +1473,55 @@ const KIT_LITTLE = {
         }
     },
     problems: {
+        shadow: {
+            "label": "The Runaway Shadow",
+            "emoji": "🕯️",
+            "title": "{Name} and the Runaway Shadow",
+            "part": "Finding the runaway shadow?",
+            "waitFor": "the runaway shadow to be found",
+            "hard": "The runaway shadow was growing paler, moonrise was coming, and nobody could catch a shadow in a blanket.",
+            "step": "a shadow standing all alone",
+            "steps": [
+                "a shadow standing all alone",
+                "a long shadow standing all alone"
+            ],
+            "refrain": [
+                "\"Shadow, shadow, all alone,\" said {Name}. \"Come back, come back, follow me home!\"",
+                "\"Shadow, shadow, all alone,\" said {Name}, very quietly. \"Moonrise is coming, oh, follow me home!\"",
+                "\"Shadow, shadow, never alone!\" sang {Name}. \"Safe with your somebody, all the way home!\""
+            ],
+            "start": [
+                "Just after tea, there was whispered and worrying news {inPlace}: the lamp-lighter's shadow had run away. It had been seen dancing by {spot1} with nobody anywhere near it, and if {Name} could not coax it back before moonrise, it would fade away to nothing, and the lamp-lighter would be shadowless, and lopsided, for ever.",
+                "That evening, {Name} saw a shadow wave at {tThem} from behind {spot2}. {He} waved back, and stepped closer to say hello, and there was nobody there at all. Only a shadow, standing in the lamplight, with no lamp-lighter attached. And somewhere, the lamp-lighter was searching too, and looking very lopsided without it."
+            ],
+            "search": [
+                "{Name} searched {inPlace} by watching the ground, which is where shadows live: by {spot1}, behind {spot2}, and near {spot3}. {He} found a great many shadows, but every single one of them had somebody standing at the top of it.",
+                "Then, by {spot3}, {Name} stopped. There was {step}, waving one long arm, with nobody at the top of it at all. {He} looked all round, twice. Nobody. Just the shadow, doing a small, lonely dance.",
+                "Then {Name} did a sensible, scientific thing, and lined the shadows up. The lamp-lighter's shadow stretched towards {spot1}. {Name} stood in the light to check, and every shadow there stretched towards {spot1} too. Every shadow in the place stretched the same way, except one. \"Shadows point away from their light,\" said {Name} slowly. \"So whose light is that one pointing away from?\""
+            ],
+            "setback": [
+                "Every time {Name} crept close to the runaway shadow, it melted quietly away, and a moment later it was somewhere else entirely, waving. It was always exactly as far away as it had been before.",
+                "{Name} flung a big blanket over the shadow, to catch it like a net. But when {he} lifted the blanket, the shadow was on top of it, waving. You cannot catch a shadow. You can only cover it for a moment.",
+                "Then the light began to thin, and the runaway shadow grew paler and paler at the edges. If moonrise came and it was still lost, there would be nothing left of it but a smudge."
+            ],
+            "helper": [
+                "{helper} came along, looked at the runaway shadow, and then looked at {hhis} own feet. \"One light, one shadow: that is the rule of the world,\" {hshe} said. \"Nobody in it has two shadows of their own. So if a spare shadow is wandering about, do not look for a runaway. Look for a second light.\"",
+                "{helper} came by, stood in the lamplight, and turned round slowly. \"Watch,\" {hshe} said. \"One shadow, following me. Now, if I stood between two lights, I would have two shadows, and one of them might wander a long way off, and look very lost indeed.\""
+            ],
+            "helperFound": "{helper} came along just as {Name} was studying {step}. \"Look at its feet,\" {hshe} said. \"A shadow is tied to its light by its feet, the way a kite is tied by its string. Follow this one home along the ground, and you will not find a person at the end of it. You will find a lamp.\"",
+            "solve": [
+                "{Name} followed the runaway shadow backwards, foot by foot, all the way to {high}, and there was the second light: a little lantern, left burning and forgotten, shining from quite the wrong side. {He} carried it carefully down and set it beside the great lamp, and the runaway shadow slid home across the ground and joined the lamp-lighter's own shadow, neat as a puzzle piece. The lamp-lighter danced a small dance, and the shadow danced it too, exactly underneath, where a shadow belongs.",
+                "{Name} fetched the lamp-lighter and stood the lamp-lighter in the lamplight. \"There,\" said {Name}. \"Two lights, two shadows. It was never running away. It was only standing where the second light put it.\" The second light was a lantern burning away in {snug}, forgotten since teatime. {Name} fetched it and set it beside the great lamp, light beside light, and the two shadows melted into one, and the lamp-lighter was whole again."
+            ],
+            "strong": "The great lamp at {bridge} had toppled over and lay dark and heavy across the path. {Name} lifted it with {his} super strength, set it upright and steady, and stood back while the lamp-lighter lit it, and the light spread out over everything like a yawn.",
+            "fly": "{Name} flew up high and looked down over {place}: from above, every shadow in the place stretched the same way, like a field of long fingers, every shadow except one, which stretched quite the other way. \"One of them is pointing at something,\" {he} said, and floated gently back down.",
+            "papa": "{papa} stood under the lamp and turned round slowly, three times, while {Name} watched the shadow swing round like the hand of a clock. \"One light, one shadow, and it follows me everywhere,\" said {papa}. \"That is how shadows behave.\"",
+            "ages": [
+                "junior",
+                "older"
+            ],
+            "keep": "shadow"
+        },
         recipe: {
             "label": "The Blank Recipe",
             "emoji": "🧁",
@@ -5400,7 +5449,7 @@ const KIT_LITTLE = {
     },
     dryPlaces: ["desert", "moon", "space", "toyshop"],
     problemGroups: [
-        ["For older children", ["recipe", "echo", "upsidedown", "clockwork", "comet"]],
+        ["For older children", ["shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
         [
             "Finding",
             ["teddy", "duckling", "lullaby", "treasure", "crown"]
@@ -7109,7 +7158,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.02';
+const APP_VERSION = '2.03';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make

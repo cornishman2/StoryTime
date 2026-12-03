@@ -1,0 +1,38 @@
+KEY: shrinkgiant
+LABEL: The Shrinking Giant
+EMOJI: 👣
+TITLE: {Name} and the Shrinking Giant
+PART: Finding the giant?
+WAIT FOR: the giant to be found
+HARD: The footprints were shrinking, the party was waiting, and the guest of honour was nowhere to be found.
+STEP: a line of enormous footprints
+STEPS:
+- a line of enormous footprints
+- a long line of enormous footprints
+REFRAIN:
+- "Stomp, stomp, stomp, the prints are small," said {Name}. "But the giant is the biggest of all!"
+- "Stomp, stomp, stomp, the prints are small," said {Name}, very quietly. "Is the giant shrinking, toes and all?"
+- "Stomp, stomp, stomp, the prints are small!" sang {Name}. "But the giant is the biggest of all!"
+START:
+- Just after tea, there was a rumble of worrying news {inPlace}: tonight there was to be a surprise party for the giant with the long silver beard, with cake and banners and a band, but the giant had gone out for an evening walk and not come back. If {Name} could not find the giant before moonrise, the party would have no guest of honour, and the giant would think nobody had remembered at all.
+- That evening, {Name} was helping to hang the banners {inPlace} for a surprise party for the giant with the long silver beard, when word came that the giant had gone walking and not come back, and the party could not start without the guest of honour. "A giant cannot simply vanish," said {Name}. "Giants are far too big to vanish."
+SEARCH:
+- {Name} searched {inPlace} the way trackers do: by {spot1}, behind {spot2}, and near {spot3}, looking for the giant's footprints. {He} found plenty of prints, and the first ones were enormous, as long as a boat, and far too big to belong to anybody else.
+- Then {Name} found {step}, marching away in a great, confident line, each print as long as a boat. {He} followed it happily for ten whole steps, and then stopped, and stared. The prints were getting smaller.
+- So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The footprints were shrinking, steadily and seriously, like a bar of soap.
+SETBACK:
+- Then the prints changed their shape as well as their size. The heels vanished. Then the middles vanished. Until all that was left was a line of round toe prints, no bigger than dinner plates, tiptoeing along as if the ground were asleep and must not be woken.
+- {Name} searched all the small places, in case the giant had shrunk to the size of a mouse: by {spot2} again, in every nook and cranny, and once, very politely, inside a teapot. There was no giant anywhere, of any size at all.
+- Then the light began to thin, and the party stood ready, and the band warmed up its instruments and put them down again. If the giant was not found by moonrise, the surprise would melt like ice cream, and the giant would go to bed thinking the whole place had forgotten.
+HELPER:
+- {helper} came along and studied the smallest print for a long time. "That is not a small foot," {hshe} said at last. "That is a small piece of a big foot. A print is only the part that touched the ground. So tell me: when somebody is sneaking, which part of the foot touches?"
+- {helper} came by, looked at the toe prints, and began to smile. "I have seen prints like those before," {hshe} said, "outside kitchen doors, the night before birthdays. Somebody is not shrinking. Somebody is hoping."
+HELPER FOUND:
+- {helper} came along just as {Name} was studying {step}. "Measure the toes," {hshe} said. "A toe that wide belongs to a foot as long as a boat. The giant is exactly the same size as always. It is the walking that has changed."
+SOLVE:
+- {Name} followed the toe prints, on tiptoe to match, all the way to {snug}, and there was the giant, silver beard and all, up on tiptoe and peeking over it at the party, trying not to be seen spoiling it. "Is it — is it for me?" said the giant. "SURPRISE!" shouted {Name}, and the band struck up, and the giant cried two enormous happy tears, one from each eye, and was the biggest guest of honour there has ever been.
+- {Name} followed the toe prints up, and up, to {high}, and there was the giant, silver beard and all, standing on tiptoe at the very top, craning to see the party lights and hear the band warming up. "I heard music," said the giant, a little shyly. "I hoped it might be for me." {Name} led the giant down, step by careful step, and the moment they arrived, everybody shouted SURPRISE! And the giant laughed a laugh as big as a thunderstorm clearing.
+STRONG: The enormous picnic basket for the party had been left right across the path at {bridge}, full and heavy as a small hill. {Name} lifted it with {his} super strength, carried it to one side, and set it down without squashing a single sandwich.
+FLY: {Name} flew up high and looked down over {place}: the footprints made a trail that curled across the ground, enormous, then smaller, then smallest, like the shell of a snail, and every size of them was heading the same way. "Shrinking, but going somewhere on purpose," {he} said, and floated gently back down.
+PAPA: {papa} walked through a patch of dust twice, once flat-footed and once on tiptoe, and the tiptoe prints were half the size and twice as sneaky. "Same feet," said {papa}, looking back at them. "Different walking."
+AGES: junior, older
