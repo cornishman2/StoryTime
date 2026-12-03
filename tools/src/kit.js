@@ -2348,10 +2348,10 @@ const KIT_LITTLE = {
                 ["singsong"],
                 ["singsong"]
             ],
-            step: "a soft, sleepy glow: the last lost note, drifting off to find somewhere cosy to sleep",
+            step: "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
             steps: [
-                "a soft, sleepy glow: the last lost note, drifting off to find somewhere cosy to sleep",
-                "a tiny humming sound: the last lost note, drifting off to find somewhere cosy to sleep"
+                "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
+                "a tiny humming sound: the last lost note, drifting away, too quick and too quiet to follow"
             ],
             setback: [
                 "But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. \"Oh no!\" said {Name}. Luckily, {tThey} caught them all again before they floated too far.",
@@ -2364,7 +2364,7 @@ const KIT_LITTLE = {
                 "\"La, loo and lee,\" sang everyone, softly, softly. \"Now we know where the notes should be.\""
             ],
             strong: "\"I'll look behind this,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and from behind it came {step}!",
-            hard: "The last note was still missing, and nobody knew where it was hiding.",
+            hard: "The last note had slipped away, and nobody knew where it had gone.",
             part: "Finding the lost notes?",
             waitFor: "to find the last note",
             fly: "{Name} flew up high and listened very hard. Far, far away, there was the softest little hum. \"One more note is out there somewhere,\" {he} said.",

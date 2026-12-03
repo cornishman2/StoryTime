@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.45';
+const APP_VERSION = '2.46';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -770,7 +770,7 @@ function buildStory(o) {
     const pair = group ? names.slice().sort(() => Math.random() - .5).slice(0, 2) : partner ? [names[0], partner].sort(() => Math.random() - .5) : null;
     if (!pair) conflictK = null;   // a disagreement needs two people
     const spots = P.spots.slice().sort(() => Math.random() - .5);
-    if (probK === 'storm') { const sn = String(P.snug || '').toLowerCase(), clash = x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very'].includes(w) && sn.includes(w)) ? 1 : 0; spots.sort((a, b) => clash(a) - clash(b)); }   // V2.13: the shelter that works is never the one already tried
+    if (probK === 'storm' || probK === 'lullaby') { const sn = String(P.snug || '').toLowerCase(), clash = x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very'].includes(w) && sn.includes(w)) ? 1 : 0; spots.sort((a, b) => clash(a) - clash(b)); }   // V2.13: the shelter that works is never the one already tried
     const fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     // The gatekeeper (one of your characters, if they guard this land; otherwise the land's own), and Papa
     const G = kit.gates[placeK] || null, gateOn = !!(T && G && (T.gate || !G.onlyGate));   // Albert only comes by the magic globe
