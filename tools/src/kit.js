@@ -2582,12 +2582,12 @@ const KIT_LITTLE = {
                     "Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. \"Oh dear,\" said {Name}. \"Our den was much too small.\""
                 ],
                 helper: [
-                    "Just then, along came {helper}. \"Is there room for me?\" {hshe} asked, and everybody laughed, because there wasn't even room for a beetle. \"Oh my,\" {hshe} said. \"What a lot of friends, and what a little den! But do you know, the more friends there are, the more hands there are to help. Why not build a bigger one, all together?\"",
-                    "Just then, along came {helper}, carrying a great big armful of {sticks}. \"I heard there was a bigger den to build,\" {hshe} said, \"so I have brought the longest, strongest pieces I could find.\""
+                    "Just then, along came {helper}. \"Is there room for me?\" {hshe} asked, and everybody laughed, because there wasn't even room for a beetle. \"Oh my,\" {hshe} said. \"What a lot of friends, and what a little den!\" \"You're not one too many!\" said {Name}. \"Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!\" \"Built by everyone it has to hold,\" said {helper}. \"I never thought of counting hands.\"",
+                    "Just then, along came {helper}, carrying an armful of {sticks}. \"I heard a crash,\" {hshe} said, \"and brought the strongest pieces I could find, to mend it.\" \"Don't mend it!\" said {Name}. \"Build it bigger! Every knocking friend is another pair of hands, and nobody should be left out. Not ever.\" \"Bigger, then!\" said {helper}. \"My armful is only the start.\""
                 ],
                 solve: [
-                    "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried {sticks}, and {helper} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together.",
-                    "Together they built the biggest den {inPlace}: long and wide and tall, with lots of little windows and one great big door. Everyone found a cosy spot inside, big ones and small ones, and nobody was squashed at all. \"The best den ever,\" said {Name}. \"Because it's big enough for all our friends.\""
+                    "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried {sticks}, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle.",
+                    "Together they built the biggest den {inPlace}: long and wide and tall, with lots of little windows and one great big door. Everyone found a cosy spot inside, big ones and small ones, and nobody was squashed at all. \"The best den ever,\" said {Name}. \"Because it's big enough for all our friends. The best part of a den is the door, because it opens.\""
                 ],
                 step: "a big pile of {sticks}",
                 steps: ["a big pile of {sticks}"],
@@ -2602,10 +2602,7 @@ const KIT_LITTLE = {
                 hard: "More and more friends kept coming, and the den was much too small.",
                 part: "Building the den for everyone?",
                 solveByStep: [
-                    [
-                        "a big pile of {sticks}",
-                        "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried the big pile of {sticks}, armful after armful, and {helper} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together."
-                    ]
+                    ["a big pile of {sticks}", "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried the big pile of {sticks}, armful after armful, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle."]
                 ]
             },
             stay: true,
