@@ -3300,20 +3300,17 @@ const KIT_LITTLE = {
                 "Then Father Christmas sneezed, ATCHOO!, so loudly that all the reindeer jumped, and for a moment nobody could hear the jingle at all. \"Oh dear, sorry,\" said Father Christmas. \"Let's listen again, very, very carefully.\""
             ],
             helper: [
-                "{helper} came to see what all the jingling was about. \"A missing bell?\" {hshe} said. \"Bells love a song. Sing a happy Christmas song together, and listen. A happy bell can never stay quiet when there's singing.\"",
-                "{helper} came hurrying over. \"I heard a little jingle a moment ago,\" {hshe} said, \"and every time somebody laughed, it jingled too. I think that bell loves happy noises. Why not sing it a song?\""
+                "{helper} came to see what all the jingling was about. \"A missing bell?\" {hshe} said. \"Then listen. Every time you sing your little song, something answers, very faint, and when you stop, it stops.\" \"It answers my singing!\" said {Name}. \"It has been ringing back all along, only too quietly to follow. If we all sing, loud and merry, it won't be able to help joining in!\" \"Answering one small voice all night,\" said {helper}. \"Wait till it hears everybody.\"",
+                "{helper} came hurrying over. \"I heard a little jingle a moment ago,\" {hshe} said, \"and every time somebody laughed, it jingled too. And when we all went quiet, to listen, it went quiet too.\" \"It jingles when we're happy and stops when we're still!\" said {Name}. \"It doesn't want to be found. It wants to join in! Let's sing, and it will ring right back!\" \"Quiet when we're quiet, merry when we're merry,\" said {helper}. \"It's not lost. It's shy.\""
             ],
-            helperFound: "{helper} came to see what all the jingling was about. \"Oh, you are close now!\" {hshe} said. \"Bells love a song. Sing a happy Christmas song together, and listen, and it will ring right back.\"",
+            helperFound: "{helper} came to see what all the jingling was about. \"Oh, you are close now!\" {hshe} said. \"And did you hear it, just then, when you sang your song? It rang, once, all by itself, as if it couldn't help it.\" \"It can't help it!\" said {Name}. \"My song is too little, all alone. If we all sing, loud and merry, it will have to ring back!\" \"Once, for one voice,\" said {helper}. \"Give it everybody's.\"",
             solve: [
-                "So {tEvery} sang a happy Christmas song, as loud and as merry as could be. And from {snug} came an answer: jingle, jingle, jingle! There was the little silver bell, tucked right inside. {Name} carried it back, and Father Christmas tied it onto the sleigh, and counted: one, two, three, all the way to twelve! All twelve bells jingled at once, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\"",
-                "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} picked it up, very gently, and gave it back. Father Christmas tied it on, and all twelve bells jingled together. \"Ho ho ho!\" he laughed. \"Now we can fly!\" And before he went, he gave {Name} a hug. \"Thank you,\" he said. \"Christmas is all about helping each other, and you helped me most of all.\""
+                "So {tEvery} sang a happy Christmas song, as loud and as merry as could be. And from {snug} came an answer: jingle, jingle, jingle! There was the little silver bell, tucked right inside. {Name} carried it back, and Father Christmas tied it onto the sleigh, and counted: one, two, three, all the way to twelve, and the twelfth bell rang one extra jingle, as if to say, \"Here!\" All twelve bells jingled at once, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\" \"Sing first,\" said {Name}, \"and lost things sing back.\"",
+                "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} picked it up, very gently, and gave it back. Father Christmas tied it on, and all twelve bells jingled together. \"Ho ho ho!\" he laughed. \"Now we can fly!\" And before he went, he gave {Name} a hug. \"Thank you,\" he said. \"Christmas is all about helping each other, and you helped me most of all.\" \"Sing first,\" said {Name}, \"and lost things sing back.\""
             ],
             steps: ["a tiny jingle, somewhere close by", "a red ribbon from the sleigh, the very one that had held the bell"],
             solveByStep: [
-                [
-                    "a red ribbon from the sleigh, the very one that had held the bell",
-                    "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} tied it back onto the sleigh with the red ribbon, in a big, beautiful bow, just where it belonged. Father Christmas counted: one, two, three, all the way to twelve! All twelve bells jingled together, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\""
-                ]
+                ["a red ribbon from the sleigh, the very one that had held the bell", "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} tied it back onto the sleigh with the red ribbon, in a big, beautiful bow, just where it belonged. Father Christmas counted: one, two, three, all the way to twelve! All twelve bells jingled together, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\" \"Sing first,\" said {Name}, \"and lost things sing back.\""]
             ],
             refrain: [
                 "\"Jingle, jingle, where can you be?\" sang {Name}. \"Little silver bell, come back to me!\"",
@@ -7405,7 +7402,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.43';
+const APP_VERSION = '2.44';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
