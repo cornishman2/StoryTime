@@ -2643,11 +2643,11 @@ const KIT_LITTLE = {
                 "But the star's light was growing dimmer and dimmer. \"Quick,\" said {Name}, \"let's sing to it.\" So they sang Twinkle, Twinkle, Little Star, and with every word, the little star glowed a tiny bit brighter."
             ],
             helper: [
-                "{helper} knew the way to {high}. \"Follow me,\" {hshe} said. \"There's a path that goes all the way up, and I know every twist and turn.\""
+                "{helper} had once tried to put a star back. \"I threw it,\" {hshe} said, \"and it fell, and I caught it, and I threw it again, all the way down. Throwing doesn't work. Whatever does work, I never found it.\""
             ],
             solve: [
-                "At last they reached {high}. {Name} held the little star up, as high as {he} could reach. \"One, two, three!\" And whoosh! Up it floated, higher and higher, back into the sky, where it twinkled brighter than all the rest. \"Thank you!\" it called, in a faraway tinkle.",
-                "At {high}, the little star gave a happy wiggle. \"Thank you,\" it tinkled. \"I'll always shine for you.\" Then up it went, up, up, up, and took its place in the sky. And every night after that, {Name} could see it, twinkling hello."
+                "At last {tThey} reached {high}. \"Wait,\" said {Name}. \"Stars don't jump. They float, when they're shining. Sing it bright!\" So {tThey} sang, and the little star glowed brighter and brighter, and up it floated, slow as a bubble, but sideways. \"That's it exactly!\" said {helper}, beaming. \"Beaten by you, and glad of it!\" \"Sing it straight!\" laughed {Name}, and {tThey} sang it round the corner and home. \"A song is a ladder that only stars can climb,\" said {Name}.",
+                "At {high}, {Name} smiled. \"Stars don't jump,\" {he} said. \"They float, when they're shining. Sing it bright!\" And {tThey} sang, and the star glowed brighter, and up it floated, slow as a bubble, but sideways. \"That's it exactly!\" said {helper}, beaming. \"Beaten by you, and glad of it!\" \"Sing it straight!\" laughed {Name}, and {tThey} sang it round the corner and home. \"I'll always shine for you,\" it tinkled. \"A song is a ladder that only stars can climb,\" said {Name}. And every night after that, {Name} could see it, twinkling hello."
             ],
             step: "a little silvery trail of stardust, leading up and up",
             steps: [
