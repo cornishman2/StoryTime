@@ -110,6 +110,8 @@ SOLVE:
 - 
 STRONG: one sentence where super strength helps
 FLY: (optional) one sentence where flying helps
+FLY EARLY: (optional) the same flight if it comes BEFORE the find: a glimpse only, never the step whole
+SETBACK AFTER FIND: (optional) the numbers of any setbacks that only make sense once the step is found, e.g. 1
 PAPA: (optional) one sentence where the grown-up helps
 AGES: (optional) who it is for, from little, junior, older, adult, e.g. junior, older. Leave it out for everyone.
 ```
