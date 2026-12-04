@@ -2345,7 +2345,7 @@ const KIT_LITTLE = {
                 "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". \"Thank you,\" sang the Lullaby Bird. \"You found my song in pieces, all over {place}. A song is only lost things, found in the right order. This one is for you.\" And as she sang, everyone {inPlace} sighed a great, happy sigh, and felt as cosy as could be."
             ],
             solveTags: [
-                ["singsong"],
+                ["singsong", "party", "dance", "fireworks"],
                 ["singsong"]
             ],
             step: "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
@@ -2355,7 +2355,7 @@ const KIT_LITTLE = {
             ],
             setback: [
                 "But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. \"Oh no!\" said {Name}. Luckily, {tThey} caught them all again before they floated too far.",
-                "{Name} hummed the notes together, to see how they sounded. \"Lee, la, loo.\" That wasn't right. \"Loo, lee, la.\" That wasn't right either. \"Something is still missing,\" said {Name}, puzzled.",
+                "{Name} hummed the notes together, to see how they sounded. \"Lee, la, loo.\" That wasn't right. \"Loo, lee, la.\" That wasn't right either. \"It still doesn't sound like a lullaby,\" said {Name}, puzzled.",
                 "But {tEvery} was so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."
             ],
             refrain: [
