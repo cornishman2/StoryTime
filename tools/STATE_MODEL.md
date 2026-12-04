@@ -1,0 +1,34 @@
+# Story Fairy: the state model (standing patterns)
+
+Agreed with Muse. Used when annotating an adventure and when deciding what the checks look for.
+
+## Inner journeys
+Every adventure is a journey through more than one state space. Place is only the most visible one.
+- **Belief journey** (juniors especially): ignorance, then data, then deduction. A belief may not arrive before the data that earns it. State check class 9 (HERO markers) guards this.
+- **Feeling journey** (often): keen, daunted, determined; or worried, answered, settled. A later feeling may not be asserted before the transition that earns it ("not scared any more" before any fear is shown).
+- When annotating an adventure, add one line naming the child's inner journey, its states, and which pieces mark each transition. "None, this one is a romp" is a proper finding (the Magic Door is a wonder-tour and stays one).
+- Earns-its-keep: annotate only what pieces actually turn on. Report a new leak class with its numbers before building a check for it.
+
+## Strands (what "multiple timelines" means here)
+- **Standing pattern:** one onstage strand (the party, together), plus offstage strands known only by their traces, converging once, at the solve.
+  - Examples: the giant tiptoeing towards his party; the bear eating one sandwich slowly; the mother dragon approaching; the bell ringing all along.
+  - The Postbox folds a timeline inside its premise and holds it with ordering guards.
+- **Rule:** a trace may show that something is happening, never what it means. The meaning belongs to the solve, or to the child's deduction just before it.
+- When annotating, note each adventure's offstage strands and where they converge. Report any that converge anywhere but the solve, and any trace that asserts meaning before it.
+- **Do not build general multi-strand support.** The listener's journey (awake to asleep) caps the tracking load.
+- **Possible future extension** (a new junior adventure, only if Laurence commissions it): one split and rejoin. Each half brings back one datum, neither sufficient alone, and the child combines them at the rejoin. Checks it would need:
+  - strand-knowledge separation: no strand uses the other's data before the rejoin
+  - the rejoin marked as a state both strands must reach
+
+## Time
+- Stories run on anchors (after tea, the light thinning, moonrise), not clock times.
+- A timed state has an entry anchor and a deadline. Duration classes were measured and rejected: 65 apparent long activities, all nouns ("the picnic basket"), none real.
+- The deadline beat ("Then the light began to thin") is drawn last, just before the helper's confirmation or the solve (V2.66). State check class 11 faults more than 5 beats between the timer and the solve.
+
+## Twist method (juniors)
+- Plant a re-reading early (in both starts, in a guaranteed search, or in the premise), echo it once, and pay it off verbatim in both solves.
+- An echo goes in a search, not a setback, when a setback could fire before the plant.
+- Proven carriers:
+  - start plant (Map, Recipe)
+  - search plant (Giant, Compass)
+  - premise plant (Bell)
