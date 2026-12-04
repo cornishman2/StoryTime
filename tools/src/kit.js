@@ -2295,6 +2295,7 @@ const KIT_LITTLE = {
             fly: "{Name} flew up high, to see where the rainbow ended. But from up in the air, the rainbow had no end at all — it went round in a great big circle! \"We'll have to walk, then,\" said {Name}, and floated gently back down."
         },
         duckling: {
+            flyAfter: "they heard a sound: \"Quack! Quack! Quack!\"",
             label: "Lost Duckling",
             emoji: "🐣",
             title: "{Name} and the Lost Duckling",

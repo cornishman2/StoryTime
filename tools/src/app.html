@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.90';
+const APP_VERSION = '2.91';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1259,6 +1259,7 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/"I've found the way to go( next)?!"/g, '"This way, quick! Follow me!"'); });   // V2.57: a pointer points, it doesn't claim a find
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(he|she|they|it) had found the way to go( next)?([.!])/gi, (m, w, n, e) => w + ' ' + (/they/i.test(w) ? 'were' : 'was') + ' pointing the way to go' + (n || '') + e); });   // V2.59: a redeemed naughty one, or a pet, points too
       parts.forEach((t, i) => { if (/turned out to be a big help/.test(t)) parts[i] = t.replace(/\b(?<!had )found the way to go( next)?\b/g, (m, n) => 'pointed the way to go' + (n || '')); });   // V2.61: every turned helper points (Muse, TEST 80)
+      if (Q.flyAfter && typeof Q.fly === 'string') { const fc = String(Q.fly).split(/\{[^}]+\}/).map(y => y.trim()).sort((p1, p2) => p2.length - p1.length)[0], fi = parts.findIndex(t => t.includes(fc)), ai = parts.findIndex(t => new RegExp(Q.flyAfter).test(t)); if (fi >= 0 && ai > fi) parts.splice(ai, 0, parts.splice(fi, 1)[0]); }   // V2.91: nobody flies off towards a sound before it has been heard
       if (Q.papaAfter && typeof Q.papa === 'string') { const pc = String(Q.papa).split(/\{[^}]+\}/).map(y => y.trim()).sort((p1, p2) => p2.length - p1.length)[0], pi = parts.findIndex(t => t.includes(pc)), di = Math.max(...[].concat(Q.papaAfter).map(r => parts.findIndex(t => new RegExp(r).test(t)))); if (pi >= 0 && di > pi) parts.splice(di, 0, parts.splice(pi, 1)[0]); }   // V2.88: a grown-up seconds the child's plan; he does not rehearse it (Muse, annotation 4)
       if (Q.cleverUse) parts.forEach((t, i) => { parts[i] = t.replace(/\S+ thought very hard\. [\s\S]*?I've got it!" [\s\S]*?there was [^!]*!/, () => fill(Q.cleverUse)).replace(/"Let's think about this," said [\s\S]*?like a jigsaw\. "So that's where it is!" [\s\S]*?And there was [^!]*!/, () => fill(Q.cleverUse)); });   // V2.73: in an adventure whose step is an idea, the clever child notices instead of finding (Muse, TEST 86)
       parts.forEach((t, i) => { if (/turned out to be a big help/.test(t)) parts[i] = t.replace(/"I know the way to go( next)?[.!] Follow me!"/g, '"This way, quick! Follow me!"').replace(/"I know the way to go( next)?([.!])"/g, '"This way$2"').replace(/"I know the way to go( next)?,"/g, '"This way, quick,"'); });   // V2.70: the "know the way" claim points too (Muse, TEST 85)
