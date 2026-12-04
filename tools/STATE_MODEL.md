@@ -23,6 +23,13 @@ Every adventure is a journey through more than one state space. Place is only th
   - strand-knowledge separation: no strand uses the other's data before the rejoin
   - the rejoin marked as a state both strands must reach
 
+## Two carriers
+- Any beat a solve spends needs either a guaranteed piece or a second carrier, so that no draw can strand it (Muse, annotations 11 to 14). Examples:
+  - the Oops wobble, carried by the setbacks and again by both helper pieces
+  - the Egg's first call, planted in SEARCH 2
+  - the Crown's cheeping, now in both forms of SEARCH 2
+- The Crown failed exactly here: its deduction rested on a beat that one SEARCH 2 form left out.
+
 ## Ideas are not findable
 - In an adventure whose step is an idea (the Clever Trick), a shared piece that finds {step} or claims a way (the clever trait's look-together find, the owl's fly-over way-claim) is kept out with `avoid`, or converted to data. A footprint can be pointed at; a clever way past can only be thought of, and the child must be the one who thinks of it (Muse, TEST 86).
 
