@@ -7421,7 +7421,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.99';
+const APP_VERSION = '3.00';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8704,7 +8704,7 @@ function powerRowHtml() {
     const withPowers = hp.filter(x => (x.powers || []).some(k => kit.powers[k])).map(x => x.name);
     const note = choice.power ? (hp.length > 1 && choice.power !== 'none' ? 'They all share this power.' : '')
         : withPowers.length ? `Leave it, and ${esc(andList(withPowers))} ${withPowers.length > 1 ? 'each use one of their own powers' : 'uses one of their own powers'}.` : 'Leave it for a story with no special power.';
-    return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k || (!choice.power && k === (own.length ? 'own' : 'none')) ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
+    return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k || (!choice.power && k === (own.length ? 'own' : 'none')) ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}${Object.keys(list).some(k => list[k].mine) ? `${rowNote('★ = set for them in their own profile (🌍 World, People).')}` : ''}`;
 }
 /** V0.81: a little quirk that turns out to help, and who has it. */
 function quirkRowHtml() {
@@ -8721,7 +8721,7 @@ function strengthRowHtml() {
     const tile = (k, x) => `<button class="tile ${(choice.strength || 'none') === k ? 'on' : ''}" onclick="choice.strength='${k}'==='none'?null:'${k}';render()"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
     const who = choice.strength && hp.length > 1 ? `<p class="subhead">Who is it? (leave it for all of them)</p><div class="grid g4">${hp.map(x => `<button class="tile ${choice.strengthWho === x.id ? 'on' : ''}" onclick="choice.strengthWho=choice.strengthWho==='${x.id}'?null:'${x.id}';render()"><span>${esc(x.name)}</span></button>`).join('')}</div>` : '';
     return `<h2 class="lab">A strength to celebrate</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
-      ${rowNote(choice.strength ? 'Something good they already are, with a moment in the story where it really matters.' : 'Something good they already are, like kind or honest, with a moment where it matters.')}${who}`;
+      ${rowNote(choice.strength ? 'Something good the hero already is, with a moment in the story where it really matters. (A theme, below, is what the whole story is about.)' : 'Something good the hero already is, like kind or honest, with a moment where it matters. (A theme, below, is what the whole story is about.)')}${who}`;
 }
 function worryRowHtml() {
     const kit = MODES[S.mode].kit, hp = uiHeroPeople();
@@ -8730,7 +8730,7 @@ function worryRowHtml() {
     const mine = new Set(set.map(x => x.worry));
     const note = choice.worry ? '' : hp.length ? (set.length ? `Leave it, and ${esc(set[0].name)} grows through "${esc(kit.worries[set[0].worry].label.toLowerCase())}", as set by a grown-up.` : 'Leave it for a story with nothing to grow through.')
                                          : 'Leave it, and the hero has a little worry, picked at random.';
-    return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k || (!choice.worry && hp.length && k === (set.length ? 'own' : 'none')) ? 'on' : ''} ${mine.has(k) ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine.has(k) ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}`;
+    return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k || (!choice.worry && hp.length && k === (set.length ? 'own' : 'none')) ? 'on' : ''} ${mine.has(k) ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine.has(k) ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}${Object.keys(list).some(k => mine.has(k)) ? `${rowNote('★ = set for them in their own profile (🌍 World, People).')}` : ''}`;
 }
 /** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
 let makeStep = 0;
@@ -8762,7 +8762,7 @@ function buildHtml() {
       ${worryRowHtml()}
       ${quirkRowHtml()}
       ${strengthRowHtml()}
-      <h2 class="lab">Theme</h2><div class="grid g3"><button class="tile ${(choice.themes || []).length ? '' : 'on'}" onclick="choice.themes=[];render()"><span class="e">🚫</span><span>None</span></button>${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'Shown by what happens in the story, never as a lecture.' : 'Choose up to two, or leave it for no particular theme.')}`,
+      <h2 class="lab">Theme</h2><div class="grid g3"><button class="tile ${(choice.themes || []).length ? '' : 'on'}" onclick="choice.themes=[];render()"><span class="e">🚫</span><span>None</span></button>${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'What the whole story is about, shown by what happens, never as a lecture. (A strength, above, is the hero\'s own.)' : 'What the whole story is about. Choose up to two, or leave it for no particular theme. (A strength, above, is the hero\'s own.)')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px;flex-shrink:0"><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="surprise()">🎲 Surprise</button></div>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
