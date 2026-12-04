@@ -7422,7 +7422,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.01';
+const APP_VERSION = '3.02';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -10928,10 +10928,10 @@ const TOURS_LIST = [
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
     { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you select come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Previous goes back a page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
-    { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story.' },
-    { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, and trying and learning.' },
+    { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story. At the end, you can choose a season or a special day, like Christmas or Bonfire Night.' },
+    { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, trying and learning, and special days. Older children have adventures of their own, which appear when the story is about them.' },
     { setup: () => makeGo(3), target: () => labGrid('Way of telling'), say: 'Then how the story is told: the way of telling, a line for the children to join in with, and questions for them to answer. The time at the bottom shows how long the story will take to read aloud.' },
-    { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'From here on, the pages are extras, and you can skip them. The journey, with a special day, a magic object and special powers. Then feelings: a falling out, a worry, or a theme. And last of all, the ending.' },
+    { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'From here on, the pages are extras, and you can skip them. The journey: how they get there, a magic object, and a special power. Then feelings: something to grow through, a little quirk, a strength to celebrate, a falling out, or a theme. And last of all, the ending.' },
     { setup: () => makeGo(0), target: () => $q('.top button.small'), say: 'Or tap Surprise, and everything is picked for you.' },
     { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
@@ -10945,11 +10945,11 @@ const TOURS_LIST = [
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'Tap Improve, at the top, to make a story better with an AI, and to add pictures.' },
-    { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one: your story is here. Tap Copy the story for the AI.' },
-    { target: () => $q('a.btn.wide'), say: 'Step two: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
-    { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step three: come back here and tap Paste the reply here. A green line tells you it looks good.' },
-    { target: () => $q('.impframe'), say: 'Step four: add a picture. ChatGPT is best for pictures. Copy the picture request, paste it into ChatGPT, and then paste the picture here, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
-    { target: () => $q('#imp-save'), say: 'Step five: save. If the story has your recording, you are told which parts need recording again.' },
+    { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one, if you like: choose the feel, such as funny or exciting. Step two: tap Copy the story for the AI.' },
+    { target: () => $q('a.btn.wide'), say: 'Step three: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
+    { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step four: come back here and tap Paste the reply here. A green line tells you it looks good.' },
+    { target: () => $q('.impframe'), say: 'Step five: add a picture. ChatGPT is best for pictures. Copy the picture request, paste it into ChatGPT, and then paste the picture here, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
+    { target: () => $q('#imp-save'), say: 'Step six: save. If the story has your recording, you are told which parts need recording again.' },
     { setup: () => { imp = null; screen = 'story'; render(); }, say: 'That is the end of this tour.' }] },
   { id: 'keep', emoji: '📚', title: 'Stories, folders and backups', sub: 'Folders, stars, changing choices, keeping them safe', steps: [
     { setup: goTab('story'), target: () => tabBtn(0), say: 'Next, we will go into Stories. To get there yourself, you tap Stories at the bottom.' },
