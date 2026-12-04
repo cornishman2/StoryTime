@@ -339,7 +339,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 260
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.07';
+const APP_VERSION = '3.08';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1675,7 +1675,7 @@ function applyParts() {
     }
     makeParts = parts.length; makePart = Math.max(0, Math.min(makePart, makeParts - 1));
     parts.forEach((p, k) => p.forEach(i => secs[i].forEach(e => { e.dataset.part = k; if (k !== makePart) e.style.display = 'none'; })));
-    const lab = document.getElementById('mkpart'); if (lab) lab.textContent = makeParts > 1 ? ` · part ${makePart + 1} of ${makeParts}` : '';
+    const lab = document.getElementById('mkpart'); if (lab) lab.textContent = makeParts > 1 ? `, part ${makePart + 1} of ${makeParts}` : '';
     const rem = document.getElementById('mkrem'); if (rem) { const sum = document.querySelector('#mkpage .whosum'); const show = makeStep === 0 && sum && sum.style.display === 'none' && makePart > 0; rem.style.display = show ? '' : 'none'; if (show) rem.innerHTML = (sum.innerHTML.match(/In this story:[\s\S]*?<\/b>/) || [''])[0]; }
     const last = MAKE_STEPS.length - 1, pv = document.getElementById('mkprev'), nx = document.getElementById('mknext');
     if (pv) pv.disabled = makeStep === 0 && makePart === 0;
@@ -1712,7 +1712,7 @@ function buildHtml() {
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px;flex-shrink:0"><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="surprise()">🎲 Surprise</button></div>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
-      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b><span id="mkpart" style="color:var(--soft)"></span>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
+      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}<span id="mkpart"></span>: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
       <p id="mkrem" class="whosum" style="display:none;margin:0 0 10px"></p>
       <div id="mkpage">${page()}</div>
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
