@@ -338,7 +338,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 260
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.98';
+const APP_VERSION = '2.99';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1667,7 +1667,7 @@ function buildHtml() {
     const page = [
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${seasonTop() ? seasonRowHtml() : ''}`,
-        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes }))).map(k => [k, kit.problems[k]])), 'g3')).join('')}`,
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes }))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3') : ''; }).join('')}`,
         () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
@@ -1722,7 +1722,7 @@ function joinRowHtml() {
     const JN = MODES[S.mode].kit.joins || {}, own = choice.join === 'own';
     const line = choice.join ? (own ? cleanJoin(choice.joinOwn) : JN[choice.join].line) : '';
     return `<h2 class="lab">Join-in line</h2>${tiles('join', Object.assign({ auto: { label: 'None', emoji: '🤐' } }, JN), 'g3')}
-      ${own ? `<input class="inp" id="joinOwn" maxlength="120" placeholder="Your own words, for example: Wiggle and giggle, off we go!" value="${esc(choice.joinOwn || '')}" oninput="setJoinOwn(this.value)" style="margin-top:10px">` : ''}
+      ${own ? `<input class="inp" id="joinOwn" maxlength="120" placeholder="Your own words" value="${esc(choice.joinOwn || '')}" oninput="setJoinOwn(this.value)" style="margin-top:10px">` : ''}
       ${rowNote(!choice.join ? 'Leave it for no join-in line. Choose one, and everyone says it together a few times in the story, so the children can join in.'
         : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;
 }
@@ -2086,7 +2086,7 @@ function improveHtml() {
       ${step(1, 'Choose the feel (optional)')}
       <p class="hint" style="margin-top:0">Leave these alone for the usual improvements. ${storyIsAdult(cur) ? 'This story is about a grown-up, so the AI writes it for adults.' : 'Even on More, it stays a gentle bedtime story.'}</p>
       ${FEELS.map(([k, l, e]) => `<div class="feel"><span>${e} ${l}</span>${seg([[-1, 'Less'], [0, 'As it is'], [1, 'More']], (imp.dials || {})[k] || 0, `impDial.bind(null,'${k}')`)}</div>`).join('')}
-      <input class="inp" maxlength="140" placeholder="Anything else? For example: make her even naughtier" value="${esc(imp.extra || '')}" oninput="imp.extra=this.value;imp.copied=false">
+      <input class="inp" maxlength="140" placeholder="Anything else? (optional)" value="${esc(imp.extra || '')}" oninput="imp.extra=this.value;imp.copied=false">
       ${step(2, 'Copy your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
       <button class="btn wide" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Copy the story for the AI'}</button>
@@ -2094,7 +2094,7 @@ function improveHtml() {
       ${step(3, 'Ask the AI')}
       <p class="hint" style="margin-top:0"><b>Claude is best for the words:</b> it keeps the story the right length and keeps your family traditions. Open it, start a new chat, paste into the message box and send. When it has replied, tap the copy button under its reply.</p>
       <a class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
-      <p class="hint">Claude can't draw pictures. For a picture, see step 4.</p>
+      <p class="hint">Claude can't draw pictures. For a picture, see step 5.</p>
       ${step(4, 'Paste the improved story')}
       <p class="hint" style="margin-top:0">⚠️ The AI rewrites the story. Please read it ${storyIsAdult(cur) ? 'before sharing it' : 'before reading it aloud'}.</p>
       <button class="btn wide" onclick="impPasteStory()">📥 Paste the AI's reply here</button>
@@ -3530,7 +3530,7 @@ function kidCardHtml(c) {
       <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
       <p>This person is:</p>${seg([['', 'A child'], ['adult', 'A grown-up']], c.adult ? 'adult' : '', `kidAdult.bind(null,'${c.id}')`)}
       <p class="hint" style="margin-top:4px">For a grown-up, Improve with AI rewrites the story for adults to enjoy.</p>
-      <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
+      <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
       <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
       <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}
       <p>Special powers (select as many as you like). One is used in each story about ${esc(c.name || 'them')}, often to save the day.</p>
@@ -3590,7 +3590,7 @@ function charCardHtml(c) {
       <p>Their home</p><input class="inp" maxlength="40" value="${esc(c.house || '')}" placeholder="${esc(T.house)}" oninput="charSet('${c.id}','house',this.value.replace(/[{}<>]/g,''))">
       <p>Something special about them (optional). Write it as you'd say it, for example: his big tummy grumbles when he is hungry</p><input class="inp" maxlength="80" value="${esc(c.quirk || '')}" oninput="charSet('${c.id}','quirk',this.value.replace(/[{}<>]/g,''))">
       <p>What they look like (optional, for pictures)</p><input class="inp" maxlength="200" value="${esc(c.look || '')}" placeholder="${esc((kit.charTypes[c.type] || {}).look || '')}" oninput="charSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">
-      ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="For example badger, rabbit, fox or mouse" oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
+      ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="Badger, rabbit, fox..." oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
       ${traitsEditorHtml('char:' + c.id, (kit.traitDefaults.type || {})[c.type])}
       <p>Their chant (optional). A gatekeeper chants it on the Secret Way.</p><input class="inp" maxlength="240" value="${esc(c.chant || '')}" placeholder="Leave empty for none" oninput="charSet('${c.id}','chant',this.value.replace(/[{}<>]/g,''))">
       <p>Gatekeeper? A gatekeeper looks after the Secret Way into where they live, and chants as everyone goes through.</p>${seg([['no', 'No'], ['yes', '🗝️ Gatekeeper']], c.gate ? 'yes' : 'no', `charGate.bind(null,'${c.id}')`)}
@@ -3684,7 +3684,7 @@ function personCardHtml(c) {
         <button class="btn" onclick="personPicAdd('${c.id}')">📷 Add pictures</button>
         <p>What ${esc(c.name || 'they')} look${c.name ? 's' : ''} like, in words (for AI pictures). For example: curly brown hair, freckles, a yellow dress.</p>
         <input class="inp" maxlength="160" value="${esc(c.look || '')}" placeholder="${c.adult ? (c.pron === 'he' ? 'A man with...' : 'A woman with...') : (c.pron === 'he' ? 'A little boy with...' : 'A little girl with...')}" oninput="kidSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">`)}
-      ${personPart(c.id, 'pet', '🐾 Pet or favourite toy', `<p class="hint" style="margin-top:0">To be the Friend in stories (optional).</p><input class="inp" maxlength="16" placeholder="Its name, for example Biscuit" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
+      ${personPart(c.id, 'pet', '🐾 Pet or favourite toy', `<p class="hint" style="margin-top:0">To be the Friend in stories (optional).</p><input class="inp" maxlength="16" placeholder="Its name" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
         <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
         <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}`)}
       ${personPart(c.id, 'powers', '✨ Special powers', `<p class="hint" style="margin-top:0">Select as many as you like. One is used in each story about ${nm}, often to save the day.</p>
@@ -3751,7 +3751,7 @@ function charCard2(c) {
     return `<div class="pcard"><div class="ptop">${row}</div>
       ${P('about', '🧚 About', `<p>Name</p><input class="inp" maxlength="24" value="${esc(c.name)}" placeholder="For example Grumble" oninput="charSet('${c.id}','name',cleanName(this.value))">
         <p>What are they?</p>${seg(Object.keys(kit.charTypes).map(k => [k, kit.charTypes[k].emoji + ' ' + kit.charTypes[k].label]), c.type, `charType.bind(null,'${c.id}')`)}
-        ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="For example badger, rabbit, fox or mouse" oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
+        ${c.type === 'animal' ? `<p>What kind of animal?</p><input class="inp" maxlength="20" value="${esc(c.species || '')}" placeholder="Badger, rabbit, fox..." oninput="charSet('${c.id}','species',this.value.replace(/[{}<>]/g,''))">` : ''}
         <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `charPick.bind(null,'${c.id}','pron')`)}`)}
       ${P('home', '🏡 Where they live', `<p class="hint" style="margin-top:0">Stories set there will have them as the helper.</p>${seg(Object.keys(kit.places).filter(k => !kit.places[k].make).map(k => [k, kit.places[k].emoji + ' ' + kit.places[k].label]), c.place, `charPick.bind(null,'${c.id}','place')`)}
         <p>Their home</p><input class="inp" maxlength="40" value="${esc(c.house || '')}" placeholder="${esc(T.house)}" oninput="charSet('${c.id}','house',this.value.replace(/[{}<>]/g,''))">`)}
@@ -3945,7 +3945,7 @@ ${storybookCardHtml()}
         ${traitsEditorHtml('papa', null, true)}
         <p style="margin-top:10px">A running joke: ${esc((S.papa || {}).name || 'the grown-up')} is "a bit fat" (but always a hero)</p>
         ${seg([['on', 'Yes, keep the joke'], ['off', 'No thanks']], S.papaJoke === false ? 'off' : 'on', 'papaJokeSet')}
-        <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="For example: white beard, glasses, a kind smile" oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
+        <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="White beard, glasses..." oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
       <h2 class="lab moresec">Reading</h2>
       <div class="card"><h3>Text size</h3><p>How big the words are on the Story screen.</p>
         <div class="tsize"><span></span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>

@@ -7421,7 +7421,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.97';
+const APP_VERSION = '2.98';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8616,7 +8616,7 @@ function whoRowHtml() {
     const personTile = id => { const x = p[id];
         const inner = x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
         return tile(id, x.name, inner, chosen.includes(id)); };
-    const kidsT = Object.keys(p).filter(id => id.startsWith('kid:')).map(personTile).join(''), palsT = Object.keys(p).filter(id => id.startsWith('pal:')).map(personTile).join('');
+    const adultId = id => { const c = (S.children || []).find(k => 'kid:' + k.id === id); return !!(c && c.adult); }, kidsT = Object.keys(p).filter(id => id.startsWith('kid:') && !adultId(id)).map(personTile).join(''), adultT = Object.keys(p).filter(id => id.startsWith('kid:') && adultId(id)).map(personTile).join(''),   /* V2.98: grouped by age, as the headings say */ palsT = Object.keys(p).filter(id => id.startsWith('pal:')).map(personTile).join('');
     const sub = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
     const HA = heroesAll(), sbk = MODES[S.mode].kit.heroes;
     const chars = Object.keys(HA).filter(k => !sbk[k]).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
@@ -8635,7 +8635,7 @@ function whoRowHtml() {
     const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
     const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
     const who = whoNames() || '';
-    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, and they can come too.')}
+    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, and they can come too.')}
       ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Select as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
       ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.')}
       <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
@@ -9516,7 +9516,7 @@ function learnHtml() {
       <p>Story Fairy makes ${BATCH_N} test stories with a spread of different choices, for an AI like Claude to check. Paste them into Claude, then paste Claude's reply back here, and Story Fairy learns from it. Then send the same reply to Claude in the Story Fairy chat, for the bigger fixes.${learn.batches ? ` <b>${learn.batches}</b> batch${learn.batches > 1 ? 'es' : ''} checked so far.` : ''}</p>
       <button class="btn" onclick="testBatch()">📋 Make a test batch, and copy it</button>
       <button class="btn" onclick="testReplyAsk()">📥 Paste the AI's reply</button>`}
-      <button class="alt" style="margin-top:6px" onclick="learnReset()">Start learning again</button></div>`;
+      <button class="alt" style="margin-top:6px;border:2px solid var(--line)" onclick="learnReset()">Start learning again</button></div>`;
 }
 // --- V0.68: test batches. The app makes a spread of stories; an AI marks what it would cut or rewrite; the app learns from the cuts.
 const BATCH_N = 20;
@@ -10655,9 +10655,9 @@ function traitsSummary(tr) { const kit = MODES[S.mode].kit; return [(kit.moods[t
 let editSb = null;
 function storybookCardHtml() {
     const kit = MODES[S.mode].kit, D = kit.traitDefaults;
-    const row = (t, emoji, name, what, def) => { const [kind, key] = t.split(':'), tr = traitsFor(kind, key);
+    const row = (t, emoji, name, what, def) => { const [kind, key] = t.split(':'), tr = traitsFor(kind, key); if (what === name) { const src = (kind === 'hero' ? kit.heroes : kit.friends)[key] || {}; what = cap(String(src.a_hero || src.kind || '').trim().split(/\s+/).pop() || '') || what; }   /* V2.98: Wolfy is a dog, not Wolfy */
         return `<div class="mini"><span style="font-size:26px">${emoji}</span><span class="t"><b>${esc(name)}</b><br><span style="color:var(--soft)">${esc(what)} · ${esc(traitsSummary(tr))}</span></span><button class="btn" onclick="editSb=editSb==='${t}'?null:'${t}';render()">${editSb === t ? 'Done' : 'Change'}</button></div>${editSb === t ? `<div class="kidedit">${traitsEditorHtml(t, def)}</div>` : ''}`; };
-    return `<div class="card"><h3>Storybook characters and friends</h3><p>What they're like, how they look, and their best thing. Anything you don't choose uses the defaults.</p>
+    return `<div class="card"><h3>Storybook characters and friends</h3><p>The heroes and friends who can star in any story: what they're like, how they look, and their best thing. Anything you don't choose uses the defaults. (The characters who live in the places are in 🌍 World.)</p>
       ${Object.keys(kit.heroes).map(k => row('hero:' + k, kit.heroes[k].emoji, kit.heroes[k].name, kit.heroes[k].label, D.hero[k])).join('')}
       ${Object.keys(kit.friends).map(k => row('friend:' + k, kit.friends[k].emoji, kit.friends[k].name, kit.friends[k].label, D.friend[k])).join('')}</div>`;
 }
@@ -10882,7 +10882,7 @@ function worldHtml() {
     const big = (sec, e, t, sub) => `<button class="row wbig" onclick="worldSec='${sec}';render()"><span class="e">${e}</span><span><b>${t}</b><span>${sub}</span></span></button>`;
     return `<div class="top"><h1>🌍 World</h1></div><p class="hint" style="margin:0 4px 10px">Everyone and everywhere your stories can include.</p>
       ${big('people', '👥', 'People', `${n} ${n === 1 ? 'person' : 'people'}: children and grown-ups the stories are about`)}
-      ${big('chars', '🧚', 'Characters', `${nc} characters: giants, fairies, animals and more`)}
+      ${big('chars', '🧚', 'Characters', `${nc} ${nc === 1 ? 'character who lives' : 'characters who live'} in the places: giants, fairies, animals and more`)}
       ${big('places', '🗺️', 'Places', `${np} places in stories, and your home`)}`;
 }
 
@@ -11034,7 +11034,7 @@ ${storybookCardHtml()}
         <div class="tsize"><span></span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>
         <p style="font-family:Georgia,serif;font-size:${S.fontSize}px;line-height:1.5;margin:10px 0 0" id="tsz-demo">Once upon a time…</p></div>
       <div class="card"><h3>Reading voice</h3><p>When there's no recording, the phone reads the story. Some voices sound warmer than others: try a few.</p>
-        ${vs.length ? `<select class="inp" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
+        ${vs.length ? `<select class="inp" style="font-size:16px" onchange="S.voice=this.value;saveSettings()">${vs.map(v => `<option value="${esc(v.voiceURI)}" ${cv && v.voiceURI === cv.voiceURI ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>` : `<p>No voices found yet. They sometimes appear after a moment.</p>`}
         <p style="margin-top:12px">Speed:</p>${seg([[0.75, 'Very slow'], [0.85, 'Slow'], [0.95, 'Gentle'], [1.05, 'Normal']], S.rate, 'setRate')}
         <button class="btn" style="margin-top:12px" onclick="tryVoice()">🔊 Try the voice</button></div>
       <div class="card"><h3>Age group</h3><p>Each age group has its own stories and its own rules. Only Little Ones is ready so far.</p>
