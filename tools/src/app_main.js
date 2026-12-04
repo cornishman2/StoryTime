@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.75';
+const APP_VERSION = '2.76';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -466,7 +466,7 @@ function buildStory(o) {
         keeperFull: keeper ? keeper.name + (() => { const kd = keeper.kind || '', w = String(keeper.name).split(' ').pop().toLowerCase();
             const rest = kd.toLowerCase().includes(w) ? kd.replace(new RegExp('^an? [^,]*?\\b' + w + 's?\\b', 'i'), '').replace(/^[ ,]+/, '') : kd; return rest ? ', ' + (/^(an?|the|who|with|in|on|from|and|as|so|one|two|three|four|five|six|seven|eight|nine|ten|hundreds?)\b/i.test(rest) ? rest : (/^[aeiou]/i.test(rest) ? 'an ' : 'a ') + rest) : ''; })() : '',
         papa: papa ? cap(String(papa.name).trim()) : '', papaHis: papa && papa.pron === 'she' ? 'her' : 'his',
-        papaWith: papa && T && T.gate ? (F.none ? kit.papaIntro.replace(/^, and /, ', with ') : kit.papaIntro) : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
+        papaWith: papa && T && T.gate ? (F.none ? kit.papaIntro.replace(/^, and /, ', with ') : kit.papaIntro) : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', papaHim: papa && papa.pron === 'she' ? 'her' : 'him', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', gateBack: G ? G.back : '',
         changeWhen: T && T.gate ? (G && G.when || 'as they went') : (allNames.length > 1 || !F.none || papa) ? 'as they arrived' : 'as ' + he + ' arrived',   // V0.79: the change happens when they get there changeMany: '', changeOne: '', changeLook: '', changePapa: '', changeCan: '', changeGo: '',
         changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', stepNo: 0, feel: group ? 'feel' : 'feels'

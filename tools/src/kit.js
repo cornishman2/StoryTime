@@ -2040,7 +2040,7 @@ const KIT_LITTLE = {
                 ]
             },
             stay: true,
-            papa: "{papa} hid behind the smallest tree {papaHe} could find, which was not small enough, and {papaHis} tummy stuck out on one side and {papaHis} feet stuck out on the other. \"Can they see me?\" {papaHe} whispered. \"Only all of you,\" whispered {Name}.",
+            papa: "{papa} covered {papaHis} eyes with both hands, the way little children do, because if {papaHe} couldn't see the elves, then perhaps the elves couldn't see {papaHim}. \"Can they see me?\" {papaHe} whispered. \"Only all of you,\" whispered {Name}.",
             strong: "With {his} super strength, {Name} lifted {heavy}, as easily as a feather, and peeped underneath, in case the elves were hiding there. But there was only a very surprised beetle, who blinked, and scuttled away.",
             refrain: [
                 "\"Snip and snap and stitch and sew,\" said {Name} sleepily. \"Who could mend them? I'd love to know!\"",
@@ -3313,10 +3313,7 @@ const KIT_LITTLE = {
             spellType: "witch",
             spellName: "Willow",
             pron: "she",
-            place: "witchland",
-            helps: [
-                "And now {naughty} turned out to be a big help. {NHe} waved {nhis} hand, and a shower of golden sparkles swirled all around one special spot, so that nobody could miss it. {Name} looked, and there, shining in the sparkles, was {step}."
-            ]
+            place: "witchland"
         }
     },
     sibling: {
