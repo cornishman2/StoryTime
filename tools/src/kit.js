@@ -1221,7 +1221,7 @@ const KIT_LITTLE = {
             "setback": [
                 "Then {Name} passed the place where the picnic things were kept, and the needle gave up entirely and spun in happy circles, because there was jam in jars all around, in every direction at once, and a compass can only point one way at a time.",
                 "{Name} followed the needle to a perfect jam sandwich, sitting on a wall all by itself, and for one hopeful moment the search was over. But the sandwich was somebody's tea, left to cool, and its owner came back for it, and the needle swung on, past it, still leaning, still looking.",
-                "Then the light began to thin, and the picnic rugs were spread in rows, and the plates were laid out with nothing to put on them. If the hamper was not found by moonrise, there would be no Picnic Under the Stars, and somewhere out there, a small somebody would eat a whole picnic alone, which is the loneliest meal there is."
+                "Then the light began to thin, and the picnic rugs were spread in rows, and the plates were laid out with nothing to put on them. If the hamper was not found by moonrise, there would be no Picnic Under the Stars, and somewhere out there a whole picnic would sit in the dark, unfound, while everyone waited."
             ],
             "helper": [
                 "{helper} came along and watched the needle trembling over a jammy thumbprint. \"It is not broken,\" {hshe} said. \"It is honest. It points to all jam, the great and the small. Your job is not to follow it. Your job is to read how hard it pulls.\"",
@@ -1683,7 +1683,7 @@ const KIT_LITTLE = {
                 "At {high}, {Name} tried the trail the other way and found the sparks thickening under {tTheir} feet; behind a curtain of sparks sat the little comet, holding its own tail like a teddy. \"The dark is very big,\" it whispered. \"Then stay close to my light,\" said {Name}, though {tThey} had no light, only courage, which turned out to be close enough; the comet practised three small loops, then one enormous one, and streaked home with its tail streaming properly behind it. \"Backwards is a way home too,\" said {Name}."
             ],
             "strong": "When a fallen star-beam as long as a bus blocked the way at {bridge}, {Name} lifted it with {his} super strength, held it while the sparks streamed past underneath, and set it down so gently that not one spark was squashed.",
-            "fly": "{Name} flew up above {place}, not to follow the trail forwards like everyone else, but to look down and spot where the sparks stopped being a line and started being a hiding place.",
+            "fly": "{Name} flew up above {place}, not to follow the trail forwards like everyone else, but to look down and spot where the sparks stopped being a line and started being a pool of sparks.",
             "papa": "{papa} arrived with a flask of hot chocolate, a very long ladder, and no questions at all, set the ladder up to {high} so {Name} could search for sparks from above, and held it steady as a lighthouse while pretending not to mind the view.",
             "ages": [
                 "junior",
@@ -1861,8 +1861,8 @@ const KIT_LITTLE = {
                 "Then the storm gave a great big WHOOSH, and everyone had to stop where they were and hold on to each other until it passed. \"Is everyone all right?\" called {Name}, and everyone was."
             ],
             refrain: [
-                "{Name} took a deep breath and said, very bravely, \"Pitter, patter, rumble and roar, we're not scared of the storm any more!\"",
-                "When the thunder rumbled again, {tSaidTogether}: \"Pitter, patter, rumble and roar, we're not scared of the storm any more!\"",
+                "{Name} took a deep breath and said, very bravely, \"Pitter, patter, rumble and roar, we'll sing at the storm till it storms no more!\"",
+                "When the thunder rumbled again, {tSaidTogether}: \"Pitter, patter, rumble and roar, roar all you like, we can roar back more!\"",
                 "As the last cloud drifted away, {Name} whispered, \"Pitter, patter, rumble and roar... and the storm isn't here any more.\""
             ],
             strong: "When a great gust of wind came whooshing by, {Name} held on tight to everyone with {his} super strength, so that nobody blew away.",
