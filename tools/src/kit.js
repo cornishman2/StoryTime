@@ -2726,8 +2726,8 @@ const KIT_LITTLE = {
                 "{helper} sipped the warm drink, and gave a little smile. \"Now,\" {hshe} said in a croaky voice, \"the very best medicine of all is a story. Would you tell me one?\""
             ],
             solve: [
-                "So {Name} told {helper} a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said.",
-                "So {Name} told {helper} a story, and then sang a gentle song, and tucked the blanket in snugly, until {hshe} felt sleepy and cosy. When {hshe} woke up, {hshe} gave a big stretch. \"I feel so much better!\" {hshe} said. \"You were the best nurses ever.\""
+                "So {Name} told {helper} a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said. \"The first medicine is asking,\" said {Name}.",
+                "So {Name} told {helper} a story, and then sang a gentle song, and tucked the blanket in snugly, until {hshe} felt sleepy and cosy. When {hshe} woke up, {hshe} gave a big stretch. \"I feel so much better!\" {hshe} said. \"You were the best nurses ever.\" \"The first medicine is asking,\" said {Name}."
             ],
             solveTags: [
                 [],
@@ -2746,7 +2746,7 @@ const KIT_LITTLE = {
                     "\"What would make you feel better?\" asked {Name}. \"Some sunshine flowers,\" sniffed {helper}. \"They grow by {spot3}, and they always make me smile.\" So off they went to pick a big bunch, and {helper} smiled the moment {hshe} saw them."
                 ],
                 solve: [
-                    "So {Name} told {helper} a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said."
+                    "So {Name} told {helper} a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said. \"The first medicine is asking,\" said {Name}."
                 ]
             },
             stay: true,
@@ -2761,7 +2761,7 @@ const KIT_LITTLE = {
             part: "Helping {helper} feel better?",
             waitFor: "{helper} to feel better",
             fly: "{Name} flew round and round in slow, gentle circles, and {helper} giggled so much that {hshe} forgot all about feeling poorly, just for a little while.",
-            solveStep: "So {Name} put the cosy bed socks on {helper}'s cold, shivery feet, and then told a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said, snuggling down with warm, cosy toes."
+            solveStep: "So {Name} put the cosy bed socks on {helper}'s cold, shivery feet, and then told a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said, snuggling down with warm, cosy toes. \"The first medicine is asking,\" said {Name}."
         },
         alien: {
             label: "Little Lost Alien",
