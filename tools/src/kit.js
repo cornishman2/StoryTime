@@ -2011,13 +2011,13 @@ const KIT_LITTLE = {
             ],
             search: [
                 "When {Name} looked again a little later, something wonderful had happened. {mended} \"Who could have done this?\" wondered {Name}.",
-                "So {Name} curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. \"Stitch and sew, stitch and sew, mend it up and off we go!\" they sang, very quietly."
+                "So {Name} curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. Their own tiny coats were full of holes, and one little hat had a tear right across the front. \"Stitch and sew, stitch and sew, mend it up and off we go!\" they sang, very quietly."
             ],
             helper: [
-                "{helper} came to sit beside {Name}. \"That was the work of the Night-time Elves,\" {hshe} whispered. \"They help everyone, but nobody ever helps them. Look, their own clothes are full of holes.\""
+                "{helper} came to sit beside {Name}. \"They mended my old blanket last winter,\" {hshe} whispered, \"and never told a soul. I only knew it by the stitching.\" \"They mend for everybody,\" said {Name} slowly. \"And their own coats are full of holes. Nobody mends for them. We will.\""
             ],
             solve: [
-                "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and skipped all the way home.",
+                "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they skipped all the way home.",
                 "{Name} left out a little thank-you present: two tiny coats, sewn from a scrap of soft cloth, and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\""
             ],
             solveTags: [
@@ -2054,7 +2054,7 @@ const KIT_LITTLE = {
             solveByStep: [
                 [
                     "a tiny, tiny hat, dropped by an elf",
-                    "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. Then they all skipped all the way home."
+                    "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they all skipped all the way home."
                 ]
             ]
         },
@@ -2422,6 +2422,7 @@ const KIT_LITTLE = {
                 ]
             },
             avoid: "fork in the path|wanted to hurry|tCleverLook|So that's where it is|I can see the way from up here",
+            cleverUse: "{Name} thought very hard. {He} looked this way, and that way. And then {he} noticed something. Every time Bertram said NO, he said it a little louder than the time before, and sat up a little straighter, and looked round quickly, to see who had heard.",
             hard: "Nothing they tried would get them past: not asking, not tiptoeing, nothing.",
             part: "The clever trick?",
             sbBefore: true,
