@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.05';
+const APP_VERSION = '3.06';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3503,7 +3503,8 @@ const TOURS_LIST = [
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
-    { target: () => $q('h2.lab') && $q('h2.lab').nextElementSibling, say: 'The first page is who is in the story. Only the ones you select come along. The children who are listening are already chosen. Then you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. At the bottom, it says exactly who will be in the story.' },
+    { target: () => labGrid("Who's in this story?"), say: 'The first page is who is in the story. Only the ones you select come along. The children who are listening are already chosen.' },
+    { target: () => $q('.whosum'), say: 'Further down, you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. And here at the bottom, it says exactly who will be in the story.' },
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Previous goes back a page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story. At the end, you can choose a season or a special day, like Christmas or Bonfire Night.' },
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, trying and learning, and special days. Older children have adventures of their own, which appear when the story is about them.' },
