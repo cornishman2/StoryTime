@@ -1954,6 +1954,8 @@ const KIT_LITTLE = {
                 "Then {Name} stood very still and listened with both ears. A faint ticking came from near {spot3}, then faded, then came again from somewhere completely different, as if the mouse were walking in a great big ring and passing every side of it in turn."
             ],
             "setbackAfter": [1, 3],
+            "flyEarly": "{Name} flew up high, and hung in the air, listening. From up there the ticking came and went like a thread in the wind: three ticks, clear as bells, then nothing, then three more from somewhere {he} could not place. It told {him} the mouse was still going. It told {him} nothing about where it had been, or where it was going, or what shape its road was making. {He} floated gently back down.",
+            "papaAfter": ["It's running round|Then sitting still is the way|Then it keeps coming back to the same places", "started following signs instead"],
             "setback": [
                 "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: back at {spot1}, where the search had started, with the tracks marching on past as if nothing had happened.",
                 "Then, all at once, the ticking stopped. {Name} held {his} breath and counted ten whole seconds of silence. Then, far away and very faint, it started again, slower than before. The key was running down.",
@@ -2005,6 +2007,7 @@ const KIT_LITTLE = {
             ],
             "helperLate": true,
             "setbackAfter": [1, 2],
+            "flyEarly": "{Name} flew up high, and looked down over the dark. The sparks showed from up there, but only just: a glint, and a glint, and then a long stretch of nothing, and then a glint again, too small and too far apart to join into any shape at all. If they were saying something, the sky was too high to hear it in. {He} floated gently back down.",
             "setback": [
                 "Then the moon heaved itself over {bridge}, the light grew thinner, and {step} faded until only every third spark still winked; if {Name} waited much longer, the little comet would be too sleepy to fly and would have to spend the night away from home.",
                 "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: a notice board, a locked gate, and a view of the very place {tThey} had started from.",
@@ -7413,7 +7416,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.87';
+const APP_VERSION = '2.88';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8335,6 +8338,7 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/"I've found the way to go( next)?!"/g, '"This way, quick! Follow me!"'); });   // V2.57: a pointer points, it doesn't claim a find
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(he|she|they|it) had found the way to go( next)?([.!])/gi, (m, w, n, e) => w + ' ' + (/they/i.test(w) ? 'were' : 'was') + ' pointing the way to go' + (n || '') + e); });   // V2.59: a redeemed naughty one, or a pet, points too
       parts.forEach((t, i) => { if (/turned out to be a big help/.test(t)) parts[i] = t.replace(/\b(?<!had )found the way to go( next)?\b/g, (m, n) => 'pointed the way to go' + (n || '')); });   // V2.61: every turned helper points (Muse, TEST 80)
+      if (Q.papaAfter && typeof Q.papa === 'string') { const pc = String(Q.papa).split(/\{[^}]+\}/).map(y => y.trim()).sort((p1, p2) => p2.length - p1.length)[0], pi = parts.findIndex(t => t.includes(pc)), di = Math.max(...[].concat(Q.papaAfter).map(r => parts.findIndex(t => new RegExp(r).test(t)))); if (pi >= 0 && di > pi) parts.splice(di, 0, parts.splice(pi, 1)[0]); }   // V2.88: a grown-up seconds the child's plan; he does not rehearse it (Muse, annotation 4)
       if (Q.cleverUse) parts.forEach((t, i) => { parts[i] = t.replace(/\S+ thought very hard\. [\s\S]*?I've got it!" [\s\S]*?there was [^!]*!/, () => fill(Q.cleverUse)).replace(/"Let's think about this," said [\s\S]*?like a jigsaw\. "So that's where it is!" [\s\S]*?And there was [^!]*!/, () => fill(Q.cleverUse)); });   // V2.73: in an adventure whose step is an idea, the clever child notices instead of finding (Muse, TEST 86)
       parts.forEach((t, i) => { if (/turned out to be a big help/.test(t)) parts[i] = t.replace(/"I know the way to go( next)?[.!] Follow me!"/g, '"This way, quick! Follow me!"').replace(/"I know the way to go( next)?([.!])"/g, '"This way$2"').replace(/"I know the way to go( next)?,"/g, '"This way, quick,"'); });   // V2.70: the "know the way" claim points too (Muse, TEST 85)
       { const tI = parts.findIndex(t => /^Then the (light began to thin|moon heaved itself over)\b/.test(t)), big = z => String(z).split(/\{[^}]+\}/).map(y => y.trim()).sort((p1, p2) => p2.length - p1.length)[0].slice(0, 40), solC = [].concat(Q.solve || []).filter(z => typeof z === 'string').map(big).filter(x => x.length > 12), sI = tI < 0 ? -1 : parts.findIndex((t, j) => j > tI && solC.some(c => t.includes(c)));   // V2.66: the timer is drawn last: it fires just before the helper's confirmation, or else just before the solve (Muse: a timed state keeps its budget by position)
