@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.08';
+const APP_VERSION = '3.09';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1373,11 +1373,12 @@ function buildHtml() {
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}<span id="mkpart"></span>: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
+      <div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>
       <p id="mkrem" class="whosum" style="display:none;margin:0 0 10px"></p>
       <div id="mkpage">${page()}</div>
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
-      <div class="mknav"><div style="text-align:center;margin:0 0 6px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div><div class="in">
+      <div class="mknav"><div class="in">
         <button class="mb" id="mkprev" onclick="makePrev()">◀ Previous</button>
         <button class="mb" id="mknext" onclick="makeNext()">Next ▶</button>
         <button class="mb mk" onclick="${rs ? 'remakeAsk()' : 'tellStory()'}">✨ Make it</button>
