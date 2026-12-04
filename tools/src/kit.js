@@ -1436,7 +1436,7 @@ const KIT_LITTLE = {
                 "{Name} followed the runaway shadow backwards all the way to {high}, and there was the second light: a little lantern, left burning and forgotten, its flame flickering in the breeze up there: quick, then slow, then quick again. \"The waving!\" said {Name}. \"It was the lantern all along, flickering to be noticed!\" {He} carried it down and set it beside the great lamp, out of the breeze. Its flame stood steady, and the shadow slid home across the ground and joined the lamp-lighter's own shadow, neat as a puzzle piece, and lay still. The lamp-lighter danced a small dance, and the shadow danced it too, exactly underneath, where a shadow belongs. \"Follow a shadow home, and you will find a light,\" said {Name}."
             ],
             "strong": "The great lamp at {bridge} had toppled over and lay dark and heavy across the path. {Name} lifted it with {his} super strength, set it upright and steady, and stood back while the lamp-lighter lit it, and the light spread out over everything like a yawn.",
-            "fly": "{Name} flew up high and looked down over {place}: from above, every shadow in the place stretched the same way, like a field of long fingers, every shadow except one, which stretched quite the other way. \"One of them is pointing at something,\" {he} said, and floated gently back down.",
+            "fly": "{Name} flew up high and looked down over {place}: every shadow down there was short and neat, except the runaway one, which was stretched out long and thin, the way a shadow stretches when its light is a long way off. \"Its light is far away from here,\" {he} said, and floated gently back down.",
             "papa": "{papa} stood under the lamp and turned round slowly, three times, while {Name} watched the shadow swing round like the hand of a clock. \"One light, one shadow, and it follows me everywhere,\" said {papa}. \"That is how shadows behave.\"",
             "ages": [
                 "junior",
@@ -3522,7 +3522,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "\"I waited patiently today,\" said {Name}, as they got ready to go home, \"and good things happened.\" \"You did,\" said {friend}. \"I'm proud of you.\" {Name} smiled. Some of the best things are worth waiting for.",
-                "{Name} had learned something today. When you wait patiently, you notice all sorts of lovely things. {friend} gave {him} a hug. \"Well done,\" {fhe} said."
+                "\"I waited patiently today,\" said {Name}, \"and I noticed all sorts of lovely things.\" {friend} gave {him} a hug. \"Well done,\" {fhe} said."
             ]
         },
         giveup: {
