@@ -1013,7 +1013,7 @@ const KIT_LITTLE = {
             ],
             there: [
                 "Fairyland was all rolling green hills and warm, golden sunshine, because in Fairyland the sun stays out late. The streams were made of chocolate and lemonade, and they changed to whichever one you wanted. Every tree and bush grew sweets and chocolates, and the best thing of all was that you could eat as much as you liked, and never, ever feel full.",
-                "In Fairyland, the sun shone warm and golden over the gentle green hills. The bushes were covered in sweets, the trees grew chocolates, and all the animals could talk. \"Good evening!\" said a rabbit, hopping by. \"Lovely evening for an adventure.\""
+                "In Fairyland, the evening sun still shone warm and golden over the gentle green hills, the way it always does in Fairyland. The bushes were covered in sweets, the trees grew chocolates, and all the animals could talk. \"Good evening!\" said a rabbit, hopping by. \"Lovely evening for an adventure.\""
             ],
             wander: [
                 "{Name} knelt by a little stream. \"Chocolate, please,\" {he} whispered, and the water turned into warm, smooth chocolate. Then, \"Lemonade, please,\" and it fizzed and sparkled into lemonade instead.",
@@ -6295,7 +6295,7 @@ const KIT_LITTLE = {
             ],
             [/\btiptoed\b/g, "swam softly"],
             [/\btiptoeing\b(?!!)/g, "swimming softly"],
-            [/\btiptoe\b/g, "swim softly"],
+            [/(?<!on )\btiptoe\b(?! prints)/g, "swim softly"],
             [/\bbush\b/g, "clump of seaweed"],
             [
                 /the track curled up into the sky, and the little train chugged along it, up through the clouds and in among the stars/g,
