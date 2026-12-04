@@ -3221,7 +3221,7 @@ const KIT_LITTLE = {
             join: "{naughty} the magpie was there too, with {nhis} feathers polished extra shiny.",
             said: "chattered",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} flew up high, and with {nhis} sharp little eyes, {nhe} found {step}."
+                "And now {naughty} turned out to be a big help. {NHe} flew up high, and with {nhis} sharp little eyes, {nhe} spotted it, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."
             ]
         },
         troll: {
@@ -3243,7 +3243,7 @@ const KIT_LITTLE = {
             join: "{naughty} the troll was there too, wearing {nhis} very best hat.",
             said: "grumbled",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} stood up tall, and peered over everything, where nobody else could see, and found {step}."
+                "And now {naughty} turned out to be a big help. {NHe} stood up tall, and peered over everything, where nobody else could see, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."
             ]
         },
         fox: {
@@ -3263,7 +3263,7 @@ const KIT_LITTLE = {
             join: "{naughty} the fox was there too, and {nhe} didn't play a single trick for the rest of the evening.",
             said: "sniggered",
             helps: [
-                "And now {naughty} used {nhis} clever nose to help instead. Sniff, sniff, sniff... and {nhe} found {step} in a twinkling."
+                "And now {naughty} used {nhis} clever nose to help instead. Sniff, sniff, sniff... and in a twinkling, {nhe} pointed {nhis} nose. {Name} looked, and there, just where {naughty} pointed, was {step}."
             ]
         },
         giant: {
@@ -3283,7 +3283,7 @@ const KIT_LITTLE = {
             join: "{naughty} the ogre was there too, and {nhe} tiptoed over so softly that nobody heard {nhim} coming.",
             said: "boomed",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} looked over the top of everything, ever so quietly, and found {step}."
+                "And now {naughty} turned out to be a big help. {NHe} looked over the top of everything, ever so quietly, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."
             ]
         },
         goblin: {
@@ -3303,7 +3303,7 @@ const KIT_LITTLE = {
             join: "{naughty} the goblin was there too, being kind and fair to everyone, all evening.",
             said: "snapped",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} knew all the hiding places, because hiding things away was what {nhe} did best, and in no time at all, {nhe} had found {step}."
+                "And now {naughty} turned out to be a big help. {NHe} knew all the hiding places, because hiding things away was what {nhe} did best, and in no time at all, {nhe} was pointing. {Name} looked, and there, just where {naughty} pointed, was {step}."
             ]
         },
         witch: {
