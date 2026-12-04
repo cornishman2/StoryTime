@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.62';
+const APP_VERSION = '2.63';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -299,7 +299,8 @@ function lookOne(look, P) {
 /** V0.89: the same adventure, with some words swapped (a toy elephant instead of a second teddy). */
 function swapWords(Q, pairs) {
     if (!pairs) return Q;
-    if (Q.keep) pairs = pairs.filter(([a]) => !new RegExp('\\b' + Q.keep + '\\b', 'i').test(String(a)));   // V1.99: the adventure's own goal word is never swapped
+    if (Q.keep) pairs = pairs.filter(([a]) => !new RegExp('\\b' + Q.keep + '\\b', 'i').test(String(a)));
+    if (Q.keep === 'giant') pairs = pairs.filter(([a]) => !/tiptoe/i.test(String(a)));   // V2.63: the Giant keeps the whole tiptoe family, even under the sea   // V1.99: the adventure's own goal word is never swapped
     const fix = v => typeof v === 'string' ? pairs.reduce((s, [a, b]) => s.replace(a, b), v) : Array.isArray(v) ? v.map(fix) : v;
     const out = {}; Object.keys(Q).forEach(k => { out[k] = k === 'at' ? Q[k] : fix(Q[k]); }); return out;
 }
@@ -793,7 +794,7 @@ function buildStory(o) {
     if (n === 3 || tellK === 'cosy') add(kit.sleepy, 'sleepy');   // V0.71: one sleepy paragraph, even in a long story   // cosy: a little extra sleepiness
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
-    else { add(kit.goodnight, 'gnight'); if (endK === 'happily') { const L = parts.length - 1, m = parts[L].match(/^([\s\S]*?)\s((?:Goodnight|Good night|Night night|Sweet dreams)[^.!]*[.!]?\s*)$/); parts[L] = m ? m[1] + ' ' + kit.happilyLine + ' ' + m[2] : parts[L] + ' ' + kit.happilyLine; } }   // V2.55: happily ever after comes once they are home, just before the goodnight   // V1.03: the goodnight is always last
+    else { add(kit.goodnight, 'gnight'); if (endK === 'happily') { const L = parts.length - 1, m = parts[L].match(/^([\s\S]*?)\s((?:Goodnight|Good night|Night night|Sweet dreams)[^.!]*[.!]?(?:\s+(?:Goodnight|Good night|Night night|Sweet dreams|Sleep tight)[^.!]*[.!]?)*\s*)$/);   /* V2.63: before every farewell, not between two */ parts[L] = m ? m[1] + ' ' + kit.happilyLine + ' ' + m[2] : parts[L] + ' ' + kit.happilyLine; } }   // V2.55: happily ever after comes once they are home, just before the goodnight   // V1.03: the goodnight is always last
     if (/Keep it under your pillow/.test(parts.join(' ')) && parts.length && !/under (the|her|his|their) pillows?/.test(parts[parts.length - 1])) parts[parts.length - 1] = parts[parts.length - 1].replace(/(\s*(Goodnight|Night night|Sweet dreams)[^]*)?$/, m => ' And the little present was tucked safely under the pillow, ready for rainbow dreams.' + m);   // V1.31
     if (parts.length && !/\b([Gg]ood ?night|[Nn]ight,? night|[Ss]weet dreams),? [A-Z]/.test(parts[parts.length - 1])) glue('Goodnight, {NameAll}.', 'gnight+');   // V1.17: exactly one goodnight to the children, at the end
 
@@ -936,7 +937,7 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/\bstepped out on the river\b/g, 'stepped out on the riverbank').replace(/\b(got off their bikes?|got off|climbed out|stepped off) on the river\b/g, '$1 beside the river').replace(/\b((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+) and ((?:Mr |Mrs |Sir |Captain )?[A-Z][a-z]+)\b/g, '$1, $2 and $3'); });   // V1.19
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       const homeAt = parts.findIndex((t, i) => i > 2 && /set off for home|time to go home|Home at last|all the way home|went home|back home|carried (her|him|them) home/.test(t));   // V1.69: home is always home, so the swaps stop here
-      ((kit.placeSwap || {})[placeK] || []).filter(([a]) => !(Q0.keep && new RegExp('\\b' + Q0.keep + '\\b', 'i').test(String(a)))).forEach(([a, b]) => parts.forEach((t, i) => { if (homeAt >= 0 && i >= homeAt && /tiptoe|flew|fly|flying|swoop|float|climb/i.test(String(a))) return; parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
+      ((kit.placeSwap || {})[placeK] || []).filter(([a]) => !(Q0.keep && new RegExp('\\b' + Q0.keep + '\\b', 'i').test(String(a)))).forEach(([a, b]) => parts.forEach((t, i) => { if (homeAt >= 0 && i >= homeAt && /tiptoe|flew|fly|flying|swoop|float|climb/i.test(String(a))) return; if (probK === 'shrinkgiant' && /tiptoe/i.test(String(a))) return;   /* V2.63: the Giant keeps the whole tiptoe family, even under the sea */ parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
     if (probK === 'crown' && /crown of flowers/.test(parts.join(' '))) parts.forEach((p, i) => { parts[i] = p.replace('"With a feather on top, and the right way round!"', '"A cosy nest tonight, upside down!"'); });   // V1.68: the twist matches the ending
     parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the (very )?top of /g, 'the foot of '); });
