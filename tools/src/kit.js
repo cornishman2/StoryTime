@@ -6753,7 +6753,7 @@ const KIT_LITTLE = {
         toyshop: ["a shiny new button", "a little wooden spinning top"],
         forest: ["a necklace of acorns", "a feather as soft as a whisper"],
         palace: ["a little drawing", "a tiny golden crown"],
-        castle: ["a little drawing", "a tiny golden key"],
+        castle: ["a little drawing", "a tiny shield"],
         kenya: ["a garland of bright flowers", "a string of colourful beads"],
         dino: ["a bunch of tasty ferns", "a tiny fossil shell"],
         australia: ["a garland of wattle flowers", "a gum leaf that sparkled like the harbour"],
