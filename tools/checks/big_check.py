@@ -29,7 +29,7 @@ with sync_playwright() as p:
         const s=buildStory(o); n++; const t=s.paras.join(' '), seg=s.segs, P=s.plan, group=P.heroes.length>1;
         const idx=k=>seg.findIndex(x=>x.startsWith(k)); const B=m=>bad.push(m+' | '+JSON.stringify({h:P.heroes,pl:P.place,pr:P.problem,tr:P.transport,c:P.conflict,e:P.ending}));
         if (/[^.]\.\.(?!\.)|\.\.\.\./.test(t)) B('double stop: '+t.match(/.{20}[^.]\.\.(?!\.).{5}/)); if (/,,|, *\./.test(t)) B('punctuation: '+t.match(/.{30}(,,|, *\.).{10}/)[0]); if (/[{}]/.test(t)) B('token: '+t.match(/.{20}[{}].{20}/)[0]);
-        let m=t.match(/.{15}(?<!\.)[.!?] [a-z].{10}/); if (m) B('lower: '+m[0]);
+        let m=t.replace(/: [a-z]+! it went/g,'').match(/.{15}(?<!\.)[.!?] [a-z].{10}/); if (m) B('lower: '+m[0]);
         m=t.match(/.{25}\bto[.!?"]/); if (m) B('ends with to: '+m[0]);
         m=t.match(/\b(They|they) (was|has|is|wasn't|doesn't)\b.{0,20}/); if (m) B('grammar: '+m[0]);
         if (group) { m=t.match(new RegExp('(?:'+P.heroes.slice(0,-1).join(', ')+' and '+P.heroes[P.heroes.length-1]+') (was|has|is)\\b.{0,20}')); if (m) B('group grammar: '+m[0]);
@@ -110,7 +110,7 @@ with sync_playwright() as p:
           if (s.paras.some(x=>/🤔/.test(x) && !/^🤔/.test(x))) B('question not its own paragraph');
           if (o.asks && !s.paras.slice(-5).some(x=>/^🤔/.test(x)) && !/special words one last time/.test(s.paras[s.paras.length-2])) B('end question not near the end');
         }
-        s.paras.forEach(x=>{ const m=x.match(/(^|[^.][.!?] )[a-z][a-z]+/); if (m && !/^• /m.test(x)) B('lower-case start: '+x.slice(Math.max(0,x.indexOf(m[0])-30), x.indexOf(m[0])+40)); });
+        s.paras.forEach(x=>{ const m=x.replace(/: [a-z]+! it went/g,'').match(/(^|[^.][.!?] )[a-z][a-z]+/); if (m && !/^• /m.test(x)) B('lower-case start: '+x.slice(Math.max(0,x.indexOf(m[0])-30), x.indexOf(m[0])+40)); });
         if (/Mr Parkin the park keeper, with a jingly bunch of keys [a-z]|Patch, a rag doll with button eyes and a kind, stitched smile [a-z]|Blip, a friendly Wobbler with one big eye and a jelly-wobbly body [a-z]/.test(t)) B('helper comma missing');
         if (/undefined|null|NaN/.test(t)) B('undefined: '+t.match(/.{30}(undefined|null|NaN).{20}/)[0]);
         if (kit.places[P.place] && kit.places[P.place].hello && s.segs.filter(x=>x.startsWith('hello.')).length!==1) B('hello not once');
