@@ -1619,6 +1619,7 @@ const KIT_LITTLE = {
                 "Then {Name} stopped following sounds and started following signs instead; there, crossing {bridge}, was {step}, neat as stitching, turning left, and left, and left again.",
                 "Then {Name} stood very still and listened with both ears. A faint ticking came from near {spot3}, then faded, then came again from somewhere completely different, as if the mouse were walking in a great big ring and passing every side of it in turn."
             ],
+            "setbackAfter": [1, 3],
             "setback": [
                 "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: back at {spot1}, where the search had started, with the tracks marching on past as if nothing had happened.",
                 "Then, all at once, the ticking stopped. {Name} held {his} breath and counted ten whole seconds of silence. Then, far away and very faint, it started again, slower than before. The key was running down.",
