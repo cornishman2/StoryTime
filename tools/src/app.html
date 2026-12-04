@@ -339,7 +339,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.09';
+const APP_VERSION = '3.10';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1709,7 +1709,7 @@ function buildHtml() {
       ${strengthRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3"><button class="tile ${(choice.themes || []).length ? '' : 'on'}" onclick="choice.themes=[];render()"><span class="e">🚫</span><span>None</span></button>${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'What the whole story is about, shown by what happens, never as a lecture. (A strength, above, is the hero\'s own.)' : 'What the whole story is about. Choose up to two, or leave it for no particular theme. (A strength, above, is the hero\'s own.)')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
-    return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px;flex-shrink:0"><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="surprise()">🎲 Surprise</button></div>`}</div>
+    return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1></div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}<span id="mkpart"></span>: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
@@ -1718,6 +1718,7 @@ function buildHtml() {
       <div id="mkpage">${page()}</div>
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
+      ${rs ? '' : `<div style="text-align:center;margin-top:18px"><button class="small" style="margin:0 auto;display:block" onclick="startFresh()">🧹 Clear all choices</button></div>`}
       <div class="mknav"><div class="in">
         <button class="mb" id="mkprev" onclick="makePrev()">◀ Previous</button>
         <button class="mb" id="mknext" onclick="makeNext()">Next ▶</button>
@@ -1775,7 +1776,7 @@ function tellStory() {
 /** V0.85: the choices are kept, even after the app is closed, until you start fresh. */
 const CHOICE0 = () => ({ heroes: [], themes: [], strength: null, strengthWho: null, friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' });
 function saveChoice() { try { LS.set('choice', choice); } catch (e) { } }
-function startFresh() { choice = CHOICE0(); makeStep = makePart = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('Starting fresh'); }
+function startFresh() { choice = CHOICE0(); makeStep = makePart = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('All choices cleared'); }
 let recentFull = LS.get('recentFull', []);
 function remember(st) {
     const copy = { id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child, forKids: st.forKids, plan: st.plan, segs: st.segs, choice: st.choice, time: Date.now() };
@@ -3879,7 +3880,6 @@ const TOURS_LIST = [
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, trying and learning, and special days. Older children have adventures of their own, which appear when the story is about them.' },
     { setup: () => makeGo(3), target: () => labGrid('Way of telling'), say: 'Then how the story is told: the way of telling, a line for the children to join in with, and questions for them to answer. The time at the bottom shows how long the story will take to read aloud.' },
     { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'From here on, the pages are extras, and you can skip them. The journey: how they get there, a magic object, and a special power. Then feelings: something to grow through, a little quirk, a strength to celebrate, a falling out, or a theme. And last of all, the ending.' },
-    { setup: () => makeGo(0), target: () => $q('.top button.small'), say: 'Or tap Surprise, and everything is picked for you.' },
     { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
