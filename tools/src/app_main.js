@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.00';
+const APP_VERSION = '3.01';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -980,7 +980,7 @@ function render() {
     if (screen === 'build' && !remakeFrom) saveChoice();
     const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml, people: peopleHtml, world: worldHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
-    document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build');
+    document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build'); document.body.classList.toggle('playing', screen === 'story' && playing());   /* V3.01: room to scroll the last lines clear of the player (Muse: option a) */
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
     fillPics();
@@ -2289,6 +2289,7 @@ function playerBar() {
       </div>`;
 }
 function updateBar() {
+    document.body.classList.toggle('playing', screen === 'story' && playing());   // V3.01
     const b = document.getElementById('bar'); if (!b || screen !== 'story' || !cur) return;
     b.innerHTML = playing() ? playerBar() : cur.reviewing ? reviewBar() : '';
 }
