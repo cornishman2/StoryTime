@@ -3179,7 +3179,7 @@ const KIT_LITTLE = {
             hello: "swished {fhis} tail",
             skill: [
                 "\"Climb on my back,\" said {friend}, and away they trotted, clip-clop, clip-clop, much faster than walking.",
-                "{friend} pricked up {fhis} ears. {FHe} could hear the faintest sounds, the sounds nobody else could hear at all. {FHe} stood very still, listening... and there was {step}!"
+                "{friend} pricked up {fhis} ears. {FHe} could hear the faintest sounds, the sounds nobody else could hear at all. {FHe} stood very still, listening, and then turned {fhis} head, and pointed with {fhis} nose. {Name} looked, and there was {step}!"
             ],
             bed: "{friend} settled down in a cosy stable full of fresh straw, just outside the window.",
             about: "{friend} had a white star on {fhis} nose, a long swishy tail, and hooves that went clip-clop, clip-clop, wherever {fhe} went."
