@@ -21,6 +21,9 @@ Every adventure is a journey through more than one state space. Place is only th
   - strand-knowledge separation: no strand uses the other's data before the rejoin
   - the rejoin marked as a state both strands must reach
 
+## Ideas are not findable
+- In an adventure whose step is an idea (the Clever Trick), a shared piece that finds {step} or claims a way (the clever trait's look-together find, the owl's fly-over way-claim) is kept out with `avoid`, or converted to data. A footprint can be pointed at; a clever way past can only be thought of, and the child must be the one who thinks of it (Muse, TEST 86).
+
 ## Time
 - Stories run on anchors (after tea, the light thinning, moonrise), not clock times.
 - A timed state has an entry anchor and a deadline. Duration classes were measured and rejected: 65 apparent long activities, all nouns ("the picnic basket"), none real.
