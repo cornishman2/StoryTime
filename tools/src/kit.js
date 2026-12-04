@@ -2525,6 +2525,10 @@ const KIT_LITTLE = {
             waitFor: "to find the hat",
             solveByStep: [
                 [
+                    "a clue to where the hat was hidden",
+                    "{helper} was quiet for a moment. Then {hshe} smiled. \"Thank you for telling me the truth,\" {hshe} said. \"That was very brave.\" And now that the truth was out, {Name} remembered the clue at last, and it made sense straight away. {Name} led everyone to {snug}, and there was the hat, just where {he} had left it. {Name} gave it back very gently, and {helper} put it on, and wore it all evening."
+                ],
+                [
                     "the little blue feather from the hat",
                     "{helper} gave {Name} a big hug. \"Everybody makes mistakes,\" {hshe} said. \"Saying sorry is the brave part.\" Then {Name} held up the little blue feather, very carefully. \"This fell off your hat,\" said {Name}. \"So your hat must be somewhere near.\" And there it was, tucked away in {snug}, with one more little blue feather lying beside it. {Name} stuck both feathers safely back where they belonged, and gave the hat back with a big sorry smile, and from then on, {Name} only played jokes that made everyone laugh."
                 ]

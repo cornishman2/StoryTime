@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.49';
+const APP_VERSION = '2.50';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -742,7 +742,7 @@ function buildStory(o) {
     if (braveP) put(forWho(braveP.text, worryPlan.wWho), braveP.id);   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], tripDone = /\btripped (over|and)\b(?! things)/.test(parts.join(' ')), okSolve0 = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK) && !(tripDone && /\btripped\b/.test(Q.solve[i]))), okSolve = okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])).length ? okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])) : okSolve0;   // V1.40: the keep-out list for endings too
-    const solveI = rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));
+    const solveI = probK === 'oops' && Q.solve.length > 1 && /somewhere high/.test(parts.join(' ')) ? 1 : rnd(okSolve.length ? okSolve : Q.solve.map((t, i) => i));   // V2.50: searched high, so the hat is not found high
     { let ii = -1; for (let k = parts.length - 1; k >= 0; k--) if (/"I've got an idea\."/.test(parts[k])) { ii = k; break; }   // V1.16: hints and moments come before "I've got an idea", not between it and the trick
       if (probK === 'trick' && ii >= 0 && ii < parts.length - 1) parts.push(parts.splice(ii, 1)[0]); }
     const byStep = (Q.solveByStep || []).find(([st]) => Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(st)).replace(/^(a|an|the|some) /i, '').toLowerCase()));   // V1.45: each found thing can have its own ending
