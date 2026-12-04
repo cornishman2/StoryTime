@@ -14,6 +14,7 @@ Every adventure is a journey through more than one state space. Place is only th
   - Examples: the giant tiptoeing towards his party; the bear eating one sandwich slowly; the mother dragon approaching; the bell ringing all along.
   - The Postbox folds a timeline inside its premise and holds it with ordering guards.
 - **Rule:** a trace may show that something is happening, never what it means. The meaning belongs to the solve, or to the child's deduction just before it.
+- A premise may state its stakes, but may not pre-feel them (Muse, TEST 84). "Somebody would be eating it all alone" is presence: the paw print already shows someone is alone with the hamper. "The loneliest meal there is" asserted the solve's emotion a page early, and was cut.
 - When annotating, note each adventure's offstage strands and where they converge. Report any that converge anywhere but the solve, and any trace that asserts meaning before it.
 - **Do not build general multi-strand support.** The listener's journey (awake to asleep) caps the tracking load.
 - **Possible future extension** (a new junior adventure, only if Laurence commissions it): one split and rejoin. Each half brings back one datum, neither sufficient alone, and the child combines them at the rejoin. Checks it would need:
