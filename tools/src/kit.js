@@ -1319,6 +1319,7 @@ const KIT_LITTLE = {
                 "Then {Name} found {step}, lying in a dotted line that led away from the old postbox corner, where the sack had torn as the box was carried off to be mended. Every letter in the trail was addressed, in wobbly writing, to Yesterday.",
                 "{Name} read one of the letters, just the outside, which is allowed. \"To the Keeper,\" it said. \"From the Keeper. You will lose your keys today. Look under the mat.\" {Name} put it back very carefully. \"It worked,\" {he} whispered. \"It really worked.\""
             ],
+            "helperLate": true,
             "setback": [
                 "Then the trail of letters stopped, dead, by {spot2}, because the sack had been mended for a stretch of the way. No letters, no dots, no clues at all: just a long, empty stretch where the box had been carried and nothing had fallen out.",
                 "A loose letter lifted in a little wind and fluttered ahead of {Name}, always one corner away, and led {him} in a wide, silly circle all the way back to the old postbox corner, where {he} had started. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.",
@@ -1336,9 +1337,7 @@ const KIT_LITTLE = {
             "strong": "The postman's cart had tipped its whole load of letter-sacks across the path at {bridge}, and the sacks were far too heavy to drag and far too full to climb over. {Name} lifted them one by one with {his} super strength and stacked them neatly at the side, and not one of them was addressed to today.",
             "fly": "{Name} flew up high and looked down over {place}: the dropped letters made a dotted line across the ground, dot, dot, dot, like the start of a picture waiting to be joined up, and the dots led away from the old corner and off towards somewhere new. \"It is a map,\" {he} said, \"drawn by accident.\" And {he} floated gently back down.",
             "flyEarly": "{Name} flew up high and looked down over {place}. Far below there were pale dots scattered across the ground, too small to read and too many to be an accident, all drifting away from the old corner towards somewhere new. \"Something has been dropping things,\" {he} said, and floated gently back down.",
-            "setbackAfter": [
-                1
-            ],
+            "setbackAfter": [1, 2],
             "papa": "{papa} wrote a letter to {papa}, from {papa}, and posted it in an ordinary postbox, to see what would happen. DEAR ME, it said. DO NOT EAT THE THIRD BISCUIT. \"It will arrive tomorrow,\" said {papa} sadly, \"which is exactly one day too late to do me any good at all.\"",
             "ages": [
                 "junior",
@@ -1372,6 +1371,7 @@ const KIT_LITTLE = {
                 "Then {Name} found {step}, marching away in a great, confident line, each print as long as a boat. And a smell of warm cake drifted past, but that was probably somebody's tea. {He} followed the prints happily for ten whole steps, and then stopped, and stared. The prints were getting smaller.",
                 "So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The footprints were shrinking, steadily and seriously, like a bar of soap. And the smell of warm cake drifted past again, stronger now, but {Name} was busy measuring."
             ],
+            "helperLate": true,
             "setback": [
                 "Then the prints changed their shape as well as their size. The heels vanished. Then the middles vanished. Until all that was left was a line of round toe prints, no bigger than dinner plates, tiptoeing along as if the ground were asleep and must not be woken.",
                 "{Name} searched all the small places, in case the giant had shrunk to the size of a mouse: by {spot2} again, in every nook and cranny, and once, very politely, inside a teapot. There was no giant anywhere, of any size at all.",
