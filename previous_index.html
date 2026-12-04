@@ -1508,7 +1508,7 @@ const KIT_LITTLE = {
                 "{helper} came along and climbed ten steps, listening. \"Count with your ears,\" {hshe} said. \"Eyes can be painted for. A real step answers back when you knock. The one that says nothing is the one that is lying.\"",
                 "{helper} came by and stood at the foot, looking up. \"I have painted a step in my time,\" {hshe} said, \"to mend the look of a staircase. But I never heard of anyone painting one to hide the real one underneath the paint's own shadow. Somebody, once, was very clever, and a little bit naughty.\""
             ],
-            "helperFound": "{helper} stopped on the stairs and looked down. \"Mind this one,\" said {helper}. \"I have flown over these stairs a hundred nights, and the moths settle on every step to warm themselves. Every step but that one. Nothing with wings will land on it, and nothing ever has.\" \"The moths know!\" said {Name}. \"Nothing lands on it because it isn't flat, and its shadow is too big because it isn't paint. The real step is hiding inside that shadow. Step where the shadow lies darkest: that is the step that is truly there!\" \"A staircase that counts wrong,\" said {helper}, \"beaten by a child who thought to ask the moths. Up you go, carefully.\"",
+            "helperFound": "{helper} stopped on the stairs and looked down. \"Mind this one,\" said {helper}. \"The moths settle on every step of these stairs to warm themselves. Every step but that one. Nothing with wings will land on it, and nothing ever has.\" \"The moths know!\" said {Name}. \"Nothing lands on it because it isn't flat, and its shadow is too big because it isn't paint. The real step is hiding inside that shadow. Step where the shadow lies darkest: that is the step that is truly there!\" \"A staircase that counts wrong,\" said {helper}, \"beaten by a child who thought to ask the moths. Up you go, carefully.\"",
             "solve": [
                 "{Name} climbed to the silent step, and did not step on it. {He} stepped beside it, into its big dark shadow, and the shadow held. It was a real step all along, folded flat against the staircase and painted to look like nothing but shade. Up {he} went, one last step, to the very top, and lit the night lamp, and the light went out over {place} like a yawn of gold, and everybody below looked up and started for home. \"Every staircase has one shy step,\" said {Name}.",
                 "{Name} climbed to the silent step and pressed it, gently, the way you press a secret. The painted step folded down, click, into a real one, solid and true, because it had been a real step all along, hinged and hidden under its own painting. Up went {Name}, one last step, to the very top, and lit the night lamp, and from below came a great cheer, and the sound of a whole place setting off for home at once. \"Every staircase has one shy step,\" said {Name}."
@@ -7406,7 +7406,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.54';
+const APP_VERSION = '2.55';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8200,7 +8200,7 @@ function buildStory(o) {
     if (n === 3 || tellK === 'cosy') add(kit.sleepy, 'sleepy');   // V0.71: one sleepy paragraph, even in a long story   // cosy: a little extra sleepiness
     if (joinLine) add(JT.end, 'jend');
     if (endK === 'sleep') add(kit.endings, 'end');
-    else { if (endK === 'happily') put(kit.happilyLine, 'happily'); add(kit.goodnight, 'gnight'); }   // V1.03: the goodnight is always last
+    else { add(kit.goodnight, 'gnight'); if (endK === 'happily') { const L = parts.length - 1, m = parts[L].match(/^([\s\S]*?)\s((?:Goodnight|Good night|Night night|Sweet dreams)[^.!]*[.!]?\s*)$/); parts[L] = m ? m[1] + ' ' + kit.happilyLine + ' ' + m[2] : parts[L] + ' ' + kit.happilyLine; } }   // V2.55: happily ever after comes once they are home, just before the goodnight   // V1.03: the goodnight is always last
     if (/Keep it under your pillow/.test(parts.join(' ')) && parts.length && !/under (the|her|his|their) pillows?/.test(parts[parts.length - 1])) parts[parts.length - 1] = parts[parts.length - 1].replace(/(\s*(Goodnight|Night night|Sweet dreams)[^]*)?$/, m => ' And the little present was tucked safely under the pillow, ready for rainbow dreams.' + m);   // V1.31
     if (parts.length && !/\b([Gg]ood ?night|[Nn]ight,? night|[Ss]weet dreams),? [A-Z]/.test(parts[parts.length - 1])) glue('Goodnight, {NameAll}.', 'gnight+');   // V1.17: exactly one goodnight to the children, at the end
 
@@ -8303,7 +8303,7 @@ function buildStory(o) {
           const finds = (Q.search || []).filter(t => /\{step\}/.test(t)).map(t => { const a = t.split('{step}')[1] || ''; return (a.split('{')[0] || '').slice(0, 25); }).filter(s => s.length >= 6);
           const at = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t)));
           const trail = /footprint|prints|tracks|trail|sparks|line of/i.test(Q.step); const vv = v => ({ heard: 'found', saw: 'found', noticed: 'found', 'could see': 'found', were: 'was', 'there were': 'there was' })[v] || v;
-          const V = new RegExp('\\b(found|spotted|discovered|spied|sniffed out|could see|saw|noticed|heard|showed them|showed everyone|there was|there were|was|were|swirled all around|where to find)( just)? (' + S + ')', 'g');
+          const V = new RegExp('\\b(found|spotted|discovered|spied|sniffed out|could see|saw|noticed|heard|showed them|showed everyone|there was|there were|was|were|swirled all around|where to find|pointed straight to)( just)? (' + S + ')', 'g');
           if (at >= 0 && flyAlt && Q.fly) { const c = chunk(Q.fly), fi = parts.findIndex(t => t.includes(c)); if (fi >= 0 && fi < at) parts[fi] = fill(flyAlt); }   // V2.06: from the air, before the find, only a glimpse
           if (at >= 0 && Q.setbackAfter) Q.setbackAfter.forEach(k => { const c = chunk((Q.setback || [])[k - 1] || ''), si = c ? parts.findIndex(t => t.includes(c)) : -1, a2 = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t))); if (si >= 0 && si < a2) parts.splice(a2, 0, parts.splice(si, 1)[0]); });   // V2.06: a setback about the find waits until it has been found
           if (at >= 0) parts.forEach((t, i) => { if (i === at || own.some(c => t.includes(c)) || !V.test(t)) return; V.lastIndex = 0;
