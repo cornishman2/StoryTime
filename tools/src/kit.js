@@ -2011,14 +2011,14 @@ const KIT_LITTLE = {
             ],
             search: [
                 "When {Name} looked again a little later, something wonderful had happened. {mended} \"Who could have done this?\" wondered {Name}.",
-                "So {Name} curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. Their own tiny coats were full of holes, and one little hat had a tear right across the front. \"Stitch and sew, stitch and sew, mend it up and off we go!\" they sang, very quietly."
+                "So {Name} curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. Their own tiny coats were full of holes, and one little hat had a tear right across the front. \"Stitch and sew, stitch and sew, mend it up and off we go!\" they sang, very quietly. {Name} hardly dared to breathe. They were the tiniest, neatest people in the whole world, with boots no bigger than berries, and {he} thought {his} heart might burst, just watching them."
             ],
             helper: [
                 "{helper} came to sit beside {Name}. \"They mended my old blanket last winter,\" {hshe} whispered, \"and never told a soul. I only knew it by the stitching.\" \"They mend for everybody,\" said {Name} slowly. \"And their own coats are full of holes. Nobody mends for them. We will.\""
             ],
             solve: [
                 "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they skipped all the way home.",
-                "{Name} left out a little thank-you present: two tiny coats, sewn from a scrap of soft cloth, and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\""
+                "{Name} left out a little thank-you present: two tiny coats, sewn from a scrap of soft cloth, and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. One very small elf ate a whole crumb all by himself, and then he had to sit down and hold his tummy, beaming. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\""
             ],
             solveTags: [
                 ["gifts"],
@@ -2040,6 +2040,7 @@ const KIT_LITTLE = {
                 ]
             },
             stay: true,
+            papa: "{papa} hid behind the smallest tree {papaHe} could find, which was not small enough, and {papaHis} tummy stuck out on one side and {papaHis} feet stuck out on the other. \"Can they see me?\" {papaHe} whispered. \"Only all of you,\" whispered {Name}.",
             strong: "With {his} super strength, {Name} lifted {heavy}, as easily as a feather, and peeped underneath, in case the elves were hiding there. But there was only a very surprised beetle, who blinked, and scuttled away.",
             refrain: [
                 "\"Snip and snap and stitch and sew,\" said {Name} sleepily. \"Who could mend them? I'd love to know!\"",
@@ -2068,16 +2069,16 @@ const KIT_LITTLE = {
             ],
             search: [
                 "The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by {spot2}, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.",
-                "Step by step, clue by clue, {tThey} followed the dotted line, past {spot3}, round and round, until... there it was: a cosy, round place, just the place the clue had meant! And right beside it was a big red X."
+                "Step by step, clue by clue, {tThey} followed the dotted line, past {spot3}, round and round. \"Cosy and round,\" said {Name}. \"Not one or the other. Both at once.\" And then... there it was: a cosy, round place, just the place the clue had meant! And right beside it was a big red X."
             ],
             helper: [
                 "\"Is this where we dig?\" asked {Name}. {helper} came along with a little spade. \"Treasure is always buried just a little bit deep,\" {hshe} said with a wink. \"Let's dig together.\"",
-                "{helper} came along. \"Treasure is always tucked away somewhere cosy,\" {hshe} said with a wink. \"Let's look together, in all the hiding places.\""
+                "{helper} came along. \"What did the clue say, exactly?\" {hshe} asked. \"Cosy and round,\" said {Name}. \"Then let's look together,\" said {helper}, \"in all the hiding places.\""
             ],
             solve: [
                 "They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So {Name} shared it out, until everyone had something special.",
-                "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box that played a sleepy tune. \"The best treasure ever,\" said {Name}. And everyone had a chocolate coin, and listened to the music box, all together.",
-                "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box that played a sleepy tune. \"The best treasure ever,\" said {Name}. And everyone had a chocolate coin, and listened to the music box, all together."
+                "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin, and listened to the music box, all together.",
+                "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin, and listened to the music box, all together."
             ],
             solveTags: [
                 ["gifts"],
@@ -3314,7 +3315,7 @@ const KIT_LITTLE = {
             pron: "she",
             place: "witchland",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} waved {nhis} hand, and a shower of golden sparkles swirled all around {step}, so that nobody could miss it."
+                "And now {naughty} turned out to be a big help. {NHe} waved {nhis} hand, and a shower of golden sparkles swirled all around one special spot, so that nobody could miss it. {Name} looked, and there, shining in the sparkles, was {step}."
             ]
         }
     },
