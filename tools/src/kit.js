@@ -1825,7 +1825,7 @@ const KIT_LITTLE = {
                 "Just then, {helper} appeared, with a big, kind smile. \"I know somewhere warm and snug,\" {hshe} said, \"and there is room for every single one of you. Follow me, quickly now.\""
             ],
             solve: [
-                "So everyone squeezed in together by {snug}. It was snug and warm. {helper} told funny stories, {Name} hummed a little song, and nobody minded the storm at all. Bit by bit the noise grew quieter, until at last the storm had gone, and the sky was clear and full of twinkling stars.",
+                "So everyone squeezed in together by {snug}. It was snug and warm. {helper} told a funny story. \"The thunder,\" {hshe} said, \"is only the clouds' tummies rumbling, because they missed their tea. And the rain is the clouds clapping, because they can hear us singing.\" Everyone laughed, and after that, the thunder did sound rather hungry. Then {Name} hummed a little song, and nobody minded the storm at all. Bit by bit the noise grew quieter, until at last the storm had gone, and the sky was clear and full of twinkling stars.",
                 "They all sat together, cosy and close, and listened to the storm. Whoosh... pitter-patter... whoosh. It sounded almost like a lullaby. \"Storms aren't so bad when you have friends,\" said {Name}. Soon the clouds drifted away, and the stars came out to say goodnight."
             ],
             at: {
@@ -1842,7 +1842,7 @@ const KIT_LITTLE = {
                         "Then a friendly voice called out. \"Over here!\" It was {helper}. \"Come and shelter in {snug},\" {hshe} said. \"It's quiet and calm, and there's room for everyone.\""
                     ],
                     solve: [
-                        "So everyone squeezed in together, in {snug}. It was snug and safe. {helper} told funny stories, {Name} hummed a little song, and nobody minded the storm at all. Bit by bit the swirling grew gentler, until at last the storm had gone, and moonlight came shimmering down through the still, calm water.",
+                        "So everyone squeezed in together, in {snug}. It was snug and safe. {helper} told a funny story. \"The thunder,\" {hshe} said, \"is only the clouds' tummies rumbling, because they missed their tea. And the rain is the clouds clapping, because they can hear us singing.\" Everyone laughed, and after that, the thunder did sound rather hungry. Then {Name} hummed a little song, and nobody minded the storm at all. Bit by bit the swirling grew gentler, until at last the storm had gone, and moonlight came shimmering down through the still, calm water.",
                         "They all sat together, cosy and close, and listened to the storm far above. Whoosh... swish... whoosh. It sounded almost like a lullaby. \"Storms aren't so bad when you have friends,\" said {Name}. Soon the water was calm again, and the moonlight came shimmering down to say goodnight."
                     ]
                 },
