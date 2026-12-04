@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '2.65';
+const APP_VERSION = '2.66';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -918,6 +918,8 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/"I've found the way to go( next)?!"/g, '"This way, quick! Follow me!"'); });   // V2.57: a pointer points, it doesn't claim a find
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(he|she|they|it) had found the way to go( next)?([.!])/gi, (m, w, n, e) => w + ' ' + (/they/i.test(w) ? 'were' : 'was') + ' pointing the way to go' + (n || '') + e); });   // V2.59: a redeemed naughty one, or a pet, points too
       parts.forEach((t, i) => { if (/turned out to be a big help/.test(t)) parts[i] = t.replace(/\b(?<!had )found the way to go( next)?\b/g, (m, n) => 'pointed the way to go' + (n || '')); });   // V2.61: every turned helper points (Muse, TEST 80)
+      { const tI = parts.findIndex(t => /^Then the light began to thin\b/.test(t)), big = z => String(z).split(/\{[^}]+\}/).map(y => y.trim()).sort((p1, p2) => p2.length - p1.length)[0].slice(0, 40), solC = [].concat(Q.solve || []).filter(z => typeof z === 'string').map(big).filter(x => x.length > 12), sI = tI < 0 ? -1 : parts.findIndex((t, j) => j > tI && solC.some(c => t.includes(c)));   // V2.66: the timer is drawn last: it fires just before the helper's confirmation, or else just before the solve (Muse: a timed state keeps its budget by position)
+        if (sI > tI + 1) { const hC = typeof Q.helperFound === 'string' ? big(Q.helperFound) : '', hI = hC.length > 12 ? parts.findIndex((t, j) => j > tI && j < sI && t.includes(hC)) : -1, to = hI >= 0 ? hI : sI, x = parts.splice(tI, 1)[0]; parts.splice(to - 1, 0, x); } }
       if (probK === 'shrinkgiant') parts.forEach((t, i) => { parts[i] = t.replace(/(Toes down, heels up," said [^.]+\. ")That's [a-z ]+!/, "$1That's tiptoeing!"); });   // V2.52: the child's deduction keeps its own word, even under the sea
       if (probK === 'lullaby') { const s0 = parts.findIndex(t => /went looking for the lost notes/.test(t)), c = parts.findIndex(t => /But a lullaby needs four/.test(t)); if (s0 >= 0 && c > s0 + 1) parts.splice(s0 + 1, 0, parts.splice(c, 1)[0]); }   // V2.47 (state audit): the count comes first, so every later piece knows there is a fourth note
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
