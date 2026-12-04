@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.06';
+const APP_VERSION = '3.07';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -981,6 +981,7 @@ function render() {
     const f = { who: whoHtml, home: savedHtml, build: buildHtml, story: storyHtml, classics: classicsHtml, saved: savedHtml, grown: grownHtml, limit: limitHtml, record: recordHtml, edit: editHtml, welcome: welcomeHtml, allset: allsetHtml, improve: improveHtml, people: peopleHtml, world: worldHtml }[screen] || homeHtml;
     const tabs = TAB_SCREENS.includes(screen) && !(screen === 'grown' && pinThen) && !(screen === 'story' && cur && cur.reviewing);
     document.getElementById('app').innerHTML = f() + (tabs ? tabsHtml() : ''); document.body.classList.toggle('withtabs', tabs); document.body.classList.toggle('onstory', screen === 'story'); document.body.classList.toggle('onbuild', screen === 'build'); document.body.classList.toggle('playing', screen === 'story' && playing());   /* V3.01: room to scroll the last lines clear of the player (Muse: option a) */
+    if (screen === 'build') applyParts();
     if (screen === 'story') applyFont();
     if (screen === 'edit') document.querySelectorAll('textarea.edit').forEach(autoH);
     fillPics();
@@ -1165,7 +1166,7 @@ function homeHtml() {
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>
       `;
 }
-function openBuild() { if (limitReached()) return go('limit'); if (screen !== 'build') makeStep = 0; go('build'); }
+function openBuild() { if (limitReached()) return go('limit'); if (screen !== 'build') makeStep = makePart = 0; go('build'); }
 // ---------------------------------------------------------------------
 // The Make a story screen
 // ---------------------------------------------------------------------
@@ -1202,7 +1203,7 @@ function whoRowHtml() {
     const names = andList(uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean));
     const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
         : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Select up to four to share a story: children, friends or characters.` : 'Select up to four to share a story.')
-        : 'Add your children (and their friends) in ⚙️ More, and they can be the heroes.';
+        : 'Add your children (and their friends) in 🌍 World, under People, and they can be the heroes.';
     // V0.66: everyone who comes along is chosen here, at the top. Nobody else joins in, apart from the people who live in the place.
     const fl = friendList(), one = (k, label, inner) => `<button class="tile ${choice.friend === k ? 'on' : ''}" onclick="choose('friend','${k}')">${choice.friend === k ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
     const petsT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => castTile(k, fl[k].label, fl[k].emoji)).join('');
@@ -1213,7 +1214,7 @@ function whoRowHtml() {
     const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
     const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
     const who = whoNames() || '';
-    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, and they can come too.')}
+    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, under The children and the stories, and they can come too.')}
       ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Select as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
       ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.')}
       <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
@@ -1311,11 +1312,37 @@ function worryRowHtml() {
     return `<h2 class="lab">Something to grow through</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.worry === k || (!choice.worry && hp.length && k === (set.length ? 'own' : 'none')) ? 'on' : ''} ${mine.has(k) ? 'mine' : ''}" onclick="choose('worry','${k}')">${mine.has(k) ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}${Object.keys(list).some(k => mine.has(k)) ? `${rowNote('★ = set for them in their own profile (🌍 World, People).')}` : ''}`;
 }
 /** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
-let makeStep = 0;
+let makeStep = 0, makePart = 0, makeParts = 1;   // V3.07: a long step is shown in parts, packed by how tall its sections really are
 const MAKE_STEPS = [
     { t: "Who's in it", s: 'Who', e: '👥' }, { t: 'Where', s: 'Where', e: '🗺️' }, { t: 'Adventure', s: 'Adventure', e: '🧭' }, { t: 'How it is told', s: 'Telling', e: '🗣️' },
     { t: 'Journey and magic', s: 'Journey', e: '🪄' }, { t: 'Feelings', s: 'Feelings', e: '💛' }, { t: 'The ending', s: 'Ending', e: '🌙' }];
-function makeGo(n) { makeStep = Math.max(0, Math.min(MAKE_STEPS.length - 1, n)); render(); window.scrollTo(0, 0); }
+function makeGo(n, part) { makeStep = Math.max(0, Math.min(MAKE_STEPS.length - 1, n)); makePart = part || 0; render(); window.scrollTo(0, 0); }
+function makeNext() { if (makePart < makeParts - 1) { makePart++; applyParts(); window.scrollTo(0, 0); } else makeGo(makeStep + 1); }
+function makePrev() { if (makePart > 0) { makePart--; applyParts(); window.scrollTo(0, 0); } else if (makeStep > 0) makeGo(makeStep - 1, 99); }
+/** V3.07: split the step's page into parts. Sections start at each heading; they are packed into parts of about the same height, and a step that fits on about two and a half screens is not split at all, so no part is ever nearly empty. */
+function applyParts() {
+    const pg = document.getElementById('mkpage'); if (!pg) return;
+    const kids = [...pg.children]; kids.forEach(e => { e.style.display = ''; delete e.dataset.part; });
+    const secs = []; kids.forEach((e, i) => { const head = e.matches('h2.lab, p.subhead'), prevHead = i > 0 && kids[i - 1].matches('h2.lab'); if (!secs.length || (head && !prevHead)) secs.push([]); secs[secs.length - 1].push(e); });
+    const hOf = sec => sec.reduce((a, e) => a + e.getBoundingClientRect().height + 12, 0), hs = secs.map(hOf), total = hs.reduce((a, b) => a + b, 0), screenH = Math.max(320, innerHeight - 260);
+    let parts = [secs.map((x, i) => i)];
+    const budget = screenH * 2.7, glue = i => /^Theme/.test((secs[i][0].textContent || '').trim());   // strength and theme point at each other, so they stay together
+    if (total > budget && secs.length > 1) {
+        parts = [[]]; let acc = 0;
+        hs.forEach((h, i) => { if (acc > 0 && acc + h > budget && !glue(i)) { parts.push([]); acc = 0; } parts[parts.length - 1].push(i); acc += h; });
+        const sz = p => p.reduce((a, i) => a + hs[i], 0);
+        for (let k = parts.length - 1; k > 0; k--) if (sz(parts[k]) < screenH * 0.9 || sz(parts[k - 1]) < screenH * 0.9) { if (sz(parts[k]) + sz(parts[k - 1]) <= budget * 1.25) { parts[k - 1].push(...parts[k]); parts.splice(k, 1); } }   // never a nearly empty part
+    }
+    makeParts = parts.length; makePart = Math.max(0, Math.min(makePart, makeParts - 1));
+    parts.forEach((p, k) => p.forEach(i => secs[i].forEach(e => { e.dataset.part = k; if (k !== makePart) e.style.display = 'none'; })));
+    const lab = document.getElementById('mkpart'); if (lab) lab.textContent = makeParts > 1 ? ` · part ${makePart + 1} of ${makeParts}` : '';
+    const rem = document.getElementById('mkrem'); if (rem) { const sum = document.querySelector('#mkpage .whosum'); const show = makeStep === 0 && sum && sum.style.display === 'none' && makePart > 0; rem.style.display = show ? '' : 'none'; if (show) rem.innerHTML = (sum.innerHTML.match(/In this story:[\s\S]*?<\/b>/) || [''])[0]; }
+    const last = MAKE_STEPS.length - 1, pv = document.getElementById('mkprev'), nx = document.getElementById('mknext');
+    if (pv) pv.disabled = makeStep === 0 && makePart === 0;
+    if (nx) nx.style.display = makeStep === last && makePart === makeParts - 1 ? 'none' : '';
+}
+/** V3.07: a tour light on a choice in a hidden part shows that part first. */
+function partFor(el) { const sec = el && el.closest && el.closest('#mkpage > [data-part]'); if (sec && sec.style.display === 'none') { makePart = +sec.dataset.part; applyParts(); } }
 function buildHtml() {
     const kit = MODES[S.mode].kit;
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
@@ -1336,22 +1363,23 @@ function buildHtml() {
       ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
       ${powerRowHtml()}`,
-        () => `<h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
-      ${worryRowHtml()}
+        () => `${worryRowHtml()}
       ${quirkRowHtml()}
+      <h2 class="lab">Conflict</h2>${tiles('conflict', conf, 'g4')}${choice.conflict && choice.conflict !== 'none' ? rowNote(uiHeroIds().length < 2 && !choice.friend && !choice.papa ? 'A disagreement needs two people: choose another child, a friend or a grown-up too.' : 'Always gentle, and always made up properly before the end.') : ''}
       ${strengthRowHtml()}
       <h2 class="lab">Theme</h2><div class="grid g3"><button class="tile ${(choice.themes || []).length ? '' : 'on'}" onclick="choice.themes=[];render()"><span class="e">🚫</span><span>None</span></button>${Object.keys(kit.themes).map(k => `<button class="tile ${(choice.themes || []).includes(k) ? 'on' : ''}" onclick="choose('themes','${k}')"><span class="e">${kit.themes[k].emoji}</span><span>${esc(kit.themes[k].label)}</span></button>`).join('')}</div>${rowNote((choice.themes || []).length ? 'What the whole story is about, shown by what happens, never as a lecture. (A strength, above, is the hero\'s own.)' : 'What the whole story is about. Choose up to two, or leave it for no particular theme. (A strength, above, is the hero\'s own.)')}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1>${rs ? '' : `<div style="display:flex;gap:6px;flex-shrink:0"><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="startFresh()">🧹 Start fresh</button><button class="small" style="margin:0;padding:8px 10px;font-size:13px" onclick="surprise()">🎲 Surprise</button></div>`}</div>
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
-      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
-      ${page()}
+      <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}: <b>${MAKE_STEPS[st].t}</b><span id="mkpart" style="color:var(--soft)"></span>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
+      <p id="mkrem" class="whosum" style="display:none;margin:0 0 10px"></p>
+      <div id="mkpage">${page()}</div>
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
       <div class="mknav"><div style="text-align:center;margin:0 0 6px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div><div class="in">
-        <button class="mb" ${st ? '' : 'disabled'} onclick="makeGo(${st - 1})">◀ Previous</button>
-        ${st < last ? `<button class="mb" onclick="makeGo(${st + 1})">Next ▶</button>` : ''}
+        <button class="mb" id="mkprev" onclick="makePrev()">◀ Previous</button>
+        <button class="mb" id="mknext" onclick="makeNext()">Next ▶</button>
         <button class="mb mk" onclick="${rs ? 'remakeAsk()' : 'tellStory()'}">✨ Make it</button>
       </div></div>`;
 }
@@ -1406,7 +1434,7 @@ function tellStory() {
 /** V0.85: the choices are kept, even after the app is closed, until you start fresh. */
 const CHOICE0 = () => ({ heroes: [], themes: [], strength: null, strengthWho: null, friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' });
 function saveChoice() { try { LS.set('choice', choice); } catch (e) { } }
-function startFresh() { choice = CHOICE0(); makeStep = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('Starting fresh'); }
+function startFresh() { choice = CHOICE0(); makeStep = makePart = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('Starting fresh'); }
 let recentFull = LS.get('recentFull', []);
 function remember(st) {
     const copy = { id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child, forKids: st.forKids, plan: st.plan, segs: st.segs, choice: st.choice, time: Date.now() };
@@ -2463,7 +2491,7 @@ function choiceFromStory(s) {
 function startRemake(id) {
     const s = saved.find(x => x.id === id); if (!s || !s.plan) return;
     choiceFromStory(s);
-    remakeFrom = id; makeStep = 0; go('build');
+    remakeFrom = id; makeStep = makePart = 0; go('build');
 }
 function remakeCancel() { const id = remakeFrom; remakeFrom = null; libFolder = (saved.find(s => s.id === id) || {}).folder || null; libOpen = id; go('saved'); }
 function remakeAsk() {   // always ask: keep the old one, or replace it
@@ -2684,13 +2712,13 @@ async function importFile(f) {
         for (const x of pack.files || []) { if (x && typeof x.k === 'string' && typeof x.d === 'string' && fresh.some(s => x.k.startsWith(s.id + '|')) && /^(audio|image)\//.test(x.t || 'audio/'))
             try { await audioPut(x.k, b64ToBlob(x.d, x.t || '')); } catch (e) {} }
         LS.set('saved', saved); render();
-        toast(own ? `Added ${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'}${dup ? ` (${dup} already here)` : ''}` : `${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'} waiting: listen to each in More, then approve`);
+        toast(own ? `Added ${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'}${dup ? ` (${dup} already here)` : ''}` : `${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'} waiting: listen to each in More, under Moving stories, then approve`);
     };
     window.__imp = go2;
     document.getElementById('sheet-in').innerHTML = `<h3>📥 Import ${fresh.length} stor${fresh.length === 1 ? 'y' : 'ies'}?</h3>
       <p>${dup ? `${dup} ${dup === 1 ? 'is' : 'are'} already on this phone and will be skipped. ` : ''}Nothing here will be replaced.</p><p><b>Are these your own stories?</b></p>
       <button class="row" style="margin:6px 0" onclick="__imp(true)"><span class="e">✅</span><span><b>Yes, they're mine</b><span>They go straight into their folders</span></span></button>
-      <button class="row" style="margin:6px 0" onclick="__imp(false)"><span class="e">🎧</span><span><b>No, someone else's</b><span>Listen to each one and approve it first, in More</span></span></button>
+      <button class="row" style="margin:6px 0" onclick="__imp(false)"><span class="e">🎧</span><span><b>No, someone else's</b><span>Listen to each one and approve it first, in More, under Moving stories</span></span></button>
       <div class="acts"><button onclick="sheetClose()">Cancel</button></div>`;
     document.getElementById('sheet').classList.add('show');
 }
@@ -3150,7 +3178,7 @@ function pinPassed() {
     return false;
 }
 const hashPin = p => { let h = 5381; for (const c of 'st-' + p) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return String(h); };
-function openGrown() { pinEntry = ''; pinMsg = ''; pinThen = null; pinWhy = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = true; editKid = null; go('grown'); }
+function openGrown() { moreSec = ''; pinEntry = ''; pinMsg = ''; pinThen = null; pinWhy = ''; pinStage = LS.get('pin', null) ? 'enter' : 'new'; pinOk = true; editKid = null; go('grown'); }
 function pinCancel() { const back = pinThen ? pinBack : 'saved'; pinThen = null; pinWhy = ''; go(back); }
 function grownHtml() { return pinThen || !pinOk ? pinHtml() : settingsHtml(); }
 function pinHtml() {
@@ -3484,7 +3512,7 @@ function toggleListener(id) {
 // =====================================================================
 const $q = sel => [...document.querySelectorAll(sel)].find(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }) || null;
 const tabBtn = n => [...document.querySelectorAll('.tabs button')][n] || null;
-const goTab = (scr, then) => () => { sheetClose(); if (scr === 'grown') { pinOk = true; pinThen = null; } if (scr === 'saved') libFolder = null; screen = scr; render(); if (then) then(); };
+const goTab = (scr, then, sec) => () => { sheetClose(); if (scr === 'grown') { pinOk = true; pinThen = null; moreSec = sec || ''; } if (scr === 'saved') libFolder = null; screen = scr; render(); if (then) then(); };
 let tourHadStory = null;
 function needStory() { if (!cur) { tourHadStory = false; choice.length = choice.length || 'short'; cur = buildStory(choice); remember(cur); } }
 /** The choices under a heading on Make (past any little group headings, like "Close to home"). */
@@ -3505,7 +3533,7 @@ const TOURS_LIST = [
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
     { target: () => labGrid("Who's in this story?"), say: 'The first page is who is in the story. Only the ones you select come along. The children who are listening are already chosen.' },
     { target: () => $q('.whosum'), say: 'Further down, you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. And here at the bottom, it says exactly who will be in the story.' },
-    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on to the next page, and Previous goes back a page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
+    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on, and Previous goes back. A long page comes in parts, and the line under the steps says which part you are on, so Next takes you through the parts first, then on to the next page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story. At the end, you can choose a season or a special day, like Christmas or Bonfire Night.' },
     { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, trying and learning, and special days. Older children have adventures of their own, which appear when the story is about them.' },
     { setup: () => makeGo(3), target: () => labGrid('Way of telling'), say: 'Then how the story is told: the way of telling, a line for the children to join in with, and questions for them to answer. The time at the bottom shows how long the story will take to read aloud.' },
@@ -3538,7 +3566,7 @@ const TOURS_LIST = [
     { setup: () => { libFolder = 'f_main'; libSel = null; libOpen = null; render(); }, target: () => $q('.sortbar'), say: 'Inside a folder, you can sort the stories, or tap Select, and then export, move or delete several at once.' },
     { target: () => $q('.srow .sact'), say: 'Tap the heart to make a story a favourite, and tap the stars to give it a score. The round button opens the story up, and shows how it was made, its pictures, and your notes. You can change the choices there too.' },
     { setup: goTab('grown'), target: () => $q('#backup-card'), say: 'And in More, Backup keeps everything safe, including your recordings. Make a backup now and then, and keep the file somewhere safe, like Google Drive.' },
-    { target: () => $q('#sent-card'), say: 'Further down More, Export and Import move stories onto another phone, with their recordings and pictures.' },
+    { setup: goTab('grown', null, 'moving'), target: () => $q('#sent-card'), say: 'In More, under Moving stories, Export and Import move stories onto another phone, with their recordings and pictures.' },
     { say: 'That is the end of this tour.' }] }];
 let tour = null;
 function tourStart(id) {
@@ -3558,6 +3586,7 @@ function tourShow() {
     setTimeout(() => {
         if (!tour) return;
         let el = null; try { el = st.target ? st.target() : null; } catch (e) {}
+        if (el && screen === 'build') { partFor(el); try { el = st.target ? st.target() : null; } catch (e) {} }
         if (el) el.scrollIntoView({ block: 'center' });
         setTimeout(() => {
             if (!tour) return;
@@ -3586,7 +3615,16 @@ function tourEnd() {
 }
 window.addEventListener('resize', () => { if (tour) tourShow(); });
 
+let moreSec = '';   // V3.07: More is a short menu; each section opens on its own page
+const MORE_SECS = [['kids', '👨‍👩‍👧', 'The children and the stories', 'Where People, Characters and Places went, and a grown-up in the stories'], ['book', '🐉', 'Storybook characters', 'The heroes and friends who can star in any story'], ['reading', '📖', 'Reading', 'Text size, the reading voice, age group, learning'], ['moving', '📦', 'Moving stories', 'Export and import, to another phone'], ['other', '⚙️', 'Other things', 'Help improve, PIN, privacy, start again']];
 function settingsHtml() {
+    const all = settingsAll(), bits = all.split('<h2 class="lab moresec">'), ver = '<div class="ver" onclick="devToolsTap()">Story Fairy V' + APP_VERSION + '</div>';
+    const secs = bits.slice(1).map(b => { const t = b.slice(0, b.indexOf('</h2>')); return [t, b.slice(b.indexOf('</h2>') + 5).replace(ver, '')]; });
+    const k = MORE_SECS.findIndex(m => m[0] === moreSec), sec = k >= 0 && secs.find(x => x[0] === MORE_SECS[k][2]);
+    if (sec) return `<div class="top"><button class="back" onclick="moreSec='';render();window.scrollTo(0,0)" aria-label="Back">←</button><h1>${MORE_SECS[k][1]} ${esc(sec[0])}</h1></div>${sec[1]}`;
+    return bits[0] + MORE_SECS.filter(m => secs.some(x => x[0] === m[2])).map(m => `<button class="row" id="more-${m[0]}" style="margin:6px 0" onclick="moreSec='${m[0]}';render();window.scrollTo(0,0)"><span class="e">${m[1]}</span><span><b>${esc(m[2])}</b><span>${esc(m[3])}</span></span></button>`).join('') + ver;
+}
+function settingsAll() {
     const vs = voices(), cv = pickVoice();
     S.children = S.children.filter(c => c.name.trim() || c.id === editKid);
     return `<div class="top"><h1>More</h1></div>
@@ -3601,7 +3639,6 @@ function settingsHtml() {
       <div class="card"><h3>👥 People</h3><p>The children and grown-ups the stories are about now live in their own tab.</p>
         <button class="btn" onclick="pinOk=true;openPerson=null;worldSec='people';go('world')">🌍 Open the World tab</button></div>
       <div class="card"><h3>🧚 Characters and 🗺️ Places</h3><p>These now live in the World tab too.</p><button class="btn" onclick="pinOk=true;worldSec='chars';go('world')">🧚 Characters</button><button class="btn" onclick="pinOk=true;worldSec='places';go('world')">🗺️ Places</button></div>
-${storybookCardHtml()}
       <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who can come along on the children's adventures whenever you choose.</p>
         <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
         ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
@@ -3609,6 +3646,7 @@ ${storybookCardHtml()}
         <p style="margin-top:10px">A running joke: ${esc((S.papa || {}).name || 'the grown-up')} is "a bit fat" (but always a hero)</p>
         ${seg([['on', 'Yes, keep the joke'], ['off', 'No thanks']], S.papaJoke === false ? 'off' : 'on', 'papaJokeSet')}
         <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="White beard, glasses..." oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
+      <h2 class="lab moresec">Storybook characters</h2>${storybookCardHtml()}
       <h2 class="lab moresec">Reading</h2>
       <div class="card"><h3>Text size</h3><p>How big the words are on the Story screen.</p>
         <div class="tsize"><span></span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>
