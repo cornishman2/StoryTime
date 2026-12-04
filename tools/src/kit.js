@@ -1620,6 +1620,8 @@ const KIT_LITTLE = {
                 "Then {Name} stood very still and listened with both ears. A faint ticking came from near {spot3}, then faded, then came again from somewhere completely different, as if the mouse were walking in a great big ring and passing every side of it in turn."
             ],
             "setbackAfter": [1, 3],
+            "flyEarly": "{Name} flew up high, and hung in the air, listening. From up there the ticking came and went like a thread in the wind: three ticks, clear as bells, then nothing, then three more from somewhere {he} could not place. It told {him} the mouse was still going. It told {him} nothing about where it had been, or where it was going, or what shape its road was making. {He} floated gently back down.",
+            "papaAfter": ["It's running round|Then sitting still is the way|Then it keeps coming back to the same places", "started following signs instead"],
             "setback": [
                 "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: back at {spot1}, where the search had started, with the tracks marching on past as if nothing had happened.",
                 "Then, all at once, the ticking stopped. {Name} held {his} breath and counted ten whole seconds of silence. Then, far away and very faint, it started again, slower than before. The key was running down.",
@@ -1671,6 +1673,7 @@ const KIT_LITTLE = {
             ],
             "helperLate": true,
             "setbackAfter": [1, 2],
+            "flyEarly": "{Name} flew up high, and looked down over the dark. The sparks showed from up there, but only just: a glint, and a glint, and then a long stretch of nothing, and then a glint again, too small and too far apart to join into any shape at all. If they were saying something, the sky was too high to hear it in. {He} floated gently back down.",
             "setback": [
                 "Then the moon heaved itself over {bridge}, the light grew thinner, and {step} faded until only every third spark still winked; if {Name} waited much longer, the little comet would be too sleepy to fly and would have to spend the night away from home.",
                 "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: a notice board, a locked gate, and a view of the very place {tThey} had started from.",
