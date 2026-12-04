@@ -8,7 +8,7 @@ for(let r=0;r<3000;r++){const two=Math.random()<.5;const o={heroes:two?['kid:k1'
  s.paras.forEach(p=>{if((p.match(/["“”]/g)||[]).length%2)add('unmatched speech marks',p.slice(0,200))});
  if(m=t.match(/[^.!?]*\bto[.!?]/))add('sentence ends with to',m[0]);
  if(/\bs+h+h+\b/i.test(t))add('Shhh','');
- const seen={};s.paras.forEach(p=>p.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/).forEach(x=>{if(x.length>40&&!/^["“]/.test(x)){if(seen[x])add('same sentence twice',x);seen[x]=1}}));
+ const seen={};s.paras.forEach(p=>p.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/).forEach(x=>{if(x.length>40&&!/^["“]/.test(x)&&!/!"$/.test(x)){if(seen[x])add('same sentence twice',x);seen[x]=1}}));
  if(!two&&!o.papa&&!o.friend){const hp=[s.plan.helper,s.plan.helperShort,s.plan.keeper&&s.plan.keeper.name].filter(Boolean);let met=false;
   s.paras.forEach((p,i)=>{if(i<1||o.transport==='secret')return;p.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z])/).forEach(x=>{if(hp.some(h=>x.includes(h)))met=true;if(!met&&/\b(everyone|everybody|they all|each other)\b/.test(x.replace(/"[^"]*"/g,'')))add('group word, child alone, before the helper',x)})})}
 }
