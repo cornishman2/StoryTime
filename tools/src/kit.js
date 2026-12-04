@@ -2421,7 +2421,7 @@ const KIT_LITTLE = {
                     []
                 ]
             },
-            avoid: "fork in the path|wanted to hurry",
+            avoid: "fork in the path|wanted to hurry|tCleverLook|So that's where it is|I can see the way from up here",
             hard: "Nothing they tried would get them past: not asking, not tiptoeing, nothing.",
             part: "The clever trick?",
             sbBefore: true,

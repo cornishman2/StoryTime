@@ -337,7 +337,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 160
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.71';
+const APP_VERSION = '2.72';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -857,7 +857,7 @@ function buildStory(o) {
         s = s.replace(/landed on the river/g, 'landed beside the river');
         s = s.replace(/\b([Tt]here was|[Tt]here's) (?=(some (big|more|tiny|pretty)|more of the|tiny footprints|the best sticks)\b)/g, (m, w) => /'s$/.test(w) ? w[0] + 'here are ' : w[0] + 'here were ');   // V1.78: there were some footprints
         s = s.replace(/(, as (big|tall|heavy) as an? [\w ]+?) (out of the way|to one side)/g, '$1, $3');   // V1.78: close the comma
-        return s.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().replace(/(^|(?<!\.)[.!?]\s+|\.["”]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(: [a-z]+!) It went\b/g, '$1 it went'); };   // V2.60: a sound mid-sentence ("ting! it went") keeps its sentence going
+        return s.replace(/\s{2,}/g, ' ').replace(/\s+([.,!?])/g, '$1').trim().replace(/(^|(?<!\.)[.!?]\s+|\.["”]\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/(: [a-z]+!) It went\b/g, '$1 it went').replace(/(^|[.!?]["”]?\s+)"([a-z])/g, (m, a, b) => a + '"' + b.toUpperCase()); };   // V2.72: speech opening a sentence starts with a capital, even when a role ("the wicked witch") stands where a name was   // V2.60: a sound mid-sentence ("ting! it went") keeps its sentence going
     const parts = [], segs = [];
     let nameSeen = 0, bigNamed = 0;
     const dryFill = t => { const k = [helperNamed, speaker, tok.stepNo, nameSeen, bigNamed]; const r = fill(t); [helperNamed, speaker, tok.stepNo, nameSeen, bigNamed] = k; return r; };   // what a line would say, without using it up
