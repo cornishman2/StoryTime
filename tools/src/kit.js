@@ -1668,6 +1668,8 @@ const KIT_LITTLE = {
                 "Then {Name} stopped walking and started noticing, which is often the cleverer half of searching; {step} stretched away towards {spot3}, twinkling as if it were pointing with great confidence.",
                 "{Name} tried calling in a voice suitable for comets, royalty, and cats stuck up trees: \"Little comet! {We} come in peace, and {weI} have brought a blanket!\" Only the echo answered, plus a small sneeze from nowhere in particular, which was encouraging and completely unhelpful."
             ],
+            "helperLate": true,
+            "setbackAfter": [1, 2],
             "setback": [
                 "Then the moon heaved itself over {bridge}, the light grew thinner, and {step} faded until only every third spark still winked; if {Name} waited much longer, the little comet would be too sleepy to fly and would have to spend the night away from home.",
                 "{Name} followed {step} at a brisk trot, then at a hopeful run, and finally at the exact speed of somebody arriving somewhere completely wrong: a notice board, a locked gate, and a view of the very place {tThey} had started from.",
