@@ -2308,7 +2308,7 @@ const KIT_LITTLE = {
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [
-                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles, and she has not heard one single peep. She is looking the wrong way entirely!\"",
+                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!\"",
                 "{helper} came hurrying over. \"I heard her too!\" {hshe} said. \"But she is further away than she sounds, and her calling is getting slower and wearier. If she stops calling, we shall lose her.\""
             ],
             solve: [
