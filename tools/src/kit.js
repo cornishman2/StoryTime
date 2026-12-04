@@ -665,7 +665,7 @@ const KIT_LITTLE = {
             groundIn: "into the warm red earth",
             bridge: "the great big Harbour Bridge in Sydney",
             arrive: [
-                "{Name} landed in Australia, right on the other side of the world, where the sun was shining and the sky was big and blue.",
+                "{Name} landed in Australia, right on the other side of the world, where the evening was warm and the sky was big and soft.",
                 "One evening, {Name} found {him}self in Australia, on a golden beach, with the waves going swoosh, swoosh."
             ],
             there: [
@@ -3540,7 +3540,7 @@ const KIT_LITTLE = {
             intro: "{Name} was a bit of a worrier. {He} worried about all sorts of things: what if it rains, what if we get lost, what if something goes wrong?",
             wobble: [
                 "\"What if it all goes wrong?\" worried {Name}. {friend} smiled. \"What if it all goes right?\" {fhe} said. {Name} thought about that: what if it all goes right? And the worry began to shrink, smaller and smaller.",
-                "A worry popped into {Name}'s head, like a little grey cloud. But {he} said it out loud, and somehow, once it was said, it didn't feel so big any more."
+                "A worry popped into {Name}'s head, like a little grey cloud. \"What if it all goes wrong?\" {he} said, out loud. And somehow, once it was said, it didn't feel so big any more."
             ],
             overcome: [
                 "\"I was worried,\" said {Name}, as they got ready to go home, \"but it all turned out fine.\" \"It usually does,\" said {friend}. {Name} felt light and happy, as if all {his} worries had floated away like balloons.",
@@ -5802,7 +5802,7 @@ const KIT_LITTLE = {
                 "It was the middle of summer: the time of ice creams, paddling pools, and long, golden evenings."
             ],
             touch: [
-                "Even {inPlace}, it felt like summer: the sun was warm and golden, and everything smelled of sunshine.",
+                "Even {inPlace}, it felt like summer: the evening was warm and golden, and everything still smelled of sunshine.",
                 "{helper} handed out ice lollies, strawberry and lemon, and everyone licked them quickly, before they could melt."
             ],
             touchAt: {

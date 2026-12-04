@@ -999,7 +999,7 @@ const KIT_LITTLE = {
             groundIn: "into the warm red earth",
             bridge: "the great big Harbour Bridge in Sydney",
             arrive: [
-                "{Name} landed in Australia, right on the other side of the world, where the sun was shining and the sky was big and blue.",
+                "{Name} landed in Australia, right on the other side of the world, where the evening was warm and the sky was big and soft.",
                 "One evening, {Name} found {him}self in Australia, on a golden beach, with the waves going swoosh, swoosh."
             ],
             there: [
@@ -3874,7 +3874,7 @@ const KIT_LITTLE = {
             intro: "{Name} was a bit of a worrier. {He} worried about all sorts of things: what if it rains, what if we get lost, what if something goes wrong?",
             wobble: [
                 "\"What if it all goes wrong?\" worried {Name}. {friend} smiled. \"What if it all goes right?\" {fhe} said. {Name} thought about that: what if it all goes right? And the worry began to shrink, smaller and smaller.",
-                "A worry popped into {Name}'s head, like a little grey cloud. But {he} said it out loud, and somehow, once it was said, it didn't feel so big any more."
+                "A worry popped into {Name}'s head, like a little grey cloud. \"What if it all goes wrong?\" {he} said, out loud. And somehow, once it was said, it didn't feel so big any more."
             ],
             overcome: [
                 "\"I was worried,\" said {Name}, as they got ready to go home, \"but it all turned out fine.\" \"It usually does,\" said {friend}. {Name} felt light and happy, as if all {his} worries had floated away like balloons.",
@@ -6136,7 +6136,7 @@ const KIT_LITTLE = {
                 "It was the middle of summer: the time of ice creams, paddling pools, and long, golden evenings."
             ],
             touch: [
-                "Even {inPlace}, it felt like summer: the sun was warm and golden, and everything smelled of sunshine.",
+                "Even {inPlace}, it felt like summer: the evening was warm and golden, and everything still smelled of sunshine.",
                 "{helper} handed out ice lollies, strawberry and lemon, and everyone licked them quickly, before they could melt."
             ],
             touchAt: {
@@ -7402,7 +7402,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '2.47';
+const APP_VERSION = '2.48';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8315,7 +8315,7 @@ function buildStory(o) {
       if (Q.powerStep && /^(a|an) /.test(Q.powerStep)) { const ps = String(Q.powerStep); let seen = 0; parts.forEach((t, i) => { parts[i] = t.split(ps).map((x, k, arr) => k < arr.length - 1 ? x + (seen++ ? 'the same ' + ps.replace(/^(a|an) /, '') : ps) : x).join(''); }); }   // V2.16: the way shown twice is the same way
       parts.forEach((t, i) => { parts[i] = t.replace(/We went right past (.+?), and nobody noticed!/, (m, x) => { const key = x.replace(/^(a|an|some|the) /i, '').slice(0, 18); if (!parts.slice(0, i).some(p => p.includes(key))) return m; const pl = /^(some|two|three) /i.test(x) || /s$/.test(x.split(',')[0].trim()); return 'We found ' + x + ', and now I know what ' + (pl ? 'they' : 'it') + ' meant!'; }); });   // V2.42: a daydream remembers what a found clue meant, not that it was missed
       if (probK === 'storm' || probK === 'lullaby') { const sn = String(P.snug || '').toLowerCase(), alt = ['a quiet little corner', 'the end of a winding path', 'a patch of soft moonlight'];   // V2.46: with no spare spot, the place it ends up is not one already searched
-          spots.filter(x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very', 'giant', 'tall', 'tallest', 'cosy'].includes(w) && sn.includes(w))).forEach((x, k) => { const f = String(x); parts.forEach((t, i) => { if (!t.toLowerCase().includes(sn.slice(0, 20))) parts[i] = t.split(f).join(alt[k % alt.length]); }); }); }
+          const named = parts.findIndex(t => t.toLowerCase().includes(sn.slice(0, 20))); spots.filter(x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very', 'giant', 'tall', 'tallest', 'cosy'].includes(w) && sn.includes(w))).forEach((x, k) => { const f = String(x); parts.forEach((t, i) => { if (named < 0 || i < named) parts[i] = t.split(f).join(alt[k % alt.length]); }); }); }   /* V2.48: only the searching before the place is named; the ending keeps its address */
       if (Q.step) { const sks = [Q.step, ...(Q.steps || [])].map(x => fill(x).toLowerCase().replace(/^(a|an|some|the) /, '').slice(0, 20)); parts.forEach((t, i) => { if (i && /^Then came the hardest part of all\./.test(t) && sks.some(sk => parts[i - 1].toLowerCase().includes(sk))) parts[i] = t.replace(/ [^.!?]* wanted to stop\./, ''); }); }   // V2.47: nobody wants to stop straight after a hopeful find
       if (probK === 'lullaby') { const s0 = parts.findIndex(t => /went looking for the lost notes/.test(t)), c = parts.findIndex(t => /But a lullaby needs four/.test(t)); if (s0 >= 0 && c > s0 + 1) parts.splice(s0 + 1, 0, parts.splice(c, 1)[0]); }   // V2.47 (state audit): the count comes first, so every later piece knows there is a fourth note
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
