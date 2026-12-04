@@ -66,6 +66,7 @@ def check(got):
                 if not re.fullmatch(r'[a-z]{3,16}', t): fix.append('KEY: one word, small letters only, e.g. dragon.')
                 continue
             if head in ('LABEL', 'EMOJI'): continue
+            if head.startswith('HELPER') and re.search(r"\bI (have |had |once )?(flown|flew|swam|swum|hopped|galloped|slithered|crawled)\b|\bmy (wings|tail|fins|hooves|paws|beak|whiskers)\b", t): fix.append(f'{where}: the helper talks about flying, swimming or a body part, but the helper can be anyone (a snail, a park keeper...). Please make the helper\'s words true of every helper.')
             if re.search(r"\b(sun (is|was) (shining|high|blazing)|midday|noon|this morning'?s? sun|bright morning|sunny afternoon)\b", t, re.I): fix.append(f'{where}: daytime words in a bedtime story (the stories happen in the evening). Please make it evening, dusk or night.')
             if re.search(r'\b(said|whispered|told) (it|her worry|his worry|their worry) out loud\b', t) and '"' not in t: fix.append(f'{where}: the worry is said out loud, but never actually said. Please put the words in speech marks.')
             if head == 'SETBACK AFTER FIND':
