@@ -2997,7 +2997,7 @@ const KIT_LITTLE = {
             title: "{Name} and the Golden Egg",
             start: [
                 "It was Easter morning, and the Easter Bunny had arrived {inPlace} for the Easter egg hunt. \"I have hidden seven painted eggs,\" she said, \"and one golden egg, for the littlest bunny of all. But oh dear! The golden one, I hid it somewhere special, and now I can't remember where!\"",
-                "On Easter morning, {Name} found the Easter Bunny sitting {inPlace}, looking very puzzled. \"I hid eight eggs for the Easter egg hunt,\" she said, \"seven painted ones, and one golden one, for my littlest bunny. The littlest bunny has found all seven painted ones. But nobody can find the golden egg, not even me!\""
+                "On Easter morning, {Name} found the Easter Bunny sitting {inPlace}, looking very puzzled. \"I hid eight eggs for the Easter egg hunt,\" she said, \"seven painted ones, and one golden one, for my littlest bunny. The littlest bunny has been finding painted eggs all morning. But nobody can find the golden egg, not even me!\""
             ],
             search: [
                 "{Name} looked everywhere {inPlace}: by {spot1}, behind {spot2}, and in every nook and corner. {He} found a blue painted egg that somebody had already found, but no golden egg.",
@@ -3031,7 +3031,7 @@ const KIT_LITTLE = {
                 "\"Hop, hop, hop, and now we can see,\" said {Name}, \"a golden egg, for sharing, you and me!\""
             ],
             strong: "The Easter Bunny's basket was very heavy, so {Name} carried it with {his} super strength, as easily as a feather, and held it so steadily that not a single egg rolled about.",
-            fly: "{Name} flew up high and looked down over {place}, and counted the painted eggs that had been found so far, all bright and shiny in the basket below: one, two, three, four, five, six, seven. \"Seven painted eggs!\" {he} called. \"So only the golden one is left.\" And {he} floated gently back down.",
+            fly: "{Name} flew up high and looked down over {place} for a glint of gold. But from up there, every bush and corner looked the same, and nothing shone. \"It must be tucked away somewhere,\" {he} said, and floated gently back down.",
             hard: "The golden egg was hidden so well, and the littlest bunny was getting sad.",
             part: "Finding the golden egg?",
             waitFor: "the golden egg to be found",

@@ -16,6 +16,7 @@ P.forEach((t,j)=>{if(DAY.test(t))add('4 daytime in an evening story',at(j));if(/
 const w=sg.findIndex(x=>/^nwon/.test(x)),h=sg.findIndex(x=>/^nhelp/.test(x)),m=sg.findIndex(x=>/^nmeet/.test(x));if(h>=0&&w>=0&&h<w)add('6 naughty helps before being won over',at(h));if(m>=0&&w>=0&&m>w)add('6 naughty met after being won over',at(m));
 const ci=sg.findIndex(x=>/^cstart/.test(x)&&!/struggle/.test(x)),mi=sg.findIndex(x=>/^cmend/.test(x));if(ci>=0&&mi>ci+1&&!/birthday/.test(k))add('6 something happens while fallen out',at(ci+1));
 if(k==='tries'){const a=f(/That was two tries/),b=f(/third try|Third time lucky/);for(let j=a+1;a>=0&&j<b;j++)if(/\b(tried|reach(ed)? (up|for)|jump(ed)? up|climb(ed)? up)\b/i.test(P[j])&&!/one more try|next try|give up|Two tries already|try, try, try/i.test(P[j]))add('1 an extra try spoils the count',at(j))}
+if(k==='easter'){const sv=P.filter(t=>/only the golden one is (still hiding|left)/.test(t)).length;if(sv>1)add('1 the count made twice (hero moment spent)',k);if(P.some(t=>/has found all seven painted ones/.test(t))&&sv)add('1 the count given away by the start',k)}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
