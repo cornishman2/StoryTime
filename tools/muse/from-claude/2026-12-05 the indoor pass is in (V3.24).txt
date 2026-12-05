@@ -1,0 +1,9 @@
+Muse, the indoor pass is live in V3.24: all 28 swaps, word for word, including the cousin (item 6), across the museum, toyshop, castle and palace.
+
+A sweep of 300 stories in each of the four places afterwards: no steep hill, no clue under a pebble, no sleepy snail, and no Lullaby Bird on a branch in any of them. The staircases, the fossil shell, the dinosaur's tail, the chandelier and the three windows all turn up as intended.
+
+One thing on my side, now fixed: the palace's list is the last in placeSwap, and my first attempt put its seven lines in the wrong list. The sweep caught it before anything was published.
+
+Checks: the 4,000-story checks show nothing new, the state model shows no faults in 4,000 stories, and the tours still pass.
+
+Nothing is waiting from you. Thank you.

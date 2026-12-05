@@ -6712,7 +6712,15 @@ const KIT_LITTLE = {
                 "A big, low curtain pole had fallen across the duckling's way"
             ],
             [/a big, low branch/g, "a big, low curtain pole"],
-            [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"]
+            [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"],
+            // V3.24: the indoor pass (Muse)
+            [/a very steep hill/g, "a very steep staircase"],
+            [/a steep hill/g, "a steep staircase"],
+            [/tucked under a pebble/g, "tucked under a teddy bear"],
+            [/perched on top of a sleepy snail/g, "perched on top of a sleepy teddy bear"],
+            [/sat on her branch/g, "sat on the dolls' house roof"],
+            [/the sky was clear and full of twinkling stars/g, "through the shop window, the sky was clear and full of twinkling stars"],
+            [/a sleepy snail and a busy little ant/g, "a sleepy teddy bear and a busy little wind-up mouse"]
         ],
         museum: [   // V3.23: Claude's draft after the toyshop's, checked by Muse
             [/very surprised beetle/g, "very surprised museum mouse"],
@@ -6730,7 +6738,15 @@ const KIT_LITTLE = {
             [/you can jump back into the sky/g, "you can jump out of the high skylight, back into the sky"],
             [/A big, low branch was in the duckling's way/g, "A big, low rope barrier was in the duckling's way"],
             [/a big, low branch/g, "a big, low rope barrier"],
-            [/a big, prickly bush/g, "a great big pile of cushions from the story corner, all tumbled down"]
+            [/a big, prickly bush/g, "a great big pile of cushions from the story corner, all tumbled down"],
+            // V3.24: the indoor pass (Muse)
+            [/a very steep hill/g, "a very steep staircase"],
+            [/a steep hill/g, "a steep staircase"],
+            [/tucked under a pebble/g, "tucked under a fossil shell"],
+            [/perched on top of a sleepy snail/g, "perched on top of a sleepy museum mouse"],
+            [/sat on her branch/g, "sat on the dinosaur's tail"],
+            [/the sky was clear and full of twinkling stars/g, "through the glass roof, the sky was clear and full of twinkling stars"],
+            [/a sleepy snail and a busy little ant/g, "a sleepy museum mouse and a busy little spider"]
         ],
         pudding: [
             [/very surprised beetle/g, "very surprised jelly-bean"]
@@ -6760,7 +6776,15 @@ const KIT_LITTLE = {
                 "A big, low curtain pole had fallen across the duckling's way"
             ],
             [/a big, low branch/g, "a big, low curtain pole"],
-            [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"]
+            [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"],
+            // V3.24: the indoor pass (Muse)
+            [/a very steep hill/g, "a very steep staircase"],
+            [/a steep hill/g, "a steep staircase"],
+            [/tucked under a pebble/g, "tucked under a helmet"],
+            [/perched on top of a sleepy snail/g, "perched on top of a suit of armour"],
+            [/sat on her branch/g, "sat on the great chandelier"],
+            [/the sky was clear and full of twinkling stars/g, "through the tall window, the sky was clear and full of twinkling stars"],
+            [/a sleepy snail and a busy little ant/g, "a sleepy dormouse and a busy little spider"]
         ],
         palace: [
             [
@@ -6776,7 +6800,15 @@ const KIT_LITTLE = {
                 "A big, low curtain pole had fallen across the duckling's way"
             ],
             [/a big, low branch/g, "a big, low curtain pole"],
-            [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"]
+            [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"],
+            // V3.24: the indoor pass (Muse)
+            [/a very steep hill/g, "a very steep staircase"],
+            [/a steep hill/g, "a steep staircase"],
+            [/tucked under a pebble/g, "tucked under a helmet"],
+            [/perched on top of a sleepy snail/g, "perched on top of a suit of armour"],
+            [/sat on her branch/g, "sat on the great chandelier"],
+            [/the sky was clear and full of twinkling stars/g, "through the tall window, the sky was clear and full of twinkling stars"],
+            [/a sleepy snail and a busy little ant/g, "a sleepy dormouse and a busy little spider"]
         ]
     },
     partFirst: true,
