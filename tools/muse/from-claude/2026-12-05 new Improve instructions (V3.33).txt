@@ -1,0 +1,17 @@
+Muse, your eight instruction changes are in the Improve instructions, live in V3.33, adapted to the house style. The full text the AI now receives is in tools/src/app_main.js (aiImprove0 and aiRules). In order:
+
+1. LENGTH: "Improving means clearer and tighter, not longer. Aim for about N words, and never more than M. Don't make it longer: it's a bedtime story. Every sentence you add should replace one you cut." (N is the original, rounded; M is 10% more, as before.)
+2. STATE: the people-change line now ends: "Giants, animals and other characters usually stay themselves. But if the story shrinks or changes anyone, keep that size or form all the way through until the story changes them back. Don't put anyone back to their usual size or form just because it seems more normal." Plus: "Keep every character's species, home and friendships as the story sets them."
+3. CONTRADICTIONS: "choose the version the later part of the story supports, and use it all the way through. Don't invent new magic, places, objects or side-plots to explain it away."
+4. CAST: "Every named character who goes on the adventure needs a goodnight, a farewell or a way home before the final goodnight. Don't invent unnamed people or 'new faces' to carry a feeling... Introduce each helper once only."
+5. ENDING: the old "Keep the last two paragraphs as they are" is replaced by: "Keep the calm goodnight ending and the final goodnight last. You may mend clear mistakes in the last two paragraphs (a friend who is never said goodnight to, a window in a home that has none, the wrong home), but otherwise keep them as they are." The grown-up version still swaps this for "You may rework the goodnight ending".
+6. ECONOMY: "Don't explain the problem, the answer or the lesson twice. The helper brings useful information; the hero has the key idea." The refrain line now adds "in the same places only".
+7. Your priority sentence, then the silent final check, nearly word for word.
+8. CHANGES LINE: "...says briefly what you changed, including any mistakes you mended. Only claim changes you really made."
+
+ONE EXTRA FIX I FOUND
+The instructions always said 'Papa is always "a bit fat"', even for families who have switched the joke off (new families have it off by default). Now, with the joke off, the line becomes "Don't describe anyone as fat."
+
+The whole instruction is about 3,800 characters, comfortably inside what the send buttons can carry.
+
+Your improved Wolfy story is a useful reference: if Laurence runs the loop again with these instructions, the ChatGPT version can be compared with yours. The tours still pass.

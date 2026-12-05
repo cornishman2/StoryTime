@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.32';
+const APP_VERSION = '3.33';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1841,9 +1841,9 @@ async function copyText(t, done) {
 const wordCount = s => (s.title + ' ' + s.paras.join(' ')).split(/\s+/).filter(Boolean).length;
 function aiRules(s) {
     const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
-    return `- Keep it about the same length: about ${w} words, and no more than ${Math.round(w * 1.1 / 50) * 50}. Don't make it longer: it's a bedtime story.
+    return `- Improving means clearer and tighter, not longer. Aim for about ${w} words, and never more than ${Math.round(w * 1.1 / 50) * 50}. Don't make it longer: it's a bedtime story. Every sentence you add should replace one you cut.
 - Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
-- Keep the last two paragraphs (the goodnight ending) as they are, in the same order.
+- Keep the calm goodnight ending and the final goodnight last. You may mend clear mistakes in the last two paragraphs (a friend who is never said goodnight to, a window in a home that has none, the wrong home), but otherwise keep them as they are.
 - If two characters disagree or fall out, the same two must make up again. Keep the time of day consistent (it's evening).
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
 - Keep the gentle tone and use British spelling.`;
@@ -1879,7 +1879,7 @@ const feelText = (s, i) => {
 const ADULT_INTRO = 'Please improve this story for grown-ups to enjoy. It is a light-hearted, affectionate story about a real adult friend, made with a children\'s story app, so rewrite it for an adult reader: witty and warm, gently teasing their real traits, and good to read aloud.';
 const forAdult = (s, t) => !storyIsAdult(s) ? t : t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', ADULT_INTRO)
     .replace('a calm, sleepy ending', 'a happy, cosy ending').replace(" Don't make it longer: it's a bedtime story.", " Don't make it longer.")
-    .replace('- Keep the last two paragraphs (the goodnight ending) as they are, in the same order.\n', '- You may rework the goodnight ending to suit a grown-up.\n').replace('Keep the time of day consistent (it\'s evening).', 'Keep the time of day consistent.').replace('Keep the gentle tone and use British spelling.', 'Keep it warm and affectionate, and use British spelling.');
+    .replace(/- Keep the calm goodnight ending and the final goodnight last\.[^\n]*\n/, '- You may rework the goodnight ending to suit a grown-up.\n').replace('Keep the time of day consistent (it\'s evening).', 'Keep the time of day consistent.').replace('Keep the gentle tone and use British spelling.', 'Keep it warm and affectionate, and use British spelling.');
 const storyAge = s => { const hs = (s && s.plan && s.plan.heroes) || []; const ks = hs.map(n => (S.children || []).find(c => c.name.trim().toLowerCase() === String(n).trim().toLowerCase())).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
 const forAge = (s, t) => { const a = storyAge(s); if (a !== 'junior' && a !== 'older') return t; return t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', a === 'junior' ? 'Please improve this story for children aged 7 to 10, so that it is a better story and reads well aloud: livelier words, a little gentle peril, humour, and a clever twist, with a kind ending.' : 'Please improve this story for children aged 11 and over, so that it is a better story and reads well aloud: a proper plot, real suspense, wit, and a satisfying ending.').replace(" Don't make it longer: it's a bedtime story.", " Don't make it much longer."); };
 const aiImprove = s => forAdult(s, forAge(s, aiImprove0(s)));
@@ -1887,12 +1887,17 @@ const aiImprove0 = s => `Please improve this bedtime story for young children, s
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
 - Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
 - If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
-- Papa is always "a bit fat": use those exact words, not softer ones.
-- Only the people (the children, their friends and Papa) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters stay as they are.
+${S.papaJoke === false ? '- Don\'t describe anyone as fat.\n' : '- Papa is always "a bit fat": use those exact words, not softer ones.\n'}- Only the people (the children, their friends and the grown-up) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters usually stay themselves. But if the story shrinks or changes anyone, keep that size or form all the way through until the story changes them back. Don't put anyone back to their usual size or form just because it seems more normal.
+- Keep every character's species, home and friendships as the story sets them.
+- If the story contradicts itself, choose the version the later part of the story supports, and use it all the way through. Don't invent new magic, places, objects or side-plots to explain it away.
+- Every named character who goes on the adventure needs a goodnight, a farewell or a way home before the final goodnight. Don't invent unnamed people or "new faces" to carry a feeling: give it to someone already in the story, or cut it. Introduce each helper once only.
+- Don't explain the problem, the answer or the lesson twice. The helper brings useful information; the hero has the key idea.
 ${aiRules(s)}
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
-- If the story has a short rhyming refrain, keep it, and keep it rhyming.
-- Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed.
+- If the story has a short rhyming refrain, keep it, and keep it rhyming, in the same places only.
+- Mending mistakes, saying goodnight to everyone, and the length limit matter more than keeping any particular original wording.
+- Before you reply, check silently: the length; who is there; each character's size and form; where everyone is; who has each important object; who knows what; whether anyone is introduced twice or disappears; and whether the final goodnight comes last. Fix anything wrong first.
+- Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed, including any mistakes you mended. Only claim changes you really made.
 - Write nothing before the title and nothing after the "Changes:" line: your whole reply is pasted straight back into the app, so any other words would end up in the story.
 
 `;
