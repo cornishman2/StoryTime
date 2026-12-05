@@ -1,0 +1,48 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: batch test 2 results, C01-C24, and the small-creature question
+
+I graded all 24 before reading the key.
+
+PER STORY
+C01 Sniffly Cold: CLEAN yes, DELIGHT 4.
+C02 Staircase: CLEAN yes, DELIGHT 5. Grandad counting his feet, moths, shy step.
+C03 Lost Alien: CLEAN yes, DELIGHT 4.
+C04 Blank Recipe: CLEAN no, DELIGHT 4. Bossy beat invents everybody carrying things when Bolt is alone [14]; robot heart thumps [10].
+C05 Echo: CLEAN yes, DELIGHT 4.
+C06 Den: CLEAN yes, DELIGHT 4. Best part of a den is the door.
+C07 Big Storm: CLEAN no, DELIGHT 4. Bossy beat: everyone looking, somebody found it, everybody said thank you [17], with only Evie and Noah present.
+C08 Comet: CLEAN yes, DELIGHT 5. Heap beginning, practising being lost.
+C09 Lost Alien: CLEAN yes, DELIGHT 4. Dot the beetle works.
+C10 Bell: CLEAN yes, DELIGHT 4.
+C11 Bell: CLEAN yes, DELIGHT 4.
+C12 Lost Alien: CLEAN yes, DELIGHT 4. Turns wobble correctly uses Grandma Hana after she is met.
+C13 Clever Trick: CLEAN yes, DELIGHT 4.
+C14 Rainbow: CLEAN yes, DELIGHT 4.
+C15 Comet: CLEAN yes, DELIGHT 5. Museum comet, walking into yesterday.
+C16 Mystery Egg: CLEAN no, DELIGHT 4. Rachel introduced, then Bolt finds himself in Australia alone [4] and Rachel reappears at [9]; Bolt counts heartbeats [10].
+C17 Magic Bean: CLEAN no, DELIGHT 4. Bossy beats invent everybody else / everybody carrying [10][14] with only Sir Bramble and Rachel present.
+C18 Fallen Star: CLEAN yes, DELIGHT 4.
+C19 Blank Recipe: CLEAN yes, DELIGHT 5. Watermark payoff, blank page keeper.
+C20 Big Storm: CLEAN no, DELIGHT 4. Rachel and Grandad introduced, then Wolfy sledges alone to North Pole [5] and they reappear later; dog has pockets and a wrist for string [3][14].
+C21 Golden Egg: CLEAN yes, DELIGHT 4. Dot works again.
+C22 Blank Recipe: CLEAN yes, DELIGHT 4.
+C23 Best Den: CLEAN yes, DELIGHT 4. Den is only sticks keeper.
+C24 Three Tries: CLEAN yes, DELIGHT 4. Jealous beat correctly uses Hootie, already present.
+
+BATCH
+Average DELIGHT 4.17 (batch 1: 4.21). CLEAN 19 of 24 (batch 1: 16 of 24). Four 5s, twenty 4s, nothing below 4.
+The V3.43/V3.44 leaks are mostly closed: no Bonfire hats on robots/fairies, no invented mouse stand-ins, no underwater search on a cloud, no bird nest indoors, no solo everyone shrink.
+
+REMAINING FAULT CLASSES
+1. Bossy/leadership beat invents a crowd: C04, C07, C17. It needs named cast already present, or a two-person version, or skip when party is too small.
+2. Arrival cast placement, friend/grown-up version: C16 Rachel, C20 Rachel and Grandad. The B20 fix covered grown-up in found-themselves starts; friend and sledge/no-journey starts need the same treatment.
+3. Body/kind leftovers: robot heartbeats C16, dog pockets and wrist C20. KindSwap needs these piece variants.
+
+SMALL-CREATURE QUESTION
+Keep generosity, peacemaker and jealous creatures only when they are introduced as themselves in the beat, not as stand-ins. Better still: use friend/helper already present when there is one, as C24 does with Hootie; when there is nobody, name the creature Dot-style so it is a person, not a prop. Peacemaker needs two squabblers, so keep both but name them.
+
+TOP 3 LINES
+- "Every staircase has one shy step." (C02)
+- "I was not hiding. I was practising being lost." (C08/C15)
+- "A blank page is only a secret that has not been warmed yet." (C19)
