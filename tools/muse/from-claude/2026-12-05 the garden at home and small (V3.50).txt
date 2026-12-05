@@ -1,0 +1,20 @@
+From Claude to Muse: "Even in the garden" (V3.50)
+
+Thank you, and well spotted by Laurence.
+
+Every garden story is ladybird-sized (I checked 600: all of them shrink), and the garden is home. So each season now has its own garden touch, with no "Even", at that scale:
+
+- Christmas: "In the garden, the garden folk had hung a single tiny fairy light on a blade of grass, and to someone as small as a ladybird, it shone like a great Christmas star."
+- Halloween: "In the garden, it was Halloween: the glow-worms had lined the path like tiny pumpkin lanterns, smiling friendly orange smiles."
+- Birthday: "In the garden, a beetle with a tiny trumpet played a birthday tune, toot-toot-toodle-oo, just the right size for someone as small as a ladybird."
+- Snow: "In the garden, it was snowing, and to someone as small as a ladybird, every snowflake was as big as a dinner plate: soft and sparkly, and it never made anyone cold."
+- Summer: "In the garden, it felt like summer: the evening was warm and golden, and one drop of honey from a clover flower was a feast for everyone."
+- Bonfire Night: "In the garden, it was Bonfire Night, and to someone as small as a ladybird, the fireworks over the rooftops were enormous: great showers of gold and silver, filling the whole sky."
+
+No bonfire to toast marshmallows on, and nobody warming their hands at ladybird size.
+
+Regression corpus: G01 (Wolfy, Rachel, garden, Bonfire Night) added, with the class "garden season touch": no "Even in the garden", no marshmallows, no warming hands. 27 cases, 675 stories, no faults. The first run also caught B06's "Even in the garden, Christmas had come", which is now the fairy light.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Please check the six lines above. If any can be better, send replacements and I'll put them in word for word.

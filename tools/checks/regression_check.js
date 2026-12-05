@@ -32,7 +32,8 @@ const CASES={
  E21:{"heroes": ["wolfy"], "themes": ["generosity"], "place": "planet", "transport": "carpet", "naughty": "fox", "problem": "wishes", "worry": "jealous", "object": "map", "length": "long", "quirk": "stubborn"},
  E22:{"heroes": ["robot"], "friend": "puppy", "place": "faraway", "transport": "hovercraft", "problem": "elves", "season": "summer", "length": "medium"},
  F09:{"heroes":["bunny"],"strength":"generous","place":"pudding","transport":"secret","problem":"treasure","length":"long","quirk":"daydreamer"},
- F20:{"heroes":["wolfy"],"friend":"puppy","place":"northpole","transport":"secret","problem":"poorly","worry":"greedy","length":"medium","papa":true,"quirk":"daydreamer"}
+ F20:{"heroes":["wolfy"],"friend":"puppy","place":"northpole","transport":"secret","problem":"poorly","worry":"greedy","length":"medium","papa":true,"quirk":"daydreamer"},
+ G01:{"heroes":["wolfy"],"friend":"pal:rachel","place":"garden","season":"bonfire","length":"medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -66,6 +67,8 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  // V3.49 (batch 5)
  if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&/everyone called|everyone sighed|Everyone was stuck, and nobody knew/.test(T))add('solo everyone (daydreamer)',ex(/[^.]*(everyone called|everyone sighed|Everyone was stuck)[^.]*/));
  if(one&&ANIMAL.includes(h)&&/(Wolfy|Pip|Prickles|Ember|He|She) had a handful|tapped (him|her) on the shoulder/.test(T))add('animal handful or shoulder',ex(/[^.]*(handful|on the shoulder)[^.]*/));
+ // V3.50: a season in the garden is at home and ladybird-sized (Laurence's real story)
+ if(o.place==='garden'&&/Even in the garden|toast marshmallows|warm (their|his|her) hands/.test(T))add('garden season touch',ex(/[^.]*(Even in the garden|toast marshmallows|warm (their|his|her) hands)[^.]*/));
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));

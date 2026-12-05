@@ -5836,6 +5836,7 @@ const KIT_LITTLE = {
                 "{helper} was wearing a woolly Christmas hat with a big bobble on top, and said \"Merry Christmas!\" to everyone {hshe} met."
             ],
             touchAt: {
+                garden: "In the garden, the garden folk had hung a single tiny fairy light on a blade of grass, and to someone as small as a ladybird, it shone like a great Christmas star.",   // V3.50: at home, and ladybird-sized (Muse)
                 northpole: "At the North Pole, Christmas Eve is the busiest night of the year. Elves were hurrying everywhere with parcels, and the reindeer were stamping their hooves, ready to fly."
             },
             end: [
@@ -5854,6 +5855,7 @@ const KIT_LITTLE = {
                 "A little bat in a tiny cape fluttered by. \"Happy Halloween!\" it squeaked, and did a loop-the-loop, just for fun."
             ],
             touchAt: {
+                garden: "In the garden, it was Halloween: the glow-worms had lined the path like tiny pumpkin lanterns, smiling friendly orange smiles.",   // V3.50: at home, and ladybird-sized (Muse)
                 sea: "Even under the sea, it was Halloween: the lantern fish had lit their little lights, and a friendly octopus was wearing a pumpkin hat."
             },
             end: [
@@ -5868,6 +5870,7 @@ const KIT_LITTLE = {
                 "It was {Name}'s birthday! There had been cards, and presents, and a cake with candles, and now there was time for one more birthday treat: an adventure.",
                 "Today was a very special day: it was {Name}'s birthday! And the best birthday treat of all was still to come."
             ],
+            touchAt: { garden: "In the garden, a beetle with a tiny trumpet played a birthday tune, toot-toot-toodle-oo, just the right size for someone as small as a ladybird." },   // V3.50: at home, and ladybird-sized (Muse)
             touch: [
                 "When {helper} heard it was a birthday, {hshe} clapped with delight. \"Happy birthday!\" {hshe} said, and everyone sang the birthday song, right there {inPlace}.",
                 "Everyone {Name} met said \"Happy birthday!\", and a little bird sang a special birthday tune, all of its own."
@@ -5888,6 +5891,7 @@ const KIT_LITTLE = {
                 "{Name} caught a snowflake on {his} mitten, and looked at it closely. It was a perfect little star, with six sparkly points."
             ],
             touchAt: {
+                garden: "In the garden, it was snowing, and to someone as small as a ladybird, every snowflake was as big as a dinner plate: soft and sparkly, and it never made anyone cold.",   // V3.50: at home, and ladybird-sized (Muse)
                 sea: "Even under the sea, there was a kind of snow: tiny white flakes drifting slowly down through the water, sparkling like stars.",
                 desert: "Even in the desert, something amazing happened: it began to snow! Nobody there had ever seen snow before, and everyone caught snowflakes on their tongues.",
                 northpole: "At the North Pole, the snow was falling even more thickly than usual: soft, gentle snowflakes that twirled and danced.",
@@ -5910,6 +5914,7 @@ const KIT_LITTLE = {
                 "{helper} handed out ice lollies, strawberry and lemon, and everyone licked them quickly, before they could melt."
             ],
             touchAt: {
+                garden: "In the garden, it felt like summer: the evening was warm and golden, and one drop of honey from a clover flower was a feast for everyone.",   // V3.50: at home, and ladybird-sized (Muse)
                 sea: "Even under the sea, it was summer: the water was warm and sparkly, and the sunbeams came dancing down through the waves.",
                 northpole: "At the North Pole, it was summer, so the sun never set at all: it shone all night long, and the snow sparkled like sugar.",
                 planet: "Even on Planet Wobble, it felt like summer: both moons were shining warm and bright, and the pink pond fizzed like lemonade."
@@ -5931,6 +5936,7 @@ const KIT_LITTLE = {
                 "{helper} handed everyone a sparkler, and they wrote their names in the air in loops of gold."
             ],
             touchAt: {
+                garden: "In the garden, it was Bonfire Night, and to someone as small as a ladybird, the fireworks over the rooftops were enormous: great showers of gold and silver, filling the whole sky.",   // V3.50: at home, and ladybird-sized (Muse)
                 sea: "Even under the sea, it was Bonfire Night: the jellyfish glowed red and gold and green, like underwater fireworks.",
                 moon: "Even on the moon, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
                 space: "Even in space, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
