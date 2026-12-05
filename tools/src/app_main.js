@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.13';
+const APP_VERSION = '3.14';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -623,9 +623,10 @@ function buildStory(o) {
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
         put((papa ? kit.papaCame + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
-        if (T.onway && T.onway.length && n === 3) { sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
-        if (n === 3 || tok.magic) put(soloTr(T.journey), 'tjour.' + transK);   // V0.71: the ride itself, in a long story
-        else { const land = String(soloTr(T.journey) || '').split('{magic}')[1]; if (land && land.trim()) glue(land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
+        if (T.onway && T.onway.length && (n === 3 || Math.random() < .5)) {   /* V3.14: half the time, now every story is medium */ sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
+        if (n >= 2 || tok.magic) put(soloTr(T.journey), 'tjour.' + transK);   // V0.71: the ride itself (V3.14: medium stories too)
+        else { const jp = String(soloTr(T.journey) || '').split('{magic}'), land = jp[1], ride = tiny ? '' : ((jp[0].match(/^.*?[.!?](?=\s|$)/) || [''])[0]).trim();   // V3.14: a short story keeps the ride's first sentence
+               if (land && land.trim()) glue((ride ? ride + ' ' : '') + land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
         if ((gateOn || tok.talkOnly) && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
         if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && (noF || /stayed just the same/.test(parts.join(' '))) && !papa) && !(/garden folk/.test(tok.changeLine + tok.changeMany) && papa && /Even [^.]* turned into one of the garden folk/.test(parts.join(' ')))) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // V1.67: nobody else to shrink
         if (P.hello) put(P.hello, 'hello.' + placeK);
