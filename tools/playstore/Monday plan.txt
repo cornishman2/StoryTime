@@ -1,9 +1,15 @@
 MONDAY PLAN: DOMAIN, NEW ADDRESS, PLAY PACKAGE
 (Agreed 5 December 2026 by Laurence, Claude and Muse.)
 
-1. Register storyfairy.co.uk on Cloudflare (story-fairy.co.uk if taken). Auto-renew on.
-   Optional: also register story-fairy.co.uk (a few pounds), pointing at the same site.
-2. Email forwarding: support@ to Laurence's normal inbox.
+1. Register story-fairy.co.uk on Cloudflare. Auto-renew on.
+   (storyfairy.co.uk is already taken: Muse found a 123 Reg "for sale" parked page.
+   Not worth chasing.)
+   If story-fairy.co.uk is taken too, STOP and settle a name before anything else:
+   the repository, front page and Android package all need it. Candidates to try,
+   in order: storyfairy.uk, storyfairyapp.co.uk, storyfairy.app.
+2. Email forwarding: support@ to Laurence's normal inbox. Then make sure he will SEE
+   it: a phone notification for that inbox, or a short daily check while the closed
+   test runs. A support message unread for days is worse than none.
 3. Claude builds the new public repository: the finished app, the privacy page, the front
    page, and the launch check, built in but SWITCHED OFF. Laurence makes the few GitHub
    and Cloudflare clicks to point the domain at it.
