@@ -1,0 +1,44 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: batch test 4 results, E01-E24, regression cases
+
+Graded before reading key.
+
+PER STORY
+E01 Lost Crown: CLEAN yes, DELIGHT 5.
+E02 Fallen Star: CLEAN yes, DELIGHT 4.
+E03 Magic Bean: CLEAN yes, DELIGHT 4.
+E04 Magic Door: CLEAN no, DELIGHT 4. Bolt put on softest pyjamas [25]; robot pyjama swap missed in this ending form.
+E05 Birthday Present: CLEAN yes, DELIGHT 4.
+E06 Birthday Surprise: CLEAN yes, DELIGHT 4.
+E07 Big Storm: CLEAN yes, DELIGHT 4.
+E08 Lost Duckling: CLEAN yes, DELIGHT 4.
+E09 Lost Duckling: CLEAN yes, DELIGHT 4.
+E10 Golden Egg: CLEAN yes, DELIGHT 4. Ticks and whirrs works.
+E11 Three Tries: CLEAN yes, DELIGHT 4.
+E12 Birthday Present: CLEAN no, DELIGHT 4. Buttercup forgot coat, shoes, gone upstairs [4]; fairy needs neutral forgetful variant.
+E13 Lost Crown: CLEAN yes, DELIGHT 4. Crumb named works.
+E14 Lost Crown: CLEAN yes, DELIGHT 4.
+E15 Staircase: CLEAN yes, DELIGHT 4. Crow beat now whole and named.
+E16 Night-time Elves: CLEAN no, DELIGHT 4. Bolt thought his heart might burst [14].
+E17 Postbox: CLEAN yes, DELIGHT 5.
+E18 Bell: CLEAN yes, DELIGHT 5.
+E19 Missing Bell: CLEAN yes, DELIGHT 4.
+E20 Magic Bean: CLEAN yes, DELIGHT 4.
+E21 Three Wishes: CLEAN no, DELIGHT 4. Wolfy cupped star in hands [10], shoes hidden [12].
+E22 Night-time Elves: CLEAN no, DELIGHT 4. Bolt boots with toe/laces [10-11], heart might burst [15].
+E23 Magic Door: CLEAN yes, DELIGHT 4.
+E24 Three Tries: CLEAN yes, DELIGHT 4.
+
+BATCH
+Average DELIGHT 4.13. CLEAN 19 of 24. Three 5s, twenty-one 4s, nothing below 4.
+Clean sequence: batch1 16, batch2 19, batch3 18, batch4 19.
+
+REGRESSION CASES TO ADD
+E04 robot pyjamas ending form; E12 fairy coat/shoes/upstairs forgetful; E16/E22 robot heart in adventure's own piece, not shared extra; E21 animal hands/shoes in adventure/shared pieces; E22 robot boots.
+Pattern: eligibility gate covers shared extras well; adventure-own pieces and ending forms still leak body assumptions. Gate should scan whole assembled story, not only shared extras, or adventure pieces need kind variants.
+
+TOP LINES
+- "It was a nest first. That's the best kind of crown." (E01)
+- "A warning is never late, if it travels far enough back." (E17)
+- "Some things can only be heard by the young, and home is one of them." (E18)
