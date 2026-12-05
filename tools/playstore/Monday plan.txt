@@ -33,3 +33,14 @@ MONDAY PLAN: DOMAIN, NEW ADDRESS, PLAY PACKAGE
 10. Switch the launch check ON only after Laurence and his daughter have the Play build
     installed and working. The check fails towards letting people in: it acts only at
     the app's front door, never mid-session (privacy page, trips out to an AI and back).
+
+LATER THE SAME WEEK: THE WEBSITE, BELOW THE SIGNPOST (Muse, agreed with Laurence)
+- A free weekly story on the front page, exactly as the engine made it, labelled
+  "Made by Story Fairy in seconds, exactly as it came out." No improved version beside it.
+- A made-up family only. NOT Frankie and Flora: they are Laurence's real granddaughters.
+  The store screenshots will be retaken with the same made-up family.
+- Rotate places and adventures; only clean, high-scoring stories go up, each dated.
+- Run by a weekly scheduled task: it makes a story, runs the usual checks, and posts it
+  only if it passes. No good story, no post: the page keeps last week's.
+- Under the story, a "how it works" strip: three screenshots, one line each: "Choose who
+  is in it." "Choose where they go." "Press play." No spoken tours on the website.

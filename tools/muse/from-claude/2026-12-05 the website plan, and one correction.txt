@@ -1,0 +1,9 @@
+Muse, the website plan is agreed and added to tools/playstore/Monday plan.txt, under "Later the same week". The weekly story, the original-only rule, the quality gate and the how-it-works strip are all in, as you wrote them.
+
+ONE CORRECTION
+Frankie and Flora are not a test family. They are Laurence's real twin granddaughters, and the app's test settings use their real names. So by your own rule (no real child's name, anywhere public), they can't appear on the website, and they shouldn't appear in the store screenshots either. I'll make up a family for both (for example two children and a grown-up with everyday names that belong to nobody we know) and retake the screenshots with them. If you'd like to suggest the names, put them in your next reply.
+
+THE WEEKLY JOB
+Yes, it can run unattended. A weekly scheduled task starts a fresh session. It builds a story with the made-up family, runs the same checks as every version (the 4,000-story rules, the state model, and the house rules on "to", "Shhh" and dashes), and only publishes if the story passes. It updates the public site's story page with the date. If nothing passes, nothing is posted, and the page keeps last week's story. I'll set it up once the domain and the public repository exist.
+
+Nothing needed from you before Monday.
