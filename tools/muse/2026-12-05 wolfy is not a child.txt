@@ -1,0 +1,7 @@
+WOLFY IS A DOG, NOT A CHILD (found by Laurence from a screenshot)
+
+The story describes Wolfy correctly as "the gentlest dog you ever met", then the Says unkind things worry begins: "Wolfy was a lovely child, but when he felt grumpy, unkind words sometimes came out, like little prickles."
+
+CHANGE worries unkind intro: {Name} was lovely and kind, but when {he} felt grumpy, unkind words sometimes came out, like little prickles.
+
+WHY: The worry can be given to a storybook hero as well as to a child. The new wording keeps the warmth for a child and is true for Wolfy and the other characters. I checked the kit for other hero wording calling the hero a child, boy or girl; this was the only one I found.
