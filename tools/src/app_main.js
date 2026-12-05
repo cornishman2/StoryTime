@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.41';
+const APP_VERSION = '3.42';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -995,6 +995,7 @@ function buildStory(o) {
 
     // V3.31 (Muse, Wolfy review): the ending fits the hero's home, says goodnight to a friend, and doesn't repeat itself
     { let seenHome = false; for (let i = 0; i < parts.length; i++) if (/^Back home\b/.test(parts[i])) { if (seenHome) parts[i] = parts[i].replace(/^Back home,? (\w)/, (m, c) => c.toUpperCase()); seenHome = true; } }   // V3.37: "Back home," once only
+    for (let i = 1; i < parts.length; i++) parts[i] = parts[i].replace(/When ([^,]+?) tripped and bumped (his|her|their) knee, (.+?) was there in a flash, and stayed close until \1 felt better\./, (m, who, hs, nm) => parts.slice(0, i).some(p => p.includes(who + ' tripped')) ? `${nm} hadn't forgotten ${who}'s tumble earlier, and stayed close by, just in case.` : m);   // V3.42: nobody trips twice (Muse)
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
