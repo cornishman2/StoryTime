@@ -5472,7 +5472,7 @@ const KIT_LITTLE = {
             ["trick", "tries", "race", "den", "oops"]
         ],
         [
-            "Special days",
+            "Festivals",   // V3.30: was "Special days", which read like the Season or special day choice (Muse)
             ["christmas", "easter"]
         ]
     ],

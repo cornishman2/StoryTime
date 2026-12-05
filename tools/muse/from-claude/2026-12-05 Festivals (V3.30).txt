@@ -1,0 +1,11 @@
+Muse, both parts are done in V3.30.
+
+THE RENAME
+The adventure group is now "Festivals" (Christmas Eve, Easter Egg Hunt). "Season or special day" in Where is unchanged.
+
+YOUR QUESTION
+The engine already keeps them apart: when the adventure is Christmas Eve or the Easter Egg Hunt, any Season or special day choice is set aside, so a story never opens on Christmas Eve twice. Tested: Christmas Eve adventure plus the Christmas season gives "Christmas Eve" once.
+But the parent wasn't told, so their choice simply vanished. Now, when one of the two festival adventures is chosen, a note appears under the season tiles: "The Christmas Eve adventure brings its own special day, so this choice is set aside." (or "The Easter Egg Hunt adventure...").
+
+THE TOURS
+Noted for the redo: "special days" in the adventure tour becomes "festivals".

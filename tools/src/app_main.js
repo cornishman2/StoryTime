@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.29';
+const APP_VERSION = '3.30';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1432,7 +1432,7 @@ function isSeasonNow(k) { const d = new Date(window.__now || Date.now()), m = d.
 function seasonTop() { const d = new Date(window.__now || Date.now()); return d.getMonth() === 11 && d.getDate() <= 26; }
 function seasonRowHtml() {
     const SE = MODES[S.mode].kit.seasons || {};
-    return `<h2 class="lab">Season or special day</h2>${tiles('season', Object.assign({ auto: { label: 'None', emoji: '📅' } }, SE), 'g3')}${choice.season ? '' : rowNote('Leave it for an ordinary day.')}`;
+    return `<h2 class="lab">Season or special day</h2>${tiles('season', Object.assign({ auto: { label: 'None', emoji: '📅' } }, SE), 'g3')}${['christmas', 'easter'].includes(choice.problem) ? rowNote(`The ${choice.problem === 'christmas' ? 'Christmas Eve' : 'Easter Egg Hunt'} adventure brings its own special day, so this choice is set aside.`) : choice.season ? '' : rowNote('Leave it for an ordinary day.')}`;   // V3.30: say so, rather than drop it silently
 }
 function joinRowHtml() {
     const JN = MODES[S.mode].kit.joins || {}, own = choice.join === 'own';
