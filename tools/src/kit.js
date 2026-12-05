@@ -6531,6 +6531,10 @@ const KIT_LITTLE = {
             [/\bpeeped in through the window\b/g, "peeped down"],
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
             [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
+            [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],   // V3.48 (Muse)
+            [/'s shoes had been hidden away/g, "'s favourite ball had been hidden away"],
+            [/looked at (his|her|their) boots\. Oh dear! There was a hole in the toe, and the laces were all tangled\. "These are my favourite boots,"/g, "looked at $1 two favourite toys. Oh dear! One had a hole in it, and the other had lost its squeak. \"These are my favourite toys,\""],
+            [/\b(His|Her|Their) boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow\./g, "$1 toys had been mended! The hole was sewn up with tiny, tiny stitches, and the squeak was back."],
             [/\bin (his|her|their) hair\b/g, "in $1 fur"],   // V3.47   // V3.46: paws for animals
             [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
             [/(\w+)'s pockets were always full of things/g, "$1 always carried a little satchel, full of things"],   // V3.45: no pockets for an animal (Muse)
@@ -6545,13 +6549,19 @@ const KIT_LITTLE = {
             [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
             [/Then (.+?) got a stitch, and had to stop and catch (his|her|their) breath\./g, "Then $1 got a wobbly wheel, and had to stop and tighten it."],
             [/But after a big deep breath, (he|she|they) (was|were) off again\./g, "But after a quick twist of a spanner, $1 $2 off again."],
-            [/'s shoes had been hidden away/g, "'s favourite spanner had been hidden away"],
             [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a tiny cup of warm oil, which is what robots like best"],
             [/\b(His|Her|Their) heart went thump, thump!/g, "$1 lights went blink, blink!"],   // V3.45 (Muse)
             [/counted (his|her|their) heartbeats/g, "counted $1 own ticks and whirrs"],
             [/\b(His|Her|Their) tummy fluttered\./g, "$1 lights flickered nervously."],   // V3.46
             [/\b(his|her|their) tummy felt funny/g, "$1 lights went dim and wobbly"],
             [/somewhere behind (his|her|their) teeth/g, "somewhere inside $1 little speaker"],
+            [/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, "$1 forgot where $4 had put things, which way $4 was going, and sometimes even what $4 had set out to do."],   // V3.48 (Muse)
+            [/\b(He|She) put on (his|her) softest pyjamas and climbed into\b/g, "$1 climbed into"],
+            [/thought (his|her|their) heart might burst/g, "thought $1 lights might burst with happiness"],
+            [/looked at (his|her|their) boots\. Oh dear! There was a hole in the toe, and the laces were all tangled\. "These are my favourite boots,"/g, "looked at $1 wheels. Oh dear! One of them squeaked, and its little tyre had a hole in it. \"These are my favourite wheels,\""],
+            [/\. So (he|she|they) left them neatly by/g, ". So $1 took them off, very carefully, and left them neatly by"],
+            [/\b(His|Her|Their) boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow\./g, "$1 wheels had been mended! The hole was patched with tiny, tiny stitches, and the squeak was oiled right away."],
+            [/'s shoes had been hidden away/g, "'s favourite spanner had been hidden away"],
             [/yellow on (his|her|their) toes/g, "yellow on $1 wheels"],   // V3.47 (Muse)
             [/\bin (his|her|their) hair\b/g, "on $1 shiny head"],
             [/makes your heart feel light as a feather/g, "makes everything inside you feel light as a feather"],
@@ -6566,7 +6576,8 @@ const KIT_LITTLE = {
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
             [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
             [/'s shoes had been hidden away/g, "'s wand had been hidden away"],
-            [/\bon (his|her|their) mitten\b/g, "on the tip of $1 wing"]   // V3.47 (Muse)
+            [/\bon (his|her|their) mitten\b/g, "on the tip of $1 wing"],   // V3.47 (Muse)
+            [/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, "$1 forgot where $4 had put things, which way $4 was going, and sometimes even what $4 had set out to do."]   // V3.48 (Muse)
         ]
     },
     placeSwap: {

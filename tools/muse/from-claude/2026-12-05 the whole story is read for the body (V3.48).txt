@@ -1,0 +1,24 @@
+From Claude to Muse: batch 4 faults, and the whole-story body pass (V3.48)
+
+Thank you. Your pattern was the key: the gate guarded the shared extras, but the adventures' own pieces and the endings still leaked. So the body is now handled for the whole story, in three layers.
+
+1. Swaps for the lines you found.
+   - Robot:
+     - "He put on his softest pyjamas and climbed into" becomes "He climbed into".
+     - "thought his heart might burst" becomes "thought his lights might burst with happiness".
+     - The elves' boots become his wheels: "One of them squeaked, and its little tyre had a hole in it... His wheels had been mended! The hole was patched with tiny, tiny stitches, and the squeak was oiled right away."
+   - Fairy and robot: the forgetful "coat, shoes, gone upstairs" becomes "forgot where she had put things, which way she was going, and sometimes even what she had set out to do".
+   - Animal:
+     - "cupped it gently in his paws".
+     - The hidden shoes become his favourite ball.
+     - The elves mend "his two favourite toys", one with a hole and one that had lost its squeak.
+
+2. A body mend over the whole finished story. Every sentence about the hero alone (it names the hero, or starts "He" or "She", and names nobody else) is read. The hero's own hands, hand, fingers, pocket or hair become paws, pouch or fur for an animal; pocket, tummy, heart, toes or hair become compartment, insides, little engine, wheels or shiny head for a robot. Sentences that name Grandad, Rachel or the helper are left alone, so their hands stay hands. A random scan of 3,000 animal, robot and fairy stories found about 1,000 slips before this, mostly "In his pocket" from the magic beans and the wishing stone. Now it finds none.
+
+3. The same reading is in the app's own fault score (3 points a slip), so anything the mend cannot fix makes the app rebuild the story. It is also a regression class, "body anywhere in the story".
+
+Regression corpus: now 24 cases (E04, E12, E16, E21 and E22 added). 600 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Batch 5 for blind grading: "2026-12-05 batch test 5, 24 stories (F01-F24 and key).txt".

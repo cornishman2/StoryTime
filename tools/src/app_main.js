@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.47';
+const APP_VERSION = '3.48';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -405,7 +405,6 @@ function buildStory(o) {
         ((kit.kindSwap || {})[heroKind] || []).concat((kit.placeSwap || {})[placeK] || [], partySize() === 1 ? (kit.soloSwap || []) : []).forEach(([a, b]) => { x = x.replace(a, String(b).replace(/\{he\}/g, 'he').replace(/\{was\}/g, 'was')); }); return x; };
     const partySize = () => names.length + (F.none ? 0 : 1) + (papa ? 1 : 0);
     const marked = t => String(t).replace(/\{Name\}'s/g, 'HERO_S').replace(/\{Name\}/g, 'HERO_').replace(/\{(his|His)\}/g, 'HIS_').replace(/\{(he|He)\}/g, 'HE_');
-    const BODY = { animal: 'hair|hands?|wrists?|fingers|pockets?|pyjamas|toothbrush|socks|shoes|coat|mittens|scarf|bedroom', machine: 'hair|toes|heart|heartbeats?|teeth|toothbrush|pockets?|wrists?|tummy|pyjamas', fairy: 'mittens?|scarf|coat|woolly hat' };
     const NEEDS = [   // [reason, when it applies, test on the piece]
         ['body: the hero\'s kind has no such thing', () => !!BODY[heroKind], t => { const m = marked(t).match(new RegExp('\\b(HERO_S|HIS_) (' + BODY[heroKind] + ')\\b')); return !!m && new RegExp('\\b' + m[2] + '\\b').test(preview(t)); }],
         ['body: a machine gets no stitch', () => heroKind === 'machine', t => /HERO_ got a stitch/.test(marked(t)) && /got a stitch/.test(preview(t))],
@@ -1045,9 +1044,11 @@ function buildStory(o) {
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
-    return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, setAside: tok.setAside || [], child: kids[0] || (child() ? child().id : null), forKids: kids,
+    const out = { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, setAside: tok.setAside || [], heroKind: heroKindOf(sh), child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
+    out.paras = bodyMend(out.paras, out.plan, out.heroKind);   // V3.48
+    return out;
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
 function cleanJoin(v) { let t = String(v || '').replace(/[{}<>"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120); if (t && !/[.!?]$/.test(t)) t += '!'; return t; }
@@ -2149,6 +2150,22 @@ const STORY_CHECKS = [
     [10, /"Slowly, slowly,"|Whenever things felt a little tricky|found a clue to where the hat was hidden|and everything else nearby|drink by accident|was shivering\. Without|a great big thank-you hug\. In return|Giving things away, |underneath, was a soft, sleepy glow|as the sun went down and the first stars came out|Lullaby \w+\. She fluffed|drifted off, feeling loved from far away|found a trail that nobody else had noticed|Kindness is the best medicine|flew round and round the room|old rowing boat is waiting|softest prickles you ever felt|scrambled up high to look around|so happy to have visitors that she sang|next little lantern along the path|said (\w+), folding their arms|minds? was made up|great giant leaps along below|bridge over a [^.,]*, puffing|in the seat alongside\. Beep[^.]*\.[^.]*Papa|"Thump, thump!"|Thump, thump! [A-Z]/] ];
 const PLACE_CHECKS = { sea: /\b(tiptoe[ds]?|tiptoeing|bush|bushes)\b/i, northpole: /\b(branch|branches|snail|bush|bushes|beetle)\b/i, moon: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i,
     space: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i, planet: /\b(snail|ant|hedgehog|beetle)\b/i, toyshop: /\b(pond|bush|bushes|shore)\b/i, museum: /\b(pond|bush|bushes|shore)\b/i, desert: /\b(snowflake|icicle)\b/i };
+// V3.46/V3.48: what each kind of hero has no body for (Muse). Used by the piece gate and by the whole-story check.
+const BODY = { animal: 'hair|hands?|wrists?|fingers|pockets?|pyjamas|toothbrush|socks|shoes|boots|coat|mittens|scarf|bedroom', machine: 'hair|toes|heart|heartbeats?|teeth|toothbrush|pockets?|wrists?|tummy|pyjamas|boots|shoes|socks', fairy: 'mittens?|scarf|coat|woolly hat|pyjamas|shoes|socks' };
+const BODYFIX = { animal: { hands: 'paws', hand: 'paw', fingers: 'paws', pocket: 'little pouch', pockets: 'little pouches', hair: 'fur' }, machine: { pocket: 'little compartment', pockets: 'little compartments', tummy: 'insides', heart: 'little engine', toes: 'wheels', hair: 'shiny head' } };
+/** V3.48: mend the hero's own body words, sentence by sentence, wherever they came from (Muse: the whole story, not only the extras). */
+function bodyMend(paras, plan, kind) {
+    const fx = BODYFIX[kind], hs = (plan && plan.heroes) || []; if (!fx || hs.length !== 1) return paras;
+    const nm = hs[0], others = [plan.friend, plan.papa, plan.helper, plan.keeper].filter(Boolean).map(x => String(x).split(',')[0]);
+    const re = new RegExp('\\b(his|her|their|' + nm + "'s) (" + Object.keys(fx).join('|') + ')\\b', 'g');
+    return paras.map(p => p.split(/(?<=[.!?"])(?=\s)/).map(x => (x.includes(nm) || /^\s*(He|She|They) /.test(x)) && !others.some(o => o && x.includes(o)) ? x.replace(re, (m, w, b) => w + ' ' + fx[b]) : x).join(''));
+}
+/** V3.48: the whole story read through for the hero's body: a sentence about the hero alone that gives them something their kind has not got. */
+function bodySlips(s) {
+    const P = s.plan || {}, k = s.heroKind, hs = P.heroes || []; if (!BODY[k] || hs.length !== 1) return [];
+    const nm = hs[0], others = [P.friend, P.papa, P.helper, P.keeper].filter(Boolean).map(x => String(x).split(',')[0]), re = new RegExp('\\b(his|her|their|' + nm + "'s) (" + BODY[k] + ')\\b');
+    return (s.paras || []).join(' ').split(/(?<=[.!?"])\s+/).filter(x => x.includes(nm) || /^(He|She|They) /.test(x)).filter(x => !others.some(o => o && x.includes(o)) && re.test(x));
+}
 function storyFaults(s) {
     const t = (s.paras || []).join(' '), P = s.plan || {}; let f = 0;
     STORY_CHECKS.forEach(([w, re]) => { if (re.test(t)) f += w; });
@@ -2162,6 +2179,7 @@ function storyFaults(s) {
     if (/everyone else had gone very quiet|everyone else was far too busy|Somebody small had lost/.test(t)) f += 3;   // an unnamed crowd
     { const ps = s.paras || []; for (let j = 1; j < ps.length; j++) if (/^(Back home|When they got home)\b/.test(ps[j]) && /^(Back home|When they got home)\b/.test(ps[j - 1])) f += 2; }   // home said twice
     if ((P.heroes || []).length === 1 && !P.friend && !P.papa && /everyone began to shrink/.test(t)) f += 3;   // one hero is not everyone
+    f += 3 * bodySlips(s).length;   // V3.48: the whole story, not only the shared extras (Muse)
     if ((s.paras || []).some(p => /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b/.test(p))) f += 4;   // V3.47: speech with nobody to say it (a beat's opening lost)
     { const ps = s.paras || [], h = ps.findIndex(p => /\b(carried|took|brought) them (all )?home\b|\bset off (for )?home\b|one last goodnight/.test(p)); if (h >= 0 && ps.slice(h + 1).some(p => /crossed the (finishing )?line|gold medal|finishing line/.test(p))) f += 5; }   // V3.47: home before the finish
     return f;

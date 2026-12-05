@@ -25,7 +25,12 @@ const CASES={
  D10:{heroes:['robot'],place:'river',problem:'race',transport:'tractor',friend:'owl',naughty:'goblin',power:'magic',worry:'newfood',length:'long'},
  D17:{heroes:['pirate'],place:'moon',problem:'rainbow',strength:'forgiving',power:'fast',object:'cloak',length:'medium'},
  D22:{heroes:['robot'],place:'witchland',problem:'rainbow',transport:'carpet',worry:'bedtime',length:'long'},
- D23:{heroes:['knight'],place:'park',problem:'poorly',transport:'balloon',naughty:'fox',power:'fast',worry:'greedy',season:'bonfire',quirk:'slowcoach',themes:['loyalty'],length:'medium'}
+ D23:{heroes:['knight'],place:'park',problem:'poorly',transport:'balloon',naughty:'fox',power:'fast',worry:'greedy',season:'bonfire',quirk:'slowcoach',themes:['loyalty'],length:'medium'},
+ E04:{"heroes": ["robot"], "themes": ["kindness"], "friend": "pal:rachel", "place": "planet", "transport": "train", "problem": "door", "object": "map", "length": "medium", "quirk": "stubborn"},
+ E12:{"heroes": ["buttercup"], "strength": "honest", "friend": "kitten", "place": "sea", "transport": "bike", "naughty": "troll", "problem": "birthday", "power": "reader", "worry": "forgetful", "season": "birthday", "length": "medium"},
+ E16:{"heroes": ["robot"], "friend": "owl", "place": "jungle", "transport": "bike", "problem": "elves", "power": "reader", "length": "medium"},
+ E21:{"heroes": ["wolfy"], "themes": ["generosity"], "place": "planet", "transport": "carpet", "naughty": "fox", "problem": "wishes", "worry": "jealous", "object": "map", "length": "long", "quirk": "stubborn"},
+ E22:{"heroes": ["robot"], "friend": "puppy", "place": "faraway", "transport": "hovercraft", "problem": "elves", "season": "summer", "length": "medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -56,6 +61,8 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&/called everyone else/.test(T))add('solo everyone else',id);
  if(one&&h==='buttercup'&&/\bmittens?\b/.test(T))add('fairy mitten',ex(/[^.]*\bmittens?\b[^.]*/));
  if(one&&h==='robot'&&/\b(his|her) (hair|toes)\b|your heart feel/.test(T))add('machine hair, toes or heart',ex(/[^.]*\b((his|her) (hair|toes)|your heart feel)\b[^.]*/));
+ // V3.48: the hero's body, read through the whole story (Muse, batch 4)
+ {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
 }});
 return {stories:n,cases:Object.keys(CASES).length,faults:F,examples:EX};
