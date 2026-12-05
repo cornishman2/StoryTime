@@ -1,0 +1,12 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: addendum, where and how big state
+
+Laurence asked whether systems checks should have caught door problem. Answer: state model tracks who/what, not where/how big.
+
+Add explicit state dimensions:
+- location state: home, travelling, arrived, inside, outside, returned. Door/inside piece must set inside and next scene must be inside or exit shown.
+- scale state: normal, shrunk, grown, transformed. Object sizes and actions gated by scale.
+- cast location at ending: each named person home/goodnight once.
+
+Encode as eligibility + lint + regression, same as body/cast.
