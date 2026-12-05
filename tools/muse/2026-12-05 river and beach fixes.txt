@@ -1,0 +1,11 @@
+First delivery under the new arrangement: two small fixes from the river-boat testing.
+
+1) The heron moment, written to suit coming before the ride.
+
+CHANGE RIVER ONWAY 2: Just ahead, in the middle of the river, stood a heron, still as a statue, watching the water for fish. {TThey} waited without a word, until it spread its great wings and rose away, and then {tThey} sailed on.
+WHY: Claude noted the onway moment is placed just before the ride, not during it. "Just ahead" puts the heron in sight from the boat from the start, and "and then {tThey} sailed on" hands straight into the ride. Nothing else in the piece changes. (Checked against tools/src/kit.js: the present line begins "In the middle of the river stood a heron".)
+
+2) Gulls twice at the beach, by boat.
+
+CHANGE beach GROUND: The sand grew nearer, pale and smooth, the waves broke in a long white line, and the whole shore smelled of salt.
+WHY: the boat's sea ride says "Seagulls called" only a few sentences before this line lands, so the gulls have come out of the arrival, and salt, the beach's first smell, stands in their place. (Checked against tools/src/kit.js: the present line ends "and gulls called overhead".)
