@@ -1,0 +1,16 @@
+SPECIAL DAYS IN TWO PLACES (found by Laurence, checked by Muse)
+
+THE FAULT
+Make has two headings that read as the same thing, in two different steps:
+- The adventure step has a group "Special days" holding two adventures: Christmas Eve and the Easter Egg Hunt.
+- The Where step ends with "Season or special day", holding the flavours that can be laid over any adventure: Christmas, Halloween, Birthday, Snowy day, Bonfire Night and the rest.
+Both are real and both earn their place, but the names collide, and the collision is worst exactly where a parent will meet it: the Christmas flavour's own opening lines begin "It was Christmas Eve...", so the Christmas in Where and the Christmas Eve in The adventure look like one thing split across two steps. Laurence's test for the app: simple, crystal clear. The names fail it. (The same family of fault as the grown-up in two places: not a duplicate, but two doors with the same sign.)
+
+THE PROPOSAL
+Rename the adventure group from "Special days" to "Festivals". Christmas Eve and the Easter Egg Hunt are festival adventures; the word is understood at a glance, and it cannot be mistaken for the season choice, which keeps its own heading, "Season or special day", unchanged.
+
+ONE QUESTION, SAME PASS
+What happens today if a parent picks both: the Christmas flavour AND the Christmas Eve adventure? The adventure has its own Christmas Eve openings and the flavour has its own ("It was Christmas Eve. The tree was twinkling..."). If both fire, the story opens on Christmas Eve twice. If the engine already keeps them apart, say so and nothing changes; if not, it belongs in this same pass.
+
+A NOTE, NOT A TASK
+The tour scripts use both phrases too (the Where tour says "a season or a special day"; the adventure tour lists "special days" among the groups). Tours are on hold until the app settles, so no action now; the rename just needs to be on the list when they are redone.
