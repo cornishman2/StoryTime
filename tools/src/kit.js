@@ -4531,6 +4531,7 @@ const KIT_LITTLE = {
             look: "a kind prince with a cape and a small crown"
         },
         spider: {
+            heroKind: "animal",   // V3.36: compatibility tag (Muse): no bedroom, clothes or toothbrush
             label: "Spider",
             emoji: "🕷️",
             noun: "spider",
@@ -4554,6 +4555,7 @@ const KIT_LITTLE = {
             look: "a big, hairy but friendly spider"
         },
         animal: {
+            heroKind: "animal",   // V3.36: compatibility tag (Muse): no bedroom, clothes or toothbrush
             label: "Talking animal",
             emoji: "🦡",
             noun: "{species}",
@@ -4577,6 +4579,7 @@ const KIT_LITTLE = {
             bad: "{NHe} had dug holes all along the path, so that everyone kept tripping over. \"Go away!\" {nhe} growled."
         },
         unicorn: {
+            heroKind: "animal",   // V3.36: compatibility tag (Muse): no bedroom, clothes or toothbrush
             label: "Unicorn",
             emoji: "🦄",
             noun: "unicorn",
@@ -4647,6 +4650,7 @@ const KIT_LITTLE = {
             bad: "{NHe} had hidden all the signposts, and turned the paths round, so that nobody could find their way. \"Hee hee!\" {nhe} giggled."
         },
         dragon: {
+            heroKind: "animal",   // V3.36: compatibility tag (Muse): no bedroom, clothes or toothbrush
             label: "Dragon",
             emoji: "🐉",
             noun: "dragon",
@@ -4720,7 +4724,7 @@ const KIT_LITTLE = {
     defaultChant: "Down in the dark where the glow-worms gleam, follow the tunnel and follow the dream. Push the big door, and what will you see? Fairyland, Fairyland, waiting for me!",
     papaTrip: "Everyone ran out through the door and down the mountainside, laughing. And, just like always, {papa} tripped over a stone, and fell down with a bump! \"Ow,\" said {papa}, rubbing {papaHis} knee. But in Fairyland, hurts and cuts heal very quickly, and in a twinkling, the sore knee was better again.",
     noPapaRun: "Everyone ran out through the door and down the mountainside, laughing.",
-    papaIntro: ", and {papa} bringing up the rear. {papa} was a bit fat, but {papaHe} was always a hero",
+    papaIntro: ", and {papa}, the grown-up who always came along on adventures, bringing up the rear. {papa} was a bit fat, but {papaHe} was always a hero",   // V3.36: who they are
     change: {
         people: "And as they ran down the mountainside, something magical began to happen. Slowly, {changePeople} turned into fairies, with shimmering wings on their backs.",
         papa: "Even {papa} turned into a fairy. {PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} could fly, just a little bit, if {papaHe} flapped very hard.",
@@ -6494,6 +6498,26 @@ const KIT_LITTLE = {
                 "Everything that needed carrying was in a great big muddle. \"Right,\" said {Name}. \"You carry this. You carry that. And you walk at the front.\" And with everybody carrying exactly one thing, nothing got dropped at all. \"Thank you,\" everybody said. \"And now,\" said {Name}, smiling, \"what do all of you think?\" Because a good leader listens, too."
             ]
         }
+    },
+    // V3.36: compatibility (Muse). What kind each storybook hero is, and what changes for that kind.
+    // A story whose heroes are all of one kind gets that kind's swaps, so shared pieces never give a dog a bedroom.
+    heroKind: { wolfy: "animal", bunny: "animal", hedgehog: "animal", dragon: "animal", robot: "machine", knight: "person", pirate: "person", buttercup: "fairy" },
+    kindSwap: {
+        animal: [
+            [/\b([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)'s bedroom was very, very untidy\. There were toys on the floor, socks on the chair, and books under the bed\./g, "$1 {was} very, very untidy. Favourite things were never where {he} expected to find them, and everything seemed to have wandered off and hidden."],
+            [/put all the toys back on the shelf, and the socks in the drawer\./g, "put everything back where it belonged."],
+            [/put a few toys back on the shelf before bed\./g, "put a few favourite things back where they belonged before bed."],
+            [/And a tidy room is much nicer to sleep in, too\./g, "And a tidy home is much nicer to sleep in, too."],
+            [/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, "$1 forgot where $4 had put things, which way $4 was going, and sometimes even what $4 had set out to do."],
+            [/\b(He|She) put on (his|her) softest pyjamas and climbed into\b/g, "$1 curled up in"],
+            [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
+            [/\blooked out of the window\b/g, "looked up"],
+            [/\bpeeped in through the window\b/g, "peeped down"],
+            [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"]
+        ],
+        machine: [
+            [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"]
+        ]
     },
     placeSwap: {
         sea: [

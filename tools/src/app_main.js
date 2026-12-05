@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.35';
+const APP_VERSION = '3.36';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -182,6 +182,14 @@ function spellbound(typeK, name, pron, placeK, label, emoji, species) {
     return { label, emoji, name: typeK === 'witch' ? 'the wicked witch' : 'the cross ' + T.noun, pron: pron === 'he' ? 'he' : 'she', full: T.cross,
              meet: ['Suddenly, along came {naughtyFull}. ' + T.bad, kit.spell.meet2], won: kit.spell.won, join: kit.spell.join,
              spell: { name, full: `${name}, ${T.kind} from ${kit.places[placeK].place}` } };
+}
+/** V3.36: what kind of being the story's heroes are, when they're all storybook characters of one kind (animal, machine, person, fairy); '' otherwise. */
+function heroKindOf(sh) {
+    if (!sh || (sh.people && sh.people.length)) return '';
+    const kit = MODES[S.mode].kit, one = f => { if (String(f).startsWith('char:')) { const c = charsAll().find(x => 'char:' + x.id === f); return c ? (ctype(c).heroKind || '') : ''; } return (kit.heroKind || {})[f] || ''; };
+    if (sh.fiction) return one(sh.fiction);
+    const ks = (sh.chars || []).map(c => one(c.id));
+    return ks.length && ks.every(k => k && k === ks[0]) ? ks[0] : '';   // a group of storybook heroes, all of one kind
 }
 function heroesAll() {
     const o = Object.assign({}, MODES[S.mode].kit.heroes);
@@ -982,20 +990,11 @@ function buildStory(o) {
     if (probK === 'treasure' && placeK === 'sea') parts.forEach((p, i) => { parts[i] = p.replace(/\ba sunken treasure chest\b/g, 'an old sunken ship'); });   // V1.74: only one treasure chest in a treasure hunt   // V1.73: only one child there to help   // V1.66: never 'the bottom of the top of'
 
     // V3.31 (Muse, Wolfy review): the ending fits the hero's home, says goodnight to a friend, and doesn't repeat itself
-    if (sh.fiction && !ppl.length && /kennel|burrow|nest|cave/.test(String(H.home || ''))) parts.forEach((p, i) => { parts[i] = p.replace(/\blooked out of the window\b/g, 'looked up').replace(/\bpeeped in through the window\b/g, 'peeped down').replace(/\bblew a goodnight kiss out of the window\b/g, 'blew a goodnight kiss up to the sky'); });
     for (let i = 1; i < parts.length; i++) if (/^Back home,/.test(parts[i]) && /^Back home,/.test(parts[i - 1])) parts[i] = parts[i].replace(/^Back home, (\w)/, (m, c) => c.toUpperCase());
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[parts.length - 1] = `${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed. ` + parts[parts.length - 1];
-    if (sh.fiction && !ppl.length && ['wolfy', 'bunny', 'hedgehog', 'dragon'].includes(sh.fiction)) {   // V3.35: an animal hero has no bedroom, socks, shoes, pyjamas or toothbrush (Muse)
-        const hP = H.pron === 'she' ? ['she', 'her'] : ['he', 'his'];
-        parts.forEach((p, i) => { parts[i] = p
-            .replace(/\b([A-Z]\w+)'s bedroom was very, very untidy\. There were toys on the floor, socks on the chair, and books under the bed\./g, `$1 was very, very untidy. Favourite things were never where ${hP[0]} expected to find them, and everything seemed to have wandered off and hidden.`)
-            .replace(/put all the toys back on the shelf, and the socks in the drawer\./g, 'put everything back where it belonged.')
-            .replace(/put a few toys back on the shelf before bed\./g, 'put a few favourite things back where they belonged before bed.').replace(/And a tidy room is much nicer to sleep in, too\./g, 'And a tidy home is much nicer to sleep in, too.')
-            .replace(/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, (m, a, b, c, d) => `${a} forgot where ${d} had put things, which way ${d} was going, and sometimes even what ${d} had set out to do.`)
-            .replace(/\b(He|She) put on (his|her) softest pyjamas and climbed into\b/g, '$1 curled up in')
-            .replace(/had a warm drink, brushed (his|her) teeth, and snuggled down/g, 'had a warm drink, and snuggled down'); });
-    }
+    { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
+      ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
@@ -1468,6 +1467,10 @@ function surprise() {
     const fk = Object.keys(friendList()).filter(k => !k.startsWith('pal:'));   // a surprise: who comes is picked too, and shown under the title
     choice = { heroes: [], themes: [], friend: Math.random() < .65 ? rnd(fk) : null, papa: Math.random() < .4, place: null, transport: Math.random() < .4 ? 'secret' : null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
                problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: choice.asks, join: null, joinOwn: choice.joinOwn, length: choice.length };
+    { // V3.36: an extras budget for Surprise (Muse): what the listening children already bring (a power, a worry), plus the random naughty one and falling-out, at most four. The falling-out goes first.
+      const own = listeners().reduce((n, c) => n + ((c.powers || []).length ? 1 : 0) + (c.worry ? 1 : 0), 0), EXTRAS = 4;
+      if (own + (choice.naughty !== 'none' ? 1 : 0) + (choice.conflict !== 'none' ? 1 : 0) > EXTRAS) choice.conflict = 'none';
+      if (own + (choice.naughty !== 'none' ? 1 : 0) > EXTRAS) choice.naughty = 'none'; }
     tellStory();
 }
 

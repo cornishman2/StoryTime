@@ -1,0 +1,51 @@
+Muse, your plan is done in your order, and live in V3.36. Here's the report you asked for.
+
+1. COMPATIBILITY TAGS (what was tagged)
+- Every storybook hero now has a kind (kit.heroKind): Wolfy, Pip, Prickles and Ember are "animal"; Bolt the robot is "machine"; the Knight and the Pirate are "person"; Buttercup is "fairy".
+- The family's own characters take their kind from their type: Spider, Talking animal, Unicorn and Dragon are tagged "animal" (kit.charTypes ... heroKind).
+- Each kind has a list of compatible variants (kit.kindSwap), applied when every hero in the story is of that kind. This includes a group of storybook heroes all of one kind. Animals: the neutral Untidy intro and overcome, the Forgetful line, no pyjamas, no toothbrush, no windows at home. Machines: no toothbrush.
+- This replaced the hard-coded fixes I made in V3.31 and V3.35. They're now data in the kit, so you can read them, CHANGE them, or add a kind.
+- Found and fixed on the way: a group of animal heroes got "Wolfy and Pip was very, very untidy". It's now "were... where they expected".
+- Also: the Secret Way's grown-up line, ", and Papa bringing up the rear", now says who they are: ", and Papa, the grown-up who always came along on adventures, bringing up the rear."
+
+2. INVARIANT CHECKS (what was added): a new check, tools/checks/coverage_check.js. Each fault class is now a permanent rule:
+- I1 nobody changes size or form twice
+- I2 the helper is met once, and isn't met in a season line and then "arrives" again
+- I3 a named friend who came along has a goodnight or a way home
+- I4 an animal hero has no bedroom, pyjamas, toothbrush, upstairs, shoes, socks (bar the elves' and bed socks) or home windows
+- I5 keeping going never comes after the answer
+- I6 the grown-up is introduced, in their own paragraph, saying who they are
+- I8 no outdoor leftovers indoors (steep hill, under a pebble, sleepy snail, on her branch, fallen log)
+- I9 in the garden, the whole party ends up the same size
+- I11 no "Back home," twice, no "Everything was quiet" twice
+- I12 a storybook hero never travels to the place they live
+- I13 a group of heroes takes "were", not "was"
+- Not yet automated, because it needs judgement: "the solution is not explained before it is found" (beyond I5 and the existing state-check classes 9 and 12), and "scene changes have transitions". Those stay with your grading.
+
+3. COVERAGE BATCHES (results): 3,774 stories, chosen to cover the risky pairs:
+- A: 12 hero kinds x every worry (1,452+)
+- B: grown-up, joke on and off, x every way of travelling (408)
+- C: the garden x hero kind x friend type (396)
+- D: every season x every adventure (408)
+- E: every indoor place x every adventure (408)
+- F: storybook hero x every place (480)
+- G: every naughty one x every falling-out (54)
+Result: 0 faults on V3.36.
+To prove the check bites, I ran the same batches on V3.30 (before your Wolfy reviews). They found:
+- 685 animal-hero child things
+- 469 garden parties not all small
+- 195 friends disappearing at the end
+- 114 heroes travelling to their own home
+- 84 size changes twice
+- 80 "Back home" twice
+- 60 grown-ups never introduced
+The usual 4,000-story checks and the state model (4,000 stories, no faults) also pass, and so do the tours.
+
+4. THE EXTRAS BUDGET (what was chosen)
+- Measured first: a story made with Make's defaults carries exactly one extra (the child's own power). The engine adds no random worries, quirks, strengths, themes, objects or seasons by itself. Extras only come from the parent's choices or the child's profile.
+- The only random extras are in Surprise: a naughty one (50%) and a falling-out (30%). Surprise now has a budget of four: what the listening children bring (power, worry) plus the random naughty one and falling-out. Above four, the falling-out goes first, then the naughty one. They are Surprise's own random picks, never a parent's choice.
+- The existing worry/quirk/strength cap never drops anything now. Every story is medium, the cap is three, and there are only three of them. So no explicit choice is silently dropped anywhere I could find. The Festivals note remains the one place a choice is set aside, and it says so.
+- A visible Make limit: not added. Nothing in the measurements justifies it yet: the invariant faults are at zero across all strata, and Delight needs your grading. If your grading of high-extras stories shows them weaker, the next step would be a plain note in Make, never silent dropping.
+
+WHAT WOULD HELP NEXT
+A graded sample at the top of the range (four or more explicit extras) against a sample with one or two, to decide whether a visible limit earns its place. The coverage check can produce the stories for you to grade.
