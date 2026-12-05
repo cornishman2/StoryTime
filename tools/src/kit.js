@@ -6130,6 +6130,66 @@ const KIT_LITTLE = {
             }
         ]
     },
+    // V3.14: what they see as the place comes near, between the ride and the landing (Muse). air: flying (or magic); ground: road, rail or over water; water: under it.
+    nearLines: {
+        "france": {
+                "air": "Below, a great city spread out along a winding river, its rooftops grey and gold and its lights coming on one by one.",
+                "ground": "Tall, thin trees went by in rows, and fields, and little villages, and a church clock chimed somewhere far away."
+        },
+        "australia": {
+                "air": "Below, the land lay red and gold and enormous, with dry rivers curving like ribbons through the dust.",
+                "ground": "The land grew redder and wider, the trees stood far apart, and a kangaroo watched from the shade as {tThey} went by."
+        },
+        "kenya": {
+                "air": "Below, the grassland rolled away golden to the hills, dotted with flat topped trees and the tiny shapes of animals.",
+                "ground": "The grass grew taller and more golden, flat topped trees spread their shade, and the air smelled of dust and sunshine."
+        },
+        "japan": {
+                "air": "Below lay islands in a blue sea, green hills and little harbours, and one great mountain with a cap of snow.",
+                "ground": "Little houses with curved roofs went by, and gardens with ponds, and temple bells rang softly somewhere ahead."
+        },
+        "usa": {
+                "air": "Below, a whole country unrolled: fields and forests, rivers and roads, and cities twinkling as the lights came on.",
+                "ground": "The land ahead grew bigger and busier, with wide rivers, long bridges, and cities shining in the sun."
+        },
+        "moon": {
+                "air": "Below, the Moon grew bigger and paler, its craters soft grey circles, and far behind, the Earth shone small and blue."
+        },
+        "space": {
+                "air": "{TThey} {tWere} nearly there: the stars no longer twinkled but shone steady and bright, all around, above and below."
+        },
+        "planet": {
+                "air": "Below turned a whole new world, red and gold and strange, with mountains and seas nobody had ever seen before."
+        },
+        "faraway": {
+                "air": "Below, a land {tThey} had never seen before was unrolling, stranger and more wonderful the nearer it came.",
+                "ground": "Round the next bend was a land nobody had ever described, and everything about it looked brand new."
+        },
+        "dino": {
+                "air": "Below, everything was enormous: giant ferns, giant footprints in the mud, and far away, the long neck of a dinosaur among the trees.",
+                "ground": "The plants grew huge, the footprints in the mud were bigger than dinner plates, and something enormous moved far off among the trees."
+        },
+        "toyshop": {
+                "air": "Below, among all the rooftops, one little shop shone brighter than the rest, its window full of colour and light.",
+                "ground": "Then a shop window shone out ahead, full of colour and light, and somewhere a tiny bell tinkled a welcome."
+        },
+        "fairyland": {
+                "air": "Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers.",
+                "ground": "The way grew prettier and prettier, with brighter flowers and softer grass, and the air smelled sweet as honey."
+        },
+        "giantland": {
+                "air": "Below, everything was huge: houses like castles, flowers like trees, and a teacup as big as a pond beside a door.",
+                "ground": "Everything grew bigger and bigger: the fences towered, the puddles were ponds, and the gate ahead was as tall as a house."
+        },
+        "witchland": {
+                "air": "Below, the crooked chimneys of Witch Land poked up through the trees, each with its own curl of coloured smoke.",
+                "ground": "The trees grew crooked, the way wound this way and that, and green and purple smoke curled up somewhere ahead."
+        },
+        "pudding": {
+                "air": "Below lay Pudding Land, soft and round and golden, and the air that rose from it smelled of custard and jam.",
+                "ground": "The nearer {tThey} came, the sweeter the air smelled, until it was like travelling through the smell of a warm pudding."
+        }
+    },
     placeGroups: [
         [
             "Close to home",
