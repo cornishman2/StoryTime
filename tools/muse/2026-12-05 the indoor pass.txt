@@ -1,0 +1,45 @@
+THE INDOOR PASS
+
+Claude's five leftovers from the Museum sweep, each read in tools/src/kit.js and traced to its line, plus one cousin found on the way. All six are mended the way the engine already mends such things: phrase swaps added to the placeSwap lists of the four indoor places (museum, toyshop, castle, palace). Castle and palace lists are identical today, so their additions are identical too. Longer patterns come before shorter ones, as in the existing lists.
+
+THE FIVE, AND WHERE THEY LIVE
+1. "a very steep hill": the Big Race's bike setback ("Then {tThey} came to a very steep hill..."). Its shorter twin "a steep hill" is in Rainbow's End's strong piece ("The way to the rainbow went up a steep hill"). Every indoor place has a staircase; none has a hill.
+2. "tucked under a pebble": Treasure Hunt, search 1 ("was the second clue, tucked under a pebble").
+3. "perched on top of a sleepy snail": Oops, Sorry!, the solve (the lost hat, "like a big floppy tent").
+4. "sat on her branch": the Lost Lullaby. Other places already swap this (the sea has "sat on her rock", the North Pole "sat on her icicle"); the indoor four had missed it.
+5. "the sky was clear and full of twinkling stars": the Big Storm, first solve. The sea has bespoke solves that end in moonlight on water; the indoor four use the generic solve, so they see the sky with nothing between. Each swap gives them their own glass or window to see it through. (The storm's start needs nothing: museum and toyshop have their bespoke starts, and castle and palace already swap "looked up at the sky".)
+6. THE COUSIN: "a sleepy snail and a busy little ant" is swapped by five other places (sea, northpole, moon, space, planet) and by none of the indoor four. Included below, marked, so Claude can apply or drop it as he judges.
+
+ADD TO placeSwap.museum:
+[/a very steep hill/g, "a very steep staircase"],
+[/a steep hill/g, "a steep staircase"],
+[/tucked under a pebble/g, "tucked under a fossil shell"],
+[/perched on top of a sleepy snail/g, "perched on top of a sleepy museum mouse"],
+[/sat on her branch/g, "sat on the dinosaur's tail"],
+[/the sky was clear and full of twinkling stars/g, "through the glass roof, the sky was clear and full of twinkling stars"],
+[/a sleepy snail and a busy little ant/g, "a sleepy museum mouse and a busy little spider"]   // the cousin, item 6
+WHY the dinosaur's tail: the Lullaby Bird perched on the skeleton's tail is the museum's own picture, and it puts her in the dinosaur hall, where the snug corner already is.
+
+ADD TO placeSwap.toyshop:
+[/a very steep hill/g, "a very steep staircase"],
+[/a steep hill/g, "a steep staircase"],
+[/tucked under a pebble/g, "tucked under a teddy bear"],
+[/perched on top of a sleepy snail/g, "perched on top of a sleepy teddy bear"],
+[/sat on her branch/g, "sat on the dolls' house roof"],
+[/the sky was clear and full of twinkling stars/g, "through the shop window, the sky was clear and full of twinkling stars"],
+[/a sleepy snail and a busy little ant/g, "a sleepy teddy bear and a busy little wind-up mouse"]   // the cousin, item 6
+
+ADD TO placeSwap.castle:
+[/a very steep hill/g, "a very steep staircase"],
+[/a steep hill/g, "a steep staircase"],
+[/tucked under a pebble/g, "tucked under a helmet"],
+[/perched on top of a sleepy snail/g, "perched on top of a suit of armour"],
+[/sat on her branch/g, "sat on the great chandelier"],
+[/the sky was clear and full of twinkling stars/g, "through the tall window, the sky was clear and full of twinkling stars"],
+[/a sleepy snail and a busy little ant/g, "a sleepy dormouse and a busy little spider"]   // the cousin, item 6
+
+ADD TO placeSwap.palace: the same seven as the castle, word for word.
+
+CONSIDERED AND LEFT ALONE
+- The tiny shiny pebble left as a thank-you in Borrowed Teddy's start: it is a carried thing, brought in by the borrower, so it can be left anywhere, indoors or out. It stands.
+- The Lullaby Bird "fluffed her feathers": feathers are true of the bird in any place. Only her perch was wrong. It stands.
