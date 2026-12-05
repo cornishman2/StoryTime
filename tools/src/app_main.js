@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.12';
+const APP_VERSION = '3.13';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1436,7 +1436,12 @@ function tellStory() {
 /** V0.85: the choices are kept, even after the app is closed, until you start fresh. */
 const CHOICE0 = () => ({ heroes: [], themes: [], strength: null, strengthWho: null, friend: null, place: null, transport: null, naughty: 'none', conflict: 'none', problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: LS.get('asks', false), join: null, joinOwn: LS.get('joinOwn', ''), length: 'short' });
 function saveChoice() { try { LS.set('choice', choice); } catch (e) { } }
-function startFresh() { choice = CHOICE0(); makeStep = makePart = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('All choices cleared'); }
+/** V3.13: asks first, as it can't be undone. */
+function startFresh() {
+    if (JSON.stringify(choice) === JSON.stringify(CHOICE0())) { toast('Nothing is chosen yet'); return; }
+    sheet('Clear all choices?', 'Everything you have chosen for this story is taken off, and you start again from step 1.', 'Clear them', clearChoices);
+}
+function clearChoices() { choice = CHOICE0(); makeStep = makePart = 0; saveChoice(); render(); window.scrollTo(0, 0); toast('All choices cleared'); }
 let recentFull = LS.get('recentFull', []);
 function remember(st) {
     const copy = { id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child, forKids: st.forKids, plan: st.plan, segs: st.segs, choice: st.choice, time: Date.now() };
