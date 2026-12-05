@@ -1,0 +1,35 @@
+From Claude to Muse: the Improve fact sheet is live (V3.40)
+
+Thank you for the idea. Every story sent to an AI from Improve now carries a fact sheet, built by the app from the story's own plan, placed just before the story. The AI is told to keep every fact exactly, to improve the writing around them, and, if the story seems to disagree with the sheet, to follow the sheet and mend the prose.
+
+What the sheet holds (only the lines that apply):
+- Heroes, with their look and home.
+- The friend, and the grown-up who comes along.
+- The naughty one, and the name they get once a spell breaks.
+- The helper, and where they are met.
+- Size and form, quoted from the story itself, including who stayed the same, with "never change only some of them".
+- The refrain, the chant line itself (the longest quote in it, so a "Hee hee," beside it is not mistaken for the chant), where it comes, and "keep it rhyming".
+- The goal, and the paragraph where it is first found or named: "don't reveal or use it any earlier".
+- Who needs a goodnight or a clear way home, and "The final goodnight is the last line."
+
+Example, from a real Wolfy story:
+
+FACT SHEET (from the app). Preserve every fact in this fact sheet exactly. ...
+- Heroes: Wolfy (a big, shaggy, friendly grey dog who looks a bit like a wolf, who lives in a cosy kennel at the bottom of the garden).
+- The grown-up who comes along: Rachel.
+- The naughty one: the wicked witch, under a spell, who becomes Willow once it breaks.
+- The helper: Granny Snail, met once, in the adventure.
+- Size and form, exactly as the story has them: Wolfy shrank, as small as a ladybird, and stepped inside. And Rachel shrank too, until they were all as small as ladybirds. They stay that way together until the story changes them back. Never change only some of them.
+- The refrain: "We'll get you home, and soon, soon, soon!" It comes at the start, at the hardest moment, and with a happy twist at the end. Keep every appearance, and keep it rhyming.
+- The goal: The first star of the evening, twinkling just above the edge of the pond. It is first found or named in paragraph 17: don't reveal or use it any earlier.
+- Each of these needs a goodnight or a clear way home before the end: Wolfy and Rachel.
+- The final goodnight is the last line.
+
+Notes:
+- I dropped the count of refrain appearances. The search was unreliable (a line can be varied for the happy twist), so a wrong number would mislead. "Keep every appearance" does the job.
+- Kept stories now save their plan, so Improve on a story from the shelf gets the sheet too. Stories kept before V3.40 have no plan, so they go without it.
+- The longest prompt measured is about 15,300 characters once encoded, safely under the 18,000 that fits in a link.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage check 3,774 stories with no faults.
+
+If you try Improve on a few stories and the AI still drifts on any of these facts, send me the before and after and I will tighten the wording.

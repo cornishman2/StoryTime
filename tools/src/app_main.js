@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.39';
+const APP_VERSION = '3.40';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1611,7 +1611,7 @@ function aiWaitingBanner(s) {
     return `<div class="aiwait"><div><b>Back from the AI?</b><span>"${esc(w.title)}"</span></div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="aiPasteBack('${w.id}')">📥 Paste the improved story</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture('${w.id}')">🖼️ Add the picture</button></div></div>`;
 }
-function aiSendCur(to) { const s = saved.find(x => x.id === (cur && cur.id)); if (!s) return; sheetClose(); aiGate(() => sendToAI(to, aiFor(s) + storyText(s))); }
+function aiSendCur(to) { const s = saved.find(x => x.id === (cur && cur.id)); if (!s) return; sheetClose(); aiGate(() => sendToAI(to, aiFor(s) + aiFacts(s.plan ? s : cur) + storyText(s))); }
 function improveWithAI() {
     if (!cur) return;
     let s = saved.find(x => x.id === cur.id);
@@ -1816,7 +1816,28 @@ function sendToAI(to, t) {
 /** V3.12: the last one used comes first; the others keep their order. */
 const aiOrder = () => { const l = LS.get('aiTo', ''), f = AI_TO.find(a => a[0] === l); return f ? [f].concat(AI_TO.filter(a => a !== f)) : AI_TO; };
 const aiButtons = fn => `<div class="grid g2" style="gap:8px;margin:8px 0 0">${aiOrder().map(([k, l, e]) => `<button class="btn" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center" onclick="${fn}('${k}')"><span>${e} ${l}</span>${k === 'gemini' ? '<span style="font-size:12px;font-weight:400;color:var(--soft)">opens empty: paste in</span>' : ''}</button>`).join('')}</div>`;
-const impText = st => aiFor(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);
+/** V3.40: a fact sheet from the story's plan, so the AI is told what to keep rather than guessing it from the prose (Muse). */
+function aiFacts(s) {
+    const p = s && s.plan; if (!p || !s.paras) return '';
+    const kit = MODES[S.mode].kit, T = s.paras.join(' '), L = [], HA = heroesAll(), says = n => n && T.includes(n);
+    const heroes = (p.heroes || []).map(n => { const c = (p.cast || []).find(x => x.name === n), h = Object.values(HA).find(x => x.name === n); return n + (c && c.look ? ` (${c.look}${h && h.home ? ', who lives in ' + h.home : ''})` : h && h.home ? ` (who lives in ${h.home})` : ''); });
+    if (heroes.length) L.push('Heroes: ' + andList(heroes) + '.');
+    if (says(p.friend)) L.push('Friend who comes along: ' + p.friend + '.');
+    if (says(p.papa)) L.push('The grown-up who comes along: ' + p.papa + '.');
+    if (p.naughty && p.naughty !== 'none') { const N = naughtyAll()[p.naughty]; if (N) L.push('The naughty one: ' + (N.spell ? `${N.name}, under a spell, who becomes ${N.spell.name} once it breaks` : N.name) + '.'); }
+    if (says(p.helper)) L.push('The helper: ' + p.helper + ', met once, in the adventure.');
+    const back = T.search(/turned back into themselves|grew to their usual sizes|set off for home|on the way home/i), pre = back > 0 ? T.slice(0, back) : T;
+    const sz = (pre.match(/[^.!?"]*\b(shrank|turned into|as small as|began to shrink|stayed just the same)\b[^.!?"]*[.!?]/g) || []).map(x => x.trim().replace(/^(He|She) /, m => (p.heroes || []).length === 1 ? p.heroes[0] + ' ' : m));
+    if (sz.length) L.push('Size and form, exactly as the story has them: ' + sz.join(' ') + ' They stay that way together until the story changes them back. Never change only some of them.');
+    const Q = kit.problems[p.problem], rq = Q && Q.refrain ? (String(Q.refrain[0]).match(/"([^"]+)"/g) || []) : [], rf = rq.length ? rq.slice().sort((a, b) => b.length - a.length)[0].slice(1, -1) : '';   // the chant is the longest quote
+    if (rf && T.includes(rf.slice(0, 12))) L.push(`The refrain: "${rf}" It comes at the start, at the hardest moment, and with a happy twist at the end. Keep every appearance, and keep it rhyming.`);
+    if (s.stepText && s.stepText.length > 6) { const key = s.stepText.replace(/^(a|an|the|some) /i, '').slice(0, 20).toLowerCase(), k = s.paras.findIndex(t => t.toLowerCase().includes(key)); if (k >= 0) L.push(`The goal: ${s.stepText}. It is first found or named in paragraph ${k + 1}: don't reveal or use it any earlier.`); }
+    const close = (p.heroes || []).concat(says(p.friend) ? [p.friend] : []).concat(says(p.papa) ? [p.papa] : []);
+    if (close.length > 1) L.push('Each of these needs a goodnight or a clear way home before the end: ' + andList(close) + '.');
+    L.push('The final goodnight is the last line.');
+    return 'FACT SHEET (from the app). Preserve every fact in this fact sheet exactly. Improve the writing, transitions and continuity, but do not change who is present, their kind, home, size or form, the refrain\'s appearances, the order in which things are discovered, or who gets a goodnight. If the story seems to contradict the fact sheet, follow the fact sheet and mend the prose.\n' + L.map(x => '- ' + x).join('\n') + '\n\n';
+}
+const impText = st => aiFor(st) + aiFacts(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);
 /** V3.27: sending to an AI or a chat is a grown-up's decision, so it sits behind the PIN (asked at most once in five minutes). */
 function aiGate(fn) { const back = screen; requirePin(() => { if (screen !== back) { screen = back; render(); const g = document.querySelector('.grid.g2'); if (g) g.scrollIntoView({ block: 'center' }); } fn(); }, 'Type your PIN to send the story to an AI or a chat.'); }
 function impSend(to) { aiGate(() => { sendToAI(to, impText(cur)); imp.copied = true; render(); }); }
@@ -2433,7 +2454,7 @@ function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); 
 function keepStory(st, extra) {
     const was = saved.find(x => x.id === st.id), h = Object.assign({}, st.hist, was && was.hist);   // V1.22: the history carries on
     if (!h.made) h.made = st.time || Date.now(); if (!h.saved) h.saved = was && was.time || Date.now();
-    const s = Object.assign({ hist: h,  id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now(), folder: (saved.find(x => x.id === st.id) || {}).folder || 'f_main' }, extra || {});
+    const s = Object.assign({ hist: h,  id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now(), folder: (saved.find(x => x.id === st.id) || {}).folder || 'f_main', plan: st.plan || (was && was.plan), stepText: st.stepText || (was && was.stepText) }, extra || {});   // V3.40: the plan and goal travel with the story, for the fact sheet
     saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
 }
 /** Save the open story: choose which folder it goes in. */
