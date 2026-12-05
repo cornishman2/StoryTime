@@ -1,0 +1,46 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: batch test 3 results, D01-D24, regression cases
+
+I graded all 24 before reading the key. Eligibility gate report first: the old classes are largely gone, but the gate has created one new fault shape.
+
+PER STORY
+D01 Magic Bean: CLEAN yes, DELIGHT 4.
+D02 Lost Teddy: CLEAN yes, DELIGHT 4.
+D03 Big Race: CLEAN yes, DELIGHT 4.
+D04 Treasure Hunt: CLEAN no, DELIGHT 3. Orphan fragment [12]: ""What a silly-looking friend!" it cawed. The crow flew off, felt as tall as a tree." Setup removed, payoff left. Robot heart light as feather [16].
+D05 Echo: CLEAN yes, DELIGHT 4.
+D06 Borrowed Teddy: CLEAN no, DELIGHT 4. Snowflake on her mitten [11] for Buttercup; fairy winter-clothes rule missed mitten singular.
+D07 Blank Recipe: CLEAN yes, DELIGHT 4.
+D08 Three Wishes: CLEAN yes, DELIGHT 4.
+D09 Lost Lullaby: CLEAN yes, DELIGHT 4.
+D10 Big Race: CLEAN no, DELIGHT 4. Ending order broken: Hootie goodnight and tractor home [18] before race finish [19]; "said Hootie's shining eyes" [21].
+D11 Staircase: CLEAN yes, DELIGHT 4.
+D12 Magic Door: CLEAN yes, DELIGHT 4.
+D13 Mystery Egg: CLEAN yes, DELIGHT 4.
+D14 Boastful Toad: CLEAN yes, DELIGHT 4.
+D15 Clever Trick: CLEAN yes, DELIGHT 4.
+D16 Golden Egg: CLEAN yes, DELIGHT 4. Speaker swap works.
+D17 Rainbow: CLEAN no, DELIGHT 4. Solo Captain Molly, "Everyone squeezed underneath" cloak [12].
+D18 Treasure Hunt: CLEAN yes, DELIGHT 4.
+D19 Lost Alien: CLEAN yes, DELIGHT 4.
+D20 Hidden Hat: CLEAN yes, DELIGHT 4.
+D21 Upside-Down Map: CLEAN yes, DELIGHT 5. Turn the map not the world.
+D22 Rainbow: CLEAN no, DELIGHT 4. Robot colours in hair, yellow on toes [11].
+D23 Sniffly Cold: CLEAN no, DELIGHT 4. Orphan crow fragment again [16]; "called everyone else" [10] when Sir Bramble is alone with Mr Parkin in bed.
+D24 Big Race: CLEAN yes, DELIGHT 4.
+
+BATCH
+Average DELIGHT 4.00. CLEAN 18 of 24. One 5, twenty-two 4s, one 3.
+Batch 1 clean 16, batch 2 clean 19, batch 3 clean 18. Delight floor remains high; the gate has not hurt quality.
+
+NEW FAULT CLASSES FOR REGRESSION CORPUS
+1. Orphan payoff fragment: eligibility removes a beat's setup but leaves its closing line (crow, D04/D23). Beats must be atomic: setup and payoff eligible or ineligible together. Lint should catch a paragraph beginning with unattributed speech and no named speaker in scene.
+2. Ending order: goodnight/home before adventure solve (D10). Lint: no goodnight, home journey or final goodnight before solve paragraph.
+3. Solo everyone in object use: cloak everyone squeezed (D17). Cast rule must cover object-use pieces, not only everyone else phrasing.
+4. Body singulars and rainbow body: mitten (D06), robot hair/toes (D22). Needs table should include mitten, hair, toes, nose where kind-inappropriate.
+
+TOP LINES
+- "If nothing is where it should be, turn the map, not the world." (D21)
+- "A cuddle lent is a friend made." (D06)
+- "A song is only lost things, found in the right order." (D09)
