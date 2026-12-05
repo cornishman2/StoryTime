@@ -4258,7 +4258,7 @@ const KIT_LITTLE = {
             label: "Generosity",
             emoji: "🎁",
             acts: [
-                "{Name} had saved a special treat for later: a big, sticky honey biscuit. But then {he} saw a little mouse who had nothing to eat at all. So {Name} broke the biscuit in two, and gave the mouse the bigger half. The mouse's whiskers quivered with happiness.",
+                "{Name} had saved a special treat for later: a big, sticky honey biscuit. But then {he} saw a little mouse called Crumb, who had nothing to eat at all. So {Name} broke the biscuit in two, and gave Crumb the bigger half. Crumb's whiskers quivered with happiness.",
                 "When they stopped for a little rest, {Name} shared everything: the juiciest strawberries, the softest cushion, and the very best spot to sit. \"Sharing makes it taste even better,\" said {friend}. And it really did."
             ],
             echo: "Giving is a funny thing, {Name} thought. It makes you feel richer, not poorer."
@@ -6492,11 +6492,20 @@ const KIT_LITTLE = {
             trouble: [
                 "\"Right,\" said {Name}. \"{pal}, you go over there. Everybody else, stand here, and nobody move until I say.\" Everyone looked at each other. \"Please?\" added {Name}, a little bit late. And everyone laughed."
             ],
+            troubleSmall: [   // V3.45: for a party of three or fewer, only the cast who are there (Muse)
+                "\"Right,\" said {Name}. \"{others}, you stand there, and don't move until I say.\" Then {Name} heard how bossy that sounded. \"Please?\" {he} added, a little bit late, and {others} laughed."
+            ],
             save: [
                 "Everyone was looking all at once, in the same places, over and over. \"STOP!\" said {Name}. Everyone stopped. \"You look there,\" said {Name}. \"You look here. And I'll look in the middle.\" And because everyone had their very own place to look, it wasn't long before somebody found it: {step}! \"Thank you,\" everybody said. \"And now,\" said {Name}, smiling, \"what do all of you think?\" Because a good leader listens, too."
             ],
+            saveSmall: [
+                "They were all looking in the same places, over and over. \"Stop a moment,\" said {Name}. \"{others}, you look over there, and I'll look here.\" And because nobody was looking in the same place twice, it wasn't long before they found it: {step}! \"Good thinking,\" said {others}. \"And now,\" said {Name}, smiling, \"what do you think we should do next?\" Because a good leader listens, too."
+            ],
             saveAny: [
                 "Everything that needed carrying was in a great big muddle. \"Right,\" said {Name}. \"You carry this. You carry that. And you walk at the front.\" And with everybody carrying exactly one thing, nothing got dropped at all. \"Thank you,\" everybody said. \"And now,\" said {Name}, smiling, \"what do all of you think?\" Because a good leader listens, too."
+            ],
+            saveAnySmall: [
+                "Everything that needed carrying was in a great big muddle. \"Right,\" said {Name}. \"{others}, you carry this, and I'll carry that.\" And with each of them carrying just one thing, nothing got dropped at all. \"Good thinking,\" said {others}. \"And now,\" said {Name}, smiling, \"what do you think?\" Because a good leader listens, too."
             ]
         }
     },
@@ -6516,7 +6525,12 @@ const KIT_LITTLE = {
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
             [/\blooked out of the window\b/g, "looked up"],
             [/\bpeeped in through the window\b/g, "peeped down"],
-            [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"]
+            [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
+            [/(\w+)'s pockets were always full of things/g, "$1 always carried a little satchel, full of things"],   // V3.45: no pockets for an animal (Muse)
+            [/'s pockets went rattle/g, "'s satchel went rattle"],
+            [/into (his|her|their) pockets, past/g, "into $1 satchel, past"],
+            [/round (his|her|their) own wrist/g, "round $1 own paw"],
+            [/messy pockets/g, "messy satchel"]
         ],
         machine: [
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
@@ -6525,7 +6539,14 @@ const KIT_LITTLE = {
             [/Then (.+?) got a stitch, and had to stop and catch (his|her|their) breath\./g, "Then $1 got a wobbly wheel, and had to stop and tighten it."],
             [/But after a big deep breath, (he|she|they) (was|were) off again\./g, "But after a quick twist of a spanner, $1 $2 off again."],
             [/'s shoes had been hidden away/g, "'s favourite spanner had been hidden away"],
-            [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a tiny cup of warm oil, which is what robots like best"]
+            [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a tiny cup of warm oil, which is what robots like best"],
+            [/\b(His|Her|Their) heart went thump, thump!/g, "$1 lights went blink, blink!"],   // V3.45 (Muse)
+            [/counted (his|her|their) heartbeats/g, "counted $1 own ticks and whirrs"],
+            [/'s pockets were always full of things/g, "'s little compartments were always full of things"],
+            [/'s pockets went rattle/g, "'s compartments went rattle"],
+            [/into (his|her|their) pockets, past/g, "into $1 compartments, past"],
+            [/round (his|her|their) own wrist/g, "round $1 own arm"],
+            [/messy pockets/g, "messy compartments"]
         ],
         fairy: [
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)

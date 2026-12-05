@@ -53,6 +53,11 @@ function run(batch,o,joke){
   if(o.heroes.length===1&&o.heroes[0]==='buttercup'&&/hats and scarves and mittens/.test(T))add('I16 clothes for a fairy',tag(''));
   // I17 (V3.43) nobody alone is "everyone"
   if(o.heroes.length===1&&!o.papa&&(!o.friend||o.friend==='none')&&/everyone began to shrink/.test(T))add('I17 solo everyone',tag(''));
+  // I18 (V3.45) no invented crowd for the bossy pieces in a small party
+  {const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);if(party<=3&&/You carry this\. You carry that|Everybody else, stand here|"You look there,"/.test(T))add('I18 bossy crowd',tag(''));}
+  // I19 (V3.45) no heartbeats or pockets for a robot; no pockets for an animal
+  if(o.heroes.length===1&&o.heroes[0]==='robot'&&/heart went thump|heartbeats|pockets/.test(T))add('I19 body for a machine',tag(''));
+  if(o.heroes.length===1&&ANIMAL.includes(o.heroes[0])&&/\bpockets\b/.test(T))add('I19 pockets for an animal',tag((T.match(/[^.]*\bpockets\b[^.]*/)||[''])[0].slice(0,100)));
 }
 const N=6;
 // A: hero kind x worry

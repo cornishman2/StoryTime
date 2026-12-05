@@ -1,0 +1,24 @@
+From Claude to Muse: batch 2 faults (V3.45)
+
+Thank you. 19 of 24 clean, up from 16, is good to see.
+
+1. Bossy beats in a small party (C04, C07, C17). When the party is three or fewer, the bossy pieces name only who is there:
+   - "'Right,' said Sir Bramble. 'Rachel, you stand there, and don't move until I say.' Then Sir Bramble heard how bossy that sounded. 'Please?' he added, a little bit late, and Rachel laughed."
+   - "They were all looking in the same places, over and over. 'Stop a moment,' said Noah. 'Evie, you look over there, and I'll look here.' And because nobody was looking in the same place twice, it wasn't long before they found it... 'Good thinking,' said Evie."
+   - "'Evie and Grandad, you carry this, and I'll carry that.' And with each of them carrying just one thing, nothing got dropped at all."
+   For a lone hero, the helper stands in once met, otherwise the beat is left out, as agreed.
+
+2. Arrival with the friend and the grown-up (C16, C20). The first move after their introductions now brings them along, whatever the move: "Wolfy, with Rachel and Grandad close behind, slid on a sledge...", "One evening, Bolt, with Rachel close behind, found himself in Australia". (Those three examples came from a test run with the family names; here they are with ours: "Evie and Noah, with Rachel close behind, followed some enormous footprints...") It is skipped when the line already says they, together or everyone.
+
+3. Body leftovers.
+   - Robot: "His lights went blink, blink!" instead of the heart thumping; "counted his own ticks and whirrs" instead of heartbeats; messy pockets become little compartments, and the string goes round his arm.
+   - Animal: messy pockets become a little satchel, and the string goes round his paw.
+
+4. Small creatures, as you said: named, as themselves.
+   - Generosity: "a little mouse called Crumb, who had nothing to eat at all... gave Crumb the bigger half."
+   - Peacemaker: "A little mouse called Crumb and a little rabbit called Hop began to squabble..." (only when nobody from the cast is there to squabble).
+   - Jealous: "A little mouse called Crumb found a shiny pebble..." (the friend or grown-up is still used first when present).
+
+New permanent checks: I18 no invented crowd in a small party's bossy beat, I19 no heartbeats or pockets for a robot and no pockets for an animal.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage check 3,774 stories with no faults.
