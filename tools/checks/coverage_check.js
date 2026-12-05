@@ -27,6 +27,8 @@ function run(batch,o,joke){
    const hi=sg.findIndex(x=>/^helper\./.test(x));if(hs&&hi>0){const before=P.slice(0,hi).join(' ');if(before.includes(hs)&&/\b(came to see|came along|came by|arrived|appeared)\b/.test(P[hi])&&P[hi].indexOf(hs)<40&&/^(stouch|sintro)/.test(sg[P.findIndex(t=>t.includes(hs))]||''))add('I2 helper met in the season, arrives again',tag(P[hi].slice(0,90)));}}
   // I3 a named friend who came along has a goodnight or a way home
   if(o.friend==='pal:rachel'&&T.includes('Rachel')&&!P.slice(-2).some(t=>t.includes('Rachel')))add('I3 friend disappears at the end',tag(P.slice(-1)[0].slice(0,90)));
+  // I14 the grown-up who came along says goodnight
+  if(o.papa&&pl.papa&&P.slice(0,-2).some(t=>t.includes(pl.papa))&&!P.slice(-2).some(t=>t.includes(pl.papa)))add('I14 grown-up disappears at the end',tag(P.slice(-1)[0].slice(0,90)));
   // I4 an animal hero has no child-only things
   if(o.heroes.length===1&&ANIMAL.includes(o.heroes[0])){const m=T.match(/[^.!?]*\b(bedroom|pyjamas|brushed (his|her) teeth|gone upstairs|tidy room|looked out of the window|peeped in through the window|kiss out of the window|his shoes|her shoes)\b[^.!?]*[.!?]/);if(m&&!/out of the window, (he|she|they) saw/.test(m[0]))add('I4 animal hero given child things',tag(m[0].trim().slice(0,120)));
     const s2=T.match(/[^.!?]*\bsocks\b[^.!?]*[.!?]/);if(s2&&!/tiny socks|bed socks/.test(s2[0]))add('I4 animal hero given child things',tag(s2[0].trim().slice(0,120)));}

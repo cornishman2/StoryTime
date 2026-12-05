@@ -4716,8 +4716,8 @@ const KIT_LITTLE = {
     spell: {
         meet2: "Just then, {naughtyFull} appeared. \"Go away!\" {nhe} snapped, and with a wave of {nhis} hand, a thick, prickly hedge sprang up all around {nhim}, so nobody could get close. \"I don't like anybody, and nobody likes me!\"",
         won: [
-            "{Name} didn't get cross back. Instead, {he} said, very gently, \"You don't seem very happy. Is something wrong?\" At those kind words, there was a flash of golden light, and a dark, tangly spell fell away like an old cobweb. And there stood {spellFull}, blinking and smiling. \"Thank you!\" {nhe} said. \"A horrid spell made me behave like that. Your kindness has broken it!\" And {nhe} put everything right again.",
-            "{Name} and {friend} held hands, and together they said the kindest words they knew: \"We'd like to be your friend.\" POP! The spell burst like a bubble, and there stood {spellFull}, looking so much happier. \"Thank you,\" {nhe} whispered. \"I've been under that spell for such a long time.\" And {nhe} put everything right again."
+            "{Name} didn't get cross back. Instead, {he} said, very gently, \"You don't seem very happy. Is something wrong?\" At those kind words, there was a flash of golden light, and a dark, tangly spell fell away like an old cobweb. And there stood {spellFull}, blinking and smiling. \"Thank you!\" {nhe} said. \"A horrid spell made me behave like that. Your kindness has broken it!\" And {nhe} undid every bit of the mischief {nhe} had made.",
+            "{Name} and {friend} held hands, and together they said the kindest words they knew: \"We'd like to be your friend.\" POP! The spell burst like a bubble, and there stood {spellFull}, looking so much happier. \"Thank you,\" {nhe} whispered. \"I've been under that spell for such a long time.\" And {nhe} undid every bit of the mischief {nhe} had made."
         ],
         join: "{naughty} was there too, now that the spell was broken, smiling from ear to ear."
     },
@@ -5923,7 +5923,7 @@ const KIT_LITTLE = {
             emoji: "🎆",
             endPref: "fireworks",
             intro: [
-                "It was Bonfire Night. Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air.",
+                "It was Bonfire Night. Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air.",   // (animal heroes: see kindSwap)
                 "It was Bonfire Night, the night of sparklers, hot chocolate, and fireworks that go whoosh and fizz."
             ],
             touch: [
@@ -6505,6 +6505,8 @@ const KIT_LITTLE = {
     heroKind: { wolfy: "animal", bunny: "animal", hedgehog: "animal", dragon: "animal", robot: "machine", knight: "person", pirate: "person", buttercup: "fairy" },
     kindSwap: {
         animal: [
+            [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.39 (Muse)
+            [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
             [/\b([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)'s bedroom was very, very untidy\. There were toys on the floor, socks on the chair, and books under the bed\./g, "$1 {was} very, very untidy. Favourite things were never where {he} expected to find them, and everything seemed to have wandered off and hidden."],
             [/put all the toys back on the shelf, and the socks in the drawer\./g, "put everything back where it belonged."],
             [/put a few toys back on the shelf before bed\./g, "put a few favourite things back where they belonged before bed."],

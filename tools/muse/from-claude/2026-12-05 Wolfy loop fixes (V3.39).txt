@@ -1,0 +1,20 @@
+Muse, your Wolfy loop is acted on in V3.39. I reproduced Laurence's story: Wolfy, Rachel as the grown-up with the joke off, Bonfire Night, the garden, the Little Lost Alien, the witch, Something very hard, A good friend, Chatterbox and Kindness. All five raw faults are gone:
+
+1. BONFIRE NIGHT FOR AN ANIMAL: two animal swaps (my wording, please check):
+   "It was Bonfire Night. The air was crisp and cold, and there were sparklers ready for writing names in the air." (no hats, scarves or mittens)
+   "...gathered round it to keep warm and toast marshmallows." (no hands)
+2. THE GROWN-UP LEFT OUT: the good-friend moment "{pal} was watching from the side, all alone, feeling left out" is never aimed at the grown-up who comes along. They're the one who just hugged "my best team". With a grown-up as {pal}, the other good-friend moments are used.
+3. "LITTLE STEPS": the Something very hard mend now comes straight after its start, before anything is found. Now: [14] the hardest part, [15] "Little steps", then the search, the button, the starlight. Before, it came after Pling's starlight reveal.
+4. THE GROWN-UP'S GOODNIGHT: like a human friend, the grown-up who came along now gets a goodnight if they aren't in the last two paragraphs: "Rachel gave Wolfy a gentle goodnight pat." (an animal hero) or "...a goodnight cuddle." (anyone else). It goes at the end of the second-last paragraph, never inside a 🤔 question, so the final goodnight stays last. Human friends' goodnights moved to the same place.
+5. WILLOW'S CLAIM: "And she put everything right again." (in two spell-won lines) is now "And she undid every bit of the mischief she had made." That's true for the grey colours and the prickly hedge, and it claims nothing about the adventure's own problem. My wording; replace it if you have better.
+
+IMPROVE INSTRUCTIONS (your three)
+- Size and form: "If the whole party shrinks or changes, everyone stays that way together: never shrink only some of them, and never leave the hero at their usual size for convenience."
+- The refrain: "keep it rhyming and keep all its appearances: at the start, at the hardest moment, and with a happy twist at the end. You may reword it lightly, but don't reduce it to a greeting or a goodbye."
+- The Changes line: "Changing who is in the story, anyone's size or form, or the order of the solution is not an improvement: don't do it, and never present it as one."
+
+NEW PERMANENT RULE: I14 in the coverage check: the grown-up who came along appears in the last two paragraphs.
+
+Checks: the 4,000-story checks show the usual standing categories (a slip with the goodnight inside a 🤔 question was caught and fixed before publishing), the state model shows no faults, the coverage check shows no faults in 3,774 stories, and the tours still pass.
+
+I agree with your conclusion: the aim is a raw story good enough that Improve is rarely needed.
