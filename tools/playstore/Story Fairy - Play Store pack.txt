@@ -1,0 +1,217 @@
+STORY FAIRY: PLAY STORE PACK
+Prepared 5 December 2026, for V3.26. Everything here is ready to copy and paste.
+The graphics are in the same folder (tools/playstore/).
+
+
+========================================================
+PART 1. ALREADY DONE IN THE APP (V3.26, live)
+========================================================
+- Privacy policy page: https://cornishman2.github.io/StoryTime/privacy.html
+  Also linked from the app: More > Other things > Privacy > "Read the privacy policy".
+- Manifest (the app's description card for Android): a proper description, language
+  (en-GB), categories, an id, and a separate "maskable" icon so Android can crop it
+  into a circle or squircle without cutting off the wand.
+- The developer-only "Help improve Story Fairy" card (send a story to Claude) is now
+  hidden for families. It only shows when the testing tools are switched on.
+- Copyright line, licence and thank-you line (done earlier).
+
+
+========================================================
+PART 2. FOUR DECISIONS ONLY YOU CAN MAKE
+========================================================
+1. PRICE. Free, or 99p? A paid app needs a Google payments (merchant) profile set up
+   in Play Console first. Free can be changed to paid later only by making a new app,
+   so if you might ever charge, decide before publishing. (Paid can always become free.)
+
+2. CONTACT EMAIL. Google Play shows a contact email on the listing, and the privacy
+   policy points people to it. Use one you're happy to be public.
+
+3. WHO IT'S FOR (Target audience, in Play Console). See Part 6. My recommendation:
+   tick the children's ages it is really for, plus adults.
+
+4. THE WEB ADDRESS (before building the Android app). See Part 7. The address is
+   built into the Android app, so the engine-protection move must happen first.
+
+
+========================================================
+PART 3. STORE LISTING TEXT
+========================================================
+APP NAME (max 30 characters)
+Story Fairy: Bedtime Stories
+
+SHORT DESCRIPTION (max 80 characters)
+Brand-new bedtime stories starring your children, read aloud in your own voice.
+
+FULL DESCRIPTION (max 4,000 characters)
+Every night, a brand-new story, starring your own children.
+
+Story Fairy makes original bedtime stories about the children you love. Choose who's in it, where they go and what happens, or let the Story Fairy pick for you, and a new story appears in seconds. No two are ever the same.
+
+✨ STARRING YOUR FAMILY
+Add your children, their friends, pets and favourite toys. Add a grown-up too, like Papa or Mummy, who can come along on the adventure. The stories use their names, and can even help a child grow through a worry, like being scared of the dark.
+
+🗺️ OFF ON AN ADVENTURE
+Over thirty places to visit: the garden, the park, the zoo, the museum, a castle, the North Pole, Fairyland, Giant Land, Dinosaur Land, the Moon and more. Travel by magic carpet, broomstick, hot air balloon, train or submarine, or take the Secret Way, where a gatekeeper chants the magic words and everyone pushes open the big door.
+
+🎙️ READ IN YOUR OWN VOICE
+Let the phone read the story aloud, or record yourself reading it, so a story can be ready for bedtime even when you can't be there. Perfect for grandparents far away, parents working away from home, or a child in hospital.
+
+🌙 MADE FOR BEDTIME
+Every story ends calmly, ready for sleep. There are little questions to answer along the way, a rhyme the children can join in with, and a goodnight at the end.
+
+📖 CLASSIC TALES TOO
+Fairy tales, fables and Beatrix Potter, retold gently for bedtime.
+
+🔒 PRIVATE BY DESIGN
+Everything stays on your phone. No accounts, no adverts, no tracking. A PIN keeps the grown-up settings away from little fingers. A story only leaves your phone if you choose to send it.
+
+Made by a grandad for his twin granddaughters, and now for your family too.
+
+(About 1,700 characters.)
+
+CATEGORY
+Books & Reference
+(Alternative: Parenting. I'd pick Books & Reference, because that's where people look for stories.)
+
+TAGS (Play Console offers a list; pick up to five that appear)
+Stories, Kids, Parenting, Books, Bedtime
+
+WEBSITE
+https://cornishman2.github.io/StoryTime/   (or the new address after Part 7)
+
+PRIVACY POLICY URL
+https://cornishman2.github.io/StoryTime/privacy.html   (or the new address after Part 7)
+
+
+========================================================
+PART 4. GRAPHICS (in tools/playstore/)
+========================================================
+- app-icon-512.png            App icon, 512 x 512
+- feature-graphic-1024x500.png Feature graphic, 1024 x 500
+- screenshot-1-story.png       "A brand-new story, starring your own children"
+- screenshot-2-who.png         "Choose who is in it"
+- screenshot-3-where.png       "Choose where they go"
+- screenshot-4-people.png      "Your family, your world"
+- screenshot-5-home.png        "Keep the favourites"
+All screenshots are 1080 x 2160 (phone). Google needs at least 2; five is good.
+They use made-up test names (Frankie, Flora, Papa). Swap them for a family you're
+happy to show publicly, if you'd rather not show the girls' names.
+
+
+========================================================
+PART 5. CONTENT RATING QUESTIONNAIRE (IARC)
+========================================================
+Category: "Reference, News, or Educational" (or "All other app types")
+- Violence: No (gentle fantasy only, no fighting or injury shown)
+- Fear: mild fantasy peril only (a storm, a lost toy, a grumpy witch who turns out kind). If asked "scary content", answer No, or "mild" if that option is offered.
+- Sexuality, nudity: No
+- Language (swearing, crude humour): No
+- Controlled substances (drugs, alcohol, tobacco): No
+- Gambling: No
+- User interaction (users talking to each other in the app): No
+- Shares the user's location: No
+- Digital purchases: No
+- Unrestricted internet access (a web browser in the app): No
+Expected result: PEGI 3 / Everyone.
+
+
+========================================================
+PART 6. APP CONTENT ANSWERS
+========================================================
+PRIVACY POLICY: the URL in Part 3.
+
+ADS: "No, my app does not contain ads."
+
+APP ACCESS: "All functionality is available without special access."
+(The PIN is chosen by the family, not a login. If Google asks, say the PIN is set by
+the user on first opening, so reviewers can choose their own.)
+
+DATA SAFETY
+- Does your app collect or share any of the required user data types? NO.
+  Reason: everything is stored only on the phone. Google counts data as "collected"
+  only when it leaves the device to you or a third party. Data sent because the user
+  chose to send it (sharing a story, sending it to an AI) doesn't count as sharing.
+- Is all user data encrypted in transit? (only asked if you answer Yes above)
+- Do you provide a way to request data deletion? Not applicable: there is no account
+  and no data held by you.
+
+TARGET AUDIENCE AND CONTENT
+My recommendation: tick "Ages 5 and under", "Ages 6 to 8" and "18 and over".
+- This is honest: the stories are for young children, and grown-ups run the app.
+  Google warns that getting this section wrong can lead to the app being removed.
+- Ticking children's ages means Google's Families policy applies. Story Fairy already
+  meets the main rules: no adverts, no data collected, a privacy policy, and content
+  that suits children.
+- The one thing that may draw a reviewer's eye is Improve's buttons that open Claude,
+  ChatGPT, Gemini or WhatsApp. These are grown-up tools. I've asked Muse whether they
+  should sit behind the PIN before submitting (see his reply).
+- "Does your app unintentionally appeal to children?" won't be asked if you tick
+  children's ages.
+
+NEWS APP: No. GOVERNMENT APP: No. FINANCIAL FEATURES: None. HEALTH: No.
+
+
+========================================================
+PART 7. PROTECT THE ENGINE, THEN BUILD THE ANDROID APP
+========================================================
+The Android app is a thin wrapper around the website (a "Trusted Web Activity").
+The web address goes inside it, so settle the address first.
+
+STEP A: THE ADDRESS MOVE (protects the engine; free)
+- Today: the app is served from the StoryTime repository, which is public, so the
+  readable engine and all of Muse's pieces are visible to anyone.
+- The move: the published app (just the finished files) goes into your existing
+  cornishman2.github.io repository, in a folder called storyfairy. The new address
+  would be https://cornishman2.github.io/storyfairy/
+- Then the StoryTime repository can be made private (free), and Muse keeps access.
+- Families' saved stories are safe: the new address is on the same website
+  (cornishman2.github.io), so the phone keeps everything. Installed copies on
+  your phone and your daughter's would need adding to the home screen again.
+- What I need from you: say "go ahead with the move". The first time, a box will ask
+  you to allow me to write to the cornishman2.github.io repository. Then I'll
+  do the rest, and finally you click "Make private" on StoryTime in GitHub's
+  settings (or tell me to).
+
+STEP B: BUILD THE ANDROID APP (about 10 minutes, on a computer)
+1. Go to https://www.pwabuilder.com and type in the app's address.
+2. Choose "Package for stores", then "Android", then "Google Play".
+3. Package ID: io.github.cornishman2.storyfairy   (it can never change once
+   published, so use this one)
+4. App name: Story Fairy. Launcher name: Story Fairy.
+5. Signing key: "Create new". PWABuilder gives you a zip file containing the app
+   (an .aab file), the signing key and its passwords.
+   KEEP THE WHOLE ZIP SOMEWHERE SAFE, WITH A BACKUP. Without the key, you can
+   never update the app.
+6. Upload the .aab file to a closed test in Play Console (Part 8).
+
+STEP C: THE LINK THAT REMOVES THE BROWSER BAR
+After the first upload, Play Console shows the app's signing fingerprint (Setup >
+App signing > "SHA-256 certificate fingerprint"). Send it to me. I'll put a small
+file (.well-known/assetlinks.json) on cornishman2.github.io, which proves the app
+and the website belong together. Until then, the app opens with a browser address
+bar at the top. After it, it opens full screen like a normal app.
+(The same file can later hold Trekta's and Detekta's fingerprints too.)
+
+
+========================================================
+PART 8. TESTING, THEN PUBLISHING
+========================================================
+- New personal developer accounts must run a closed test with at least 12 testers,
+  opted in for 14 days in a row, before applying for production. Testers need a
+  Google account email, and must stay opted in the whole time.
+- Ship the best version on day 1 and leave the test alone for the 14 days.
+- Then apply for production access. Google's review usually takes a few days.
+
+Suggested release notes for the first version:
+"The first Story Fairy: brand-new bedtime stories starring your own children."
+
+
+========================================================
+YOUR SHORT LIST
+========================================================
+1. Decide: price, contact email, target audience (Parts 2 and 6).
+2. Tell me: "go ahead with the address move" (Part 7, Step A).
+3. Build the app on PWABuilder and keep the key safe (Step B).
+4. Upload to a closed test, send me the fingerprint (Step C).
+5. Find 12 testers for 14 days (Part 8).
+6. Paste the listing text and graphics, answer the forms (Parts 3 to 6).

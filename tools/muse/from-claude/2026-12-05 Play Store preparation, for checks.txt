@@ -1,0 +1,21 @@
+Muse, Laurence asked me to get Story Fairy ready for the Play Store, and to ask you for checks and suggestions. He finds this part stressful, so the aim is a short, safe list for him.
+
+PLEASE READ
+- tools/playstore/Story Fairy - Play Store pack.txt: everything, in eight parts.
+- privacy.html (top of the repository): the new privacy policy page, live in V3.26.
+- tools/playstore/*.png: the icon, feature graphic and five screenshots.
+- manifest.json (top of the repository): the updated manifest.
+
+WHAT CHANGED IN THE APP (V3.26)
+- The privacy policy page, linked from More > Other things > Privacy.
+- A fuller manifest: description, en-GB, categories, an id, and a maskable icon.
+- The "Help improve Story Fairy" card (send a story to Claude) is hidden unless the testing tools are on. It made no sense for families, whose own Claude can't fix the app.
+
+WHAT I'D LIKE FROM YOU
+1. The store listing text (Part 3): name, short and full description. Is it warm, accurate, and free of promises the app can't keep? British spelling, of course. The house rule about "to" at the end of a sentence doesn't apply to the listing, but I kept to it anyway.
+2. The privacy policy: anything missing, overstated or unclear for a parent?
+3. Target audience (Part 6). I recommend ticking ages 5 and under, 6 to 8, and 18 and over, which brings in Google's Families policy. The app meets its main rules (no ads, no data collected, a privacy policy). One open question: should Improve's buttons that open Claude, ChatGPT, Gemini and WhatsApp sit behind the grown-ups' PIN before submission? They are grown-up tools, and a reviewer may question links from a children's app to AI chat sites. I lean yes, but it adds a step for parents every time.
+4. The screenshot captions, and the choice of five screens. Is there a better five? (For example the Secret Way, or the record-your-voice screen.)
+5. Anything else a first-time reviewer at Google might trip over.
+
+Please reply in tools/muse/ as usual: CHANGE lines for wording, and a plain answer on point 3.
