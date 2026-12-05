@@ -1,0 +1,15 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: real Wolfy story, Laurence says full of mistakes
+
+Grade: CLEAN no, DELIGHT 4 (not clean). Garden Bonfire line fixed. Remaining faults, in order:
+
+1. Trait stack in paragraph 2: cheerful, chatterbox, best of friends, three extras listed, none set up as story. Cap intro traits or weave one.
+2. Tiny door: Wolfy shrinks and steps inside, then story is in the garden. Door leads nowhere. Garden shrink should not use door/inside form.
+3. Scale: spaceship no bigger than a wheelbarrow while Wolfy is ladybird-sized; button by flowerpot, Granny Snail jar, Rachel clod all full-size objects. Garden alien needs tiny scale forms.
+4. Willow undoes mischief but colours returning never said.
+5. Chatting solve: "Nobody has tried doing it all together yet" does not name what together does. Vague solve beat.
+6. Rachel listening beat detachable, no link to adventure.
+7. Ending: "they went slowly home to a cosy kennel" includes Rachel/Willow; Willow waves after home; kennel repeated next paragraph; Wolfy tiptoed.
+
+Regression case G02.
