@@ -1,0 +1,59 @@
+WOLFY AND THE LITTLE LOST ALIEN — REVIEW
+
+Paragraph numbers below count the opening paragraph as [1]; the title is not numbered.
+
+CLEAN: no
+DELIGHT: 4 (not clean)
+
+Laurence is right: there are a lot of mistakes. They are not mostly in the Little Lost Alien adventure itself. The story has good bones — Pling, the jar of starlight, Willow, and the mummy blinking back all work. The faults cluster where several systems meet: a fiction animal hero, a human companion, the garden shrink/change, a season touch, the helper, the struggle theme, and a character home.
+
+BRIGHT SPOTS
+- WONDER [9]: "a snail slid past like a slow, shiny bus, and the flowers towered overhead like a forest."
+- LAUGH [14]: Rachel lands with "a great big OOF" and says, "I meant to do that."
+- HEART [16]: Wolfy answers the wicked witch gently: "You don't seem very happy. Is something wrong?"
+- HERO [21]: Wolfy works out the use of the jar: "Hold it up to the star, and catch the sparkle!"
+- JOIN-IN [11], [13], [23]: "Beep, boop, zoom, zoom..."
+- PAYOFF / HEART [23]: the answering blink becomes "Pling's mummy, awake and watching", and Wolfy says, "Home safe."
+
+WHAT WOULD ADD ONE
+Decide the party's scale once, clearly, and let every later piece obey it. If Wolfy and Rachel both shrink/change exactly once, the tiny-garden wonder and the spaceship mending can land without the reader stopping to repair the picture.
+
+FAULTS, GROUPED BY LIKELY ROOT CAUSE
+
+1. THE CHANGE/SHRINK SYSTEM LOSES TRACK OF THE PARTY [7]-[10], [14], [20]-[23], [25]
+This is the big one.
+- [7] Rachel alone "turned into one of the garden folk, no bigger than ladybirds, who could ride on bumblebees and sail on leaves. And she could ride a bumblebee." Wolfy is not changed or shrunk. The singular/plural wording is also tangled ("one of the garden folk... ladybirds, who..."), and the last sentence repeats the bumblebee point.
+- [8] "And Rachel shrank too, until they were all as small as ladybirds." Rachel has already become ladybird-sized in [7]. "Too" implies somebody else shrank first, but Wolfy never did. "They were all" therefore has no clear membership.
+- After that, the story behaves as if the whole party is tiny [9], yet Wolfy remains, on the words given, a big dog. That makes the shared scale of Rachel, Granny Snail, the sparklers [10], Rachel's fall [14], the wheelbarrow-sized spaceship [11], the button, the jar, and the mending [20]-[23] impossible to picture consistently.
+- [25] "everyone turned back into themselves again" includes Wolfy, although Wolfy was never shown changing.
+Likely seam to reproduce: fiction animal hero (Wolfy) + human companion/pal (Rachel) + garden + magic change/shrink. The change system appears to treat Rachel as the person who changes, while the garden shrink-others line still names Rachel as the other person to shrink. Please check the exact current path rather than assuming this wording came from the latest build.
+Acceptance test: for every party member, the story must either change/shrink them exactly once or say explicitly that they stay the same; no already-changed person is shrunk again; later size-dependent pieces agree with that state.
+
+2. THE HELPER IS INTRODUCED TWICE [10], [21]
+- [10] Before the adventure starts, "Granny Snail... handed everyone a sparkler".
+- [21] Much later, "Granny Snail came to see what the fuss was about", as if she is arriving/meeting them for the first time.
+This looks like the Bonfire Night season touch using {helper} before the adventure helper piece. Either a pre-adventure season touch should not name/introduce the helper, or the later helper piece needs an already-met form. The sparkler line also inherits fault 1: a snail handing sparklers to a big dog and a ladybird-sized Rachel, who then write their names in the air.
+Acceptance test: if the helper is named before the adventure, the helper beat cannot use first-arrival wording.
+
+3. HOME, PLACE, WINDOW AND COMPANION DO NOT AGREE [4], [6], [25]-[27]
+- Wolfy's home is "a cosy kennel at the bottom of the garden", yet the carpet journey is "All the way to the garden!" [4], over hills, rivers, rooftops and treetops [6]. If this is a different/magic garden, the story never says so; if it is the same garden, the journey and return make little sense.
+- [26] "Back home, Wolfy looked out of the window..." sounds like a house. [27] He then "tiptoed into a cosy kennel at the bottom of the garden" and the moon peeps "in through the window". The generic house/window ending has not been reconciled with Wolfy's kennel home.
+- Rachel travels home in [25] and then vanishes. She gets no goodnight, home, bed, or farewell in [26]-[27].
+Acceptance test: character-home/place collisions are either avoided or explicitly distinguished; season-end and sleep-ending pieces are compatible with the hero's actual home; a named companion is closed off at the end.
+
+4. THE STRUGGLE/ENCOURAGEMENT BEATS ARRIVE AFTER THE ANSWER [17]-[22]
+- [17] gives the hardest part and Wolfy wanting to stop.
+- [19] Willow "went looking too" and returns with "good news", but the news is only "Keep going, you're nearly there!" She brings no place, trail, object or datum, and nobody has yet been shown looking for the button after [17].
+- [20] the button is found and the starlight lack is stated.
+- [21] Granny Snail supplies the star/jar data and Wolfy has the idea. The solution is now complete in outline.
+- [22] Only then comes "But Wolfy took a deep breath. Little steps... they kept going, together." There is no remaining hard search for this to mend; it interrupts the solve and repeats encouragement already given in [19].
+Please check the ordering rule for the struggle mend: it belongs before the find/helper solution, or should be suppressed when the solution is already in hand. Willow's redeemed-naughty beat should point to something concrete or be treated as encouragement only, not "good news" from looking.
+
+5. SMALLER SEAMS
+- [7] The bumblebee ability is stated twice in consecutive sentences.
+- [21] and [23] both call it the first star; harmless, but the solve could simply say "the star" once it has been established.
+- [24] The bedtime lesson is learned before the journey home, then [26] Wolfy stays up for the last firework. Not a contradiction by itself, but it slightly blunts "the sooner you go to sleep".
+- [26] ends "Then everything was quiet" and [27] repeats "Everything was quiet."
+
+WHAT IS NOT WRONG
+The refrain appears three times and pays off in Pling's farewell. Wolfy, not the helper, has the jar idea. Willow's spell is broken by kindness rather than force. Pling's mummy answering with a blink is a real payoff. Fix the party-state, helper-introduction, home/ending and beat-order seams and this configuration should be strong.
