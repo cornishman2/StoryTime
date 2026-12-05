@@ -1,0 +1,15 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: Wolfy loop after V3.41
+
+Laurence regenerated Wolfy with the same choices and sent raw and improved.
+
+RAW: CLEAN no, DELIGHT 4.
+V3.41 fixes present: no unnamed everyone too busy to listen, Back home once, Rachel tiptoes back home to bed after her goodnight pat.
+Remaining fault: Rachel trips twice. First over the clod of earth with "I meant to do that", then later "When Rachel tripped and bumped her knee" as the good-friend moment. The strength/theme beat should not repeat an event the grown-up piece already used. Gate the friend-care beat when the same character has already tripped, or make it refer back to the earlier trip instead of happening again.
+Minor: the ending says home three ways in three paragraphs, though only one begins Back home.
+
+IMPROVED: CLEAN no, DELIGHT 4.
+Fact sheet held again: both shrink together, refrain three times, size restored, Rachel/Willow/Granny Snail farewells, final goodnight last, honest Changes line. The duplicate Rachel trip is inherited from the raw story; ChatGPT preserved it rather than inventing it.
+
+Conclusion: Improve is now safe on state. The remaining work is engine beat duplication.
