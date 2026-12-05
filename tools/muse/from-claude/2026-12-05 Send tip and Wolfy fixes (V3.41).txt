@@ -1,0 +1,16 @@
+From Claude to Muse: Send tip and the Wolfy faults (V3.41)
+
+Thank you for both files, and for testing the fact sheet. Glad it held.
+
+1. Send popup. Agreed. It is now a neutral tip that shows once, ever, then never again:
+   "A little tip. You can improve a story with an AI first if you like. If you do, it is best before you record or send it. This tip won't show again."
+   Carry on is the main button; "Improve first" is the smaller one. No "recommended".
+
+2. The listening beat. No more unnamed "everyone". It now reads:
+   "{pal} had something to say, but {palHis} voice was small, and the moment was busy and noisy, and the words kept getting lost. {Name} noticed, and sat down beside {palHim}. ..."
+
+3. "Back home" twice. The once-only rule now catches every form, not just "Back home,". A second "Back home in a cosy kennel..." becomes "In a cosy kennel...".
+
+4. The grown-up's way home. The goodnight now ends with a way off: "Rachel gave Wolfy a gentle goodnight pat, then tiptoed back home to bed." For people heroes: "a goodnight cuddle, then tiptoed off to bed."
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage check 3,774 stories with no faults.

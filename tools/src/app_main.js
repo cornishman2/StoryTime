@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.40';
+const APP_VERSION = '3.41';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -994,11 +994,11 @@ function buildStory(o) {
     if (probK === 'treasure' && placeK === 'sea') parts.forEach((p, i) => { parts[i] = p.replace(/\ba sunken treasure chest\b/g, 'an old sunken ship'); });   // V1.74: only one treasure chest in a treasure hunt   // V1.73: only one child there to help   // V1.66: never 'the bottom of the top of'
 
     // V3.31 (Muse, Wolfy review): the ending fits the hero's home, says goodnight to a friend, and doesn't repeat itself
-    { let seenHome = false; for (let i = 0; i < parts.length; i++) if (/^Back home,/.test(parts[i])) { if (seenHome) parts[i] = parts[i].replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()); seenHome = true; } }   // V3.37: "Back home," once only
+    { let seenHome = false; for (let i = 0; i < parts.length; i++) if (/^Back home\b/.test(parts[i])) { if (seenHome) parts[i] = parts[i].replace(/^Back home,? (\w)/, (m, c) => c.toUpperCase()); seenHome = true; } }   // V3.37: "Back home," once only
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
-    if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat' : 'a goodnight cuddle'}.`; }   // V3.39: the grown-up says goodnight too (Muse)
+    if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[lastPlain()] += ` ${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed.`;
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
@@ -2406,13 +2406,14 @@ function whoLine(s) {
 }
 /** A story Story Fairy made that hasn't been through an AI yet (classic tales and stories people send are already finished). */
 const needsImprove = s => !!s && s.kind !== 'classic' && !s.edited && !s.from && !s.reviewing && !!s.plan;
-/** Before recording or sending: a strong nudge to improve it first. */
+/** Before recording or sending: a gentle tip, shown once only (Muse: Send should send). */
 function improveFirst(s, go) {
-    if (!needsImprove(s)) return go();
-    document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve it first?</h3>
-      <p>Stories made by Story Fairy can still have little mistakes. After an AI has improved them, they're much better. ${s.voice ? 'You\'ll need to record it again afterwards, though.' : 'It\'s best to do it before you record or send the story, so you only do it once.'}</p>
-      <button class="go" onclick="sheetClose();openImprove()">✨ Improve it first (recommended)</button>
-      <div class="acts"><button onclick="sheetClose();improveGo()">Carry on anyway</button></div>`;
+    let seen = false; try { seen = localStorage.getItem('sf_improveTip') === '1'; localStorage.setItem('sf_improveTip', '1'); } catch (e) { }
+    if (seen || !needsImprove(s)) return go();
+    document.getElementById('sheet-in').innerHTML = `<h3>A little tip</h3>
+      <p>You can improve a story with an AI first if you like. ${s.voice ? 'You would need to record it again afterwards.' : 'If you do, it is best before you record or send it.'} This tip won't show again.</p>
+      <button class="go" onclick="sheetClose();improveGo()">Carry on</button>
+      <div class="acts"><button onclick="sheetClose();openImprove()">✨ Improve first</button></div>`;
     window.improveGo = go;
     document.getElementById('sheet').classList.add('show');
 }

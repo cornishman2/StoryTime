@@ -6918,7 +6918,7 @@ const KIT_LITTLE = {
             moment: [
                 "When {pal} tripped and bumped {palHis} knee, {Name} was there in a flash, and stayed close until {pal} felt better. That's what good friends do.",
                 "{pal} was watching from the side, all alone, feeling left out. {Name} noticed straight away. \"Come and join in,\" {he} said, and made room. And from that moment on, nobody was left out at all.",
-                "{pal} had something to say, but everyone else was far too busy to listen. {Name} sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} everything, from the beginning to the end, and felt much better."
+                "{pal} had something to say, but {palHis} voice was small, and the moment was busy and noisy, and the words kept getting lost. {Name} noticed, and sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} everything, from the beginning to the end, and felt much better."
             ],
             end: "Being a good friend, {Name} thought, is the best thing of all."
         },
