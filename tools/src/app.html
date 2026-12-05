@@ -14,9 +14,11 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 html{background:#1c2254}
-body{background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%,#251d4f);background-attachment:fixed;color:var(--text);
+body{background:transparent;color:var(--text);
  font-family:"Nunito","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,-apple-system,Roboto,sans-serif;font-size:18px;line-height:1.4;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+/* V3.28: the night sky is pinned to the screen, so long screens never show where it ends (phones ignore background-attachment:fixed) */
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%,#251d4f)}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 #sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.15}50%{opacity:.8}}
@@ -339,7 +341,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.27';
+const APP_VERSION = '3.28';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
