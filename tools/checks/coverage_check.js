@@ -46,6 +46,13 @@ function run(batch,o,joke){
   if(/Then everything was quiet\./.test(T)&&T.split(/Everything was quiet\./).length>1)add('I11 quiet twice',tag(''));
   // I12 a storybook hero never flies to the place they live
   if(pl.transport&&o.heroes.length===1&&!o.heroes[0].startsWith('kid:')){const h=heroesAll()[o.heroes[0]],pw=String((kit.places[pl.place]||{}).place||'').replace(/^the /i,'').toLowerCase();if(h&&pw&&String(h.home||'').toLowerCase().includes(pw)&&sg.some(x=>/^tset\./.test(x)))add('I12 travels to their own home',tag(pl.place));}
+  // I15 (V3.43) no unnamed crowd serving an extra
+  if(/everyone else had gone very quiet|everyone else was far too busy/.test(T))add('I15 unnamed crowd',tag(''));
+  // I16 (V3.43) no clothes, stitches or warm hands for a robot; no clothes for a fairy
+  if(o.heroes.length===1&&o.heroes[0]==='robot'&&/hats and scarves|warm their hands|got a stitch|warm (his|her|their) hands on/.test(T))add('I16 body for a machine',tag(''));
+  if(o.heroes.length===1&&o.heroes[0]==='buttercup'&&/hats and scarves and mittens/.test(T))add('I16 clothes for a fairy',tag(''));
+  // I17 (V3.43) nobody alone is "everyone"
+  if(o.heroes.length===1&&!o.papa&&(!o.friend||o.friend==='none')&&/everyone began to shrink/.test(T))add('I17 solo everyone',tag(''));
 }
 const N=6;
 // A: hero kind x worry

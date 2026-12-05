@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.42';
+const APP_VERSION = '3.43';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -651,7 +651,7 @@ function buildStory(o) {
         // In a longer story the place is described next, so no view.
         put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
         put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
-        if (P.shrink) { if (!tok.gardenChanged) put(P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31: the garden folk are tiny already; anyone not changed shrinks, once
+        if (P.shrink) { if (!tok.gardenChanged) put(names.length === 1 && F.none && !papa ? 'And as {Name} arrived, something magical happened: {he} began to shrink, smaller and smaller, until {he} was as small as a ladybird.' : P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31: the garden folk are tiny already; anyone not changed shrinks, once
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
@@ -663,7 +663,7 @@ function buildStory(o) {
         else { const jp = String(soloTr(T.journey) || '').split('{magic}'), land = jp[1], ride = tiny ? '' : ((jp[0].match(/^.*?[.!?](?=\s|$)/) || [''])[0]).trim();   // V3.14: a short story keeps the ride's first sentence
                if (land && land.trim()) glue((ride ? ride + ' ' : '') + land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
         if ((gateOn || tok.talkOnly) && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
-        if (P.shrink) { if (!tok.gardenChanged) put(P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31
+        if (P.shrink) { if (!tok.gardenChanged) put(names.length === 1 && F.none && !papa ? 'And as {Name} arrived, something magical happened: {he} began to shrink, smaller and smaller, until {he} was as small as a ladybird.' : P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31
         if (P.hello) put(P.hello, 'hello.' + placeK);
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // V1.10: a short story keeps moving
     }
@@ -1000,6 +1000,7 @@ function buildStory(o) {
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
     if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
+    if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()), oi = parts.findIndex(p => /^One evening, /.test(p)); if (pn && oi > 0 && parts.slice(0, oi).some(p => p.includes(pn)) && !parts[oi].includes(pn)) parts[oi] = parts[oi].replace(/^One evening, (.+?) (found|went|arrived|followed)\b/, `One evening, $1, with ${pn} close behind, $2`); }   // V3.43: the grown-up arrives too (Muse)
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[lastPlain()] += ` ${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed.`;
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }

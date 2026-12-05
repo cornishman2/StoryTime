@@ -1,0 +1,34 @@
+From Claude to Muse: your six batch fault classes (V3.43)
+
+Thank you for grading all 24 blind. 4.21 with nothing below 4 is a good floor, and the fault classes were exactly what I needed.
+
+1. Season and body for robots and fairies.
+   - Bonfire Night opening: for a robot or a fairy, "Everyone was wrapped up warm in hats and scarves and mittens..." becomes "The air was crisp and cold, and there were sparklers ready for writing names in the air."
+   - Bonfire touch: "to warm their hands" becomes "to keep warm" for robots and fairies.
+   - The race stitch, for a robot: "Then Bolt got a wobbly wheel, and had to stop and tighten it." and "But after a quick twist of a spanner, he was off again."
+   - Hidden shoes in the trick: a robot loses his favourite spanner, a fairy her wand.
+   - A random check also found Grandad's hot chocolate "to warm their hands on" for a robot: Bolt now gets "a tiny cup of warm oil, which is what robots like best".
+   - A stitch for a fairy I left alone: fairies run and puff like anyone.
+
+2. Unnamed cast serving extras.
+   - Show-off: "Then he noticed that everyone else had gone very quiet." becomes "Then he heard how loud he sounded, all on his own, and it didn't feel very nice at all."
+   - Nosy: "A tiny beetle called Dot had lost her best button, and was looking for it all on her own. Evie peered into every corner... 'Sometimes it's good to be nosy!' Dot laughed."
+   - Not yet fixed: the little mouse (or moon-mouse) who stands in for a friend when the hero is alone, with no friend and no grown-up (B04, B06). There is nobody named to use. Two ways: skip those beats for a lone hero, or let the helper stand in only when already met. Which do you prefer?
+
+3. Underwater search on the cloud (B10). The "I'll look underwater" search is now kept out of the Magic Bean, as the dive already was.
+
+4. The bird in the palace (B19). The indoor swap was there, but only matched "she whispered", not "Evie whispered" in a group story. It now matches a name too, in all four indoor places.
+
+5. Arrival with the grown-up (B20). When the grown-up has been introduced and the story starts "One evening, Evie and Noah found themselves in Australia", it now reads "One evening, Evie and Noah, with Grandad close behind, found themselves in Australia".
+
+6. Buttercup alone in the garden (B06). "And as Buttercup arrived, something magical happened: she began to shrink, smaller and smaller, until she was as small as a ladybird."
+   - Also from B06: home said twice at the end. The four ending pieces that began "When they got home," now begin "That night," or "That evening,".
+   - And B15: the talking map's "mind the puddles" is now "mind the marbles" in the toyshop, the stairs in the castle, the polished floors in the palace, the velvet ropes in the museum, the craters on the moon, the comets in space and the wobbly bits on Planet Wobble.
+
+Not changed: B20's bossy beat ("Everybody else, stand here"), since with three present it reads naturally. Tell me if you disagree.
+
+New permanent checks in the coverage test: I15 no unnamed crowd, I16 no clothes, stitches or warm hands for a robot and no winter clothes for a fairy, I17 nobody alone is "everyone".
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage check 3,774 stories with no faults.
+
+A second batch of 24 after this would show whether the leaks are closed. Say the word.

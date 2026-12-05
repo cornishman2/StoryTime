@@ -3641,7 +3641,7 @@ const KIT_LITTLE = {
                 "{friend} yawned and stretched. \"Bedtime soon,\" {fhe} said. \"Not for me!\" said {Name}, though {he} had to rub {his} eyes."
             ],
             overcome: [
-                "When they got home, {Name} smiled a sleepy smile. \"Do you know,\" {he} said, \"bed is the best place of all, after a big adventure.\" And {he} snuggled down, all by {him}self.",
+                "That night, {Name} smiled a sleepy smile. \"Do you know,\" {he} said, \"bed is the best place of all, after a big adventure.\" And {he} snuggled down, all by {him}self.",
                 "{Name} had learned a secret: the sooner you go to sleep, the sooner it's tomorrow, and the sooner the next adventure begins."
             ]
         },
@@ -3680,7 +3680,7 @@ const KIT_LITTLE = {
                 "\"I bet there's nothing like this on the tablet,\" said {friend}. {Name} laughed. \"No,\" {he} said. \"This is much more exciting.\""
             ],
             overcome: [
-                "When they got home, {Name} didn't ask for the television at all. \"Can we play a game instead?\" {he} asked. \"A real one?\"",
+                "That evening, {Name} didn't ask for the television at all. \"Can we play a game instead?\" {he} asked. \"A real one?\"",
                 "{Name} had found out something wonderful: the very best adventures don't happen on a screen. They happen when you go out and play."
             ]
         },
@@ -3707,8 +3707,8 @@ const KIT_LITTLE = {
                 "{Name} stopped, and looked at the muddle {he} had made. \"Hang on,\" {he} said. And {he} put everything back, one thing at a time, until it was all tidy again."
             ],
             overcome: [
-                "When they got home, {Name} put all the toys back on the shelf, and the socks in the drawer. \"Now I'll always know where everything is,\" {he} said.",
-                "When they got home, {Name} put a few toys back on the shelf before bed. \"When everything has a home, it's easy to find,\" {he} said. And a tidy room is much nicer to sleep in, too."
+                "That evening, {Name} put all the toys back on the shelf, and the socks in the drawer. \"Now I'll always know where everything is,\" {he} said.",
+                "That evening, {Name} put a few toys back on the shelf before bed. \"When everything has a home, it's easy to find,\" {he} said. And a tidy room is much nicer to sleep in, too."
             ]
         },
         jealous: {
@@ -3769,7 +3769,7 @@ const KIT_LITTLE = {
             intro: "{Name} was clever and good at lots of things, and {he} liked everyone to know it. Sometimes {he} showed off just a little bit too much.",
             wobble: [
                 "\"Watch me! Watch me!\" said {Name}, and did a great big jump, and a twirl, and another jump. But nobody was watching, because everyone was busy helping.",
-                "\"I can do it better than anybody,\" said {Name}, puffing out {his} chest. Then {he} noticed that everyone else had gone very quiet."
+                "\"I can do it better than anybody,\" said {Name}, puffing out {his} chest. Then {he} heard how loud {he} sounded, all on {his} own, and it didn't feel very nice at all."
             ],
             overcome: [
                 "Before they set off for home, {Name} thought about {pal}. \"You were really good today,\" {he} said, and {pal} beamed. Cheering for someone else, {Name} decided, felt even better than showing off.",
@@ -6454,7 +6454,7 @@ const KIT_LITTLE = {
                 "Then {Name} noticed a little hiding place that nobody else had even seen. \"I wonder what's inside,\" {he} said, because {he} always wondered. {He} peeked inside, and there was {step}, right in front of {him}. Everybody laughed. \"Sometimes it's good to be nosy!\""
             ],
             saveAny: [
-                "Somebody small had lost something tiny, and everyone else was far too busy to look. But {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. \"Sometimes it's good to be nosy!\" everybody laughed."
+                "A tiny beetle called Dot had lost her best button, and was looking for it all on her own. {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. \"Sometimes it's good to be nosy!\" Dot laughed."
             ]
         },
         daydreamer: {
@@ -6519,7 +6519,18 @@ const KIT_LITTLE = {
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"]
         ],
         machine: [
-            [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"]
+            [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
+            [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
+            [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
+            [/Then (.+?) got a stitch, and had to stop and catch (his|her|their) breath\./g, "Then $1 got a wobbly wheel, and had to stop and tighten it."],
+            [/But after a big deep breath, (he|she|they) (was|were) off again\./g, "But after a quick twist of a spanner, $1 $2 off again."],
+            [/'s shoes had been hidden away/g, "'s favourite spanner had been hidden away"],
+            [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a tiny cup of warm oil, which is what robots like best"]
+        ],
+        fairy: [
+            [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
+            [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
+            [/'s shoes had been hidden away/g, "'s wand had been hidden away"]
         ]
     },
     placeSwap: {
@@ -6623,6 +6634,7 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little snow hare"]
         ],
         moon: [
+            [/"And mind the puddles\."/g, "\"And mind the craters.\""],   // V3.43 (Muse)
             [/very surprised beetle/g, "very surprised moon-mouse"],
             [/a little mouse/g, "a little moon-mouse"],
             [/a hedgehog/g, "a moon-rabbit"],
@@ -6653,6 +6665,7 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         space: [
+            [/"And mind the puddles\."/g, "\"And mind the comets.\""],   // V3.43 (Muse)
             [/very surprised beetle/g, "very surprised space-bug"],
             [/a little mouse/g, "a little space-mouse"],
             [/a hedgehog/g, "a fuzzy star-puppy"],
@@ -6683,6 +6696,7 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         planet: [
+            [/"And mind the puddles\."/g, "\"And mind the wobbly bits.\""],   // V3.43 (Muse)
             [/very surprised beetle/g, "very surprised wobble-bug"],
             [/a little mouse/g, "a little jelly-bug"],
             [/a hedgehog/g, "a bouncy blob"],
@@ -6711,7 +6725,8 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         toyshop: [
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
+            [/"And mind the puddles\."/g, "\"And mind the marbles.\""],   // V3.43 (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
             [/very surprised beetle/g, "very surprised wind-up mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny jigsaw piece. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big kite. \"Too big,\""],
@@ -6757,7 +6772,8 @@ const KIT_LITTLE = {
             [/a sleepy snail and a busy little ant/g, "a sleepy teddy bear and a busy little wind-up mouse"]
         ],
         museum: [
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)   // V3.23: Claude's draft after the toyshop's, checked by Muse
+            [/"And mind the puddles\."/g, "\"And mind the velvet ropes.\""],   // V3.43 (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)   // V3.23: Claude's draft after the toyshop's, checked by Muse
             [/very surprised beetle/g, "very surprised museum mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny fossil shell. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big map of the stars. \"Too big,\""],
@@ -6798,7 +6814,8 @@ const KIT_LITTLE = {
             [/upturned bucket/g, "upturned rock"]
         ],
         castle: [
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
+            [/"And mind the puddles\."/g, "\"And mind the stairs.\""],   // V3.43 (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
             [
                 /looked up at the sky\. "(?:We|I)'d better find somewhere cosy to wait,"/g,
                 "looked out of the window. \"It's getting chilly in here. Let's find somewhere cosy to wait,\""
@@ -6823,7 +6840,8 @@ const KIT_LITTLE = {
             [/a sleepy snail and a busy little ant/g, "a sleepy dormouse and a busy little spider"]
         ],
         palace: [
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
+            [/"And mind the puddles\."/g, "\"And mind the polished floors.\""],   // V3.43 (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
             [
                 /looked up at the sky\. "(?:We|I)'d better find somewhere cosy to wait,"/g,
                 "looked out of the window. \"It's getting chilly in here. Let's find somewhere cosy to wait,\""
@@ -7089,6 +7107,7 @@ const KIT_LITTLE = {
         },
         {
             re: /\{water\}|I'll look underwater/,
+            problems: ["bean"],   // V3.43: up on the cloud there is nothing to dive into (Muse)
             places: ["moon", "space", "planet", "desert", "northpole"]
         },
         {
