@@ -1,0 +1,73 @@
+A NEW PLACE: THE MUSEUM
+
+For Laurence's granddaughters, who are in London this weekend: the dinosaur hall and the great whale are the Natural History Museum, and the rocket gallery and the clocks are the Science Museum. Group: Close to home, with the zoo. The boat does not naturally sail to a museum, so it joins neither the sea route nor the river route. There is no WATER coming-closer line: there is no way to arrive at a museum under water.
+
+Written to the schema in tools/src/kit.js (checked against the zoo, the mountain and the toyshop). One note: like the toyshop, this entry has no "water" field. If the schema wants one, use: water: "the fountain by the front steps".
+
+MAIN ENTRY
+museum: {
+    label: "The Museum",
+    emoji: "🏛️",
+    place: "the museum",
+    Place: "The museum",
+    inPlace: "at the museum",
+    helper: "Walter the watchman, who knew every room in the museum",
+    helperShort: "Walter",
+    hshe: "he",
+    spots: ["the dinosaur hall", "the rocket gallery", "the room of old toys"],
+    snug: "a cosy corner of the dinosaur hall, right under the great tail",
+    sound: "Somewhere in the quiet halls, a great clock ticked, slow and grand.",
+    storm: "Rain began to drum on the glass roof, far above the dinosaur's head.",
+    high: "the top of the rocket",
+    groundIn: "into a big plant pot by the entrance",
+    bridge: "the high bridge across the dinosaur hall",
+    arrive: [
+        "On a wet and windy day, {Name} went to the museum, where it was warm and dry, and every room was full of wonders.",
+        "At last, the museum! {Name} ran up the wide steps, past the carved stone animals, and in through the tall doors, where the dinosaur was waiting."
+    ],
+    there: [
+        "The museum was full of wonders, room after room: a dinosaur as long as a bus, a whale as big as a house, rockets, trains, and clocks that had ticked for two hundred years.",
+        "At the museum, everything was enormous, or tiny, or very, very old: a great blue whale floating overhead, a rocket reaching to the roof, and a tiny clock no bigger than a thimble."
+    ],
+    wander: [
+        "{Name} stood under the great blue whale, and looked up, and up, and felt very small, and very safe.",
+        "{Name} pressed a big brass button, and the old steam engine took a deep breath and turned its great wheels, just once.",
+        "The dinosaur skeleton grinned down at {Name} from high above, and {Name} grinned bravely back."
+    ],
+    heavy: "a great big meteorite",
+    sticks: "long whale ribs",
+    leafy: "soft cushions from the story corner",
+    snugPrep: "in",
+    snugShort: "the dinosaur hall",
+    highShort: "the top of the rocket"
+}
+
+SECRET WAY
+museum: {
+    keeper: {
+        name: "Marble the Museum Cat",
+        kind: "a tabby cat who lived in the museum and knew every room in it",
+        pron: "she",
+        chant: "Past the dinosaur, under the whale, follow the cat with the twitching tail! Rockets above and clocks below, welcome to the museum, quiet as snow!"
+    },
+    start: "There is a secret way to the museum at night, and only a few people know it. It starts at the back of the museum, where a little round door, no bigger than a cat flap, is hidden in the wall under the steps.",
+    go: "{Name} wriggled through, with {friend} close behind{papaWith}.",
+    passage: "A warm, dusty passage ran behind the walls, past the backs of great pictures and under the floors, and now and then, two green eyes shone in the dark ahead.",
+    obstacle: "At the end was a round brass door, green with age. \"Everybody push!\" said {Name}. They pushed and pushed, and click... the little brass door swung open.",
+    view: "There before them was the museum at night, quiet and silver, with the great whale floating overhead and the dinosaur standing tall in the moonlight.",
+    trip: "a big stuffed bear by the door",
+    change: {
+        many: "little mice",
+        one: "a mouse",
+        look: "with soft grey fur and long whiskers, who could slip through the tiniest crack",
+        papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHis} whiskers were the longest of all.",
+        can: "mice can slip through any crack",
+        go: "scurried"
+    },
+    back: "they scurried back through the little brass door{keeperBye}, along the dusty passage, and out under the back steps"
+}
+WHY the mice: the way in is cat-sized, so the way home is mouse-sized, and the keeper being a cat is the joke the family will enjoy. Marble is a friend: in this app, cats and mice can be friends.
+
+COMING CLOSER
+museum AIR: Below stood the museum, grand and stone, with wide steps, tall windows, and a glass roof shining in the light.
+museum GROUND: Then the museum stood ahead, grand and grey, its wide steps busy with people and its tall doors standing open.
