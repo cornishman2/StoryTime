@@ -128,7 +128,7 @@ const KIT_LITTLE = {
             groundIn: "into the soft, brown earth",
             bridge: "a twig bridge over a trickling little stream",
             arrive: [
-                "One evening, {Name} went out into the garden, and found a tiny door at the bottom of the wall. {He} knelt down to look, and whoosh! {He} shrank, as small as a ladybird, and stepped inside.",
+                "One evening, {Name} went out into the garden, and found a tiny door at the bottom of the wall. {He} knelt down to look, and whoosh! {He} shrank, as small as a ladybird, and stepped through, into the very same garden, which suddenly looked as big as a forest.",
                 "Out in the garden, {Name} was picking daisies when a friendly bumblebee buzzed, \"Would you like to see the garden the way I see it?\" And in a twinkling, {Name} was as small as a ladybird."
             ],
             there: [
@@ -6404,7 +6404,7 @@ const KIT_LITTLE = {
                 "{Name} chatted to everyone {he} met, big and small. \"Have you seen anything?\" {he} asked each one, and told them all about the adventure too. Most of them shook their heads. But the very last one nodded. \"I saw something,\" it said. \"Look!\" And there was {step}! All that chatting had paid off."
             ],
             saveAny: [
-                "{Name} chatted away to {pal}, about this and that and everything, telling {palHim} the whole adventure from the very beginning. And right in the middle of the telling, {he} stopped. \"Ooh!\" {he} said. \"Nobody has tried doing it all together yet!\" So everybody joined in, all at once, and the tricky part felt much easier. All that chatting had paid off."
+                "{Name} chatted away to {pal}, about this and that and everything, telling {palHim} the whole adventure from the very beginning. And right in the middle of the telling, {he} stopped. \"Ooh!\" {he} said. \"We've each been trying on our own! What if we all do it at the same time?\" So they counted, one, two, three, and all tried together, all at once, and the tricky part gave way at last. All that chatting had paid off."
             ]
         },
         clumsy: {
@@ -6543,6 +6543,7 @@ const KIT_LITTLE = {
             [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],   // V3.48 (Muse)
             [/\b(Wolfy|Bun|Pip|Prickles|Ember|He|She) had a handful of\b/g, "$1 had a pawful of"],   // V3.49 (Muse)
             [/gently tapped (him|her|them) on the shoulder/g, "gently nudged $1 with a nose"],
+            [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a little bowl of something warm to lap up"],   // V3.51
             [/'s shoes had been hidden away/g, "'s favourite ball had been hidden away"],
             [/looked at (his|her|their) boots\. Oh dear! There was a hole in the toe, and the laces were all tangled\. "These are my favourite boots,"/g, "looked at $1 two favourite toys. Oh dear! One had a hole in it, and the other had lost its squeak. \"These are my favourite toys,\""],
             [/\b(His|Her|Their) boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow\./g, "$1 toys had been mended! The hole was sewn up with tiny, tiny stitches, and the squeak was back."],
@@ -6592,6 +6593,15 @@ const KIT_LITTLE = {
         ]
     },
     placeSwap: {
+        garden: [   // V3.51: ladybird-sized things in the garden (Muse)
+            [/no bigger than a wheelbarrow/g, "no bigger than an acorn"],
+            [/\ba jarful of\b/g, "an acorn cup full of"],
+            [/\ba jar\b/g, "an acorn cup"],
+            [/\bA jar\b/g, "An acorn cup"],
+            [/\bthe jar\b/g, "the acorn cup"],
+            [/\bThe jar\b/g, "The acorn cup"],
+            [/\bjar\b/g, "acorn cup"]
+        ],
         sea: [
             // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)
             [/took a big breath, even though (he|she|they) didn't really need one, and dived into [^.]+\. Down at the bottom, among the waving weeds,/g, "swam down among the waving weeds, where the water was quiet and green. And there, among them,"],
@@ -6994,7 +7004,7 @@ const KIT_LITTLE = {
             moment: [
                 "When {pal} tripped and bumped {palHis} knee, {Name} was there in a flash, and stayed close until {pal} felt better. That's what good friends do.",
                 "{pal} was watching from the side, all alone, feeling left out. {Name} noticed straight away. \"Come and join in,\" {he} said, and made room. And from that moment on, nobody was left out at all.",
-                "{pal} had something to say, but {palHis} voice was small, and the moment was busy and noisy, and the words kept getting lost. {Name} noticed, and sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} everything, from the beginning to the end, and felt much better."
+                "{pal} had something to say, but {palHis} voice was small, and the moment was busy and noisy, and the words kept getting lost. {Name} noticed, and sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} what {palHe} had noticed: a little clue, right under their noses, that nobody had spotted. It helped, and {pal} felt much better for being heard."
             ],
             end: "Being a good friend, {Name} thought, is the best thing of all."
         },
@@ -7189,7 +7199,7 @@ const KIT_LITTLE = {
             problems: ["poorly", "elves"]
         },
         {
-            re: /Nobody has tried doing it all together yet/,
+            re: /We've each been trying on our own/,
             problems: ["race"]
         },
         {
@@ -7263,7 +7273,7 @@ const KIT_LITTLE = {
             places: ["sea", "moon", "space"]
         },
         {
-            re: /Nobody has tried doing it all together yet/,
+            re: /We've each been trying on our own/,
             problems: ["tries"]
         },
         {

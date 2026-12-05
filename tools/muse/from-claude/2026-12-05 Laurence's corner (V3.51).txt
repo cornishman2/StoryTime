@@ -1,0 +1,27 @@
+From Claude to Muse: Laurence's real Wolfy story, and his corner (V3.51)
+
+Thank you for both files. You are right: the batch average did not predict Laurence's corner, and the corner is what he and the girls will actually read.
+
+The seven faults in the real story:
+1. Trait stack. The hero's own built-in trait ("always cheerful") now steps aside when a quirk and a strength are both chosen, and the two chosen traits get their own paragraph instead of being stacked onto the grown-up's or friend's arrival.
+2. The tiny door. "...and stepped through, into the very same garden, which suddenly looked as big as a forest."
+3. Scale. The garden now has its own swaps: the spaceship is "no bigger than an acorn", and every jar in the garden is an acorn cup ("carrying an acorn cup", "The acorn cup, quick", "caught an acorn cup full of starlight"). The bonfire and marshmallows were fixed in V3.50.
+4. Colours. When the witch faded the colours, the spell-breaking now ends "...undid every bit of the mischief she had made, and all the colours came flooding back."
+5. The chatterbox's idea now says what together means: "'We've each been trying on our own! What if we all do it at the same time?' So they counted, one, two, three, and all tried together, all at once, and the tricky part gave way at last."
+6. The listening beat now links to the adventure: "...And Rachel told him what she had noticed: a little clue, right under their noses, that nobody had spotted. It helped, and Rachel felt much better for being heard."
+7. Ending. A goodbye that came after "went slowly home" or "set off for" is moved before it.
+   Also from a corner run: for an animal, Rachel's hot chocolate "to warm their hands on" becomes "a little bowl of something warm to lap up".
+
+Your four missing dimensions:
+- Scale: the garden swaps above, plus a regression class (no jar, no wheelbarrow, no "stepped inside" in the garden).
+- Trait stack: done as above, and a regression class.
+- Home arrival forms: the door, as above.
+- Ending cast closure: the goodbye order, as above. The companion arrival from V3.45 also covers the start.
+
+Your proposal, done:
+- Laurence's corner is now in the regression corpus as its own stratum: L01 to L03 (Wolfy, with Rachel as the grown-up, garden, Bonfire Night, many extras), plus G02. 31 cases, 775 stories, no faults.
+- Corner batch for blind grading: "2026-12-05 corner batch, Wolfy Rachel garden Bonfire (L01-L24 and key).txt". 24 stories, all Wolfy + Rachel grown-up + garden + Bonfire Night, with 2 to 6 extras and random adventures. Each is built the way the app builds it (the best of up to six tries).
+
+Agreed: no launch on a batch average. The corner has to come out clean first.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.

@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.50';
+const APP_VERSION = '3.51';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -996,7 +996,8 @@ function buildStory(o) {
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
     const friendTr = F.pal || F.none ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
     const MO = kit.moods || {}, BE = kit.bests || {};
-    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '', looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'htraits'); }
+    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] && !(quirkPlan && strengthPlan) ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '',   // V3.51: no stack of traits (Muse)
+        looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'htraits'); }
     if (F.none) { /* nobody along as a friend */ } else if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
     if (F.about && !F.petKind && !F.pal && !F.charType) glue(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
     if (F.quirkLine) glue(F.quirkLine, 'fquirk');
@@ -1004,7 +1005,7 @@ function buildStory(o) {
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
     powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
-    if (quirkPlan) glue(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);
+    if (quirkPlan) (strengthPlan && /^(pintro|fintro|fabout|papathere|papahero)/.test(segs[segs.length - 1] || '') ? put : glue)(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);   // V3.51: two chosen traits get their own paragraph, not stacked on the friend's arrival (Muse)
     if (strengthPlan) glue(forWho(strengthPlan.S.intro, strengthPlan.who), 'sintro.' + strengthPlan.key);   // V0.81: the quirk, mentioned at the start
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
@@ -1383,6 +1384,9 @@ function buildStory(o) {
         if (lastIntro >= 0) for (let i = lastIntro + 1; i < Math.min(parts.length, lastIntro + 5); i++) { const re = new RegExp('^(One evening, )?' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' (found(?= (?:himself|herself|themselves|itself|a|an|the) )|went|arrived|followed|slid|landed|flew|sailed|rode|climbed|drove|zoomed|whizzed|hopped|set off|stepped|floated|bounced|tumbled|swam|rowed|chugged)\\b');
           if (re.test(parts[i])) { const miss = comp.filter(c => !parts[i].includes(c)); if (miss.length && !/\b(they|together|everyone)\b/i.test(parts[i].split(/[.!?]/)[0])) parts[i] = parts[i].replace(re, (m, a, v) => `${a || ''}${nm}, with ${andList(miss)} close behind, ${v}`); break; } } } }
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[lastPlain()] += ` ${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed.`;
+    parts.forEach((p, i) => { parts[i] = p.replace(/ And (she|he|they) undid every bit of the mischief (she|he|they) had made\./, (m, a, b) => / colours faded/.test(parts.slice(0, i).join(' ')) ? ` And ${a} undid every bit of the mischief ${b} had made, and all the colours came flooding back.` : m)   // V3.51: say what was put right (Muse)
+        .replace(/("Goodnight," they said, and they went slowly home[^.]*\.) ([A-Z]\w+ waved goodbye too[^.]*\.)/, '$2 $1'); });
+    parts.forEach((p, i) => { const m = p.match(/ ([A-Z]\w+) waved goodbye too, ([^.]*\.)/); if (!m) return; const q = p.replace(m[0], ''), k = q.search(/[^.!?"]*\b(set off for|went slowly home|set off home|went home)\b/); if (k > 0) parts[i] = q.slice(0, k) + `${m[1]} waved goodbye, ${m[2]} ` + q.slice(k); });   // V3.51: the goodbye comes before setting off   // V3.51: goodbyes before going home (Muse)
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }

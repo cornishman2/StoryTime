@@ -33,12 +33,16 @@ const CASES={
  E22:{"heroes": ["robot"], "friend": "puppy", "place": "faraway", "transport": "hovercraft", "problem": "elves", "season": "summer", "length": "medium"},
  F09:{"heroes":["bunny"],"strength":"generous","place":"pudding","transport":"secret","problem":"treasure","length":"long","quirk":"daydreamer"},
  F20:{"heroes":["wolfy"],"friend":"puppy","place":"northpole","transport":"secret","problem":"poorly","worry":"greedy","length":"medium","papa":true,"quirk":"daydreamer"},
- G01:{"heroes":["wolfy"],"friend":"pal:rachel","place":"garden","season":"bonfire","length":"medium"}
+ G01:{"heroes":["wolfy"],"friend":"pal:rachel","place":"garden","season":"bonfire","length":"medium"},
+ G02:{"heroes":["wolfy"],"friend":"pal:rachel","place":"garden","season":"bonfire","problem":"alien","naughty":"witch","quirk":"chatterbox","strength":"goodfriend","length":"medium"},
+ L01:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"alien","naughty":"witch","quirk":"chatterbox","strength":"goodfriend","length":"medium"},
+ L02:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","worry":"missing","quirk":"pockets","themes":["kindness"],"length":"medium"},
+ L03:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"treasure","object":"map","power":"magic","worry":"showoff","length":"long"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
 Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
- const o=Object.assign(CHOICE0(),c);let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
+ if(gp){gp.name=c._grown||'Grandad';gp.pron=c._grown?'she':'he';}const o=Object.assign(CHOICE0(),c);delete o._grown;let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
  n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},one=o.heroes.length===1,h=o.heroes[0];
  const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);
  const ex=re=>id+': '+((T.match(re)||[''])[0]).slice(0,110);
@@ -69,6 +73,12 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(one&&ANIMAL.includes(h)&&/(Wolfy|Pip|Prickles|Ember|He|She) had a handful|tapped (him|her) on the shoulder/.test(T))add('animal handful or shoulder',ex(/[^.]*(handful|on the shoulder)[^.]*/));
  // V3.50: a season in the garden is at home and ladybird-sized (Laurence's real story)
  if(o.place==='garden'&&/Even in the garden|toast marshmallows|warm (their|his|her) hands/.test(T))add('garden season touch',ex(/[^.]*(Even in the garden|toast marshmallows|warm (their|his|her) hands)[^.]*/));
+ // V3.51: Laurence's real Wolfy story (G02)
+ if(o.place==='garden'&&/stepped inside\.|no bigger than a wheelbarrow|\bjar\b/.test(T))add('garden scale or door',ex(/[^.]*(stepped inside\.|no bigger than a wheelbarrow|carrying a jar|in a jar\b)[^.]*/));
+ if(/ colours faded/.test(T)&&/undid every bit of the mischief/.test(T)&&!/colours came flooding back/.test(T))add('colours never come back',id);
+ if(/Nobody has tried doing it all together yet/.test(T))add('vague chatterbox solve',id);
+ if(o.quirk&&o.strength&&P.some(p=>{const n=(p.match(/\b(was a chatterbox|was always the very best of friends|was always cheerful|was a bit of a slowcoach|was very nosy|could be a little bit bossy|was a little bit clumsy|was a daydreamer)\b/g)||[]).length;return n>=3}))add('trait stack',id);
+ {const k=P.findIndex(p=>/waved goodbye too/.test(p));if(k>=0&&/went slowly home[^.]*\.[^"]*waved goodbye too/.test(P[k]))add('goodbye after going home',id);}
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
