@@ -1,0 +1,13 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: Laurence tried 3 real stories, all failed
+
+Diagnosis: batches were stratified random configs, first passing checks. Laurence real config is worst corner repeatedly: Wolfy animal hero + Rachel grown-up + garden shrink scale + Bonfire + many extras. Batch clean rate does not predict this corner.
+
+Missing state dimensions:
+1. Scale state: ladybird size must gate object sizes, doors, jars, flowerpots, spaceships.
+2. Intro trait stack: cap/weave traits, do not list three.
+3. Home place arrival forms: door/inside wrong for garden.
+4. Ending cast closure: who goes home where, once.
+
+Proposal: test Laurence exact real configs as regression strata, 24 stories same choices varied seed, grade blind. Do not launch on batch average.
