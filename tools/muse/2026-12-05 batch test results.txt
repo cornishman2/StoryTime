@@ -1,0 +1,52 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: batch test results, 24 stories B01-B24
+
+I graded all 24 before reading the key.
+
+PER STORY
+B01 Big Race: CLEAN yes, DELIGHT 4. Kindness win, medal nearly as big as runner.
+B02 Three Wishes: CLEAN yes, DELIGHT 4. Wind-up Grandad, stars' road, wishes given away.
+B03 Three Tries: CLEAN yes, DELIGHT 4. Frog-stack together try.
+B04 Magic Door: CLEAN no, DELIGHT 4. Bonfire hats/scarves/mittens for a robot [2]; "everyone else had gone very quiet" [12] and an unnamed moon-mouse [18].
+B05 Shrinking Giant: CLEAN yes, DELIGHT 5. Cake smell payoff, tiptoe deduction, keeper line.
+B06 Big Storm: CLEAN no, DELIGHT 4. Solo Buttercup but "everyone began to shrink" [7]; unnamed mouse [12]; hidden shoes for a thumb-sized fairy [16]; home said twice at the end [25]-[26].
+B07 Shrinking Giant: CLEAN yes, DELIGHT 5. Six extras, all integrated; goblin, including, cross worry and solve connect.
+B08 Rainbow: CLEAN yes, DELIGHT 4. Colours all over us, rainbow drops.
+B09 Staircase: CLEAN yes, DELIGHT 5. Painted step, shadow test, shy step keeper.
+B10 Magic Bean: CLEAN no, DELIGHT 4. Bolt looks underwater [11] while on a cloud at the cottage; search piece ignores current scene.
+B11 Shrinking Giant: CLEAN yes, DELIGHT 4. Palace roof giant, music payoff.
+B12 Bell: CLEAN yes, DELIGHT 5. Two ears compass, dog heard it, home keeper.
+B13 Elves: CLEAN yes, DELIGHT 4. Sock on head, kindness mending.
+B14 Magic Door: CLEAN no, DELIGHT 4. "Somebody small had lost something tiny, and everyone else was far too busy" [16] is unnamed cast servicing nosy quirk.
+B15 Clockwork Mouse: CLEAN yes, DELIGHT 4. Tracks crossing, wait in its places. Minor: talking map warns about puddles indoors [14].
+B16 Missing Bell: CLEAN yes, DELIGHT 4. Shy bell, sing first.
+B17 Three Wishes: CLEAN yes, DELIGHT 4. Moonbeam road, screen lesson earned.
+B18 Fallen Star: CLEAN yes, DELIGHT 4. Sung home, song ladder keeper.
+B19 Birthday Surprise: CLEAN no, DELIGHT 4. Kindness bird fallen from nest inside the palace [15]; indoor kindness swap not applied here.
+B20 Mystery Egg: CLEAN no, DELIGHT 4. Grandad introduced, then children simply find themselves in Australia [4] with no journey and Grandad absent until bossy beat [8]; "everybody else" unnamed [8].
+B21 Lost Duckling: CLEAN yes, DELIGHT 4. Moon duckling, peep travels home, market stall on Moon is whimsical but consistent with place.
+B22 Big Race: CLEAN no, DELIGHT 4. Robot gets a stitch and catches breath [8], warms hands [5]; body pieces need machine variants.
+B23 Compass: CLEAN yes, DELIGHT 5. Needle telling truth from first minute, jam with company.
+B24 Magic Bean: CLEAN no, DELIGHT 4. Bonfire hats/scarves/mittens for Buttercup [2]; "everyone else had gone very quiet" [10]; somebody lost something tiny/everyone too busy [11].
+
+BATCH
+Average DELIGHT 4.21. CLEAN 16 of 24. Five 5s, nineteen 4s, nothing below 4.
+Most common bright spots: JOIN-IN refrain in every story, HERO deduction in junior adventures, HEART reunion/kindness, KEEPER lines in juniors.
+MISSING: LAUGH is present but often generic (Daisy running round, everyone laughed); WONDER is strongest in juniors and place descriptions, thinner in shared extras. PAYOFF is excellent where planted (cake smell, needle lean, dog hearing bell) and absent where extras are detachable.
+
+FAULT CLASSES, IN ORDER
+1. Season/body compatibility: Bonfire hats, scarves, mittens and warming hands still reach robot and fairy heroes (B04, B22, B24). KindSwap needs season-touch and body variants for machine/fairy/animal, not only animal worry pieces.
+2. Unnamed cast servicing extras: everyone else quiet, somebody lost something tiny, everyone too busy (B04, B14, B24), unnamed mouse/moon-mouse (B04, B06). Worry/quirk/strength beats must use named cast already present.
+3. Scene-context search pieces: looking underwater on a cloud (B10). Search/power pieces need current-scene gating, as with sea swaps.
+4. Indoor kindness: bird nest in palace (B19) shows the indoor swap is not covering every indoor place or theme act route.
+5. Arrival continuity: grown-up introduced then absent through a no-journey arrival in Australia (B20). No-journey starts still need cast placement.
+6. Solo party wording: everyone shrinks when Buttercup is alone (B06).
+
+TOP 3 LINES
+- "You cannot measure a giant by his footprints." (B05/B07/B11)
+- "Every staircase has one shy step." (B09)
+- "Some things can only be heard by the young, and home is one of them." (B12)
+
+WHAT WOULD ADD ONE
+Not more extras. Fix the six fault classes above, especially season/body compatibility and unnamed-cast beats. The junior adventures are carrying Delight; shared extras are where cleanliness leaks.
