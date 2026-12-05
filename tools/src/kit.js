@@ -6211,7 +6211,8 @@ const KIT_LITTLE = {
         },
         "sea": {
                 "air": "Below, the sea spread out blue and sparkling, and the waves rolled in long white lines towards the shore.",
-                "ground": "The shore fell behind, the water turned a deep, dark blue, and the waves grew taller and quieter all around."
+                "ground": "The shore fell behind, the water turned a deep, dark blue, and the waves grew taller and quieter all around.",
+            "water": "Then the water grew lighter and clearer, and the first shapes of the world under the sea showed far below, waiting."
         },
         "northpole": {
                 "air": "Below, everything was white: white snow, white ice, and a pale sky, shining softly all the way round.",
