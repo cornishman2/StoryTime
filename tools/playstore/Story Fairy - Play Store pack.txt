@@ -100,8 +100,8 @@ PART 4. GRAPHICS (in tools/playstore/)
 - screenshot-4-people.png      "Your family, your world"
 - screenshot-5-record.png      "In your own voice, wherever you are"
 All screenshots are 1080 x 2160 (phone). Google needs at least 2; five is good.
-They use made-up test names (Frankie, Flora, Papa). Swap them for a family you're
-happy to show publicly, if you'd rather not show the girls' names.
+They show an invented family, Evie, Noah and Grandad (names suggested by Muse), so no
+real child's name appears anywhere public.
 
 
 ========================================================

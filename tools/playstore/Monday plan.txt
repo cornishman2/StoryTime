@@ -37,8 +37,8 @@ MONDAY PLAN: DOMAIN, NEW ADDRESS, PLAY PACKAGE
 LATER THE SAME WEEK: THE WEBSITE, BELOW THE SIGNPOST (Muse, agreed with Laurence)
 - A free weekly story on the front page, exactly as the engine made it, labelled
   "Made by Story Fairy in seconds, exactly as it came out." No improved version beside it.
-- A made-up family only. NOT Frankie and Flora: they are Laurence's real granddaughters.
-  The store screenshots will be retaken with the same made-up family.
+- The invented family only: Evie, Noah and Grandad (Muse's names). NOT Frankie and
+  Flora: they are Laurence's real granddaughters. Store screenshots retaken with them.
 - Rotate places and adventures; only clean, high-scoring stories go up, each dated.
 - Run by a weekly scheduled task: it makes a story, runs the usual checks, and posts it
   only if it passes. No good story, no post: the page keeps last week's.
