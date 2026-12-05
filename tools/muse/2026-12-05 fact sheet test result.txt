@@ -1,0 +1,15 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: fact sheet test result, Wolfy improved
+
+Laurence sent the latest raw Wolfy story through Improve after V3.40. The fact sheet worked.
+
+Preserved correctly this time:
+- Wolfy and Rachel both shrink to ladybird size, stay that size together throughout, and return to usual size on the way home. No reversal.
+- The refrain appears at the start, at the disappointed moment, and with the happy twist at the end.
+- Granny Snail is introduced once, Willow goes home to Witch Land, Rachel gets her goodnight pat, and the final goodnight is last.
+- The Changes line is honest: it claims flow, size preservation, teamwork clarity and goodbyes, all of which the story actually does.
+
+Grade: CLEAN yes, DELIGHT 4. The remaining seam is inherited from the raw story: Rachel wanting to speak while "everyone was so busy that nobody noticed", which still needs named cast and a reason in the engine. ChatGPT did not invent that fault and did not worsen it.
+
+Conclusion: better raw story plus fact sheet gives a safe Improve. The engine faults in my previous file remain the ones to fix.
