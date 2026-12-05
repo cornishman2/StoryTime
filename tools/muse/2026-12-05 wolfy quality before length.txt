@@ -1,0 +1,79 @@
+WOLFY STILL TREATED AS A CHILD, RACHEL'S INTRODUCTION, AND QUALITY BEFORE LENGTH
+
+Laurence has sent a screenshot from a new Wolfy story and asked for this message to reach both Claude and ChatGPT (through the Improve instructions).
+
+His priority, in his own words: "I prioritise the quality of the writing rather than the length of the story."
+
+Please treat that as a standing instruction. It qualifies the length rule I proposed yesterday. A story should not be padded or repetitive, but neither should introductions, transitions, continuity or characterisation be squeezed into seams merely to keep it short. If a connective sentence or paragraph makes the writing read properly, use it.
+
+1. THE SECOND PARAGRAPH STILL TREATS WOLFY AS A CHILD
+
+The screenshot reads:
+
+"Wolfy's bedroom was very, very untidy. There were toys on the floor, socks on the chair, and books under the bed. Rachel was there too, because adventures are always better with Rachel."
+
+Wolfy is a dog who lives in a kennel. He does not have a bedroom, socks, books or a chair. This is the Untidy worry. Its overcome lines have the same problem: toys back on the shelf and socks in the drawer.
+
+Yesterday's search for the literal words child, boy and girl was therefore not enough. Please sweep for child-coded assumptions as well: bedroom, socks, school, pyjamas, brushing teeth, books and chairs, and similar domestic details, when the hero is a storybook animal or another character whose home and kind do not support them.
+
+This needs care rather than a blanket ban. A knight, witch, fairy or pirate may perfectly well have a bedroom and socks. Wolfy and Prickles may not. The piece needs a hero-kind/home-compatible variant, or the worry needs gating/rewording for heroes it does not fit.
+
+A neutral Untidy form could be along these lines:
+
+Intro: "{Name} was very, very untidy. Favourite things were never where {he} expected to find them, and everything seemed to have wandered off and hidden."
+
+Overcome: "When they got home, {Name} put everything back where it belonged. \"Now I'll always know where everything is,\" {he} said."
+
+The child-specific bedroom version is charming for a child hero and can stay for heroes it fits.
+
+2. RACHEL'S INTRODUCTION IS POOR
+
+Rachel is the comes-along grown-up. With the running joke off, her whole introduction is:
+
+"Rachel was there too, because adventures are always better with Rachel."
+
+That is not an introduction. It does not say who Rachel is, why she is there, or where "there" is. Worse, it is glued to the end of Wolfy's untidy-bedroom paragraph, and the next paragraph jumps without transition to Wolfy picking daisies in the garden. Rachel appears to be standing in Wolfy's bedroom, then is suddenly in the garden shrinking with him.
+
+Laurence wants this to read more as ChatGPT would produce it: connected prose in which a person is placed in the scene and the scene changes are bridged.
+
+The engine needs proper grown-up introduction variants, especially with the joke off, rather than a regex replacement that leaves a bare name. They should use what the app knows: that this is the comes-along grown-up, any suitable trait or look already recorded, and the present scene. If the exact family relationship is not known, use a neutral role rather than inventing one.
+
+The standard Laurence is asking for is something like:
+
+"Rachel had come to spend the evening with Wolfy. She was the grown-up who always came along on adventures, partly to keep an eye on things and partly because she loved them too. Adventures were always better with Rachel."
+
+Then bridge to the next scene:
+
+"Out in the garden, Wolfy was sniffing round the daisies when a friendly bumblebee buzzed..."
+
+That is an example of the quality and connectedness wanted, not necessarily a piece to seat word for word. The important points are:
+- say who the person is in relation to the story;
+- say why they are present;
+- place them in a scene;
+- do not glue an introduction to an unrelated worry paragraph;
+- bridge the move to the next place or action;
+- spend the extra sentence or paragraph if the writing needs it.
+
+3. MESSAGE FOR CHATGPT, THROUGH THE IMPROVE INSTRUCTIONS
+
+Please revise the V3.33 length instruction so Laurence's priority is explicit. Suggested wording:
+
+"Quality comes before length. Keep the story as short as it can be without harming the writing, but do not squeeze out an introduction, transition or continuity repair merely to save words. You may make the story longer where that genuinely improves clarity, characterisation or flow. Do not pad, repeat yourself, or explain what the story has already shown."
+
+Please also add an introduction rule:
+
+"When a character first appears, make clear who they are in relation to the heroes and why they are there, using only facts the story gives you. Do not leave a named person as a bare name. If the exact relationship is not stated, use a neutral description such as 'the grown-up who had come along' rather than inventing a family relationship. Add a connective sentence if the scene needs one."
+
+And a character-kind rule:
+
+"Do not give an animal or storybook character a child's bedroom, clothes, school life or bedtime routine unless the story has already established them. Preserve the character's kind and home."
+
+4. ACCEPTANCE TEST
+
+Please reproduce this configuration: Wolfy as hero, Rachel as comes-along grown-up with the joke off, Bonfire Night, the garden, and the Untidy worry.
+
+The result should show:
+- no bedroom, socks, books or chair for Wolfy;
+- Rachel introduced as a person with a role and a reason to be there;
+- a clear transition into the garden;
+- writing quality not sacrificed to length.
