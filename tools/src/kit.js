@@ -1894,7 +1894,7 @@ const KIT_LITTLE = {
                         "They all sat together, cosy and close, and listened to the storm far above. Whoosh... swish... whoosh. It sounded almost like a lullaby. \"Storms aren't so bad when you have friends,\" said {Name}. Soon the water was calm again, and the moonlight came shimmering down to say goodnight."
                     ]
                 },
-                museum: {   // V3.23: Claude's draft, for Muse to check
+                museum: {   // V3.23: Claude's draft, checked by Muse
                     start: [
                         "Big grey clouds rolled across the moon. {storm} Then drip, drip, drip went a little leak high above, and a chilly draught whistled down the long halls. \"Oh my,\" said {Name}. \"We'd better find somewhere cosy to wait for the storm to pass.\"",
                         "Suddenly, the moon disappeared behind the clouds. {storm} A little leak high above went drip, drip, drip. \"I think we'd better find somewhere cosy to wait,\" said {Name}."
@@ -6714,7 +6714,7 @@ const KIT_LITTLE = {
             [/a big, low branch/g, "a big, low curtain pole"],
             [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"]
         ],
-        museum: [   // V3.23: Claude's draft, after the toyshop's, for Muse to check
+        museum: [   // V3.23: Claude's draft after the toyshop's, checked by Muse
             [/very surprised beetle/g, "very surprised museum mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny fossil shell. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big map of the stars. \"Too big,\""],
@@ -6987,7 +6987,7 @@ const KIT_LITTLE = {
         desert: ["a cool drink of water", "a sparkly pink crystal from the sand"],
         japan: ["a little drawing", "a paper crane"],
         toyshop: ["a shiny new button", "a little wooden spinning top"],
-        museum: ["a postcard of the great blue whale", "a little toy rocket from the museum shop"],   // V3.23: Claude's draft, for Muse to check
+        museum: ["a postcard of the great blue whale", "a little toy rocket from the museum shop"],   // V3.23: Claude's draft, checked by Muse
         forest: ["a necklace of acorns", "a feather as soft as a whisper"],
         palace: ["a little drawing", "a tiny golden crown"],
         castle: ["a little drawing", "a tiny shield"],
