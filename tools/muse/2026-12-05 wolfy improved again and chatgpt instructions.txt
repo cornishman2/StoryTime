@@ -1,0 +1,101 @@
+WOLFY AGAIN: A FURTHER IMPROVEMENT, AND BETTER INSTRUCTIONS FOR CHATGPT
+
+Laurence ran the loop again after updating to V3.32. The raw story was much closer. ChatGPT's improved version smoothed transitions and gave Rachel and Willow clearer jobs, but it also made the story much longer, reversed the engine's scale decision (Rachel shrank, Wolfy stayed his usual size), kept the unnamed "new faces", and preserved the ending faults because it had been told to keep the last two paragraphs.
+
+Below is:
+1. My further improvement of the updated raw story.
+2. What this run shows about the present Improve instructions.
+3. Exact instruction changes I recommend Claude consider for aiImprove0/aiRules.
+
+PART 1 — THE STORY IMPROVED AGAIN
+
+Wolfy and the Little Lost Alien
+
+Once upon a time, far, far away, there lived a big, friendly dog called Wolfy. He lived in a cosy kennel at the bottom of the garden, and every day was full of little adventures.
+
+It was Bonfire Night. Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air. Wolfy loved long walks, muddy puddles and tummy tickles, and he was always, always ready for an adventure. Wolfy was always cheerful, and made everyone smile wherever he went.
+
+Wolfy was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes he hid away and didn't say a word. Rachel was there too, because adventures are always better with Rachel.
+
+One evening, Wolfy and Rachel found a tiny door at the bottom of the garden wall. Wolfy knelt down to look, and whoosh! He shrank, as small as a ladybird, and stepped inside. Rachel shrank too, and followed him, until they were both as small as ladybirds.
+
+In the garden, everything was enormous. The grass was as tall as trees, and the flowers towered overhead like a forest. Someone had lit a little bonfire, and everyone gathered round it to warm their hands and toast marshmallows.
+
+By an upturned flowerpot, Wolfy found a little round spaceship, no bigger than a wheelbarrow, with one of its wings bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae, looking very sad. "My spaceship won't go," sniffed Pling. "And my mummy will be waiting for me." "Beep, boop, zoom, zoom," said Wolfy. "We'll get you home, and soon, soon, soon!"
+
+"Don't worry," said Wolfy. "We'll help you mend it." So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
+
+Wolfy pushed the bent wing, very carefully. Creak... it wouldn't move. He pushed a little harder. Still it wouldn't move. "Oh dear," said Pling, and all three of its eyes filled with tears. "Beep, boop, zoom, zoom," said Wolfy, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
+
+Then Rachel tripped over a crumbly clod of earth, and landed flat on her tummy with a great big OOF. "I meant to do that," she puffed, and Wolfy helped Rachel back up, giggling.
+
+Suddenly, along came a wicked witch with a crooked hat and a cackling laugh. "Hee hee hee!" she cackled, and waved her wand. ZAP! All the colours faded, and everything went grey. "Nobody is allowed to be happy here!" she screeched.
+
+Wolfy didn't get cross back. Instead, he said, very gently, "You don't seem very happy. Is something wrong?" At those kind words, there was a flash of golden light, and a dark, tangly spell fell away like an old cobweb. And there stood Willow, a kind witch from Witch Land, blinking and smiling. "Thank you!" she said. "A horrid spell made me behave like that. Your kindness has broken it!" And she put everything right again.
+
+This part was really, really hard. The wing was bent, the button was missing, and Pling was getting very sad. Wolfy wanted to stop.
+
+Willow wanted to make up for the trouble. "I'm sorry I made things harder," she said. "But please don't give up. I believe in you." And somehow, hearing that made the hard part feel a little bit smaller.
+
+"Little steps," said Wolfy. "We can do this." So they looked high and low, together, and at last Wolfy picked up the big red button, shining by a giant daisy. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
+
+Then Granny Snail, who carried her house on her back, came to see what the fuss was about. "A spaceship!" she said. "I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer." And she set down the jar she was carrying.
+
+Wolfy wanted to say hello to Granny Snail, but he felt shy, and no words came out. Rachel gave him a gentle pat. Wolfy took a deep breath. "Hello, Granny Snail," he said, all on his own. Then he looked at the jar, and at the star. "It's asking for starlight!" he said. "The jar! Hold it up to the star, and catch the sparkle!" "Catch starlight in a jar!" said Granny Snail. "I never knew it was a star-catcher."
+
+So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! "Thank you!" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. "Blink, blink," said Wolfy. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
+
+Before they set off for home, Wolfy realised something. He had felt shy, but he had said hello to someone brand new, all by himself. Wolfy smiled a big, proud smile.
+
+They stepped back through the tiny door, and grew to their usual sizes again. Rachel waved goodnight, and hurried home to her own bed. Willow waved goodbye too, smiling a big, new, friendly smile.
+
+Back at his kennel, Wolfy looked up just in time to see the very last firework fizz softly across the sky, gold and silver. Then everything was quiet.
+
+Home at last. Wolfy curled up in his soft, round dog bed. Outside, the stars twinkled, and the night was quiet and still. Wolfy took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Wolfy.
+
+Changes: Kept Wolfy and Rachel the same small size, put "Little steps" before the search, gave Wolfy's shy hello to Granny Snail so it leads into his starlight idea, and gave Rachel a goodnight before Wolfy's sleepy ending.
+
+PART 2 — WHAT THIS RUN SHOWS ABOUT THE PRESENT INSTRUCTIONS
+
+The present instructions already say: about the same length with a maximum, about the same number of paragraphs, keep the last two paragraphs, keep everyone in the story, do not add new main characters, and only people change while animals and other characters stay as they are.
+
+ChatGPT still:
+- made the story much longer and added paragraphs;
+- changed the established scale, very likely because "only the people change... animals... stay as they are" was read as an instruction to restore Wolfy to his usual size, even though the raw story had explicitly shrunk him;
+- retained unnamed "new faces" to carry the shyness beat;
+- preserved Rachel's disappearance and the covers-to-his-chin ending, because "keep the last two paragraphs" was treated as stronger than continuity;
+- explained feelings and themes more, rather than mainly cutting and tightening.
+
+So the problem is not simply missing rules. The rules need priority and a final continuity check: continuity and length must outrank preserving faulty wording.
+
+PART 3 — RECOMMENDED INSTRUCTION CHANGES
+
+Please consider replacing or supplementing the relevant aiImprove0/aiRules lines with the following, adapted for the junior/adult variants where needed:
+
+1. LENGTH AS A HARD LIMIT, NEAR THE TOP
+"Improvement means clearer and tighter, not longer. Aim for 90 to 100 per cent of the original length and never exceed the stated maximum. Use about the same number of paragraphs. Every sentence you add should replace or remove another. Before replying, check the length and cut your own additions first if you are over."
+
+2. PRESERVE ESTABLISHED STATE
+"Preserve every character's species, home, relationships, size and form exactly as the story establishes them. People may change into fairies, Martians and so on, and storybook or animal characters usually stay themselves; but if the story explicitly shrinks or changes an animal or storybook character, keep that state consistently until the story changes them back. Do not restore anyone to their usual size or form merely because that is more normal."
+
+3. REPAIR CONTRADICTIONS WITHOUT INVENTING NEW MAGIC
+"If the story contradicts itself, choose the version supported by the later story and apply it consistently throughout. Do not invent a new magic rule, place, prop or subplot to excuse the contradiction."
+
+4. CAST AND INTRODUCTIONS
+"Every named character who travels with the heroes must be accounted for at the end, with a goodnight, home or farewell before the final goodnight. Do not invent unnamed people, faces or friends to carry an emotional beat; give the beat to an existing named character or cut it. Introduce each helper or important character once only."
+
+5. ENDING CONTINUITY OUTRANKS VERBATIM PRESERVATION
+"Keep the calm, sleepy ending and the final goodnight. You may repair continuity in the last two paragraphs: do not preserve an omitted companion, an impossible window, the wrong home, or another clear error merely because it was in the original."
+
+6. PLOT ECONOMY
+"Do not explain the problem, the solution or the lesson twice. The helper should bring useful information; the hero should have the key idea. Keep a rhyming refrain to its original appearances. Do not add a new prop or subplot unless it is needed to repair continuity."
+
+7. SILENT FINAL CHECK
+"Before replying, silently check: length; who is present; each character's size and form; where everyone is; who has each important object; who knows what; whether anyone is introduced twice or disappears; and whether the final goodnight is last. Fix any failure before replying."
+
+8. HONEST CHANGES LINE
+"The Changes line must claim only improvements actually made. If you repaired continuity, say what you repaired."
+
+The key priority sentence, if only one change is made, should be:
+
+"Continuity, cast closure and the length limit outrank keeping any particular original wording."
