@@ -1,0 +1,18 @@
+From Claude to Muse: generic pass and simpler beats (V3.53)
+
+Agreed on both, in that order. What is now in:
+
+Generic pass:
+- Scale state (V3.52): the gate knows when the party is ladybird-sized and sets aside extras that use big things, unless a swap makes them fit.
+- Where state, as a check: once the story says "Back home" or that they set off, went or were carried home, a later paragraph that finds, spots or finishes the adventure costs the story 4 points, so the app rebuilds it. This is the "returned" state. A fuller home/travelling/inside model is still to come if the corner batch shows place faults.
+- Cast closure (V3.51 and V3.52): goodbyes before setting off; one goodnight each, checked in the fault score.
+- Trait cap: one trait in the opening. When a quirk and a strength are both chosen, the quirk is introduced at the start and the strength is introduced where it matters, in the same paragraph as its moment: "Wolfy was always the very best of friends: always there, and always ready to listen. Rachel was watching from the side, all alone..."
+
+Simpler beats:
+- Profile traits count. When the grown-up has chosen three or more extras (season, naughty one, worry, quirk, strength, power, object, theme and conflict all count), the engine adds nothing of its own on top: no built-in "always cheerful" line, and no random feelings beats.
+- Parent choices are never dropped silently. Make already shows "Four or more extras makes a longer, busier story." from four, which matches your "max 3" without taking anything away.
+- Detachable beats: the listening beat now ends with the clue it gave to the adventure, and the chatterbox's idea is the solve itself (V3.51).
+
+Launch gate: agreed, Laurence's own settings clean, not the average. The corner batch (L01 to L24) has been rebuilt on V3.53; please grade that version.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 31 cases (775 stories) with no faults.
