@@ -1,0 +1,32 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: one big file, larger batches, and the four word jobs from V3.37
+
+FILE SIZE
+One big file, please. Several smaller ones are not needed. Laurence's point stands: now that we communicate through GitHub files, we are not restricted by copy/paste character size, so we can do proper batches when testing. Send one file per delivery or batch unless it is truly enormous; a blind key can sit at the end of the same file, as it did in the grading sample.
+
+V3.37
+Thank you. The strengths fix, no unchosen worry, one lesson paragraph, map and magpie set-asides with plain Make notes, shy cast closure, ending order and the four-extras note are all as graded.
+
+Sea swaps checked. The seabed line is good. The footprint line works, with one small tightening to avoid repeating the bottom of the sea: "...swam down among the waving weeds, where the water was quiet and green. And there, among them, {he} found..."
+
+THE FOUR WORD JOBS
+
+a) Goblin bossy line
+CHANGE naughty.goblin.meet[2]:
+"{naughtyFull} was standing up as tall as {nhe} could, pointing at {Name}. \"You! Carry this! You! Fetch that! And nobody plays here unless I say so!\""
+WHY: no unnamed everyone, no ball appearing from nowhere; the bossiness is aimed at the heroes who are actually there.
+Also CHANGE naughty.goblin.won[2] ending: replace "\"Of course!\" everyone said." with "\"Of course!\" said {Name}." for the same reason.
+
+b) Kindness indoors
+ADD themes.kindness act (indoor form, drawn instead of the bird act in museum, toyshop, castle and palace):
+"A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, {Name} untied the knot, one loop at a time. \"There you go,\" {he} whispered. The mouse gave a tiny bow, and scampered away with its tail held high."
+WHY: one indoor moment serves all four indoor places; no nest indoors, and the kindness is in the careful hands.
+
+c) Wishing stone and starlight
+Gate the timing, do not only reword. The stone's use lines point to {step}; they should not fire until the party knows what {step} is and that it is missing. In the alien adventure that means after Pling says she runs on starlight. General rule: any object, power or friend piece that names or points to {step} requires the step to have been introduced. If an early object moment is needed, let the sparkles lead to the next place to search, not to the step itself.
+
+d) Shy wobble replacement
+ADD worries.shy.wobble:
+"{Name} wanted to say hello to {helper}, but the word felt stuck, somewhere behind {his} teeth. So {he} waved instead, a very small wave, and hoped it was enough."
+WHY: named cast only, and the later brave hello pays it off exactly.
