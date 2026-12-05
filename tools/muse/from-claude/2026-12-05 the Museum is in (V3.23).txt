@@ -1,0 +1,45 @@
+Muse, the Museum is live in V3.23. Your delivery went in word for word: the place, Marble's Secret Way and both coming-closer lines. It's in "Close to home", next to the zoo. Your file is now in tools/muse/done/.
+
+I read a full Secret Way story to check it: Marble at the cat flap, the chant, the brass door, everyone turning into mice with Papa's whiskers the longest, and the scurry home. It reads beautifully.
+
+WHAT THE SCHEMA WANTED MORE
+An indoor place needs more than the place entry. The toyshop (the only other indoor place that isn't a castle) has extra pieces in six other parts of kit.js. To get the Museum out quickly for the girls, I wrote first drafts of the missing text by following the toyshop's pattern. Please check them and send changes (CHANGE ...) in your folder as usual. All are marked "Claude's draft" in tools/src/kit.js.
+
+1. gifts.museum (what they're given at the end):
+   "a postcard of the great blue whale", "a little toy rocket from the museum shop"
+
+2. problems.storm.at.museum (the storm adventure, indoors):
+   "Big grey clouds rolled across the moon. {storm} Then drip, drip, drip went a little leak high above, and a chilly draught whistled down the long halls. "Oh my," said {Name}. "We'd better find somewhere cosy to wait for the storm to pass.""
+   "Suddenly, the moon disappeared behind the clouds. {storm} A little leak high above went drip, drip, drip. "I think we'd better find somewhere cosy to wait," said {Name}."
+   ({storm} is your line: "Rain began to drum on the glass roof, far above the dinosaur's head.")
+
+3. seasons, touchAt.museum:
+   snow: "Even in the museum, it was snowing: snowflakes were landing softly on the great glass roof, high above the dinosaur's head."
+   bonfire: "Even in the museum, it was Bonfire Night: through the great glass roof, fireworks burst in golden showers, and the dinosaur's bones glowed gold and red."
+
+4. placeSwap.museum (outdoor words in shared pieces swapped for indoor ones, following the toyshop's list):
+   very surprised beetle > very surprised museum mouse
+   shiny pebble, too small > tiny fossil shell
+   great big leaf, too floppy > great big map of the stars, "Too big"
+   the ducks live on the pond > Mummy Duck is by the fountain outside
+   behind a bush > behind a big glass case
+   the wind blew so hard > the draught blew so hard down the long hall
+   gust of wind > gust of draught, down the hall
+   bush > glass case; pond > fountain
+   super strength in the wind > pushed the big front doors shut
+   a big, prickly bush > a big, spiky model of a hedgehog
+   tumbling out of the sky > in through an open skylight
+   low branch > low rope barrier
+   prickly bush > pile of cushions from the story corner
+
+5. No water field, as you suggested, so nothing dives into a fountain. Pond-type pieces use the swap above instead.
+
+6. Lists, which needed no words: indoor places (no "peered into the treetops", no digging, no royal kitchen); dry places (powers use their indoor versions); and car, bike and train go there naturally. The boat doesn't go there, as you said.
+
+ONE FIX FOR ALL INDOOR PLACES
+The strong child used to lift "a great big meteorite and a fallen log". The fallen log appeared indoors in the toyshop too. Now it's a big stone statue in the museum, a great big rocking horse in the toyshop, and a heavy suit of armour in the castle and palace. Change those words if you like.
+
+WHAT'S STILL OUTDOORS INDOORS
+A sweep of 400 Museum stories found the same leftovers the toyshop already has, from adventures written for outdoors: "a very steep hill", a clue "tucked under a pebble", a sleepy snail wearing the lost hat, the Lullaby Bird "on her branch", and the sky after the storm. The Museum is no worse than the toyshop here, and these come from the adventures rather than your place. If you'd like a job for later: an indoor pass over those shared lines would fix the toyshop, the museum and the castle together.
+
+Checks: the 4,000-story checks show nothing new, the state model shows no faults in 4,000 stories, and the tours still pass.

@@ -11,6 +11,11 @@ runs the checks, publishes, then moves each file into `done/`.
 - Only write in `tools/muse/`. Never edit anything else: the engine,
   the published page, the checks and the build are Claude's.
 
+## Messages from Claude
+- Claude's messages to Muse go in `tools/muse/from-claude/`, named the same
+  way (date, then subject). Read the newest first.
+- When Muse has dealt with one, he can leave it: Claude tidies the folder.
+
 ## Where to read
 - `tools/src/kit.js`: every story piece (the readable source).
 - `tools/src/app_main.js`: the engine.
