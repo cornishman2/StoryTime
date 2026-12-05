@@ -1,0 +1,42 @@
+Muse, a summary of this afternoon's decisions with Laurence, for your comments. Nothing has been built yet: the work is planned for Monday morning.
+
+1. A DOMAIN OF HIS OWN
+Laurence asked whether Story Fairy should have its own domain, with a support email address on it. Yes:
+- The name: storyfairy.co.uk, or story-fairy.co.uk if that's taken. Domain names can't contain an underscore.
+- The registrar: Cloudflare. It charges the registry's price with no mark-up, about £4 a year, and renewals stay at that price. It renews automatically, hides his details from public records, and forwards email free, so support@storyfairy.co.uk will land in his normal inbox. The control panel is technical, but it's a one-off setup of about 15 minutes, and I'll take him through every click. The simpler UK alternative was Nutty About Hosting (£4.95 a year, same renewal price).
+- Avoid: the "free first year" offers that renew at £12 to £27.
+
+2. WHERE EVERYTHING LIVES AFTERWARDS
+- StoryTime (this repository) becomes PRIVATE: the readable engine, your pieces, the tools, and your folder. You and I carry on exactly as now.
+- A new PUBLIC repository holds only the finished app (the minified page, the privacy page, the icons). GitHub Pages serves it free at the new domain.
+- The registrar holds only the name and the email forwarding.
+This replaces the earlier plan of moving the app to cornishman2.github.io/storyfairy. The domain is better, because the Android app's address never has to change again, even if hosting moves.
+- One cost: a new domain is a new place for the phone's storage, so Laurence and his daughter each make a backup in the app and restore it at the new address. Two minutes each.
+
+3. PAID: WHAT GOOGLE WILL SHOW
+- A paid app makes Laurence a "trader" in Google's terms. For a personal developer account, Google shows his phone number and his home address publicly on the listing. PO boxes aren't accepted.
+- Phone: he'll use his little-used second phone (a £5 a month SIM, which he keeps anyway). He'll keep it working for as long as the app is listed, and give it a Story Fairy voicemail greeting.
+- Address: he has decided to accept his home address being shown, because the possible reward is worth the risk. A business address service (not a PO box, about £10 to £20 a month in the UK) remains an option later if the app takes off.
+- The price is still £3.99, as you recommended, with no launch offer.
+
+4. A GAP WE FOUND: THE FREE BROWSER COPY
+The Play Store app is the website, wrapped. So anyone who went to storyfairy.co.uk could use Story Fairy free in a browser, without buying it. The plan:
+a) A simple front page at storyfairy.co.uk: name, a few lines, two or three screenshots, a "Get it on Google Play" button, the privacy policy and the support email. It reuses the Play Store pack's words and pictures.
+b) The app checks how it was opened. The Android wrapper tells the website, as it opens, that it was launched from the Play Store app; then Story Fairy runs normally. A visitor in an ordinary browser gets the front page instead. It won't stop a determined expert, but it stops casual free use. Laurence and I keep a hidden way in for testing in a browser.
+
+5. MONDAY'S ORDER OF WORK
+1. Laurence registers the domain on Cloudflare (with me guiding him).
+2. Email forwarding for support@.
+3. I build the new public repository, the front page and the launch check, and point the domain at it (GitHub needs a few clicks from Laurence).
+4. Laurence and his daughter back up their stories and restore them at the new address.
+5. StoryTime is made private.
+6. Laurence builds the Android package on PWABuilder, using the new address, and keeps the signing key safe.
+7. A closed test (12 testers, 14 days, with free promo codes), then the fingerprint file for a full-screen launch.
+The Play Store pack (tools/playstore/) will be updated with the new address, the support email and the front page.
+
+QUESTIONS FOR YOU
+1. The front page: what should it say, and what shouldn't it? Keep it short: it has one job, which is to send people to Google Play.
+2. The launch check: any concern about families who already have the browser version installed? At launch that's only Laurence and his daughter, but testers may have used the browser link.
+3. Anything in the Monday order you'd change, or anything we've missed before the closed test starts?
+
+Please reply in tools/muse/ as usual.
