@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.30';
+const APP_VERSION = '3.31';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -362,6 +362,7 @@ function buildStory(o) {
     const suits = others.filter(k => (TR[k].natural || []).includes(placeK));
     // V0.66: the Secret Way (and its gatekeeper) only when chosen; otherwise a way of travelling that suits the place
     let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
+    { const pw = String((kit.places[placeK] || {}).place || '').replace(/^the /i, '').toLowerCase(); if (sh.fiction && !ppl.length && pw && String(H.home || '').toLowerCase().includes(pw)) transK = null; }   // V3.31: a storybook hero who lives there already doesn't fly there (Wolfy's kennel is in the garden)
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
     const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] && !['christmas', 'easter'].includes(probK) ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
@@ -491,7 +492,7 @@ function buildStory(o) {
         changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', stepNo: 0, feel: group ? 'feel' : 'feels'
     };
     // The magic of the land: people change (into fairies, Martians...), and animals learn to talk
-    let animal = null;
+    let animal = null, shrinkWho = [];   // V3.31: whoever isn't changed by the land's magic (Muse: every member changes or shrinks exactly once)
     if (gateOn) {
         const ANIMALS = ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'], GT = kit.gateText, CH = G.change;
         const people = ppl.map(x => x.name).concat(F.pal ? [F.name] : []);   // only people change
@@ -502,7 +503,10 @@ function buildStory(o) {
                 changeLook: people.length === 1 && CH.look ? lookOne(CH.look, ppl[0] && ppl[0].pron === 'he' ? 'his' : 'her') : CH.look, changeOne: papa && papa.pron === 'she' && CH.oneShe ? CH.oneShe : CH.one, changePapa: CH.papa, changeCan: CH.can || '', changeGo: CH.go || '' });
             if (probK === 'tries' && people.length && CH.can && Q.magicSolve) { Q.solve = [Q.magicSolve]; Q.helper = [Q.magicHelper]; }   // V0.89: the magic helps with the third try
             if (people.length) { ch.push(GT.people); if (papa) ch.push(GT.papa); } else if (papa) ch.push(GT.papaOnly);
-            if ((people.length || papa) && !F.none && !F.pal && !(!F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK))) ch.push('But {friend} stayed just the same, because {fhe} was perfect just as {fhe} was.');   // V1.27
+            const gardenFolk = /garden folk/.test(String(CH.many) + String(CH.one)), storyHeroes = names.filter(nm => !people.includes(nm)); const shC = (chs || []).find(c => c.name === storyHeroes[0]) || H, shP = shC.pron === 'she' ? 'she' : shC.pron === 'they' ? 'they' : 'he';   // storybook heroes, like Wolfy, don't change
+            shrinkWho = (people.length || papa) ? storyHeroes.concat(!F.none && !F.pal ? [F.name] : []) : []; tok.gardenChanged = gardenFolk && !!(people.length || papa);
+            if (!gardenFolk && (people.length || papa) && storyHeroes.length) ch.push(`But ${andList(storyHeroes)} stayed just the same, because ${storyHeroes.length > 1 ? 'they were' : shP + ' was'} perfect just as ${storyHeroes.length > 1 ? 'they were' : shP + ' was'}.`);
+            if (!gardenFolk && (people.length || papa) && !F.none && !F.pal && !(!F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK))) ch.push('But {friend} stayed just the same, because {fhe} was perfect just as {fhe} was.');   // V1.27 (V3.31: in the garden, they shrink instead)
         }
         if (animal) ch.push(GT.animal);
         tok.changeLine = ch.join(' '); tok.changePeople = andList(people);
@@ -637,7 +641,7 @@ function buildStory(o) {
         // In a longer story the place is described next, so no view.
         put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
         put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
-        if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && (noF || /stayed just the same/.test(parts.join(' '))) && !papa) && !(/garden folk/.test(tok.changeLine + tok.changeMany) && papa && /Even [^.]* turned into one of the garden folk/.test(parts.join(' '))))   /* V1.50: nobody left to shrink when the friend stayed the same */ put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // in the garden, everyone is tiny (V0.93: if there's anyone else)
+        if (P.shrink) { if (!tok.gardenChanged) put(P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31: the garden folk are tiny already; anyone not changed shrinks, once
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
@@ -649,14 +653,14 @@ function buildStory(o) {
         else { const jp = String(soloTr(T.journey) || '').split('{magic}'), land = jp[1], ride = tiny ? '' : ((jp[0].match(/^.*?[.!?](?=\s|$)/) || [''])[0]).trim();   // V3.14: a short story keeps the ride's first sentence
                if (land && land.trim()) glue((ride ? ride + ' ' : '') + land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
         if ((gateOn || tok.talkOnly) && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
-        if (P.shrink && !(/garden folk/.test(tok.changeLine + tok.changeMany) && (noF || /stayed just the same/.test(parts.join(' '))) && !papa) && !(/garden folk/.test(tok.changeLine + tok.changeMany) && papa && /Even [^.]* turned into one of the garden folk/.test(parts.join(' ')))) put(/garden folk/.test(tok.changeLine + tok.changeMany) ? P.shrinkOthers : P.shrink, 'shrink');   // V1.67: nobody else to shrink
+        if (P.shrink) { if (!tok.gardenChanged) put(P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31
         if (P.hello) put(P.hello, 'hello.' + placeK);
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // V1.10: a short story keeps moving
     }
-    else { add(P.arrive, 'arrive.' + placeK); if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
+    else { add(P.arrive, 'arrive.' + placeK); { const so = (!F.none ? [F.name] : []).concat(papa ? [cap(String(papa.name).trim())] : []); if (P.shrinkOthers && so.length) put(P.shrinkOthers.replace('{others}', andList(so)), 'shrink'); }   /* V3.31: the friend shrinks too, when there's no journey */ if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
     if (n === 3) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
-    if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else add(SE.touch, 'stouch.' + seasonK); }
+    if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else { const nt = (SE.touch || []).filter(t => !/\{helper/.test(t)); add(nt.length ? nt : SE.touch, 'stouch.' + seasonK); } }   // V3.31: the helper is met in the adventure, not before it (Muse)
     // --- The adventure ---
     sec = 'adventure';
     addStart();
@@ -758,13 +762,13 @@ function buildStory(o) {
     if (strengthPlan && strengthPlan.key !== 'thankful' && nSearch < 2) putOne(strengthPlan.S.moment, 'smoment.' + strengthPlan.key, t => forWho(squabFix(t), strengthPlan.mWho));   // V1.06: the strength matters   // …and then it saves the day
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK === 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.12: shy, just before owning up
     let braveP = null; if (worryPlan && !tiny && worryPlan.key === 'shy' && kit.worries.shy.brave) { braveP = pick(kit.worries.shy.brave, 'wbrave.shy'); if (/Hello/.test(braveP.text)) { put(forWho(braveP.text, worryPlan.wWho), braveP.id); braveP = null; } }   // V1.41: the brave hello comes as the helper arrives, before the helper speaks
+    if (C && conflictK === 'struggle' && !cLate) add(C.mend, 'cmend.' + conflictK);   // V3.31: keeping going comes before the answer arrives, never after (Muse)
     if (helperLate) add(Q.helper, 'helper.' + pid);   // V2.85
     else if (helperEarly) {}   // V2.80: the helper has already come
     else if (Q.helperFound && [Q.step].concat(Q.steps || []).some(x => x && parts.join(' ').toLowerCase().includes(fill(String(x)).toLowerCase()))) put(Q.helperFound, 'helper.' + pid + '#found');   // V1.40: the way is already found, so the helper walks beside them
     else if (Q.helperKnown && Q.helperKnownIf && seenIn(Q.helperKnownIf)) put(Q.helperKnown, 'helper.' + pid + '#known');   // V1.44: the way is already known, so the helper adds the reason
     else add(Q.helper, 'helper.' + pid);
     if (cLate) { add(C.start, 'cstart.' + conflictK); add(C.mend, 'cmend.' + conflictK); }
-    else if (C && conflictK === 'struggle') add(C.mend, 'cmend.' + conflictK);   // V1.44: it only gets easier once the helper has come
     if (braveP) put(forWho(braveP.text, worryPlan.wWho), braveP.id);   // V0.80: the shyness pays off: brave, just this once
     // The solve never includes the ending's event (so it doesn't happen twice), where that's possible
     const tags = Q.solveTags || [], tripDone = /\btripped (over|and)\b(?! things)/.test(parts.join(' ')), okSolve0 = Q.solve.map((t, i) => i).filter(i => !(tags[i] || []).includes(endK) && !(tripDone && /\btripped\b/.test(Q.solve[i]))), okSolve = okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])).length ? okSolve0.filter(i => !pickKO || !pickKO(Q.solve[i])) : okSolve0;   // V1.40: the keep-out list for endings too
@@ -977,6 +981,11 @@ function buildStory(o) {
     if (!group && noF && papa) parts.forEach((p, i) => { parts[i] = p.replace(/\beverybody helped (\S+) back up\b/g, tok.Name + ' helped $1 back up').replace(/\bwhile everybody else fixed them in place\b/g, 'while ' + tok.Name + ' fixed them in place'); });
     if (probK === 'treasure' && placeK === 'sea') parts.forEach((p, i) => { parts[i] = p.replace(/\ba sunken treasure chest\b/g, 'an old sunken ship'); });   // V1.74: only one treasure chest in a treasure hunt   // V1.73: only one child there to help   // V1.66: never 'the bottom of the top of'
 
+    // V3.31 (Muse, Wolfy review): the ending fits the hero's home, says goodnight to a friend, and doesn't repeat itself
+    if (sh.fiction && !ppl.length && /kennel|burrow|nest|cave/.test(String(H.home || ''))) parts.forEach((p, i) => { parts[i] = p.replace(/\blooked out of the window\b/g, 'looked up').replace(/\bpeeped in through the window\b/g, 'peeped down').replace(/\bblew a goodnight kiss out of the window\b/g, 'blew a goodnight kiss up to the sky'); });
+    for (let i = 1; i < parts.length; i++) if (/^Back home,/.test(parts[i]) && /^Back home,/.test(parts[i - 1])) parts[i] = parts[i].replace(/^Back home, (\w)/, (m, c) => c.toUpperCase());
+    { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
+    if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[parts.length - 1] = `${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed. ` + parts[parts.length - 1];
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },

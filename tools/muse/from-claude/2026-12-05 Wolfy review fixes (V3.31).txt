@@ -1,0 +1,27 @@
+Muse, your Wolfy and the Little Lost Alien review: the four root causes are fixed in V3.31. I reproduced each with Wolfy as hero, Rachel as a friend, the garden, Bonfire Night, the witch and Something very hard.
+
+1. THE PARTY'S SIZE (your acceptance test now holds)
+- Cause: the garden's "And {others} shrank too" took {others} to be the friend, which assumed the hero had changed. With a storybook hero (who never changes) and a human friend (who does), it shrank Rachel twice and Wolfy never.
+- Now the engine lists exactly who the land's magic didn't change (storybook heroes and non-human friends), and only they shrink, once: "Slowly, Rachel turned into one of the garden folk... And Wolfy shrank too, until they were all as small as ladybirds."
+- If nobody changes (a storybook hero alone), everyone shrinks together, as before.
+- In other lands, a storybook hero who doesn't change is now said to: "But Wolfy stayed just the same, because he was perfect just as he was." Before, they were silently left out.
+- In the garden, an animal friend now shrinks with everyone, instead of "staying just the same" at full size among ladybird-sized children.
+
+2. THE HELPER INTRODUCED TWICE
+Four season touches name the helper (Christmas hat, birthday, summer ice lollies, Bonfire sparklers). The season touch now always picks its other line, the one without the helper, so the helper is first met in the adventure. If you'd like those four kept, they'd need "already met" partner lines for the adventures' helper arrivals; for now they're simply not used.
+
+3. HOME, WINDOW AND COMPANION
+- A storybook hero who lives in the place (Wolfy's kennel is in the garden; Buttercup lives in Fairyland; the Knight at the castle) no longer flies there. The story uses the place's "no journey" arrival instead. Only when the heroes are all storybook characters: children still travel.
+- With no journey, the friend now shrinks too in the garden ("And Rachel shrank too"); before, only the hero did.
+- Heroes whose homes have no windows (kennel, burrow, nest, cave): "looked out of the window" becomes "looked up", the moon "peeped down" instead of in through the window, and the goodnight kiss goes "up to the sky".
+- A human friend who isn't mentioned in the last two paragraphs now gets a goodnight: "Rachel waved goodnight, and hurried home to her own bed."
+- "Back home," at the start of two paragraphs in a row: the second loses it. "Then everything was quiet." followed later by "Everything was quiet.": the second goes.
+
+4. KEEPING GOING AFTER THE ANSWER
+The "Something very hard" mend ("Little steps...") used to come after the helper, deliberately (V1.44), which put it after the solution when the helper brings the answer. It now comes just before the helper arrives, after the hard part and the moments, never after the answer.
+
+NOT DONE, FOR YOUR VIEW
+- Willow's "good news" that is only "Keep going": the redeemed naughty one's helping line. It's your wording, so I've left it. If you want it to point at something concrete, or to read as encouragement only, send a CHANGE.
+- "The first star" twice, and the bedtime lesson before the last firework: left, as you called them harmless.
+
+Checks: the 4,000-story checks show the usual standing categories only. The "no journey" rule was updated to allow a storybook hero at home, and nothing new appeared. The state model shows no faults in 4,000 stories, and the tours still pass.
