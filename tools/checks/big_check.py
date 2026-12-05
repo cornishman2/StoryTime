@@ -65,7 +65,7 @@ with sync_playwright() as p:
         if (en>=0 && en<sv) B('ending before solve');
         if (P.transport && en>=0 && ho>=0 && ho<en) B('went home before the ending scene');
         if (P.naughty==='witch') { const w=idx('nwon.'); const after=s.paras.slice(w+1).join(' '); if (/wicked witch/.test(after)) B('still wicked after the spell broke'); if (!/Willow/.test(t)) B('Willow never revealed'); }
-        (P.themes||[]).forEach(k=>{ if (!seg.some(x=>x.startsWith('theme.'+k))) B('theme missing '+k); }); if ((P.themes||[]).length && !seg.includes('techo')) B('theme echo missing');
+        (P.themes||[]).forEach(k=>{ if (!seg.some(x=>x.startsWith('theme.'+k))) B('theme missing '+k); }); if ((P.themes||[]).length && !seg.includes('techo') && !seg.some(x=>/^(wover|send)\./.test(x))) B('theme echo missing');   // V3.37: one lesson paragraph
         if (P.place==='giantland' && !['Rumble','Grumble'].includes(P.helper) && !(P.heroes.concat(P.friend).includes('Rumble') && P.heroes.concat(P.friend).includes('Grumble'))) B('giant not the helper in Giant Land: '+P.helper);
         const G=kit.gates[P.place];
         if (P.transport==='secret') {
@@ -124,7 +124,7 @@ with sync_playwright() as p:
         if (/On the way home, |said [A-Z][a-z]+ on the way home/.test(t.slice(0, t.search(/turned back into (themselves|herself|himself)/)>0?t.indexOf('turned back into themselves'):0))) {}
         { const wo=s.segs.findIndex(x=>x.startsWith('wover.')), hm=s.segs.findIndex(x=>x.startsWith('thome.')||x==='home'); if (wo>=0 && hm>=0 && wo>hm) B('growing-through after going home'); }
         if (/folding their arms|digging their heels/.test(t)) B('one stubborn line for two');
-        if (o.object && P.object!==o.object) B('object not used');
+        if (o.object && P.object!==o.object && !((kit.objects[o.object].clash||[]).includes(P.problem))) B('object not used');   // V3.37: set aside, and Make says so
         if (P.object && !seg.includes('ohave.'+P.object)) B('object not introduced');
         if (P.object && !seg.includes('oback.'+P.object)) B('object not put away');
         if (P.object && !seg.some(x=>x.startsWith('ouse.'+P.object)||x.startsWith('orace.'))) B('object never used');

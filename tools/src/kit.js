@@ -3261,6 +3261,7 @@ const KIT_LITTLE = {
     ],
     naughty: {
         magpie: {
+            notIn: ["sea", "moon", "space", "planet"],   // V3.37: a magpie needs air to fly in (Muse)
             label: "Cheeky Magpie",
             emoji: "🐦",
             name: "Maggie",
@@ -3515,17 +3516,15 @@ const KIT_LITTLE = {
             emoji: "🙈",
             intro: "{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.",
             wobble: [
-                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered.",
-                "There were new faces all around, and {Name} wanted to hide. A friendly new face smiled at {him}. \"Hello,\" it said. {Name} opened {his} mouth, but no words came out, so {he} just smiled a very small smile instead."
+                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered."
             ],
             overcome: [
                 "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! \"You were so brave today,\" said {friend}. {Name} smiled a big, proud smile.",
                 "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
             ],
             brave: [
-                "And then {Name} did something brave. {He} took a deep breath, lifted up {his} chin, and said, \"Hello.\" {His} voice was small, but it was there, and the friendly newcomer gave {him} the warmest smile.",
-                "Then someone new came along. This time, {Name} didn't hide. {He} took a deep breath, smiled a small smile, and said \"Hello!\" all on {his} own, before anyone else could. {His} tummy still fluttered a little, but {he} felt a little bit taller.",
-                "And then {Name} did something brave. {He} took a deep breath, and went over to the newest face of all. \"Hello,\" {he} said. \"Would you like to join in?\" {His} voice was small, but it was there."
+                "And then {Name} did something brave. {He} took a deep breath, lifted up {his} chin, and said, \"Hello.\" {His} voice was small, but it was there, and {helper} gave {him} the warmest smile.",   // V3.37: the helper, not an unnamed newcomer (Muse)
+                "And then {Name} did something brave. {He} took a deep breath, and went over to {helper}. \"Hello,\" {he} said. \"Would you like to join in?\" {His} voice was small, but it was there."
             ]
         },
         dark: {
@@ -6022,6 +6021,7 @@ const KIT_LITTLE = {
         },
         map: {
             label: "Talking map",
+            clash: ["treasure"],   // V3.37: the Treasure Hunt has its own map (Muse)
             emoji: "🗺️",
             have: "Tucked under {his} arm, {Name} had a talking map, rolled up and tied with a green ribbon. When you unrolled it, it cleared its throat and said, \"Ahem. Where shall we go?\"",
             use: [
@@ -6521,6 +6521,9 @@ const KIT_LITTLE = {
     },
     placeSwap: {
         sea: [
+            // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)
+            [/took a big breath, even though (he|she|they) didn't really need one, and dived into [^.]+\. Down at the bottom, among the waving weeds,/g, "swam down to the very bottom of the sea, where the weeds were waving. And there, among them,"],
+            [/"I'll look underwater," said ([^,]+), and in (he|she|they) went, swimming down and down, looking carefully everywhere\. Up (he|she|they) came again, shaking the drops off\./g, "\"I'll look along the seabed,\" said $1, and off $2 swam, down and down, searching among the coral and the rocks. Back $3 came, trailing bubbles."],
             [/tiptoed after/g, "swam softly after"],
             [/tiptoed away/g, "swam softly away"],
             [/Tiptoe, tiptoe, quiet as a mouse/g, "Softly, softly, quiet as a mouse"],

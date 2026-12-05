@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.36';
+const APP_VERSION = '3.37';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -698,13 +698,13 @@ function buildStory(o) {
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
-    const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] ? o.object : null, OB = objK ? OBJ[objK] : null;   // the magic object
+    const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) ? o.object : null, OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object
     const placeK = o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
     pickAvoid = noF ? /\{(friend|friendName|friendFull|friendHello|friendBed|a_friend|fhe|fhim|fhis|FHe|FHis)\}/ : null;
-    const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] ? o.naughty : null;
+    const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] && !((NAUGHTY[o.naughty].notIn || []).includes(placeK)) ? o.naughty : null;   // V3.37: only where they can live (Make says so)
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
     const TR = kit.transport, others = Object.keys(TR).filter(k => !TR[k].gate);
@@ -776,21 +776,21 @@ function buildStory(o) {
     if (o.worry === 'none') worryPlan = null;
     else if (o.worry && kit.worries[o.worry]) worryPlan = { key: o.worry, who: null };
     else if (ppl.length) { const w = ppl.map((x, i) => ({ x, i })).filter(({ x }) => kit.worries[x.worry]); if (w.length) { const c = rnd(w); worryPlan = { key: c.x.worry, who: group ? c.i : null }; } }
-    else worryPlan = { key: rnd(Object.keys(kit.worries)), who: null };
+    // V3.37: a storybook hero no longer gets a worry nobody chose (Muse: honour choices, add nothing unseen)
     // A worry for them all: one of them shows it during the story, and the same one grows through it at the end
     // V0.81: a little quirk that helps: chosen for one child (or one is picked)
     let quirkPlan = null;
-    if (o.quirk && kit.quirks && kit.quirks[o.quirk] && ppl.length) {
+    if (o.quirk && kit.quirks && kit.quirks[o.quirk] && (ppl.length || sh.fiction || chs.length)) {   // V3.37: storybook heroes too
         const nm = o.quirkWho && peopleList()[o.quirkWho] ? peopleList()[o.quirkWho].name : null;
-        let qi = nm ? ppl.findIndex(x => x.name === nm) : -1; if (qi < 0) qi = Math.floor(Math.random() * ppl.length);
-        quirkPlan = { key: o.quirk, who: group ? qi : null, Q: kit.quirks[o.quirk] };
+        let qi = nm ? ppl.findIndex(x => x.name === nm) : -1; if (qi < 0 && ppl.length) qi = Math.floor(Math.random() * ppl.length);
+        quirkPlan = { key: o.quirk, who: group && qi >= 0 ? qi : !ppl.length && chs.length > 1 ? chs[Math.floor(Math.random() * chs.length)] : null, Q: kit.quirks[o.quirk] };   // V3.37: in a group of storybook heroes, one of them has it
     }
     // V1.06: a strength to celebrate: something good they already are, and a moment where it matters
     let strengthPlan = null;
-    if (o.strength && kit.strengths && kit.strengths[o.strength] && ppl.length) {
+    if (o.strength && kit.strengths && kit.strengths[o.strength] && (ppl.length || sh.fiction || chs.length)) {   // V3.37: storybook heroes too (Muse)
         const nm = o.strengthWho && peopleList()[o.strengthWho] ? peopleList()[o.strengthWho].name : null, si = nm ? ppl.findIndex(x => x.name === nm) : -1;
         strengthPlan = { key: o.strength, who: group && si >= 0 ? si : null, S: kit.strengths[o.strength] };
-        strengthPlan.mWho = strengthPlan.who != null ? strengthPlan.who : ppl.length > 1 ? Math.floor(Math.random() * ppl.length) : null;   // V1.21: one child shows it, so there's one speaker
+        strengthPlan.mWho = strengthPlan.who != null ? strengthPlan.who : ppl.length > 1 ? Math.floor(Math.random() * ppl.length) : !ppl.length && chs.length > 1 ? chs[Math.floor(Math.random() * chs.length)] : null;   // V1.21: one child shows it, so there's one speaker
     }
     { const cap2 = (kit.traitCap || {})[len] || (len === 'tiny' ? 1 : len === 'short' ? 2 : 3); let k = [worryPlan, strengthPlan, quirkPlan].filter(Boolean).length + (len === 'short' ? (naughtyK ? 1 : 0) + (conflictK ? 1 : 0) : 0);
       if (k > cap2 && quirkPlan) { quirkPlan = null; k--; } if (k > cap2 && strengthPlan) { strengthPlan = null; k--; } if (k > cap2 && len === 'short' && conflictK) { conflictK = null; k--; } }   // V1.10: a short story has room for two extras   // V1.07: two or three traits at most, so nobody sounds like a list
@@ -1147,7 +1147,8 @@ function buildStory(o) {
     // V1.31: what they learnt, before they set off home (sleepy lines still wait until they're home)
     const wrapLater = [];
     if (worryPlan && (wobbled || worryPlan.key === 'giveup' && conflictK === 'struggle')) { const n0 = parts.length; putOne(kit.worries[worryPlan.key].overcome, 'wover.' + worryPlan.key, t => forWho(t, worryPlan.wWho).replace(/^(On the way home|Later on|Later|When they got home), (\w)/, (m, a, c) => 'Before they set off for home, ' + c).replace(', as they got ready to go home', '')); if (parts.length > n0 && /sleepily|snuggled|asleep|drifted|bedtime|goodnight kiss|At bedtime/i.test(parts[parts.length - 1])) wrapLater.push({ done: [parts.pop(), segs.pop()] }); }   // before setting off home
-    if (strengthPlan && strengthPlan.S.end) put(forWho(strengthPlan.S.end, strengthPlan.who), 'send.' + strengthPlan.key);   // V1.39: what they learned, before they set off home
+    const lessonDone = parts.length > 0 && segs.some(x => /^wover\./.test(x));   // V3.37: one lesson paragraph at most (Muse): the worry's, else the strength's, else one theme's
+    if (strengthPlan && strengthPlan.S.end && !lessonDone) put(forWho(strengthPlan.S.end, strengthPlan.who), 'send.' + strengthPlan.key);   // V1.39: what they learned, before they set off home
     late.forEach(m => put(m.t, m.id));   // Papa carries the tired little ones (V1.01: after the party or sing-song, not before)
     if (!sh.fiction && chs.length) {   // the characters go home to where they live; the children go home to bed
         const nearby = m => ppl.length && /garden/i.test(m.home || '');   // lives in the children's garden: comes home with them
@@ -1168,7 +1169,7 @@ function buildStory(o) {
     }
     if (SE) add(SE.end, 'send.' + seasonK);
     if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
-    if (themes.length) put(themes.map(k => kit.themes[k].echo).join(' '), 'techo');
+    if (themes.length && !segs.some(x => /^(wover|send)\./.test(x))) put(kit.themes[themes[0]].echo, 'techo');
     wrapLater.forEach(w => { if (w.done) { parts.push(w.done[0]); segs.push(w.done[1]); } else put(w.t, w.id); });   // V1.07: the sleepy wrap-up, once they're home
     if (asks) ask('end');   // V1.19: the question before the sleepy wind-down
     if (n === 3 || tellK === 'cosy') add(kit.sleepy, 'sleepy');   // V0.71: one sleepy paragraph, even in a long story   // cosy: a little extra sleepiness
@@ -1333,7 +1334,8 @@ function buildStory(o) {
     if (probK === 'treasure' && placeK === 'sea') parts.forEach((p, i) => { parts[i] = p.replace(/\ba sunken treasure chest\b/g, 'an old sunken ship'); });   // V1.74: only one treasure chest in a treasure hunt   // V1.73: only one child there to help   // V1.66: never 'the bottom of the top of'
 
     // V3.31 (Muse, Wolfy review): the ending fits the hero's home, says goodnight to a friend, and doesn't repeat itself
-    for (let i = 1; i < parts.length; i++) if (/^Back home,/.test(parts[i]) && /^Back home,/.test(parts[i - 1])) parts[i] = parts[i].replace(/^Back home, (\w)/, (m, c) => c.toUpperCase());
+    { let seenHome = false; for (let i = 0; i < parts.length; i++) if (/^Back home,/.test(parts[i])) { if (seenHome) parts[i] = parts[i].replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()); seenHome = true; } }   // V3.37: "Back home," once only
+    if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[parts.length - 1] = `${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed. ` + parts[parts.length - 1];
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
@@ -1603,7 +1605,7 @@ function whoRowHtml() {
     return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in 🌍 World, under People, and tick Comes along. Then they can come too.')}
       ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Select as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
       ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.')}
-      <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
+      <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}${(() => { const nn = naughtyAll()[choice.naughty]; return nn && choice.place && (nn.notIn || []).includes(choice.place) ? rowNote(`${nn.label || 'This naughty one'} can't be ${(kit.places[choice.place] || {}).inPlace || 'there'}, so this choice is set aside.`) : ''; })()}
       <div class="whosum">${(choice.heroes || []).length ? '' : `<b>Nobody chosen yet</b>, so the story will be about ${esc(andList(uiHeroIds().map(id => (peopleList()[id] || {}).name).filter(Boolean)) || 'the children')}. Select the ones you want.<br>`}In this story: <b>${esc(who)}</b>. Nobody else comes along, apart from the people who live there.</div>`;
 }
 /** V0.75: storybook characters in one row: everyone who can be a hero or a friend, once each. */
@@ -1747,7 +1749,7 @@ function buildHtml() {
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
         () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
-      <h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object ? '' : rowNote('Leave it for no magic object.')}
+      <h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote(`The ${(kit.problems[choice.problem] || {}).label || 'adventure'} has a map of its own, so this choice is set aside.`) : choice.object ? '' : rowNote('Leave it for no magic object.')}
       ${powerRowHtml()}`,
         () => `${worryRowHtml()}
       ${quirkRowHtml()}
@@ -1759,7 +1761,7 @@ function buildHtml() {
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}<span id="mkpart"></span>: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
-      <div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>
+      <div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>${extrasCount() >= 4 ? '<p class="hint" style="text-align:center;margin:-4px 0 10px">Four or more extras makes a longer, busier story.</p>' : ''}
       <p id="mkrem" class="whosum" style="display:none;margin:0 0 10px"></p>
       <div id="mkpage">${page()}</div>
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
@@ -1804,6 +1806,8 @@ function joinRowHtml() {
         : own && !line ? 'Type your own special words above.' : `Said together a few times in the story: <b>"${esc(line)}"</b>`)}`;
 }
 function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinOwn', choice.joinOwn); }
+/** V3.37: the story's extras (Muse): worry, quirk, strength, each theme, falling-out, naughty one, power, magic object, season. */
+const extrasCount = () => ['worry', 'quirk', 'strength', 'power', 'object', 'season'].filter(k => choice[k] && choice[k] !== 'none').length + (choice.themes || []).length + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + (choice.naughty && choice.naughty !== 'none' ? 1 : 0);
 const moreCount = () => ['transport', 'object', 'power', 'worry', 'ending', 'tell', 'join', 'asks'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length + (choice.conflict && choice.conflict !== 'none' ? 1 : 0) + ((choice.themes || []).length ? 1 : 0);
 function surprise() {
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);

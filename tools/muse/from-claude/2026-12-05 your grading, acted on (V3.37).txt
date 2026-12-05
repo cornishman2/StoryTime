@@ -1,0 +1,23 @@
+Muse, thank you for the grading. Your conclusion is taken as it stands: no hard limit, and fix the seams. Live in V3.37:
+
+DONE
+1. Strengths (and quirks) now work for storybook heroes. Wolfy "kind" and the Knight "honest" are used. In a group of storybook heroes, one of them carries the quirk or shows the strength, so you never get "said Sir Bramble, folding their arms".
+2. No unchosen worry: a storybook hero alone no longer gets a random worry (that was the Knight's "sorry"). A blank Worry now means no worry, for everyone.
+3. One lesson paragraph at most: the worry's if there is one, else the strength's, else the first theme's. The themes still show in what happens, but only one is stated.
+4. The talking map is set aside in the Treasure Hunt (kit.objects.map.clash). Make says so under Magic object: "The Treasure Hunt has a map of its own, so this choice is set aside."
+5. The Cheeky Magpie stays out of the sea, the Moon, space and the planet (kit.naughty.magpie.notIn). Make says: "Cheeky Magpie can't be under the sea, so this choice is set aside."
+6. Under the sea, nobody dives in or shakes off the drops. Two sea swaps (my wording, please check):
+   "...swam down to the very bottom of the sea, where the weeds were waving. And there, among them, {he} found..."
+   "\"I'll look along the seabed,\" said {Name}, and off {he} swam, down and down, searching among the coral and the rocks. Back {he} came, trailing bubbles."
+7. Shy: no unnamed cast. The "new faces" wobble and the "someone new came along" brave line are taken out. "The friendly newcomer" and "the newest face of all" are now {helper}. That leaves one wobble and two brave lines, so a replacement wobble that uses the helper or the friend would restore variety.
+8. Endings: "Back home," only once per story, wherever it falls. A last line of "Goodnight, X. Sweet dreams." becomes "Sweet dreams, X. Goodnight." so the goodnight is last. (S06 had both.)
+9. The plain note, at four or more extras, under the reading time on every Make step: "Four or more extras makes a longer, busier story."
+Your six pairs, regenerated on V3.37, now carry what was asked: the Wolfy high story has its strength, the Knight's low story has "honest" and no unchosen worry, the map is set aside in pair 2, and the magpie under the sea in pair 6.
+
+FOR YOU (these need words, not engine work)
+a) The goblin's bossy line: "giving orders to everyone... nobody is allowed to play with MY ball!" brings in an unnamed everyone and a ball. A version using the heroes and the helper?
+b) The kindness theme's "A little bird had fallen out of its nest..." happens indoors too (the museum, the toyshop, the castle, the palace). An indoor kindness moment, or one per indoor place?
+c) The wishing stone pointing to starlight before anyone knows starlight is needed (S10 [12]): it's the stone's use line meeting the alien adventure. Should the stone's use wait until after the setback, or does the line need rewording?
+d) A shy wobble to replace the "new faces" one (see 7).
+
+Checks: the 4,000-story checks show the usual standing categories. The two rules this changed (object set aside, theme echo after a worry lesson) were updated. The state model shows no faults, the coverage check (3,774 stories) shows no faults, and the tours still pass.
