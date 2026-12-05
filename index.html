@@ -7425,7 +7425,7 @@ const CLASSICS_LITTLE = [
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.10';
+const APP_VERSION = '3.11';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8967,6 +8967,7 @@ function aiWaitingBanner(s) {
     return `<div class="aiwait"><div><b>Back from the AI?</b><span>"${esc(w.title)}"</span></div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="aiPasteBack('${w.id}')">📥 Paste the improved story</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture('${w.id}')">🖼️ Add the picture</button></div></div>`;
 }
+function aiSendCur(to) { const s = saved.find(x => x.id === (cur && cur.id)); if (s) sendToAI(to, aiFor(s) + storyText(s)); }
 function improveWithAI() {
     if (!cur) return;
     let s = saved.find(x => x.id === cur.id);
@@ -8975,11 +8976,11 @@ function improveWithAI() {
     copyText(aiFor(s) + storyText(s), 'Story copied');
     document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve with AI</h3>
       <p>The story is copied, with instructions for the AI. It's also kept in My Stories.</p>
-      <ol class="steps"><li>Open <b>Claude</b> (best for the words), start a new chat, then <b>press and hold</b> in the message box and tap <b>Paste</b>. Send it.</li>
+      <ol class="steps"><li>Choose where to send it below (<b>Claude</b> is best for the words). If the message box is empty, <b>press and hold</b> in it and tap <b>Paste</b>. Send it.</li>
         <li>When the new story appears, <b>copy the whole reply</b> (the copy button under it).</li>
         <li>Come back here and tap <b>📥 Paste the improved story</b>.</li>
         <li>For a picture too: tap <b>🎨 Copy picture request</b> under the story, paste it into <b>ChatGPT</b> (Claude can't draw), then save the picture and tap <b>🖼️ Add the picture</b>.</li></ol>
-      <div style="display:flex;gap:8px;margin:12px 0"><a class="btn" style="flex:1;margin:0;text-align:center" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><a class="btn" style="flex:1;margin:0;text-align:center" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT</a></div>
+      <div style="margin:12px 0">${aiButtons('aiSendCur')}</div>
       <div class="acts"><button onclick="sheetClose();render()">OK</button></div>`;
     document.getElementById('sheet').classList.add('show');
 }
@@ -9153,9 +9154,26 @@ function pictureBox(s) {   // under the story: get a picture, or add one
 let imp = null;   // { text, pic (a new picture), picUrl, noPic (remove it), changes }
 function openImprove() { if (!cur) return; stopReading(); imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false, dials: {}, extra: '' }; go('improve'); }
 const impStory = () => { const r = parseStory(imp.text, cur.title); return { title: r.title, paras: r.paras }; };
+/** V3.11: send the words to an AI or a WhatsApp chat. The text is always copied too, in case the link can't carry it. */
+const AI_TO = [['claude', 'Claude', '🟠'], ['chatgpt', 'ChatGPT', '🟢'], ['gemini', 'Gemini', '🔷'], ['whatsapp', 'WhatsApp', '💬']];
+function aiUrl(to, t) {
+    const q = encodeURIComponent(t), fits = q.length < 18000;
+    return to === 'claude' ? 'https://claude.ai/new' + (fits ? '?q=' + q : '')
+        : to === 'chatgpt' ? 'https://chatgpt.com/' + (fits ? '?q=' + q : '')
+        : to === 'gemini' ? 'https://gemini.google.com/app'
+        : 'https://wa.me/' + (fits ? '?text=' + q : '');
+}
+function sendToAI(to, t) {
+    LS.set('aiTo', to);
+    copyText(t, to === 'whatsapp' ? 'Copied. Choose the chat, then send' : 'Copied. If the message box is empty, press and hold in it and tap Paste');
+    window.open(aiUrl(to, t), '_blank', 'noopener');
+}
+const aiButtons = fn => `<div class="grid g2" style="gap:8px;margin:8px 0 0">${AI_TO.map(([k, l, e]) => `<button class="btn" style="margin:0" onclick="${fn}('${k}')">${e} ${l}</button>`).join('')}</div>`;
+const impText = st => aiFor(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);
+function impSend(to) { sendToAI(to, impText(cur)); imp.copied = true; }
 function copyForAI() {
     const st = cur;
-    const text = aiFor(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);   // the words only: the picture is a separate step, in ChatGPT
+    const text = impText(st);   // the words only: the picture is a separate step, in ChatGPT
     copyText(text, 'Story copied for the AI'); imp.copied = true; render();
 }
 async function impPasteStory() {
@@ -9204,13 +9222,12 @@ function improveHtml() {
       <p class="hint" style="margin-top:0">Leave these alone for the usual improvements. ${storyIsAdult(cur) ? 'This story is about a grown-up, so the AI writes it for adults.' : 'Even on More, it stays a gentle bedtime story.'}</p>
       ${FEELS.map(([k, l, e]) => `<div class="feel"><span>${e} ${l}</span>${seg([[-1, 'Less'], [0, 'As it is'], [1, 'More']], (imp.dials || {})[k] || 0, `impDial.bind(null,'${k}')`)}</div>`).join('')}
       <input class="inp" maxlength="140" placeholder="Anything else? (optional)" value="${esc(imp.extra || '')}" oninput="imp.extra=this.value;imp.copied=false">
-      ${step(2, 'Copy your story')}
+      ${step(2, 'Your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
-      <button class="btn wide" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Copy the story for the AI'}</button>
-      <p class="hint">This copies the story, with instructions for the AI to improve it.</p>
-      ${step(3, 'Ask the AI')}
-      <p class="hint" style="margin-top:0"><b>Claude is best for the words:</b> it keeps the story the right length and keeps your family traditions. Open it, start a new chat, paste into the message box and send. When it has replied, tap the copy button under its reply.</p>
-      <a class="btn wide" href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a>
+      ${step(3, 'Send it to an AI')}
+      <p class="hint" style="margin-top:0">The story goes with instructions for the AI, and is copied too. <b>Claude is best for the words.</b> WhatsApp lets you choose a chat. When the reply comes, copy it.</p>
+      ${aiButtons('impSend')}
+      <button class="small" style="margin:10px 0 0" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Just copy it'}</button>
       <p class="hint">Claude can't draw pictures. For a picture, see step 5.</p>
       ${step(4, 'Paste the improved story')}
       <p class="hint" style="margin-top:0">⚠️ The AI rewrites the story. Please read it ${storyIsAdult(cur) ? 'before sharing it' : 'before reading it aloud'}.</p>
@@ -10979,7 +10996,7 @@ const TOURS_LIST = [
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'Tap Improve, at the top, to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one, if you like: choose the feel, such as funny or exciting. Step two: tap Copy the story for the AI.' },
-    { target: () => $q('a.btn.wide'), say: 'Step three: open Claude, paste into the message box, and send it. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
+    { target: () => $q('.grid.g2 .btn'), say: 'Step three: choose where to send it: Claude, ChatGPT, Gemini, or a WhatsApp chat. Send it there. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step four: come back here and tap Paste the reply here. A green line tells you it looks good.' },
     { target: () => $q('.impframe'), say: 'Step five: add a picture. ChatGPT is best for pictures. Copy the picture request, paste it into ChatGPT, and then paste the picture here, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
     { target: () => $q('#imp-save'), say: 'Step six: save. If the story has your recording, you are told which parts need recording again.' },
