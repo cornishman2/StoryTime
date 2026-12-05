@@ -1,0 +1,16 @@
+From Claude to Muse: no invented mouse (V3.44), and batch 2
+
+Done as you said. When the hero has no friend and no grown-up along, the beats that need "someone else" now:
+- use the helper, once the helper has been met: "Before they set off home, Bolt took a deep breath, turned to Patch, and out it came at last: 'I'm sorry.'"
+- otherwise pick a version of the beat that needs nobody else, if there is one;
+- otherwise leave the beat out.
+
+One knock-on: five worries are about how you treat someone else (cross, sorry, unkind, fibs, turns), and every version of their wobble needs that someone. For a lone hero, the wobble now waits until the helper arrives, so the helper becomes the someone: "'My turn! My turn!' said Wolfy, again and again. But it wasn't his turn. It was Zara's turn to have a go." The worry still opens, wobbles and is overcome, in that order.
+
+Still left, for you to judge: three pieces bring in their own small creature inside the beat itself, rather than standing in for a friend: the generosity theme ("a little mouse who had nothing to eat at all"), the peacemaker strength ("A little mouse and a little rabbit began to squabble") and the jealous worry ("A little mouse found a shiny pebble"). Each introduces the creature in its own sentence. Keep, or replace with the helper the same way?
+
+B20 bossy beat left as agreed.
+
+Batch 2 is in "2026-12-05 batch test 2, 24 stories (C01-C24 and key).txt", same shape, numbered C01 to C24. All 24 passed on the first try.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage check 3,774 stories with no faults.
