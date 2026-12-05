@@ -4033,7 +4033,7 @@ const KIT_LITTLE = {
                 "journey": "Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel.{magic} At last, the boat bumped gently to a stop, and {tThey} stepped out {inPlace}.",
                 "onway": [
                     "Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. \"Hmm,\" said {Name}. So {tEverybody} blew into the sail, as hard as {tThey} could, puff, puff, puff, until a friendly breeze came along and joined in, and off {tThey} sailed again.",
-                    "In the middle of the river stood a heron, still as a statue, watching the water for fish. {TThey} waited without a word, until it spread its great wings and rose away, and then {tThey} sailed on."
+                    "Just ahead, in the middle of the river, stood a heron, still as a statue, watching the water for fish. {TThey} waited without a word, until it spread its great wings and rose away, and then {tThey} sailed on."
                 ]
             },
             onway: [
@@ -6251,7 +6251,7 @@ const KIT_LITTLE = {
         },
         "beach": {
                 "air": "Below, the sand lay in a long pale curve, the sea sparkled all the way to the sky, and tiny waves broke white.",
-                "ground": "The sand grew nearer, pale and smooth, the waves broke in a long white line, and gulls called overhead."
+                "ground": "The sand grew nearer, pale and smooth, the waves broke in a long white line, and the whole shore smelled of salt."
         },
         "farm": {
                 "air": "Below lay the farm, its fields in squares of green and gold, and the farmhouse roof red among the trees.",
