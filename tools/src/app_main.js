@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.20';
+const APP_VERSION = '3.21';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -356,7 +356,7 @@ function buildStory(o) {
     let P = kit.places[placeK]; if (P.make) P = Object.assign({}, P, P.make());   // A Faraway Land: new every time
     const Q0 = kit.problems[probK], PL = Q0.plot2 && !(Q0.plot2.places && !Q0.plot2.places.includes(placeK) && o.plot !== 2) && pickPlot(probK, o.plot) ? Q0.plot2 : null, pid = probK + (PL ? '2' : ''), Q = swapWords(Object.assign({}, Q0, Q0.at && Q0.at[placeK] || {}, PL || {}, probK === 'trick' && o.naughty && NAUGHTY[o.naughty] && Q0.withNaughty || {}, (noF || (probK === 'tries' && /fairy|pixie|hedgehog|owl|kitten|teddy/i.test(String(o.friend || '') + ' ' + String(((friendList() || {})[o.friend] || {}).kind || '')))) && (PL ? PL.alone : Q0.alone) || {}), [].concat(Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? Q0.notTeddy : [], (kit.placeSwap || {})[placeK] || [], probK === 'trick' && naughtyK ? kit.trickNaughty || [] : [])), F =   // V0.71: and its no-friend version, if it has one
         noF ? { name: '', pron: 'she', kind: '', full: '', hello: '', bed: '', skill: [], intros: [], none: true } : friends[friendK], N = naughtyK ? NAUGHTY[naughtyK] : null;
-    const T = transK ? kit.transport[transK] : null, E = kit.endingsList[endK];
+    const T0 = transK ? kit.transport[transK] : null, T = T0 && T0.river && T0.river.places.includes(placeK) ? Object.assign({}, T0, { journey: T0.river.journey, onway: T0.river.onway }) : T0, E = kit.endingsList[endK];   // V3.21: the boat on a river
     // V1.01: who's riding with them: a pony trots, a small friend rides in the bike's basket, and Papa comes along too
     const setoffFor = s => { const fk = String(friendK) + ' ' + (F.kind || '') + ' ' + (F.petKind || ''), trot = /pony|unicorn|horse/i.test(fk), basket = transK === 'bike' && /kitten|puppy|owl|hedgehog|teddy|fairy|pixie|cat|dog/i.test(fk);
         if (/giant/i.test(fk)) s = s.replace(/with \{friend\} [a-z ]+?(?=[.!,])/, ['broom', 'carpet', 'balloon', 'rocket', 'plane'].includes(transK) ? (['rocket', 'plane'].includes(transK) ? 'with {friend} squeezed in the back, knees up to {fhis} chin' : (transK === 'balloon' ? 'with {friend} squeezed into the basket, knees up to {fhis} chin' : 'with {friend} holding on tight behind, {fhis} big feet dangling over the rooftops')) : ['boat', 'submarine', 'hovercraft'].includes(transK) ? (transK === 'submarine' ? 'with {friend} too big to fit inside, holding on to the back and swimming along like a great big friendly whale' : 'with {friend} wading alongside') : 'with {friend} striding alongside');

@@ -4021,6 +4021,21 @@ const KIT_LITTLE = {
             setoff: "{Name} climbed into a little sailing boat with a white sail, with {friend} close behind. The wind filled the sail, and off {tThey} sailed, bobbing gently over the water.",
             journey: "Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello.{magic} At last, the boat bumped gently to a stop, and {tThey} stepped out {inPlace}.",
             home: "Then {tThey} sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.",
+            // V3.21: on a river (Muse): a river ride, the same wind moment, and a heron instead of the sea turtle
+            river: {
+                "places": [
+                    "river",
+                    "forest",
+                    "castle",
+                    "jungle",
+                    "pudding"
+                ],
+                "journey": "Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel.{magic} At last, the boat bumped gently to a stop, and {tThey} stepped out {inPlace}.",
+                "onway": [
+                    "Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. \"Hmm,\" said {Name}. So {tEverybody} blew into the sail, as hard as {tThey} could, puff, puff, puff, until a friendly breeze came along and joined in, and off {tThey} sailed again.",
+                    "In the middle of the river stood a heron, still as a statue, watching the water for fish. {TThey} waited without a word, until it spread its great wings and rose away, and then {tThey} sailed on."
+                ]
+            },
             onway: [
                 "Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. \"Hmm,\" said {Name}. So {tEverybody} blew into the sail, as hard as {tThey} could, puff, puff, puff, until a friendly breeze came along and joined in, and off {tThey} sailed again.",
                 "Then the boat gave a bump. Something big and grey was right in the way. It was a big old turtle, fast asleep! \"Excuse me,\" whispered {Name}. The turtle opened one sleepy eye, gave a great big yawn, and slowly swam aside to let {tThem} pass."
