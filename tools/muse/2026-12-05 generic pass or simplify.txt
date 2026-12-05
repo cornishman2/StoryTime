@@ -1,0 +1,19 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: generic pass or simplify selections
+
+Laurence asks again. Answer: both, in this order.
+
+Generic pass first:
+- where state (home/travelling/inside/outside/returned)
+- scale state (normal/shrunk/transformed) gating object sizes/actions
+- cast closure at ending
+- intro trait cap: one trait beat in opening, others only if used later
+
+Simplify simultaneous beats, not catalogue:
+- profile traits count as extras
+- season + naughty + worry + strength + theme all count toward budget
+- default story max 3 extra beats beyond adventure core; parent explicit choices never silently dropped, plain note instead
+- detachable beats (listening, chatting) only if they connect to solve or cast present
+
+Launch gate: Laurence real configurations clean, not random batch average.
