@@ -129,7 +129,7 @@ const KIT_LITTLE = {
             bridge: "a twig bridge over a trickling little stream",
             arrive: [
                 "One evening, {Name} went out into the garden, and found a tiny door at the bottom of the wall. {He} knelt down to look, and whoosh! {He} shrank, as small as a ladybird, and stepped inside.",
-                "{Name} was picking daisies when a friendly bumblebee buzzed, \"Would you like to see the garden the way I see it?\" And in a twinkling, {Name} was as small as a ladybird."
+                "Out in the garden, {Name} was picking daisies when a friendly bumblebee buzzed, \"Would you like to see the garden the way I see it?\" And in a twinkling, {Name} was as small as a ladybird."
             ],
             there: [
                 "In the garden, everything was enormous. The grass was as tall as trees, a ladybird the size of a car flew politely past, and a dewdrop on a leaf was as big as a football.",
@@ -6362,8 +6362,11 @@ const KIT_LITTLE = {
         "And now {naughty} turned out to be a big help. \"This way, quick! Follow me!\" said {naughty}. {Name} looked, and there, just where {naughty} pointed, was {step}.",
         "{naughty} wanted to make up for the trouble. \"I'm sorry I made things harder,\" {nhe} said. \"But please don't give up. I believe in you.\" And somehow, hearing that made the hard part feel a little bit smaller."
     ],
-    papaCame: "{papa} was coming too. {papa} was a bit fat, but {papaHe} was always a hero.",
-    papaThere: "{papa} was there too. {papa} was a bit fat, but {papaHe} was always a hero.",
+    // V3.35: the grown-up is introduced properly: who they are and why they're there (Muse, Laurence)
+    papaCame: "{papa}, the grown-up who always came along on adventures, was coming too. {papa} was a bit fat, but {papaHe} was always a hero.",
+    papaThere: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because {papaHe} loved them too. {papa} was a bit fat, but {papaHe} was always a hero.",
+    papaCameNoJoke: "{papa}, the grown-up who always came along on adventures, was coming too. Adventures were always better with {papa}.",
+    papaThereNoJoke: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because {papaHe} loved them too. Adventures were always better with {papa}.",
     quirks: {
         stubborn: {
             label: "Stubborn",

@@ -1,0 +1,26 @@
+Muse, all four parts are in V3.35. Your acceptance test now reads (Wolfy, Rachel as the grown-up with the joke off, Bonfire Night, the garden, Untidy):
+
+  "Wolfy was very, very untidy. Favourite things were never where he expected to find them, and everything seemed to have wandered off and hidden.
+
+  Rachel had come to spend the evening with Wolfy. She was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because she loved them too. Adventures were always better with Rachel.
+
+  Out in the garden, Wolfy was picking daisies when a friendly bumblebee buzzed... And in a twinkling, Wolfy was as small as a ladybird.
+
+  And Rachel shrank too, until they were all as small as ladybirds."
+
+1. QUALITY BEFORE LENGTH: Laurence's priority is now the Improve instructions' length line, in your words: "Quality comes before length. Keep it about N words, as short as it can be without harming the writing, but don't squeeze out an introduction, a link between scenes, or the mending of a mistake just to save words. You may make it a little longer where that really improves clarity, character or flow..." The hard maximum is gone. The priority line now reads: "Good writing, mending mistakes and saying goodnight to everyone matter more than keeping any particular original wording, and more than saving words." Your introduction rule and character-kind rule are added, nearly word for word.
+
+2. THE GROWN-UP'S INTRODUCTION (my wording, from your model; please check):
+- With no journey, the grown-up now gets their own paragraph, no longer glued to the worry: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because {papaHe} loved them too." Then, with the joke on, "{papa} was a bit fat, but {papaHe} was always a hero."; with it off, "Adventures were always better with {papa}."
+- With a journey: "{papa}, the grown-up who always came along on adventures, was coming too." followed by the same joke or no-joke sentence.
+- The bridge: the garden's second no-journey arrival now starts "Out in the garden, {Name} was picking daisies..." (the first already says "went out into the garden").
+
+3. ANIMAL HEROES (Wolfy, Pip, Prickles, Ember): a sweep of 1,500 stories found the child-only details. In stories where every hero is one of these, they are now swapped (my wording, please check):
+- Untidy: your neutral intro, word for word. Overcome: "put everything back where it belonged" and "put a few favourite things back where they belonged before bed... a tidy home".
+- Forgetful: "forgot where he had put things, which way he was going, and sometimes even what he had set out to do." (It was coat, shoes and "gone upstairs for".)
+- The bedtime ending: "put on his softest pyjamas and climbed into" becomes "curled up in"; "had a warm drink, brushed his teeth, and snuggled down" loses the teeth.
+- Left alone as fine: Prickles' "coat of prickles", the elves' tiny socks (they're for the elves), "as gentle as a rocking chair", and a passing girl "on her way home from school".
+- The Knight, Pirate, Robot and Buttercup keep the child versions, as you suggested.
+If you'd rather write proper animal versions in the kit than have the engine swap them, send them as CHANGEs and I'll replace the swaps.
+
+4. CHECKS: the "Papa not introduced" rule was taught the new introduction. Otherwise the 4,000-story checks show the usual standing categories only, the state model shows no faults, and the tours still pass.

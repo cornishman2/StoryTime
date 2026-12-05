@@ -44,7 +44,7 @@ with sync_playwright() as p:
         if (o.papa && !/\bPapa\b/.test(t)) B('Papa chosen but missing');
         if (P.keeper && P.transport!=='secret') B('gatekeeper without the Secret Way');
         if (o.transport!=='secret' && P.transport==='secret') B('Secret Way not chosen');
-        if (o.papa && P.transport && P.transport!=='secret' && !/Papa (came too|was coming too)/.test(t)) B('Papa not introduced');
+        if (o.papa && P.transport && P.transport!=='secret' && !/Papa (came too|was coming too)|Papa, the grown-up who always came along on adventures, was coming too/.test(t)) B('Papa not introduced');   // V3.35: the new introduction
         if (!o.friend && /\b(Sparkle|Biscuit|Pip|Bramble|Grumble)\b/.test(t) && !P.heroes.join().match(/Sparkle|Biscuit|Pip|Bramble|Grumble/) && P.helper!=='Bramble' && P.helper!=='Grumble') B('storybook friend named: '+t.match(/.{30}\b(Sparkle|Biscuit|Pip|Bramble|Grumble)\b.{10}/)[0]);
         if (!o.friend && P.heroes.length===1 && /\b(each other|together they|hand in hand)\b/.test(t)) samples.alone.push(t.match(/.{60}\b(each other|together they|hand in hand)\b.{20}/)[0]);
         const last=s.paras[s.paras.length-1], prev=s.paras[s.paras.length-2]||'';

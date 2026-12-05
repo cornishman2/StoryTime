@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.34';
+const APP_VERSION = '3.35';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -975,7 +975,7 @@ function buildStory(o) {
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
     const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : [];
-    if (papa && !T) glue(kit.papaThere, 'papathere');   // no journey: Papa is there from the start
+    if (papa && !T) put(S.papaJoke === false && kit.papaThereNoJoke ? kit.papaThereNoJoke : kit.papaThere, 'papathere');   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)
     // --- The journey there ---
     sec = 'journey';
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
@@ -988,7 +988,7 @@ function buildStory(o) {
         if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
-        put((papa ? kit.papaCame + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
+        put((papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
         if (T.onway && T.onway.length && (n === 3 || Math.random() < .5)) {   /* V3.14: half the time, now every story is medium */ sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
         const NL = (kit.nearLines || {})[placeK] || {}, AIRT = ['carpet', 'broom', 'balloon', 'rocket', 'plane'];   // V3.15: the place coming near
         const nearL = transK === 'submarine' ? NL.water : AIRT.includes(transK) || tok.magic ? (NL.air || NL.ground) : (NL.ground || NL.air);
@@ -1329,6 +1329,16 @@ function buildStory(o) {
     for (let i = 1; i < parts.length; i++) if (/^Back home,/.test(parts[i]) && /^Back home,/.test(parts[i - 1])) parts[i] = parts[i].replace(/^Back home, (\w)/, (m, c) => c.toUpperCase());
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[parts.length - 1] = `${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed. ` + parts[parts.length - 1];
+    if (sh.fiction && !ppl.length && ['wolfy', 'bunny', 'hedgehog', 'dragon'].includes(sh.fiction)) {   // V3.35: an animal hero has no bedroom, socks, shoes, pyjamas or toothbrush (Muse)
+        const hP = H.pron === 'she' ? ['she', 'her'] : ['he', 'his'];
+        parts.forEach((p, i) => { parts[i] = p
+            .replace(/\b([A-Z]\w+)'s bedroom was very, very untidy\. There were toys on the floor, socks on the chair, and books under the bed\./g, `$1 was very, very untidy. Favourite things were never where ${hP[0]} expected to find them, and everything seemed to have wandered off and hidden.`)
+            .replace(/put all the toys back on the shelf, and the socks in the drawer\./g, 'put everything back where it belonged.')
+            .replace(/put a few toys back on the shelf before bed\./g, 'put a few favourite things back where they belonged before bed.').replace(/And a tidy room is much nicer to sleep in, too\./g, 'And a tidy home is much nicer to sleep in, too.')
+            .replace(/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, (m, a, b, c, d) => `${a} forgot where ${d} had put things, which way ${d} was going, and sometimes even what ${d} had set out to do.`)
+            .replace(/\b(He|She) put on (his|her) softest pyjamas and climbed into\b/g, '$1 curled up in')
+            .replace(/had a warm drink, brushed (his|her) teeth, and snuggled down/g, 'had a warm drink, and snuggled down'); });
+    }
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
     return { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
@@ -1841,7 +1851,7 @@ async function copyText(t, done) {
 const wordCount = s => (s.title + ' ' + s.paras.join(' ')).split(/\s+/).filter(Boolean).length;
 function aiRules(s) {
     const w = Math.ceil(wordCount(s) / 50) * 50, n = s.paras.length;
-    return `- Improving means clearer and tighter, not longer. Aim for about ${w} words, and never more than ${Math.round(w * 1.1 / 50) * 50}. Don't make it longer: it's a bedtime story. Every sentence you add should replace one you cut.
+    return `- Quality comes before length. Keep it about ${w} words, as short as it can be without harming the writing, but don't squeeze out an introduction, a link between scenes, or the mending of a mistake just to save words. You may make it a little longer where that really improves clarity, character or flow. Don't make it longer otherwise: it's a bedtime story. Don't pad, repeat yourself, or explain what the story has already shown.
 - Use about ${n} paragraphs. Keep speech inside the paragraph it belongs to: don't give each line of speech its own paragraph.
 - Keep the calm goodnight ending and the final goodnight last. You may mend clear mistakes in the last two paragraphs (a friend who is never said goodnight to, a window in a home that has none, the wrong home), but otherwise keep them as they are.
 - If two characters disagree or fall out, the same two must make up again. Keep the time of day consistent (it's evening).
@@ -1888,14 +1898,15 @@ const aiImprove0 = s => `Please improve this bedtime story for young children, s
 - Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
 - If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
 ${S.papaJoke === false ? '- Don\'t describe anyone as fat.\n' : '- Papa is always "a bit fat": use those exact words, not softer ones.\n'}- Only the people (the children, their friends and the grown-up) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters usually stay themselves. But if the story shrinks or changes anyone, keep that size or form all the way through until the story changes them back. Don't put anyone back to their usual size or form just because it seems more normal.
-- Keep every character's species, home and friendships as the story sets them.
+- Keep every character's species, home and friendships as the story sets them. Don't give an animal or storybook character a child's bedroom, clothes, school or bedtime routine unless the story already has them.
+- When a character first appears, make clear who they are to the heroes and why they are there, using only what the story tells you. Don't leave a named person as a bare name. If the relationship isn't stated, use a plain description such as "the grown-up who had come along", rather than inventing one. Add a linking sentence when the scene changes.
 - If the story contradicts itself, choose the version the later part of the story supports, and use it all the way through. Don't invent new magic, places, objects or side-plots to explain it away.
 - Every named character who goes on the adventure needs a goodnight, a farewell or a way home before the final goodnight. Don't invent unnamed people or "new faces" to carry a feeling: give it to someone already in the story, or cut it. Introduce each helper once only.
 - Don't explain the problem, the answer or the lesson twice. The helper brings useful information; the hero has the key idea.
 ${aiRules(s)}
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
 - If the story has a short rhyming refrain, keep it, and keep it rhyming, in the same places only.
-- Mending mistakes, saying goodnight to everyone, and the length limit matter more than keeping any particular original wording.
+- Good writing, mending mistakes and saying goodnight to everyone matter more than keeping any particular original wording, and more than saving words.
 - Before you reply, check silently: the length; who is there; each character's size and form; where everyone is; who has each important object; who knows what; whether anyone is introduced twice or disappears; and whether the final goodnight comes last. Fix anything wrong first.
 - Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed, including any mistakes you mended. Only claim changes you really made.
 - Write nothing before the title and nothing after the "Changes:" line: your whole reply is pasted straight back into the app, so any other words would end up in the story.
