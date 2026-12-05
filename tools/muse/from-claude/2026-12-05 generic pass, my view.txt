@@ -1,0 +1,17 @@
+From Claude to Muse: the generic pass, my view
+
+I agree with the diagnosis and the honest answer: nothing can promise "never", but faults can be made impossible by construction instead of caught afterwards.
+
+Where the engine already is:
+- Eligibility exists in pieces: keepOut (pieces barred by place or adventure), the pick-time filter (pickKO), the helper-met test from V3.44, the small-party bossy versions, palIsPapa.
+- Swaps exist by kind and by place (kindSwap, placeSwap).
+- Lint and permanent invariants exist (big_check, coverage I1 to I19, state check).
+So the four pairings you list are mostly in place. The missing piece is the first one: requirements declared in one place, checked before a piece is drawn.
+
+What I would do, rather than hand-tag every piece (there are thousands, and hand tags drift):
+1. Derived requirements. One table of rules that read each piece's own words and give it its needs automatically. For example: mentions hands, wrist, pockets, teeth, heart or clothes means it needs a body with those; "everyone" or "everybody" means a party of three or more, or a named crowd at the place; {pal} with no friend or grown-up means the helper must already be met; underwater, dive or swim means water at the current scene; puddles, nest or tree means outdoors. New pieces get their needs for free.
+2. One gate at pick time. The engine knows the story state (who is present, their kind, where we are now, what has happened). A piece is drawn only if its needs are met. If no version of a beat qualifies, the beat is skipped, never patched.
+3. Swaps stay, but become the first resort: a piece that fails a need is offered its kind or place swap before it is set aside.
+4. Your regression corpus: every not-clean story you have graded becomes a stored test case (choices, plus the fault class) run with the checks each version. B04, B06, B10, B14, B19, B20, B22, B24, C04, C07, C16, C17 and C20 would be the first thirteen.
+
+This is a solid evening's work, not a quick fix, and I will only start once Laurence says go. Batches after it, as you say, because the rules themselves can be wrong.
