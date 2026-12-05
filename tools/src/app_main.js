@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.11';
+const APP_VERSION = '3.12';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1511,6 +1511,7 @@ ${aiRules(s)}
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
 - If the story has a short rhyming refrain, keep it, and keep it rhyming.
 - Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed.
+- Write nothing before the title and nothing after the "Changes:" line: your whole reply is pasted straight back into the app, so any other words would end up in the story.
 
 `;
 const aiRhyme = s => `Please retell this bedtime story for young children in gentle rhyming verse, like a classic picture book that is lovely to read aloud.
@@ -1522,10 +1523,12 @@ const aiRhyme = s => `Please retell this bedtime story for young children in gen
 - Make each verse a paragraph of four to eight lines, with the lines of a verse together and a blank line between verses.
 ${aiRules(s)}
 - Reply with the story only: the title on the first line, then the verses. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you did.
+- Write nothing before the title and nothing after the "Changes:" line: your whole reply is pasted straight back into the app, so any other words would end up in the story.
 
 `;
 /** The right request for the AI: a rhyme, if this story is to be told in rhyme. */
-const aiFor = s => s && s.plan && s.plan.tell === 'rhyme' && !s.edited ? aiRhyme(s) : aiImprove(s);
+const aiAgeLine = s => 'Age group: ' + AGE_LABEL[storyAge(s)].replace(/^\S+\s/, '').replace('–', ' to ') + '.\n\n';   // V3.12: so the AI can pitch the sentence length
+const aiFor = s => aiAgeLine(s) + (s && s.plan && s.plan.tell === 'rhyme' && !s.edited ? aiRhyme(s) : aiImprove(s));
 function storyDetails(s) {
     const p = s.plan || {}, kit = MODES[S.mode].kit, lab = (o, k) => k && o && o[k] ? o[k].label : k || 'none';
     const lines = [`Story Fairy ${APP_VERSION}`, ...(s.plan && s.plan.ver ? [`Made with: Story Fairy ${s.plan.ver}`] : []), `Kind: ${s.kind === 'classic' ? 'Classic Tale' : s.edited ? 'made, then edited' : 'made by Story Fairy'}`];
@@ -1739,10 +1742,13 @@ function aiUrl(to, t) {
 }
 function sendToAI(to, t) {
     LS.set('aiTo', to);
-    copyText(t, to === 'whatsapp' ? 'Copied. Choose the chat, then send' : 'Copied. If the message box is empty, press and hold in it and tap Paste');
+    const long = to !== 'gemini' && encodeURIComponent(t).length >= 18000;
+    copyText(t, long ? "Too long to send itself, but it's copied: paste it in" : to === 'gemini' ? "Copied: paste it into Gemini's box" : to === 'whatsapp' ? 'Copied. Choose the chat, then send' : 'Copied. If the box is empty, press and hold in it and tap Paste');
     window.open(aiUrl(to, t), '_blank', 'noopener');
 }
-const aiButtons = fn => `<div class="grid g2" style="gap:8px;margin:8px 0 0">${AI_TO.map(([k, l, e]) => `<button class="btn" style="margin:0" onclick="${fn}('${k}')">${e} ${l}</button>`).join('')}</div>`;
+/** V3.12: the last one used comes first; the others keep their order. */
+const aiOrder = () => { const l = LS.get('aiTo', ''), f = AI_TO.find(a => a[0] === l); return f ? [f].concat(AI_TO.filter(a => a !== f)) : AI_TO; };
+const aiButtons = fn => `<div class="grid g2" style="gap:8px;margin:8px 0 0">${aiOrder().map(([k, l, e]) => `<button class="btn" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center" onclick="${fn}('${k}');setTimeout(render,400)"><span>${e} ${l}</span>${k === 'gemini' ? '<span style="font-size:12px;font-weight:400;color:var(--soft)">opens empty: paste in</span>' : ''}</button>`).join('')}</div>`;
 const impText = st => aiFor(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);
 function impSend(to) { sendToAI(to, impText(cur)); imp.copied = true; }
 function copyForAI() {
@@ -1799,7 +1805,8 @@ function improveHtml() {
       ${step(2, 'Your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
       ${step(3, 'Send it to an AI')}
-      <p class="hint" style="margin-top:0">The story goes with instructions for the AI, and is copied too. <b>Claude is best for the words.</b> WhatsApp lets you choose a chat. When the reply comes, copy it.</p>
+      <p class="hint" style="margin-top:0">The story goes with instructions for the AI. <b>Claude is best for the words.</b> WhatsApp lets you choose a chat.</p>
+      <p class="hint">If the story is not already in the box, press and hold in the box and tap <b>Paste</b>. It is copied, ready. When the reply comes, copy <b>the whole reply</b>.</p>
       ${aiButtons('impSend')}
       <button class="small" style="margin:10px 0 0" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Just copy it'}</button>
       <p class="hint">Claude can't draw pictures. For a picture, see step 5.</p>
