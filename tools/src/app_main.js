@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.37';
+const APP_VERSION = '3.38';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -639,7 +639,8 @@ function buildStory(o) {
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
-    const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : [];
+    const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : []; let ouLate = false;
+    const stepKnown = () => { const st = String(fill(String(tok.step || ''))).toLowerCase().replace(/^(a|an|the|some) /, '').slice(0, 24); return !st || parts.join(' ').toLowerCase().includes(st); };
     if (papa && !T) put(S.papaJoke === false && kit.papaThereNoJoke ? kit.papaThereNoJoke : kit.papaThere, 'papathere');   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)
     // --- The journey there ---
     sec = 'journey';
@@ -687,6 +688,7 @@ function buildStory(o) {
     if (sbi[0] != null && !tiny && n >= 2 && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? (feelR.pet ? kit.feelings.setbackPet : kit.feelings.setback) : kit.feelings.setbackAlone, feelR ? (feelR.pet ? 'feel.setP' : 'feel.set') : 'feel.setA', feelFill);   // V1.06: a feeling, named
     if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
+    else if (OB && /\{step\}/.test(OB.use[ou[0]]) && !stepKnown()) ouLate = true;   // V3.38: an object that points at the goal waits until the goal is known (Muse)
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
     if (TL && TL.papa && papa && !tiny) add(TL.papa, 'tlpapa.' + tellK);
@@ -760,7 +762,8 @@ function buildStory(o) {
     }
     const findI = (Q.search || []).findIndex(t => /\{step\}/.test(String(t))), helperEarly = !!(Q.helperFound && Q.helper && (Q0.ages || []).includes('junior') && findI >= 1 && findI < nSearch && Math.random() < .5), helperLate = helperEarly && !!Q.helperLate;   // V2.85: where the helper's data is about the trail itself, it comes after the evidence, at the usual helper place   // V2.80: sometimes the helper arrives before the find, so HELPER 1 and 2 bring their data first (Laurence's decision A)
     for (let i = 1; i < nSearch; i++) { if (helperEarly && !helperLate && i === findI) add(Q.helper, 'helper.' + pid); if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.searchAlt && Q.searchAlt[i] && Q.searchAltIf && seenIn(Q.searchAltIf) && (!Q.searchAltNeeds || new RegExp(Q.searchAltNeeds, 'i').test(parts.slice(advStartAt).join(' ')))   /* V1.73: a clue found in this adventure, not a trail of sparkles on the way */ ? Q.searchAlt[i] : Q.search[i], 'search.' + pid + '#' + i);   /* V1.41: when the place is already found, the search just follows the clues there */ if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
-    if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
+    if (ouLate) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);   // V3.38: now the goal is known
+    else if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
     if (nSearch < 2) themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.41: shy at an earlier meeting, so the brave hello can come when the helper arrives
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives

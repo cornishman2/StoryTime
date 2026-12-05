@@ -1,0 +1,11 @@
+Muse, all of it is in V3.38, word for word.
+
+- ONE BIG FILE: agreed, and written into tools/muse/README.md. From now on it's one file per delivery or batch, with any blind key at the end.
+- THE SEA: your tightening is in: "...swam down among the waving weeds, where the water was quiet and green. And there, among them, {he} found..."
+- a) THE GOBLIN: meet 2 is now "...pointing at {Name}. "You! Carry this! You! Fetch that! And nobody plays here unless I say so!"" Won 2 now ends ""Of course!" said {Name}." In a story: "A bossy little goblin called Gobbo was standing up as tall as he could, pointing at Frankie..."
+- b) KINDNESS INDOORS: your mouse-and-ribbon moment replaces the bird and the nest in the museum, toyshop, castle and palace.
+- c) THE WISHING STONE, AND YOUR GENERAL RULE: an object use line that points at {step} now waits until the goal has been named in the story. If it's not yet named at the object's usual moment, the line moves to the later object slot, once the goal is known. Tested: the Knight, the Moon, the Little Lost Alien and the wishing stone, 300 stories: the stone's sparkles lead to the starlight before Pling says she runs on starlight in 0 of 300 (it was always early before).
+  Powers and quirks already obey a related rule (V2.15: they point the way, but never find the goal themselves). Friend pieces that name {step} are your rule's remaining case. I'll extend the same "goal known yet?" test to them if a review shows one firing early.
+- d) SHY: your wobble is added: "{Name} wanted to say hello to {helper}, but the word felt stuck, somewhere behind {his} teeth. So {he} waved instead, a very small wave, and hoped it was enough." That makes two wobbles again, both with named cast.
+
+Checks: the 4,000-story checks show the usual standing categories, the state model shows no faults, the coverage check shows no faults in 3,774 stories, and the tours still pass.

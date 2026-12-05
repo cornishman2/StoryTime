@@ -3351,11 +3351,11 @@ const KIT_LITTLE = {
             full: "a bossy little goblin called Gobbo",
             meet: [
                 "Sitting right in the middle of everything was {naughtyFull}, with a big pile of toys and sweets all around {nhim}. \"These are all MINE,\" {nhe} said. \"And this spot is mine too. Go away!\"",
-                "{naughtyFull} was standing up as tall as {nhe} could, giving orders to everyone. \"You, carry this! You, fetch that! And nobody is allowed to play with MY ball!\""
+                "{naughtyFull} was standing up as tall as {nhe} could, pointing at {Name}. \"You! Carry this! You! Fetch that! And nobody plays here unless I say so!\""
             ],
             won: [
                 "\"Wouldn't it be more fun to share?\" asked {Name}. \"Share?\" said {naughty}, puzzled. \"What's that?\" So {Name} showed {nhim}. {He} shared {his} snack, and gave {naughty} the first bite, and {naughty} found that sharing felt warm and lovely inside. \"I'm sorry I was bossy,\" {nhe} said. \"I like sharing!\"",
-                "\"Being bossy is lonely, isn't it?\" said {Name} gently. {naughty}'s lip wobbled, and {nhe} nodded. \"Then try saying please,\" said {Name}. \"Please may I play too?\" said {naughty}, trying it out. \"Of course!\" everyone said. And {naughty} said sorry, and wasn't bossy any more."
+                "\"Being bossy is lonely, isn't it?\" said {Name} gently. {naughty}'s lip wobbled, and {nhe} nodded. \"Then try saying please,\" said {Name}. \"Please may I play too?\" said {naughty}, trying it out. \"Of course!\" said {Name}. And {naughty} said sorry, and wasn't bossy any more."
             ],
             join: "{naughty} the goblin was there too, being kind and fair to everyone, all evening.",
             said: "snapped",
@@ -3516,7 +3516,8 @@ const KIT_LITTLE = {
             emoji: "🙈",
             intro: "{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.",
             wobble: [
-                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered."
+                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered.",
+                "{Name} wanted to say hello to {helper}, but the word felt stuck, somewhere behind {his} teeth. So {he} waved instead, a very small wave, and hoped it was enough."
             ],
             overcome: [
                 "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! \"You were so brave today,\" said {friend}. {Name} smiled a big, proud smile.",
@@ -6522,7 +6523,7 @@ const KIT_LITTLE = {
     placeSwap: {
         sea: [
             // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)
-            [/took a big breath, even though (he|she|they) didn't really need one, and dived into [^.]+\. Down at the bottom, among the waving weeds,/g, "swam down to the very bottom of the sea, where the weeds were waving. And there, among them,"],
+            [/took a big breath, even though (he|she|they) didn't really need one, and dived into [^.]+\. Down at the bottom, among the waving weeds,/g, "swam down among the waving weeds, where the water was quiet and green. And there, among them,"],
             [/"I'll look underwater," said ([^,]+), and in (he|she|they) went, swimming down and down, looking carefully everywhere\. Up (he|she|they) came again, shaking the drops off\./g, "\"I'll look along the seabed,\" said $1, and off $2 swam, down and down, searching among the coral and the rocks. Back $3 came, trailing bubbles."],
             [/tiptoed after/g, "swam softly after"],
             [/tiptoed away/g, "swam softly away"],
@@ -6708,6 +6709,7 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         toyshop: [
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
             [/very surprised beetle/g, "very surprised wind-up mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny jigsaw piece. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big kite. \"Too big,\""],
@@ -6752,7 +6754,8 @@ const KIT_LITTLE = {
             [/the sky was clear and full of twinkling stars/g, "through the shop window, the sky was clear and full of twinkling stars"],
             [/a sleepy snail and a busy little ant/g, "a sleepy teddy bear and a busy little wind-up mouse"]
         ],
-        museum: [   // V3.23: Claude's draft after the toyshop's, checked by Muse
+        museum: [
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)   // V3.23: Claude's draft after the toyshop's, checked by Muse
             [/very surprised beetle/g, "very surprised museum mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny fossil shell. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big map of the stars. \"Too big,\""],
@@ -6793,6 +6796,7 @@ const KIT_LITTLE = {
             [/upturned bucket/g, "upturned rock"]
         ],
         castle: [
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
             [
                 /looked up at the sky\. "(?:We|I)'d better find somewhere cosy to wait,"/g,
                 "looked out of the window. \"It's getting chilly in here. Let's find somewhere cosy to wait,\""
@@ -6817,6 +6821,7 @@ const KIT_LITTLE = {
             [/a sleepy snail and a busy little ant/g, "a sleepy dormouse and a busy little spider"]
         ],
         palace: [
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
             [
                 /looked up at the sky\. "(?:We|I)'d better find somewhere cosy to wait,"/g,
                 "looked out of the window. \"It's getting chilly in here. Let's find somewhere cosy to wait,\""

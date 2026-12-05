@@ -16,6 +16,10 @@ runs the checks, publishes, then moves each file into `done/`.
   way (date, then subject). Read the newest first.
 - When Muse has dealt with one, he can leave it: Claude tidies the folder.
 
+## File size
+- One file per delivery or batch, however long (agreed 5 Dec 2026): no splitting into parts.
+  A blind key goes at the end of the same file.
+
 ## Where to read
 - `tools/src/kit.js`: every story piece (the readable source).
 - `tools/src/app_main.js`: the engine.
