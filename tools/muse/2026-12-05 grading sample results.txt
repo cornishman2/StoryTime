@@ -1,0 +1,50 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: grading sample results, high extras against low extras
+
+I graded all twelve before reading the key.
+
+SCORES
+
+Pair 1, Wolfy / garden / star:
+- S12 LOW (1 extra): CLEAN yes, DELIGHT 4. Join-in refrain, hero's sing-it-bright idea, keeper "A song is a ladder that only stars can climb". Held back by the tidy beat happening twice, [7] and [11].
+- S04 HIGH (4 extras): CLEAN yes, DELIGHT 5. The extras mostly earn their keep: Bonfire Night frames it, Willow's kindness beat lands, the cloak gives the folding joke at [20], and the singing solve pays off. Untidy is the loosest layer.
+
+Pair 2, Fairyland / treasure:
+- S02 LOW (1 extra): CLEAN yes, DELIGHT 4. Papa's trip, the hug, "Cosy and round... Both at once", and sharing the treasure.
+- S06 HIGH (5 extras): CLEAN no, DELIGHT 4. Slips: two maps (talking map [3] and treasure map [8]) blur together; the talking map's "next clue" at [19] is never used; "Back home" begins both [25] and [27]; and [27] puts "Sweet dreams" after "Goodnight", so the goodnight is not the last line. The dark worry, conflict and teamwork theme stack three moral layers on one clue hunt.
+
+Pair 3, museum / teddy:
+- S01 LOW (1 extra): CLEAN yes, DELIGHT 4. Museum wonder, the warm teddy-sized dent, the child's deduction, Christmas payoff.
+- S07 HIGH (5 extras): CLEAN no, DELIGHT 4. The Borrowed Teddy twist and "A cuddle lent is a friend made" are lovely, but Gobbo arrives with an unnamed "everyone" and a ball at [13]-[14], a bird has fallen from a nest inside the museum at [17], and chatterbox + patient + kindness produce two lesson paragraphs, [22] and [25]. Note the pair also changed adventure plot, as you flagged.
+
+Pair 4, garden / duckling:
+- S11 LOW (1 extra): CLEAN yes, DELIGHT 5. Focused: dark worry, listening, hero's stand-still idea, "A peep is small, but it travels home", dark payoff.
+- S03 HIGH (5 extras): CLEAN yes, DELIGHT 5. The boots overshoot is funny, the falling-out mends cleanly, and the solve still lands. But [24] states two lessons (bravery and including) in one paragraph; the story is richer and busier, not better.
+
+Pair 5, knight / Moon / alien:
+- S08 LOW (1 extra): CLEAN yes, DELIGHT 5. Earth as a marble, jar-of-starlight hero idea, sorry payoff, "Blink, blink... Home safe".
+- S10 HIGH (4 extras): CLEAN no, DELIGHT 4. Slips: the wishing stone points to starlight at [12] before anyone knows starlight is needed; "new faces" and a "friendly newcomer" at [18]-[19] are unnamed cast introduced only to service shyness. Troll and snow are charming but detachable.
+
+Pair 6, sea / egg:
+- S05 LOW (2 extras): CLEAN no, DELIGHT 4. Slip at [11]: merfolk already under the sea "look underwater" and dive in. Rewrite as searching among the coral or along the seabed. Otherwise the stay-where-found solve and dragon hiccup work.
+- S09 HIGH (5 extras): CLEAN no, DELIGHT 4. Slips: a magpie swoops down under the sea and takes a hair clip at [13]; the footprint dive at [12] has the same already-underwater problem as S05. Daydreamer and patience add length more than story.
+
+BATCH
+- Average DELIGHT: LOW 4.33, HIGH 4.33. Identical.
+- CLEAN: LOW 5 of 6, HIGH 2 of 6.
+- Length: high stories 29-60% longer, as you measured.
+- Most common bright spots: JOIN-IN refrain, HERO deduction, HEART reunion, KEEPER line. The core adventures carry these in both versions; extras add jokes and warmth but also seams.
+
+CONCLUSION
+Heavy stacking does not lower Delight in this sample, so a hard visible Make limit is not justified. What it lowers is cleanliness: the faults are interaction seams, not too many ideas in the abstract. The fixes that would add most are compatibility/context rules for extras:
+- an object that duplicates the adventure's own object (talking map in Treasure Hunt) should be gated or merged;
+- naughty ones and their props need habitat sense (magpie under the sea, goblin's ball and bird's nest in the museum);
+- worry beats must use named cast already present, never unnamed new faces;
+- underwater/indoors/sky context must govern search and arrival pieces (the egg pair's dive);
+- one lesson paragraph at most, however many moral layers were chosen.
+
+If anything parent-facing is added, make it a plain note at four or more extras, along the lines of: "Four or more extras makes a longer, busier story." No silent dropping, and no hard cap on this evidence.
+
+SILENT DROP
+On strengths for storybook heroes: make them work. A parent who chooses Wolfy and then chooses a strength has made two plain choices; greying the second out because the hero came from the storybook shelf would fail Laurence's simple, crystal clear test. The Knight's built-in sorry worry should likewise either be visible as part of his nature or not added unchosen.
