@@ -339,7 +339,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.24';
+const APP_VERSION = '3.25';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -369,7 +369,26 @@ if (S.childName != null) {
     if (S.childName.trim()) S.children = [{ id: newId('k'), name: S.childName.trim(), pron: S.childPron || 'she', pet: S.pet || { name: '', kind: 'puppy', pron: 'he' }, limit: S.limit || 0 }];
     delete S.childName; delete S.childPron; delete S.pet; delete S.limit;
 }
-function saveSettings() { LS.set('settings', S); }
+function saveSettings() { syncPapa(); LS.set('settings', S); }
+/** V3.25: the grown-up who comes along on the children's adventures is one of the People (a grown-up, ticked "comes along").
+    S.papa is that person (the same object), so the story engine reads them as before; S.papaJoke follows their joke switch. */
+const kidsList = () => S.children.filter(c => !(c.along && c.adult));   // the people who can listen and be heroes: everyone except the grown-up who comes along
+const papaPerson = () => S.children.find(c => c.along && c.adult && String(c.name || '').trim()) || null;
+function syncPapa() { if (!S.papaMerged) return; const g = papaPerson(); S.papa = g || { name: '', pron: 'he' }; if (g) S.papaJoke = g.joke !== false; }
+function newGrownUp(name, pron) { return { id: newId('k'), name, pron: pron || 'he', age: 'adult', adult: true, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; }
+/** V3.25: once, the old separate grown-up (S.papa, from the More card) becomes a person in World. Nothing is lost: name, he/she, looks, traits and the joke all move. */
+function migratePapa() {
+    if (S.papaMerged) return;
+    const P = S.papa || {}, nm = String(P.name || '').trim();
+    if (nm) {
+        let g = S.children.find(c => c.adult && String(c.name || '').trim().toLowerCase() === nm.toLowerCase());
+        if (!g) { g = newGrownUp(cap(nm), P.pron); S.children.push(g); }
+        Object.keys(P).forEach(k => { if (!['name', 'id'].includes(k) && P[k] != null && P[k] !== '' && !(Array.isArray(P[k]) && !P[k].length)) g[k] = P[k]; });   // the More card's settings win
+        S.children.forEach(c => { c.along = c === g; });
+        g.joke = S.papaJoke !== false;
+    }
+    S.papaMerged = true;
+}
 let saved = LS.get('saved', []);           // [{id,title,emoji,paras,kind,child,time,voice?}]
 let recent = LS.get('recent', []);         // last stories told, for "don't tell again"
 let hidden = LS.get('hidden', { segs: [], classics: [] });
@@ -526,7 +545,7 @@ function palsAll() {
 }
 function peopleList() {
     const o = {};
-    S.children.forEach(c => { if (c.name.trim()) o['kid:' + c.id] = { name: cap(c.name.trim()), pron: c.pron, powers: c.powers || [], worry: c.worry || null, kid: c }; });
+    kidsList().forEach(c => { if (c.name.trim()) o['kid:' + c.id] = { name: cap(c.name.trim()), pron: c.pron, powers: c.powers || [], worry: c.worry || null, kid: c }; });
     palsAll().forEach(f => { o['pal:' + f.name.toLowerCase()] = { name: f.name, pron: f.pron, powers: [], worry: null }; });
     return o;
 }
@@ -1334,7 +1353,7 @@ function greeting() { const h = new Date().getHours(); return h < 12 ? 'Good mor
 function badge(c, size) { const i = S.children.indexOf(c); const p = (c.pics || [])[0]; if (p) return `<img class="kid kidpic" data-pk="${p.k}" data-v="${p.t}" style="width:${size}px;height:${size}px" alt="">`; return `<span class="kid" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .46)}px;background:${CHILD_COLOURS[i % CHILD_COLOURS.length]}">${esc(c.name.trim().charAt(0).toUpperCase())}</span>`; }
 function whoHtml() {
     return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>Who's listening tonight?</p></div>
-      <div class="grid g2" style="margin-top:18px">${S.children.map(c => `<button class="tile who ${whoPicks.includes(c.id) ? 'on' : ''}" onclick="toggleWho('${c.id}')">${whoPicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
+      <div class="grid g2" style="margin-top:18px">${kidsList().map(c => `<button class="tile who ${whoPicks.includes(c.id) ? 'on' : ''}" onclick="toggleWho('${c.id}')">${whoPicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 74)}<span>${esc(c.name)}</span></button>`).join('')}
         <button class="tile who" onclick="pickChildren([])"><span class="kid" style="width:74px;height:74px;font-size:34px;background:#3b4490">✨</span><span>Someone else</span></button></div>
       <button class="go" ${whoPicks.length ? '' : 'disabled style="opacity:.45"'} onclick="pickChildren(whoPicks)">${whoPicks.length ? "Let's go, " + esc(andList(whoPicks.map(id => childById(id).name))) : 'Select everyone who is listening'}</button>
       <div style="text-align:center"><button class="small" onclick="openGrown()">🔒 Grown-ups</button></div>`;
@@ -1473,7 +1492,10 @@ function wzSkip() { LS.set('welcomed', true); wz = null; go('home'); }
 /** V1.65: save the setup (again, if they came back to change it) without leaving the All set screen. */
 function wzSave() {
     const name = cap(wz.name.trim());
-    S.reader = name; S.papa = { name: wz.inStory ? name : '', pron: wz.pron }; S.papaJoke = false; S.devTools = false; S.carnMarth = false;   // V1.52: new families start without the family joke and the testing tools
+    S.reader = name; S.papaMerged = true; S.papaJoke = false;
+    { let g = wz.papaId && childById(wz.papaId);   // V3.25: the grown-up is a person in World, ticked to come along
+      if (wz.inStory) { if (!g) { g = newGrownUp(name, wz.pron); S.children.push(g); wz.papaId = g.id; } g.name = name; g.pron = wz.pron; g.joke = false; S.children.forEach(c => { c.along = c === g; }); }
+      else if (g) { S.children = S.children.filter(c => c !== g); wz.papaId = null; } } S.devTools = false; S.carnMarth = false;   // V1.52: new families start without the family joke and the testing tools
     LS.set('pin', hashPin(wz.pin)); pinFreshUntil = 0;
     if (wz.savedIds) S.children = S.children.filter(c => !wz.savedIds.includes(c.id));
     const ids = wz.kids.map(k => { const id = newId('k'); S.children.push({ id, name: k.name, pron: k.pron, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }); return id; });
@@ -1500,7 +1522,7 @@ function storyNow() {
 function homeHtml() {
     const m = MODES[S.mode], ls = listeners(), ts = tonightStories();
     return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
-        ${S.children.length > 1 || (S.children.length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
+        ${kidsList().length > 1 || (kidsList().length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
       ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
       <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
       <button class="big" onclick="storyNow()"><span class="e">🎲</span><span><b>Surprise story</b><span>Everything picked for you. Tap Read to me when you're ready</span></span></button>
@@ -1557,7 +1579,7 @@ function whoRowHtml() {
     const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
     const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
     const who = whoNames() || '';
-    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in ⚙️ More, under The children and the stories, and they can come too.')}
+    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in 🌍 World, under People, and tick Comes along. Then they can come too.')}
       ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Select as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
       ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.')}
       <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}
@@ -2502,7 +2524,7 @@ function learnHtml() {
 const BATCH_N = 20;
 function testBatch() {
     const kit = MODES[S.mode].kit, b = (learn.batches || 0) + (learn.made || 0);
-    const kids = S.children.filter(c => c.name.trim()).map(c => 'kid:' + c.id);
+    const kids = kidsList().filter(c => c.name.trim()).map(c => 'kid:' + c.id);
     const fl = Object.keys(friendList()).filter(k => !k.startsWith('pal:'));
     const places = Object.keys(kit.places), probs = Object.keys(kit.problems), nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
     const lengths = ['short', 'medium', 'tiny', 'short', 'medium', 'long'];
@@ -3515,13 +3537,13 @@ let approvePicks = [];
 function approveToggle(id) { approvePicks = approvePicks.includes(id) ? approvePicks.filter(x => x !== id) : approvePicks.concat(id); approveSheet(); }
 function approveSheet() {
     document.getElementById('sheet-in').innerHTML = `<h3>Who is it for?</h3><p>Select everyone who should hear it. It becomes their story for tonight.</p>
-      <div class="grid g2">${S.children.map(c => `<button class="tile who ${approvePicks.includes(c.id) ? 'on' : ''}" style="min-height:110px" onclick="approveToggle('${c.id}')">${approvePicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 52)}<span>${esc(c.name)}</span></button>`).join('')}</div>
+      <div class="grid g2">${kidsList().map(c => `<button class="tile who ${approvePicks.includes(c.id) ? 'on' : ''}" style="min-height:110px" onclick="approveToggle('${c.id}')">${approvePicks.includes(c.id) ? '<span class="tick">✓</span>' : ''}${badge(c, 52)}<span>${esc(c.name)}</span></button>`).join('')}</div>
       <div class="acts" style="margin-top:12px"><button onclick="sheetClose()">Cancel</button><button class="ok" ${approvePicks.length ? '' : 'disabled style="opacity:.5"'} onclick="sheetClose();approveStory(approvePicks)">Approve</button></div>`;
     document.getElementById('sheet').classList.add('show');
 }
 function approveAsk() {
     if (!cur.heardToEnd) { toast('Please listen all the way to the end first'); return; }
-    const kids = S.children;
+    const kids = kidsList();
     if (kids.length <= 1) { approveStory(kids[0] ? [kids[0].id] : []); return; }
     // Start with the children it was sent for ticked.
     approvePicks = kids.filter(c => (cur.sentFor || []).includes(c.name.trim().toLowerCase())).map(c => c.id);
@@ -3743,6 +3765,10 @@ function personCardHtml(c) {
         <p class="hint" style="margin-top:4px">Stories and Improve with AI are pitched at the youngest hero. Some adventures are only for older children.</p>
         <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
         ${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}`)}
+      ${c.adult ? personPart(c.id, 'along', `🧚 In the children's stories${c.along ? ': comes along' : ''}`, `<p class="hint" style="margin-top:0">A grown-up who can come along on the children's adventures whenever you choose them in Make. One grown-up at a time.</p>
+        ${seg([['yes', 'Comes along'], ['no', 'No']], c.along ? 'yes' : 'no', `personAlong.bind(null,'${c.id}')`)}
+        ${c.along ? `<p style="margin-top:10px">A running joke: ${nm} is "a bit fat" (but always a hero)</p>${seg([['on', 'Yes, keep the joke'], ['off', 'No thanks']], c.joke === false ? 'off' : 'on', `personJoke.bind(null,'${c.id}')`)}
+        <p class="hint">${nm}'s looks are under 📷 Pictures, and appearance under 🎭 Character.</p>` : ''}`) : ''}
       ${personPart(c.id, 'pics', `📷 Pictures${(c.pics || []).length ? ' (' + c.pics.length + ')' : ''}`, `<p class="hint" style="margin-top:0">Pictures stay on this phone. The main one is ${nm}'s badge. To make a story picture look like ${nm}, attach one when you ask ChatGPT.</p>
         <div class="pthumbs">${pics || '<span style="color:var(--soft)">No pictures yet</span>'}</div>
         <button class="btn" onclick="personPicAdd('${c.id}')">📷 Add pictures</button>
@@ -3764,14 +3790,22 @@ function personCardHtml(c) {
 }
 function peopleHtml() {
     S.children = S.children.filter(c => c.name.trim() || c.id === openPerson);
+    const kids = S.children.filter(c => !c.adult), big = S.children.filter(c => c.adult);   // V3.25: children and grown-ups, shown apart
     return `<div class="top"><h1>People</h1></div>
-      <p class="hint" style="margin:0 4px 10px">Everyone the stories can be about: children and grown-ups. Names and pictures stay on this phone.</p>
-      <button class="btn wide" onclick="personAdd()">+ Add a person</button>
-      <div class="plist">${S.children.map(personCardHtml).join('') || '<p class="hint">No one yet. Tap + Add a person.</p>'}</div>`;
+      <p class="hint" style="margin:0 4px 10px">Everyone the stories can be about. Names and pictures stay on this phone.</p>
+      <h2 class="lab">👧 Children</h2>
+      <div class="plist">${kids.map(personCardHtml).join('') || '<p class="hint">No children yet.</p>'}</div>
+      <button class="btn wide" onclick="personAdd()">+ Add a child</button>
+      <h2 class="lab" style="margin-top:22px">🧑 Grown-ups</h2>
+      <p class="hint" style="margin:0 4px 8px">Like Papa or Mummy: one can come along on the children's adventures. Grown-ups can have stories of their own too.</p>
+      <div class="plist">${big.map(personCardHtml).join('') || '<p class="hint">No grown-ups yet.</p>'}</div>
+      <button class="btn wide" onclick="personAdd(true)">+ Add a grown-up</button>`;
 }
 function personOpen(id) { openPerson = openPerson === id ? null : id; openPart = 'about'; editKid = openPerson; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
 function personClose() { const c = childById(openPerson); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openPerson = null; editKid = null; saveSettings(); render(); toast('Saved'); }
-function personAdd() { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
+function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); const g = childById(id); if (g && g.along && g.joke == null) g.joke = S.papaJoke !== false; activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
+function personJoke(id, v) { const g = childById(id); if (g) { g.joke = v === 'on'; saveSettings(); render(); } }
+function personAdd(adult) { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; if (adult) { c.adult = true; c.age = 'adult'; } S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
 function personPicAdd(id) {
     const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
     i.onchange = async () => { const c = childById(id); if (!c) return; c.pics = c.pics || [];
@@ -3859,7 +3893,7 @@ function worldHtml() {
         <button class="btn wide" onclick="charAdd2()">+ Add a character</button><div class="plist">${S.chars.map(charCard2).join('')}</div>`; }
     if (worldSec === 'places') return `<div class="top">${back}<h1>🗺️ Places</h1></div><p class="hint" style="margin:0 4px 10px">Where stories happen. You can hide places, add pictures, and say what your home is like.</p>
         <div class="plist">${homeCard()}${(kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + ks.filter(k => kit.places[k]).map(placeCard).join('')).join('')}</div>`;
-    const n = (S.children || []).filter(c => c.name.trim()).length + (S.papa && String(S.papa.name || '').trim() ? 1 : 0),   /* V2.97: the grown-up counts too */ nc = (charsAll(), S.chars).filter(c => c.name.trim()).length, np = Object.keys(kit.places).length - (S.placeOff || []).length;
+    const n = (S.children || []).filter(c => c.name.trim()).length,   /* V3.25: the grown-up is one of the People now */ nc = (charsAll(), S.chars).filter(c => c.name.trim()).length, np = Object.keys(kit.places).length - (S.placeOff || []).length;
     const big = (sec, e, t, sub) => `<button class="row wbig" onclick="worldSec='${sec}';render()"><span class="e">${e}</span><span><b>${t}</b><span>${sub}</span></span></button>`;
     return `<div class="top"><h1>🌍 World</h1></div><p class="hint" style="margin:0 4px 10px">Everyone and everywhere your stories can include.</p>
       ${big('people', '👥', 'People', `${n} ${n === 1 ? 'person' : 'people'}: children and grown-ups the stories are about`)}
@@ -3989,7 +4023,7 @@ function tourEnd() {
 window.addEventListener('resize', () => { if (tour) tourShow(); });
 
 let moreSec = '';   // V3.07: More is a short menu; each section opens on its own page
-const MORE_SECS = [['kids', '👨‍👩‍👧', 'The children and the stories', 'Where People, Characters and Places went, and a grown-up in the stories'], ['book', '🐉', 'Storybook characters', 'The heroes and friends who can star in any story'], ['reading', '📖', 'Reading', 'Text size, the reading voice, age group, learning'], ['moving', '📦', 'Moving stories', 'Export and import, to another phone'], ['other', '⚙️', 'Other things', 'Help improve, PIN, privacy, start again']];
+const MORE_SECS = [['kids', '👨‍👩‍👧', 'The children and the stories', 'Where People, Characters and Places went'], ['book', '🐉', 'Storybook characters', 'The heroes and friends who can star in any story'], ['reading', '📖', 'Reading', 'Text size, the reading voice, age group, learning'], ['moving', '📦', 'Moving stories', 'Export and import, to another phone'], ['other', '⚙️', 'Other things', 'Help improve, PIN, privacy, start again']];
 function settingsHtml() {
     const all = settingsAll(), bits = all.split('<h2 class="lab moresec">'), ver = '<div class="ver" onclick="devToolsTap()">Story Fairy V' + APP_VERSION + '</div><div class="ver" style="margin-top:2px">© 2026 Laurence Wright. All rights reserved.</div><div class="ver" style="margin-top:8px;line-height:1.5">Story engine by Laurence Wright, written with the help of Claude (Anthropic) and Muse. Thank you both.</div>';
     const secs = bits.slice(1).map(b => { const t = b.slice(0, b.indexOf('</h2>')); return [t, b.slice(b.indexOf('</h2>') + 5).replace(ver, '')]; });
@@ -4001,8 +4035,8 @@ function settingsAll() {
     const vs = voices(), cv = pickVoice();
     S.children = S.children.filter(c => c.name.trim() || c.id === editKid);
     return `<div class="top"><h1>More</h1></div>
-      ${S.children.length ? `<div class="card"><h3>Who's listening?</h3><p>Stories are about whoever is listening, unless you choose someone else in Make.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px">${S.children.map(c => `<button class="whochip ${activeIds.includes(c.id) ? 'on' : ''}" onclick="toggleListener('${c.id}')">${badge(c, 26)} ${esc(c.name)}</button>`).join('')}</div></div>` : ''}
+      ${kidsList().length ? `<div class="card"><h3>Who's listening?</h3><p>Stories are about whoever is listening, unless you choose someone else in Make.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">${kidsList().map(c => `<button class="whochip ${activeIds.includes(c.id) ? 'on' : ''}" onclick="toggleListener('${c.id}')">${badge(c, 26)} ${esc(c.name)}</button>`).join('')}</div></div>` : ''}
       <div class="card" id="help-card"><h3>❓ Help: how Story Fairy works</h3><p>Short spoken tours. Each one lights up the buttons as it explains them.</p>
         ${TOURS_LIST.map(t => `<button class="row" style="margin:6px 0" onclick="tourStart('${t.id}')"><span class="e">${t.emoji}</span><span><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></span></button>`).join('')}</div>
       <div class="card" id="backup-card"><h3>💾 Backup</h3>${backupNote()}
@@ -4012,13 +4046,6 @@ function settingsAll() {
       <div class="card"><h3>👥 People</h3><p>The children and grown-ups the stories are about now live in their own tab.</p>
         <button class="btn" onclick="pinOk=true;openPerson=null;worldSec='people';go('world')">🌍 Open the World tab</button></div>
       <div class="card"><h3>🧚 Characters and 🗺️ Places</h3><p>These now live in the World tab too.</p><button class="btn" onclick="pinOk=true;worldSec='chars';go('world')">🧚 Characters</button><button class="btn" onclick="pinOk=true;worldSec='places';go('world')">🗺️ Places</button></div>
-      <div class="card"><h3>A grown-up in the stories</h3><p>Optional. For example Papa, who can come along on the children's adventures whenever you choose.</p>
-        <input class="inp" maxlength="20" value="${esc((S.papa || {}).name || '')}" placeholder="For example Papa" oninput="S.papa=Object.assign({pron:'he'},S.papa,{name:cleanName(this.value)});saveSettings()">
-        ${seg([['he', 'he / him'], ['she', 'she / her']], (S.papa || {}).pron || 'he', 'papaPron')}
-        ${traitsEditorHtml('papa', null, true)}
-        <p style="margin-top:10px">A running joke: ${esc((S.papa || {}).name || 'the grown-up')} is "a bit fat" (but always a hero)</p>
-        ${seg([['on', 'Yes, keep the joke'], ['off', 'No thanks']], S.papaJoke === false ? 'off' : 'on', 'papaJokeSet')}
-        <p>What ${esc((S.papa || {}).name || 'they')} look${(S.papa || {}).name ? 's' : ''} like (optional, for pictures)</p><input class="inp" maxlength="160" value="${esc((S.papa || {}).look || '')}" placeholder="White beard, glasses..." oninput="S.papa=Object.assign({name:'',pron:'he'},S.papa,{look:this.value.replace(/[{}<>]/g,'')});saveSettings()"></div>
       <h2 class="lab moresec">Storybook characters</h2>${storybookCardHtml()}
       <h2 class="lab moresec">Reading</h2>
       <div class="card"><h3>Text size</h3><p>How big the words are on the Story screen.</p>
@@ -4053,9 +4080,9 @@ function settingsAll() {
 }
 function leaveGrown() {
     S.children = S.children.filter(c => c.name.trim()); saveSettings(); pinOk = false; editKid = null;
-    activeIds = activeIds.filter(id => childById(id));
-    if (S.children.length === 1 && !activeIds.length) { activeIds = [S.children[0].id]; starId = activeIds[0]; }
-    if (S.children.length && !activeIds.length) activeIds = S.children.map(c => c.id);
+    activeIds = activeIds.filter(id => kidsList().some(c => c.id === id));
+    if (kidsList().length === 1 && !activeIds.length) { activeIds = [kidsList()[0].id]; starId = activeIds[0]; }
+    if (kidsList().length && !activeIds.length) activeIds = kidsList().map(c => c.id);
     go('saved');
 }
 function setMode(m) { if (MODES[m] && MODES[m].on) { S.mode = m; saveSettings(); render(); } }
@@ -4087,9 +4114,10 @@ try { speechSynthesis.onvoiceschanged = () => { if (screen === 'grown' && pinOk)
 window.addEventListener('popstate', () => { if (screen === 'record') recExit(); else if (screen === 'edit') editCancel(); else if (screen === 'improve') impCancel(); else if (screen !== 'home' && screen !== 'who') go('home'); history.pushState(null, ''); });
 history.pushState(null, '');
 saveSettings();
+migratePapa(); syncPapa(); saveSettings();   // V3.25: the grown-up becomes one of the People
 // Open on My Stories, with whoever was listening last time (to start with, all the children)
-activeIds = (LS.get('who', null) || S.children.map(c => c.id)).filter(id => childById(id));
-if (!activeIds.length && S.children.length) activeIds = S.children.map(c => c.id);
+activeIds = (LS.get('who', null) || kidsList().map(c => c.id)).filter(id => kidsList().some(c => c.id === id));
+if (!activeIds.length && kidsList().length) activeIds = kidsList().map(c => c.id);
 starId = activeIds[0] || null; whoPicks = activeIds.slice();
 folderSetup();
 { const openId = LS.get('open', null), o = openId && (saved.find(s => s.id === openId && !s.pending) || recentFull.find(s => s.id === openId));

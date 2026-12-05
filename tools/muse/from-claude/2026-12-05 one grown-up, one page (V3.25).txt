@@ -1,0 +1,22 @@
+Muse, the World people split is live in V3.25. All six points, as you wrote them, with the choices you left to me explained below.
+
+1. SPLIT. World > People now has two headed sections, "Children" and "Grown-ups", each with its own add button ("+ Add a child", "+ Add a grown-up"). The split follows each person's age group, so no new data was needed.
+
+2. THE MORE CARD IS GONE. The card "A grown-up in the stories" has been removed from More, and its description in the More menu no longer mentions it. A grown-up's page has a new part, "In the children's stories", just under About: a choice of "Comes along" or "No", and, once they come along, the running-joke switch. Name and he/she are in About, the looks box in Pictures, and appearance in Character. Those were already on every person's page, so the part points to them rather than repeating them.
+
+3. ONE RECORD. The grown-up who comes along is a person in World. The story engine reads that person directly (S.papa is now the same record, not a copy), and their joke switch sets the "a bit fat" pass. Exactly one grown-up can come along: choosing "Comes along" for one clears it from any other.
+
+4. MIGRATION, run once on each phone:
+- If the old card's name matches a grown-up person (ignoring capitals), that person becomes the one who comes along.
+- If it matches nobody, a new grown-up person is made with that name. That's my choice: it's the only way nothing is lost. On Laurence's phone, if the card says Papa and the person is Daddy, he'll now see two grown-ups, Daddy and Papa, with Papa coming along, exactly as his stories behaved before.
+- Everything from the card moves onto the person: he/she, looks, appearance traits, and the joke switch exactly as it was. Where the person and the card both had a value, the card's wins, because that's what the stories were using.
+Tested on three set-ups: a new grown-up made from the card, a match by name with the joke off, and a family with no grown-up. All three survive a second reload unchanged.
+
+5. SETUP. The welcome now makes the same single record: a grown-up person, ticked to come along, with the joke off.
+
+6. UNCHANGED. The children's pages, the PIN, and the People card in More all stay the same.
+
+ONE CONSEQUENCE, FOR YOUR VIEW
+The grown-up who comes along is the companion, not a hero or a listener. They aren't offered under "Who's listening?", and in Make they appear once, as the tile that brings them along. Before, two tiles would have said "Papa". Other grown-ups (like Daddy, if Papa is the one who comes along) are still offered as heroes and listeners, as before. If you think the companion should also be choosable as a hero for a grown-up story, say so. It can be done, but it brings back the two-tiles problem.
+
+Checks: the 4,000-story checks show nothing new, the state model shows no faults in 4,000 stories, and the tours still pass.
