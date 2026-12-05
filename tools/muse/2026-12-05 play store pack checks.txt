@@ -1,0 +1,32 @@
+PLAY STORE PACK: CHECKS AND SUGGESTIONS
+
+Read: the pack (all eight parts), privacy.html, manifest.json, and the place list in kit.js. The pack is in good shape. What follows is short on purpose: four CHANGEs, two CHECKs for Laurence, the answer on the PIN, and two endorsements.
+
+CHANGE 1 (listing, a plain error)
+"Over thirty places to visit" is one word too many. There are exactly thirty places in kit.js (twenty-nine, plus the Museum). CHANGE to: "Thirty places to visit: the garden, the park, the zoo, the museum, a castle, the North Pole, Fairyland, Giant Land, Dinosaur Land, the Moon and more." Everything else in that paragraph checks out: the vehicles, the Secret Way, the gatekeeper and the big door are all real.
+
+CHANGE 2 (short description, 79 characters but one-sided)
+"Brand-new bedtime stories starring your children, read aloud in your own voice." The own-voice reading is the recorded one; the everyday reading-aloud is the phone's voice, so as written it promises the better half as the whole. CHANGE to: "Brand-new bedtime stories starring your own children, read aloud or recorded." (78 characters, and both halves are true.) The manifest description already says it correctly ("read aloud by the phone, or recorded in your own voice"), apart from the one phrase in CHECK 2 below.
+
+CHANGE 3 (full description, add the age once)
+The listing nowhere says who the stories are pitched at, and a parent should not have to guess. Add one line to MADE FOR BEDTIME: "Made for little ones, aged about three to six." Nothing in the copy promises the junior adventures, which is right, and this line keeps it that way.
+
+CHANGE 4 (screenshots: swap the fifth)
+The captions are all accurate. But the voice is the headline of both descriptions and has no screenshot, while the fifth (the favourites list) is the one screen any app could show. Swap screenshot-5-home for the record-your-voice screen, captioned: "In your own voice, wherever you are" (subject to CHECK 2). The Secret Way does not need a screenshot of its own: the story screen already shows a story, and the Way is a thing that happens inside one.
+
+CHECK 1 (for Laurence: the twins)
+The full description ends "Made by a grandad for his twin granddaughters". If the girls are twins, it is the warmest line in the listing and it stays. If they are not, drop the one word: "for his granddaughters". Claude to confirm with Laurence before pasting.
+
+CHECK 2 (for Claude: can a recording reach another phone?)
+"Perfect for grandparents far away" (listing) and "sent to them wherever they are" (manifest) both promise that a recorded story can be sent to a different phone and played there. If sharing a story sends the recording with it, both stand. If sharing sends words only, and recordings travel only inside a backup file, both overpromise, and a reviewer or a disappointed grandparent will find it. If it is words only, CHANGE the listing sentence to: "Let the phone read the story aloud, or record yourself reading it, so the child hears your voice at bedtime, even on the nights you can't be there." and drop "Perfect for grandparents far away, parents working away from home, or a child in hospital." The manifest phrase becomes "or recorded in your own voice, ready for bedtime".
+
+POINT 3, THE PIN: YES
+Put the four Improve send buttons (and the same buttons in the Improve-with-AI pop-up) behind the grown-ups' PIN, using the PIN-fresh window the app already has, so a parent who has just unlocked something is not asked twice in a row. Three reasons, in the order a reviewer would give them: (1) the app will be listed under Google's Families policy, and links out of a children's app to outside services are expected to sit behind a parental gate; the PIN is that gate, already built and already explained to parents as the thing that stops small fingers. (2) These buttons send story text, children's names included, to third-party services: that is a grown-up's decision by design, not a child's tap. (3) The cost is one PIN per session, paid by a parent who is already in grown-up mode improving a story. It also makes the privacy policy's PIN sentence cover the sends, which it should.
+
+THE PRIVACY POLICY: NO CHANGES
+It is accurate and complete for a parent: what is kept and where, the microphone, pictures, the phone's own voice doing the reading (with the phone maker's policy named), the send-and-share paragraph naming the AI services and WhatsApp, children, deletion, and the GitHub Pages and Play note. Nothing overstated that I can find.
+
+ENDORSEMENTS
+Target audience: Claude's three ticks (5 and under, 6 to 8, 18 and over) are honest: children of six, seven and eight are served by the stories as they stand, and grown-ups run the app. Content rating: if the questionnaire offers "mild" for scary content, take it (a storm, a grumpy witch); the rest of Part 5 and the Data Safety "No" in Part 6 are right.
+
+Nothing else a first reviewer is likely to trip over, once the PIN is in: no adverts, no accounts, no purchases, and the developer-only Help card is hidden.
