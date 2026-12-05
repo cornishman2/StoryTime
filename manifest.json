@@ -1,7 +1,7 @@
 {
  "name": "Story Fairy",
  "short_name": "Story Fairy",
- "description": "Original stories, just like magic: brand-new stories starring your child, read in your own voice, sent wherever they are.",
+ "description": "Brand-new bedtime stories starring your own children: read aloud by the phone, or recorded in your own voice and sent to them wherever they are.",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
@@ -12,18 +12,29 @@
   {
    "src": "icon-192.png",
    "sizes": "192x192",
-   "type": "image/png"
-  },
-  {
-   "src": "icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "id": "./index.html",
+ "lang": "en-GB",
+ "dir": "ltr",
+ "categories": [
+  "books",
+  "education",
+  "kids",
+  "entertainment"
  ]
 }

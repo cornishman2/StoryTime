@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.25';
+const APP_VERSION = '3.26';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3683,7 +3683,7 @@ function tourEnd() {
 window.addEventListener('resize', () => { if (tour) tourShow(); });
 
 let moreSec = '';   // V3.07: More is a short menu; each section opens on its own page
-const MORE_SECS = [['kids', '👨‍👩‍👧', 'The children and the stories', 'Where People, Characters and Places went'], ['book', '🐉', 'Storybook characters', 'The heroes and friends who can star in any story'], ['reading', '📖', 'Reading', 'Text size, the reading voice, age group, learning'], ['moving', '📦', 'Moving stories', 'Export and import, to another phone'], ['other', '⚙️', 'Other things', 'Help improve, PIN, privacy, start again']];
+const MORE_SECS = [['kids', '👨‍👩‍👧', 'The children and the stories', 'Where People, Characters and Places went'], ['book', '🐉', 'Storybook characters', 'The heroes and friends who can star in any story'], ['reading', '📖', 'Reading', 'Text size, the reading voice, age group, learning'], ['moving', '📦', 'Moving stories', 'Export and import, to another phone'], ['other', '⚙️', 'Other things', 'PIN, privacy, start again']];
 function settingsHtml() {
     const all = settingsAll(), bits = all.split('<h2 class="lab moresec">'), ver = '<div class="ver" onclick="devToolsTap()">Story Fairy V' + APP_VERSION + '</div><div class="ver" style="margin-top:2px">© 2026 Laurence Wright. All rights reserved.</div><div class="ver" style="margin-top:8px;line-height:1.5">Story engine by Laurence Wright, written with the help of Claude (Anthropic) and Muse. Thank you both.</div>';
     const secs = bits.slice(1).map(b => { const t = b.slice(0, b.indexOf('</h2>')); return [t, b.slice(b.indexOf('</h2>') + 5).replace(ver, '')]; });
@@ -3726,9 +3726,9 @@ function settingsAll() {
       <h2 class="lab moresec">Other things</h2>
       ${hidden.segs.length || hidden.classics.length ? `<div class="card"><h3>👎 Story pieces turned off</h3><p>You've asked for some story pieces${hidden.classics.length ? ' or Classic Tales' : ''} not to be used again.</p>
         <button class="btn" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be used again')">Allow everything again</button></div>` : ''}
-      <div class="card"><h3>Help improve Story Fairy</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>
+      ${S.devTools === false ? '' : `<div class="card"><h3>Help improve Story Fairy</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>`}
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
-      <div class="card"><h3>Privacy</h3><p>Story Fairy keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p></div>
+      <div class="card"><h3>Privacy</h3><p>Story Fairy keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p><a class="btn" href="./privacy.html">Read the privacy policy</a></div>
       <div class="card"><h3>More from the makers of Story Fairy</h3>
         <p style="margin-bottom:6px"><b>🧭 Going on a trip?</b> Trekta maps your travels: the places you visit, the routes you take and your photos, all kept on your phone.</p>
         <a class="btn" style="display:inline-block;text-decoration:none" href="https://cornishman2.github.io/trekta/" target="_blank" rel="noopener">Have a look at Trekta</a>

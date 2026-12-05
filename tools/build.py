@@ -16,7 +16,7 @@ subprocess.run(['node',os.path.join(HERE,'minify.js'),f'{out}/index.html'],check
 cache='storytime-cache-v'+V.replace('.','-')
 sw=f"""// Story Fairy service worker: keeps the app working with no signal.
 const CACHE = '{cache}';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html'];
 self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
@@ -30,10 +30,7 @@ self.addEventListener('fetch', e => {{
 }});
 """
 open(f'{out}/sw.js','w').write(sw)
-json.dump({"name":"Story Fairy","short_name":"Story Fairy","description":"Original stories, just like magic: brand-new stories starring your child, read in your own voice, sent wherever they are.",
- "start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0c1230","theme_color":"#0c1230",
- "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},
-          {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(f'{out}/manifest.json','w'),indent=1)
+import shutil; shutil.copy(os.path.join(HERE,'..','manifest.json'), f'{out}/manifest.json')   # V3.26: the manifest is kept at the top of the repository, ready for the Play Store
 from PIL import Image, ImageDraw
 def icon(n):
     s=n*4; im=Image.new('RGB',(s,s)); d=ImageDraw.Draw(im)
