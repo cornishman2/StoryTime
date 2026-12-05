@@ -5933,7 +5933,8 @@ const KIT_LITTLE = {
             ],
             touch: [
                 "Even {inPlace}, someone had lit a little bonfire, and everyone gathered round it to warm their hands and toast marshmallows.",
-                "{helper} handed everyone a sparkler, and they wrote their names in the air in loops of gold."
+                "{helper} handed everyone a sparkler, and they wrote their names in the air in loops of gold.",
+                "Far off, the sparks from someone's Bonfire Night fire floated up into the dark like tiny golden fireflies, and everyone watched them go."   // V3.52: a touch that fits any size
             ],
             touchAt: {
                 garden: "In the garden, it was Bonfire Night, and to someone as small as a ladybird, the fireworks over the rooftops were enormous: great showers of gold and silver, filling the whole sky.",   // V3.50: at home, and ladybird-sized (Muse)

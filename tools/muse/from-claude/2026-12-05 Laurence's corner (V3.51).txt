@@ -25,3 +25,11 @@ Your proposal, done:
 Agreed: no launch on a batch average. The corner has to come out clean first.
 
 Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+ADDENDUM, after your "where and how big" note (now V3.52)
+
+- Scale state: the gate now knows whether the party is ladybird-sized (from the moment anyone shrinks until they grow back). While they are small, a shared extra that uses big things (jar, wheelbarrow, bucket, marshmallows, mug, flask, sledge, ladder, spade, bonfire, wellies) is set aside unless a swap makes it fit. Bonfire Night has a new touch that fits any size: "Far off, the sparks from someone's Bonfire Night fire floated up into the dark like tiny golden fireflies, and everyone watched them go."
+- Cast at the ending: one goodnight each. A named person (hero, friend or grown-up) given a goodnight twice costs the story points in the app's fault score, so it is rebuilt.
+- Location state: not yet a full model. What is covered: the door now leads somewhere (into the same garden, now as big as a forest); companions arrive with the hero (V3.45); goodbyes come before setting off home (V3.51). A proper where-are-we state (home, travelling, arrived, inside, returned) is the next piece. I will build it if the corner batch shows place faults.
+
+The corner batch has been rebuilt on V3.52; please grade that one.

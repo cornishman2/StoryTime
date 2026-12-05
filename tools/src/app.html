@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.51';
+const APP_VERSION = '3.52';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -755,6 +755,7 @@ function buildStory(o) {
         ['cast: "everyone else" needs a party of three or more', () => partySize() < 3 && probK !== 'race', t => /\b(everyone|everybody) else\b|\ball of you\b/i.test(preview(t))],
         ['cast: one hero alone is not "everyone"', () => partySize() === 1, t => /\b[Ee]veryone (squeezed|huddled|crowded|hid|piled|snuggled)\b/.test(preview(t))],
         ['scene: indoors there are no puddles, nests or meadows', () => INDOOR.includes(placeK), t => /\b(puddles?|a nest|its nest|meadows?|bushes)\b/.test(preview(t))],
+        ['scale: someone ladybird-sized cannot use big things', () => { const T = parts.join(' '), a = T.search(/as small as (a )?ladybirds?|\bshrank\b|began to shrink|turned into a mouse/), b = T.search(/back to (their|his|her) (usual|own|proper) size|grew (back|bigger and bigger)|turned back into/); return a >= 0 && !(b > a); }, t => /\b(jars?|wheelbarrows?|buckets?|marshmallows?|mugs?|flasks?|sledges?|ladders?|spades?|bonfires?|wellies)\b/.test(preview(t))],   // V3.52: how big we are (Muse)
         ['history: nobody trips twice', () => /\btripped\b/.test(parts.join(' ')), t => { const m = String(t).match(/\{(Name|pal|papa)\} tripped\b/); if (!m) return false; const who = m[1] === 'Name' ? tok.Name : m[1] === 'pal' ? tok.pal : papa ? cap(String(papa.name).trim()) : ''; return !!who && parts.join(' ').includes(who + ' tripped'); }]
     ];
     const needsFail = (t, key) => { if (!GATED.test(String(key || '')) || !/[a-z]/.test(String(t))) return ''; const r = NEEDS.find(([, when, test]) => when() && test(t)); return r ? r[0] : ''; };
@@ -2526,7 +2527,9 @@ function storyFaults(s) {
     if (/everyone else had gone very quiet|everyone else was far too busy|Somebody small had lost/.test(t)) f += 3;   // an unnamed crowd
     { const ps = s.paras || []; for (let j = 1; j < ps.length; j++) if (/^(Back home|When they got home)\b/.test(ps[j]) && /^(Back home|When they got home)\b/.test(ps[j - 1])) f += 2; }   // home said twice
     if ((P.heroes || []).length === 1 && !P.friend && !P.papa && /everyone began to shrink/.test(t)) f += 3;   // one hero is not everyone
-    f += 3 * bodySlips(s).length;   // V3.48: the whole story, not only the shared extras (Muse)
+    f += 3 * bodySlips(s).length;
+    { const pl = s.plan || {}, T = (s.paras || []).join(' ');   // V3.52: each named person gets one goodnight (Muse: cast at the ending)
+      [pl.friend, pl.papa].concat(pl.heroes || []).filter(Boolean).forEach(n => { const c = (T.match(new RegExp('Goodnight, ' + n + '\\b|' + n + ' (waved|said|whispered) goodnight', 'g')) || []).length; if (c > 1) f += 2; }); }   // V3.48: the whole story, not only the shared extras (Muse)
     if ((s.paras || []).some(p => /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b/.test(p))) f += 4;   // V3.47: speech with nobody to say it (a beat's opening lost)
     { const ps = s.paras || [], h = ps.findIndex(p => /\b(carried|took|brought) them (all )?home\b|\bset off (for )?home\b|one last goodnight/.test(p)); if (h >= 0 && ps.slice(h + 1).some(p => /crossed the (finishing )?line|gold medal|finishing line/.test(p))) f += 5; }   // V3.47: home before the finish
     return f;
