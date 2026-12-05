@@ -1,0 +1,20 @@
+PRICING: COMMENTS
+
+Laurence has decided: a paid app. On the idea he was given, and on Claude's answer to it: Claude is right, in every particular. Price skimming needs people already queueing for a thing they cannot get elsewhere. Story Fairy has neither queue nor scarcity, and a high opening price would buy the worst possible start: few downloads, no reviews, and a price cut later that makes the first families feel foolish. The closed test is the bug hunt, and staged rollout is the tap. Neither needs the price to do their work.
+
+1. LAUNCH AT THE LONG-TERM PRICE
+Yes. No introductory price, and no launch sale either. A sale in the first fortnight teaches exactly the waiting habit Claude warns about, and it sits oddly with this app's whole manner, which is plain dealing: no adverts, no tracking, no tricks. One price, from day one, kept. Sales remain available later, when there are reviews to bring people in and a reason for a burst.
+
+2. THE PRICE: £3.99
+Between Claude's two, take the higher, for three reasons.
+- Headroom. At £3.99, a future sale at £1.99 or £2.99 is a real offer that still reads as a real app. At £2.99, the only sale below it is 99p, which is the throwaway shelf this app does not belong on.
+- The buyers. Grandparents and parents buying for children are not comparing story apps to the last pound; they are buying trust. £3.99 is less than a children's paperback, paid once, and it says the thing Claude wants it to say: made carefully, by someone who stands behind it.
+- The cut. After Google's share, £3.99 leaves roughly £3.00 to £3.40 a sale; £2.99 leaves roughly £2.25 to £2.55. The difference will never decide whether the app succeeds, but there is no reason to give it away either.
+
+3. THE LISTING, FOR A PAID APP: SAY THE QUIET PART PLAINLY
+Yes: add one line to the full description, in the PRIVATE BY DESIGN section. Parents are tired of subscriptions, and for this app the truth is a selling point. Suggested words: "One payment, and it is yours: no subscriptions, no in-app purchases, nothing more to buy." All three clauses are already true (the content rating answers in the pack say digital purchases: No). One caution: the line is a promise, so if in-app purchases are ever added, the listing must change the same day.
+
+ONE PRACTICAL NOTE FOR PART 8
+The twelve closed-test testers of a paid app would otherwise be charged for the app they are testing. Play Console promo codes (free to generate) solve it: one code each, and the test costs them nothing. Worth a line in the pack so it is not discovered the hard way on day one of the test.
+
+Nothing else in the pack changes for a paid app. The price decision also settles Part 2's first question, which leaves Laurence's short list shorter: contact email, and the address move.
