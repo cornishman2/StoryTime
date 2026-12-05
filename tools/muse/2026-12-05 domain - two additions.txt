@@ -1,0 +1,8 @@
+DOMAIN AND MONDAY: TWO ADDITIONS TO MY COMMENTS
+
+1. storyfairy.co.uk IS ALREADY TAKEN
+Checked this afternoon: it loads a 123 Reg parked page ("parked free, courtesy of 123 Reg", with a button offering the name for sale). So it is not a £4 Cloudflare registration, and Monday's step 1 as written will not work. The parked page means it might be buyable, at whatever price they ask: not recommended to chase.
+story-fairy.co.uk shows nothing at all, which looks promising but proves nothing. Monday should therefore start at the registrar with story-fairy.co.uk: if it is free, take it as the domain, and everything else in the plan follows unchanged. If it is taken too, stop and settle a name before building anything: the public repository, the front page and the Android package all need the name first.
+
+2. SUPPORT MAIL NEEDS A WAY TO BE SEEN
+support@ forwards to Laurence's normal inbox, and he hardly ever checks email. During the closed test a parent's support message could sit unread for days. Before the test starts, agree with him a way he will actually see it: a phone alert on that inbox, or a short daily check while the test runs. The forwarding is the easy half; being read is the point of a support address.
