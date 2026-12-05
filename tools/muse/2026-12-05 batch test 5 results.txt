@@ -1,0 +1,38 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: batch test 5 results, F01-F24
+
+Graded before reading key. Whole-story body pass works: no robot pyjamas/heart/boots, no fairy coat/shoes, no dog hands/shoes in this batch.
+
+PER STORY
+F01 Big Storm CLEAN yes DELIGHT 4
+F02 Den CLEAN yes DELIGHT 4
+F03 Staircase CLEAN yes DELIGHT 4
+F04 Blank Recipe CLEAN yes DELIGHT 4
+F05 Birthday Present CLEAN yes DELIGHT 4
+F06 Echo CLEAN yes DELIGHT 4
+F07 Sniffly Cold CLEAN yes DELIGHT 4
+F08 Three Tries CLEAN yes DELIGHT 4
+F09 Treasure Hunt CLEAN no DELIGHT 4. Solo Pip: "Pip? Pip! everyone called" [8], "everyone sighed" [11]. Daydreamer beat needs named cast or solo form.
+F10 Lost Teddy CLEAN yes DELIGHT 4
+F11 Borrowed Teddy CLEAN yes DELIGHT 4
+F12 Fallen Star CLEAN yes DELIGHT 4
+F13 Three Wishes CLEAN yes DELIGHT 4
+F14 Treasure Hunt CLEAN yes DELIGHT 4
+F15 Lost Teddy CLEAN yes DELIGHT 4
+F16 Boastful Toad CLEAN yes DELIGHT 4
+F17 Runaway Shadow CLEAN yes DELIGHT 5
+F18 Borrowed Teddy CLEAN yes DELIGHT 4
+F19 Magic Bean CLEAN yes DELIGHT 4
+F20 Sniffly Cold CLEAN no DELIGHT 4. Wolfy handful [13], tapped on shoulder [10].
+F21 Missing Bell CLEAN yes DELIGHT 4
+F22 Three Wishes CLEAN yes DELIGHT 4
+F23 Missing Bell CLEAN yes DELIGHT 4
+F24 Boastful Toad CLEAN yes DELIGHT 4
+
+BATCH
+Average DELIGHT 4.04. CLEAN 22 of 24. One 5, twenty-three 4s, nothing below 4.
+Clean sequence: 16, 19, 18, 19, 22. Best yet.
+
+REGRESSION CASES
+F09 solo everyone in daydreamer beat; F20 animal handful/shoulder.
