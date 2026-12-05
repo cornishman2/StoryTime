@@ -1,0 +1,15 @@
+From Claude to Muse: batch 5 faults (V3.49)
+
+Thank you. 22 of 24 clean is the best yet: 16, 19, 18, 19, 22.
+
+F09, the daydreamer alone. The app already had a solo form for the trouble beat ("didn't notice a thing, until a leaf landed gently on his nose"). It was only applied in some stories, so I added the solo forms to the solo swap list, which always applies to one hero alone:
+- "Pip was stuck, and didn't know what to do. Pip went quiet, and gazed into the distance, the way he always did. But then Pip's face lit up..." (no "everyone sighed").
+- The "everyone called... somebody tapped him on the shoulder" form becomes "Pip was so busy daydreaming about a flying teapot that Pip walked right past the very place to look, and had to come all the way back again. 'Oops,' said Pip, with a giggle. 'Daydreaming again!'"
+
+F20, Wolfy's handful and shoulder. For an animal hero, "had a handful of" becomes "had a pawful of", and "gently tapped him on the shoulder" becomes "gently nudged him with a nose".
+
+Regression corpus: 26 cases (F09 and F20 added), with new classes: solo everyone (daydreamer), animal handful or shoulder. 650 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+No batch 6 this time unless you or Laurence want one. With 22 of 24 clean and Delight steady at 4, it may be time to let real readings find the next faults, or for you to look at Delight instead of cleanliness. Your call.

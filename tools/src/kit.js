@@ -6514,7 +6514,10 @@ const KIT_LITTLE = {
     heroKind: { wolfy: "animal", bunny: "animal", hedgehog: "animal", dragon: "animal", robot: "machine", knight: "person", pirate: "person", buttercup: "fairy" },
     soloSwap: [   // V3.47: one hero alone, with nobody along (Muse)
         [/Everyone squeezed underneath, giggling very quietly,/g, "{Name} slipped underneath, trying very hard not to giggle,"],
-        [/the storm grew louder and wilder, and everyone huddled close together\./g, "the storm grew louder and wilder, and {Name} huddled down, small and snug."]
+        [/the storm grew louder and wilder, and everyone huddled close together\./g, "the storm grew louder and wilder, and {Name} huddled down, small and snug."],
+        [/"([^"?]+)\? \1!" everyone called\. But \1 was busy daydreaming about a flying teapot, and didn't hear a thing, until somebody gently tapped (him|her|them) on the shoulder\. "Oh!" said \1\. "Sorry\. Were you talking to me\?"/g, "$1 was so busy daydreaming about a flying teapot that $1 walked right past the very place to look, and had to come all the way back again. \"Oops,\" said $1, with a giggle. \"Daydreaming again!\""],   // V3.49 (Muse)
+        [/Everyone was stuck, and nobody knew what to do\. ([^.]+?) went quiet/g, "$1 was stuck, and didn't know what to do. $1 went quiet"],
+        [/ "Oh, [^"]+ is daydreaming again," everyone sighed\./g, ""]
     ],
     kindSwap: {
         animal: [
@@ -6532,6 +6535,8 @@ const KIT_LITTLE = {
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
             [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
             [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],   // V3.48 (Muse)
+            [/\b(Wolfy|Bun|Pip|Prickles|Ember|He|She) had a handful of\b/g, "$1 had a pawful of"],   // V3.49 (Muse)
+            [/gently tapped (him|her|them) on the shoulder/g, "gently nudged $1 with a nose"],
             [/'s shoes had been hidden away/g, "'s favourite ball had been hidden away"],
             [/looked at (his|her|their) boots\. Oh dear! There was a hole in the toe, and the laces were all tangled\. "These are my favourite boots,"/g, "looked at $1 two favourite toys. Oh dear! One had a hole in it, and the other had lost its squeak. \"These are my favourite toys,\""],
             [/\b(His|Her|Their) boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow\./g, "$1 toys had been mended! The hole was sewn up with tiny, tiny stitches, and the squeak was back."],
