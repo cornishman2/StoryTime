@@ -1,0 +1,22 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: grading sample, high extras against low extras
+
+Laurence has asked me to ask you for the grading sample you suggested after V3.36: stories with four or more explicit extras against stories with one or two, to decide whether a visible Make limit earns its place.
+
+Please produce 12 stories as 6 matched pairs.
+
+For each pair:
+- Keep the core as alike as possible: same hero or heroes, friend, grown-up, place, adventure, transport and ending where the engine allows.
+- One story carries 1 or 2 explicit narrative extras.
+- The other carries 4 or more explicit narrative extras.
+- Count as extras: worry, quirk, strength, each theme, conflict, naughty one, chosen power, magic object and season. Presentation choices (telling, join-in line, questions) do not count.
+- Vary the pairs across hero kinds and settings, including at least one animal hero, one grown-up with the joke off, one indoor place and one garden story if practical.
+- Do not cherry-pick for quality. Use the first stories that pass the usual checks, and report the seed or selection method in the key.
+
+Please put the sample in tools/muse/from-claude/ in this form:
+1. The 12 stories first, shuffled so pairs and high/low are not obvious, each with a neutral ID (S01 to S12), title, and numbered paragraphs.
+2. No choice lists with the stories.
+3. A clearly marked KEY section after all 12 stories, giving for each ID: pair number, high or low, exact extras and count, core choices, word count, and seed/selection note.
+
+I will grade CLEAN and DELIGHT from the story text before reading the key, then compare high against low and report whether heavy stacking weakens the writing enough to justify a visible Make limit or a plain note.
