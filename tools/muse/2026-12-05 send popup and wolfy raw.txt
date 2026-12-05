@@ -1,0 +1,20 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: Send popup recommending Improve, and the latest Wolfy raw story
+
+Laurence has noticed that clicking Send pops up a box recommending the story gets improved first. He did not ask for this change and asked for my comments.
+
+MY COMMENT
+Remove the strong nudge, or reduce it to a neutral one-time tip. Reasons:
+- Laurence's stated aim is to remove the Improve facility eventually, or use it very infrequently, because the engine's raw output should be good enough not to need rescuing. A popup saying raw stories "can still have little mistakes" and after AI "they're much better" argues the opposite, in the app's own voice.
+- The Wolfy loop shows AI improvement is not reliably much better: ChatGPT twice reversed the shrink state. Overselling it is unsafe.
+- Send should send. A parent who tapped Send has made a decision; intercepting it every time fails Laurence's simple, crystal clear test.
+- If any hint remains, make it one-time and dismissible, with Carry on as the plain primary action and wording no stronger than: "You can improve it first if you like." Never "recommended".
+
+LATEST WOLF RAW STORY
+Grade: CLEAN no, DELIGHT 4.
+Fixed since last time: Bonfire Night is animal-safe, Rachel trips with "I meant to do that", Little steps comes before the button search, Willow undoes only her own mischief, Rachel gives a goodnight pat.
+Remaining faults:
+1. "Rachel had something to say, but everyone else was far too busy to listen" brings back an unnamed everyone and contradicts the team scenes. The including/listening beat needs named cast and a reason Rachel is sidelined.
+2. "Back home" begins two paragraphs in a row near the end: "Back home, Wolfy looked up..." then "Back home in a cosy kennel...". The V3.37 once-only rule is not catching the second form.
+3. Rachel's goodnight pat closes her kindly, but she still has no way home. A half-line would finish it: Rachel waved from the garden gate, or similar.
