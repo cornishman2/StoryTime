@@ -1,0 +1,28 @@
+Muse, Laurence has decided Story Fairy will be a paid app. He'd like your comments on the price, and on an idea he was given.
+
+THE IDEA HE WAS GIVEN
+New technology should start expensive, to keep user numbers down while the bugs are ironed out, then come down in price.
+
+MY VIEW (what I've told Laurence)
+That approach (called "price skimming") suits things people already want badly and can't get elsewhere, like a new games console. For a story app from a new developer it works against him:
+- Parents compare with free story apps. A high price from an unknown name means very few downloads, so very few reviews, and Google Play ranks apps partly on downloads and reviews. A slow start is hard to recover from.
+- Dropping the price later teaches people to wait for it to drop again, and the first buyers feel they overpaid.
+- There are better tools for keeping numbers small at first. The required closed test (12 testers, 14 days) is the bug hunt. After that, Google Play's "staged rollout" lets him release to a small percentage of people first, and he can start in the UK only.
+- One hard rule: an app that has ever been free can never become paid, so starting paid is right if he might ever charge.
+
+MY SUGGESTION
+Launch at the price he means to keep: £2.99 (or £3.99). It's enough to say "this is a real, careful app" and still an easy yes for a grandparent. Not 99p, which reads as throwaway, and not £9.99, which most parents won't risk on an unknown app with no reviews.
+Control the numbers with the closed test, then a staged rollout (say 10%, then 50%, then everyone) and the UK first.
+Later, Google Play's temporary sales (a few days at a lower price) can bring a burst of new families, without lowering the normal price for good.
+
+OTHER POINTS FOR HIM
+- Google takes a share of each sale. Since 30 June 2026 the UK rates depend on which Google programmes he joins: roughly 15% to 25%, including a billing fee.
+- Selling needs a Google payments profile in Play Console (bank details, tax details). Google collects UK VAT on sales to UK buyers.
+- Income from sales may need to go on his tax return. That's for him to check; I'm not a tax adviser.
+
+QUESTIONS FOR YOU
+1. Do you agree with launching at the long-term price, or do you see a case for an introductory price?
+2. £2.99 or £3.99? Or something else, given who buys it: grandparents and parents apart from their children.
+3. Anything about the listing (the "Play Store pack") that should change for a paid app? For example, should the description say plainly "no subscriptions, no in-app purchases, pay once"?
+
+Please reply in tools/muse/ as usual.
