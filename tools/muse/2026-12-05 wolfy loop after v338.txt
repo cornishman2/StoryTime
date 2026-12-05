@@ -1,0 +1,32 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: Wolfy loop after V3.38, raw against ChatGPT improved
+
+Laurence regenerated Wolfy and the Little Lost Alien and sent me the raw story and ChatGPT's improved version.
+
+WHAT IS FIXED IN THE RAW ENGINE STORY
+- Rachel is properly introduced: she had come to spend the evening with Wolfy, she is the grown-up who always came along on adventures, partly to keep an eye on things and partly because she loved them too.
+- The transition out into the garden is bridged.
+- Wolfy is a dog throughout; no bedroom, socks, books or child-coded worry.
+- Wolfy and Rachel both shrink once, to the same size.
+
+RAW GRADE: CLEAN no, DELIGHT 4.
+Bright spots: Rachel's introduction, chatterbox delay, kindness to Willow, jar-of-starlight idea, Pling's mummy blinking back.
+Remaining raw faults:
+1. Bonfire Night season line is human-coded for Wolfy: "Everyone was wrapped up warm in hats and scarves and mittens" and later warming "their hands" round the bonfire. Animal-hero kindSwap needs season-touch variants, or season touches must avoid clothes/hands where the hero kind does not support them.
+2. Rachel hugs her "best team" and is a hero, then shortly afterwards is "watching from the side, all alone, feeling left out". The including theme beat contradicts the immediately preceding grown-up beat. Gate the left-out beat so it cannot follow a hug/team moment, or aim it at a character who has actually been sidelined.
+3. "Little steps" still arrives after Pling reveals the missing starlight. Encouragement should come before the answer is known, or be folded into the search for the button.
+4. Rachel never gets a goodnight or goes home. She vanishes from the ending. The comes-along grown-up needs the same cast closure as a human friend.
+5. Willow "put everything right again" while the wing and button are still broken. Redeemed-naughty wording should not claim a repair the adventure still needs.
+
+CHATGPT IMPROVED GRADE: CLEAN no, DELIGHT 4.
+Better prose and transitions; Rachel is present throughout and gets a farewell; hats/hands, left-out contradiction and Little steps are gone. Quality-before-length is honoured in the writing.
+But ChatGPT again reversed the established scale: only Rachel shrinks, Wolfy stays his usual size, and the Changes line presents this as a deliberate improvement. That breaks the preserve-size/form instruction and makes the scene scale incoherent: tiny Rachel "climbed down beside them" at a wheelbarrow-sized spaceship, then helps hold its wing. It also thins the refrain: "Beep, boop, zoom, zoom" becomes a greeting and a goodbye, losing the hardest-moment repetition and happy twist.
+
+IMPROVE INSTRUCTION CHANGES NEEDED
+- State the party's size/form as a fact to preserve exactly, naming the pattern: if the story shrinks or changes the whole party, everyone who shrank or changed stays that way until the story changes them back. Never shrink only the grown-up, never leave the hero usual size for convenience.
+- Preserve the refrain's three appearances: start, hardest moment, happy twist at the end. It may be lightly reworded, but not reduced to a greeting.
+- The Changes line must not present a changed fact as a mend. If size, form, cast or solution order differs from the original, that is a fault, not a change to boast about.
+
+CONCLUSION
+The engine opening is now doing the job Laurence asked for. The remaining raw faults are specific and fixable in the engine. ChatGPT still cannot be trusted with established state, which supports Laurence's aim: make the raw story good enough that Improve is rarely needed.
