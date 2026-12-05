@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.46';
+const APP_VERSION = '3.47';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -741,18 +741,20 @@ function buildStory(o) {
     pickKO = (t, key) => (key && needsFail(t, key) !== '') || (kit.keepOut || []).some(r => r.re.test(t) && ((r.problems || []).includes(probK) || (r.places || []).includes(placeK))) || (palIsPapa && /\{pal\} was watching from the side/.test(t)) || (tok.pal === '\u0001' && /\{pal(Poss|His|Him|He)?\}/.test(t) && !segs.some(x => /^helper\./.test(x))) || (tok.thanker === '\u0001' && /\{thanker\}/.test(t) && !segs.some(x => /^helper\./.test(x)));   // V3.44: prefer pieces that need no stand-in
     // V3.46: piece eligibility (Muse's generic pass). Each rule reads the piece's own words, so new pieces get their needs for free.
     // A piece is first offered its kind and place swaps; only what still fails is set aside. Extras that fit nowhere are left out, never patched.
-    const GATED = /^(qtrouble|qsave|wwob|wover|wbrave|smoment|theme|stouch|feel|puse|techo|skill|nhelp)\./;
+    const GATED = /^(qtrouble|qsave|wwob|wover|wbrave|smoment|theme|stouch|feel|puse|techo|skill|nhelp|ouse)\./;
     const INDOOR = (kit.indoorPlaces || []), heroKind = heroKindOf(sh);
     const preview = t => { let x = String(t).replace(/\{Name\}'s/g, 'Hero\'s').replace(/\{Name\}/g, 'Hero').replace(/\{his\}/g, 'his').replace(/\{His\}/g, 'His').replace(/\{he\}/g, 'he').replace(/\{He\}/g, 'He').replace(/\{him\}/g, 'him');
-        ((kit.kindSwap || {})[heroKind] || []).concat((kit.placeSwap || {})[placeK] || []).forEach(([a, b]) => { x = x.replace(a, String(b).replace(/\{he\}/g, 'he').replace(/\{was\}/g, 'was')); }); return x; };
+        x = x.replace(/\{(others|pal|thanker)\}/g, (m, k) => typeof tok[k] === 'string' ? tok[k] : m);   // V3.47: the cast words as the story will have them
+        ((kit.kindSwap || {})[heroKind] || []).concat((kit.placeSwap || {})[placeK] || [], partySize() === 1 ? (kit.soloSwap || []) : []).forEach(([a, b]) => { x = x.replace(a, String(b).replace(/\{he\}/g, 'he').replace(/\{was\}/g, 'was')); }); return x; };
     const partySize = () => names.length + (F.none ? 0 : 1) + (papa ? 1 : 0);
     const marked = t => String(t).replace(/\{Name\}'s/g, 'HERO_S').replace(/\{Name\}/g, 'HERO_').replace(/\{(his|His)\}/g, 'HIS_').replace(/\{(he|He)\}/g, 'HE_');
-    const BODY = { animal: 'hands?|wrists?|fingers|pockets?|pyjamas|toothbrush|socks|shoes|coat|mittens|scarf|bedroom', machine: 'heart|heartbeats?|teeth|toothbrush|pockets?|wrists?|tummy|pyjamas' };
+    const BODY = { animal: 'hair|hands?|wrists?|fingers|pockets?|pyjamas|toothbrush|socks|shoes|coat|mittens|scarf|bedroom', machine: 'hair|toes|heart|heartbeats?|teeth|toothbrush|pockets?|wrists?|tummy|pyjamas', fairy: 'mittens?|scarf|coat|woolly hat' };
     const NEEDS = [   // [reason, when it applies, test on the piece]
         ['body: the hero\'s kind has no such thing', () => !!BODY[heroKind], t => { const m = marked(t).match(new RegExp('\\b(HERO_S|HIS_) (' + BODY[heroKind] + ')\\b')); return !!m && new RegExp('\\b' + m[2] + '\\b').test(preview(t)); }],
         ['body: a machine gets no stitch', () => heroKind === 'machine', t => /HERO_ got a stitch/.test(marked(t)) && /got a stitch/.test(preview(t))],
-        ['body: a fairy wears no winter clothes', () => heroKind === 'fairy', t => /hats and scarves and mittens/.test(preview(t))],
+        ['body: a fairy wears no winter clothes', () => heroKind === 'fairy', t => /hats and scarves and mittens|\bmittens?\b/.test(preview(t))],
         ['cast: "everyone else" needs a party of three or more', () => partySize() < 3 && probK !== 'race', t => /\b(everyone|everybody) else\b|\ball of you\b/i.test(preview(t))],
+        ['cast: one hero alone is not "everyone"', () => partySize() === 1, t => /\b[Ee]veryone (squeezed|huddled|crowded|hid|piled|snuggled)\b/.test(preview(t))],
         ['scene: indoors there are no puddles, nests or meadows', () => INDOOR.includes(placeK), t => /\b(puddles?|a nest|its nest|meadows?|bushes)\b/.test(preview(t))],
         ['history: nobody trips twice', () => /\btripped\b/.test(parts.join(' ')), t => { const m = String(t).match(/\{(Name|pal|papa)\} tripped\b/); if (!m) return false; const who = m[1] === 'Name' ? tok.Name : m[1] === 'pal' ? tok.pal : papa ? cap(String(papa.name).trim()) : ''; return !!who && parts.join(' ').includes(who + ' tripped'); }]
     ];
@@ -908,7 +910,7 @@ function buildStory(o) {
     if (Q.steps && Q.steps.length > 1) { tok.stepNo = Math.floor(Math.random() * Q.steps.length); tok.step = Q.steps[tok.stepNo]; }   // V1.45: either clue can be the one found, so each one's ending gets used
     const palFix = s => { if (!/[\u0001-\u0004]/.test(s)) return s; const hn = P.helperShort || P.helper, hm = P.hshe === 'he';   // V3.44: no invented mouse: the helper stands in once met, otherwise the beat is left out (Muse)
         if (!hn || !segs.some(x => /^helper\./.test(x))) return '';
-        return s.replace(/(^|[.!?] |")\u0001/g, (m, a) => a + cap(hn)).replace(/\u0001/g, hn).replace(/\u0002/g, hm ? 'his' : 'her').replace(/\u0003/g, hm ? 'him' : 'her').replace(/\u0004/g, hm ? 'he' : 'she'); };
+        return s.replace(/(^|[.!?] |")\u0001/g, (m, a) => a + cap(hn)).replace(/\u0001/g, hn).replace(/\u0002/g, hm ? 'his' : 'her').replace(/\u0003/g, hm ? 'him' : 'her').replace(/\u0004/g, hm ? 'he' : 'she').replace(/is my best friend/g, 'is my friend'); };
     const fill = t => palFix(fill0(t));
     const fill0 = t => { let s = String(t).replace(/, \{Name\}\./g, ', {NameAll}.').replace(/\{NameAll\}/g, tok.Name); s = group ? pluralText(s) : s; nameSeen = 0; s = s.replace(/\{Name\}'s/g, '{NameS}'); for (let i = 0; i < 4 && /\{\w+\}/.test(s); i++) s = once(s);
         if (F.none && s.includes('§')) s = noFriend(s, group);
@@ -925,9 +927,11 @@ function buildStory(o) {
     let sec = 'start'; const secWords = {};   // how many words each part of the story gets
     const tally = f => { secWords[sec] = (secWords[sec] || 0) + f.split(/\s+/).length; };
     const seenIn = x => { const core = fill(String(x)).toLowerCase().replace(/^(the top of |the )/, '').replace(/^(a |an |the )/, '').split(' ').slice(-2).join(' '); return core.length > 3 && parts.join(' ').toLowerCase().includes(core); };   // V1.44: already mentioned, however it was worded
-    let deferWob = null;   // V3.44: a worry about someone else waits until the helper is there to be that someone
-    const put = (text, id) => { const nf = needsFail(text, id); if (nf) { (tok.setAside = tok.setAside || []).push(id + ': ' + nf); return false; } const f = fill(text); if (!f) return false; parts.push(f); segs.push(id); note(id, f); tally(f); if (deferWob && /^helper\./.test(id)) { const d = deferWob; deferWob = null; d(); } };
-    const glue = (text, id) => { if (!parts.length) return put(text, id); const nf = needsFail(text, id); if (nf) { (tok.setAside = tok.setAside || []).push(id + ': ' + nf); return false; } const f = fill(text); if (!f) return false; parts[parts.length - 1] += ' ' + f; segs.push(id); note(id, f); tally(f); };   // joins the paragraph before (the opening reads as a story, not a list)
+    let deferWob = null; const waitHelper = [];   // V3.44: a worry about someone else waits until the helper is there to be that someone
+    const orphan = (f, id) => GATED.test(String(id)) && /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b|^[a-z]|^\W*(felt|was|were) /.test(f);   // V3.47: a beat whose opening was lost (Muse)
+    const toPal = (text, id) => F.none && GATED.test(String(id)) && /\{(friend|fhe|fhis|fhim)\}/.test(text) && !/\{(FHe|FHis|friendS)\}/.test(text) ? String(text).replace(/\{friend\}/g, '{pal}').replace(/\{fhe\}/g, '{palHe}').replace(/\{fhis\}/g, '{palHis}').replace(/\{fhim\}/g, '{palHim}') : text;   // V3.47: with no friend, someone who is there stands in (Muse: atomic beats)
+    const put = (text, id) => { text = toPal(text, id); const nf = needsFail(text, id); if (nf) { (tok.setAside = tok.setAside || []).push(id + ': ' + nf); return false; } const f = fill(text); if (!f) { if (GATED.test(String(id)) && /\{pal|\{thanker\}/.test(text) && tok.pal === '\u0001' && !segs.some(x => /^helper\./.test(x))) waitHelper.push([text, id]); return false; } if (orphan(f, id)) { (tok.setAside = tok.setAside || []).push(id + ': its opening was lost'); return false; } parts.push(f); segs.push(id); note(id, f); tally(f); if (/^helper\./.test(id)) { if (deferWob) { const d = deferWob; deferWob = null; d(); } waitHelper.splice(0).forEach(([t, i]) => put(t, i)); } };   // V3.47: a beat that needs someone waits for the helper
+    const glue = (text, id) => { if (!parts.length) return put(text, id); text = toPal(text, id); const nf = needsFail(text, id); if (nf) { (tok.setAside = tok.setAside || []).push(id + ': ' + nf); return false; } const f = fill(text); if (!f) return false; if (orphan(f, id)) { (tok.setAside = tok.setAside || []).push(id + ': its opening was lost'); return false; } parts[parts.length - 1] += ' ' + f; segs.push(id); note(id, f); tally(f); };   // joins the paragraph before (the opening reads as a story, not a list)
     const glueAdd = (list, key) => { const p = pick(list, key); glue(p.text, p.id); };
     /** A question for the listener, with three possible answers (from the story, where it can), then "something else". */
     const ask = (key) => {
@@ -1380,6 +1384,7 @@ function buildStory(o) {
         if (lastIntro >= 0) for (let i = lastIntro + 1; i < Math.min(parts.length, lastIntro + 5); i++) { const re = new RegExp('^(One evening, )?' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' (found(?= (?:himself|herself|themselves|itself|a|an|the) )|went|arrived|followed|slid|landed|flew|sailed|rode|climbed|drove|zoomed|whizzed|hopped|set off|stepped|floated|bounced|tumbled|swam|rowed|chugged)\\b');
           if (re.test(parts[i])) { const miss = comp.filter(c => !parts[i].includes(c)); if (miss.length && !/\b(they|together|everyone)\b/i.test(parts[i].split(/[.!?]/)[0])) parts[i] = parts[i].replace(re, (m, a, v) => `${a || ''}${nm}, with ${andList(miss)} close behind, ${v}`); break; } } } }
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[lastPlain()] += ` ${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed.`;
+    if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
     if (S.carnMarth === false) parts.forEach((p, i) => { parts[i] = noCarnMarth(p); });   // V1.52: the Secret Way starts in any family's garden
@@ -2500,6 +2505,8 @@ function storyFaults(s) {
     if (/everyone else had gone very quiet|everyone else was far too busy|Somebody small had lost/.test(t)) f += 3;   // an unnamed crowd
     { const ps = s.paras || []; for (let j = 1; j < ps.length; j++) if (/^(Back home|When they got home)\b/.test(ps[j]) && /^(Back home|When they got home)\b/.test(ps[j - 1])) f += 2; }   // home said twice
     if ((P.heroes || []).length === 1 && !P.friend && !P.papa && /everyone began to shrink/.test(t)) f += 3;   // one hero is not everyone
+    if ((s.paras || []).some(p => /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b/.test(p))) f += 4;   // V3.47: speech with nobody to say it (a beat's opening lost)
+    { const ps = s.paras || [], h = ps.findIndex(p => /\b(carried|took|brought) them (all )?home\b|\bset off (for )?home\b|one last goodnight/.test(p)); if (h >= 0 && ps.slice(h + 1).some(p => /crossed the (finishing )?line|gold medal|finishing line/.test(p))) f += 5; }   // V3.47: home before the finish
     return f;
 }
 // V1.26: the story record. The engine reads the finished story through, in order, keeping a note of what has happened so far:

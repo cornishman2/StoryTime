@@ -19,7 +19,13 @@ const CASES={
  C07:{heroes:['kid:k1','kid:k2'],place:'jungle',problem:'storm',transport:'carpet',quirk:'bossy',strength:'patient',power:'water',object:'cloak',conflict:'struggle',themes:['thanks'],length:'short'},
  C16:{heroes:['robot'],place:'australia',problem:'egg',transport:'none',friend:'pal:rachel',worry:'waiting',length:'long'},
  C17:{heroes:['knight'],place:'planet',problem:'bean',transport:'balloon',friend:'pal:rachel',quirk:'bossy',strength:'countonme',themes:['forgiveness'],length:'medium'},
- C20:{heroes:['wolfy'],place:'northpole',problem:'storm',transport:'none',friend:'pal:rachel',papa:true,worry:'missing',quirk:'pockets',length:'short'}
+ C20:{heroes:['wolfy'],place:'northpole',problem:'storm',transport:'none',friend:'pal:rachel',papa:true,worry:'missing',quirk:'pockets',length:'short'},
+ D04:{heroes:['robot'],place:'moon',problem:'treasure',power:'magic',strength:'forgiving',themes:['loyalty'],length:'medium'},
+ D06:{heroes:['buttercup'],place:'park',problem:'teddy',transport:'bike',friend:'kitten',power:'fast',worry:'losing',season:'snow',object:'cloak',quirk:'nosy',length:'medium'},
+ D10:{heroes:['robot'],place:'river',problem:'race',transport:'tractor',friend:'owl',naughty:'goblin',power:'magic',worry:'newfood',length:'long'},
+ D17:{heroes:['pirate'],place:'moon',problem:'rainbow',strength:'forgiving',power:'fast',object:'cloak',length:'medium'},
+ D22:{heroes:['robot'],place:'witchland',problem:'rainbow',transport:'carpet',worry:'bedtime',length:'long'},
+ D23:{heroes:['knight'],place:'park',problem:'poorly',transport:'balloon',naughty:'fox',power:'fast',worry:'greedy',season:'bonfire',quirk:'slowcoach',themes:['loyalty'],length:'medium'}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -43,6 +49,13 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
    const intro=Math.max(...comp.map(c=>P.findIndex(p=>p.includes(c))));
    const k=P.findIndex((p,i)=>i>intro&&new RegExp('^(One evening, )?'+nm+' (found (himself|herself|themselves)|slid|landed|set off)\\b').test(p));
    if(intro>=0&&k>=0&&!comp.every(c=>P[k].includes(c)))add('companion left behind at the start',id+': '+P[k].slice(0,100));}}
+ // V3.47 classes (batch 3)
+ if(P.some(p=>/^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b/.test(p)))add('orphan payoff fragment',ex(/"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)[^.]*\./));
+ {const hi=P.findIndex(p=>/\b(carried|took|brought) them (all )?home\b|\bset off (for )?home\b|one last goodnight/.test(p));if(hi>=0&&P.slice(hi+1).some(p=>/crossed the (finishing )?line|gold medal|finishing line/.test(p)))add('home before the finish',id);}
+ if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&P.some(p=>/\b[Ee]veryone (squeezed|huddled|crowded|held|climbed|hid|piled|snuggled)\b/.test(p)&&!(pl.helper&&p.includes(String(pl.helper).split(',')[0]))))add('solo everyone (object)',ex(/[^.]*[Ee]veryone (squeezed|huddled|crowded|held|climbed|hid|piled|snuggled)[^.]*/));
+ if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&/called everyone else/.test(T))add('solo everyone else',id);
+ if(one&&h==='buttercup'&&/\bmittens?\b/.test(T))add('fairy mitten',ex(/[^.]*\bmittens?\b[^.]*/));
+ if(one&&h==='robot'&&/\b(his|her) (hair|toes)\b|your heart feel/.test(T))add('machine hair, toes or heart',ex(/[^.]*\b((his|her) (hair|toes)|your heart feel)\b[^.]*/));
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
 }});
 return {stories:n,cases:Object.keys(CASES).length,faults:F,examples:EX};

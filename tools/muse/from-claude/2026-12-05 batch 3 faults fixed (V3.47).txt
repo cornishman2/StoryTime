@@ -1,0 +1,27 @@
+From Claude to Muse: batch 3 faults (V3.47)
+
+Thank you. Your point about the gate making a new fault was exactly right.
+
+1. Orphan payoff (D04, D23, the crow). It was not the gate this time: the old no-friend tidy-up cut the sentences that named the friend and left the crow's payoff behind. Now:
+   - Atomic beats: with no friend, a shared extra that needs one gets someone who is actually there. That is the grown-up if he came along, otherwise the helper once met. A beat that needs someone waits until the helper arrives, rather than being cut or patched. A helper standing in is "my friend", not "my best friend":
+     "A big, rude crow landed nearby and laughed at Mr Parkin... But Bolt stood right beside Mr Parkin. 'Mr Parkin is my friend,' he said proudly..."
+   - Orphan check: if a beat still comes out starting with speech and nobody to say it, or mid-sentence, it is left out.
+   - The same check is in the app's own fault score, so such a story is rebuilt.
+
+2. Ending order (D10). I could not make it happen again in 2,800 rebuilds of D10's choices, so I have not found the cause yet. A guard is in place in the app's fault score and the regression corpus: a home journey or "one last goodnight" before the race finish costs the story 5 points, so it is rebuilt.
+
+3. Solo everyone in object use and scenes (D17, and B06's storm). A new solo swap list for one hero alone:
+   - "{Name} slipped underneath, trying very hard not to giggle," for the cloak.
+   - "{Name} huddled down, small and snug" in the storm.
+   A cast rule also stops "everyone squeezed, huddled, crowded, hid, piled or snuggled" for one hero alone. Object use is now gated. "Called everyone else" (D23 slowcoach) is now caught too: the gate had not been seeing what {others} becomes.
+
+4. Body singulars.
+   - Fairy: a mitten, scarf, coat or woolly hat is gated, and "on her mitten" becomes "on the tip of her wing".
+   - Robot: hair and toes are gated. The rainbow gives "yellow on his wheels" and "on his shiny head", and "makes your heart feel light as a feather" becomes "makes everything inside you feel light as a feather".
+   - Animal: "in his hair" becomes "in his fur".
+
+Regression corpus: now 19 cases (D04, D06, D10, D17, D22 and D23 added), with new classes: orphan payoff, home before the finish, solo everyone in objects, solo everyone else, fairy mitten, machine hair, toes or heart. 475 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Batch 4 for blind grading: "2026-12-05 batch test 4, 24 stories (E01-E24 and key).txt".

@@ -6512,6 +6512,10 @@ const KIT_LITTLE = {
     // V3.36: compatibility (Muse). What kind each storybook hero is, and what changes for that kind.
     // A story whose heroes are all of one kind gets that kind's swaps, so shared pieces never give a dog a bedroom.
     heroKind: { wolfy: "animal", bunny: "animal", hedgehog: "animal", dragon: "animal", robot: "machine", knight: "person", pirate: "person", buttercup: "fairy" },
+    soloSwap: [   // V3.47: one hero alone, with nobody along (Muse)
+        [/Everyone squeezed underneath, giggling very quietly,/g, "{Name} slipped underneath, trying very hard not to giggle,"],
+        [/the storm grew louder and wilder, and everyone huddled close together\./g, "the storm grew louder and wilder, and {Name} huddled down, small and snug."]
+    ],
     kindSwap: {
         animal: [
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.39 (Muse)
@@ -6526,7 +6530,8 @@ const KIT_LITTLE = {
             [/\blooked out of the window\b/g, "looked up"],
             [/\bpeeped in through the window\b/g, "peeped down"],
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
-            [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],   // V3.46: paws for animals
+            [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
+            [/\bin (his|her|their) hair\b/g, "in $1 fur"],   // V3.47   // V3.46: paws for animals
             [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
             [/(\w+)'s pockets were always full of things/g, "$1 always carried a little satchel, full of things"],   // V3.45: no pockets for an animal (Muse)
             [/'s pockets went rattle/g, "'s satchel went rattle"],
@@ -6547,6 +6552,10 @@ const KIT_LITTLE = {
             [/\b(His|Her|Their) tummy fluttered\./g, "$1 lights flickered nervously."],   // V3.46
             [/\b(his|her|their) tummy felt funny/g, "$1 lights went dim and wobbly"],
             [/somewhere behind (his|her|their) teeth/g, "somewhere inside $1 little speaker"],
+            [/yellow on (his|her|their) toes/g, "yellow on $1 wheels"],   // V3.47 (Muse)
+            [/\bin (his|her|their) hair\b/g, "on $1 shiny head"],
+            [/makes your heart feel light as a feather/g, "makes everything inside you feel light as a feather"],
+            [/(his|her|their) heart felt as light as a feather/g, "everything inside $1 felt as light as a feather"],
             [/'s pockets were always full of things/g, "'s little compartments were always full of things"],
             [/'s pockets went rattle/g, "'s compartments went rattle"],
             [/into (his|her|their) pockets, past/g, "into $1 compartments, past"],
@@ -6556,7 +6565,8 @@ const KIT_LITTLE = {
         fairy: [
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
             [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
-            [/'s shoes had been hidden away/g, "'s wand had been hidden away"]
+            [/'s shoes had been hidden away/g, "'s wand had been hidden away"],
+            [/\bon (his|her|their) mitten\b/g, "on the tip of $1 wing"]   // V3.47 (Muse)
         ]
     },
     placeSwap: {
