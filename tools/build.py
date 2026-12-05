@@ -9,6 +9,10 @@ h=open(S('app.html')).read()
 h=h.replace('/*KIT*/',open(S('kit.js')).read()).replace('/*CLASSICS*/',open(S('classics.js')).read())
 assert f"APP_VERSION = '{V}'" in h
 open(f'{out}/index.html','w').write(h)
+open(f'{out}/index.dev.html','w').write(h)   # the readable copy, for us (not published)
+import subprocess
+if not os.path.isdir(os.path.join(HERE,'node_modules','terser')): subprocess.run(['npm','install','--no-save','--silent','terser@5'],cwd=HERE,check=True)
+subprocess.run(['node',os.path.join(HERE,'minify.js'),f'{out}/index.html'],check=True)   # V3.18: the published page is minified
 cache='storytime-cache-v'+V.replace('.','-')
 sw=f"""// Story Fairy service worker: keeps the app working with no signal.
 const CACHE = '{cache}';

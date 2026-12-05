@@ -339,7 +339,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.17';
+const APP_VERSION = '3.18';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3991,7 +3991,7 @@ window.addEventListener('resize', () => { if (tour) tourShow(); });
 let moreSec = '';   // V3.07: More is a short menu; each section opens on its own page
 const MORE_SECS = [['kids', '👨‍👩‍👧', 'The children and the stories', 'Where People, Characters and Places went, and a grown-up in the stories'], ['book', '🐉', 'Storybook characters', 'The heroes and friends who can star in any story'], ['reading', '📖', 'Reading', 'Text size, the reading voice, age group, learning'], ['moving', '📦', 'Moving stories', 'Export and import, to another phone'], ['other', '⚙️', 'Other things', 'Help improve, PIN, privacy, start again']];
 function settingsHtml() {
-    const all = settingsAll(), bits = all.split('<h2 class="lab moresec">'), ver = '<div class="ver" onclick="devToolsTap()">Story Fairy V' + APP_VERSION + '</div>';
+    const all = settingsAll(), bits = all.split('<h2 class="lab moresec">'), ver = '<div class="ver" onclick="devToolsTap()">Story Fairy V' + APP_VERSION + '</div><div class="ver" style="margin-top:2px">© 2026 Laurence Wright. All rights reserved.</div>';
     const secs = bits.slice(1).map(b => { const t = b.slice(0, b.indexOf('</h2>')); return [t, b.slice(b.indexOf('</h2>') + 5).replace(ver, '')]; });
     const k = MORE_SECS.findIndex(m => m[0] === moreSec), sec = k >= 0 && secs.find(x => x[0] === MORE_SECS[k][2]);
     if (sec) return `<div class="top"><button class="back" onclick="moreSec='';render();window.scrollTo(0,0)" aria-label="Back">←</button><h1>${MORE_SECS[k][1]} ${esc(sec[0])}</h1></div>${sec[1]}`;
