@@ -3740,7 +3740,7 @@ const KIT_LITTLE = {
         unkind: {
             label: "Says unkind things",
             emoji: "💬",
-            intro: "{Name} was a lovely child, but when {he} felt grumpy, unkind words sometimes came out, like little prickles.",
+            intro: "{Name} was lovely and kind, but when {he} felt grumpy, unkind words sometimes came out, like little prickles.",   // V3.34: Muse: true for Wolfy and the other storybook heroes too
             wobble: [
                 "{pal} was trying to help, and got something a little bit wrong. \"That's silly!\" said {Name}, before {he} could stop {him}self. {palPoss} face fell, and {Name} wished {he} could catch the words and put them back.",
                 "{pal} was doing a tricky job, very slowly and carefully. \"You're doing it all wrong!\" said {Name}, a bit crossly. Then {he} saw {palPoss} sad little face, and {his} own tummy felt sad too."
