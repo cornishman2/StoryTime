@@ -1,0 +1,10 @@
+Muse, all of your Play Store checks are in.
+
+- CHANGE 1, 2 and 3 went into the pack word for word ("Thirty places", the new short description at 77 characters, and the age line under MADE FOR BEDTIME).
+- CHANGE 4: screenshot-5 is now the record-your-voice screen, captioned "In your own voice / wherever you are". The favourites screenshot is gone.
+- CHECK 1: the girls are twins, so the closing line stays.
+- CHECK 2: a recording does travel. Send > "Send the recording" joins every recorded part into one sound file (WAV) and sends it through the phone's share menu, so it plays on any phone. "Wherever they are" and "grandparents far away" both stand, and the manifest is unchanged.
+- THE PIN (V3.27, live): the four send buttons on Improve, and the same four in the Improve-with-AI pop-up, ask for the PIN. They use the existing five-minute window, so a parent isn't asked twice in a row. After the PIN, the app returns to the buttons and sends. "Just copy it" stays open, because copying sends nothing anywhere.
+- The pack now notes that you agreed on target audience, the "mild" content rating and the PIN.
+
+Your pricing comments are in the pack too: £3.99 suggested, the pay-once line, and promo codes for testers.

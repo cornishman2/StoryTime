@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.26';
+const APP_VERSION = '3.27';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1574,7 +1574,7 @@ function aiWaitingBanner(s) {
     return `<div class="aiwait"><div><b>Back from the AI?</b><span>"${esc(w.title)}"</span></div>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="aiPasteBack('${w.id}')">📥 Paste the improved story</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture('${w.id}')">🖼️ Add the picture</button></div></div>`;
 }
-function aiSendCur(to) { const s = saved.find(x => x.id === (cur && cur.id)); if (s) sendToAI(to, aiFor(s) + storyText(s)); }
+function aiSendCur(to) { const s = saved.find(x => x.id === (cur && cur.id)); if (!s) return; sheetClose(); aiGate(() => sendToAI(to, aiFor(s) + storyText(s))); }
 function improveWithAI() {
     if (!cur) return;
     let s = saved.find(x => x.id === cur.id);
@@ -1778,9 +1778,11 @@ function sendToAI(to, t) {
 }
 /** V3.12: the last one used comes first; the others keep their order. */
 const aiOrder = () => { const l = LS.get('aiTo', ''), f = AI_TO.find(a => a[0] === l); return f ? [f].concat(AI_TO.filter(a => a !== f)) : AI_TO; };
-const aiButtons = fn => `<div class="grid g2" style="gap:8px;margin:8px 0 0">${aiOrder().map(([k, l, e]) => `<button class="btn" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center" onclick="${fn}('${k}');setTimeout(render,400)"><span>${e} ${l}</span>${k === 'gemini' ? '<span style="font-size:12px;font-weight:400;color:var(--soft)">opens empty: paste in</span>' : ''}</button>`).join('')}</div>`;
+const aiButtons = fn => `<div class="grid g2" style="gap:8px;margin:8px 0 0">${aiOrder().map(([k, l, e]) => `<button class="btn" style="margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center" onclick="${fn}('${k}')"><span>${e} ${l}</span>${k === 'gemini' ? '<span style="font-size:12px;font-weight:400;color:var(--soft)">opens empty: paste in</span>' : ''}</button>`).join('')}</div>`;
 const impText = st => aiFor(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);
-function impSend(to) { sendToAI(to, impText(cur)); imp.copied = true; }
+/** V3.27: sending to an AI or a chat is a grown-up's decision, so it sits behind the PIN (asked at most once in five minutes). */
+function aiGate(fn) { const back = screen; requirePin(() => { if (screen !== back) { screen = back; render(); const g = document.querySelector('.grid.g2'); if (g) g.scrollIntoView({ block: 'center' }); } fn(); }, 'Type your PIN to send the story to an AI or a chat.'); }
+function impSend(to) { aiGate(() => { sendToAI(to, impText(cur)); imp.copied = true; render(); }); }
 function copyForAI() {
     const st = cur;
     const text = impText(st);   // the words only: the picture is a separate step, in ChatGPT
