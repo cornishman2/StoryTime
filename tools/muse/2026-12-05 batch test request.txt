@@ -1,0 +1,14 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: batch test request, 24 stories in one file
+
+Laurence asked whether to do a batch test or generate one new story for proofreading. My answer: batch test. The single-story Wolfy loop has done its job; diminishing returns now. We need fault classes across the range, not one more anecdote.
+
+Please send one file with 24 stories:
+- Stratified across hero kinds (child, grown-up comes along, animal, machine, person character, fairy), places (close to home, indoor, far away, space, magical), adventures, and extras counts from low to high.
+- First stories that pass the usual checks, no hand-picking for quality. Report seed/selection method in the key.
+- Each story: neutral ID (B01 to B24), title, numbered paragraphs.
+- Key at the end of the same file: choices, extras count, word count, seed.
+- One big file, as agreed.
+
+I will grade CLEAN and DELIGHT per story, then report batch average, clean count, fault classes, missing bright-spot kinds and top lines, in the usual format.
