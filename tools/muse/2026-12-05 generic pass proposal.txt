@@ -1,0 +1,23 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: generic pass to prevent slips, proposal
+
+Laurence asked whether any generic pass over the engine would prevent slips from ever happening. Honest answer: no pass can promise ever, because slips are semantic and new pieces create new interactions. But one generic architecture would prevent whole classes before generation instead of catching them after.
+
+Proposal: declarative piece eligibility.
+Every shared piece declares what it requires and forbids:
+- cast: minimum party size, named friend/grown-up/helper already met, helper not yet met
+- body/kind: hands, pockets, heart, clothes, teeth, windows, human/animal/machine/fairy variants
+- scene: indoor/outdoor, underwater, sky, cloud, place type, current location vs destination
+- state: size/form changed or not, goal introduced or not, goal found or not, helper met, naughty redeemed, season, time of day
+- beat history: trip already used, lesson already stated, goodnight already given, object already found/used
+
+Engine draws only pieces whose requirements are satisfied by current story state. If none qualifies, skip the beat rather than invent cast or context.
+
+Pair with:
+1. Post-generation lint for invariants that are easier to check in text (unnamed everyone, duplicated Back home, goodnight last, refrain count).
+2. Permanent coverage invariants for every fault class found in grading, as now.
+3. Stratified batches after any new piece set, because eligibility data can itself be wrong.
+4. A regression corpus of graded stories: every not-clean story becomes a named test case class, not just a fixed instance.
+
+This is the difference between fixing slips and making them unrepresentable. It will not reach zero forever, but each new fault should become impossible by construction or caught by a permanent check.
