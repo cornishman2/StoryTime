@@ -1,0 +1,13 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: real story slip, Even in the garden
+
+Laurence spotted this in a real Wolfy story, screenshot 23:10:
+
+"Even in the garden, someone had lit a little bonfire, and everyone gathered round it to keep warm and toast marshmallows."
+
+Two faults:
+1. "Even in {place}" season touch assumes an away place. Garden is home. Same for any home/no-journey place. Season touch needs home form: "In the garden, someone had lit..." or skip Even.
+2. Scale: Wolfy and Rachel are ladybird-sized in the paragraph before. A bonfire and marshmallows at that size is a forest fire. Season touches need size-state eligibility, or a tiny form.
+
+Regression case: Wolfy, Rachel, garden, Bonfire Night, shrink.
