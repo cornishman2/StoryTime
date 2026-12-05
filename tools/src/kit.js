@@ -6212,11 +6212,39 @@ const KIT_LITTLE = {
         "sea": {
                 "air": "Below, the sea spread out blue and sparkling, and the waves rolled in long white lines towards the shore.",
                 "ground": "The shore fell behind, the water turned a deep, dark blue, and the waves grew taller and quieter all around.",
-            "water": "Then the water grew lighter and clearer, and the first shapes of the world under the sea showed far below, waiting."
+                "water": "Then the water grew lighter and clearer, and the first shapes of the world under the sea showed far below, waiting."
         },
         "northpole": {
                 "air": "Below, everything was white: white snow, white ice, and a pale sky, shining softly all the way round.",
                 "ground": "The world grew whiter and quieter and colder, until the snow sparkled like sugar and the air smelled clean as clean."
+        },
+        "garden": {
+                "air": "Below, the garden lay spread out like a little green quilt, every path and flower bed small and neat and near.",
+                "ground": "Then the gate stood just ahead, and the garden's own flowers nodded in the breeze as {tThey} came near."
+        },
+        "park": {
+                "air": "Below was the park, its green grass smooth as a tablecloth, with the pond shining and the bandstand standing small and round.",
+                "ground": "The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks."
+        },
+        "forest": {
+                "air": "Below, the forest spread out like a deep green sea, its tallest trees rocking gently, and a river shining through the middle.",
+                "ground": "The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain."
+        },
+        "river": {
+                "air": "Below, the river wound away like a ribbon of light, curving round fields and under bridges, on and on to the sea.",
+                "ground": "The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green."
+        },
+        "beach": {
+                "air": "Below, the sand lay in a long pale curve, the sea sparkled all the way to the sky, and tiny waves broke white.",
+                "ground": "The sand grew nearer, pale and smooth, the waves broke in a long white line, and gulls called overhead."
+        },
+        "farm": {
+                "air": "Below lay the farm, its fields in squares of green and gold, and the farmhouse roof red among the trees.",
+                "ground": "First came the farmyard smells on the wind, hay and animals and warm earth, and then the gate and the lane."
+        },
+        "zoo": {
+                "air": "Below was the zoo, its paths winding between green enclosures, and somewhere down there a lion roared, very small and far away.",
+                "ground": "Then the zoo gates stood ahead, tall and wide, and from inside came a wonderful muddle of roars, trumpets and chatter."
         }
     },
     placeGroups: [
