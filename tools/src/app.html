@@ -339,7 +339,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.22';
+const APP_VERSION = '3.23';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1164,12 +1164,12 @@ function buildStory(o) {
       if (probK === 'race') {   // waiting for "Go!", not waiting in the middle of the race
           parts.forEach((t, i) => { parts[i] = t.replace(/wanted to rush ahead, but this was a job for slow and careful\. (She|He|They) /, (m, p) => `wanted to start right now, but ${p.toLowerCase()} had to wait for "Go!" ${p} `); });
           moveBefore(/wanted to start right now, but/, fi(/"Ready, steady, GO!"/)); }
-      const alone = allNames.length === 1 && noF && !papa, indoor = ['castle', 'palace', 'toyshop'].includes(placeK);
+      const alone = allNames.length === 1 && noF && !papa, indoor = ['castle', 'palace', 'toyshop', 'museum'].includes(placeK);
       const self = allNames.length > 1 ? ['They', 'themselves'] : pron === 'he' ? ['He', 'himself'] : ['She', 'herself'];
-      const second = /log|trunk|tree|branch/.test(tok.heavy || '') || /sea|moon|space|planet|desert|northpole|beach/.test(placeK) ? 'a big round rock' : 'a fallen log';
+      const second = ({ toyshop: 'a great big rocking horse', museum: 'a big stone statue', castle: 'a heavy suit of armour', palace: 'a heavy suit of armour' })[placeK] || (/log|trunk|tree|branch/.test(tok.heavy || '') || /sea|moon|space|planet|desert|northpole|beach/.test(placeK) ? 'a big round rock' : 'a fallen log');   // V3.23: indoors, no fallen log
       const high = indoor ? null : placeK === 'jungle' ? 'peered into the tops of the palm trees' : /sea|moon|space|planet|desert|northpole|beach/.test(placeK) ? 'peered over the tops of the tallest rocks' : 'peered into the tops of the tallest trees';
       parts.forEach((t, i) => {
-          t = t.replace(/\b(climbed (?:down|out)|stepped out|got off the bikes?|got off their bikes|arrived) in the (toyshop|castle|palace)\b/g, '$1 at the $2')
+          t = t.replace(/\b(climbed (?:down|out)|stepped out|got off the bikes?|got off their bikes|arrived) in the (toyshop|castle|palace|museum)\b/g, '$1 at the $2')
                .replace(/\bover (an? [^,."]*?bridge) over /g, 'over $1 across ')
                .replace(/, and everything else nearby, one after another,/g, ` and ${second}, one after another,`)
                .replace(/"Don't worry," said [A-Z][a-z]+(?: and [A-Z][a-z]+)?\. (?=[A-Z][^"]*")/g, '');   // the refrain straight after makes the same promise
@@ -2364,7 +2364,7 @@ const STORY_CHECKS = [
     // V1.21: lines the reviews have already fixed: if one comes back, try again
     [10, /"Slowly, slowly,"|Whenever things felt a little tricky|found a clue to where the hat was hidden|and everything else nearby|drink by accident|was shivering\. Without|a great big thank-you hug\. In return|Giving things away, |underneath, was a soft, sleepy glow|as the sun went down and the first stars came out|Lullaby \w+\. She fluffed|drifted off, feeling loved from far away|found a trail that nobody else had noticed|Kindness is the best medicine|flew round and round the room|old rowing boat is waiting|softest prickles you ever felt|scrambled up high to look around|so happy to have visitors that she sang|next little lantern along the path|said (\w+), folding their arms|minds? was made up|great giant leaps along below|bridge over a [^.,]*, puffing|in the seat alongside\. Beep[^.]*\.[^.]*Papa|"Thump, thump!"|Thump, thump! [A-Z]/] ];
 const PLACE_CHECKS = { sea: /\b(tiptoe[ds]?|tiptoeing|bush|bushes)\b/i, northpole: /\b(branch|branches|snail|bush|bushes|beetle)\b/i, moon: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i,
-    space: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i, planet: /\b(snail|ant|hedgehog|beetle)\b/i, toyshop: /\b(pond|bush|bushes|shore)\b/i, desert: /\b(snowflake|icicle)\b/i };
+    space: /\b(birds? (sang|sing|singing|chirped)|rain|bush|bushes|branch|snail)\b/i, planet: /\b(snail|ant|hedgehog|beetle)\b/i, toyshop: /\b(pond|bush|bushes|shore)\b/i, museum: /\b(pond|bush|bushes|shore)\b/i, desert: /\b(snowflake|icicle)\b/i };
 function storyFaults(s) {
     const t = (s.paras || []).join(' '), P = s.plan || {}; let f = 0;
     STORY_CHECKS.forEach(([w, re]) => { if (re.test(t)) f += w; });

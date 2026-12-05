@@ -988,6 +988,42 @@ const KIT_LITTLE = {
             snugShort: "the dolls' house",
             highShort: "the top shelf"
         },
+        museum: {   // V3.23: Muse. The Natural History and Science Museums in one, for Frankie and Flora's London visit
+            label: "The Museum",
+            emoji: "🏛️",
+            place: "the museum",
+            Place: "The museum",
+            inPlace: "at the museum",
+            helper: "Walter the watchman, who knew every room in the museum",
+            helperShort: "Walter",
+            hshe: "he",
+            spots: ["the dinosaur hall", "the rocket gallery", "the room of old toys"],
+            snug: "a cosy corner of the dinosaur hall, right under the great tail",
+            sound: "Somewhere in the quiet halls, a great clock ticked, slow and grand.",
+            storm: "Rain began to drum on the glass roof, far above the dinosaur's head.",
+            high: "the top of the rocket",
+            groundIn: "into a big plant pot by the entrance",
+            bridge: "the high bridge across the dinosaur hall",
+            arrive: [
+                "On a wet and windy day, {Name} went to the museum, where it was warm and dry, and every room was full of wonders.",
+                "At last, the museum! {Name} ran up the wide steps, past the carved stone animals, and in through the tall doors, where the dinosaur was waiting."
+            ],
+            there: [
+                "The museum was full of wonders, room after room: a dinosaur as long as a bus, a whale as big as a house, rockets, trains, and clocks that had ticked for two hundred years.",
+                "At the museum, everything was enormous, or tiny, or very, very old: a great blue whale floating overhead, a rocket reaching to the roof, and a tiny clock no bigger than a thimble."
+            ],
+            wander: [
+                "{Name} stood under the great blue whale, and looked up, and up, and felt very small, and very safe.",
+                "{Name} pressed a big brass button, and the old steam engine took a deep breath and turned its great wheels, just once.",
+                "The dinosaur skeleton grinned down at {Name} from high above, and {Name} grinned bravely back."
+            ],
+            heavy: "a great big meteorite",
+            sticks: "long whale ribs",
+            leafy: "soft cushions from the story corner",
+            snugPrep: "in",
+            snugShort: "the dinosaur hall",
+            highShort: "the top of the rocket"
+        },
         fairyland: {
             label: "Fairyland",
             emoji: "🍄",
@@ -1856,6 +1892,12 @@ const KIT_LITTLE = {
                     solve: [
                         "So everyone squeezed in together, in {snug}. It was snug and safe. {helper} told a funny story. \"The thunder,\" {hshe} said, \"is only the clouds' tummies rumbling, because they missed their tea. And the rain is the clouds clapping, because they can hear us singing.\" Everyone laughed, and after that, the thunder did sound rather hungry. Then {Name} hummed a little song, and nobody minded the storm at all. Bit by bit the swirling grew gentler, until at last the storm had gone, and moonlight came shimmering down through the still, calm water.",
                         "They all sat together, cosy and close, and listened to the storm far above. Whoosh... swish... whoosh. It sounded almost like a lullaby. \"Storms aren't so bad when you have friends,\" said {Name}. Soon the water was calm again, and the moonlight came shimmering down to say goodnight."
+                    ]
+                },
+                museum: {   // V3.23: Claude's draft, for Muse to check
+                    start: [
+                        "Big grey clouds rolled across the moon. {storm} Then drip, drip, drip went a little leak high above, and a chilly draught whistled down the long halls. \"Oh my,\" said {Name}. \"We'd better find somewhere cosy to wait for the storm to pass.\"",
+                        "Suddenly, the moon disappeared behind the clouds. {storm} A little leak high above went drip, drip, drip. \"I think we'd better find somewhere cosy to wait,\" said {Name}."
                     ]
                 },
                 toyshop: {
@@ -3899,7 +3941,8 @@ const KIT_LITTLE = {
                 "park",
                 "zoo",
                 "palace",
-                "toyshop"
+                "toyshop",
+                "museum"
             ],
             magic: " When the road came to an end, something magical happened: a shimmering rainbow road appeared, and {tThey} carried on along it, up and up, all the way.",
             setoff: "{Name} climbed into the little red car, with {friend} in the seat alongside. Beep, beep! Off {tThey} drove, waving goodbye, with the windows down and the breeze in {tTheir} hair.",
@@ -3925,7 +3968,8 @@ const KIT_LITTLE = {
                 "park",
                 "zoo",
                 "palace",
-                "toyshop"
+                "toyshop",
+                "museum"
             ],
             magic: " Then {theBikes} gave a little wobble, the wheels lifted off the ground, and {tThey} pedalled up into the sky, past the moon-bright clouds.",
             setoff: "{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off {tThey} pedalled, wheels whirring.",
@@ -3951,7 +3995,7 @@ const KIT_LITTLE = {
                 "river",
                 "zoo",
                 "palace",
-                "toyshop",
+                "toyshop", "museum",
                 "france"
             ],
             magic: " Then something magical happened: the track curled up into the sky, and the little train chugged along it, up through the clouds and in among the stars.",
@@ -5099,6 +5143,29 @@ const KIT_LITTLE = {
             },
             back: "they went back through the big iron gates{keeperBye}, and all the way back up Willow Lane"
         },
+        museum: {   // V3.23: Muse
+            keeper: {
+                name: "Marble the Museum Cat",
+                kind: "a tabby cat who lived in the museum and knew every room in it",
+                pron: "she",
+                chant: "Past the dinosaur, under the whale, follow the cat with the twitching tail! Rockets above and clocks below, welcome to the museum, quiet as snow!"
+            },
+            start: "There is a secret way to the museum at night, and only a few people know it. It starts at the back of the museum, where a little round door, no bigger than a cat flap, is hidden in the wall under the steps.",
+            go: "{Name} wriggled through, with {friend} close behind{papaWith}.",
+            passage: "A warm, dusty passage ran behind the walls, past the backs of great pictures and under the floors, and now and then, two green eyes shone in the dark ahead.",
+            obstacle: "At the end was a round brass door, green with age. \"Everybody push!\" said {Name}. They pushed and pushed, and click... the little brass door swung open.",
+            view: "There before them was the museum at night, quiet and silver, with the great whale floating overhead and the dinosaur standing tall in the moonlight.",
+            trip: "a big stuffed bear by the door",
+            change: {
+                many: "little mice",
+                one: "a mouse",
+                look: "with soft grey fur and long whiskers, who could slip through the tiniest crack",
+                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHis} whiskers were the longest of all.",
+                can: "mice can slip through any crack",
+                go: "scurried"
+            },
+            back: "they scurried back through the little brass door{keeperBye}, along the dusty passage, and out under the back steps"
+        },
         zoo: {
             keeper: {
                 name: "Georgina the Giraffe",
@@ -5385,7 +5452,7 @@ const KIT_LITTLE = {
         hedgehog: "a little brown hedgehog with soft prickles and a pointy nose",
         pony: "a little brown pony with a long, silky mane and a white star on its nose"
     },
-    dryPlaces: ["desert", "moon", "space", "toyshop"],
+    dryPlaces: ["desert", "moon", "space", "toyshop", "museum"],
     problemGroups: [
         ["For older children", ["staircase", "compass", "bell", "postbox", "shrinkgiant", "shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
         [
@@ -5820,7 +5887,8 @@ const KIT_LITTLE = {
                 sea: "Even under the sea, there was a kind of snow: tiny white flakes drifting slowly down through the water, sparkling like stars.",
                 desert: "Even in the desert, something amazing happened: it began to snow! Nobody there had ever seen snow before, and everyone caught snowflakes on their tongues.",
                 northpole: "At the North Pole, the snow was falling even more thickly than usual: soft, gentle snowflakes that twirled and danced.",
-                toyshop: "Even in the toyshop, it was snowing: someone had shaken the big snow globe on the counter, and tiny flakes were swirling round and round inside it."
+                toyshop: "Even in the toyshop, it was snowing: someone had shaken the big snow globe on the counter, and tiny flakes were swirling round and round inside it.",
+                museum: "Even in the museum, it was snowing: snowflakes were landing softly on the great glass roof, high above the dinosaur's head."
             },
             end: [
                 "Back home, the snowman in the garden was wearing a little white hat of fresh snow, and the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white."
@@ -5863,6 +5931,7 @@ const KIT_LITTLE = {
                 moon: "Even on the moon, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
                 space: "Even in space, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
                 toyshop: "Even in the toyshop, it was Bonfire Night: the toy rockets on the top shelf whizzed round and round, fizzing with tiny golden sparks.",
+                museum: "Even in the museum, it was Bonfire Night: through the great glass roof, fireworks burst in golden showers, and the dinosaur's bones glowed gold and red.",
                 planet: "Even on Planet Wobble, it was Bonfire Night: shooting stars whizzed past like rockets, and the two moons glowed pink and blue."
             },
             end: [
@@ -6260,12 +6329,16 @@ const KIT_LITTLE = {
         "zoo": {
                 "air": "Below was the zoo, its paths winding between green enclosures, and somewhere down there a lion roared, very small and far away.",
                 "ground": "Then the zoo gates stood ahead, tall and wide, and from inside came a wonderful muddle of roars, trumpets and chatter."
+        },
+        "museum": {
+            "air": "Below stood the museum, grand and stone, with wide steps, tall windows, and a glass roof shining in the light.",
+            "ground": "Then the museum stood ahead, grand and grey, its wide steps busy with people and its tall doors standing open."
         }
     },
     placeGroups: [
         [
             "Close to home",
-            ["garden", "park", "forest", "river", "beach", "farm", "zoo"]
+            ["garden", "park", "forest", "river", "beach", "farm", "zoo", "museum"]
         ],
         [
             "Further away",
@@ -6641,6 +6714,24 @@ const KIT_LITTLE = {
             [/a big, low branch/g, "a big, low curtain pole"],
             [/a big, prickly bush/g, "a great big pile of cushions, all tumbled down"]
         ],
+        museum: [   // V3.23: Claude's draft, after the toyshop's, for Muse to check
+            [/very surprised beetle/g, "very surprised museum mouse"],
+            [/There was a shiny pebble\. "Too small,"/g, "There was a tiny fossil shell. \"Too small,\""],
+            [/There was a great big leaf\. "Too floppy,"/g, "There was a great big map of the stars. \"Too big,\""],
+            [/"The ducks live on the pond, just round the bend,"/g, "\"Mummy Duck is by the fountain outside, just round the corner,\""],
+            [/behind a bush/g, "behind a big glass case"],
+            [/The wind blew so hard that everyone had to hold hands just to keep going\./g, "The draught blew so hard down the long hall that everyone had to hold hands."],
+            [/When a great gust of wind came whooshing by/g, "When a great gust of draught came whooshing down the hall"],
+            [/\bbush\b/g, "glass case"],
+            [/\bpond\b/g, "fountain"],
+            [/When a great gust of draught came whooshing down the hall, (.+?) held on tight to everyone with (her|his|their) super strength, so that nobody blew away\./g, "When a great gust of wind blew the big front doors open, $1 pushed them shut again with $2 super strength, and the chilly draught was gone."],
+            [/a big, prickly glass case/g, "a big, spiky model of a hedgehog"],
+            [/came tumbling out of the sky and landed with a bump by/g, "came tumbling in through an open skylight and landed with a bump by"],
+            [/you can jump back into the sky/g, "you can jump out of the high skylight, back into the sky"],
+            [/A big, low branch was in the duckling's way/g, "A big, low rope barrier was in the duckling's way"],
+            [/a big, low branch/g, "a big, low rope barrier"],
+            [/a big, prickly bush/g, "a great big pile of cushions from the story corner, all tumbled down"]
+        ],
         pudding: [
             [/very surprised beetle/g, "very surprised jelly-bean"]
         ],
@@ -6896,6 +6987,7 @@ const KIT_LITTLE = {
         desert: ["a cool drink of water", "a sparkly pink crystal from the sand"],
         japan: ["a little drawing", "a paper crane"],
         toyshop: ["a shiny new button", "a little wooden spinning top"],
+        museum: ["a postcard of the great blue whale", "a little toy rocket from the museum shop"],   // V3.23: Claude's draft, for Muse to check
         forest: ["a necklace of acorns", "a feather as soft as a whisper"],
         palace: ["a little drawing", "a tiny golden crown"],
         castle: ["a little drawing", "a tiny shield"],
@@ -6956,11 +7048,11 @@ const KIT_LITTLE = {
         },
         {
             re: /\bdig|\bdug\b|spade/i,
-            places: ["castle", "palace", "toyshop"]
+            places: ["castle", "palace", "toyshop", "museum"]
         },
         {
             re: /royal kitchen/,
-            places: ["toyshop", "sea", "moon", "space", "planet"]
+            places: ["toyshop", "museum", "sea", "moon", "space", "planet"]
         },
         {
             re: /Treasure is always tucked away somewhere cosy|They looked behind everything, and underneath everything, and in every cosy corner/,
@@ -7033,7 +7125,7 @@ const KIT_LITTLE = {
             problems: ["door", "bean", "wishes", "birthday", "trick", "tries", "den", "race", "poorly"]
         }
     ],
-    indoorPlaces: ["castle", "palace", "toyshop"],
+    indoorPlaces: ["castle", "palace", "toyshop", "museum"],
     skyProblems: ["star", "wishes"]
 };
 KIT_LITTLE.problems.rainbow.at.planet = KIT_LITTLE.problems.rainbow.at.space;   // the same wording, shared
