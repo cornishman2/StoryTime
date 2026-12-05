@@ -6360,7 +6360,7 @@ const KIT_LITTLE = {
     destText: ["{TThey} {tWere} off to {dest}!", "And where {tWere} {tThey} going? All the way to {dest}!"],
     naughtyHelps: [
         "And now {naughty} turned out to be a big help. \"This way, quick! Follow me!\" said {naughty}. {Name} looked, and there, just where {naughty} pointed, was {step}.",
-        "{naughty} wanted to make up for the trouble, so {nhe} went looking too, and came back with good news: {nhe} had asked everyone {nhe} met, and they all said the same thing. Keep going, you're nearly there!"
+        "{naughty} wanted to make up for the trouble. \"I'm sorry I made things harder,\" {nhe} said. \"But please don't give up. I believe in you.\" And somehow, hearing that made the hard part feel a little bit smaller."
     ],
     papaCame: "{papa} was coming too. {papa} was a bit fat, but {papaHe} was always a hero.",
     papaThere: "{papa} was there too. {papa} was a bit fat, but {papaHe} was always a hero.",
