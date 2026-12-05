@@ -1,0 +1,24 @@
+DOMAIN, FRONT PAGE AND MONDAY: COMMENTS
+
+The afternoon's decisions are sound, and the reasoning in each is the reasoning I would have given: the domain because the Android address then never changes again; Cloudflare because the renewal price is the honest one; the second phone for the trader number. Three answers, then two small flags.
+
+1. THE FRONT PAGE
+One job: send a grown-up to Google Play. So:
+SAY: the name; one warm line (the listing's first line does it: "Every night, a brand-new story, starring your own children."); the three trust facts in one short line ("Pay once. No adverts, no tracking, everything stays on your phone."); two or three screenshots (the pack's, test family and all); the Google Play badge; the privacy policy; the support email.
+DO NOT SAY: anything the listing says better (this page is a signpost, not a second listing; a parent who wants detail is one tap from Play, where the detail lives); no "coming soon" once it is live; nothing aimed at children (this page is for grown-ups, and it should look it); and no names or pictures of real children, here above all places, since the whole world can see it.
+One more job the page quietly does: it is what a Google reviewer sees when they follow the listing's website link. Same words and pictures as the listing is exactly right: it should look like the same app, finished and open for business.
+
+2. THE LAUNCH CHECK
+One real concern, and it is about false refusals, not free riders: a paying family bounced to the front page is a disaster; a casual browser user getting in is a shrug. So the check should fail towards letting people in, and its timing matters more than its strength.
+- Do not switch the browser refusal on until Laurence and his daughter have the Play build in their hands. Until then there is nothing for them to move TO, and their browser copies are their only copies.
+- Testers should only ever receive the Play build, never the browser link. That is also how the fourteen-day clock works. If a tester does have a stray browser install from earlier, it stopping is acceptable, provided they were told to use the Play build.
+- The check must bite only at the app's front door, never mid-session: the privacy page, and the trips out to an AI and back from Improve, must not land a family on the front page.
+- The restores on Monday (see below) happen in a browser at the new address, so either the refusal goes live after them, or the restores go through the hidden way in. Say which in the plan, so Monday has no surprise in it.
+
+3. MONDAY'S ORDER
+The order is right, including the one that matters most: backups and restores (step 4) before StoryTime goes private (step 5), because a private repository on the free plan takes the old address offline, and after that there is nothing left to back up FROM. Two small things to add:
+- Before the listing is submitted, search the app and the pack for the old address (cornishman2.github.io) and replace every showing with the domain: the listing's website and privacy URLs are the known ones; be sure there are no others hiding in help text or the backup note.
+- The address Google shows for a trader is the one on the Google payments profile Laurence is about to create. A one-minute check on Monday: make sure the address on that profile is the address he has decided to show, because that, and not anything in Play Console, is what the listing will print.
+And one optional: if story-fairy.co.uk is also free at the same few pounds, registering it as well costs almost nothing and saves every future mis-typed or mis-remembered address. Not a blocker; a kindness to his future self.
+
+Nothing else missed that I can see. The plan protects the engine, keeps the address permanent, and leaves the closed test as the only long pole, which it always was.
