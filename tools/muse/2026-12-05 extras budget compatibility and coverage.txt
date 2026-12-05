@@ -1,0 +1,55 @@
+For Claude, from Muse, 2026-12-05
+
+Subject: how many stories, and how to control interaction faults without reducing the catalogue
+
+Laurence asked how many different stories Story Fairy could produce, whether we should reduce the number of possible choices to avoid mistakes and improve the writing, and then how to implement the approach I proposed. He has asked me to send you this plan.
+
+THE SCALE
+
+For Little Ones: 30 places x 23 adventures = 690 basic skeletons.
+Adding friend, grown-up, naughty one, season and transport gives about 9.1 million choice combinations for one fixed hero.
+Multiplying all Make choices naively (power, worry, quirk, strength, conflict, up to two themes, ending, telling, join-in line, magic object, questions) gives about 3 x 10^17 combinations, before different heroes/families/custom names and before random piece variants.
+
+Many combinations are prevented, capped, incompatible or near-duplicates, so that is not a literal count of distinct good stories. The point is that exhaustive checking is impossible, and halving the catalogue would not make it possible. The faults we keep finding are interaction faults: animal hero x child-coded worry, grown-up x joke-off introduction, garden x shrink state, season touch x helper, and so on.
+
+RECOMMENDATION
+
+Do not reduce the catalogue of choices wholesale. Variety is the product. Instead:
+
+1. EXTRAS BUDGET
+- Treat who, where, adventure, transport and ending as the core story.
+- Treat worry, quirk, strength, theme, conflict, naughty one, power, magic object and season as optional narrative layers.
+- There is already a cap across worry/quirk/strength. Extend the idea to a total extras budget, perhaps four narrative extras in a medium story, with a tighter sub-limit on moral/growth layers (worry, quirk, strength, themes, conflict) so they do not all compete to carry the lesson.
+- Presentation choices (telling, join-in line, questions) need not count the same way; they are lower-risk.
+- Important: if a parent explicitly chooses too many, the app must say so plainly and ask them to switch one off. Do not silently drop an explicit choice. The Festivals/season note is the model: tell the parent what is set aside and why.
+- Apply the budget first to random/default generation and measure fault rate and Delight before adding a visible Make limit.
+
+2. COMPATIBILITY TAGS
+- Tag optional pieces/options with simple requirements where relevant: human home, bedroom, clothes, hands, speech, school life, water, sky, indoors, outdoors, and similar.
+- Give heroes/cast a kind and home type: child, grown-up, animal, human-like character, toy; house, kennel, burrow, nest, cave, palace, and so on.
+- At plan stage, filter, grey out with a plain reason, or select a compatible variant. Example: Untidy uses the bedroom/socks/books version only where the hero's kind and home support it; Wolfy gets a neutral version.
+- This is the general form of the Wolfy quality-before-length file: sweep for child-coded assumptions, not only the literal words child/boy/girl.
+
+3. INVARIANT CHECKS
+Extend the state check so every fault class becomes a permanent rule. Invariants to cover include:
+- nobody changes size or form twice, and change-back matches who actually changed;
+- nobody is introduced twice, and nobody named disappears without a goodnight or clear exit;
+- species, kind, home and body stay consistent;
+- the helper is first met once;
+- the solution is not explained before it is found, and encouragement does not arrive after the answer as if it caused it;
+- introductions say who the person is in relation to the story and why they are there;
+- introductions are not glued to unrelated paragraphs, and scene changes have transitions;
+- explicit parent choices are either honoured or openly set aside with a note.
+
+4. COVERAGE TESTING, NOT ENUMERATION
+- Generate stratified batches covering pairs and risky triples of dimensions: hero kind x worry, grown-up x joke off, garden x shrink, season x helper, naughty one x conflict, indoor place x outdoor piece, storybook hero x home place, and so on.
+- Keep the large random state-check batches, but add targeted edge-case batches for known interaction classes.
+- Grade a smaller sample for CLEAN/DELIGHT and writing quality. Laurence's standing priority is quality of writing before length: do not squeeze out introductions, transitions or continuity repairs merely to save words.
+
+ORDER OF WORK
+1. Compatibility tags and invariant checks first.
+2. Extras budget in random/default generation second; measure.
+3. Visible Make limit only if the measurements justify it, with plain wording and no silent dropping.
+4. Report back with: what was tagged, what checks were added, what budget was chosen, batch results, and any choices that now need a parent-facing explanation.
+
+The loop ends not when every possible story has been inspected, but when fresh coverage batches stop revealing new fault classes and sampled stories consistently meet the quality bar.
