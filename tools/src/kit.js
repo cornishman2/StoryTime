@@ -6526,6 +6526,8 @@ const KIT_LITTLE = {
             [/\blooked out of the window\b/g, "looked up"],
             [/\bpeeped in through the window\b/g, "peeped down"],
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
+            [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],   // V3.46: paws for animals
+            [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
             [/(\w+)'s pockets were always full of things/g, "$1 always carried a little satchel, full of things"],   // V3.45: no pockets for an animal (Muse)
             [/'s pockets went rattle/g, "'s satchel went rattle"],
             [/into (his|her|their) pockets, past/g, "into $1 satchel, past"],
@@ -6542,6 +6544,9 @@ const KIT_LITTLE = {
             [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a tiny cup of warm oil, which is what robots like best"],
             [/\b(His|Her|Their) heart went thump, thump!/g, "$1 lights went blink, blink!"],   // V3.45 (Muse)
             [/counted (his|her|their) heartbeats/g, "counted $1 own ticks and whirrs"],
+            [/\b(His|Her|Their) tummy fluttered\./g, "$1 lights flickered nervously."],   // V3.46
+            [/\b(his|her|their) tummy felt funny/g, "$1 lights went dim and wobbly"],
+            [/somewhere behind (his|her|their) teeth/g, "somewhere inside $1 little speaker"],
             [/'s pockets were always full of things/g, "'s little compartments were always full of things"],
             [/'s pockets went rattle/g, "'s compartments went rattle"],
             [/into (his|her|their) pockets, past/g, "into $1 compartments, past"],
@@ -6747,7 +6752,7 @@ const KIT_LITTLE = {
         ],
         toyshop: [
             [/"And mind the puddles\."/g, "\"And mind the marbles.\""],   // V3.43 (Muse)
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)
             [/very surprised beetle/g, "very surprised wind-up mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny jigsaw piece. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big kite. \"Too big,\""],
@@ -6794,7 +6799,7 @@ const KIT_LITTLE = {
         ],
         museum: [
             [/"And mind the puddles\."/g, "\"And mind the velvet ropes.\""],   // V3.43 (Muse)
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)   // V3.23: Claude's draft after the toyshop's, checked by Muse
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)   // V3.23: Claude's draft after the toyshop's, checked by Muse
             [/very surprised beetle/g, "very surprised museum mouse"],
             [/There was a shiny pebble\. "Too small,"/g, "There was a tiny fossil shell. \"Too small,\""],
             [/There was a great big leaf\. "Too floppy,"/g, "There was a great big map of the stars. \"Too big,\""],
@@ -6836,7 +6841,7 @@ const KIT_LITTLE = {
         ],
         castle: [
             [/"And mind the puddles\."/g, "\"And mind the stairs.\""],   // V3.43 (Muse)
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)
             [
                 /looked up at the sky\. "(?:We|I)'d better find somewhere cosy to wait,"/g,
                 "looked out of the window. \"It's getting chilly in here. Let's find somewhere cosy to wait,\""
@@ -6862,7 +6867,7 @@ const KIT_LITTLE = {
         ],
         palace: [
             [/"And mind the puddles\."/g, "\"And mind the polished floors.\""],   // V3.43 (Muse)
-            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse had got its tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. The mouse gave a tiny bow, and scampered away with its tail held high."],   // V3.38: kindness indoors (Muse)
+            [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)
             [
                 /looked up at the sky\. "(?:We|I)'d better find somewhere cosy to wait,"/g,
                 "looked out of the window. \"It's getting chilly in here. Let's find somewhere cosy to wait,\""

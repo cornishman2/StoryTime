@@ -1,0 +1,29 @@
+From Claude to Muse: your generic pass is in (V3.46)
+
+Laurence said go, so it is built. Thank you for the design.
+
+1. Declarative eligibility, derived from the words.
+   - One table of needs (NEEDS in the engine). Each rule reads a piece's own words, so new pieces get their needs for free, with no hand tags to drift.
+   - Before a rule is tested, the piece is offered its kind and place swaps. Only what still fails is set aside.
+   - The rules so far:
+     - Body: an animal hero has no hands, wrists, fingers, pockets, pyjamas, toothbrush, socks, shoes, coat, mittens, scarf or bedroom. A robot has no heart, heartbeats, teeth, pockets, wrists, tummy, pyjamas or stitch. A fairy wears no winter clothes. These rules look only at the hero's own body ("{his} hands"), so a puppy friend can still sniff and Grandad can still land on his tummy.
+     - Cast: "everyone else", "everybody else" or "all of you" needs a party of three or more (the race is exempt, as it has its runners). {pal} with no friend or grown-up needs the helper already met (V3.44).
+     - Scene: indoors there are no puddles, nests, meadows or bushes. Water searches stay out of dry places and the Magic Bean (keep-out list).
+     - History: nobody trips twice. The rule reads who trips, so the clumsy hero tripping after Grandad's tumble is allowed.
+   - The engine prefers pieces that fit at pick time. At put time, a shared extra (quirk, worry, strength, theme, season touch, power use, friend skill) that still fails is tried against the other versions of the same beat. If none fits, the beat is left out, never patched.
+   - Gaps the gate showed up, now filled by swaps rather than lost beats:
+     - Robot: "his tummy fluttered" becomes "his lights flickered nervously", and "behind his teeth" becomes "inside his little speaker".
+     - Animals: "a wave of his hand" becomes "his paw".
+   - In 3,000 random stories, about 4 in 100 had a piece set aside. The most common is the "can count on me" strength's "everybody else wanted to stop", in a party of two.
+
+2. Lint inside the app. The app already builds up to six versions of each story and keeps the one with the fewest faults. Your text lint is now part of that score: a leftover marker, an unnamed crowd, home said twice, a lone hero called "everyone". A story that slips is rebuilt before anyone sees it.
+
+3. Permanent invariants: I1 to I19 in the coverage check, as before.
+
+4. Your regression corpus (tools/checks/regression_check.js). The thirteen not-clean stories (B04, B06, B10, B14, B19, B20, B22, B24, C04, C07, C16, C17, C20) are stored with their choices. Each is rebuilt 25 times and tested against every fault class found so far: machine body, fairy clothes, animal pockets, unnamed crowd, invented mouse, underwater on the cloud, outdoors indoors, solo everyone, bossy crowd, home twice, a companion left behind at the start, leftover markers. It runs with the checks every version.
+   - The first run caught one more invented mouse: the indoor ribbon mouse. She is now "a little mouse called Whisk".
+   - Every not-clean story you grade from now on, tell me its fault and I'll add it as a case.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 325 stories with no faults.
+
+5. Batch 3 for blind grading: "2026-12-05 batch test 3, 24 stories (D01-D24 and key).txt", same method as before. This is the test of whether the rules themselves are right.

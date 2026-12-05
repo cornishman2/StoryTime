@@ -1,0 +1,49 @@
+// Story Fairy regression corpus (V3.46, Muse's idea): every story Muse graded not clean becomes a permanent test case.
+// Each case is rebuilt many times with the same choices, and every story is tested against every fault class found so far.
+// Run: python3 tools/checks/pagecheck.py tools/checks/regression_check.js out.json   (expect "faults": {})
+()=>{
+const kit=KIT_LITTLE;
+S.children[0].name='Evie';S.children[1].name='Noah';S.children[1].pron='he';
+const gp=S.children.find(c=>c.along);if(gp){gp.name='Grandad';gp.pron='he';}
+S.children[0].friends=[{name:'Rachel',pron:'she'}];
+const CASES={
+ B04:{heroes:['robot'],place:'moon',problem:'door',worry:'showoff',quirk:'slowcoach',season:'bonfire',length:'medium'},
+ B06:{heroes:['buttercup'],place:'garden',problem:'storm',worry:'bedtime',quirk:'stubborn',object:'cloak',season:'christmas',naughty:'fox',length:'long'},
+ B10:{heroes:['robot'],place:'river',problem:'bean',transport:'rocket',power:'water',naughty:'giant',themes:['thanks'],length:'long'},
+ B14:{heroes:['kid:k1','kid:k2'],place:'beach',problem:'door',papa:true,quirk:'nosy',object:'stone',length:'short'},
+ B19:{heroes:['kid:k1','kid:k2'],place:'palace',problem:'birthday',transport:'horse',friend:'pal:rachel',worry:'bedtime',power:'brave',object:'beans',themes:['kindness'],length:'medium'},
+ B20:{heroes:['kid:k1','kid:k2'],place:'australia',problem:'egg',transport:'none',papa:true,quirk:'bossy',power:'water',length:'short'},
+ B22:{heroes:['robot'],place:'giantland',problem:'race',transport:'none',friend:'pal:rachel',season:'bonfire',length:'short'},
+ B24:{heroes:['buttercup'],place:'toyshop',problem:'bean',transport:'none',worry:'showoff',quirk:'nosy',season:'bonfire',length:'long'},
+ C04:{heroes:['robot'],place:'space',problem:'recipe',transport:'broom',worry:'dark',quirk:'bossy',themes:['patience'],length:'medium'},
+ C07:{heroes:['kid:k1','kid:k2'],place:'jungle',problem:'storm',transport:'carpet',quirk:'bossy',strength:'patient',power:'water',object:'cloak',conflict:'struggle',themes:['thanks'],length:'short'},
+ C16:{heroes:['robot'],place:'australia',problem:'egg',transport:'none',friend:'pal:rachel',worry:'waiting',length:'long'},
+ C17:{heroes:['knight'],place:'planet',problem:'bean',transport:'balloon',friend:'pal:rachel',quirk:'bossy',strength:'countonme',themes:['forgiveness'],length:'medium'},
+ C20:{heroes:['wolfy'],place:'northpole',problem:'storm',transport:'none',friend:'pal:rachel',papa:true,worry:'missing',quirk:'pockets',length:'short'}
+};
+const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
+const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
+Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
+ const o=Object.assign(CHOICE0(),c);let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
+ n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},one=o.heroes.length===1,h=o.heroes[0];
+ const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);
+ const ex=re=>id+': '+((T.match(re)||[''])[0]).slice(0,110);
+ if(one&&h==='robot'){const re=/[^.]*(hats and scarves|warm their hands|got a stitch|heart went thump|heartbeats|pockets|wrist)[^.]*/;if(re.test(T))add('machine body',ex(re));}
+ if(one&&h==='buttercup'){const re=/hats and scarves and mittens/;if(re.test(T))add('fairy clothes',ex(re));}
+ if(one&&ANIMAL.includes(h)){const re=/[^.]*\b(pockets|wrist)\b[^.]*/;if(re.test(T))add('animal pockets',ex(re));}
+ {const re=/[^.]*(everyone else had gone very quiet|everyone else was far too busy|Somebody small had lost)[^.]*/;if(re.test(T))add('unnamed crowd',ex(re));}
+ {const re=/[^.]*\b[Aa] little (mouse|moon-mouse)\b(?! called)[^.]*/;if(re.test(T))add('invented mouse',ex(re));}
+ if(o.problem==='bean'&&/I'll look underwater/.test(T))add('underwater on the cloud',id);
+ if((kit.indoorPlaces||[]).includes(o.place)&&/fallen out of its nest|mind the puddles/.test(T))add('outdoors indoors',ex(/[^.]*(fallen out of its nest|mind the puddles)[^.]*/));
+ if(one&&!o.papa&&!o.friend&&/everyone began to shrink/.test(T))add('solo everyone',id);
+ if(party<=3&&/You carry this\. You carry that|Everybody else, stand here|"You look there,"/.test(T))add('bossy crowd',ex(/[^.]*(You carry this|Everybody else|You look there)[^.]*/));
+ for(let j=1;j<P.length;j++)if(/^(Back home|When they got home)\b/.test(P[j])&&/^(Back home|When they got home)\b/.test(P[j-1]))add('home twice',id);
+ {const comp=[o.friend==='pal:rachel'?'Rachel':null,o.papa?'Grandad':null].filter(Boolean);
+  if(comp.length){const nm=pl.heroes?(pl.heroes.length>1?pl.heroes.slice(0,-1).join(', ')+' and '+pl.heroes.slice(-1):pl.heroes[0]):'';
+   const intro=Math.max(...comp.map(c=>P.findIndex(p=>p.includes(c))));
+   const k=P.findIndex((p,i)=>i>intro&&new RegExp('^(One evening, )?'+nm+' (found (himself|herself|themselves)|slid|landed|set off)\\b').test(p));
+   if(intro>=0&&k>=0&&!comp.every(c=>P[k].includes(c)))add('companion left behind at the start',id+': '+P[k].slice(0,100));}}
+ if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
+}});
+return {stories:n,cases:Object.keys(CASES).length,faults:F,examples:EX};
+}
