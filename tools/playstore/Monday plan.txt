@@ -1,0 +1,29 @@
+MONDAY PLAN: DOMAIN, NEW ADDRESS, PLAY PACKAGE
+(Agreed 5 December 2026 by Laurence, Claude and Muse.)
+
+1. Register storyfairy.co.uk on Cloudflare (story-fairy.co.uk if taken). Auto-renew on.
+   Optional: also register story-fairy.co.uk (a few pounds), pointing at the same site.
+2. Email forwarding: support@ to Laurence's normal inbox.
+3. Claude builds the new public repository: the finished app, the privacy page, the front
+   page, and the launch check, built in but SWITCHED OFF. Laurence makes the few GitHub
+   and Cloudflare clicks to point the domain at it.
+   Front page: the name; "Every night, a brand-new story, starring your own children.";
+   "Pay once. No adverts, no tracking, everything stays on your phone."; two or three
+   screenshots; the Google Play badge; privacy policy; support email. Nothing aimed at
+   children, no real children's names or pictures, no "coming soon" once live.
+4. Laurence and his daughter: back up in the app at the OLD address, restore at the
+   NEW address (in a browser: the launch check is still off, so this just works).
+5. Only then: StoryTime made private. (On the free plan this takes the old address
+   offline, so step 4 must come first.)
+6. Search the app and the pack for "cornishman2.github.io" and replace every one with
+   the new domain (listing website, privacy URL, help text, backup notes).
+7. Google payments profile: check the address on it is the one Laurence has decided to
+   show. That profile's address is what Google prints on the listing.
+8. Laurence builds the Android package on PWABuilder with the new address. Keep the zip
+   (app, signing key, passwords) safe, with a backup.
+9. Closed test: 12 testers, 14 days, each with a free promo code. Testers get ONLY the
+   Play build, never the browser link. Send Claude the SHA-256 fingerprint for the
+   full-screen file.
+10. Switch the launch check ON only after Laurence and his daughter have the Play build
+    installed and working. The check fails towards letting people in: it acts only at
+    the app's front door, never mid-session (privacy page, trips out to an AI and back).
