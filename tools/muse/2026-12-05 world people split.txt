@@ -1,0 +1,19 @@
+WORLD: SPLIT PEOPLE IN TWO, AND BRING THE GROWN-UP HOME
+
+THE PROBLEM (Laurence, in the shipped app, today)
+The grown-up exists twice. Daddy has a person page in World (name, age group, stories each night, pictures), but the running-joke switch, his looks and the name the stories use for the grown-up who comes along live on a different card, "A grown-up in the stories", in the More settings. Laurence went looking for the joke on the person page, twice, and could not find it, because it is not there. Two records for one person, and neither page points at the other. This job ends the duplication.
+
+THE JOB
+1. SPLIT WORLD PEOPLE IN TWO. Two buttons (or two headed sections, as fits the page): "Children" and "Grown-ups". Laurence's word was Parents; Grown-ups matches the app's own age-group chip and covers a Nanna or a Grandad as happily as a Daddy. The split is by the age group each person already has: no new data, just two groups shown separately instead of one mixed list.
+
+2. MOVE THE MORE CARD ONTO THE GROWN-UP'S PAGE. The whole "A grown-up in the stories" card (today in settingsAll, under "The children and the stories"): the name box, he/she, the traits editor, the running-joke switch and the looks box. All of it moves to the grown-up's own page in World, as parts of that page, and the card is removed from More entirely. Not a pointer, not a copy: gone, because a second home for the same settings is what caused this.
+
+3. MERGE THE TWO RECORDS INTO ONE. The World grown-up person and the S.papa record become a single record. The {papa} pieces take their name, pronoun and look from that person; the joke switch on their page governs the unFat pass as S.papaJoke does today. For a family with more than one grown-up, a "comes along in stories" tick on the page chooses which one the {papa} pieces are about: exactly one ticked at a time.
+
+4. MIGRATION: NOBODY LOSES ANYTHING. On first run after the change, each family's existing S.papaJoke value, S.papa look and traits, and the S.papa name and pronoun, land on the merged record. If the S.papa name matches a grown-up person, that person is the comes-along one; if it matches none, the safest reading is Claude's to choose, but the family's joke setting and grown-up name must survive the move exactly as they are. Laurence's own phone is the test case: a grown-up person called Daddy, and a joke that is on.
+
+5. SETUP AGREES. The wizard already creates the grown-up and starts new families with the joke off: keep that default, but what setup creates should be the same single record the World page later edits.
+
+6. UNCHANGED. The children's pages stay exactly as they are (pictures, pet, powers, character, friends). The PIN behaviour on World stays. The "People" card in More that points at the World tab can stay as it is.
+
+WHY: one grown-up, one page, one name. A parent looking at Daddy's page should see everything the app knows about Daddy, including whether he is a bit fat.
