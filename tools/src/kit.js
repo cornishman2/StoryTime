@@ -3455,9 +3455,7 @@ const KIT_LITTLE = {
             label: "A bit shy",
             emoji: "🙈",
             intro: "{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.",
-            wobble: [
-                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered."
-            ],
+            wobble: [],
             overcome: [
                 "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! \"You were so brave today,\" said {friend}. {Name} smiled a big, proud smile.",
                 "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
