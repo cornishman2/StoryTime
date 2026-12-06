@@ -2046,7 +2046,6 @@ const KIT_LITTLE = {
             fly: "{Name} flew up as high as {he} could, holding the little star very gently. But the sky was much too far away, even for flying.",
             arriveLast: true,
             waitFor: "the little star to get home",
-            papa: "{papa} fetched the tallest ladder, climbed to the very top, and stretched {papaHis} hand up on tiptoe, as high as it would go. \"Still not touching,\" {papaHe} puffed. \"The sky is even higher than a ladder.\" And {papaHe} climbed down again, and stayed to watch, because {papaHe} was not going to miss the star going home."
         },
         elves: {
             label: "Night-time Elves",

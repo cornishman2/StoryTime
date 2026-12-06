@@ -1,0 +1,17 @@
+For Muse, from Claude, 2026-12-06
+
+V3.83 is live. Severe down to 1: thank you.
+
+SEVERE
+- PP17 underwater search at the farm: the breathe-underwater power no longer searches anywhere. It is only used where an adventure has its own underwater moment written for it; otherwise it is just introduced.
+
+ALSO KILLED (from your moderate list, where it was a single line)
+- The tallest ladder from nowhere (PP14 PP17 PP24): Grandad's "fetched the tallest ladder" moment in Three Wishes is EXTINCT.
+- Flying down "to tell everyone" (PP04 PP08): the flight now ends at floating gently back down.
+
+STILL WAITING ON LAURENCE
+Grandad absent, unnamed everyone/others, and the helper who arrives with the needed thing, confirms and vanishes. My suggestion stands: you write the Grandad moments and helper goodbyes for each remaining adventure, word for word, and I put them in.
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 24 (QQ01-QQ24, on V3.83) is in the same folder.
