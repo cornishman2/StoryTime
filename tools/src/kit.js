@@ -2355,7 +2355,7 @@ const KIT_LITTLE = {
             hard: "The duckling was tired and sad, and Mummy Duck was nowhere to be seen.",
             part: "Finding Mummy Duck?",
             waitFor: "to find Mummy Duck",
-            fly: "{Name} flew up high, where it was quieter, and listened very hard. \"The calling is coming from over there!\" {he} called down. \"Now we know which way!\""
+            fly: "{Name} flew up high, where it was quieter, and listened very hard. \"I can hear the calling,\" {he} called down, \"but I cannot tell where it is coming from. We shall have to listen from down here.\""
         },
         lullaby: {
             label: "Lost Lullaby",
@@ -3069,10 +3069,11 @@ const KIT_LITTLE = {
         "\"Hooray!\" cheered everyone. {helper} gave {Name} a special badge{each}, shaped like a star, that said Kindest Friend. {Name} pinned {itThem} on proudly, and gave {helper} a great big hug. {naughtyJoin}",
         "Everyone was so pleased that they danced a slow, happy dance together, round and round, while {helper} hummed a tune. Then they all sat down in a circle, feeling cosy and tired. {naughtyJoin}"
     ],
+    // V4.08: the helper's goodnight names nobody (Muse takeover): "Goodnight, {NameAll}" addressed the children only while a grown-up who came along stood beside them and joined the reply.
     goingHome: [
-        "Now it was getting late, and the sky was dark and full of stars. {Name} and {friend} said goodbye to {helper}, and set off for {home}, yawning big, big yawns. {naughtyBye}",
-        "Now it was getting late. \"Goodnight, {NameAll},\" said {helper}. \"Goodnight,\" {tThey} said, and {tThey} went slowly home to {home}, under a sky full of sleepy stars. {naughtyBye}",
-        "A soft, silvery light lit the way home. {Name} and {friend} waved goodbye to {place}. \"We'll come back another day,\" {Name} promised. {naughtyBye}"
+        "Now it was getting late, and the sky was dark and full of stars. {TThey} said goodbye to {helper}, and set off for {home}, yawning big, big yawns. {naughtyBye}",
+        "Now it was getting late. \"Goodnight,\" said {helper}. \"Goodnight,\" {tThey} said, and {tThey} went slowly home to {home}, under a sky full of sleepy stars. {naughtyBye}",
+        "A soft, silvery light lit the way home. {TThey} waved goodbye to {place}. \"We'll come back another day,\" {Name} promised. {naughtyBye}"
     ],
     sleepy: [
         "Shall we get sleepy too, just like {Name}? Let's take a big, slow breath in... and let it out, nice and slow. And another one... in... and out. Let your arms go soft and floppy, and your toes go warm and heavy.",
@@ -3425,8 +3426,8 @@ const KIT_LITTLE = {
             emoji: "🪄",
             have: "{Name} was magical! With a wave of {his} hand and a little sparkle, {he} could make small, wonderful things happen.",
             use: [
-                "{Name} waved {his} hand, and a shower of golden sparkles swirled through the air. Twinkle, twinkle! The sparkles didn't fix anything, but they made everyone smile, and feel as if something good was on its way.",
-                "\"A little bit of magic should help,\" said {Name}. {He} whispered a magic word, and with a soft pop and a puff of glitter, a tiny shower of sparkles rained gently down on everyone, and they all felt warm and tingly and ready to try again."
+                "{Name} waved {his} hand, and a shower of golden sparkles swirled through the air. Twinkle, twinkle! The sparkles didn't fix anything. But everyone smiled, and felt as if something good was on its way.",
+                "\"A little bit of magic should help,\" said {Name}. {He} whispered a magic word, and with a soft pop and a puff of glitter, a tiny shower of sparkles rained gently down. Everyone felt warm and tingly and ready to try again."
             ]
         },
         shrink: {
@@ -3457,7 +3458,7 @@ const KIT_LITTLE = {
             intro: "{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.",
             wobble: [],
             overcome: [
-                "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! \"You were so brave today,\" said {friend}. {Name} smiled a big, proud smile.",
+                "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! {Name} smiled a big, proud smile.",
                 "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
             ]
             // V4.06: the shy greeting beats are extinct (Muse takeover): the "say hello to {helper}" wobble and both brave hellos always landed after the helper had already arrived and spoken, so the greeting was out of order in every story that used them.
@@ -3902,7 +3903,7 @@ const KIT_LITTLE = {
             magic: " Then {theBikes} gave a little wobble, the wheels lifted off the ground, and {tThey} pedalled up into the sky, past the moon-bright clouds.",
             setoff: "{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off {tThey} pedalled, wheels whirring.",
             journey: "{TThey} pedalled along the lanes, past hedges and fields. {magic} At last, {tThey} got off {tOffBikes} {inPlace}.",
-            home: "Then {tThey} went slowly home along the quiet lanes, with the owls hooting softly in the trees.",
+            home: "Then {tThey} climbed back on {tOffBikes} and pedalled slowly home along the quiet lanes, with the owls hooting softly in the trees.",
             onway: [
                 "Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. \"Oh no,\" said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off {tThey} pedalled again.",
                 "Then {tThey} came to a very steep hill. {TThey} pedalled and puffed, but the bike went slower, and slower, until it stopped. So {Name} got off and pushed it, step by step, all the way to the top. Then {he} hopped back on, and whizzed down the other side. Wheee!"
@@ -4087,7 +4088,7 @@ const KIT_LITTLE = {
             emoji: "💔",
             start: [
                 "{cA} and {cB} both wanted to be the leader. \"It's my turn to go first!\" \"No, it's mine!\" They said some cross words, and carried on in a grumpy silence, not looking at each other.",
-                "While they were resting, {cA} built a little tower out of the things lying around, and {cB} accidentally knocked it over. \"You did that on purpose!\" said {cA}. \"I didn't!\" said {cB}. And they both turned away, feeling cross and sad.",
+                "{cA} built a little tower out of the things lying around, and {cB} accidentally knocked it over. \"You did that on purpose!\" said {cA}. \"I didn't!\" said {cB}. And they both turned away, feeling cross and sad.",
                 "{cA} and {cB} both wanted the same job. \"I saw it first!\" said {cA}. \"But I want a go!\" said {cB}. They said some cross words, and carried on in a grumpy silence, not looking at each other."
             ],
             mend: [
@@ -7065,12 +7066,12 @@ const KIT_LITTLE = {
     feelings: {
         setback: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" {R} snuggled up close. \"It's all right to feel disappointed,\" {Rhe} said. \"Feelings come, and then they go, like clouds.\"",
-            "\"Hmmph!\" said {Name}. \"It's still not working! I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} nodded. \"Let's take three big breaths,\" {Rhe} said. So they did, and the fizzy feeling began to settle.",
+            "\"Hmmph!\" said {Name}. \"I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} nodded. \"Let's take three big breaths,\" {Rhe} said. So they did, and the fizzy feeling began to settle.",
             "\"What if we can't do it?\" whispered {Name}. \"I feel a bit worried.\" {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\" And it did."
         ],
         setbackAlone: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" Then {he} took a big breath. \"It's all right to feel disappointed,\" {he} said. \"Feelings come, and then they go, like clouds.\"",
-            "\"Hmmph!\" said {Name}. \"It's still not working! I feel frustrated.\" So {he} took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle."
+            "\"Hmmph!\" said {Name}. \"I feel frustrated.\" So {he} took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle."
         ],
         end: [
             "\"How do you feel now?\" asked {R}. \"Proud,\" said {Name}, \"and happy, and a tiny bit tired.\" \"Me too,\" said {R}.",
