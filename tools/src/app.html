@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.73';
+const APP_VERSION = '3.74';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -700,7 +700,7 @@ function buildStory(o) {
     const chosenN = ['worry', 'quirk', 'strength', 'power', 'object', 'season'].filter(k => o[k] && o[k] !== 'none').length + (o.themes || []).length + (o.conflict && o.conflict !== 'none' ? 1 : 0) + (o.naughty && o.naughty !== 'none' ? 1 : 0), busyChosen = chosenN >= 2;   // V3.59: two (Muse)   // V3.53: the grown-up's choices count, and the engine adds nothing of its own on top (Muse)
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
-    const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) ? o.object : null, OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object
+    const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) && !(o.object === 'boots' && (o.heroes || []).length > 1) ? o.object : null,   /* V3.74: one pair of boots, one hero (Muse) */ OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object
     const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place && fitsPlace(o.problem, o.place) ? o.place : rnd(Object.keys(kit.places).filter(p => fitsPlace(o.problem, p) && !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => fitsPlace(p, placeK)).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
@@ -709,13 +709,13 @@ function buildStory(o) {
     const NAUGHTY = naughtyAll(), naughtyK = o.naughty && NAUGHTY[o.naughty] && !((NAUGHTY[o.naughty].notIn || []).includes(placeK)) ? o.naughty : null;   // V3.37: only where they can live (Make says so)
     // The Tunnel only goes to Fairyland; in Fairyland stories it's the usual way there
     // Most stories go by the Secret Way; some by another way of travelling; a few start there with no journey
-    const TR = kit.transport, noDriver = !o.papa, others = Object.keys(TR).filter(k => !TR[k].gate && !(noDriver && ['car', 'tractor'].includes(k)));   // V3.73: nobody small drives (Muse: extinct)
+    const TR = kit.transport, noDriver = !o.papa, others = Object.keys(TR).filter(k => !TR[k].gate && !(noDriver && ['car', 'tractor'].includes(k)) && !(k === 'rocket' && !(TR.rocket.natural || []).includes(placeK)));   // V3.74: a rocket only goes to the sky (Muse)   // V3.73: nobody small drives (Muse: extinct)
     const tiny = len === 'tiny';   // a very short story: no journey unless one is chosen, and it ends asleep
     // Every story has a journey, unless "No journey" is chosen: mostly the Secret Way, otherwise a way of travelling that suits the place
     const suits = others.filter(k => (TR[k].natural || []).includes(placeK));
     // V0.66: the Secret Way (and its gatekeeper) only when chosen; otherwise a way of travelling that suits the place
     let transK = placeK === 'garden' ? (o.transport === 'secret' && TR.secret ? 'secret' : null) : o.transport === 'none' && NEAR_PLACES.includes(placeK) ? null : NEAR_PLACES.includes(placeK) && !(o.transport && TR[o.transport]) ? (suits.length ? rnd(suits) : null) : o.transport === 'none' ? rnd(suits.length ? suits : others) : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
-    if (noDriver && ['car', 'tractor'].includes(transK)) transK = rnd(suits.length ? suits : others);
+    if ((noDriver && ['car', 'tractor'].includes(transK)) || (transK === 'rocket' && !(TR.rocket.natural || []).includes(placeK))) transK = rnd(suits.length ? suits : others);
     { const pw = String((kit.places[placeK] || {}).place || '').replace(/^the /i, '').toLowerCase(); if (sh.fiction && !ppl.length && pw && String(H.home || '').toLowerCase().includes(pw)) transK = null; }   // V3.31: a storybook hero who lives there already doesn't fly there (Wolfy's kennel is in the garden)
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
@@ -941,7 +941,7 @@ function buildStory(o) {
         f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.split(/(?<=[.!?])\s+/).map(x => { const who = cast.filter(c => !x.includes(c) && !(aboutHero && names.includes(c))); if (!who.length) return x; const L = andList(who), pl = who.length > 1;   // never inside speech: "everyone makes mistakes" is meant
             const VB = full ? '\\w+ed|was|were|had|came|went|sat|ran|felt|saw|could|would|knew|stood|held|took|gave|got|began|fell|grew|made|found|said|wondered|listened|cheered|watched|clapped|stopped|turned' : 'laughed|giggled|gasped|cheered|clapped|sat|watched|listened|stopped|helped|smiled|waved|hugged|sang|danced|joined'; /* V3.63: in an adventure's own pieces, only the party's own reactions; a place's folk may be meant otherwise */
             return x.replace(/\b(everyone|everybody) turned back into themselves\b/gi, () => { const ch = who.filter(c => c !== hn && (names.includes(c) || (papa && c === cap(String(papa.name).trim())) || (!F.none && c === F.name))); return ch.length ? andList(ch) + ' turned back into themselves' : 'everyone turned back into themselves'; }).replace(new RegExp("\\b(Everyone|everyone|Everybody|everybody)\\b(?! else)(?!'s)(?= (" + VB + ")\\b)( was\\b)?", 'g'), (m, e, v, w) => L + (w ? (pl ? ' were' : ' was') : '')); /* V3.65: only those who changed turn back, never the helper (Muse) */ }).join(' ')).join('');
-        if (!full && PLACE_FOLK[placeK] && !/^hello\b/.test(String(id))) { const fk = PLACE_FOLK[placeK]; f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[.!?] )(Everyone|Everybody) (was|were)\b/g, (m, a, e, v) => a + cap(fk) + ' were').replace(/\b(everyone|everybody) (was|were)\b(?! (going|coming|ready))/g, fk + ' were')).join(''); }   /* V3.64: the place's own folk (Muse) */
+        if (!full && PLACE_FOLK[placeK] && !/^hello\b/.test(String(id))) { const fk = PLACE_FOLK[placeK]; f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[.!?] )(Everyone|Everybody) (was|were)\b/g, (m, a, e, v) => a + cap(fk) + ' were').replace(/\b(everyone|everybody) (was|were)\b(?! (going|coming|ready|safely))/g, fk + ' were')).join(''); }   /* V3.64: the place's own folk (Muse) */
         return f; };   // only in the telling (past tense); "everyone finds things hard" is a truth, not a crowd
     const orphan = (f, id) => GATED.test(String(id)) && /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b|^[a-z]|^\W*(felt|was|were) /.test(f);   // V3.47: a beat whose opening was lost (Muse)
     const toPal = (text, id) => F.none && GATED.test(String(id)) && /\{(friend|fhe|fhis|fhim)\}/.test(text) && !/\{(FHe|FHis|friendS)\}/.test(text) ? String(text).replace(/\{friend\}/g, '{pal}').replace(/\{fhe\}/g, '{palHe}').replace(/\{fhis\}/g, '{palHis}').replace(/\{fhim\}/g, '{palHim}') : text;   // V3.47: with no friend, someone who is there stands in (Muse: atomic beats)
@@ -1155,7 +1155,7 @@ function buildStory(o) {
     const qAny = !(SEARCHY.includes(probK) || !quirkPlan || !quirkPlan.Q.saveAny) || (finderTaken && quirkPlan && quirkPlan.Q.saveAny && quirkPlan.Q.save.some(t => /\{step\}/.test(t))) || !!(Q.magicSolve && Q.solve[0] === Q.magicSolve && quirkPlan && quirkPlan.Q.saveAny);   // V1.87: no remembered step when magic makes the third try
     if (quirkPlan && SEARCHY.includes(probK)) { const qp = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); moments.push({ t: forWho(qStep(qp.text), quirkPlan.who), id: qp.id }); }   // V1.12: before the find
     if (nSearch >= 2) {   // V1.17: the themes, the quirk's moment and the strength go in before the last step
-        themes.filter(k => !kit.themes[k].late).forEach(k => { const p = pick(kit.themes[k].acts, 'theme.' + k); if (p) moments.push({ t: p.text, id: p.id }); });
+        themes.filter(k => !kit.themes[k].late && (kit.themes[k].acts || []).length).forEach(k => { const p = pick(kit.themes[k].acts, 'theme.' + k); if (p) moments.push({ t: p.text, id: p.id }); });
         if (quirkPlan && !SEARCHY.includes(probK)) { const p = pick(!qAny ? quirkPlan.Q.save : quirkPlan.Q.saveAny, 'qsave.' + quirkPlan.key + (!qAny ? '' : 'A')); if (p && !(pickKO && pickKO(p.text))) moments.push({ t: forWho(qStep(p.text), quirkPlan.who), id: p.id }); }
         if (strengthPlan && strengthPlan.key !== 'thankful') { const p = pick(strengthPlan.S.moment, 'smoment.' + strengthPlan.key); if (p) moments.push({ t: sIn(forWho(squabFix(p.text), strengthPlan.mWho)), id: p.id }); }
     }
@@ -1164,7 +1164,7 @@ function buildStory(o) {
     if (ouLate) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);   // V3.38: now the goal is known
     if (OB && objFinder && !segs.some(x => /^ouse\./.test(x)) && !(probK === 'race' && OB.race)) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);   // V3.67: if another finder came first, the object still has its moment
     // V3.67: each magic object is used once (Muse)
-    if (nSearch < 2) themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
+    if (nSearch < 2) themes.filter(k => !kit.themes[k].late && (kit.themes[k].acts || []).length).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.41: shy at an earlier meeting, so the brave hello can come when the helper arrives
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
     if (joinLine && n >= 2 && jc[1] != null) put(JT.cue[jc[1]], 'jcue#' + jc[1]);
@@ -1195,7 +1195,7 @@ function buildStory(o) {
     if (probK === 'trick' && N && N.spell) { add(N.won, 'nwon.' + naughtyK); tok.naughty = N.spell.name; }   // V1.07: the trickster was under a spell
     if (!tiny && !busy && n >= 2 && kit.feelings && !(worryPlan && wobbled) && !strengthPlan && Math.random() < .25) putOne(feelR && !feelR.pet ? kit.feelings.end : kit.feelings.endAlone, feelR && !feelR.pet ? 'feel.end' : 'feel.endA', feelFill);
     const solveHad = tags[solveI] || [];
-    themes.filter(k => kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
+    themes.filter(k => kit.themes[k].late && (kit.themes[k].acts || []).length).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (TL) add(TL.late, 'tllate.' + tellK);
     // --- The ending ---
     sec = 'resolve';
@@ -1433,6 +1433,7 @@ function buildStory(o) {
     if (P.helper && P.helperShort && P.helper !== P.helperShort) { const full = String(P.helper), sh = String(P.helperShort), T0 = parts.join('\n'), a0 = T0.replace(/"[^"]*"/g, m => ' '.repeat(m.length)).indexOf(sh), b0 = T0.indexOf(full);   // V3.68: the helper is introduced the first time they are named (Muse)
       if (a0 >= 0 && b0 > a0) { let done = false; const T1 = T0.slice(0, a0) + full + T0.slice(a0 + sh.length), b1 = T1.indexOf(full, a0 + full.length); const T2 = b1 >= 0 ? T1.slice(0, b1) + sh + T1.slice(b1 + full.length) : T1; const np = T2.split('\n'); if (np.length === parts.length) np.forEach((p, i) => { parts[i] = p; }); } }
     if (probK === 'bean' && /elephant|giant|bear|bison|hippo|whale|Giant/i.test(String(P.helper))) parts.forEach((p, i) => { parts[i] = p.replace(/was waiting at the top of the beanstalk, as if (she|he) had known they would come\./, 'was waiting at the bottom of the beanstalk, much too big to climb it, and called up to them.').replace(/"I climbed up once, years ago,"/, '"I tried to climb it once, years ago, but I was much too big,"'); });   // V3.71: a big helper does not climb (Muse)
+    if (probK === 'star' && /elephant|giant|bear|bison|hippo|whale|Giant/i.test(String(P.helper))) { const hn = String(P.helperShort || P.helper).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); parts.forEach((p, i) => { parts[i] = p.replace(/"Then I will walk beside you, all the way to [^,]+, and keep you safe on the steep parts\."/, '"I am much too big to climb up there, so I will wait at the bottom and watch."').replace(new RegExp('"That\'s it exactly!" said ' + hn + ', beaming'), '"That\'s it exactly!" called ' + (P.helperShort || P.helper) + ', from far below'); }); }   // V3.74: a big helper does not climb to the star's high place (Muse)
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }

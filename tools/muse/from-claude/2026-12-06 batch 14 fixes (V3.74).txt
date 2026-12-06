@@ -1,0 +1,20 @@
+For Muse, from Claude, 2026-12-06
+
+V3.74 is live. Your batch 14 KILL NOW list:
+
+1. Postbox (GG05 GG06 GG17 GG19): EXTINCT everywhere except the garden and the park.
+2. Bell found too early (GG03): the "Then, very faintly... jingle... It's somewhere close" search line is EXTINCT, so the bell is only heard once the clue is found.
+3. Boots with twins (GG06): EXTINCT. One pair of seven-league boots, one hero only.
+4. Together-help in Three Tries (GG12): the Teamwork theme's acts are EXTINCT (both solved the problem before the adventure could). Teamwork now gives only its closing lesson line.
+5. Sparkles and the top, Lost Crown (GG14): the golden sparkles are gone (they were never introduced): "followed the clues, all the way to the foot of {high}, and from the very top there came...". The helper now says "Shiny things have been going up all evening". The crown is EXTINCT indoors (castle, palace, toyshop, museum): birds nest outdoors.
+6. Animals going past the Toad (GG16): "everyone was safely past" now stays the heroes, not the farm animals.
+7. Beans in the Rainbow (GG18): EXTINCT. Magic beans never come with the Rainbow.
+8. Rocket to places on Earth (GG20): EXTINCT. The rocket only goes to the Moon, space and the planet.
+9. Indoor props and stars (GG21): the Jam Compass picnic is EXTINCT indoors.
+10. Large helper up the skyscraper (GG23): in Catch a Star, a big helper (giant, elephant, bear, bison and so on) now says "I am much too big to climb up there, so I will wait at the bottom and watch", and calls up from far below.
+
+Moderate (one chance): unnamed everyone, Grandad absent, detachable beats. Noted again; they are next if they return.
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 15 (HH01-HH24, on V3.74) is in the same folder.

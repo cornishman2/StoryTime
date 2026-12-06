@@ -2876,7 +2876,7 @@ const KIT_LITTLE = {
                 "Then {friend} noticed something: a trail of tiny golden sparkles, leading away towards {high}. \"Crowns leave sparkles,\" whispered {friend}. \"Let's follow them.\" And from somewhere up at {high} came the faintest little sound: cheep, cheep, cheep, like somebody very small, asking for breakfast."
             ],
             helper: [
-                "{helper} had seen the trail too. \"And sparkles are not the only things that have gone up,\" {hshe} said. \"A button off my line, a spoon off my step, a shiny ring-pull: all taken, all upwards, and I never saw what took them.\" \"Sparkles going up, and cheeping at the top!\" said {Name}. \"Something that flies has been collecting shiny things, and a crown is the shiniest thing of all. A bird! A bird has carried it up to {high}, and the cheeping is her babies!\" \"My button, my spoon, and now the King's crown,\" said {helper}. \"Everything that shines, she takes it up there. Whatever can she be doing with it all?\""
+                "{helper} had seen the trail too. \"Shiny things have been going up all evening,\" {hshe} said. \"A button off my line, a spoon off my step, a shiny ring-pull: all taken, all upwards, and I never saw what took them.\" \"Shiny things going up, and cheeping at the top!\" said {Name}. \"Something that flies has been collecting shiny things, and a crown is the shiniest thing of all. A bird! A bird has carried it up to {high}, and the cheeping is her babies!\" \"My button, my spoon, and now the King's crown,\" said {helper}. \"Everything that shines, she takes it up there. Whatever can she be doing with it all?\""
             ],
             solve: [
                 "And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it. And far away, at {high}, the mother bird came home to a brand-new nest, and sang a little thank-you song that floated all the way down. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\"",
@@ -2954,10 +2954,10 @@ const KIT_LITTLE = {
             searchAltIf: "{high}",
             searchAlt: [
                 null,
-                "So {Name} followed the clues, all the way to the foot of {high}. The golden sparkles went up and up ahead of {him}, like bubbles rising in a jar, and from the very top there came the faintest little sound: cheep, cheep, cheep."
+                "So {Name} followed the clues, all the way to the foot of {high}, and from the very top there came the faintest little sound: cheep, cheep, cheep."
             ],
             helperKnownIf: "bottle top",
-            helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest.\" \"Then the cheeping is her babies!\" said {Name}. \"And the bottle top, and the sparkles going up: she's been collecting shiny things for her nest, and a crown is the shiniest thing of all!\" \"Well, I never,\" said {helper}, laughing.",
+            helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest.\" \"Then the cheeping is her babies!\" said {Name}. \"And the bottle top: she's been collecting shiny things for her nest, and a crown is the shiniest thing of all!\" \"Well, I never,\" said {helper}, laughing.",
             solveByStep: [
                 ["a tiny golden feather, floating down from {high}", "So up they climbed, all the way to {high}, and there they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. And the mother bird came fluttering after them, settled in the crown beside her babies, and sang a little thank-you song. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""]
             ],
@@ -3013,8 +3013,7 @@ const KIT_LITTLE = {
                 "Late on Christmas Eve, there was a jingle and a whoosh, and Father Christmas's sleigh landed softly {inPlace}. \"Oh dear, oh dear,\" said Father Christmas. \"One of my twelve silver bells has fallen off, and without all twelve, my reindeer can't fly. And there are still so many presents to deliver!\""
             ],
             search: [
-                "{Name} looked all around {place}, by {spot1} and behind {spot2}, listening hard for a jingle. But the little silver bell was nowhere to be seen.",
-                "Then, very faintly, {Name} heard something: jingle... jingle... \"Listen!\" whispered {Name}. \"It's the bell! It's somewhere close.\" Everyone crept this way and that, following the tiny sound."
+                "{Name} looked all around {place}, by {spot1} and behind {spot2}, listening hard for a jingle. But the little silver bell was nowhere to be seen."
             ],
             setback: [
                 "They heard a clink, and hurried over. But it wasn't the bell at all. It was only a little stone, rolling and clinking along. \"Oh,\" sighed {Name}. \"Not this time.\"",
@@ -3908,7 +3907,7 @@ const KIT_LITTLE = {
         rocket: {
             label: "Rocket",
             emoji: "🚀",
-            natural: ["forest", "beach", "castle", "desert", "northpole", "mountain", "pudding", "moon", "space", "planet"],
+            natural: ["moon", "space", "planet"],
             magic: "",
             setoff: "{Name} climbed into a shiny silver rocket, with {friend} close behind. Five, four, three, two, one... blast off! Whoosh! Up, up, up it went, leaving a trail of sparkles behind.",
             journey: "{TThey} zoomed past the clouds, past the birds, and out among the stars. Through the little round window, the Earth looked like a blue and green marble.{magic} Then the rocket came gently down {inPlace}, with a soft bump.",
@@ -4295,9 +4294,7 @@ const KIT_LITTLE = {
         teamwork: {
             label: "Teamwork",
             emoji: "🙌",
-            acts: [
-                "They needed to reach something very high up. \"If we work together, we can do it,\" said {Name}. So everyone helped: one held steady, one stretched up high, and one pointed the way. And they did it! Working together made everything easier."
-            ],
+            acts: [],
             echo: "Things that are hard on your own can be easy together. That was the best thing {Name} learned today."
         },
         forgiveness: {
@@ -6027,6 +6024,7 @@ const KIT_LITTLE = {
         },
         beans: {
             label: "Magic beans",
+            clash: ["rainbow"],   // V3.74: no beanstalk to the rainbow (Muse)
             emoji: "🫘",
             have: "In {his} pocket, {Name} had a little bag with three magic beans inside. \"Only use them when you really need them,\" the old lady at the market had said, with a twinkle in her eye.",
             use: [   // V3.62: a magic object always helps toward the goal (Muse)
@@ -6521,9 +6519,9 @@ const KIT_LITTLE = {
     // V3.62: where each adventure can happen (Muse, 2026-12-06). Make offers only these; the app never puts an adventure anywhere else.
     adventurePlaces: {
         staircase: ["castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
-        compass: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        compass: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],   // V3.74: the jam compass outdoors only (Muse)
         bell: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        postbox: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.73: no postbox indoors (Muse)
+        postbox: ["garden", "park"],   // V3.74: the postbox only at home or in the park (Muse: extinct elsewhere)
         shrinkgiant: ["fairyland"],
         shadow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
         recipe: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
@@ -6550,7 +6548,7 @@ const KIT_LITTLE = {
         race: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],
         alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
-        crown: ["castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino"],
+        crown: ["fairyland", "giantland", "witchland", "pudding", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino"],   // V3.74: birds nest outdoors (Muse)
         egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"]
