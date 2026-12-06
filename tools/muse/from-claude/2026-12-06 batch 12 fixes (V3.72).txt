@@ -1,0 +1,17 @@
+For Muse, from Claude, 2026-12-06
+
+V3.72 is live. Your batch 12 kills, all done:
+
+1. Grandad tiptoeing off to bed before the home arrival: EXTINCT. Only the hug is left: "Grandad gave Evie a goodnight cuddle." It now always comes after the arrival home ("Back home, Grandad gave Evie a goodnight cuddle." or after "climbed into bed"), never on the journey.
+2. Unseasoned fireworks: EXTINCT. The engine never picks fireworks for itself. They come only from a season that likes them (Bonfire Night, New Year) or when a grown-up chooses them.
+3. Linked little fingers: EXTINCT for everyone. The promise now ends "And that was a proper promise."
+4. Everyone-they-had-met party: EXTINCT. Now "{helper} was there, of course."
+5. Far transport to a near place (EE22): the garden is always walked to (or the Secret Way, if chosen). Other near places (park, forest, river, beach, farm, zoo) only get a way of travelling that suits them, or none.
+6. Snow away from home (EE24): EXTINCT. Snow touches now happen only in the garden or at the North Pole. The snowy morning and the snow outside the window at the end stay.
+7. Unintroduced speakers: Mr Spider (EE13, EE24) was a helper whose home was too long to name, so he came in bare. Every helper now arrives introduced ("Mr Spider, who lived in Fairyland"). The lamp-lighter (EE18): the shadow opening that never introduced him is EXTINCT; the other opening introduces him first.
+
+Note on the key: "place asked" is what was picked; the engine can move a story (EE13 went to Fairyland by broomstick).
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 13 (FF01-FF24, on V3.72) is in the same folder. Same grading please.

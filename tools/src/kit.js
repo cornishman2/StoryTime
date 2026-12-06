@@ -1451,7 +1451,6 @@ const KIT_LITTLE = {
                 "\"Shadow, shadow, never alone!\" sang {Name}. \"Safe with your somebody, all the way home!\""
             ],
             "start": [
-                "That evening, {Name} saw a shadow wave at {tThem} from behind {spot2}. {He} waved back, and stepped closer to say hello, and there was nobody there at all. Only a shadow, standing in the lamplight, with no lamp-lighter attached. It waved in little stops and starts, quick, then slow, like a flag in a gusty wind, but the evening was perfectly still. And somewhere, the lamp-lighter was searching too, and looking very lopsided without it.",
                 "Just after tea, there was whispered and worrying news {inPlace}: the lamp-lighter's shadow had run away. It had been seen dancing by {spot1} with nobody anywhere near it, dancing in little stops and starts, quick, then slow, like a flag in a gusty wind, though the evening was perfectly still. If {Name} could not coax it back before moonrise, it would fade away to nothing, and the lamp-lighter would be shadowless, and lopsided, for ever."
             ],
             "search": [
@@ -4190,7 +4189,7 @@ const KIT_LITTLE = {
             label: "A party",
             emoji: "🎉",
             festive: true,
-            scene: "Then it was time for a party! There were paper lanterns, tiny sandwiches, and a cake with pink icing. {helper} was there, and so was everyone {tThey} had met on {tTheir} adventure. {naughtyJoin} They laughed and played games until the moon was high.",
+            scene: "Then it was time for a party! There were paper lanterns, tiny sandwiches, and a cake with pink icing. {helper} was there, of course. {naughtyJoin} They laughed and played games until the moon was high.",
             more: "And the party went on long into the evening, with music, games, and more cake than anyone could eat. Everyone agreed it was the best party ever. {naughtyJoin}"
         },
         dance: {
@@ -4231,7 +4230,7 @@ const KIT_LITTLE = {
         promise: {
             label: "A promise to meet again",
             emoji: "🤝",
-            scene: "When it was time to say goodbye, {Name} gave {helper} a big hug. \"Will we see you again?\" asked {Name}. \"Of course,\" said {helper}. \"Promise?\" \"I promise.\" And they linked little fingers, to make it a proper promise. {naughtyJoin}",
+            scene: "When it was time to say goodbye, {Name} gave {helper} a big hug. \"Will we see you again?\" asked {Name}. \"Of course,\" said {helper}. \"Promise?\" \"I promise.\" And that was a proper promise. {naughtyJoin}",
             more: ""
         }
     },
@@ -5884,16 +5883,10 @@ const KIT_LITTLE = {
                 "It was a snowy day. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white."
             ],
             touch: [
-                "Even {inPlace}, it was snowing: soft, gentle snowflakes that twirled and danced, and never made anyone cold.",
-                "{Name} caught a snowflake on {his} mitten, and looked at it closely. It was a perfect little star, with six sparkly points."
             ],
             touchAt: {
                 garden: "In the garden, it was snowing: soft, sparkly flakes settled on the shed roof and the apple tree, and the lawn was turning white.",   // V3.50/V3.57: at home, at its real size
-                sea: "Even under the sea, there was a kind of snow: tiny white flakes drifting slowly down through the water, sparkling like stars.",
-                desert: "Even in the desert, something amazing happened: it began to snow! Nobody there had ever seen snow before, and everyone caught snowflakes on their tongues.",
                 northpole: "At the North Pole, the snow was falling even more thickly than usual: soft, gentle snowflakes that twirled and danced.",
-                toyshop: "Even in the toyshop, it was snowing: someone had shaken the big snow globe on the counter, and tiny flakes were swirling round and round inside it.",
-                museum: "Even in the museum, it was snowing: snowflakes were landing softly on the great glass roof, high above the dinosaur's head."
             },
             end: [
                 "Outside the window, the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white."

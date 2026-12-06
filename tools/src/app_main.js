@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.71';
+const APP_VERSION = '3.72';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -371,13 +371,13 @@ function buildStory(o) {
     // Every story has a journey, unless "No journey" is chosen: mostly the Secret Way, otherwise a way of travelling that suits the place
     const suits = others.filter(k => (TR[k].natural || []).includes(placeK));
     // V0.66: the Secret Way (and its gatekeeper) only when chosen; otherwise a way of travelling that suits the place
-    let transK = o.transport === 'none' && NEAR_PLACES.includes(placeK) ? null : o.transport === 'none' ? rnd(suits.length ? suits : others) : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
+    let transK = placeK === 'garden' ? (o.transport === 'secret' && TR.secret ? 'secret' : null) : o.transport === 'none' && NEAR_PLACES.includes(placeK) ? null : NEAR_PLACES.includes(placeK) && !(o.transport && TR[o.transport]) ? (suits.length ? rnd(suits) : null) : o.transport === 'none' ? rnd(suits.length ? suits : others) : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
     { const pw = String((kit.places[placeK] || {}).place || '').replace(/^the /i, '').toLowerCase(); if (sh.fiction && !ppl.length && pw && String(H.home || '').toLowerCase().includes(pw)) transK = null; }   // V3.31: a storybook hero who lives there already doesn't fly there (Wolfy's kennel is in the garden)
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
     const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] && !['christmas', 'easter'].includes(probK) ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
     const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' || len === 'short' ? 'sleep'
-        : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList).filter(k => !(k === 'fireworks' && ['sea', 'castle', 'palace', 'toyshop'].includes(placeK)))));   // V1.71: fireworks need open sky
+        : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : (Math.random() < 0.45 ? 'sleep' : rnd(Object.keys(kit.endingsList).filter(k => k !== 'fireworks')));   // V1.71: fireworks need open sky
     // The join-in line: one of the kit's, or the family's own words
     const JN = kit.joins || {}, joinK = o.join && JN[o.join] ? o.join : null;
     const TL = o.tell && kit.tellings && kit.tellings[o.tell] && !kit.tellings[o.tell].ai ? kit.tellings[o.tell] : null;   // funny, cosy or spooky moments
@@ -429,7 +429,7 @@ function buildStory(o) {
     const inStory = new Set(names.concat(F.name || [], N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
     const residents = charsAll().filter(c => !c.spell && c.place === placeK && !inStory.has(c.name.trim().toLowerCase()));
     if (residents.length) { const c = rnd(residents), CT = ctype(c), nm = c.name.toLowerCase().includes(CT.noun) ? c.name : c.name + ' the ' + cap(CT.noun);
-        P = Object.assign({}, P, { helper: ((hs) => hs.length <= 45 ? `${nm}, who lived in ${hs} ${P.inPlace}` : nm)(String(c.house || '').trim() || CT.house), helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
+        P = Object.assign({}, P, { helper: ((hs) => hs.length <= 45 ? `${nm}, who lived in ${hs} ${P.inPlace}` : `${nm}, who lived ${P.inPlace}`)(String(c.house || '').trim() || CT.house), helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
     else if (P.helperAlt && inStory.has(P.helperShort.toLowerCase())) P = Object.assign({}, P, { helper: P.helperAlt, helperShort: P.helperAltShort, hshe: P.hsheAlt });
     const themes = (o.themes || []).filter(k => kit.themes && kit.themes[k]).slice(0, 2);
     const pron = sh.fiction ? H.pron : group ? 'they' : (ppl[0].pron === 'he' ? 'he' : 'she');
@@ -718,7 +718,7 @@ function buildStory(o) {
     else { add(P.arrive, 'arrive.' + placeK); { const so = (!F.none ? [F.name] : []).concat(papa ? [cap(String(papa.name).trim())] : []); if (P.shrinkOthers && so.length) put(P.shrinkOthers.replace('{others}', andList(so)), 'shrink'); }   /* V3.31: the friend shrinks too, when there's no journey */ if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
     if (n === 3) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
-    if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else { const nt = (SE.touch || []).filter(t => !/\{helper/.test(t)); add(nt.length ? nt : SE.touch, 'stouch.' + seasonK); } }   // V3.31: the helper is met in the adventure, not before it (Muse)
+    if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else if ((SE.touch || []).length) { const nt = SE.touch.filter(t => !/\{helper/.test(t)); add(nt.length ? nt : SE.touch, 'stouch.' + seasonK); } }   // V3.31: the helper is met in the adventure, not before it (Muse)
     // --- The adventure ---
     sec = 'adventure';
     addStart();
@@ -1061,7 +1061,7 @@ function buildStory(o) {
     { const HOME = /^(Home at last|Back home|That night|When [^.]* got home|[A-Z][^.]* tiptoed into the cosy house)/, tw = T && T.label ? String(T.label).toLowerCase().split(/\s+/).pop() : '', hi = tw ? parts.findIndex(p => /^Then (they|he|she|the [a-z-]+)\b[^.]*\bhome\b/.test(p) && p.toLowerCase().includes(tw) && !HOME.test(p)) : -1;
       if (hi >= 0) { const [pp] = parts.splice(hi, 1); let ei = parts.findIndex((p, k) => k >= Math.floor(parts.length / 2) && HOME.test(p)); if (ei < 0) ei = parts.length - 1; parts.splice(ei, 0, pp); } }   // V3.67/V3.68: the journey home comes after everything at the place, just before the first moment at home (Muse: ending order)
     if (!(chs.length && ppl.length)) { const W = /^(That evening|That night), [^.]*?\b(didn't ask for the television|put a few toys back|put all the toys back|smiled a sleepy smile)/; for (let i = parts.length - 2; i > 2; i--) if (W.test(parts[i])) { let x = parts.splice(i, 1)[0]; { const home = names.filter(nm => ppl.some(q => q.name === nm)); if (home.length && home.length < names.length) x = x.split(andList(names)).join(andList(home)).replace(/\bthey snuggled down\b/, (home.length > 1 ? 'they' : (ppl[0].pron === 'he' ? 'he' : 'she')) + ' snuggled down'); }   /* a storybook hero has gone home to their own bed */ const ai = parts.findIndex((p, k) => k >= Math.floor(parts.length / 2) && /^(Home at last|Back home|When [^.]* got home|[A-Z][^.]* tiptoed into the cosy house)/.test(p)); if (ai >= 0 && ai < parts.length - 1) parts.splice(ai + 1, 0, x); else { const L0 = parts.length - 1, f0 = parts[L0], k0 = f0.search(/[.!?] [A-Z]/); if (k0 > 0 && !/asleep|Sweet dreams|closed (his|her|their) eyes/.test(f0.slice(0, k0 + 1))) parts[L0] = f0.slice(0, k0 + 2) + x + ' ' + f0.slice(k0 + 2); else parts.splice(L0, 0, x); } break; } }   /* after arriving home; if arriving home is the last paragraph, inside it, before bed */   /* V3.65/V3.71: a worry's own ending goes just before the last goodnight, after arriving home; never an adventure's start (Muse) */
-    if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
+    if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) { const hug = `${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat' : 'a goodnight cuddle'}.`, L0 = parts.length - 1; let f0 = parts[L0]; const k0 = f0.search(/[.!?] [A-Z]/), homeB = parts.slice(Math.floor(L0 / 2), L0).some(x => /\b(Back home|Home at last|got home)\b/.test(x)); if (k0 > 0 && !/asleep|Sweet dreams|Goodnight|closed (his|her|their) eyes/.test(f0.slice(0, k0 + 1))) parts[L0] = f0.slice(0, k0 + 2) + hug + ' ' + f0.slice(k0 + 2); else { f0 = f0.replace(/^(Home at last|Back home),? (and )?/, ''); parts[L0] = (homeB ? '' : 'Back home, ') + hug + ' ' + cap(f0); } } }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
     { const comp = (F.none ? [] : [F.name]).concat(papa ? [cap(String(papa.name).trim())] : []).filter(Boolean), nm = tok.Name;   // V3.43/V3.45: the friend and the grown-up arrive too, whatever the first move (Muse)
       if (comp.length && nm) { const lastIntro = Math.max(...comp.map(c => parts.findIndex(p => p.includes(c))));
         if (lastIntro >= 0) for (let i = lastIntro + 1; i < Math.min(parts.length, lastIntro + 5); i++) { const re = new RegExp('^(One evening, )?' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' (found(?= (?:himself|herself|themselves|itself|a|an|the) )|went|arrived|followed|slid|landed|flew|sailed|rode|climbed|drove|zoomed|whizzed|hopped|set off|stepped|floated|bounced|tumbled|swam|rowed|chugged)\\b');

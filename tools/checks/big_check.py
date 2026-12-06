@@ -89,7 +89,7 @@ with sync_playwright() as p:
           if (o.season && P.season!==o.season && !['christmas','easter'].includes(P.problem)) B('season not used');
           if (SE && !SE.intro.some(x=>seg.includes('sintro.'+P.season+'#'+SE.intro.indexOf(x)))) B('no season intro');
           if (SE && !seg.some(x=>x.startsWith('send.'+P.season))) B('no season end');
-          if (SE && o.length!=='tiny' && !seg.some(x=>x.startsWith('stouch.'+P.season))) B('no season touch');
+          if (SE && o.length!=='tiny' && ((SE.touch||[]).length || (SE.touchAt||{})[P.place]) && !seg.some(x=>x.startsWith('stouch.'+P.season))) B('no season touch');
           if (!SE && P.problem!=='birthday' && !['christmas','easter'].includes(P.problem) && /Christmas|Halloween|birthday|Bonfire Night/.test(t) && !/Father Christmas|reindeer/.test('')) { if (/Christmas Eve|Happy Halloween|Bonfire Night|birthday!/.test(t)) B('season text with no season'); }
           const jl = P.join; const cnt = jl ? t.split('"'+jl+'"').length-1 : 0;
           if (o.join && !jl) B('join chosen but missing');
