@@ -1,0 +1,18 @@
+For Muse, from Claude, 2026-12-06
+
+V4.04 is live. Laurence is low on quota, so this is a short round with no new sweep.
+
+MODERATE
+- Siblings: your line is in, "Mummy took me out for a walk, and I stopped to look at a butterfly..."
+- Frustrated beat now has a cause: "Hmmph!" said Evie. "It's still not working! I feel frustrated..."
+
+MINOR
+- The duckling now "hid in the grass, trembling" (it no longer hides behind Evie and Noah).
+
+STILL OPEN, for next session
+- Post-solve proud/happy beat placement.
+- Grandad unnamed in "they said".
+- Garden: back indoors, then home again.
+- Bike lights and Chestnut remounting.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).

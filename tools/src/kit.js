@@ -2328,7 +2328,7 @@ const KIT_LITTLE = {
             title: "{Name} and the Lost Duckling",
             start: [
                 "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling, all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
-                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"Mummy took us all out for a walk, and I stopped to look at a butterfly, and now I can't find her,\" it said. {Name} gave it a gentle stroke. \"We'll help you find her,\" {he} said."
+                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"Mummy took me out for a walk, and I stopped to look at a butterfly, and now I can't find her,\" it said. {Name} gave it a gentle stroke. \"We'll help you find her,\" {he} said."
             ],
             search: [
                 "So off they went together, the duckling following close behind {Name}. \"Let's listen as we go,\" said {Name}.",
@@ -2344,7 +2344,7 @@ const KIT_LITTLE = {
             step: "some big webbed footprints, much too big to be the duckling's",
             steps: ["some big webbed footprints, much too big to be the duckling's"],
             setback: [
-                "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid behind {Name}, trembling. \"Mummy's quack is softer than that,\" it peeped. \"Much softer.\"",
+                "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid in the grass, trembling. \"Mummy's quack is softer than that,\" it peeped. \"Much softer.\"",
                 "The duckling was getting tired, and moving slower and slower. \"I can't keep up any more,\" it peeped, and stopped still. So they all sat down for a little rest, until the duckling was ready to waddle on.",
                 "The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So everyone stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again."
             ],
@@ -7073,12 +7073,12 @@ const KIT_LITTLE = {
     feelings: {
         setback: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" {R} snuggled up close. \"It's all right to feel disappointed,\" {Rhe} said. \"Feelings come, and then they go, like clouds.\"",
-            "\"Hmmph!\" said {Name}. \"I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} nodded. \"Let's take three big breaths,\" {Rhe} said. So they did, and the fizzy feeling began to settle.",
+            "\"Hmmph!\" said {Name}. \"It's still not working! I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} nodded. \"Let's take three big breaths,\" {Rhe} said. So they did, and the fizzy feeling began to settle.",
             "\"What if we can't do it?\" whispered {Name}. \"I feel a bit worried.\" {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\" And it did."
         ],
         setbackAlone: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" Then {he} took a big breath. \"It's all right to feel disappointed,\" {he} said. \"Feelings come, and then they go, like clouds.\"",
-            "\"Hmmph!\" said {Name}. \"I feel frustrated.\" So {he} took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle."
+            "\"Hmmph!\" said {Name}. \"It's still not working! I feel frustrated.\" So {he} took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle."
         ],
         end: [
             "\"How do you feel now?\" asked {R}. \"Proud,\" said {Name}, \"and happy, and a tiny bit tired.\" \"Me too,\" said {R}.",
