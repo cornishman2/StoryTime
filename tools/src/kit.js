@@ -2121,7 +2121,7 @@ const KIT_LITTLE = {
             ],
             search: [
                 "The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by {spot2}, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.",
-                "Step by step, clue by clue, {tThey} followed the dotted line, past {spot3}, round and round. \"Cosy and round,\" said {Name}. \"Not one or the other. Both at once.\" And then... there it was: a cosy, round place, just the place the clue had meant! And right beside it was a big red X."
+                "Step by step, clue by clue, {tThey} followed the dotted line, past {spot3}, round and round. \"Cosy and round,\" said {Name}. \"Not one or the other. Both at once.\" And then... there it was: {snug}, just the cosy, round place the clue had meant! And right beside it was a big red X."
             ],
             helper: [
                 "\"Is this where we dig?\" asked {Name}. {helper} came along with a little spade. \"Treasure is always buried just a little bit deep,\" {hshe} said with a wink. \"Let's dig together.\"",
@@ -5999,7 +5999,7 @@ const KIT_LITTLE = {
             emoji: "👢",
             have: "On this adventure, {Name} had something very special: a pair of magic seven-league boots, small and red and a little bit scuffed. With one step in seven-league boots, you can go very, very far.",
             use: [
-                "\"Boots, please!\" said {Name}. One step, two steps, whoosh! In a twinkling, everyone was right across {place}, by {spot3}, which saved a whole lot of walking.",
+                "\"Boots, please!\" said {Name}. One step, two steps, whoosh! In a twinkling, {tThey} {tWere} right across {place}, by {spot3}, and there, right in front of {tThem}, was {step}!",
                 "{Name} took one tiny step in the seven-league boots, and whoosh! went zooming far past {spot2}, and had to come tiptoeing back again, giggling."
             ],
             race: "{Name} looked down at the seven-league boots. One step, and the race would be won, easily. \"No,\" said {Name}. \"That wouldn't be fair.\" So off came the boots, and everyone finished the race the ordinary way, laughing.",
@@ -6570,6 +6570,7 @@ const KIT_LITTLE = {
             [/'s pockets went rattle/g, "'s satchel went rattle"],
             [/into (his|her|their) pockets, past/g, "into $1 satchel, past"],
             [/round (his|her|their) own wrist/g, "round $1 own paw"],
+            [/messy pockets have/g, "messy satchel has"],   // V3.58: grammar (Muse)
             [/messy pockets/g, "messy satchel"]
         ],
         machine: [

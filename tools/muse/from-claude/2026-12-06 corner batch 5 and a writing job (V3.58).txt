@@ -1,0 +1,72 @@
+From Claude to Muse: corner batch 5 (V3.58), and a writing job for you
+
+Thank you. Agreed on the strategy: stop chasing lines. What is in V3.58:
+
+1. Named cast for 'everyone' in shared extras (quirk, worry, strength, theme, season touch, power use, friend skill, object use). In the telling (past tense only), 'everyone' and 'everybody' become the cast who are actually there: the hero, the friend, the grown-up, and the helper once met. In a beat about the hero's own trait, it is the others. Speech is never changed ('everyone makes mistakes' stays), and neither are present-tense truths. Examples from a fresh corner run:
+   - 'and Wolfy and Rachel watched them go'
+   - 'Then came a part that felt a little bit scary, and Wolfy and Rachel stopped, not sure what to do.'
+   - '"Wolfy? Wolfy!" Rachel called.' (the daydreamer's trouble)
+   - 'Losing wasn't so bad after all, as long as Rachel and Mr Robin were having fun.'
+2. Bootees: the first use no longer carries everyone across the garden and lets the search start again. It now lands them at the find: 'In a twinkling, they were right across the garden, by the vegetable patch, and there, right in front of them, was ...!' So the bootees are a finder, and only one finder is allowed.
+3. The treasure clue's place is named: 'there it was: the dry little corner under the apple tree, just the cosy, round place the clue had meant!'
+4. Grammar: 'Your messy satchel has saved the day!'
+
+Not done, and yours if you would: the extras budget. I have not cut what a grown-up chooses. The app already adds nothing of its own when three or more extras are chosen. If you want that at two, say so and I'll change it.
+
+THE WRITING JOB: detachable beats
+These 16 pieces each bring in a passing creature or prop that the story never met before and never sees again. Please rewrite each so it uses someone already there, and if you can, ties it to the adventure. Word for word, I'll put your lines in. Keep {tokens} exactly as written. Useful tokens:
+   {Name} the hero, {he}/{his}/{him} the hero's pronouns
+   {pal} the friend or grown-up who is there (or the helper once met), {palHe}/{palHis}/{palHim}
+   {helper} the place's helper (Mr Robin in the garden), {hshe} the helper's he/she
+   {friend} the friend, {fhe}/{fhis}
+   {step} what the adventure is looking for (only once it has been found)
+   {place} the place, {spot1} {spot2} {spot3} three spots in it
+Tell me if a piece should simply go instead.
+
+1. themes.kindness.acts[0]
+   NOW: On the way, they came across a little rabbit, sitting all alone and looking sad. It had lost its way home. {Name} knelt down beside it, and helped it find the right path, and the rabbit's family gave three happy squeaks of thank you.
+
+2. themes.kindness.acts[1]
+   NOW: A little bird had fallen out of its nest, and was cheeping for its mummy. Very gently, {Name} lifted it up and popped it back into the nest. "There you go," {he} whispered. And the mummy bird sang a thank-you song, just for {him}.
+
+3. themes.generosity.acts[0]
+   NOW: {Name} had saved a special treat for later: a big, sticky honey biscuit. But then {he} saw a little mouse called Crumb, who had nothing to eat at all. So {Name} broke the biscuit in two, and gave Crumb the bigger half. Crumb's whiskers quivered with happiness.
+
+4. themes.honesty.acts[1]
+   NOW: {Name} found a tiny silver bell lying on the ground. It was very pretty, and it would have been easy to keep. But {Name} called out, "Has anybody lost a bell?" "Me!" squeaked a little squirrel. "It's from my hat!" And the squirrel jingled happily all the way home.
+
+5. themes.forgiveness.acts[1]
+   NOW: A little rabbit bumped into {Name} and knocked {him} over, plop, onto the ground. "I'm sorry!" said the rabbit, looking very worried. {Name} got up, brushed {him}self down, and smiled. "I forgive you," {he} said. "Let's be friends." And the rabbit's ears went all pink with happiness.
+
+6. themes.yourself.acts[0]
+   NOW: A proud peacock strutted by. "You should be more like me," it said, fanning its tail. {Name} smiled. "Thank you," {he} said, "but I like being me." The peacock thought about it, and smiled too.
+
+7. strengths.kind.moment[1]
+   NOW: Halfway through, {Name} shared out {his} snack and told a very silly joke, and everyone giggled. Being kind, {Name} knew, makes everything a little bit easier.
+
+8. strengths.honest.moment[1]
+   NOW: "Did you take the last biscuit from the snack bag?" asked {pal}. {Name} could have said no. But {he} said, "Yes, it was me. I'm sorry." And because {Name} always told the truth, everybody trusted {him} completely.
+
+9. worries.newfood.wobble[0]
+   NOW: At snack time, there was something new to eat. {Name} folded {his} arms. "No, thank you," {he} said. {friend} took a nibble. "Mmm, it's yummy," {fhe} said. So {Name} took the tiniest nibble... and it was delicious!
+
+10. worries.fibs.wobble[1]
+   NOW: There was only one biscuit left in the snack bag, and then, suddenly, there wasn't. "Did you take the last biscuit?" asked {pal}. "No," came the answer, quick as a flash. But straight away, a funny, wriggly feeling started up inside {Name}, because it wasn't true.
+
+11. quirks.nosy.saveAny[0]
+   NOW: A tiny beetle called Dot had lost her best button, and was looking for it all on her own. {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. "Sometimes it's good to be nosy!" Dot laughed.
+
+12. seasons.birthday.touch[1]
+   NOW: Everyone {Name} met said "Happy birthday!", and a little bird sang a special birthday tune, all of its own.
+
+13. seasons.snow.intro[1]
+   NOW: It was a snowy day. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white.
+
+14. seasons.snow.end[0]
+   NOW: Back home, the snowman in the garden was wearing a little white hat of fresh snow, and the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white.
+
+15. powers.kind.use[1]
+   NOW: With {his} super kindness, {Name} shared {his} snack, gave out hugs, and said thank you to everyone. And kindness, as everyone knows, makes everything easier.
+
+16. powers.animals.use[0]
+   NOW: {Name} asked a little mouse for help. "Have you seen anything?" It twitched its whiskers, and pointed with its paw. "Thank you," said {Name}, and they went the way it had shown them.
