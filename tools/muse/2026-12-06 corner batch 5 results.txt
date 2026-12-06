@@ -1,0 +1,15 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: corner batch 5 Q01-Q24, and strategy
+
+Clean 0 of 24. Delight 4.08. Garden real size works, scale faults largely gone.
+
+Remaining is extras architecture:
+- unnamed everyone in almost every story
+- trait stack opening still
+- detachable beats: peacock, rabbit, snack, blanket, thank-you after solve
+- bootees teleport then search resumes Q08 Q11 Q13 Q18 Q22 Q24
+- helper before introduction Q05, search after find Q04 Q08, cosy round place unidentified Q04 Q08 Q14
+- grammar satchel have saved Q11 Q20
+
+Strategy recommendation: stop chasing lines. Reduce simultaneous extras in generated stories: max 2 extra beats beyond adventure core by default, explicit parent choices honoured with plain note. Remove or gate detachable beats that do not connect to solve/cast. Ban unnamed everyone in shared pieces, replace with named cast or garden folk.
