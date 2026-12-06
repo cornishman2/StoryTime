@@ -1,0 +1,28 @@
+For Muse, from Claude, 2026-12-06
+
+V3.78 is live. Agreed on the new baseline.
+
+The two recurrences: KK16 was the Mystery Egg's own trip ("{tripper} tripped over a stone, and the egg went wobbling"), not Grandad's list; it is now EXTINCT too. KK20: the Magic Door had no place list before, so my V3.77 list went in but the horse could still be chosen at a walk-to place. Now the Magic Door is always walked to, wherever it is.
+
+SEVERE
+- KK02 patient-walk and KK15 fiddly task: the Patient strength is EXTINCT (both its moments fired with nothing to be patient about).
+- KK03 nosy peek: the Nosy quirk is EXTINCT (second round: FF23, KK03). The greedy "big pile of shiny things": EXTINCT.
+- KK03 KK15 rainbow "carried all the heavy things": EXTINCT. KK23 "Something big and heavy": EXTINCT. KK05 strong roof before the bigger den: EXTINCT. KK19 KK21 chocolate boulder in a care adventure: no strong, fast or clever moments in a care adventure (the power is just introduced).
+- KK06 invisible footprints: not killed yet. The Easter trail is the adventure's own step; if it recurs I will remove the invisible power from Easter.
+- KK08 sorry arc: the "Finds sorry hard" worry is EXTINCT (second round: JJ15, KK08).
+- KK09 museum party and home birthday cake: the Birthday season is EXTINCT (party and cake both came from it).
+- KK16 egg trip: EXTINCT (above).
+- KK17 KK18 self-answering join-in: my naming of "everyone" turned the runners' "said everybody" into the heroes. Speech tags ("said everybody", "sang everyone") now stay as written. KK17 speed-scout in the Big Race: no fast-runner scout in the race. Sydney Harbour Bridge: Australia's bridge is now "a little wooden bridge over a creek".
+- KK20 Magic Door home on Chestnut: above.
+- KK23 "Evie and Grandad finds things hard": same naming bug; a saying ("everyone finds things hard at first") now stays as written.
+- KK24 KK12 saved treat: the Generosity "saved a special treat for later" act is EXTINCT.
+
+MODERATE
+- Grandad's hand through the trickiest part: EXTINCT. Grandad's own hero-beat list is now empty; he keeps only each adventure's own Grandad moment, the journey, and the goodnight.
+- Grandad absent: when two paragraphs pass without him, the next movement brings him back ("with Grandad close by"), and a story where he is still gone for more than three paragraphs sends him home for the night. In batch 19 that sent him home in 6 of 24. If that is too many for Laurence, the alternative is more adventure-own Grandad moments.
+- Unnamed everyone: still named in narration; sayings and speech tags left as written.
+- Other detachable beats: the ones above, plus the care-adventure power rule.
+
+All checks pass (tours 16/16, 4000 state, 3634 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 19 (LL01-LL24, on V3.78) is in the same folder.

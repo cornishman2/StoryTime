@@ -660,7 +660,7 @@ const KIT_LITTLE = {
             storm: "Big, warm raindrops came pattering down, and all the kangaroos huddled under the gum trees.",
             high: "the top of the tallest gum tree",
             groundIn: "into the warm red earth",
-            bridge: "the great big Harbour Bridge in Sydney",
+            bridge: "a little wooden bridge over a creek",   // V3.78: no city landmark in the bush (Muse)
             arrive: [
                 "{Name} landed in Australia, right on the other side of the world, where the evening was warm and the sky was big and soft.",
                 "One evening, {Name} found {him}self in Australia, on a golden beach, with the waves going swoosh, swoosh."
@@ -2328,7 +2328,6 @@ const KIT_LITTLE = {
                 "\"Red and orange, yellow and green,\" {tThey} sang softly, \"the brightest rainbow {tWeve} ever seen!\"",
                 "\"Red and orange, yellow and green,\" yawned {Name}, \"the best adventure {tWeve} ever seen.\""
             ],
-            strong: "The way to the rainbow went up a steep hill, steep enough to make anybody's legs tired. So {Name} carried all the heavy things up, as easily as a feather, and the climb felt as light as a skip.",
             arriveLast: true,
             sbBefore: true,
             hard: "The rainbow kept moving further away, however far they walked.",
@@ -2369,7 +2368,6 @@ const KIT_LITTLE = {
                 "The duckling gave a sad little peep, so {Name} said it again: \"Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!\"",
                 "\"Waddle, waddle, quack, quack, quack,\" laughed {Name}. \"You found your mummy, and now you're back!\""
             ],
-            strong: "Something big and heavy had fallen right across the way, and nobody could get past. {Name} lifted it with {his} super strength, as easily as a feather, and set it down safely to one side, so that everyone could carry on.",
             hard: "The duckling was tired and sad, and Mummy Duck was nowhere to be seen.",
             part: "Finding Mummy Duck?",
             waitFor: "to find Mummy Duck",
@@ -2656,7 +2654,6 @@ const KIT_LITTLE = {
                 ]
             },
             stay: true,
-            strong: "{Name} carried the biggest, heaviest piece of all, as easily as a feather, and laid it right across the top, to hold the roof up. \"Now that's a strong den,\" said {Name}.",
             part: "Making the den?",
             refrain: [
                 "\"Bit by bit, and side by side,\" sang {Name}, \"we'll build a den to snuggle inside!\"",
@@ -2980,7 +2977,6 @@ const KIT_LITTLE = {
                 "more of the great big footprints, leading away"
             ],
             setback: [
-                "Then {tripper} tripped over a stone, and the egg went wobbling right out of {Name}'s arms! {tGasped} But {Name} caught it, just in time. \"Phew!\" said {Name}. \"That was close.\" The egg gave a little tap, as if to say thank you.",
                 "The egg was getting colder. \"Oh no,\" said {Name}. \"It needs to stay warm.\" So {he} hugged it close, and {tEggCosy}. But still nobody knew whose egg it was.",
                 "Then the egg went very quiet and very still, and didn't tap at all. \"Oh dear,\" whispered {Name}. \"Are you all right in there?\" {He} held it close, and waited, and waited, and then, tap! There it was again."
             ],
@@ -3640,8 +3636,7 @@ const KIT_LITTLE = {
             emoji: "🍭",
             intro: "{Name} always wanted more: one more sweet, one more toy, one more of everything. \"More, please!\" {he} would say, even when {he} already had plenty.",
             wobble: [
-                "{Name} had a handful of lovely things to eat, but {he} wanted more, and more, until {his} tummy felt quite uncomfortable. \"Maybe I have enough,\" {he} said slowly.",
-                "There was a big pile of shiny things. {Name} wanted them all! But then {he} saw how happy just one shiny thing made a little creature, and {he} smiled."
+                "{Name} had a handful of lovely things to eat, but {he} wanted more, and more, until {his} tummy felt quite uncomfortable. \"Maybe I have enough,\" {he} said slowly."
             ],
             overcome: [
                 "Before they set off for home, {Name} thought about the day. \"Do you know,\" {he} said, \"having enough feels just as nice as having more.\"",
@@ -4233,7 +4228,6 @@ const KIT_LITTLE = {
             label: "Generosity",
             emoji: "🎁",
             acts: [
-                "{Name} had saved a special treat for later. But then {he} saw {pal} looking hungry, with nothing to eat at all. So {Name} broke the treat in two, and gave {pal} the bigger half. {pal} smiled with happiness.",
                 "When they stopped for a little rest, {Name} shared everything: the juiciest strawberries, the softest cushion, and the very best spot to sit. \"Sharing makes it taste even better,\" said {friend}. And it really did."
             ],
             echo: "Giving is a funny thing, {Name} thought. It makes you feel richer, not poorer."
