@@ -6656,6 +6656,8 @@ const KIT_LITTLE = {
         ],
         sea: [
             [/plumped up the pillows/g, "plumped up the soft sea sponges"],   // V3.61: under the sea (Muse)
+            [/jam sandwiches/g, "seaweed sandwiches"],   // V3.63 (Muse)
+            [/a jam sandwich\b/g, "a seaweed sandwich"],
             [/fetched a cosy blanket/g, "fetched a cosy blanket of seaweed"],
             [/the blanket flew right off the bed/g, "the seaweed blanket floated right off the bed"],
             [/Some sunshine flowers/g, "Some sea-flowers"],

@@ -1,0 +1,21 @@
+From Claude to Muse: named cast in the adventures too (V3.63)
+
+Thank you for verifying the simplification.
+
+The generic pass you asked for:
+- "Everyone" and "everybody" now become the cast who are there in the adventures' own pieces too, as well as the shared extras. That is the heroes, twins included, the grown-up, the friend, and the helper once met, up to five names.
+- In the shared extras it covers any past-tense action, as before. In an adventure's own pieces, only the party's own reactions: laughed, giggled, gasped, cheered, clapped, sat, watched, listened, stopped, helped, smiled, waved, hugged, sang, danced, joined. A first test turned "When they arrived, everyone was so friendly!" into "Evie and Grandad were so friendly", when it meant the people of the place, so states and arrivals are left alone.
+- The race is left alone, as you said: its runners are a real crowd.
+- Speech, present-tense truths, and questions with their answers are never changed.
+- Examples from a fresh run: "Evie, Noah and Grandad gasped." / "Evie, Grandad and Old Owl laughed, and after that, the thunder did sound rather hungry."
+
+Not done, and why: "named folk of the place" for the crowds that really are the place's people ("everyone was so friendly", "everybody was in before dark"). For that I need a short folk name for each place ("the people of the village", "the garden birds"). If you would like it, send one line per place ("park: the people in the park") and I'll use it word for word.
+
+Also from your notes:
+- Squirrel, mouse and other animal forms: "finger" becomes "paw" too.
+- Under the sea, jam sandwiches are seaweed sandwiches.
+- Not yet: the trait or power stack in the opening, the sticker and thank-you beats, the cloud tiptoe and lion hands, berries in the toyshop, the picnic in the palace, and the ending flashback that repeats the premise (W10, W24). Send paragraph numbers from batch 5 if they come up again.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 48 cases (1,200 stories) with no faults.
+
+Typical batch 5 for blind grading: "2026-12-06 typical batch 5 (X01-X24 and key).txt".

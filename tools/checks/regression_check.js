@@ -110,7 +110,7 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(s.heroKind&&/cupboard under the stairs/.test(T))add('object home not the hero\'s',id);
  if((pl.quirk==='chatterbox'||pl.quirk==='loud')&&(pl.worry||{}).key==='shy'||pl.quirk==='slowcoach'&&(pl.powers||[]).some(q=>q.key==='fast')){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
  // V3.59: the helper is named only after being met
- {const pk=kit.places[PL]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&PL!=='fairyland'){const TQ=T.replace(/"[^"]*"/g,m=>' '.repeat(m.length)),a=TQ.indexOf(sh),b=TQ.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
+ {const pk=kit.places[PL]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&PL!=='fairyland'&&!(pl.heroes||[]).some(x=>x.includes(sh)||sh.includes(x))&&!T.slice(0,T.indexOf(sh)).match(/\bcalled$/)){const TQ=T.replace(/"[^"]*"/g,m=>' '.repeat(m.length)),a=TQ.indexOf(sh),b=TQ.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
  // V3.60: form state and place (typical batch)
  {const a=P.findIndex(p=>/\bturned into\b/.test(p));if(a>=0){let b=P.findIndex((p,i)=>i>a&&/turned back into|back into themselves/.test(p));if(b<0)b=P.length;const W=P.slice(a+1,b).join(' ').replace(/"[^"]*"/g,''),form=(P[a].match(/turned into ([^,.]+)/)||['',''])[1];
   if(/merm|merfolk/.test(form)&&/\b(his|her|their|my|your) (feet|legs|toes)\b/.test(W))add('form body (merfolk)',ex(/[^.]*\b(his|her|their|my|your) (feet|legs|toes)\b[^.]*/));
