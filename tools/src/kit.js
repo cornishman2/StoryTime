@@ -1976,8 +1976,8 @@ const KIT_LITTLE = {
                 "From inside the cottage came a small sound. Sniff. Sniff. Someone was a little bit sad."
             ],
             helper: [
-                "{helper} was waiting at the top of the beanstalk, as if {hshe} had known they would come. \"I climbed up once, years ago,\" {hshe} whispered. \"I knocked at that cottage, and a voice called out, 'Nobody ever comes to see me,' and the door stayed shut. I never knocked again.\" \"She thinks nobody would climb all this way for her!\" said {Name}. \"A knock could be anybody, or nobody. I have to call out who I am, so she knows it's a visitor!\" \"I knocked, and went away,\" said {helper}. \"It never once crossed my mind to call out.\"",
-                "{helper} was waiting at the top of the beanstalk, as if {hshe} had known they would come. \"From my garden, I can see that cottage,\" {hshe} said. \"One light, in one little window, on very late, every night, as if somebody up there cannot sleep.\" \"One light, late, and the sniffing we heard,\" said {Name} slowly. \"She isn't frightening. She's lonely. I'll knock, and call out, so she knows a friend has come.\" \"I watched that light for years, and only wondered,\" said {helper}. \"You listened once, and knew.\""
+                "{helper} was standing at the bottom of the beanstalk, and called up to them. \"I climbed up once, years ago,\" {hshe} called. \"I knocked at that cottage, and a voice called out, 'Nobody ever comes to see me,' and the door stayed shut. I never knocked again.\" \"She thinks nobody would climb all this way for her!\" said {Name}. \"A knock could be anybody, or nobody. I have to call out who I am, so she knows it's a visitor!\" \"I knocked, and went away,\" said {helper}. \"It never once crossed my mind to call out.\"",
+                "{helper} was standing at the bottom of the beanstalk, and called up to them. \"From my garden, I can see that cottage,\" {hshe} said. \"One light, in one little window, on very late, every night, as if somebody up there cannot sleep.\" \"One light, late, and the sniffing we heard,\" said {Name} slowly. \"She isn't frightening. She's lonely. I'll knock, and call out, so she knows a friend has come.\" \"I watched that light for years, and only wondered,\" said {helper}. \"You listened once, and knew.\""
             ],
             solve: [
                 "{Name} knocked on the door, and called out, \"It's only {Name}! {We}'ve climbed the beanstalk to visit you!\" A gentle giant with a smile as wide as a rainbow opened it. \"Visitors!\" she cried happily. She made them tea in thimble-sized cups, and gave them slices of cake as big as pillows. \"You weren't lonely,\" said {Name}. \"You were just waiting for a visitor.\" They laughed and talked until the stars came out. \"Come back soon,\" said the Giant. \"We will,\" promised {Name}. Then {he} climbed all the way back down, one leaf at a time, until {his} feet touched the ground again.",
@@ -2954,7 +2954,7 @@ const KIT_LITTLE = {
             searchAltIf: "{high}",
             searchAlt: [
                 null,
-                "So {Name} followed the clues, all the way to the foot of {high}, and from the very top there came the faintest little sound: cheep, cheep, cheep."
+                null
             ],
             helperKnownIf: "bottle top",
             helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest.\" \"Then the cheeping is her babies!\" said {Name}. \"And the bottle top: she's been collecting shiny things for her nest, and a crown is the shiniest thing of all!\" \"Well, I never,\" said {helper}, laughing.",
@@ -3029,7 +3029,7 @@ const KIT_LITTLE = {
                 "So {tEvery} sang a happy Christmas song, as loud and as merry as could be. And from {snug} came an answer: jingle, jingle, jingle! There was the little silver bell, tucked right inside. {Name} carried it back, and Father Christmas tied it onto the sleigh, and counted: one, two, three, all the way to twelve, and the twelfth bell rang one extra jingle, as if to say, \"Here!\" All twelve bells jingled at once, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\" \"Sing first,\" said {Name}, \"and lost things sing back.\"",
                 "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} picked it up, very gently, and gave it back. Father Christmas tied it on, and all twelve bells jingled together. \"Ho ho ho!\" he laughed. \"Now we can fly!\" And before he went, he gave {Name} a hug. \"Thank you,\" he said. \"Christmas is all about helping each other, and you helped me most of all.\" \"Sing first,\" said {Name}, \"and lost things sing back.\""
             ],
-            steps: ["a tiny jingle, somewhere close by", "a red ribbon from the sleigh, the very one that had held the bell"],
+            steps: ["a red ribbon from the sleigh, the very one that had held the bell"],
             solveByStep: [
                 ["a red ribbon from the sleigh, the very one that had held the bell", "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} tied it back onto the sleigh with the red ribbon, in a big, beautiful bow, just where it belonged. Father Christmas counted: one, two, three, all the way to twelve! All twelve bells jingled together, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\" \"Sing first,\" said {Name}, \"and lost things sing back.\""]
             ],
@@ -3423,7 +3423,6 @@ const KIT_LITTLE = {
             emoji: "🏃",
             have: "{Name} could run faster than anyone. Whoosh! {He} could zoom across a field before you could say \"Ready, steady, go!\"",
             use: [
-                "\"I'll be back in a flash,\" said {Name}. Whoosh! Off {he} zoomed, all around, looking everywhere, as fast as the wind, and in no time at all, {he} was back again. \"I've found {step}!\" {he} called.",
                 "{Name} ran on ahead to have a look. Zoom! {He} was so fast that {his} feet hardly touched the ground, and {he} was back again before anyone could count to three. \"I've looked everywhere over there,\" {he} puffed. \"Not that way. Let's try this way instead.\""
             ]
         },
@@ -3459,7 +3458,6 @@ const KIT_LITTLE = {
             emoji: "🐾",
             have: "{Name} had a wonderful power: {he} could talk to animals, and the animals could talk back. Birds, mice and even beetles told {him} all their news.",
             use: [
-                "{Name} asked {helper} for help. \"Have you seen anything?\" {helper} looked, and pointed the way. \"Thank you,\" said {Name}, and they went the way {hshe} had shown them.",
                 "A wise old creature, who had lived there a very long time, came by. {Name} chatted with it happily, because {he} could talk to every creature there. \"Not long ago, I saw {step},\" it said. \"You are looking in just the right sort of place.\" \"Thank you!\" said {Name}."
             ]
         },
@@ -3551,8 +3549,7 @@ const KIT_LITTLE = {
             emoji: "😣",
             intro: "Sometimes, {Name} got cross very quickly. When things went wrong, {he} would stamp {his} feet and go red in the face, like a little kettle about to boil.",
             wobble: [
-                "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {pal} said, \"Let's take a big breath together.\" In... and out. And the crossness began to fizzle away.",
-                "\"It's not fair!\" said {Name}, going red in the face, when {pal} got the very first go at leading the way. Then {he} stopped. {He} counted slowly: one, two, three, four, five. And by the time {he} got to five, {he} felt calm again."
+                "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {pal} said, \"Let's take a big breath together.\" In... and out. And the crossness began to fizzle away."
             ],
             overcome: [
                 "Before they set off for home, {Name} said, \"Tonight, I felt cross, but I stopped, and I calmed down all by myself.\" \"That was very grown-up,\" said {friend}. {Name} felt proud and calm, like a still pond.",
@@ -6408,7 +6405,7 @@ const KIT_LITTLE = {
             emoji: "📢",
             intro: "{Name} had the loudest voice in the whole family. Even {his} whispers were loud.",
             trouble: [
-                "\"WOW!\" shouted {Name}, so loudly that everybody jumped and covered their ears. \"Not so loud,\" whispered everyone. \"Sorry,\" whispered {Name}, quite loudly. It was very hard to be quiet when everything was so exciting."
+                "\"WOW!\" shouted {Name}, so loudly that everybody jumped. \"Not so loud,\" whispered everyone. \"Sorry,\" whispered {Name}, quite loudly. It was very hard to be quiet when everything was so exciting."
             ],
             save: [
                 "Nobody knew what to do next. So {Name} took the biggest breath ever, and shouted \"HELLOOOO!\" so loudly that everyone covered their ears. And far, far away, somebody called back. Everyone listened hard, and smiled. Somebody out there had heard."
@@ -6549,7 +6546,7 @@ const KIT_LITTLE = {
         poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],
         alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
         crown: ["fairyland", "giantland", "witchland", "pudding", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino"],   // V3.74: birds nest outdoors (Muse)
-        egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.75: no nest indoors (Muse)
         christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"]
     },

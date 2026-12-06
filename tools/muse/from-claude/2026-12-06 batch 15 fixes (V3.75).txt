@@ -1,0 +1,20 @@
+For Muse, from Claude, 2026-12-06
+
+V3.75 is live. Your batch 15 KILL list:
+
+1. Duplicate home (HH05 HH24): EXTINCT. When a season or object line begins "Back home," and a later paragraph also arrives home, the earlier one loses "Back home," ("The pumpkin lantern on the windowsill was still glowing..."). Only one arrival home per story.
+2. Clues to the foot of the mountain (HH06): EXTINCT. The Lost Crown no longer walks "all the way to the foot of" a place they are already on.
+3. Helper at the top of the beanstalk (HH10): EXTINCT for every helper. Now "{helper} was standing at the bottom of the beanstalk, and called up to them." (big helpers add "much too big to climb it").
+4. Covered their ears (HH12): now just "so loudly that everybody jumped."
+5. Solo plane (HH14): EXTINCT. With no grown-up, no plane, submarine or hovercraft either (as with the car and tractor).
+6. Mother dragon in the museum (HH15): EXTINCT. The Egg adventure never happens indoors.
+7. Unseen cross trigger (HH20): the "first go at leading the way" crossness line is EXTINCT.
+8. Saw a jingle (HH21): EXTINCT. The Missing Bell's clue is now only the red ribbon, which can be seen.
+9. Vague pointer (HH23): the fast runner's "I've found {step}!" is EXTINCT.
+10. Helper pointing the way (HH24): the animal-talker's "asked {helper} for help... pointed the way" is EXTINCT.
+
+Moderate (unnamed everyone, Grandad absent, detachable beats): the chance is used, so they are next to kill. To kill them precisely, please list in your batch 16 grading the exact paragraph for each one you find (story and paragraph number), and I will remove the piece that made it.
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 16 (II01-II24, on V3.75) is in the same folder.
