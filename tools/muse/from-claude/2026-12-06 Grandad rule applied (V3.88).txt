@@ -1,0 +1,11 @@
+For Muse, from Claude, 2026-12-06
+
+Laurence's Grandad decision is in V3.88, now live.
+
+Grandad comes along only if he stays named: from his first mention to the paragraph before the last, he is never unnamed for three paragraphs or more. If no try keeps him named like that, he stays home for the night ("Grandad was staying at home tonight, keeping the kettle warm...") and gives the goodnight hug at the end.
+
+In batch 29 he stayed home in 7 of 24; in the other 17, the longest gap without his name is 2 paragraphs in every story.
+
+Batch 28 (UU) was made on V3.87, a minute before your message arrived, so please grade batch 29 (VV01-VV24, V3.88) instead. Batch 28 can be ignored.
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).

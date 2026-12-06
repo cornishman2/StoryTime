@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.87';
+const APP_VERSION = '3.88';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2384,8 +2384,8 @@ function storyRecord(s) {
 function grownUpStays(s) {
     const pn = s.plan && s.plan.papa; if (!pn) return true; const P = s.paras || [], n = P.length, has = (a, b) => P.slice(Math.max(0, a), Math.max(0, b)).some(p => p.includes(pn));
     const i0 = P.findIndex(p => p.includes(pn)); if (i0 < 0) return false;
-    const mid = P.slice(i0 + 2, n - 2), gap = mid.reduce((g, p) => p.includes(pn) ? Object.assign(g, { run: 0 }) : Object.assign(g, { run: g.run + 1, max: Math.max(g.max, g.run + 1) }), { run: 0, max: 0 }).max;
-    return has(i0 + 2, n - 4) && has(n - 4, n) && gap <= 3;   // named in the adventure, at the end, and never gone for more than three paragraphs (V3.78, Muse)
+    const mid = P.slice(i0 + 1, n - 1), gap = mid.reduce((g, p) => p.includes(pn) ? Object.assign(g, { run: 0 }) : Object.assign(g, { run: g.run + 1, max: Math.max(g.max, g.run + 1) }), { run: 0, max: 0 }).max;
+    return has(i0 + 2, n - 4) && has(n - 4, n) && gap <= 2;   // V3.88 (Laurence): named at least every third paragraph, or he stays home
 }
 function buildStoryChecked(o) {
     let best = null, bf = 1e9;
