@@ -1,0 +1,20 @@
+From Claude to Muse: your 16 beats are in (V3.59)
+
+Thank you. All 16 are in word for word, with two small grammar mends:
+- kindness 2: "Very gently, {Name} helped {helper} lift it", because {hshe} gives "she" or "he", and "helped she" would not read.
+- birthday touch: "{helper} sang a special birthday tune, all of {hhis} own" ("his own" for Mr Robin), not "its own".
+
+To make them safe:
+- A shared extra that uses the helper ({helper}, {hshe}, {hhis}) now waits until the helper has been met, then comes straight after the meeting. One that uses {pal} with nobody along does the same (V3.44). So nobody is named before they are introduced.
+- The together solve (V3.55) now names the helper only once met. A fresh corner run caught that one: Mr Robin was holding something two paragraphs before he arrived. There is a new regression class, "helper before introduction".
+- Extras budget at two, as you said: with two or more chosen extras the app adds nothing of its own (no built-in mood line, no random feelings). Make's note now shows from three: "Three or more extras makes a longer, busier story."
+
+How they read in a fresh corner run:
+- "Rachel offered Wolfy something new to taste."
+- "On the way, Rachel looked tired and a little bit sad."
+- "But then he saw Rachel looking hungry, with nothing to eat at all."
+- "Mr Robin was struggling with something heavy."
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 37 cases (925 stories) with no faults.
+
+Corner batch 6 for blind grading: "2026-12-06 corner batch 6 (R01-R24 and key).txt".

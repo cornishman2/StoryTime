@@ -3438,7 +3438,7 @@ const KIT_LITTLE = {
             have: "{Name}'s special power was kindness. Not just ordinary kindness: super kindness, the sort that made everyone feel warm inside.",
             use: [
                 "{Name} noticed that someone looked sad, and went to sit beside them. \"Can I help?\" {he} asked gently. That little bit of kindness made all the difference, and soon everyone was helping each other.",
-                "With {his} super kindness, {Name} shared {his} snack, gave out hugs, and said thank you to everyone. And kindness, as everyone knows, makes everything easier."
+                "With {his} super kindness, {Name} gave {pal} a hug, and said thank you to {helper}. And kindness, as everyone knows, makes everything easier."
             ]
         },
         clever: {
@@ -3464,7 +3464,7 @@ const KIT_LITTLE = {
             emoji: "🐾",
             have: "{Name} had a wonderful power: {he} could talk to animals, and the animals could talk back. Birds, mice and even beetles told {him} all their news.",
             use: [
-                "{Name} asked a little mouse for help. \"Have you seen anything?\" It twitched its whiskers, and pointed with its paw. \"Thank you,\" said {Name}, and they went the way it had shown them.",
+                "{Name} asked {helper} for help. \"Have you seen anything?\" {helper} looked, and pointed the way. \"Thank you,\" said {Name}, and they went the way {hshe} had shown them.",
                 "A wise old creature, who had lived there a very long time, came by. {Name} chatted with it happily, because {he} could talk to every creature there. \"Not long ago, I saw {step},\" it said. \"You are looking in just the right sort of place.\" \"Thank you!\" said {Name}."
             ]
         },
@@ -3609,7 +3609,7 @@ const KIT_LITTLE = {
             emoji: "🥦",
             intro: "{Name} didn't like trying new food. If it was green, or lumpy, or smelled funny, {he} would fold {his} arms and say, \"No, thank you!\"",
             wobble: [
-                "At snack time, there was something new to eat. {Name} folded {his} arms. \"No, thank you,\" {he} said. {friend} took a nibble. \"Mmm, it's yummy,\" {fhe} said. So {Name} took the tiniest nibble... and it was delicious!",
+                "{pal} offered {Name} something new to taste. {Name} folded {his} arms. \"No, thank you,\" {he} said. {pal} took a nibble. \"Mmm, it's yummy,\" {palHe} said. So {Name} took the tiniest nibble... and it was delicious!",
                 "At a little market stall, a smiling stallholder offered {Name} a strange-looking fruit. {He} wrinkled {his} nose. But then {he} thought, \"I'll just try one little bite.\" And do you know, it tasted like sunshine."
             ],
             overcome: [
@@ -3728,7 +3728,7 @@ const KIT_LITTLE = {
             intro: "{Name} was kind and fun, but sometimes, when something went wrong, a little fib popped out before {he} could stop it.",
             wobble: [
                 "Oops! {Name} bumped into {pal}, and {palPoss} pile of things went everywhere. \"It wasn't me,\" {he} said quickly. Then {his} cheeks went pink, because it was.",
-                "There was only one biscuit left in the snack bag, and then, suddenly, there wasn't. \"Did you take the last biscuit?\" asked {pal}. \"No,\" came the answer, quick as a flash. But straight away, a funny, wriggly feeling started up inside {Name}, because it wasn't true."
+                "There was only one treat left, and then, suddenly, there wasn't. \"Did you take the last one?\" asked {pal}. \"No,\" came the answer, quick as a flash. But straight away, a funny, wriggly feeling started up inside {Name}, because it wasn't true."
             ],
             overcome: [
                 "Before they set off home, {Name} took a deep breath. \"I told a little fib earlier,\" {he} said to {pal}. \"I'm sorry. I'll tell the truth from now on.\" And {pal} smiled, because telling the truth is the bravest thing of all.",
@@ -4247,8 +4247,8 @@ const KIT_LITTLE = {
             label: "Kindness",
             emoji: "💗",
             acts: [
-                "On the way, they came across a little rabbit, sitting all alone and looking sad. It had lost its way home. {Name} knelt down beside it, and helped it find the right path, and the rabbit's family gave three happy squeaks of thank you.",
-                "A little bird had fallen out of its nest, and was cheeping for its mummy. Very gently, {Name} lifted it up and popped it back into the nest. \"There you go,\" {he} whispered. And the mummy bird sang a thank-you song, just for {him}."
+                "On the way, {pal} looked tired and a little bit sad. {Name} stopped, waited, and walked at {palHis} pace, so nobody was left behind. \"Thank you,\" said {pal}. \"That was kind.\"",
+                "{helper} was struggling with something heavy. Very gently, {Name} helped {helper} lift it and set it down safely. \"There you go,\" {he} whispered. And {helper} smiled a thank-you smile, just for {him}."
             ],
             echo: "{Name} thought about the little kind things {he} had done today, and how kindness makes everyone feel warm inside."
         },
@@ -4256,7 +4256,7 @@ const KIT_LITTLE = {
             label: "Generosity",
             emoji: "🎁",
             acts: [
-                "{Name} had saved a special treat for later: a big, sticky honey biscuit. But then {he} saw a little mouse called Crumb, who had nothing to eat at all. So {Name} broke the biscuit in two, and gave Crumb the bigger half. Crumb's whiskers quivered with happiness.",
+                "{Name} had saved a special treat for later. But then {he} saw {pal} looking hungry, with nothing to eat at all. So {Name} broke the treat in two, and gave {pal} the bigger half. {pal} smiled with happiness.",
                 "When they stopped for a little rest, {Name} shared everything: the juiciest strawberries, the softest cushion, and the very best spot to sit. \"Sharing makes it taste even better,\" said {friend}. And it really did."
             ],
             echo: "Giving is a funny thing, {Name} thought. It makes you feel richer, not poorer."
@@ -4275,7 +4275,7 @@ const KIT_LITTLE = {
             emoji: "🌟",
             acts: [
                 "Oh dear! {Name} accidentally knocked over a little pot of flowers, and it broke. Nobody had seen. But {Name} went straight to the owner, a kind old rabbit. \"I'm sorry,\" {he} said. \"It was me.\" \"Thank you for telling me,\" said the rabbit with a smile. \"Telling the truth is very brave.\" And together they planted the flowers in a brand new pot.",
-                "{Name} found a tiny silver bell lying on the ground. It was very pretty, and it would have been easy to keep. But {Name} called out, \"Has anybody lost a bell?\" \"Me!\" squeaked a little squirrel. \"It's from my hat!\" And the squirrel jingled happily all the way home."
+                "{Name} found something pretty lying on the ground. It would have been easy to keep. But {Name} held it up and called out, \"Has anybody lost this?\" \"Me!\" said {helper}. \"Thank you for asking.\" And {helper} took it home, smiling."
             ],
             echo: "Being honest is always the best thing, even when it's hard. {Name} knew that now."
         },
@@ -4311,7 +4311,7 @@ const KIT_LITTLE = {
             emoji: "🕊️",
             acts: [
                 "{friend} accidentally bumped into {Name}, and down they all went, plop, in a heap. \"Oh no, I'm so sorry,\" said {friend}. For a moment, {Name} felt cross. Then {he} gave {friend} a hug. \"That's all right,\" {he} said. \"Accidents happen. I forgive you.\" And they all got up again, laughing.",
-                "A little rabbit bumped into {Name} and knocked {him} over, plop, onto the ground. \"I'm sorry!\" said the rabbit, looking very worried. {Name} got up, brushed {him}self down, and smiled. \"I forgive you,\" {he} said. \"Let's be friends.\" And the rabbit's ears went all pink with happiness."
+                "{pal} bumped into {Name} and knocked {him} over, plop, onto the ground. \"I'm sorry!\" said {pal}, looking very worried. {Name} got up, brushed {him}self down, and smiled. \"I forgive you,\" {he} said. \"Let's be friends.\" And {pal} smiled with happiness."
             ],
             echo: "Saying sorry, and saying \"I forgive you\", are two of the most magical things in the world."
         },
@@ -4338,7 +4338,7 @@ const KIT_LITTLE = {
             label: "Being yourself",
             emoji: "🌈",
             acts: [
-                "A proud peacock strutted by. \"You should be more like me,\" it said, fanning its tail. {Name} smiled. \"Thank you,\" {he} said, \"but I like being me.\" The peacock thought about it, and smiled too.",
+                "{pal} did something clever, in {palHis} own way. {Name} smiled. \"I like how you do it,\" {he} said, \"and I like being me.\" And they carried on, each in their own way.",
                 "{friend} wished {fhe} could be bigger, or faster, or cleverer. \"But we like you just the way you are,\" said {Name}. And {friend} felt as warm as toast."
             ],
             echo: "Everyone is different, and that's what makes the world so wonderful. {Name} was glad to be {him}self."
@@ -5871,7 +5871,7 @@ const KIT_LITTLE = {
             touchAt: { garden: "In the garden, a blackbird sat on the fence and sang a happy birthday tune, as if it knew." },   // V3.50/V3.57: at home, at its real size
             touch: [
                 "When {helper} heard it was a birthday, {hshe} clapped with delight. \"Happy birthday!\" {hshe} said, and everyone sang the birthday song, right there {inPlace}.",
-                "Everyone {Name} met said \"Happy birthday!\", and a little bird sang a special birthday tune, all of its own."
+                "{pal} said \"Happy birthday!\", and {helper} sang a special birthday tune, all of {hhis} own."
             ],
             end: [
                 "Back home, there was one last slice of birthday cake, and it was shared out, crumb by crumb. \"The best birthday ever,\" said {Name}."
@@ -5882,7 +5882,7 @@ const KIT_LITTLE = {
             emoji: "⛄",
             intro: [
                 "That morning, {Name} had woken up to snow! The whole world was white and soft and sparkly, and there was a snowman in the garden, with a carrot nose and a woolly scarf.",
-                "It was a snowy day. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white."
+                "It was a snowy day in {place}. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white."
             ],
             touch: [
                 "Even {inPlace}, it was snowing: soft, gentle snowflakes that twirled and danced, and never made anyone cold.",
@@ -5897,7 +5897,7 @@ const KIT_LITTLE = {
                 museum: "Even in the museum, it was snowing: snowflakes were landing softly on the great glass roof, high above the dinosaur's head."
             },
             end: [
-                "Back home, the snowman in the garden was wearing a little white hat of fresh snow, and the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white."
+                "Back home, the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white."
             ]
         },
         summer: {
@@ -6459,7 +6459,7 @@ const KIT_LITTLE = {
                 "Then {Name} noticed a little hiding place that nobody else had even seen. \"I wonder what's inside,\" {he} said, because {he} always wondered. {He} peeked inside, and there was {step}, right in front of {him}. Everybody laughed. \"Sometimes it's good to be nosy!\""
             ],
             saveAny: [
-                "A tiny beetle called Dot had lost her best button, and was looking for it all on her own. {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. \"Sometimes it's good to be nosy!\" Dot laughed."
+                "{helper} had lost something small and precious, and was looking for it all alone. {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. \"Sometimes it's good to be nosy!\" {helper} laughed."
             ]
         },
         daydreamer: {
@@ -6998,7 +6998,7 @@ const KIT_LITTLE = {
             intro: "Kindness always came first for {Name}. {He} always noticed when somebody needed a little help.",
             moment: [
                 "Just then, {Name} noticed a little creature sitting all alone, looking sad. Even though they were busy, {Name} stopped, and went over to it. \"Would you like to come with us?\" {he} asked. \"I'm waiting here,\" said the little creature, smiling, \"but I don't feel lonely any more.\" And its whole face lit up.",
-                "Halfway through, {Name} shared out {his} snack and told a very silly joke, and everyone giggled. Being kind, {Name} knew, makes everything a little bit easier."
+                "Halfway through, {Name} told {pal} a very silly joke, and {pal} giggled. Being kind, {Name} knew, makes everything a little bit easier."
             ],
             end: "{Name} felt warm and glowy inside, like a little lantern, because kindness always feels like that."
         },
@@ -7008,7 +7008,7 @@ const KIT_LITTLE = {
             intro: "{Name} always told the truth, even when it was hard.",
             moment: [
                 "Then {Name} found something lying on the ground: a little bag, full of shiny buttons. It would have been easy to keep it. But {Name} called out, \"Has anybody lost this?\" \"Me!\" called a little voice, so happily. \"Thank you for being so honest!\"",
-                "\"Did you take the last biscuit from the snack bag?\" asked {pal}. {Name} could have said no. But {he} said, \"Yes, it was me. I'm sorry.\" And because {Name} always told the truth, everybody trusted {him} completely."
+                "\"Did you take the last treat?\" asked {pal}. {Name} could have said no. But {he} said, \"Yes, it was me. I'm sorry.\" And because {Name} always told the truth, {pal} trusted {him} completely."
             ],
             end: "{Name} smiled with {aClearHeart}, because telling the truth always feels good."
         },

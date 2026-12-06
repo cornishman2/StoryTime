@@ -98,6 +98,8 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(/all tried together, all at once|So for the third try, everybody helped/.test(T))add('vague together solve',id);
  if(s.heroKind&&/cupboard under the stairs/.test(T))add('object home not the hero\'s',id);
  if((o.quirk==='chatterbox'||o.quirk==='loud')&&o.worry==='shy'||o.quirk==='slowcoach'&&o.power==='fast'){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
+ // V3.59: the helper is named only after being met
+ {const pk=kit.places[o.place]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&o.place!=='fairyland'){const a=T.indexOf(sh),b=T.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
