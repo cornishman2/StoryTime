@@ -2328,7 +2328,7 @@ const KIT_LITTLE = {
             title: "{Name} and the Lost Duckling",
             start: [
                 "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling, all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
-                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"I went exploring, and now I can't find my way home,\" it said. {Name} gave it a gentle stroke. \"We'll help you find your way,\" {he} said."
+                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"Mummy took us all out for a walk, and I stopped to look at a butterfly, and now I can't find her,\" it said. {Name} gave it a gentle stroke. \"We'll help you find her,\" {he} said."
             ],
             search: [
                 "So off they went together, the duckling following close behind {Name}. \"Let's listen as we go,\" said {Name}.",
@@ -2338,20 +2338,20 @@ const KIT_LITTLE = {
                 "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!\""
             ],
             solve: [
-                "{Name} had an idea. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
-                "{Name} had an idea. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
+                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
+                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
             ],
             step: "some big webbed footprints, much too big to be the duckling's",
             steps: ["some big webbed footprints, much too big to be the duckling's"],
             setback: [
-                "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid behind {Name}, trembling.",
-                "The duckling was getting tired, and moving slower and slower. \"I can't keep up any more,\" it peeped, and stopped still. So {Name} picked it up very gently, and carried it, snug and safe, while they kept on looking.",
+                "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid behind {Name}, trembling. \"Mummy's quack is softer than that,\" it peeped. \"Much softer.\"",
+                "The duckling was getting tired, and moving slower and slower. \"I can't keep up any more,\" it peeped, and stopped still. So they all sat down for a little rest, until the duckling was ready to waddle on.",
                 "The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So everyone stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again."
             ],
             refrain: [
                 "\"Waddle, waddle, quack, quack, quack,\" sang {Name}. \"We'll find your mummy and bring you back!\"",
                 "The duckling gave a sad little peep, so {Name} said it again: \"Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!\"",
-                "\"Waddle, waddle, quack, quack, quack,\" laughed {Name}. \"You found your mummy, and now you're back!\""
+                "\"Waddle, waddle, quack, quack, quack,\" laughed {Name}. \"You found your mummy!\""
             ],
             hard: "The duckling was tired and sad, and Mummy Duck was nowhere to be seen.",
             part: "Finding Mummy Duck?",
@@ -7072,12 +7072,12 @@ const KIT_LITTLE = {
     },
     feelings: {
         setback: [
-            "\"I feel disappointed,\" said {Name}, in a small voice. {R} snuggled up close. \"It's all right to feel disappointed,\" {Rhe} said. \"Feelings come, and then they go, like clouds.\"",
+            "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" {R} snuggled up close. \"It's all right to feel disappointed,\" {Rhe} said. \"Feelings come, and then they go, like clouds.\"",
             "\"Hmmph!\" said {Name}. \"I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} nodded. \"Let's take three big breaths,\" {Rhe} said. So they did, and the fizzy feeling began to settle.",
-            "\"I feel a bit worried,\" whispered {Name}. {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\" And it did."
+            "\"What if we can't do it?\" whispered {Name}. \"I feel a bit worried.\" {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\" And it did."
         ],
         setbackAlone: [
-            "\"I feel disappointed,\" said {Name}, in a small voice. Then {he} took a big breath. \"It's all right to feel disappointed,\" {he} said. \"Feelings come, and then they go, like clouds.\"",
+            "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" Then {he} took a big breath. \"It's all right to feel disappointed,\" {he} said. \"Feelings come, and then they go, like clouds.\"",
             "\"Hmmph!\" said {Name}. \"I feel frustrated.\" So {he} took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle."
         ],
         end: [
@@ -7086,7 +7086,7 @@ const KIT_LITTLE = {
         ],
         endAlone: ["{Name} felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!"],
         setbackPet: [
-            "\"I feel disappointed,\" said {Name}, in a small voice. {R} snuggled up close, warm and soft, and that helped a lot. Feelings come, and then they go, like clouds."
+            "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" {R} snuggled up close, warm and soft, and that helped a lot. Feelings come, and then they go, like clouds."
         ]
     },
     friendHelp: {

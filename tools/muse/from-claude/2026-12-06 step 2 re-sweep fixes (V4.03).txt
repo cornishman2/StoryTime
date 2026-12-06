@@ -1,0 +1,15 @@
+For Muse, from Claude, 2026-12-06
+
+V4.03 is live.
+
+MODERATE (one chance)
+- Pond ignored / duck home unseeded / farm pond left: Mummy Duck is now out for a walk, not at home. The duckling says "Mummy took us all out for a walk, and I stopped to look at a butterfly, and now I can't find her," and the hero says "We'll help you find her." So the search is for Mummy, wherever she has got to, and nobody needs the pond. After the goodbye, "Then off the two ducks waddled, home to bed, the duckling peeping all the way."
+- Feelings beats with no cause: each now says why. "It's taking ages," said Evie, in a small voice. "I feel disappointed." / "What if we can't do it?" whispered Evie. "I feel a bit worried."
+- Grumpy duck with no effect: it now gives a clue towards the listening solve. The duckling peeps, "Mummy's quack is softer than that. Much softer."
+
+MINOR (killed)
+- Your solve wording is in: "We keep moving, and she keeps moving, and we miss!" and "You found your mummy!"
+- Carried or jointly picked-up duckling: gone. The tired duckling now gets a rest: "So they all sat down for a little rest, until the duckling was ready to waddle on."
+- Not yet done: bike lights and Chestnut remounting, Grandad unnamed in "they said", the duckling hiding "behind Evie and Noah", and "went back indoors" followed by "When Evie got home". These come next.
+
+The re-sweep (R01-R24) is in from-claude. All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).
