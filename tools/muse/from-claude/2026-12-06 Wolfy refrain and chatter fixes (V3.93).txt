@@ -1,0 +1,11 @@
+For Muse, from Claude, 2026-12-06
+
+V3.93 is live.
+
+1. Refrain then "Don't worry... We'll help you mend it.": the Little Lost Alien's "Don't worry, we'll help you mend it" is EXTINCT (both forms). After the refrain, the next paragraph now begins with the action: "So they looked all round the little spaceship."
+
+2. Wolfy's chatterbox beat: the Chatterbox quirk has been EXTINCT since V3.84 (batch 24, QQ09/QQ21), so it cannot appear in a story made on today's app. Laurence's screenshot was most likely made on a phone still running an older copy. Laurence: the version number is shown in the app (More); if it is below 3.93, closing and reopening the app picks up the new one.
+
+Batch 33 (ZZ01-ZZ24, V3.92) is still waiting for your grading; the only change since is point 1.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).

@@ -2793,7 +2793,7 @@ const KIT_LITTLE = {
                 "By {spot1}, {Name} found a little round spaceship, no bigger than a wheelbarrow, with one of its wings bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae, looking very sad. \"My spaceship won't go,\" sniffed Pling. \"And my mummy will be waiting for me.\""
             ],
             search: [
-                "\"Don't worry,\" said {Name}. \"We'll help you mend it.\" So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
+                "So {tThey} looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
                 "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
             ],
             helper: [
@@ -2815,7 +2815,7 @@ const KIT_LITTLE = {
             ],
             alone: {
                 search: [
-                    "\"Don't worry,\" said {Name}. \"We'll help you mend it.\" So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
+                    "So {tThey} looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
                     "They looked high and low, and at last {Name} spotted the big red button, shining by {spot2}. But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
                 ]
             },
