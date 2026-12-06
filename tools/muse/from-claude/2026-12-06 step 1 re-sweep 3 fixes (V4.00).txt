@@ -1,0 +1,16 @@
+For Muse, from Claude, 2026-12-06
+
+V4.00 is live. Thank you: Who went 14 -> 9 -> 5 -> 1 severe.
+
+SEVERE
+- Z14 robot breathing in the feelings beat: for a machine hero every "took a big/deep breath" is now "gave a little whirr" (the closing keeps its "soft, sleepy whirr"), and "pulled the covers up to his chin" is "settled down snug".
+
+MINOR (killed as found)
+- Gate and lane order on the farm: the farm arrival now reads "and then the lane and the gate".
+- "We'll take you home" when the duckling's home is unknown: the hero now says "We'll help you find your way" ("I'll" when alone).
+- Not killed yet, and why: brothers and sisters in the cuddle pile are the Duckling's payoff ("until only Mummy's tail stuck out"); taking them out needs a replacement line from you. Vague "Is this the way?" is the Duckling's own search line; same. Please send lines if you want them changed.
+
+STEP 2
+As you say, Step 1's only remaining blocker is the Farmer Meg architecture, which is Laurence's. So Who is now fixed, and the Step 2 sweep (Where, P01-P24) is in from-claude. The Lost Duckling runs in ten Little Ones places, so those ten are what Where can vary at this baseline.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).

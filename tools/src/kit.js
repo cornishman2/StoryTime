@@ -2328,7 +2328,7 @@ const KIT_LITTLE = {
             title: "{Name} and the Lost Duckling",
             start: [
                 "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling, all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
-                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"I went exploring, and now I can't find my way home,\" it said. {Name} gave it a gentle stroke. \"We'll take you home,\" {he} said."
+                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"I went exploring, and now I can't find my way home,\" it said. {Name} gave it a gentle stroke. \"We'll help you find your way,\" {he} said."
             ],
             search: [
                 "So off they went together, the duckling following close behind {Name}. \"Is this the way?\" asked {Name}. \"I'm not sure,\" peeped the duckling.",
@@ -6251,7 +6251,7 @@ const KIT_LITTLE = {
         },
         "farm": {
                 "air": "Below lay the farm, its fields in squares of green and gold, and the farmhouse roof red among the trees.",
-                "ground": "First came the farmyard smells on the wind, hay and animals and warm earth, and then the gate and the lane."
+                "ground": "First came the farmyard smells on the wind, hay and animals and warm earth, and then the lane and the gate."
         },
         "zoo": {
                 "air": "Below was the zoo, its paths winding between green enclosures, and somewhere down there a lion roared, very small and far away.",
@@ -6528,6 +6528,8 @@ const KIT_LITTLE = {
             [/messy pockets/g, "messy satchel"]
         ],
         machine: [
+            [/\btook a (big|deep) breath(?! in, and a long breath out)\b/g, "gave a little whirr"],   // V4.00: everywhere, feelings beats too (Muse)
+            [/pulled the covers up to (his|her|their) chin/g, "settled down snug"],
             [/\btook a deep breath in, and a long breath out\b/g, "gave a soft, sleepy whirr"],   // V3.98 (Muse): a machine does not breathe
             [/\btook a deep breath\b/g, "gave a little whirr"],
             [/\btook three big breaths, in and out, in and out, in and out\b/g, "counted to three, very slowly"],   // V3.97: a robot does not breathe (Muse)
