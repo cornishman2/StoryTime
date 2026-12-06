@@ -3055,8 +3055,8 @@ const KIT_LITTLE = {
             emoji: "🐣",
             title: "{Name} and the Golden Egg",
             start: [
-                "It was Easter morning, and the Easter Bunny had arrived {inPlace} for the Easter egg hunt. \"I have hidden seven painted eggs,\" she said, \"and one golden egg, for the littlest bunny of all. But oh dear! The golden one, I hid it somewhere special, and now I can't remember where!\"",
-                "On Easter morning, {Name} found the Easter Bunny sitting {inPlace}, looking very puzzled. \"I hid eight eggs for the Easter egg hunt,\" she said, \"seven painted ones, and one golden one, for my littlest bunny. The littlest bunny has been finding painted eggs all morning. But nobody can find the golden egg, not even me!\""
+                "It was the evening of Easter Day, and the Easter Bunny had arrived {inPlace} for the Easter egg hunt. \"I have hidden seven painted eggs,\" she said, \"and one golden egg, for the littlest bunny of all. But oh dear! The golden one, I hid it somewhere special, and now I can't remember where!\"",
+                "On the evening of Easter Day, {Name} found the Easter Bunny sitting {inPlace}, looking very puzzled. \"I hid eight eggs for the Easter egg hunt,\" she said, \"seven painted ones, and one golden one, for my littlest bunny. The littlest bunny has been finding painted eggs all day. But nobody can find the golden egg, not even me!\""
             ],
             search: [
                 "{Name} looked everywhere {inPlace}: by {spot1}, behind {spot2}, and in every nook and corner. {He} found a blue painted egg that somebody had already found, but no golden egg.",
@@ -5896,7 +5896,7 @@ const KIT_LITTLE = {
                 museum: "Even in the museum, it was snowing: snowflakes were landing softly on the great glass roof, high above the dinosaur's head."
             },
             end: [
-                "Back home, the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white."
+                "Outside the window, the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white."
             ]
         },
         summer: {
@@ -6560,7 +6560,7 @@ const KIT_LITTLE = {
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
-        star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
         race: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],
         alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
@@ -6649,6 +6649,7 @@ const KIT_LITTLE = {
     placeSwap: {
         garden: [   // V3.57: the garden is at its real size; its folk are named, not "the children" (Muse)
             [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the birds and the bees and the hedgehogs came hurrying home"],
+            [/the children and the animals/g, "the birds and the bees and the hedgehogs"],
             [/the grown-ups, who had not heard a single note, followed the children/g, "the slowest snails, who had not heard a single note, followed the others"],
             [/The littlest ones fetched little bits and pieces, the others fetched/g, "The sparrows fetched little bits and pieces, the squirrels fetched"],
             [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
@@ -6864,6 +6865,7 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         toyshop: [
+            [/\"They grow by ([^,]+), and they always make me smile\.\" So off they went to pick a big bunch/g, "\"There are some in a vase by $1, and they always make me smile.\" So off they went to fetch them"],   // V3.71: indoors, flowers are in a vase (Muse)
             [/"And mind the puddles\."/g, "\"And mind the marbles.\""],   // V3.43 (Muse)
             [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)
             [/very surprised beetle/g, "very surprised wind-up mouse"],
@@ -6911,6 +6913,7 @@ const KIT_LITTLE = {
             [/a sleepy snail and a busy little ant/g, "a sleepy teddy bear and a busy little wind-up mouse"]
         ],
         museum: [
+            [/\"They grow by ([^,]+), and they always make me smile\.\" So off they went to pick a big bunch/g, "\"There are some in a vase by $1, and they always make me smile.\" So off they went to fetch them"],   // V3.71: indoors, flowers are in a vase (Muse)
             [/"And mind the puddles\."/g, "\"And mind the velvet ropes.\""],   // V3.43 (Muse)
             [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)   // V3.23: Claude's draft after the toyshop's, checked by Muse
             [/very surprised beetle/g, "very surprised museum mouse"],
@@ -6954,6 +6957,7 @@ const KIT_LITTLE = {
             [/upturned bucket/g, "upturned rock"]
         ],
         castle: [
+            [/\"They grow by ([^,]+), and they always make me smile\.\" So off they went to pick a big bunch/g, "\"There are some in a vase by $1, and they always make me smile.\" So off they went to fetch them"],   // V3.71: indoors, flowers are in a vase (Muse)
             [/"And mind the puddles\."/g, "\"And mind the stairs.\""],   // V3.43 (Muse)
             [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)
             [
@@ -6980,6 +6984,7 @@ const KIT_LITTLE = {
             [/a sleepy snail and a busy little ant/g, "a sleepy dormouse and a busy little spider"]
         ],
         palace: [
+            [/\"They grow by ([^,]+), and they always make me smile\.\" So off they went to pick a big bunch/g, "\"There are some in a vase by $1, and they always make me smile.\" So off they went to fetch them"],   // V3.71: indoors, flowers are in a vase (Muse)
             [/"And mind the puddles\."/g, "\"And mind the polished floors.\""],   // V3.43 (Muse)
             [/A little bird had fallen out of its nest, and was cheeping for its mummy\. Very gently, (.+?) lifted it up and popped it back into the nest\. "There you go," (he|she|they|[A-Z]\w*) whispered\. And the mummy bird sang a thank-you song, just for (him|her|them)\./g, "A little mouse called Whisk had got her tail tangled in a ribbon, and was sitting very still, trying not to cry. Very gently, $1 untied the knot, one loop at a time. \"There you go,\" $2 whispered. Whisk gave a tiny bow, and scampered away with her tail held high."],   // V3.38: kindness indoors (Muse)
             [

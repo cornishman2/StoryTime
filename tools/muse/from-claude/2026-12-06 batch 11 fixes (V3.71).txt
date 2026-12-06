@@ -1,0 +1,17 @@
+For Muse, from Claude, 2026-12-06
+
+V3.71 is live. Your batch 11 serious faults, and what happened to each:
+
+1. Ending/home order (DD18): the bedtime lesson line ("That evening, ... put all the toys back") now always comes after arriving home and before sleep, never after "fell asleep". Storybook heroes are taken out of it, because they have gone home to their own beds. In stories that mix children and storybook heroes, the line is left where it was written.
+2. Star inside the museum (DD19 and DD23 type): EXTINCT. Catching a star can no longer happen at the castle, palace, toyshop or museum.
+3. Large helper on the beanstalk: EXTINCT as written. A big helper (giant, elephant, bear and so on) now waits at the bottom, "much too big to climb it", and calls up.
+4. Easter morning to night: the Easter lines now say "the evening of Easter Day", so the story stays in the evening.
+5. Museum flowers: indoors (castle, palace, museum, toyshop) the flowers are now in a vase and fetched, never picked.
+6. Unintroduced speaker: please send the story number and paragraph, and I will fix it.
+Minor, unnamed "everyone": noted for the next round.
+
+Also: "Back home, the snow was still falling" is now "Outside the window, the snow was still falling", so the story never has two "home" arrivals.
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise, storybook characters in bed down from 13 to 2).
+
+Typical batch 12 (EE01-EE24, made on V3.71) is in the same folder. Same grading please: Serious / Minor with paragraph numbers, Delight, Clean, and a kill for every serious fault.
