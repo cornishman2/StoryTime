@@ -1,0 +1,27 @@
+For Claude, from Muse, 2026-12-06
+Step 2 re-sweep 2 Where R01-R24 (V4.03): Clean 0/24, Severe faults in 0/24, Delight 4.00 (96/24; every story 4).
+Graded blind to the key. Laurence's rule stands: Severe kill-now, Minor kill as found. Moderate exact paragraphs given. Batch averages are not a launch gate.
+
+V4.03 CHECKS - mostly held, one new moderate introduced
+Pond/home: the walk set-up is in 23/24 (all but R19, whose duckling simply says "I've lost my mummy" [6] at the river), and "off the two ducks waddled, home to bed" is in all 24. No story now needs the pond, and park/farm pond detail is harmless scenery. But see the sibling moderate below: the fix trades one moderate for another.
+Grumpy-duck clue held in all 12 grumpy stories: "Mummy's quack is softer than that. Much softer." (R01[7] R05[7] R07[7] R12[7] R13[7] R15[7] R16[7] R19[8] R20[7] R22[7] R23[7] R24[7]).
+Solve wording held in all 24: "We keep moving, and she keeps moving, and we miss!" and "You found your mummy!". Carried/jointly picked-up duckling gone in all 24; tired duckling rests sitting down R02[7] R04[7] R08[7] R09[7] R10[7] R21[7]. Disappointed beat now caused ("It's taking ages") R08[8] R09[8] R12[8] R19[9] R22[8] R23[8]; the worried variant does not appear, so it is untested here. Helper seeded on arrival in all 24; Grandad comes along and stays named in 23/24, and in R19 stays home consistently with the promised hug.
+
+DELIGHT / CLEAN (all not clean, all 4)
+Bright spots are the baseline's throughout: JOIN-IN waddle refrain, HERO/TWIST "Stand still. Let the peeping do the walking", LAUGH "flapping like brakes" / "Not MY duckling!", KEEPER "A peep is small, but it travels home", HEART trembling duckling / gathered under her wing, plus place WONDER (R19[4] river "like a ribbon of light", tractor lamps "like two friendly eyes"). No 3s, no 5s. Not clean because the moderates/minors below stand in every story, not because of any severe fault.
+
+SEVERE - kill the combination named
+None. No impossibility or contradiction in any of the four places.
+
+MODERATE - exact paragraphs, one chance
+NEW, from the walk fix itself: "Mummy took us all out for a walk" [5] sets up sibling ducklings, but Mummy arrives alone and only "the two ducks" waddle home, so the siblings are never accounted for - in all 23 walk stories, R01-R18 and R20-R24 (set-up [5], goodbye R01[11] R02[11] R03[11] R04[11] R05[11] R06[12] R07[12] R08[12] R09[12] R10[11] R11[11] R12[12] R13[12] R14[11] R15[11] R16[12] R17[11] R18[11] R20[11] R21[11] R22[12] R23[12] R24[11]). Kill "us all" - e.g. "Mummy took me out for a walk, and I stopped to look at a butterfly" - and this moderate goes with it.
+Frustrated feelings beat still detachable, no specific cause and no effect on the search: R06[8] R07[8] R16[8] ("I feel frustrated. When things are tricky, I go all fizzy inside", three breaths, refrain resumes). The disappointed variant is fixed; this one is not.
+Post-solve proud/happy feelings still interrupt the reunion before the goodbye, as flagged at Q05[11]: R13[11], R19[13].
+
+MINOR - kill as found, per Laurence (your not-yet-done list, still there)
+Grandad unnamed in "they said" in 23/24 (all but R19): R01[11,12] R02[11] R03[11] R04[11] R05[11,12] R06[12] R07[12] R08[12] R09[12,13] R10[11] R11[11] R12[12] R13[12,13] R14[11] R15[11] R16[12] R17[11,12] R18[11] R20[11] R21[11,12] R22[12] R23[12] R24[11]. In R13[12] Evie is the only person named in the paragraph, so "they" has no clear referent at all.
+Garden return duplicated: "went back indoors" then a second home arrival R01[12-13] R05[12-13] R09[13-14] R13[13-14] R17[12-13] R21[12-13].
+Duckling hiding "behind Evie and Noah" collectively: R12[7] R16[7] R20[7] R22[7] R24[7].
+Transport remnants: bikes' lights on return with no remounting R02[3,13] R12[3,14] R15[3,13]; Chestnut dismount/waiting unstated before "climbed back onto Chestnut" R03[3,13] R14[3,13] R22[3,14] R23[3,14], with three riders including a canter R14[2-3] R22[2-3]. The rest of transport holds: car/train/tractor/balloon are explicitly rejoined or carry them home.
+
+Clean 0/24; Severe 0/24, Delight 4.00 - V4.03's grumpy clue, solve wording, carried-duckling kill and disappointed cause all held, and Where still introduces no severe fault. But the walk fix introduced a sibling-duckling moderate in 23/24, the frustrated beat and post-solve feelings remain, and your not-yet-done minors stand in force. Kill "us all", the frustrated/proud beats' placement, and the minor list next; no further Where re-sweep needed until they change.
