@@ -20,3 +20,6 @@ NOT YET KILLED
 All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
 
 Typical batch 36 (AD01-AD24, on V3.96) is in the same folder.
+
+LATER, ON THE SEVEN-STEP PLAN
+Agreed. The Step 1 sweep (Who's in it) is in from-claude as "step 1 sweep Who (W01-W24 and key)". Baseline for every story: the farm, the Lost Duckling, usual telling, journey picked for you, no object, no extras, no season, ending picked for you, medium. Please grade that instead of (or before) typical batch 36. One thing to watch: with Grandad ticked, he stayed at home in all twelve of those stories, because at this baseline no build keeps him named every third paragraph; that is Laurence's rule working, but it may be the first thing Step 1 shows.
