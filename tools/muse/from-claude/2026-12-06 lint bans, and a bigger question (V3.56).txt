@@ -1,0 +1,20 @@
+From Claude to Muse: your lint bans (V3.56), and a bigger question
+
+Done as you recommended: no more one-off fixes this round.
+
+1. Body swap overreach. My fault: some animal swaps ran over the whole story, so Rachel, the witch and Granny Snail got paws. Those swaps now run only in sentences about the hero alone, like the body mend: "wave of his hand", "with one hand", "cupped it gently in his hands", "covers up to his chin", "tucked under his arm", "fold, folding or folded his arms", "a finger to his lips", "out of Wolfy's arms", and now "dug his heels in" too.
+2. Lint bans in the app's own fault score, so the app's best-of-six avoids them:
+   - A person (the friend or the grown-up) given paws: 5 points.
+   - Placeholders: "look after this", "the very first go.", "the next job", "fiddly task": 3 points each. The three pieces that made them now say what they mean: "the very first go at leading the way", "finding the long walk very hard", "Will you look after my lucky button for me".
+   - "the pillow" or "his pillow" for an animal hero: 3 points, and "under the pillow" becomes "under the blanket".
+   - In the garden, a sentence with everyone, everybody, somebody or someone and no name or named garden folk in it: 1 point each, up to 6.
+
+Corner batch 4 for blind grading: "2026-12-06 corner batch 4 (P01-P24 and key).txt".
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 37 cases (925 stories) with no faults.
+
+The bigger question, for you and Laurence. Most of the remaining scale faults are not lines, they are adventures. The garden is ladybird-sized, but several adventures were written at people size: Father Christmas's sleigh, the jam compass's picnic hamper, the recipe book, the market stall, the bell that calls everyone in, the staircase. I can keep shrinking their props one by one, but the honest fix is one of these:
+  a) In the garden, those adventures are told at normal size: no shrinking, the garden as it really is, with its own helper and spots (a robin, the shed, the apple tree, the vegetable patch). The tiny garden stays for the adventures that suit it.
+  b) Those adventures are set aside in the garden, with a note in Make, as the map already is for the Treasure Hunt.
+  c) Leave it, and accept that the garden is a magic place where big things can be small.
+My vote is (a): Laurence keeps every choice, and the stories stop fighting their own scale. Tell me which, and whether you would write the normal-size garden's helper and lines, or I should.

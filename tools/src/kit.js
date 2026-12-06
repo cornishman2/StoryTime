@@ -3560,7 +3560,7 @@ const KIT_LITTLE = {
             intro: "Sometimes, {Name} got cross very quickly. When things went wrong, {he} would stamp {his} feet and go red in the face, like a little kettle about to boil.",
             wobble: [
                 "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {pal} said, \"Let's take a big breath together.\" In... and out. And the crossness began to fizzle away.",
-                "\"It's not fair!\" said {Name}, going red in the face, when {pal} got the very first go. Then {he} stopped. {He} counted slowly: one, two, three, four, five. And by the time {he} got to five, {he} felt calm again."
+                "\"It's not fair!\" said {Name}, going red in the face, when {pal} got the very first go at leading the way. Then {he} stopped. {He} counted slowly: one, two, three, four, five. And by the time {he} got to five, {he} felt calm again."
             ],
             overcome: [
                 "Before they set off for home, {Name} said, \"Tonight, I felt cross, but I stopped, and I calmed down all by myself.\" \"That was very grown-up,\" said {friend}. {Name} felt proud and calm, like a still pond.",
@@ -6519,6 +6519,22 @@ const KIT_LITTLE = {
     // V3.36: compatibility (Muse). What kind each storybook hero is, and what changes for that kind.
     // A story whose heroes are all of one kind gets that kind's swaps, so shared pieces never give a dog a bedroom.
     heroKind: { wolfy: "animal", bunny: "animal", hedgehog: "animal", dragon: "animal", robot: "machine", knight: "person", pirate: "person", buttercup: "fairy" },
+    heroSwap: {   // V3.56: swaps for the hero's own body, used only in sentences about the hero alone (Muse: no paws for Rachel or the witch)
+        animal: [
+            [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
+            [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],
+            [/\bwith one hand\b/g, "with one paw"],
+            [/pulled the covers up to (his|her|their) chin/g, "tucked $1 nose under $1 tail"],
+            [/Tucked under (his|her|their) arm, /g, "Tucked in $1 little satchel, "],
+            [/\bfold (his|her|their) arms\b/g, "plant $1 paws firmly"],
+            [/\bfolding (his|her|their) arms\b/g, "planting $1 paws firmly"],
+            [/\bfolded (his|her|their) arms\b/g, "planted $1 paws firmly"],
+            [/(\w+) put a finger to (his|her|their) lips\./g, "$1 held up a paw, for quiet."],
+            [/went wobbling right out of (\w+)'s arms/g, "went wobbling right out from between $1's paws"],
+            [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
+            [/\bdug (his|her|their) heels in\b/g, "dug $1 paws in"]
+        ]
+    },
     soloSwap: [   // V3.47: one hero alone, with nobody along (Muse)
         [/Everyone squeezed underneath, giggling very quietly,/g, "{Name} slipped underneath, trying very hard not to giggle,"],
         [/the storm grew louder and wilder, and everyone huddled close together\./g, "the storm grew louder and wilder, and {Name} huddled down, small and snug."],
@@ -6540,8 +6556,6 @@ const KIT_LITTLE = {
             [/\blooked out of the window\b/g, "looked up"],
             [/\bpeeped in through the window\b/g, "peeped down"],
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
-            [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
-            [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],   // V3.48 (Muse)
             [/\b(Wolfy|Bun|Pip|Prickles|Ember|He|She) had a handful of\b/g, "$1 had a pawful of"],   // V3.49 (Muse)
             [/gently tapped (him|her|them) on the shoulder/g, "gently nudged $1 with a nose"],
             [/poured (.+?) a mug to warm (their|his|her) hands on/g, "poured $1 a little bowl of something warm to lap up"],   // V3.51
@@ -6550,18 +6564,10 @@ const KIT_LITTLE = {
             [/\b(His|Her|Their) boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow\./g, "$1 toys had been mended! The hole was sewn up with tiny, tiny stitches, and the squeak was back."],
             [/\bin (his|her) hair\b/g, "in $1 fur"],   // V3.47 (V3.54: not "their", which takes in the grown-up)
             [/\bhair clip\b/g, "collar bell"],   // V3.54 (Muse, corner batch)
+            [/\bunder (the|his|her|their) pillow\b/g, "under $1 blanket"],   // V3.56: no pillow in a kennel (Muse)
             [/right off (\w+)'s head/g, "right off $1's collar"],
-            [/\bwith one hand\b/g, "with one paw"],
-            [/pulled the covers up to (his|her|their) chin/g, "tucked $1 nose under $1 tail"],
-            [/Tucked under (his|her|their) arm, /g, "Tucked in $1 little satchel, "],
-            [/\bfold (his|her|their) arms\b/g, "plant $1 paws firmly"],
-            [/\bfolding (his|her|their) arms\b/g, "planting $1 paws firmly"],
-            [/\bfolded (his|her|their) arms\b/g, "planted $1 paws firmly"],
-            [/(\w+) put a finger to (his|her|their) lips\./g, "$1 held up a paw, for quiet."],
-            [/went wobbling right out of (\w+)'s arms/g, "went wobbling right out from between $1's paws"],   // V3.55
             [/a pair of magic seven-league boots, small and red and a little bit scuffed/g, "four magic seven-league bootees, one for each paw, small and red and a little bit scuffed"],
             [/seven-league boots/g, "seven-league bootees"],   // V3.46: paws for animals
-            [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
             [/(\w+)'s pockets were always full of things/g, "$1 always carried a little satchel, full of things"],   // V3.45: no pockets for an animal (Muse)
             [/'s pockets went rattle/g, "'s satchel went rattle"],
             [/into (his|her|their) pockets, past/g, "into $1 satchel, past"],
@@ -7045,7 +7051,7 @@ const KIT_LITTLE = {
             emoji: "🐢",
             intro: "{Name} was wonderfully patient. {He} could wait, and wait, without a single grumble.",
             moment: [
-                "{pal} was finding the next job very hard, and getting slower and slower. But {Name} waited patiently, right beside {palHim}. \"There's no hurry,\" {he} said. \"We'll do it together.\"",
+                "{pal} was finding the long walk very hard, and getting slower and slower. But {Name} waited patiently, right beside {palHim}. \"There's no hurry,\" {he} said. \"We'll do it together.\"",
                 "{pal} was trying to do something very fiddly, and getting crosser and crosser. {Name} sat down beside {palHim} and said, \"Let's do it slowly, one little bit at a time.\" And because {Name} was so patient, they got it in the end."
             ],
             end: "{Name} had learned that slow and steady is often the very best way."
@@ -7095,7 +7101,7 @@ const KIT_LITTLE = {
             emoji: "🤞",
             intro: "You could always count on {Name}. If {Name} made a promise, it was kept.",
             moment: [
-                "\"Will you look after this for me, just for a moment?\" asked {pal}. \"I promise,\" said {Name}. And {he} held it carefully the whole time, and gave it back safe and sound. Everyone knew they could count on {Name}.",
+                "\"Will you look after my lucky button for me, just for a moment?\" asked {pal}. \"I promise,\" said {Name}. And {he} held it carefully the whole time, and gave it back safe and sound. Everyone knew they could count on {Name}.",
                 "{Name} had promised to help, and {he} kept on helping, even when it got tricky, and even when everybody else wanted to stop. \"I promised,\" said {Name}. \"So I'll keep going.\""
             ],
             end: "A promise kept, {Name} thought, is one of the best things in the world."
