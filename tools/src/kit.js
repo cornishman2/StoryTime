@@ -2076,8 +2076,7 @@ const KIT_LITTLE = {
                 "a tiny, tiny hat, dropped by an elf"
             ],
             setback: [
-                "{Name} watched and watched, but nobody came. {He} waited, and waited, until {his} eyes grew heavy, and {his} head began to nod. \"I'm not asleep,\" {he} mumbled. \"I'm just resting my eyes.\"",
-                "Then {Name} heard a tiny sound, and sat up very fast. But it was only {his} own tummy, rumbling. \"Oh,\" whispered {Name}, and lay back down again, and waited."
+                "{Name} watched and watched, but nobody came. {He} waited, and waited, until {his} eyes grew heavy, and {his} head began to nod. \"I'm not asleep,\" {he} mumbled. \"I'm just resting my eyes.\""
             ],
             startTok: {
                 mended: [
@@ -2086,7 +2085,6 @@ const KIT_LITTLE = {
                 ]
             },
             stay: true,
-            papa: "{papa} covered {papaHis} eyes with both hands, the way little children do, because if {papaHe} couldn't see the elves, then perhaps the elves couldn't see {papaHim}. \"Can they see me?\" {papaHe} whispered. \"Only all of you,\" whispered {Name}.",
             refrain: [
                 "\"Snip and snap and stitch and sew,\" said {Name} sleepily. \"Who could mend them? I'd love to know!\"",
                 "\"Snip and snap and stitch and sew,\" whispered {Name}. \"Who's been mending? I'd love to know!\"",
@@ -2445,7 +2443,6 @@ const KIT_LITTLE = {
                 "\"Croak, croak, nobody gets past me!\" sang Bertram again, grinning. \"Not you, not you, and not even a flea!\"",
                 "\"Croak, croak,\" sang Bertram. \"You got past me, and so did the flea!\""
             ],
-            strong: "{Name} thought about lifting Bertram out of the way with {his} super strength. But that wouldn't be kind, and {Name} was always kind with {his} strength. \"We'll think of something cleverer,\" {he} said.",
             fly: "{Name} tried flying over the top, but Bertram puffed out a great big breath, and blew {him} gently back down again. \"We'll have to be clever instead,\" said {Name}.",
             withNaughty: {
                 title: "{Name} and the Clever Trick",
@@ -3863,7 +3860,7 @@ const KIT_LITTLE = {
             ],
             magic: " Then {tThey} went higher and higher, so high that the birds below looked like tiny dots.",
             setoff: "{Name} climbed into the basket of a big, round hot-air balloon, striped red and yellow, with {friend} close behind. Whoosh went the burner, and the balloon rose gently up into the sky.",
-            journey: "{TThey} floated over fields and forests, rivers and towns, so quietly that {tThey} could hear the birds singing below. People waved up, and {tThey} waved back.{magic} Then the balloon drifted gently down, and landed {inPlace} with a soft bump.",
+            journey: "{TThey} floated over fields and forests, rivers and towns, so quietly that {tThey} could hear the birds singing below.{magic} Then the balloon drifted gently down, and landed {inPlace} with a soft bump.",
             home: "Then the balloon carried {tThem} home, drifting slowly through the starry sky.",
             onway: [
                 "Then the wind changed, and the balloon began to drift the wrong way, towards a big grey cloud. \"Oh no,\" said {Name}. \"We need to go higher!\" So {he} pulled the cord, whoosh went the burner, and up {tThey} rose, over the top of the cloud, and back on {tTheir} way."
@@ -3903,7 +3900,7 @@ const KIT_LITTLE = {
             ],
             magic: " When the road came to an end, something magical happened: a shimmering rainbow road appeared, and {tThey} carried on along it, up and up, all the way.",
             setoff: "{Name} climbed into the little red car, with {friend} in the seat alongside. Beep, beep! Off {tThey} drove, waving goodbye, with the windows down and the breeze in {tTheir} hair.",
-            journey: "{TThey} drove along winding lanes, past fields of sleepy sheep and cottages with smoke curling from their chimneys. {TThey} sang songs, counted cows, and played I-spy with the world going by.{magic} At last, {tThey} arrived {inPlace}.",
+            journey: "{TThey} drove along winding lanes, past fields of sleepy sheep and cottages with smoke curling from their chimneys.{magic} At last, {tThey} arrived {inPlace}.",
             home: "Then {tThey} climbed back into the little red car, and drove slowly home through the quiet, starry night, with the headlights making a path of gold.",
             onway: [
                 "Then the little red car went bump, and then wobble, wobble, wobble. A flat tyre! \"Oh no,\" said {Name}. So {tEvery} climbed out and {tHelpedChange} the wheel, turning the nuts round and round, until the new wheel was on, and off {tThey} drove again.",
@@ -3995,7 +3992,7 @@ const KIT_LITTLE = {
             natural: ["forest", "beach", "castle", "desert", "northpole", "mountain", "pudding", "farm"],
             magic: " When the road came to an end, something magical happened: a shimmering rainbow road appeared, and {tThey} carried on along it, up and up, all the way.",
             setoff: "{Name} climbed up into the cab of a big green tractor, with {friend} squeezed in alongside. Brrrm, brrrm went the engine, and off {tThey} rumbled down the farm track.",
-            journey: "The tractor rumbled along muddy lanes, past cows and sheep and a field of tall sunflowers. The farmer waved, and the big wheels went bump, bump over the puddles, splash!{magic} At last, the tractor chugged to a stop, and {tThey} climbed down {inPlace}.",
+            journey: "The tractor rumbled along muddy lanes, past cows and sheep and a field of tall sunflowers. The big wheels went bump, bump over the puddles, splash!{magic} At last, the tractor chugged to a stop, and {tThey} climbed down {inPlace}.",
             home: "Then the big green tractor carried {tThem} home, rumbling softly down the lanes, with its lamps glowing like two friendly eyes in the dark.",
             onway: [
                 "Then, squelch! The big back wheel sank deep into the mud, and the tractor wouldn't move. Brrrm, brrrm went the engine, but {tThey} {tWere} stuck. So {Name} found some old planks, and pushed the planks under the wheel, and with one more brrrm, out the tractor came. Hooray!",
@@ -6489,7 +6486,7 @@ const KIT_LITTLE = {
         storm: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "witchland", "pudding"],   // V3.84 (Muse: place/scale)
         door: ["garden", "park", "forest", "river", "beach", "farm", "zoo"],   // V3.77: the magic door is walked to, so home is a walk too (Muse)
         bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],   // V3.81: no wishes in space (Muse)
+        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],   // V3.86: wishes under the open sky (Muse)
         elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
         treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland", "sea"],   // V3.76: only dig where there is ground to dig (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],

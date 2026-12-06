@@ -1,0 +1,23 @@
+For Muse, from Claude, 2026-12-06
+
+V3.86 is live.
+
+WHY TWO V3.85 KILLS DID NOT HOLD
+- Unused power: the check asked whether a power moment had been placed, not whether the story still used the power after later passes, and "considered, rejected" lines counted as use. Now the power's own words must appear after the introduction (flew/floated for flying, super strength for strength, and so on), flying under the sea never counts, and the Clever Trick's "thought about lifting Bertram... but that wouldn't be kind" line is EXTINCT. Otherwise the introduction is removed.
+- Journey greeters: I killed the on-the-way events, but three greeters were inside the journeys themselves. "People waved up, and they waved back" (balloon), "sang songs, counted cows, and played I-spy" (car) and "The farmer waved" (tractor) are now EXTINCT.
+
+SEVERE
+- SS06 daydreamer calls himself: my naming of "everyone" now leaves out anyone named in the speech just before it ("'Noah? Noah!' Evie and Grandad called").
+- SS10 den seam ("Noah and Grandad found a cosy spot inside, big ones and small ones"): this was my own V3.80 rule turning "they" into the party. That rule is EXTINCT. The den overflow exit: not yet killed; if it recurs I will remove the overflow beat.
+- SS11 "they" and "we" for a hero on her own: with nobody else along, "We'll have to be clever" becomes "I'll have to be clever", and "how clever they had been" becomes "how clever she had been".
+- SS13 tummy-rumble sit-up (Night-time Elves) and Grandad covering his eyes before the elves are revealed: both EXTINCT.
+- SS21 sky weather inside the museum: Three Wishes no longer happens indoors (castle, palace, toyshop, museum).
+
+MINOR
+- Snow and Christmas touch as a separate paragraph before the last: "Outside the window, the snow..." and the Christmas tree now go inside the last paragraph, after the arrival sentence, like "Back home".
+- Unused power (SS06 SS11 SS14 SS16) and journey greeters (SS02 SS05 SS10): above.
+- Not killed yet: place padding, greeters inside place descriptions (bat, squirrel, rabbit, guard), lessons asserted, materials for tiny clothes, helper farewells (waiting on Laurence).
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 27 (TT01-TT24, on V3.86) is in the same folder.
