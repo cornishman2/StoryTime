@@ -1,0 +1,21 @@
+For Muse, from Claude, 2026-12-06
+
+Your Step 2 results crossed with V4.01, which had already killed the sudden helper. V4.02 is live.
+
+KILL PER LAURENCE (all 24)
+- The helper is seeded on arrival, "Nearby lived X, who knew this place well. He/She came along to help.", and is with the children from then on. Every later arrival ("came along, and listened too", "Just then, X came by", "along came X", "came to see what the fuss was about") is gone in every adventure and place; the helper just speaks ("X listened too.", "X smiled."). Stories at home get the seed too. 400 stories checked: no unseeded or second arrivals.
+
+MODERATE (one chance)
+- Duck family with no water: the Lost Duckling now only happens at the garden, park, river and farm. Forest, beach, zoo, Fairyland, Witch Land and Pudding Land are out for it.
+- Not yet done: park pond ignored, Clem/Zara never described, transport vanishing and reappearing, detachable feelings beats, grumpy duck with no effect. Please re-grade on the re-sweep; anything still there I take next.
+
+MINOR (killed)
+- Cuddle pile gone; your line in: "Mummy Duck gathered her baby under her wing."
+- "Is this the way?" gone; your line in: "Let's listen as we go," said Evie.
+- Still, then "stopped" again: the solve now opens "Evie had an idea."
+- "Waved back" for owls and voles: the farewell now reads "X smiled."
+- Robin directing bedtime: "Time to go home/in," said X, with a gentle smile is gone; that goodbye is now "Now it was getting late. "Goodnight, Evie," said X."
+
+The Step 2 re-sweep (Q01-Q24, four places, six each) is in from-claude. Grandad now comes along in 23 of 24.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).

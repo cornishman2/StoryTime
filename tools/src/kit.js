@@ -2331,15 +2331,15 @@ const KIT_LITTLE = {
                 "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"I went exploring, and now I can't find my way home,\" it said. {Name} gave it a gentle stroke. \"We'll help you find your way,\" {he} said."
             ],
             search: [
-                "So off they went together, the duckling following close behind {Name}. \"Is this the way?\" asked {Name}. \"I'm not sure,\" peeped the duckling.",
+                "So off they went together, the duckling following close behind {Name}. \"Let's listen as we go,\" said {Name}.",
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [
                 "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!\""
             ],
             solve: [
-                "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
-                "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
+                "{Name} had an idea. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
+                "{Name} had an idea. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
             ],
             step: "some big webbed footprints, much too big to be the duckling's",
             steps: ["some big webbed footprints, much too big to be the duckling's"],
@@ -3072,7 +3072,7 @@ const KIT_LITTLE = {
     ],
     goingHome: [
         "Now it was getting late, and the sky was dark and full of stars. {Name} and {friend} said goodbye to {helper}, and set off for {home}, yawning big, big yawns. {naughtyBye}",
-        "\"Time to go home,\" said {helper}, with a gentle smile. \"Goodnight, {NameAll}.\" \"Goodnight,\" {tThey} said, and {tThey} went slowly home to {home}, under a sky full of sleepy stars. {naughtyBye}",
+        "Now it was getting late. \"Goodnight, {NameAll},\" said {helper}. \"Goodnight,\" {tThey} said, and {tThey} went slowly home to {home}, under a sky full of sleepy stars. {naughtyBye}",
         "A soft, silvery light lit the way home. {Name} and {friend} waved goodbye to {place}. \"We'll come back another day,\" {Name} promised. {naughtyBye}"
     ],
     sleepy: [
@@ -6472,7 +6472,7 @@ const KIT_LITTLE = {
         treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland"],   // V3.92 (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         rainbow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
-        duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.92 (Muse)
+        duckling: ["garden", "park", "river", "farm"],   // V4.02: only places with a pond or water for Mummy Duck (Muse)
         lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.92 (Muse)
         trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "witchland", "pudding"],   // V3.92 (Muse)
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
@@ -6574,7 +6574,6 @@ const KIT_LITTLE = {
         garden: [   // V3.57: the garden is at its real size; its folk are named, not "the children" (Muse)
             [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the birds and the bees and the hedgehogs came hurrying home"],
             [/the children and the animals/g, "the birds and the bees and the hedgehogs"],
-            [/"Time to go home," said ([^,]+), with a gentle smile\./g, '"Time to go in," said $1, with a gentle smile.'],   // V3.73: the garden is home (Muse)
             [/went slowly home(?: to [^,]+)?, under a sky full of sleepy stars/g, "went back indoors, under a sky full of sleepy stars"],
             [/the grown-ups, who had not heard a single note, followed the children/g, "the slowest snails, who had not heard a single note, followed the others"],
             [/The littlest ones fetched little bits and pieces, the others fetched/g, "The sparrows fetched little bits and pieces, the squirrels fetched"],

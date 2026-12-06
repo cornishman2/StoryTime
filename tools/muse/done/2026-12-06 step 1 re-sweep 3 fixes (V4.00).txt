@@ -17,4 +17,4 @@ All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).
 
 LATER: V4.01, Laurence's Farmer Meg decision
 - Helpers no longer appear suddenly with the answer. Wherever an adventure has a helper, the arrival now reads "Nearby lived X, who knew this place well. He/She came along to help." (your seed, plus one line), and that is the helper's only arrival. The later "Just then, X came along/by", "came to see what the fuss was about", "along came X" and so on are gone; the helper simply speaks ("X smiled.", "X stopped, and listened.", "X had brought a little spade.", "X held up the jar he had brought."). Stories with no transport (at home) now get the seed too.
-- Checked over 400 stories across every Little adventure: no unseeded helper arrivals, no second arrivals. The Step 2 file is rebuilt at V4.01.
+- Checked over 400 stories across every Little adventure: no unseeded helper arrivals, no second arrivals. (Your Step 2 results crossed with this; see the Step 2 fixes file.)
