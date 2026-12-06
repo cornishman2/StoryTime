@@ -2341,8 +2341,7 @@ const KIT_LITTLE = {
                 "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
                 "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
             ],
-            step: "some big webbed footprints, much too big to be the duckling's",
-            steps: ["some big webbed footprints, much too big to be the duckling's"],
+            // V4.06: no step (Muse takeover): the webbed footprints were found by find beats and never used — the solve is listening, not tracking — so the unused find class is extinct for this adventure.
             setback: [
                 "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid in the grass, trembling. \"Mummy's quack is softer than that,\" it peeped. \"Much softer.\"",
                 "The duckling was getting tired, and moving slower and slower. \"I can't keep up any more,\" it peeped, and stopped still. So they all sat down for a little rest, until the duckling was ready to waddle on.",
@@ -3154,7 +3153,6 @@ const KIT_LITTLE = {
             full: "{a_friend} called {friendName}",
             hello: "fluffed up {fhis} feathers and hooted",
             skill: [
-                "{friend} flew up high, and circled round and round, looking down with {fhis} big round eyes. \"Twit-twoo!\" {fhe} called. \"I can see the way from up here. Follow me!\" And down {fhe} flew again, to show everyone.",
                 "{friend} was a very clever little owl. {FHe} blinked {fhis} big eyes and thought for a moment. \"I have an idea,\" {fhe} hooted. \"Let's all stop, and listen, and look, very carefully.\" So they did, and everything felt a little bit clearer."
             ],
             bed: "{friend} settled on the windowsill, tucked {fhis} head under {fhis} wing, and gave one last, soft \"Twit-twoo.\"",
@@ -3458,17 +3456,13 @@ const KIT_LITTLE = {
             emoji: "🙈",
             intro: "{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.",
             wobble: [
-                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered.",
-                "{Name} wanted to say hello to {helper}, but the word felt stuck, somewhere behind {his} teeth. So {he} waved instead, a very small wave, and hoped it was enough."
+                "When {helper} said hello, {Name} went quiet and looked at {his} feet. {His} tummy fluttered. {friend} gave {him} a gentle squeeze. \"You can do it,\" {fhe} whispered."
             ],
             overcome: [
                 "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! \"You were so brave today,\" said {friend}. {Name} smiled a big, proud smile.",
                 "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
-            ],
-            brave: [
-                "And then {Name} did something brave. {He} took a deep breath, lifted up {his} chin, and said, \"Hello.\" {His} voice was small, but it was there, and {helper} gave {him} the warmest smile.",   // V3.37: the helper, not an unnamed newcomer (Muse)
-                "And then {Name} did something brave. {He} took a deep breath, and went over to {helper}. \"Hello,\" {he} said. \"Would you like to join in?\" {His} voice was small, but it was there."
             ]
+            // V4.06: the shy greeting beats are extinct (Muse takeover): the "say hello to {helper}" wobble and both brave hellos always landed after the helper had already arrived and spoken, so the greeting was out of order in every story that used them.
         },
         dark: {
             label: "Scared of the dark",
