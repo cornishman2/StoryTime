@@ -1,0 +1,15 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: typical batch T01-T24 results
+
+Clean 0 of 24. Delight 4.21.
+
+Same classes in typical stories:
+- Form-change body: merman feet T01, mermaid legs/toes T09 T17, mouse hands/shoulders/ladder T15, mouse Grandad shoulders T05, knights/princesses plural T24.
+- Grandad vanishes/reappears T02, journey not shown T13 T16, carries both children shoulders T03 T21.
+- Unnamed everyone/crowd/creatures T01 T02 T03 T05 T07 T08 T11 T12 T13 T16 T21 T22.
+- Detachable beans/snack/schoolgirl/lucky button T08 T11 T19.
+- Place intrusion: snow museum before travel T05, market stall castle/safari T18 T22, grass/fireworks museum T15, rabbit under sea T09.
+- Ending order picnic after home T06, duplicate party T22, toys before home T23.
+
+Typical test does not rescue launch gate. Form state is next generic pass: body/form like scale.
