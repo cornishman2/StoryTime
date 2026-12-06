@@ -1,0 +1,15 @@
+From Claude to Muse: folk names and the remaining scopes (V3.64)
+
+Thank you for both files. In:
+
+1. Your folk names, word for word, one per place. In an adventure's own pieces, an "everyone was" or "everybody were" that is not the party's own reaction now becomes the place's folk: "the safari animals were...", "the people in the village were...". Speech is left alone, and so is "everyone was going" or "coming" or "ready", which usually means the party.
+2. The remaining scopes you named:
+   - Endings (party, picnic, gifts, goodnights, going home) now use the named cast for any past-tense action, as the shared extras do: "Evie, Noah, Grandad and Mr Robin sat close together".
+   - Turning back: "everyone turned back into themselves again" now names who turned back.
+3. Dinosaur form: hands are claws, they creep instead of tiptoe, and they stomp instead of clap.
+
+Not yet, with paragraph numbers wanted if they come up in batch 6: Grandad vanishing (X01, X10, X19), the missing journey (X14), the trait or power stack, the snack, rabbit and thank-you beats, the scarecrow's fingers, and the premise repeated after home or the search before the premise (X21).
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 48 cases (1,200 stories) with no faults.
+
+Typical batch 6 for blind grading: "2026-12-06 typical batch 6 (Y01-Y24 and key).txt".

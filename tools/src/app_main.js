@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.63';
+const APP_VERSION = '3.64';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -591,9 +591,12 @@ function buildStory(o) {
     let deferWob = null; const waitHelper = [];   // V3.44: a worry about someone else waits until the helper is there to be that someone
     const castAll = (f, id) => { const hn = P.helper && segs.some(x => /^helper\./.test(x)) ? String(P.helperShort || P.helper) : '', cast = names.concat(F.none || F.pal ? [] : [F.name], F.pal ? [F.name] : [], papa ? [cap(String(papa.name).trim())] : [], hn ? [hn] : []).filter((x, i, a) => x && a.indexOf(x) === i);   // V3.58: "everyone" in a shared extra is the cast who are there (Muse)
         if (cast.length < 2 || cast.length > 5 || /\n/.test(f)) return f; /* V3.63: twins too, and up to five; a question with its answers keeps its lines */ const aboutHero = /^(qtrouble|qsave|wwob|wover|wbrave|smoment)\./.test(String(id));   // in a beat about the hero's own trait, "everyone" are the others
-        return f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.split(/(?<=[.!?])\s+/).map(x => { const who = cast.filter(c => !x.includes(c) && !(aboutHero && names.includes(c))); if (!who.length) return x; const L = andList(who), pl = who.length > 1;   // never inside speech: "everyone makes mistakes" is meant
-            const VB = GATED.test(String(id)) ? '\\w+ed|was|were|had|came|went|sat|ran|felt|saw|could|would|knew|stood|held|took|gave|got|began|fell|grew|made|found|said|wondered|listened|cheered|watched|clapped|stopped|turned' : 'laughed|giggled|gasped|cheered|clapped|sat|watched|listened|stopped|helped|smiled|waved|hugged|sang|danced|joined'; /* V3.63: in an adventure's own pieces, only the party's own reactions; a place's folk may be meant otherwise */
-            return x.replace(new RegExp("\\b(Everyone|everyone|Everybody|everybody)\\b(?! else)(?!'s)(?= (" + VB + ")\\b)( was\\b)?", 'g'), (m, e, v, w) => L + (w ? (pl ? ' were' : ' was') : '')); }).join(' ')).join(''); };   // only in the telling (past tense); "everyone finds things hard" is a truth, not a crowd
+        const full = GATED.test(String(id)) || /^(end|gnight|gback|thome)\b/.test(String(id));
+        f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.split(/(?<=[.!?])\s+/).map(x => { const who = cast.filter(c => !x.includes(c) && !(aboutHero && names.includes(c))); if (!who.length) return x; const L = andList(who), pl = who.length > 1;   // never inside speech: "everyone makes mistakes" is meant
+            const VB = full ? '\\w+ed|was|were|had|came|went|sat|ran|felt|saw|could|would|knew|stood|held|took|gave|got|began|fell|grew|made|found|said|wondered|listened|cheered|watched|clapped|stopped|turned' : 'laughed|giggled|gasped|cheered|clapped|sat|watched|listened|stopped|helped|smiled|waved|hugged|sang|danced|joined'; /* V3.63: in an adventure's own pieces, only the party's own reactions; a place's folk may be meant otherwise */
+            return x.replace(new RegExp("\\b(Everyone|everyone|Everybody|everybody)\\b(?! else)(?!'s)(?= (" + VB + ")\\b)( was\\b)?", 'g'), (m, e, v, w) => L + (w ? (pl ? ' were' : ' was') : '')).replace(/\b(everyone|everybody) turned back into themselves\b/gi, L + ' turned back into themselves'); }).join(' ')).join('');
+        if (!full && PLACE_FOLK[placeK]) { const fk = PLACE_FOLK[placeK]; f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[.!?] )(Everyone|Everybody) (was|were)\b/g, (m, a, e, v) => a + cap(fk) + ' were').replace(/\b(everyone|everybody) (was|were)\b(?! (going|coming|ready))/g, fk + ' were')).join(''); }   /* V3.64: the place's own folk (Muse) */
+        return f; };   // only in the telling (past tense); "everyone finds things hard" is a truth, not a crowd
     const orphan = (f, id) => GATED.test(String(id)) && /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b|^[a-z]|^\W*(felt|was|were) /.test(f);   // V3.47: a beat whose opening was lost (Muse)
     const toPal = (text, id) => F.none && GATED.test(String(id)) && /\{(friend|fhe|fhis|fhim)\}/.test(text) && !/\{(FHe|FHis|friendS)\}/.test(text) ? String(text).replace(/\{friend\}/g, '{pal}').replace(/\{fhe\}/g, '{palHe}').replace(/\{fhis\}/g, '{palHis}').replace(/\{fhim\}/g, '{palHim}') : text;   // V3.47: with no friend, someone who is there stands in (Muse: atomic beats)
     const helperMet = () => segs.some(x => /^helper\./.test(x)), needsHelper = (t, id) => GATED.test(String(id)) && /\{(helper|hshe|hhis|hhim)\}/.test(String(t)) && !helperMet();   // V3.59: an extra that uses the helper waits until the helper has been met (Muse)
@@ -1305,6 +1308,7 @@ function tiles(group, obj, cls) {
         return `<button class="tile ${on ? 'on' : ''}" onclick="choose('${group}','${k}')">${badgeHtml ? `<span class="e">${badgeHtml}</span>` : `<span class="e">${o.emoji}</span>`}<span>${esc(o.label)}</span></button>`; }).join('')}</div>`;
 }
 /** V3.62: where an adventure can happen (Muse's table), and the two-extras limit (Laurence: simplify instead of patch). */
+const PLACE_FOLK = {"Subject": "folk names for each place", "garden": "the garden birds", "park": "the people in the park", "forest": "the forest animals", "river": "the river animals", "beach": "the people on the beach", "farm": "the farm animals", "zoo": "the zoo animals", "mountain": "the mountain animals", "castle": "the people in the castle", "palace": "the people in the palace", "desert": "the desert animals", "jungle": "the jungle animals", "sea": "the sea creatures", "northpole": "the polar animals", "france": "the people in the village", "australia": "the Australian animals", "kenya": "the safari animals", "japan": "the people in the village", "usa": "the people in the town", "moon": "the moon folk", "space": "the space folk", "planet": "the planet folk", "faraway": "the people of the faraway land", "dino": "the dinosaurs", "toyshop": "the toys in the shop", "museum": "the people in the museum", "fairyland": "the fairies", "giantland": "the giants", "witchland": "the witches", "pudding": "the pudding folk"};   // V3.64: who "everyone" is, when it means the place's own folk (Muse)
 const fitsPlace = (prob, place) => { const AP = (MODES[S.mode].kit.adventurePlaces || {})[prob]; return !prob || !place || !AP || AP.includes(place); };
 const EXTRA_KEYS = ['season', 'worry', 'quirk', 'strength', 'power', 'object', 'themes', 'conflict', 'naughty'], MAX_EXTRAS = 2;
 const extrasOf = c => EXTRA_KEYS.reduce((n, k) => n + (k === 'themes' ? (c.themes || []).length : c[k] && c[k] !== 'none' && c[k] !== 'own' ? 1 : 0), 0);
@@ -2209,14 +2213,15 @@ function bodyMend(paras, plan, kind, hsw) {
 /** V3.60: form state (Muse). Between "turned into" and "turned back into", the party has the body of what they became. */
 const FORMFIX = [
     [/\b(mermaids?|mermen|merman|merfolk|sea-sprites?)\b/, { feet: 'fins', foot: 'fin', legs: 'tail', leg: 'tail', toes: 'fins' }],
-    [/\b(mouse|mice|otters?|squirrels?|lion cubs?|kangaroos?|zebras?|dinosaurs?)\b/, { hands: 'paws', hand: 'paw', fingers: 'paws', finger: 'paw', shoulders: 'back', shoulder: 'back', arms: 'paws' }]
+    [/\b(dinosaurs?)\b/, { hands: 'claws', hand: 'claw', fingers: 'claws', finger: 'claw' }, [[/\btiptoed\b/g, 'crept'], [/\btiptoe\b/g, 'creep'], [/\bclapped (their|his|her) (hands|claws)\b/g, 'stomped $1 feet'], [/\bclapped\b/g, 'stomped']]],   // V3.64: dinosaurs creep and stomp (Muse)
+    [/\b(mouse|mice|otters?|squirrels?|lion cubs?|kangaroos?|zebras?)\b/, { hands: 'paws', hand: 'paw', fingers: 'paws', finger: 'paw', shoulders: 'back', shoulder: 'back', arms: 'paws' }]
 ];
 function formMend(paras) {
     const a = paras.findIndex(p => /\bturned into\b/.test(p)); if (a < 0) return paras;
-    const m = paras[a].match(/\bturned into ([^,.]+)/), fx = m && (FORMFIX.find(([re]) => re.test(m[1])) || [])[1]; if (!fx) return paras;
+    const m = paras[a].match(/\bturned into ([^,.]+)/), ff = m && FORMFIX.find(([re]) => re.test(m[1])), fx = ff && ff[1], vx = (ff && ff[2]) || []; if (!fx) return paras;
     let b = paras.findIndex((p, i) => i > a && /turned back into|back into themselves/.test(p)); if (b < 0) b = paras.length;
     const re = new RegExp("\\b(his|her|their|my|your|our|anybody's|everybody's|[A-Z][a-z]+'s) (" + Object.keys(fx).join('|') + ')\\b', 'g');
-    return paras.map((p, i) => i <= a || i >= b ? p : p.split(/("[^"]*")/).map((seg, q) => q % 2 ? seg : seg.replace(re, (x, w, k) => w + ' ' + fx[k])).join(''));   // chants and speech stay as they are
+    return paras.map((p, i) => i <= a || i >= b ? p : p.split(/("[^"]*")/).map((seg, q) => q % 2 ? seg : vx.reduce((y, [r, b]) => y.replace(r, b), seg.replace(re, (x, w, k) => w + ' ' + fx[k]))).join(''));   // chants and speech stay as they are
 }
 /** V3.48: the whole story read through for the hero's body: a sentence about the hero alone that gives them something their kind has not got. */
 function bodySlips(s) {
