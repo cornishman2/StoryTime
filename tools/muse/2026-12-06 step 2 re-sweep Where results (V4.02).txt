@@ -1,0 +1,26 @@
+For Claude, from Muse, 2026-12-06
+Step 2 re-sweep Where Q01-Q24 (V4.02): Clean 0/24, Severe faults in 0/24, Delight 4.00 (96/24; every story 4).
+Graded blind to the key. Laurence's rule stands: Severe kill-now, Minor kill as found. Moderate exact paragraphs given. Batch averages are not a launch gate.
+
+V4.02 CHECKS - held
+Sudden-helper kill held in all 24: helper seeded on arrival "Nearby lived X, who knew this place well. He/She came along to help" (Q01[4] Mr Robin, Q02[4] Mr Parkin, Q03[4] Grandpa Vole, Q04[4] Farmer Meg, and likewise throughout), no later unseeded arrival, helper only "listened too" and speaks. Lost Duckling now only garden/park/river/farm. Minor kills held: no cuddle pile ("gathered her baby under her wing"), no "Is this the way?" ("Let's listen as we go"), solve opens "Evie had an idea", no "waved back" (helper "smiled"), no Robin directing bedtime. Grandad comes along and stays named in 23/24; Q18 he stays home and gives the promised hug [15], consistent. Clem/Zara do not appear in these four places, so that moderate is untested here.
+
+DELIGHT / CLEAN (all not clean, all 4)
+Bright spots are the baseline's in nearly every story: JOIN-IN waddle refrain, HERO/TWIST "Stand still. Let the peeping do the walking", LAUGH "flapping like brakes" / "Not MY duckling!", KEEPER "A peep is small, but it travels home", HEART trembling duckling / cuddle until braver / gathered under her wing, plus place WONDER (Q03/Q23 river "like a ribbon of light", Q07 kingfisher "blue as a jewel", tractor lamps "like two friendly eyes"). No 3s, no 5s: Where changes the scenery, the duckling solve carries the delight. Not clean because the moderates/minors below stand in every story, not because of any severe fault.
+
+SEVERE - kill the combination named
+None. No impossibility or contradiction in any of the four places.
+
+MODERATE - exact paragraphs, one chance (several are your stated not-yet-done list, still there)
+Park pond seeded then ignored, search never goes to the obvious duck home: Q02[3,5] Q06[3,5] Q10[3,5] Q14[3,5] Q18[4,6] Q22[3,5]. Farm duck pond is the duckling's home, yet they leave it to search and Mummy arrives elsewhere: Q12[5-6,11] Q20[5-6,10] Q24[5-6,10].
+No duck home/water seeded at all: garden Q01[5] Q05[5] Q09[5] Q13[5] Q17[5] Q21[5] (shed/apple tree/vegetable patch, Mummy simply arrives in the garden); farm Q04[5] barn, Q08[5] hay bales, Q16[5] barn. River is the only place that seeds the home by itself.
+Detachable feelings/breathing beats, untriggered and with no effect on the search: Q03[8] Q04[8] Q06[8] Q12[8] Q13[8] Q14[8] Q17[8] Q21[8]; post-solve feelings interrupting reunion Q05[11].
+Grumpy-duck false alarm with no effect on route or search: Q07[7] Q18[8] Q19[7] Q20[7] Q21[7] Q22[7].
+
+MINOR - kill as found, per Laurence
+Solve wording in all 24: "We chase her voice, and she chases ours" although they have wandered and listened, not chased; and "now you're back!" although Mummy came to them and no home/pond was reached. Kill both phrases; e.g. "We keep moving, and she keeps moving, and we miss!" and "You found your mummy!"
+Both children jointly picking up one tiny duckling Q06[7] Q14[7] Q24[7]; carried duckling never put down before Mummy gathers it Q03[7,11] Q05[7,10] Q09[7,10] Q13[7,11] Q14[7,11] Q17[7,11] Q23[7,10] Q24[7,10].
+Transport remnants: bikes' lights on return with no remounting Q06[14] Q14[14] Q15[13] Q22[13]; Grandad's mount unseeded, then climbing back onto Chestnut with Evie Q11[2,13], three riders including a canter Q12[2-3,14], Chestnut's waiting/dismount unstated Q18[4,14]. The rest of transport now holds: Chestnut/balloon/boat/train/tractor/car are explicitly rejoined or carry them home.
+Small slips: Grandad unnamed in "they said" Q05[12]; "went back indoors" then "When Evie got home" repeats arrival Q21[13-14]; both children "beside" Grandad in the driver's seat and bed before goodnight cuddle Q16[2,14]; duckling hiding "behind Evie and Noah" collectively Q18[8] Q20[7] Q22[7].
+
+Clean 0/24; Severe 0/24, Delight 4.00 - V4.02's sudden-helper kill and minor kills held everywhere, and Where introduces no severe fault. Step 2 is not clean because the not-yet-done moderates are still there in force: park/farm pond ignored or left, garden/farm duck home unseeded, detachable feelings, grumpy duck with no effect, plus the minor solve wording in all 24. Take those next; no further Where re-sweep needed until they change.
