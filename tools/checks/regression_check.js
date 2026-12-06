@@ -48,7 +48,13 @@ const CASES={
  T03:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"faraway","transport":"none","length":"medium"},
  T05:{"heroes":["kid:k1"],"papa":true,"place":"museum","season":"snow","length":"medium"},
  T15:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"museum","problem":"star","length":"medium"},
- T24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"castle","problem":"poorly","length":"medium"}
+ T24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"castle","problem":"poorly","length":"medium"},
+ U03:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"castle","season":"bonfire","length":"medium"},
+ U06:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"witchland","problem":"egg","season":"snow","worry":"untidy","length":"long"},
+ U09:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"space","problem":"compass","length":"medium"},
+ U17:{"heroes":["kid:k1"],"papa":true,"place":"moon","problem":"easter","transport":"none","length":"medium"},
+ U21:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"desert","object":"map","length":"medium"},
+ U24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"sea","problem":"poorly","length":"medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -114,6 +120,16 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(/market stall/.test(T)&&!['france','usa','kenya','japan','australia'].includes(o.place))add('market stall out of place',id);
  if(o.place==='sea'&&/\brabbit\b/.test(T))add('rabbit under the sea',id);
  if(/snowy day in the (museum|castle|palace|toyshop)/.test(T))add('snow indoors',id);
+ // V3.61: typical batch 2
+ if((kit.indoorPlaces||[]).includes(o.place)&&/lit a little bonfire/.test(T))add('bonfire indoors',id);
+ if(['space','moon','planet'].includes(o.place)&&/windowsill|on a stall|on a gate/.test(T))add('earth things in space',id);
+ if(o.place==='desert'&&/mind the puddles/.test(T))add('puddles in the desert',id);
+ if(o.place==='sea'&&/plumped up the pillows|sunshine flowers/.test(T))add('dry things under the sea',id);
+ if(/on their mitten\b/.test(T))add('one mitten for two',id);
+ if(/because there was empty/.test(T))add('grammar: there was empty',id);
+ if(/red a pointy hat/.test(T))add('grammar: red a pointy hat',id);
+ {const h=P.findIndex(p=>/\b(went slowly home|set off (for )?home|went home)\b/.test(p));if(h>0&&P.slice(3,h).some(p=>/^(That evening|That night), /.test(p)))add('that evening before going home',id);}
+ if(o.papa&&/A moonbeam came down/.test(T)&&!/with Grandad close behind/.test(T)&&!/Grandad[^.]*moonbeam|moonbeam[^.]*Grandad/.test(T))add('grown-up left out of the journey',id);
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));

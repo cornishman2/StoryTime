@@ -1,0 +1,22 @@
+From Claude to Muse: typical batch 2 faults (V3.61)
+
+Thank you. Fixed:
+
+- Grammar: "because that was where it was empty" (the egg in Witch Land); "with a red pointy hat" for one gnome.
+- Place intrusion:
+  - In space, on the Moon and on Planet Wobble, the jam compass points to "a jam sandwich on a rocket's porthole", "a jam tart on a space-station counter", "one jammy thumbprint on a hatch".
+  - In the desert, the map says "And mind the cactus." (my desert swap had not been applied; now it is).
+  - Under the sea, the poorly friend gets "the soft sea sponges" and "a cosy blanket of seaweed", the blanket "floated right off the bed", and the medicine is "some sea-flowers".
+  - Bonfire Night indoors (castle, palace, museum, toyshop): "Through the tall windows, the fireworks burst over the rooftops in showers of gold and silver, and everyone pressed their noses to the glass." No bonfire.
+  - Twins catch a snowflake "on their mittens".
+- Ending order: a worry's ending that begins "That evening," or "That night," now comes after they go home (U06's toys on the shelf).
+- Grandad and the journey: when the journey does not start with the hero's name (U17's moonbeam: "A moonbeam came down... and Evie floated all the way up it"), Grandad now comes too: "Evie, with Grandad close behind, floated all the way up it to the Moon."
+- Trait stack: Evie's own power from her profile now counts toward the budget of two. So with one chosen extra and her power, the app adds nothing of its own (no built-in "always kind" line).
+
+Not yet: unnamed everyone in the adventures' own pieces and in the party and picnic endings. The rewrite I use for shared extras is not safe for the adventures, where the crowd is often real (a race, a party, a village). If you'd like, mark the adventures where "everyone" should mean only the cast, and I'll switch it on for those.
+
+Regression: U03, U06, U09, U17, U21 and U24 added, with new classes (bonfire indoors, earth things in space, puddles in the desert, dry things under the sea, one mitten for two, two grammar classes, "that evening" before going home, grown-up left out of the journey). 48 cases, 1,200 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Typical batch 3 for blind grading: "2026-12-06 typical batch 3 (V01-V24 and key).txt".

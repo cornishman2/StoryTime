@@ -2980,7 +2980,7 @@ const KIT_LITTLE = {
             ],
             helper: [
                 "{helper} took one look and stopped. \"It was tapping a moment ago,\" {hshe} said, \"while you stood still, holding it. For me, bustling up, not a tap.\" \"It taps when I'm still,\" said {Name}. \"It doesn't want to be carried about and asked about. It wants us to take it back to where she left it, and stay there, warm and quiet. Then she can find it.\" \"Telling us the plan all along, in taps,\" said {helper}. And back they went, step by careful step, and settled down in the very place where the egg had lain.",
-                "{helper} came hurrying over. \"Something great and big has been going round and round {place}, calling and calling, and looking down.\" \"She's looking here!\" said {Name}. \"Then we don't take the egg to her. We take it back to where she left it, and stay there, warm and quiet, and let her find us.\" \"And there she hasn't looked,\" said {helper}, \"because there was empty.\" And back they went, step by careful step, and settled down in the very place where the egg had lain."
+                "{helper} came hurrying over. \"Something great and big has been going round and round {place}, calling and calling, and looking down.\" \"She's looking here!\" said {Name}. \"Then we don't take the egg to her. We take it back to where she left it, and stay there, warm and quiet, and let her find us.\" \"And there she hasn't looked,\" said {helper}, \"because that was where it was empty.\" And back they went, step by careful step, and settled down in the very place where the egg had lain."
             ],
             solve: [
                 "Far off, a call came, nearer than the last. So {tThey} stayed, warm and quiet and still. Tap, tap, tap. Then: crack... crack... CRACK! Out popped a tiny dragon, green and gold, with little wings and big, sleepy eyes. It gave a tiny, happy hiccup, and out came a puff of warm, sparkly smoke. \"Hello, little one,\" whispered {Name}. Then, from far away, came a gentle call, and a big, kind mother dragon came gliding down. \"My baby!\" she said. \"Thank you for keeping my egg safe.\" And the little dragon snuggled under her wing, happy and home. \"We stayed where we could be found,\" said {Name}.",
@@ -5935,6 +5935,10 @@ const KIT_LITTLE = {
                 "Far off, the sparks from someone's Bonfire Night fire floated up into the dark like tiny golden fireflies, and everyone watched them go."   // V3.52: a touch that fits any size
             ],
             touchAt: {
+                castle: "Through the tall windows, the fireworks burst over the rooftops in showers of gold and silver, and everyone pressed their noses to the glass.",   // V3.61: no bonfire indoors (Muse)
+                palace: "Through the tall windows, the fireworks burst over the rooftops in showers of gold and silver, and everyone pressed their noses to the glass.",
+                museum: "Through the tall windows, the fireworks burst over the rooftops in showers of gold and silver, and everyone pressed their noses to the glass.",
+                toyshop: "Through the tall windows, the fireworks burst over the rooftops in showers of gold and silver, and everyone pressed their noses to the glass.",
                 garden: "In the garden, it was Bonfire Night, and over the rooftops the fireworks burst in great showers of gold and silver, filling the whole sky.",   // V3.50/V3.57: at home, at its real size
                 sea: "Even under the sea, it was Bonfire Night: the jellyfish glowed red and gold and green, like underwater fireworks.",
                 moon: "Even on the moon, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
@@ -6618,6 +6622,10 @@ const KIT_LITTLE = {
             [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
         ],
         sea: [
+            [/plumped up the pillows, fetched a cosy blanket,/g, "plumped up the soft sea sponges, fetched a cosy blanket of seaweed,"],   // V3.61: under the sea (Muse)
+            [/the blanket flew right off the bed/g, "the seaweed blanket floated right off the bed"],
+            [/Some sunshine flowers/g, "Some sea-flowers"],
+            [/to pick the sunshine flowers/g, "to pick the sea-flowers"],
             [/a little rabbit called Nibbles/g, "a little seal pup called Nibbles"],   // V3.60: no rabbits under the sea (Muse)
             [/crying big rabbit tears/g, "crying big seal-pup tears"],
             [/one small rabbit was sitting on the edge/g, "one small seahorse was floating at the edge"],
@@ -6721,6 +6729,9 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little snow hare"]
         ],
         moon: [
+            [/a jam sandwich on a windowsill/g, "a jam sandwich on a rocket's porthole"],   // V3.61 (Muse)
+            [/a jam tart on a stall/g, "a jam tart on a space-station counter"],
+            [/one jammy thumbprint on a gate/g, "one jammy thumbprint on a hatch"],
             [/"And mind the puddles\."/g, "\"And mind the craters.\""],   // V3.43 (Muse)
             [/very surprised beetle/g, "very surprised moon-mouse"],
             [/a little mouse/g, "a little moon-mouse"],
@@ -6752,6 +6763,9 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         space: [
+            [/a jam sandwich on a windowsill/g, "a jam sandwich on a rocket's porthole"],   // V3.61 (Muse)
+            [/a jam tart on a stall/g, "a jam tart on a space-station counter"],
+            [/one jammy thumbprint on a gate/g, "one jammy thumbprint on a hatch"],
             [/"And mind the puddles\."/g, "\"And mind the comets.\""],   // V3.43 (Muse)
             [/very surprised beetle/g, "very surprised space-bug"],
             [/a little mouse/g, "a little space-mouse"],
@@ -6783,6 +6797,9 @@ const KIT_LITTLE = {
             [/\ba sleepy beetle\b/g, "a sleepy little moon-bug"]
         ],
         planet: [
+            [/a jam sandwich on a windowsill/g, "a jam sandwich on a rocket's porthole"],   // V3.61 (Muse)
+            [/a jam tart on a stall/g, "a jam tart on a space-station counter"],
+            [/one jammy thumbprint on a gate/g, "one jammy thumbprint on a hatch"],
             [/"And mind the puddles\."/g, "\"And mind the wobbly bits.\""],   // V3.43 (Muse)
             [/very surprised beetle/g, "very surprised wobble-bug"],
             [/a little mouse/g, "a little jelly-bug"],
@@ -6890,6 +6907,7 @@ const KIT_LITTLE = {
             [/very surprised beetle/g, "very surprised jelly-bean"]
         ],
         desert: [
+            [/"And mind the puddles\."/g, "\"And mind the cactus.\""],   // V3.61 (Muse)
             [/a hedgehog/g, "a lizard"],
             [/the hedgehog fetched/g, "the lizard fetched"]
         ],

@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.60';
+const APP_VERSION = '3.61';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -317,7 +317,7 @@ function pickN(list, key, count) {
 /** V0.86: what one child looks like after the magic change: "a big bushy tail", not "big bushy tails". */
 function lookOne(look, P) {
     return [[/shimmering wings on their backs/, 'shimmering wings on ' + P + ' back'], [/little silver keys in their backs/, 'a little silver key in ' + P + ' back'], [/chocolate buttons down their fronts/, 'chocolate buttons down ' + P + ' front'],
-        [/their own little broomsticks/, P + ' own little broomstick'], [/pointy hats/, 'a pointy hat'], [/no bigger than ladybirds/, 'no bigger than a ladybird'], [/patchy coats and the friendliest smiles/, 'a patchy coat and the friendliest smile'],
+        [/their own little broomsticks/, P + ' own little broomstick'], [/red pointy hats/, 'a red pointy hat'], [/pointy hats/, 'a pointy hat'], [/no bigger than ladybirds/, 'no bigger than a ladybird'], [/patchy coats and the friendliest smiles/, 'a patchy coat and the friendliest smile'],
         [/jelly-bouncy bodies/, 'a jelly-bouncy body'], [/warm, fluffy hats with bobbles on top/, 'a warm, fluffy hat with a bobble on top'], [/little green hats/, 'a little green hat'], [/long, curly tails/, 'a long, curly tail'],
         [/big bushy tails/, 'a big bushy tail'], [/shimmering tails/, 'a shimmering tail'], [/spiky backs and swishy tails/, 'a spiky back and a swishy tail'], [/fluffy manes/, 'a fluffy mane'], [/swishy tails/, 'a swishy tail'],
         [/smart red coats and tall, furry black hats/, 'a smart red coat and a tall, furry black hat'], [/three twinkly eyes each/, 'three twinkly eyes'], [/velvet cloaks/, 'a velvet cloak'], [/whiskery noses/, 'a whiskery nose'], [/\btheir\b/g, P]]
@@ -353,7 +353,7 @@ const probOk = (k, aud) => { const a = (MODES[S.mode].kit.problems[k] || {}).age
 function buildStory(o) {
     const kit = MODES[S.mode].kit, friends = friendList();
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
-    const chosenN = ['worry', 'quirk', 'strength', 'power', 'object', 'season'].filter(k => o[k] && o[k] !== 'none').length + (o.themes || []).length + (o.conflict && o.conflict !== 'none' ? 1 : 0) + (o.naughty && o.naughty !== 'none' ? 1 : 0), busy = chosenN >= 2;   // V3.59: two (Muse)   // V3.53: the grown-up's choices count, and the engine adds nothing of its own on top (Muse)
+    const chosenN = ['worry', 'quirk', 'strength', 'power', 'object', 'season'].filter(k => o[k] && o[k] !== 'none').length + (o.themes || []).length + (o.conflict && o.conflict !== 'none' ? 1 : 0) + (o.naughty && o.naughty !== 'none' ? 1 : 0), busyChosen = chosenN >= 2;   // V3.59: two (Muse)   // V3.53: the grown-up's choices count, and the engine adds nothing of its own on top (Muse)
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) ? o.object : null, OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object
@@ -449,6 +449,7 @@ function buildStory(o) {
         const used = powerPlan.map(q => q.key), fresh = own.filter(k => !used.includes(k));
         powerPlan.push({ key: rnd(fresh.length ? fresh : own), who: group ? i : null });
     });
+    const busy = busyChosen || (chosenN + (!o.power && powerPlan.length ? 1 : 0)) >= 2;   // V3.61: a power from the profile counts too (Muse: profile traits count as extras)
     // Everyone has the same power (twins often will): say it once, for them all
     if (group && powerPlan.length > 1 && powerPlan.length === ppl.length && powerPlan.every(q => q.key === powerPlan[0].key)) powerPlan.splice(1), powerPlan[0].who = null;
     // Something to grow through: chosen, or one a grown-up set for a hero, or (for the storybook characters) one at random.
@@ -1046,6 +1047,7 @@ function buildStory(o) {
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
+    { const h = parts.findIndex(p => /\b(went slowly home|set off (for )?home|went home)\b/.test(p)); if (h > 0) for (let i = h - 1; i >= 0; i--) if (/^(That evening|That night), /.test(parts[i]) && i > 2) { const x = parts.splice(i, 1)[0]; parts.splice(h, 0, x); } }   // V3.61: what happens "that evening" at home comes after going home (Muse)
     if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
     { const comp = (F.none ? [] : [F.name]).concat(papa ? [cap(String(papa.name).trim())] : []).filter(Boolean), nm = tok.Name;   // V3.43/V3.45: the friend and the grown-up arrive too, whatever the first move (Muse)
       if (comp.length && nm) { const lastIntro = Math.max(...comp.map(c => parts.findIndex(p => p.includes(c))));
@@ -1069,6 +1071,8 @@ function buildStory(o) {
           .replace(/So for the third try, everybody helped\./, `So for the third try, they all helped: ${jobs.replace('held', 'held steady').replace('pushed', 'reached up').replace('turned', 'gave the last little push')}.`); }); }
     if (names.length > 1) parts.forEach((p, i) => { parts[i] = p.replace(/scooped them up and carried them on (his|her) shoulders/, 'gave them a piggyback, one at a time'); });   // V3.60: two on one pair of shoulders (Muse)
     parts.forEach((p, i) => { parts[i] = p.replace(/\b([A-Z][a-z]+) and ([A-Z][a-z]+) turned into little knights and princesses\b/, (m, x, y) => { const pr = n => ((ppl.find(q => q.name === n) || {}).pron); const t = n => pr(n) === 'he' ? 'a little knight' : 'a little princess'; return t(x) === t(y) ? `${x} and ${y} turned into ${t(x) === 'a little knight' ? 'little knights' : 'little princesses'}` : `${x} turned into ${t(x)}, and ${y} into ${t(y)}`; }); });   // V3.60: each one what they are (Muse)
+    parts.forEach((p, i) => { parts[i] = p.replace(/\bon their mitten\b/g, 'on their mittens'); });   // V3.61
+    if (papa) { const pn = cap(String(papa.name).trim()), pi = parts.findIndex(p => p.includes(pn)); if (pi >= 0) for (let i = pi + 1; i < Math.min(parts.length, pi + 4); i++) { const re = new RegExp('\\b' + tok.Name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' (floated|flew|climbed|sailed|rode|zoomed|whizzed|slid|stepped|hopped)\\b'); if (re.test(parts[i])) { if (!parts[i].includes(pn) && !/\b(they|together)\b/i.test(parts[i].split(/[.!?]/)[0])) parts[i] = parts[i].replace(re, (m, v) => `${tok.Name}, with ${pn} close behind, ${v}`); break; } } }   // V3.61: the grown-up comes on the journey too, wherever the hero's name falls (Muse)
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
