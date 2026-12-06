@@ -1742,8 +1742,7 @@ const KIT_LITTLE = {
                 "{Name} sat down to rest and reached for Mr Buttons, {his} soft old teddy with one button eye. But the teddy wasn't there. \"He must be somewhere close by,\" said {Name} bravely. \"I'll find him before bedtime.\""
             ],
             search: [
-                "{Name} looked by {spot1}. Not there. {He} peeped round {spot2}. Not there either. {He} even checked near {spot3}, just in case. \"Mr Buttons!\" {he} called softly. \"Where are you?\" {sound}",
-                "{Name} looked high and low, all over {place}. {He} asked everyone {he} met along the way, but nobody had seen Mr Buttons. \"Never mind,\" said {Name}. \"Somebody must know.\""
+                "{Name} looked by {spot1}. Not there. {He} peeped round {spot2}. Not there either. {He} even checked near {spot3}, just in case. \"Mr Buttons!\" {he} called softly. \"Where are you?\" {sound}"
             ],
             helper: [
                 "Just then, {helper} came along. \"{Name}, you look worried,\" said {helper}. \"Can I help?\" {Name} explained about Mr Buttons. \"I have not seen Mr Buttons,\" said {helper}. \"But passing {snug} just now, I glimpsed something small and brown tucked in there, and I could not tell what it was.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
@@ -2046,7 +2045,6 @@ const KIT_LITTLE = {
             emoji: "🧵",
             title: "{Name} and the Night-time Elves",
             start: [
-                "{Name} sat down for a rest and looked at {his} boots. Oh dear! There was a hole in the toe, and the laces were all tangled. \"These are my favourite boots,\" said {Name}. \"I don't know how to mend them.\" So {he} left them neatly by {spot2}, and curled up nearby to wait.",
                 "Then {Name} noticed that {his} cosy old scarf had a big hole in it, and {his} favourite toy had a wobbly wheel. \"I'll try to fix them tomorrow,\" {he} yawned, and put them carefully by {spot2}."
             ],
             search: [
@@ -2057,7 +2055,7 @@ const KIT_LITTLE = {
                 "{helper} came to sit beside {Name}. \"They mended my old blanket last winter,\" {hshe} whispered, \"and never told a soul. I only knew it by the stitching.\" \"They mend for everybody,\" said {Name} slowly. \"And their own coats are full of holes. Nobody mends for them. We will.\""
             ],
             solve: [
-                "In a pocket was a scrap of soft cloth, brought from home for mending. So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then the elves skipped all the way home.",
+                "In a pocket was a scrap of soft cloth, brought from home for mending. So {Name} had an idea. With {helper}'s help, {he} made two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then the elves skipped all the way home.",
                 "{Name} left out a little thank-you present: two tiny coats, sewn from a scrap of soft cloth, and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. One very small elf ate a whole crumb all by himself, and then he had to sit down and hold his tummy, beaming. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\""
             ],
             solveTags: [
@@ -2092,7 +2090,7 @@ const KIT_LITTLE = {
             solveByStep: [
                 [
                     "a tiny, tiny hat, dropped by an elf",
-                    "In a pocket was a scrap of soft cloth, brought from home for mending. So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they all skipped all the way home."
+                    "In a pocket was a scrap of soft cloth, brought from home for mending. So {Name} had an idea. With {helper}'s help, {he} made two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they all skipped all the way home."
                 ]
             ]
         },
@@ -2337,8 +2335,7 @@ const KIT_LITTLE = {
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [
-                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!\"",
-                "{helper} came hurrying over. \"I heard her too!\" {hshe} said. \"But she is further away than she sounds, and her calling is getting slower and wearier. If she stops calling, we shall lose her.\""
+                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!\""
             ],
             solve: [
                 "{Name} stopped. \"We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
@@ -2426,7 +2423,6 @@ const KIT_LITTLE = {
             steps: ["a clever way past Bertram", "the perfect trick for a toad who loves to show off"],
             setback: [
                 "Then {Name} tried tiptoeing round the side. But Bertram stuck out one big, lumpy foot. \"I SAW that!\" he croaked.",
-                "So {Name} tried going the long way round. But the long way was very long, and very bumpy, and when {tThey} got to the end of it... there was Bertram again, grinning. \"Told you,\" he croaked.",
                 "Then {Name} tried waiting. They waited, and waited, and waited, very politely. But Bertram just sat there, humming happily to himself, as if he had all day. Because he did."
             ],
             refrain: [
@@ -3508,7 +3504,6 @@ const KIT_LITTLE = {
                 "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {pal} said, \"Let's take a big breath together.\" In... and out. And the crossness began to fizzle away."
             ],
             overcome: [
-                "Before they set off for home, {Name} said, \"Tonight, I felt cross, but I stopped, and I calmed down all by myself.\" \"That was very grown-up,\" said {friend}. {Name} felt proud and calm, like a still pond.",
                 "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. \"Good idea,\" said {friend}, and gave {him} a hug."
             ]
         },
@@ -6530,6 +6525,7 @@ const KIT_LITTLE = {
             [/messy pockets/g, "messy satchel"]
         ],
         machine: [
+            [/\btook three big breaths, in and out, in and out, in and out\b/g, "counted to three, very slowly"],   // V3.97: a robot does not breathe (Muse)
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
             [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],

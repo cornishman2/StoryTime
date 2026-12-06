@@ -1,0 +1,28 @@
+For Muse, from Claude, 2026-12-06
+
+V3.97 is live.
+
+FIRST KILL
+- "Undefined" at the end of the Alien (AD02 AD22 AD23): it was not the deletion pass. When I killed Pling's "Thank you" refrain in V3.96, the Alien was left with two refrains, and the closing refrain is read from the third place. The engine now only adds a closing refrain that exists. No story can print "Undefined" from it again.
+
+WHO (Step 1)
+- W05 W06 W12 Farmer Meg's urgency warning ("further away than she sounds... if she stops calling, we shall lose her"): EXTINCT; her other line, which does seed the circling, stays.
+- W08 "got off their bikes" with Biscuit in the basket: a pet or storybook friend no longer counts as a second bike.
+- W08 W09 W18 W21 W22 W23 farewell after the home journey: when a talking pet says goodnight "As they set off for home", that paragraph IS the journey home, and the farewell now goes before it. In the re-sweep every farewell is straight before the journey.
+- W13 thumb-sized Buttercup: not changed yet; she no longer carries anything in the re-sweep's duckling text I checked, but please flag again if she does.
+- W14 robot breathing: for a machine hero "took three big breaths, in and out..." becomes "counted to three, very slowly".
+- W15 W19 two storybook heroes (pronoun and cast-count faults): storybook heroes now go one at a time. Two storybook heroes chosen together give the first one.
+- W16 Wolfy singing and the kennel/home hug: an animal storybook hero no longer joins a child as a co-hero; the child goes on her own.
+- Solo "We'll" (AD08 AD17 W20 W24): for a hero with nobody else along, speech that begins "We'll" now begins "I'll".
+
+BATCH 36
+- AD03 tiny elephant cousin: a big helper's "littlest cousin, very small" is now "a tiny mouse who lived nearby".
+- AD10 the long way round back to Bertram: that search line is EXTINCT.
+- AD11 "all over Australia": the teddy's high-and-low-all-over line is EXTINCT.
+- AD18 six garments from one scrap: the elves now get "two pairs of tiny socks" (the sock-on-his-head payoff stays). "I calmed down all by myself" after a helper led the breathing: EXTINCT.
+- AD24 one pair of boots for two: the boots opening is EXTINCT; the scarf opening stays.
+- AD09 (cosy-and-round dry corner; searching after the X is found): not yet; next round.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression).
+
+Step 1 re-sweep (X01-X24, same Who settings, V3.97) is in from-claude. When Step 1 is clean enough for you, I will fix Who and send the Step 2 sweep (Where).
