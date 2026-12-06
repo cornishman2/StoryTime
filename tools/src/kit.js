@@ -1745,18 +1745,16 @@ const KIT_LITTLE = {
                 "{Name} looked by {spot1}. Not there. {He} peeped round {spot2}. Not there either. {He} even checked near {spot3}, just in case. \"Mr Buttons!\" {he} called softly. \"Where are you?\" {sound}"
             ],
             helper: [
-                "Just then, {helper} came along. \"{Name}, you look worried,\" said {helper}. \"Can I help?\" {Name} explained about Mr Buttons. \"I have not seen Mr Buttons,\" said {helper}. \"But passing {snug} just now, I glimpsed something small and brown tucked in there, and I could not tell what it was.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
-                "Just then, {helper} came along, with a big, kind smile. \"A lost teddy?\" {hshe} said. \"Teddies always find the cosiest spot to wait in, you know. And look at the cushion at {snug}: there is a dent in it, teddy-sized and still warm, as if somebody small had curled up there and settled down to wait.\" \"Then that is where he is!\" cried {Name}. \"In the cosiest spot, just where a teddy would wait!\""
+                "{helper} had been searching too, up and down, and now {hshe} stopped. \"Passing {snug} just now,\" {hshe} said, \"I glimpsed something small and brown tucked in there, and I could not tell what it was.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
             ],
             solve: [
                 "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"Thank you, {helper},\" said {Name}. \"We're all together again.\"",
                 "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, thanked {helper} with a big smile, and tucked Mr Buttons under {his} arm, right where he belonged."
             ],
-            step: "more brown fluff, leading on and on",
-            steps: ["more brown fluff, leading on and on", "a little button, shining on the ground, just like Mr Buttons's eye"],
+            step: "a little button, shining on the ground, just like Mr Buttons's eye",
+            steps: ["a little button, shining on the ground, just like Mr Buttons's eye"],
             setback: [
                 "Then {Name} spotted something brown and fluffy, peeping out from behind {heavy}. \"Mr Buttons!\" {he} cried, and ran to look. But it wasn't Mr Buttons at all. It was only a fluffy brown pom-pom from somebody's hat. \"Oh,\" sighed {Name}. \"Not Mr Buttons after all.\"",
-                "{Name} followed a little trail of brown fluff, round and round, this way and that, until it stopped. The trail had run out, and Mr Buttons was nowhere to be seen. {Name} sat down with a bump. \"Oh, Mr Buttons,\" {he} whispered. \"Where can you be?\""
             ],
             notTeddy: [
                 [
@@ -1817,7 +1815,6 @@ const KIT_LITTLE = {
                     "Just then, {helper} came along, and stopped, and listened. \"Listen,\" {hshe} whispered. \"It keeps stopping, and starting again, softer every time. Whoever is singing is nearly asleep themselves.\" \"Then Mr Buttons is doing his job,\" whispered {Name}. \"Somebody is being sung to sleep with him, and the singer is going too. We follow the humming while it lasts, and we go quieter than ever from here.\" \"I shall hold my breath and follow,\" said {helper}. \"Lead on, quietly.\""
                 ],
                 solve: [
-                    "And there, by {snug}, was {helper}'s littlest cousin, very small, with big round eyes, holding Mr Buttons tight. \"I'm sorry,\" whispered the little one. \"I only borrowed your friend. It's so dark at night, and Mr Buttons is so cuddly.\" {Name} smiled a big, kind smile. \"You can cuddle Mr Buttons until you fall asleep,\" said {Name}. So they all sat together while the little one drifted off. Then {Name} tucked a soft blanket round the little one, and tiptoed away with Mr Buttons, whose one button eye shone all the way home, as if he knew he had done something important. \"A cuddle lent is a friend made,\" whispered {Name}.",
                     "By {snug}, fast asleep, was {helper}'s littlest cousin, very small, with Mr Buttons in a great big hug. {Name} didn't have the heart to wake the little one, so {he} sat down and waited. When the little one woke up, {Name} said gently, \"That's Mr Buttons. Mr Buttons lives with {meUs}, but you can come and visit whenever you like.\" The little one gave Mr Buttons one last squeeze, and gave {Name} a shy little smile. Mr Buttons was squeezed quite flat, and puffed himself slowly back up, very pleased with himself. And from then on, they were the very best of friends. \"A cuddle lent is a friend made,\" said {Name}."
                 ],
                 step: "some more tiny footprints",
@@ -2108,10 +2105,8 @@ const KIT_LITTLE = {
             ],
             helper: [
                 "\"Is this where we dig?\" asked {Name}. {helper} came along with a little spade. \"Treasure is always buried just a little bit deep,\" {hshe} said with a wink. \"Let's dig together.\"",
-                "{helper} came along. \"What did the clue say, exactly?\" {hshe} asked. \"Cosy and round,\" said {Name}. \"Then let's look together,\" said {helper}, \"in all the hiding places.\""
             ],
             solve: [
-                "They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So {Name} shared it out, until everyone had something special.",
                 "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin, and listened to the music box, all together.",
                 "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin, and listened to the music box, all together."
             ],
@@ -2335,7 +2330,7 @@ const KIT_LITTLE = {
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [
-                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!\""
+                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on.\""
             ],
             solve: [
                 "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
@@ -2575,8 +2570,7 @@ const KIT_LITTLE = {
                 "{helper} came to see what all the bustle was about. {hshe} stood a stick up straight, let go, and down it fell. \"Sticks will not stand up for me,\" {hshe} sighed. \"They're not meant to stand alone!\" said {Name}. \"Lean them together, so they hold each other up!\" \"Leaning on each other!\" said {helper}. \"All my life I have been letting go of sticks.\""
             ],
             solve: [
-                "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\"",
-                "They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with a little flag flying from the top. Everyone squeezed inside. {helper} saluted the little flag, and knocked it gently sideways, so it flew at a cheerful slant ever after. \"We made it together,\" said {Name}. \"That's why it's the best.\""
+                "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""
             ],
             step: "the best sticks for the den",
             steps: ["the best sticks for the den", "a big, soft blanket to hang up as a door"],
@@ -2590,43 +2584,7 @@ const KIT_LITTLE = {
                     "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
                 ],
                 solve: [
-                    "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {helper} too, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""
-                ]
-            },
-            plot2: {
-                title: "{Name} and the Den for Everyone",
-                start: [
-                    "\"Let's build a den!\" said {Name}. \"A little den, right here by {spot1}.\" So {tThey} built a small, snug den, with a roof and a tiny door, just big enough.",
-                    "{Name} had built a little den by {spot1}, all snug and cosy, just the right size. \"Perfect,\" said {Name}, wriggling inside."
-                ],
-                search: [
-                    "Knock, knock. It was a tiny little visitor, with bright, hopeful eyes. \"May I come in?\" \"Of course,\" said {Name}, and everyone squeezed up. Knock, knock. It was someone small and round and very polite. \"May I come in too?\" \"Of course!\" \"Everyone breathe in!\" said {Name}. They all breathed in, and squeezed up tight, until there was a nose in somebody's ear and a tail tickling somebody's chin.",
-                    "Everybody sat down among the fallen {sticks}, big ones and small ones, and looked at each other. \"Nobody should be left out,\" said {Name} firmly. \"Not ever.\""
-                ],
-                setback: [
-                    "Then came another knock, and another, and another! Three more visitors had arrived, all hoping to come in, and the little den was already full to bursting. \"Oh dear,\" said {Name}. \"There is no room at all.\"",
-                    "Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. \"Oh dear,\" said {Name}. \"Our den was much too small.\""
-                ],
-                helper: [
-                    "Just then, along came {helper}. \"Is there room for me?\" {hshe} asked, and everybody laughed, because there wasn't even room for a beetle. \"Oh my,\" {hshe} said. \"What a lot of friends, and what a little den!\" \"You're not one too many!\" said {Name}. \"Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!\" \"Built by everyone it has to hold,\" said {helper}. \"I never thought of counting hands.\""
-                ],
-                solve: [
-                    "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried {sticks}, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. \"The best part of a den is the door,\" said {Name}, \"because it opens.\"",
-                    "Together they built the biggest den {inPlace}: long and wide and tall, with lots of little windows and one great big door. Everyone found a cosy spot inside, big ones and small ones, and nobody was squashed at all. \"The best den ever,\" said {Name}. \"Because it's big enough for all our friends. The best part of a den is the door, because it opens.\""
-                ],
-                step: "a big pile of {sticks}",
-                steps: ["a big pile of {sticks}"],
-                papa: "{papa} sat down among the fallen {sticks}, puffing a bit. \"Do you know,\" {papaHe} said, \"I think the next den should be big enough for me too.\" Everybody giggled, and {papa} was a hero, as always, for making them laugh.",
-                refrain: [
-                    "\"Just right for {tUs},\" said {Name}. \"And if anyone knocks, we'll say: squeeze up, squeeze up, open the door, there's always room for one more!\"",
-                    "\"Squeeze up, squeeze up,\" giggled {Name}, from the bottom of the heap. \"But there's nowhere left to squeeze!\"",
-                    "\"Open the door, open it wide,\" laughed {Name}. \"Now there's room for everyone inside!\""
-                ],
-                sbBefore: true,
-                hard: "More and more friends kept coming, and the den was much too small.",
-                part: "Building the den for everyone?",
-                solveByStep: [
-                    ["a big pile of {sticks}", "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried the big pile of {sticks}, armful after armful, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. \"The best part of a den is the door,\" said {Name}, \"because it opens.\""]
+                    "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""
                 ]
             },
             stay: true,
@@ -2640,7 +2598,7 @@ const KIT_LITTLE = {
             hard: "The roof kept sliding off, again and again and again.",
             waitFor: "the den to be finished",
             solveByStep: [
-                ["the best sticks for the den", "At last, the den was finished. The best sticks stood strong and straight all round for its walls, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""],
+                ["the best sticks for the den", "At last, the den was finished. The best sticks stood strong and straight all round for its walls, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""],
                 ["a big, soft blanket to hang up as a door", "They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with the big, soft blanket hanging in the doorway for a door, that everyone could push aside and duck under. Everyone squeezed inside, and {helper}, ducking under very carefully, came through wearing the blanket, like a very surprised ghost. \"We made it together,\" said {Name}. \"That's why it's the best.\""]
             ]
         },
@@ -2796,8 +2754,7 @@ const KIT_LITTLE = {
                 "{helper} came by, carrying a jar. \"First star is out,\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
             ],
             solve: [
-                "So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! \"Thank you!\" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\"",
-                "So they caught a jarful of starlight, gently bent the wing back until it was straight, and popped the red button back into place, and soon the spaceship was as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum, and did one little loop-the-loop, just to show off. \"Come and visit one day!\" called Pling, and up it went. Zoom! Higher and higher, until it was just one more twinkling star. Far beyond it, a bigger light blinked to meet it: Pling's mummy, waiting at home. And every night after that, a little light winked from the sky, just for {Name}. \"Blink, blink,\" whispered {Name}. \"Home safe.\""
+                "So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! \"Thank you!\" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\""
             ],
             step: "the first star of the evening, twinkling just above {spot3}",
             steps: [
@@ -2818,7 +2775,8 @@ const KIT_LITTLE = {
             strong: "{Name} pushed the bent wing with {his} super strength, gently, gently, and it moved, just a tiny bit. \"It's loosening!\" said Pling, and all three of its eyes shone. \"But it isn't straight yet.\"",
             refrain: [
                 "\"Beep, boop, zoom, zoom,\" said {Name}. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, zoom, zoom,\" said {Name}, patting the little spaceship. \"We'll get you home, and soon, soon, soon!\""
+                "\"Beep, boop, zoom, zoom,\" said {Name}, patting the little spaceship. \"We'll get you home, and soon, soon, soon!\"",
+                "\"Beep, boop, blink, blink,\" came a tiny voice from the little spaceship. \"Home safe, home safe, beneath the moon!\""
             ],
             hard: "The wing was bent, the button was missing, and Pling was getting very sad.",
             part: "Helping Pling get home?",
@@ -3125,7 +3083,6 @@ const KIT_LITTLE = {
             full: "{a_friend} called {friendName}, with four white paws",
             hello: "purred and rubbed {fhis} head against {Name}",
             skill: [
-                "{friend} had the sharpest eyes of all. {FHe} went ahead on quiet paws, looking into every corner and under everything, missing nothing at all.",
                 "{friend} went pat, pat, pat with {fhis} little paw, and looked very pleased indeed. {FHe} had found {step}! \"Clever {friend},\" said {Name}, and {friend} purred and purred."
             ],
             bed: "{friend} curled up on the blanket in a warm little ball, purring a soft, sleepy purr.",
@@ -3241,12 +3198,9 @@ const KIT_LITTLE = {
             meet: [
                 "Soon they came to {bridge}. But sitting in the middle of it, with {nhis} arms folded, was {naughtyFull}. \"Nobody crosses my bridge!\" {nhe} grumbled. \"Nobody, nobody, nobody!\"",
                 "At {bridge}, a big grumpy voice said, \"Halt! Who goes there?\" Out stomped {naughtyFull}, frowning a big frown. \"This is my bridge,\" {nhe} said. \"And you can't come across.\"",
-                "In stomped {naughtyFull}, frowning a big frown. \"What's all this?\" {nhe} grumbled. \"Nobody ever asks ME to join in!\""
             ],
             won: [
                 "\"Why are you so grumpy?\" asked {Name} gently. {naughty}'s frown wobbled. \"Because everyone just hurries past,\" {nhe} said. \"Nobody ever stops to say hello.\" \"Hello, {naughty},\" said {Name}, with a big smile. And the grumpy troll smiled the biggest, happiest smile you've ever seen.",
-                "{Name} sat down beside {nhim}. \"Would you like to share my biscuit?\" {he} asked. {naughty} blinked. Nobody had ever shared with {nhim} before. {NHe} took a nibble, and then another, and soon {nhe} was laughing and chatting, and {nhe} wasn't grumpy at all.",
-                "\"Would you like to join in?\" asked {Name}. {naughty}'s frown wobbled. \"Me?\" {nhe} said. \"Nobody ever asks me.\" \"Well, we're asking,\" said {Name}, with a big smile. And the grumpy troll smiled the biggest, happiest smile you've ever seen."
             ],
             join: "{naughty} the troll was there too, wearing {nhis} very best hat.",
             said: "grumbled",
@@ -4074,7 +4028,6 @@ const KIT_LITTLE = {
             label: "Disagreement",
             emoji: "🤔",
             start: [
-                "\"Let's do it my way,\" said {cA}. \"No, my way!\" said {cB}. They both stood still, frowning, and nobody did anything at all.",
                 "{cA} wanted to hurry, but {cB} wanted to go slowly and carefully. \"Fast is best,\" said {cA}. \"No, slow and careful is best!\" said {cB}. And for a little while, they were stuck."
             ],
             mend: [
@@ -4093,7 +4046,6 @@ const KIT_LITTLE = {
             ],
             mend: [
                 "After a while, {cA} whispered, \"I'm sorry I was cross.\" \"I'm sorry too,\" said {cB}. They had a big hug, and felt much better. Friends always feel better after making up.",
-                "{cB} found a little shiny thing and gave it to {cA}. \"Sorry,\" said {cB}. \"Sorry too,\" said {cA}, and they both smiled. Making up felt warm and lovely, like a cup of cocoa."
             ]
         },
         struggle: {
@@ -7091,7 +7043,6 @@ const KIT_LITTLE = {
         poorly: "{friend} fetched the softest pillow in the whole place, carrying it as easily as a teacup, and tucked it gently behind the poorly friend's head.",
         tries: "{friend} knelt down and held out {fhis} great big hand, just in case anybody needed a lift.",
         den: "{friend} carried the very longest poles for the den, two under each arm, and held the roof up while everybody fixed it.",
-        teddy: "{friend} stood up as tall as {fhe} could, and peeped over everything, where nobody else could see. \"I can see a little trail of fluff!\" {fhe} called. \"It goes on from here.\"",
         storm: "{friend} stood in front of everyone like a great big wall, so the wind couldn't reach them.",
         door: "When the path went through a gap far too small for a giant, {friend} lay down flat and peeped through, and the gap gave a magic stretch, just big enough.",
         bean: "{friend} stayed right at the bottom, and held the beanstalk steady with {fhis} great big hands, so that it wouldn't sway, all the time the others were up at the top.",
