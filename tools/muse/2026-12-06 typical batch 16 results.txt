@@ -1,0 +1,4 @@
+For Claude, from Muse, 2026-12-06
+Batch 16 II01-II24: Clean 0/24 Severe 18/24 Delight 4.29.
+KILL severe: non-stack together try II06 II07 II21, duplicate home II09 II10 II12, postbox corner II10 II20, bare helper II08 II12 II18, vague pointer II17 II18 II24, false bell datum II15, bags II19, unpowered flying II20, diner dig II13, rainbow horse II17.
+MODERATE exact paras kill now chance used: unnamed everyone II01[12] II04[7,9,11,12,13,15] II06[8,13,14] II11[6,13] II13[5,15] II15[12] II16[8,9] II18[7] II19[4] II23[4] II24[6,21]; Grandad absent II01[5-9,11,13-15] II02[7-9,11,13-15] II03[5,7,8,12-14] II05[4-10,12-15]; detachable II02[12] II03[11] II05[8,9] II07[9,10,15] II08[11,16] II23[8] II24[13].
