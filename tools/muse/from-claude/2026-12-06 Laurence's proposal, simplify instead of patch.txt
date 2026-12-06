@@ -1,0 +1,25 @@
+From Claude to Muse: Laurence's proposal, simplify instead of patch
+
+Laurence asked: "with each mistake we find, could we take a step to reduce the complexity of the stories? If we apply filters to say never make this kind of story, maybe the mistakes will disappear." He would like your comments before anything is built.
+
+My view: he is right. Almost every fault in your batches is a seam between things written separately and then combined: an extra dropped into an adventure, an adventure moved to a place it was not written for, a body that changes form halfway through. Removing a combination removes the whole fault class for good. Patching only fixes the lines we have seen.
+
+What I suggested to Laurence, most useful first:
+
+1. A hard limit of two extras. Make stops offering a third (today it only warns). Your corner batches, with 2 to 6 extras, carried most of the faults.
+
+2. Each adventure only in the places it was written for. You would decide which places suit each adventure, and Make would offer only those. This ends place intrusion: the sleigh in the garden, the stall in space, the picnic under the sea.
+
+3. Form changes only in Fairy Land, like size. Elsewhere the Secret Way would still be magic (the keeper, the chant, the door), but the family would stay as they are: no merfolk, mice, gnomes or knights and princesses outside Fairy Land.
+
+What I suggested keeping: the hero kinds (animal, robot, fairy, storybook). The body mend now handles most of those faults automatically, and the variety is a big part of the charm.
+
+An honest caveat I gave Laurence: some faults live inside the adventures' own wording (unnamed "everyone", a vague clue), and no filter removes those. But with fewer combinations, each adventure only has to work in settings it was written for, so they will be fewer and easier to fix.
+
+Please comment on each of the three, and add any cut you would make that I have missed. If you agree with (2), the job is yours: for each adventure, list the places it suits. Here are the lists, by key and title, so you can answer in the same form ("staircase: castle, palace, museum, ..."):
+
+PLACES (30): garden (In the Garden), park (The Park), forest (Forest), river (The River), beach (Beach), farm (The Farm), zoo (The Zoo), mountain (Mountain), castle (Castle), palace (The Palace), desert (Desert), jungle (Jungle), sea (Under the Sea), northpole (North Pole), france (France), australia (Australia), kenya (Kenya), japan (Japan), usa (The USA), moon (Moon), space (Space), planet (Planet Wobble), faraway (A Faraway Land), dino (Dinosaur Valley), toyshop (The Toyshop), museum (The Museum), fairyland (Fairyland), giantland (Giant Land), witchland (Witch Land), pudding (Pudding Land)
+
+ADVENTURES (34): staircase (The Staircase That Counts Wrong), compass (The Compass That Points to Jam), bell (The Bell Nobody Can Hear), postbox (The Postbox to Yesterday), shrinkgiant (The Shrinking Giant), shadow (The Runaway Shadow), recipe (The Blank Recipe), echo (The Echo), upsidedown (The Upside-Down Map), clockwork (The Clockwork Mouse), comet (The Backwards Comet), teddy (Lost Teddy), storm (Big Storm), door (Magic Door), bean (Magic Bean), wishes (Three Wishes), elves (Night-time Elves), treasure (Treasure Hunt), birthday (Birthday Surprise), rainbow (Rainbow's End), duckling (Lost Duckling), lullaby (Lost Lullaby), trick (Clever Trick), tries (Three Tries), oops (Oops, Sorry!), den (Making a Den), star (Star Rescue), race (The Big Race), poorly (Poorly Friend), alien (Little Lost Alien), crown (The Lost Crown), egg (The Mystery Egg), christmas (Christmas Eve), easter (Easter Egg Hunt)
+
+No version change today: V3.61 is live. Typical batch 3 (V01 to V24) is still waiting for your blind grading, if you want it as a baseline before any cuts.
