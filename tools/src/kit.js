@@ -232,7 +232,6 @@ const KIT_LITTLE = {
             groundIn: "into the soft riverbank",
             bridge: "the little humpbacked bridge",
             arrive: [
-                "One evening, {Name} found a little rowing boat tied to a willow tree at the bottom of the lane. {He} climbed in, untied the rope, and drifted gently away down the river.",
                 "{Name} followed a little path down through the meadow, all the way to the river, where the water sparkled in the evening sun."
             ],
             there: [
@@ -3380,7 +3379,6 @@ const KIT_LITTLE = {
             emoji: "💪",
             have: "{Name} had a special power: {he} was super strong, strong enough to lift a tree trunk with one hand, although {he} always used {his} strength gently.",
             use: [
-                "Something big and heavy was in the way: {heavy}. \"Leave this with me,\" said {Name}. {He} took a deep breath, and with {his} super strength, lifted it as easily as a feather, and set it gently aside.",
                 "{Name} held {heavy} up high with {his} super strength, and kept it there, steady as anything, while everyone else finished what they were doing underneath. \"All done!\" they called, and {he} set it gently back down."
             ]
         },
@@ -3769,7 +3767,6 @@ const KIT_LITTLE = {
                 "For a moment, {Name} went quiet. {He} was thinking about {his} special somebody, and wishing they were here too. Then {he} remembered: love stretches all the way, however far."
             ],
             overcome: [
-                "At bedtime, {Name} blew a goodnight kiss out of the window, all the way to {his} special somebody. \"Missing someone just means you love them,\" {he} whispered, and the little ache felt warm instead.",
                 "\"I'll tell them all about tonight's adventure,\" said {Name} sleepily. \"They'll love it.\" And {he} smiled, feeling loved from far away."
             ]
         }
@@ -4242,8 +4239,7 @@ const KIT_LITTLE = {
             label: "Honesty",
             emoji: "🌟",
             acts: [
-                "Oh dear! {Name} accidentally knocked over a little pot of flowers, and it broke. Nobody had seen. But {Name} went straight to the owner, a kind old rabbit. \"I'm sorry,\" {he} said. \"It was me.\" \"Thank you for telling me,\" said the rabbit with a smile. \"Telling the truth is very brave.\" And together they planted the flowers in a brand new pot.",
-                "{Name} found something pretty lying on the ground. It would have been easy to keep. But {Name} held it up and called out, \"Has anybody lost this?\" \"Me!\" said {helper}. \"Thank you for asking.\" And {helper} took it home, smiling."
+                "Oh dear! {Name} accidentally knocked over a little pot of flowers, and it broke. Nobody had seen. But {Name} went straight to the owner, a kind old rabbit. \"I'm sorry,\" {he} said. \"It was me.\" \"Thank you for telling me,\" said the rabbit with a smile. \"Telling the truth is very brave.\" And together they planted the flowers in a brand new pot."
             ],
             echo: "Being honest is always the best thing, even when it's hard. {Name} knew that now."
         },
@@ -6503,7 +6499,7 @@ const KIT_LITTLE = {
         storm: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
         door: ["garden", "park", "forest", "river", "beach", "farm", "zoo"],   // V3.77: the magic door is walked to, so home is a walk too (Muse)
         bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
+        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],   // V3.79: no skyscraper climbing (Muse)
         elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
         treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland", "sea"],   // V3.76: only dig where there is ground to dig (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
@@ -6514,7 +6510,7 @@ const KIT_LITTLE = {
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
-        star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],   // V3.79: no skyscraper climbing (Muse)
         race: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],
         alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],

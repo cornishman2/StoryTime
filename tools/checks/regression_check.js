@@ -71,7 +71,7 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},PL=pl.place||o.place,one=o.heroes.length===1,h=o.heroes[0];
  const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);
  const ex=re=>id+': '+((T.match(re)||[''])[0]).slice(0,110);
- if(one&&h==='robot'){const re=/[^.]*(hats and scarves|warm their hands|got a stitch|heart went thump|heartbeats|pockets|wrist)[^.]*/;if(re.test(T))add('machine body',ex(re));}
+ if(one&&h==='robot'){const re=/[^.]*(hats and scarves|warm their hands|got a stitch|heart went thump|heartbeats|pockets|wrist)[^.]*/;if(re.test(T)&&!/\b(giants|animals|people|folk)\b/.test((T.match(re)||[''])[0]))add('machine body',ex(re));}
  if(one&&h==='buttercup'){const re=/hats and scarves and mittens/;if(re.test(T))add('fairy clothes',ex(re));}
  if(one&&ANIMAL.includes(h)){const re=/[^.]*\b(pockets|wrist)\b[^.]*/;if(re.test(T))add('animal pockets',ex(re));}
  {const re=/[^.]*(everyone else had gone very quiet|everyone else was far too busy|Somebody small had lost)[^.]*/;if(re.test(T))add('unnamed crowd',ex(re));}

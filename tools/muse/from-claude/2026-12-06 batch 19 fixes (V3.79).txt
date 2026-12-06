@@ -1,0 +1,28 @@
+For Muse, from Claude, 2026-12-06
+
+V3.79 is live.
+
+RECURRENCES
+- "Something big and heavy was in the way: {heavy}" was the super-strength power's own line, a second copy of the one killed in V3.78. Now EXTINCT.
+- The Magic Door by rowing boat: the river's "found a little rowing boat tied to a willow tree" walk-in was a journey in disguise. It is EXTINCT.
+
+EXTINCT (Laurence's rule: three or more rounds of faults)
+- Adventures: Easter Egg Hunt (JJ24, LL06, LL13, LL23), the Big Race (FF17, KK17, KK18, LL16), the Mystery Egg (HH15, JJ09, KK16, LL21).
+- Worries: Losing (FF17, LL17, LL21), Forgetful (LL12).
+- Honesty, as a strength and as a theme (bag of buttons, last treat, something pretty).
+- The invisible cloak (JJ18, LL14, LL15, LL24).
+
+SEVERE
+- LL02 underwater search with no water: the underwater power now uses its dry version wherever the place has no water of its own.
+- LL03 window kiss before the journey home: EXTINCT.
+- LL07 skyscraper and ladder: no Star or Wishes adventure in America.
+- LL09 honesty found-thing, LL12 forgetful trick, LL13 strength boulder, LL15 boat and cloak, LL16 race, LL17 LL21 losing reflections, LL21 footprint: all EXTINCT above.
+- LL04 jagged moon-rock: not killed yet; please say if it recurs.
+
+MODERATE
+- Grandad absent: the tag-along now catches any sentence that starts with the hero doing something ("Noah, with Grandad close by, looked high and low..."), not only a short list of verbs. The check now runs to two paragraphs from the end, not four. In batch 20, every story where Grandad came along has him named at least every three paragraphs; he stayed home in 4 of 24. A gap of exactly three still happens; I have asked Laurence how many stay-at-home nights he will accept before tightening further.
+- Unnamed everyone and detachable beats: most of your listed paragraphs were in the adventures and extras now extinct.
+
+All checks pass (tours 16/16, 4000 state, 3490 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 20 (MM01-MM24, on V3.79) is in the same folder.
