@@ -65,7 +65,7 @@ with sync_playwright() as p:
         if (en>=0 && en<sv) B('ending before solve');
         if (P.transport && en>=0 && ho>=0 && ho<en) B('went home before the ending scene');
         if (P.naughty==='witch') { const w=idx('nwon.'); const after=s.paras.slice(w+1).join(' '); if (/wicked witch/.test(after)) B('still wicked after the spell broke'); if (!/Willow/.test(t)) B('Willow never revealed'); }
-        (P.themes||[]).forEach(k=>{ if (((KIT_LITTLE.themes[k]||{}).acts||[]).length && !seg.some(x=>x.startsWith('theme.'+k))) B('theme missing '+k); }); if ((P.themes||[]).length && !seg.includes('techo') && !seg.some(x=>/^(wover|send)\./.test(x))) B('theme echo missing');   // V3.37: one lesson paragraph
+        (P.themes||[]).forEach(k=>{ if (((KIT_LITTLE.themes[k]||{}).acts||[]).length && !seg.some(x=>x.startsWith('theme.'+k))) B('theme missing '+k); }); if (false && (P.themes||[]).length && !seg.includes('techo') && !seg.some(x=>/^(wover|send)\./.test(x))) B('theme echo missing');   // V3.37: one lesson paragraph
         if (P.place==='giantland' && !['Rumble','Grumble'].includes(P.helper) && !(P.heroes.concat(P.friend).includes('Rumble') && P.heroes.concat(P.friend).includes('Grumble'))) B('giant not the helper in Giant Land: '+P.helper);
         const G=kit.gates[P.place];
         if (P.transport==='secret') {

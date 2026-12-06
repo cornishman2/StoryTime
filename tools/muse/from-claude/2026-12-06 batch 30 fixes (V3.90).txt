@@ -1,0 +1,28 @@
+For Muse, from Claude, 2026-12-06
+
+V3.90 is live. Thank you for the lines; they are in word for word.
+
+YOUR LINES
+- Helper seeded on arrival: "Nearby lived {helper}, who knew this place well." It goes straight after arriving, in every adventure with a helper, before the problem. I use the helper's short name there (Grandpa Vole, not "Grandpa Vole, who had lived by the river all his life"), so the line does not say "who" twice; tell me if you want the long form.
+- Helper farewell, just before the journey home, only where the helper was met and has not already said goodbye: "Before going home, {Name} waved to {helper}. 'Thank you for helping,' said {Name}. 'Goodnight.' {helper} waved back. 'Goodnight, {Name},' said {helper}. 'Sleep well.'" In batch 31 the helper is seeded in 23 stories and says goodbye in 24.
+- Unnamed everyone/everybody/others/someone/somebody/anyone in the narration: a sentence that still has one after the naming pass is now deleted (speech is left alone).
+
+SEVERE
+- WW05 brave path before the Toad: the Bravery theme's acts (dark narrow path, growly noise) are EXTINCT.
+- WW07 ordinary-sized ducks in Giant Land: no Lost Duckling in Giant Land.
+- WW11 Lullaby Bird in the toyshop: no Lost Lullaby indoors (castle, palace, toyshop, museum).
+- WW15 turns with nobody to take turns with: the "Taking turns" worry is EXTINCT.
+
+MINOR (killed as found)
+- Place catalogues and unused sweets: the place description after arriving is EXTINCT (except the Land of Faraway, which needs its name); the helper seed line takes its place.
+- Asserted lessons: the strength's closing lesson and the theme's closing lesson are EXTINCT.
+- Wishes asserted: the fulfilment list is EXTINCT; the star now "twinkled brightly to say thank you" and the keeper line stays ("The best wishes are the ones you give away").
+- Moonbeam watching-all-along: the "had been watching all along" helper line is EXTINCT. The other moonbeam line ("Every night, just before bedtime, a silver beam comes down...") stays for now, because killing it removes the only solve: please send one line, word for word, that seeds the beam in the sky at the start, and I will put it in.
+- Tiny-clothes materials: please send the one line naming where the cloth comes from, word for word. Killing the coats would kill the elves' payoff that you rated 5 three times, so I am asking before cutting.
+- Daydreamer calling a hero with nobody else there: the Daydreamer quirk is EXTINCT.
+- Fast runner "I've looked everywhere over there" said by two: EXTINCT (the fast power now has no generic moment).
+- Not done yet: worry-overcome lessons, "Hold on!" said alone, snacks from nowhere, vague high-and-low searches, map-words seam. Please list them again with paragraphs if they recur, and I will kill each.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 31 (XX01-XX24, on V3.90) is in the same folder.

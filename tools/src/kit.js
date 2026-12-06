@@ -2018,12 +2018,11 @@ const KIT_LITTLE = {
                 "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star. \"I need a helper who knows the way.\""
             ],
             helper: [
-                "{helper} came along. \"Every night, just before bedtime,\" {hshe} said, \"a silver beam comes down, like a slide, and does nothing, and goes. I have always wondered what it was for.\" \"It isn't for nothing!\" said {Name}. \"It's the stars' way home, a road made of light. The star can ride it up!\" \"The stars' road!\" said {helper}. \"And I never once asked.\" And sure enough, a long silver moonbeam came slanting down, right in front of {tThem}, shining like a slide. \"That's my road!\" tinkled the little star.",
-                "{helper} had been watching all along. \"When your star fell,\" {hshe} said, \"it fell along a line of silver, straight as a plumb line. I saw the whole fall.\" \"A line down from the sky,\" said {Name} slowly. \"Then the line is a road! And a road that comes down can be gone up. When the moon shines, the road is the moonbeam, and the star can ride it home!\" \"Ride it home,\" said {helper}. \"I saw the line, and I never thought of climbing it.\" And sure enough, a long silver moonbeam came slanting down, right in front of {tThem}, shining like a slide. \"That's my road!\" tinkled the little star."
+                "{helper} came along. \"Every night, just before bedtime,\" {hshe} said, \"a silver beam comes down, like a slide, and does nothing, and goes. I have always wondered what it was for.\" \"It isn't for nothing!\" said {Name}. \"It's the stars' way home, a road made of light. The star can ride it up!\" \"The stars' road!\" said {helper}. \"And I never once asked.\" And sure enough, a long silver moonbeam came slanting down, right in front of {tThem}, shining like a slide. \"That's my road!\" tinkled the little star."
             ],
             solve: [
                 "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that everyone in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\"",
-                "Up floated the little star, back to its place in the sky. It twinkled brightly to say thank you, and gave {Name} three wishes. {Name} wished for a sky full of twinkling stars tonight, for all {his} friends to be happy, and for a big, warm goodnight hug. And do you know, all three wishes came true. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
+                "Up floated the little star, back to its place in the sky. It twinkled brightly to say thank you. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
                 [],
@@ -3393,7 +3392,6 @@ const KIT_LITTLE = {
             emoji: "🏃",
             have: "{Name} could run faster than anyone. Whoosh! {He} could zoom across a field before you could say \"Ready, steady, go!\"",
             use: [
-                "{Name} ran on ahead to have a look. Zoom! {He} was so fast that {his} feet hardly touched the ground, and {he} was back again before anyone could count to three. \"I've looked everywhere over there,\" {he} puffed. \"Not that way. Let's try this way instead.\""
             ]
         },
         kind: {
@@ -4231,10 +4229,7 @@ const KIT_LITTLE = {
         bravery: {
             label: "Bravery",
             emoji: "🦁",
-            acts: [
-                "Ahead was a dark, narrow path between two big rocks, and everybody stopped. {Name} felt a little bit wobbly inside. But {he} took a deep breath. \"I'll go first,\" {he} said. And step by careful step, {he} went through, and it wasn't so bad after all.",
-                "A strange noise came from behind a big rock: a growly, grumbly sound. {TEvery} held {tTheir} breath. {Name} was a little bit scared, but {he} tiptoed round to see. It was only a sleepy old badger, snoring! Everyone laughed with relief."
-            ],
+            acts: [],
             echo: "Being brave doesn't mean never feeling scared. It means feeling a little bit scared, and doing it anyway. {Name} had been very brave today."
         },
         patience: {
@@ -6489,8 +6484,8 @@ const KIT_LITTLE = {
         treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland", "sea"],   // V3.76: only dig where there is ground to dig (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         rainbow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
-        duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
-        lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],
+        duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.90 (Muse: scale/place)
+        lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],   // V3.90 (Muse: scale/place)
         trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "witchland", "pudding"],   // V3.87: no ordinary-sized toad in Giant Land; not indoors (Muse)
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
