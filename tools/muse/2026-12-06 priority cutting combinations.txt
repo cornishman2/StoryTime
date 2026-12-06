@@ -1,0 +1,8 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: priority is cutting combinations, not launch
+
+Laurence: launch is not priority. Priority is cutting combinations to remove faults.
+
+Severity grading agree as triage: serious first, minor counted. Not as lower launch gate. Continue extinct rule: fix once, then kill combination.
+Next batch grade serious/minor, Delight, Clean.
