@@ -1,0 +1,25 @@
+For Muse, from Claude, 2026-12-06
+
+V3.76 is live. Thank you for the exact paragraphs: they made the moderate kills possible.
+
+SEVERE
+1. Non-stack together try (II06 II07 II21): the third try is now the frogs' way: "{helper} stood at the bottom, very still and very strong, and {Name} climbed up carefully onto {hhis} shoulders." The "everybody reaching together" try is EXTINCT.
+2. Duplicate home (II09 II10 II12): "Back home," now only follows the journey home itself. When the story is already home (a worry ending, or "went back indoors" in the garden), the goodnight hug comes without it.
+3. Postbox corner (II10 II20): "the old postbox corner" is now "the place where the old postbox usually stood".
+4. Bare helper (II08 II12 II18): a helper whose first paragraph begins with them doing something, without arriving, now arrives first: "Just then, along came Old Owl."
+5. Vague pointer (II17 II18 II24): EXTINCT. A find that comes before the adventure's own find is now cut, not blurred into "a clue to which way to look". If it carried a power's introduction, the introduction stays.
+6. False bell (II15): the "did you hear it, just then" Christmas helper line is EXTINCT.
+7. Bags (II19): the Fallen Star "carried all the bags and bundles" is EXTINCT.
+8. Unpowered flying (II20): the early fly glimpse now keeps the power's introduction. Grandad no longer "flies close behind" anyone (the tag-along only joins journeys and walks).
+9. Diner dig (II13): the Treasure Hunt now only happens where there is ground to dig (no castle, palace, toyshop, museum, France, Japan, America, North Pole, Giant Land, Witch Land or Pudding Land).
+10. Rainbow horse (II17): EXTINCT, with every rainbow road. A car, bike, train, horse, tractor, boat, hovercraft or submarine only goes where it naturally can; otherwise the journey is by air.
+
+MODERATE (killed now)
+- Unnamed everyone: in the narration (not in speech), "everyone" and "everybody" now become the named party ("made Evie and Grandad giggle", "Grandad gave Evie and Noah..."). Left general only for "everyone else", "everyone in the world", clothes lines, and sayings such as "makes everyone feel warm".
+- Grandad absent: when three paragraphs pass without the grown-up who came along, the next movement brings him back in ("Evie, with Grandad close by, followed the tiny footprints..."), and a story where he is still gone for more than four paragraphs sends him home for the night instead. In batch 17 nobody needed sending home.
+- Detachable beats: EXTINCT: Grandad's trip that finds nothing; Grandad's "great big hug, my best team"; Three Tries "push the ledge to check it was safe"; the Loyalty acts (crow, steep way); and the engine no longer adds a party, picnic, sing-song or promise by itself (only when a grown-up chooses one, or a season does).
+- Still there, because a grown-up chose them: the power, strength and worry moments (II03[11], II05[8,9], II23[8], II24[13]). If you would rather those were cut too, say which and I will.
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 17 (JJ01-JJ24, on V3.76) is in the same folder.

@@ -1351,13 +1351,13 @@ const KIT_LITTLE = {
             ],
             "search": [
                 "{Name} searched {inPlace} the way postmen do: by {spot1}, behind {spot2}, and near {spot3}, looking for a postbox that was not where it should be. {He} found three ordinary postboxes, bright and smug, and every one of them delivered tomorrow, which was no use at all.",
-                "Then {Name} found {step}, lying in a dotted line that led away from the old postbox corner, where the sack had torn as the box was carried off to be mended. Every letter in the trail was addressed, in wobbly writing, to Yesterday.",
+                "Then {Name} found {step}, lying in a dotted line that led away from the place where the old postbox usually stood, where the sack had torn as the box was carried off to be mended. Every letter in the trail was addressed, in wobbly writing, to Yesterday.",
                 "{Name} read one of the letters, just the outside, which is allowed. \"To the Keeper,\" it said. \"From the Keeper. You will lose your keys today. Look under the mat.\" {Name} put it back very carefully. \"It worked,\" {he} whispered. \"It really worked.\""
             ],
             "helperLate": true,
             "setback": [
                 "Then the trail of letters stopped, dead, by {spot2}, because the sack had been mended for a stretch of the way. No letters, no dots, no clues at all: just a long, empty stretch where the box had been carried and nothing had fallen out.",
-                "A loose letter lifted in a little wind and fluttered ahead of {Name}, always one corner away, and led {him} in a wide, silly circle all the way back to the old postbox corner, where {he} had started. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.",
+                "A loose letter lifted in a little wind and fluttered ahead of {Name}, always one corner away, and led {him} in a wide, silly circle all the way back to the place where the old postbox usually stood, where {he} had started. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.",
                 "Then the light began to thin, and the fire stood unlit, and the cushions were laid out in a sad, empty circle. If the warning was not posted before moonrise, this morning would stay exactly as it was, and the sore foot would be sore for ever, in the past, where nobody could rub it better."
             ],
             "helper": [
@@ -2502,8 +2502,7 @@ const KIT_LITTLE = {
                 "Then {helper} came along, and saw the problem. \"Two tries already?\" said {helper}. \"You put me in mind of the frogs at the pond. Their ball of weed had rolled onto the high leaf, and not one of them could reach it, not even the longest legs among them. So one frog stood at the bottom, and one climbed onto him, and one climbed onto her, and the littlest frog at the very top stretched out a foot, and down came the ball.\" \"That is the way!\" cried {Name}. \"Not one more try by myself. A together try: everybody reaching at once!\""
             ],
             solve: [
-                "So for the third try, everybody helped. {friend} stood very still. {Name} climbed up very carefully. {helper} held them steady, and they all stretched up, up, up... and got it! Then {Name} passed the red ball carefully down, right into Nibbles's paws. \"Third time lucky!\" cheered everyone, and Nibbles did a little hop of joy. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\"",
-                "For the third try, {Name} had a clever idea: everybody reaching together. {friend} stretched up, {helper} stretched up, and {Name}, standing on the low step in the middle, stretched up highest of all... and caught hold of the ball! Then they passed it carefully down, from one to the next, into Nibbles's paws. \"Third time lucky!\" cheered Nibbles, and gave everyone a big, soft rabbit hug. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\""
+                "So for the third try, everybody helped. {friend} stood very still. {Name} climbed up very carefully. {helper} held them steady, and they all stretched up, up, up... and got it! Then {Name} passed the red ball carefully down, right into Nibbles's paws. \"Third time lucky!\" cheered everyone, and Nibbles did a little hop of joy. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\""
             ],
             step: "a higher step, a little further along the ledge",
             steps: ["a higher step, a little further along the ledge"],
@@ -2514,13 +2513,12 @@ const KIT_LITTLE = {
                     "\"Shall we give up?\" asked Nibbles in a small voice. \"No,\" said {Name}. \"When something is tricky, you take a deep breath, and you have one more try.\" So everyone sat down and had a good think."
                 ],
                 solve: [
-                    "So for the third try, everybody helped. {Name} stood on the low step at the foot of the ledge again, and {helper} held {him} steady, so there was no wobble at all. Up {Name} stretched, up, up, up... and got it! Then {Name} passed the red ball carefully down, right into Nibbles's paws. \"Third time lucky!\" cheered everyone, and Nibbles did a little hop of joy. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\""
+                    "So for the third try, they did it just like the frogs. {helper} stood at the bottom, very still and very strong, and {Name} climbed up carefully onto {hhis} shoulders. Up {Name} stretched, up, up, up... and got it! Then {Name} passed the red ball carefully down, right into Nibbles's paws. \"Third time lucky!\" cheered everyone, and Nibbles did a little hop of joy. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\""
                 ]
             },
             magicHelper: "Then {helper} came along, and saw the problem. \"Two tries already?\" {hshe} said, with a twinkle in {hhis} eye. \"Well, the third try is often the lucky one. Is there anything special about you tonight, I wonder?\"",
             magicSolve: "So for the third try, {Name} had a wonderful idea. Tonight, {Name} {wasW} {changeMany}, and {changeCan}! That was just what was needed. Up {he} {changeGo}, up, up, up, while Nibbles and {helper} cheered from below... and got it! Then down {he} came again, and put the red ball gently into Nibbles's paws. \"Third time lucky!\" cheered everyone, and Nibbles did a little hop of joy. Nibbles cuddled the red ball tight. \"Thank you,\" said Nibbles. \"I'll play with it down here from now on.\"",
             stay: true,
-            strong: "While everyone thought about the next try, {Name} gave the whole ledge a good push with {his} super strength, just to check it was safe. Heave! It didn't budge, not even a tiny bit. \"Good,\" {he} said. \"Nice and solid for climbing.\"",
             papa: "{papa} stood right underneath the ledge, ready in case anyone wobbled. \"Careful now,\" {papaHe} said, puffing a bit. {papa} was a hero, as always.",
             fly: "{Name} flew up to have a closer look, and called down, \"It's right on the very edge, and too big for me to carry all by myself while I fly!\" Then {he} floated back down to help.",
             refrain: [
@@ -2711,7 +2709,6 @@ const KIT_LITTLE = {
                 "\"Hold on tight, little light,\" said {Name} again. \"We'll get you home tonight!\"",
                 "\"Hold on tight, little light,\" whispered {Name}, as it twinkled away. \"Goodnight!\""
             ],
-            strong: "The way up was steep, so {Name} carried all the bags and bundles with {his} super strength, as easily as feathers, so that nobody else had to carry a thing.",
             fly: "{Name} flew up high, holding the little star, to see if it could reach the sky from there. But the sky was still much too far away. \"We'll have to find another way,\" said {Name}.",
             hard: "The path up was steep and twisty, and the little star was getting dimmer.",
             part: "Sending the star home?",
@@ -3024,7 +3021,6 @@ const KIT_LITTLE = {
                 "{helper} came to see what all the jingling was about. \"A missing bell?\" {hshe} said. \"Then listen. Every time you sing your little song, something answers, very faint, and when you stop, it stops.\" \"It answers my singing!\" said {Name}. \"It has been ringing back all along, only too quietly to follow. If we all sing, loud and merry, it won't be able to help joining in!\" \"Answering one small voice all night,\" said {helper}. \"Wait till it hears everybody.\"",
                 "{helper} came hurrying over. \"I heard a little jingle a moment ago,\" {hshe} said, \"and every time somebody laughed, it jingled too. And when we all went quiet, to listen, it went quiet too.\" \"It jingles when we're happy and stops when we're still!\" said {Name}. \"It doesn't want to be found. It wants to join in! Let's sing, and it will ring right back!\" \"Quiet when we're quiet, merry when we're merry,\" said {helper}. \"It's not lost. It's shy.\""
             ],
-            helperFound: "{helper} came to see what all the jingling was about. \"Oh, you are close now!\" {hshe} said. \"And did you hear it, just then, when you sang your song? It rang, once, all by itself, as if it couldn't help it.\" \"It can't help it!\" said {Name}. \"My song is too little, all alone. If we all sing, loud and merry, it will have to ring back!\" \"Once, for one voice,\" said {helper}. \"Give it everybody's.\"",
             solve: [
                 "So {tEvery} sang a happy Christmas song, as loud and as merry as could be. And from {snug} came an answer: jingle, jingle, jingle! There was the little silver bell, tucked right inside. {Name} carried it back, and Father Christmas tied it onto the sleigh, and counted: one, two, three, all the way to twelve, and the twelfth bell rang one extra jingle, as if to say, \"Here!\" All twelve bells jingled at once, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\" \"Sing first,\" said {Name}, \"and lost things sing back.\"",
                 "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} picked it up, very gently, and gave it back. Father Christmas tied it on, and all twelve bells jingled together. \"Ho ho ho!\" he laughed. \"Now we can fly!\" And before he went, he gave {Name} a hug. \"Thank you,\" he said. \"Christmas is all about helping each other, and you helped me most of all.\" \"Sing first,\" said {Name}, \"and lost things sing back.\""
@@ -4255,10 +4251,7 @@ const KIT_LITTLE = {
         loyalty: {
             label: "Loyalty",
             emoji: "🤝",
-            acts: [
-                "A big, rude crow landed nearby and laughed at {friend}. \"What a silly-looking friend!\" it cawed. But {Name} stood right beside {friend}. \"{friend} is my best friend,\" {he} said proudly, \"and I think {fhe} is wonderful.\" The crow flew off, and {friend} felt as tall as a tree.",
-                "The way got very steep and very tiring. \"You could go on ahead without me,\" puffed {friend}. \"Never,\" said {Name}. \"We started this together, and we'll finish it together.\" And so they did, step by step."
-            ],
+            acts: [],
             echo: "Good friends stick together, through thick and thin. And that is just what friends are for."
         },
         honesty: {
@@ -4721,9 +4714,7 @@ const KIT_LITTLE = {
     papaHero: [
         "Then {papa} tripped over {tripOver}, and landed flat on {papaHis} tummy with a great big OOF. But from down there, nose to the ground, {papaHe} spotted {step}! \"I meant to do that,\" {papaHe} puffed. {papa} was a hero, as always.",
         "When {Name} began to feel tired, {papa} scooped {him} up and carried {him} on {papaHis} shoulders, puffing and panting, but smiling. \"What would we do without {papa}?\" said {Name}. {papa} was a hero, as always.",
-        "{papa} held {Name}'s hand through the trickiest part, puffing a bit. \"Steady now,\" {papaHe} said. \"I've got you.\" {papa} was a hero, as always.",
-        "Then {papa} tripped over {tripOver}, and landed flat on {papaHis} tummy with a great big OOF. \"I meant to do that,\" {papaHe} puffed, and everybody helped {papa} back up, giggling. {papa} was a hero, as always.",
-        "{papa} gave everyone a great big hug, all at once. \"My best team,\" {papaHe} said, proudly. {papa} was a hero, as always."
+        "{papa} held {Name}'s hand through the trickiest part, puffing a bit. \"Steady now,\" {papaHe} said. \"I've got you.\" {papa} was a hero, as always."
     ],
     gates: {
         fairyland: {
@@ -6532,7 +6523,7 @@ const KIT_LITTLE = {
         bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
         elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
-        treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],
+        treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland", "sea"],   // V3.76: only dig where there is ground to dig (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         rainbow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
         duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
