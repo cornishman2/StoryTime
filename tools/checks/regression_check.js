@@ -37,7 +37,13 @@ const CASES={
  G02:{"heroes":["wolfy"],"friend":"pal:rachel","place":"garden","season":"bonfire","problem":"alien","naughty":"witch","quirk":"chatterbox","strength":"goodfriend","length":"medium"},
  L01:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"alien","naughty":"witch","quirk":"chatterbox","strength":"goodfriend","length":"medium"},
  L02:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","worry":"missing","quirk":"pockets","themes":["kindness"],"length":"medium"},
- L03:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"treasure","object":"map","power":"magic","worry":"showoff","length":"long"}
+ L03:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"treasure","object":"map","power":"magic","worry":"showoff","length":"long"},
+ L04:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"egg","quirk":"stubborn","length":"medium"},
+ L05:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"alien","themes":["loyalty"],"worry":"sharing","quirk":"chatterbox","length":"medium"},
+ L06:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"compass","quirk":"bossy","length":"medium"},
+ L07:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"treasure","strength":"honest","power":"singing","quirk":"nosy","length":"medium"},
+ L08:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"staircase","themes":["yourself"],"strength":"countonme","power":"fast","object":"cloak","quirk":"slowcoach","length":"medium"},
+ L09:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"egg","strength":"forgiving","naughty":"troll","worry":"sharing","object":"boots","length":"medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -85,6 +91,13 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(party>1&&/\b(home to|set off for) a cosy kennel/.test(T))add('everyone goes home to the kennel',id);
  if(o.papa&&new RegExp((c._grown||'Grandad')+' arrived with').test(T))add('grown-up arrives though already there',id);
  if(!/Goodnight[^.]*\.$/.test(P[P.length-1]))add('goodnight not the last word',id+': '+P[P.length-1].slice(-60));
+ // V3.55: corner batch 2
+ if(o.place==='garden'&&/big, as big as a football|as big as an armchair|on a windowsill|on a stall|odd sock|the children and the animals|The littlest ones/.test(T))add('garden scale or crowd (2)',ex(/[^.]*(big, as big as a football|as big as an armchair|on a windowsill|on a stall|odd sock|the children and the animals|The littlest ones)[^.]*/));
+ {const f=T.search(/firework|began to get dark/i),k=T.indexOf('As the sky grew dusky, it lit up with fireworks');if(f>=0&&k>f)add('time goes backwards',id);}
+ if(/the way to go next/.test(T))add('vague pointer',ex(/[^.]*the way to go next[^.]*/));
+ if(/all tried together, all at once|So for the third try, everybody helped/.test(T))add('vague together solve',id);
+ if(s.heroKind&&/cupboard under the stairs/.test(T))add('object home not the hero\'s',id);
+ if((o.quirk==='chatterbox'||o.quirk==='loud')&&o.worry==='shy'||o.quirk==='slowcoach'&&o.power==='fast'){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));

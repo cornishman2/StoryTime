@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.54';
+const APP_VERSION = '3.55';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -802,7 +802,7 @@ function buildStory(o) {
     // A worry for them all: one of them shows it during the story, and the same one grows through it at the end
     // V0.81: a little quirk that helps: chosen for one child (or one is picked)
     let quirkPlan = null;
-    if (o.quirk && kit.quirks && kit.quirks[o.quirk] && (ppl.length || sh.fiction || chs.length)) {   // V3.37: storybook heroes too
+    if (o.quirk && kit.quirks && kit.quirks[o.quirk] && !quirkClash(o) && (ppl.length || sh.fiction || chs.length)) {   // V3.37: storybook heroes too
         const nm = o.quirkWho && peopleList()[o.quirkWho] ? peopleList()[o.quirkWho].name : null;
         let qi = nm ? ppl.findIndex(x => x.name === nm) : -1; if (qi < 0 && ppl.length) qi = Math.floor(Math.random() * ppl.length);
         quirkPlan = { key: o.quirk, who: group && qi >= 0 ? qi : !ppl.length && chs.length > 1 ? chs[Math.floor(Math.random() * chs.length)] : null, Q: kit.quirks[o.quirk] };   // V3.37: in a group of storybook heroes, one of them has it
@@ -1007,7 +1007,8 @@ function buildStory(o) {
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
     powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
-    if (quirkPlan) (strengthPlan && /^(pintro|fintro|fabout|papathere|papahero)/.test(segs[segs.length - 1] || '') ? put : glue)(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);   // V3.51: two chosen traits get their own paragraph, not stacked on the friend's arrival (Muse)
+    const lateQ = !!(quirkPlan && worryPlan && !tiny && n >= 2 && quirkPlan.key !== 'clumsy' && !(quirkPlan.key === 'stubborn' && conflictK));   // V3.55: the worry opens; the quirk is introduced at its first trouble (Muse: one trait in the opening)
+    if (quirkPlan && !lateQ) (strengthPlan && /^(pintro|fintro|fabout|papathere|papahero)/.test(segs[segs.length - 1] || '') ? put : glue)(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);   // V3.51: two chosen traits get their own paragraph, not stacked on the friend's arrival (Muse)
     const lateS = !!(strengthPlan && quirkPlan && strengthPlan.key !== 'thankful');   // V3.53: one trait in the opening; the strength is introduced where it matters (Muse)
     const sIn = t => lateS ? forWho(strengthPlan.S.intro, strengthPlan.who) + ' ' + t : t;
     if (strengthPlan && !lateS) glue(forWho(strengthPlan.S.intro, strengthPlan.who), 'sintro.' + strengthPlan.key);   // V0.81: the quirk, mentioned at the start
@@ -1061,7 +1062,7 @@ function buildStory(o) {
         const party = names.concat(F.none ? [] : [F.name], papa ? [cap(String(papa.name).trim())] : []).filter((x, i, a) => x && a.indexOf(x) === i);
         if (party.length <= 3) { const oth = party.filter(x => x !== bn), os = oth.length ? andList(oth) : '\u0001', sub = L => L.map(t => t.replace(/\{others\}/g, os));
             quirkPlan.Q = Object.assign({}, quirkPlan.Q, { trouble: sub(quirkPlan.Q.troubleSmall), save: sub(quirkPlan.Q.saveSmall), saveAny: sub(quirkPlan.Q.saveAnySmall) }); } }
-    if (quirkPlan && !tiny && n >= 2 && quirkPlan.key !== 'clumsy' && !(quirkPlan.key === 'stubborn' && conflictK)) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => forWho(t, quirkPlan.who));   // a little trouble…
+    if (quirkPlan && !tiny && n >= 2 && quirkPlan.key !== 'clumsy' && !(quirkPlan.key === 'stubborn' && conflictK)) putOne(quirkPlan.Q.trouble, 'qtrouble.' + quirkPlan.key, t => (lateQ ? forWho(quirkPlan.Q.intro, quirkPlan.who) + ' ' : '') + forWho(t, quirkPlan.who));   // a little trouble…
     if (sbi[0] != null) put(SBK[sbi[0]], 'setback.' + pid + '#' + sbi[0]);
     const petQuiet = !F.none && !F.pal && !F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK) && !tok.changeAnimal;
     const feelR = !F.none && !petQuiet && probK !== 'birthday' ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : petQuiet && probK !== 'birthday' ? { n: '{friend}', he: '{fhe}', pet: true } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
@@ -1113,7 +1114,7 @@ function buildStory(o) {
           if (m.drop) return;
           if (probK === 'trick' && /\{step\}/.test(m.t) && !/^puse/.test(m.id)) { m.drop = true; return; }
           if ((Q.stay || ['race', 'birthday'].includes(probK)) && STAYX.test(m.t) && !/^(puse|papahero|ptrip)/.test(m.id)) { m.drop = true; return; }   // V1.19: nobody's going anywhere   // V1.16: nothing to find in a clever trick
-          if (!FINDER.test(m.t)) return;
+          if (!FINDER.test(m.t) && !(Q.powerStep && m.t.includes(Q.powerStep))) return;   // V3.55: a power that shows the way is the finder (Muse: found twice)
           if (!finderTaken) { finderTaken = true; return; }
           if (/^skill\./.test(m.id) && FH[helpKind]) { m.t = FH[helpKind]; m.id = 'fhelp.' + helpKind; }
           else if (/^papahero/.test(m.id)) { const safe = kit.papaHero.filter(t => /tripped over/.test(t) && !/\{step\}/.test(t)); if (safe.length && !sbi.some(i => /\btripped\b/.test(SBK[i]))) m.t = safe[0]; else m.drop = true; }
@@ -1321,9 +1322,9 @@ function buildStory(o) {
           if (at >= 0 && flyAlt && Q.fly) { const c = chunk(Q.fly), fi = parts.findIndex(t => t.includes(c)); if (fi >= 0 && fi < at) parts[fi] = fill(flyAlt); }   // V2.06: from the air, before the find, only a glimpse
           if (at >= 0 && Q.setbackAfter) Q.setbackAfter.forEach(k => { const c = chunk((Q.setback || [])[k - 1] || ''), si = c ? parts.findIndex(t => t.includes(c)) : -1, a2 = parts.findIndex(t => finds.some(f => new RegExp('(' + S + ')' + esc(f)).test(t))); if (si >= 0 && si < a2) parts.splice(a2, 0, parts.splice(si, 1)[0]); });   // V2.06: a setback about the find waits until it has been found
           if (at >= 0) parts.forEach((t, i) => { if (i === at || own.some(c => t.includes(c)) || !V.test(t)) return; V.lastIndex = 0;
-              parts[i] = i < at ? t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go$2').replace(/showing them just where to find /, 'showing them ').replace(V, (m, v, j) => vv(v) + ' the way to go').replace(/"So that's where it is!"(.{0,40}the way to go)/, '"So that\'s it!"$1')
+              parts[i] = i < at ? t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know which way to look$2').replace(/showing them just where to find /, 'showing them ').replace(V, (m, v, j) => vv(v) + ' a clue to which way to look').replace(/"So that's where it is!"(.{0,40}a clue to which way to look)/, '"So that\'s it!"$1')
                   : trail ? (/listening\.\.\. and there (was|were) /.test(t) ? t.replace(/listening\.\.\. and there (was|were) .*$/, 'listening... and somewhere up ahead, very faint, something was still on the move.') : t.replace(/I know where to find (.*?)(,"|\."|!")/, (m, s, e) => 'I can see where ' + s + ' goes next' + e).replace(V, (m, v, j, s) => (v === 'found' ? 'spotted' : v) + ' ' + s + ' again, further on, further than anyone had followed it yet').replace(/ yet in a twinkling\./, ' yet, in a twinkling.'))
-                  : t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know the way to go next$2').replace(V, (m, v) => vv(v) + ' the way to go next'); }); }
+                  : t.replace(/I know where to find (.*?)(,"|\."|!")/, 'I know which way it went$2').replace(V, (m, v) => vv(v) + ' a fresh little trail, leading on'); }); }   // V3.55: a real clue, not "the way to go next" (Muse)
       if (probK === 'bean') { const k = parts.findIndex(t => /all the way to the little cottage, and knocked/.test(t)), c = parts.findIndex(t => /path of stepping-stone clouds/.test(t)); if (k >= 0 && c > k) parts.splice(k, 0, parts.splice(c, 1)[0]); }   // V2.11: the cloud path is found before it is walked
       if (!(Q0.ages && !Q0.ages.includes('little')) && Q.step && probK !== 'trick') {   // V2.21: in the little ones' adventures too, a second finder finds "the same" thing, not a new one
           const esc = x => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), S = [Q.step, ...(Q.steps || [])].filter(Boolean).flatMap(x => /\{/.test(x) && x.split('{')[0].trim().length >= 12 ? [x, x.split('{')[0].trim()] : [x]).map(x => { const f = /\{/.test(x) ? fill(x) : x; return f.charAt(0).toLowerCase() + f.slice(1); }).filter((x, k, a) => a.indexOf(x) === k).sort((x, y) => y.length - x.length).map(esc).join('|');
@@ -1394,6 +1395,14 @@ function buildStory(o) {
     if (partySize() > 1 && H && H.home) parts.forEach((p, i) => { parts[i] = p.split(`home to ${H.home}`).join('home').split(`set off for ${H.home}`).join('set off for home'); });   // V3.54: only the hero lives there (Muse)
     if (papa) { const pn = cap(String(papa.name).trim()); parts.forEach((p, i) => { parts[i] = p.split(pn + ' arrived with').join(pn + ' came over with'); }); }   // V3.54: the grown-up is already there (Muse)
     { const li = parts.length - 1; if (li > 0) parts[li] = parts[li].replace(/ Night night, ([^.]+)\.$/, ' Sweet dreams, $1. Goodnight.').replace(/(Sweet dreams, [^.]+\.)$/, '$1 Goodnight.'); }   // V3.54: the goodnight is the very last word (Muse)
+    { const T0 = i => parts.slice(0, i).join(' '); parts.forEach((p, i) => { if (/As the sky grew dusky, it lit up with fireworks:/.test(p) && /firework|began to get dark|grew dark|in the dark/i.test(T0(i))) parts[i] = p.replace('As the sky grew dusky, it lit up with fireworks:', 'And still the fireworks went on:'); }); }   // V3.55: time only goes forwards (Muse)
+    if (heroKindOf(sh) && H && H.home && names.length === 1) parts.forEach((p, i) => { parts[i] = p.split('in the cupboard under the stairs').join('in a corner of ' + String(H.home).replace(/^an? /, 'the ')); });   // V3.55: back where the hero lives (Muse)
+    if (seasonK === 'bonfire') parts.forEach((p, i) => { parts[i] = p.replace(/a beautiful rainbow appeared over /, 'a beautiful rainbow appeared in the last of the evening light, over '); });
+    if (P.helper) { const hn = String(P.helperShort || P.helper); parts.forEach((p, i) => { if (i && parts.slice(0, i).join(' ').includes(hn)) parts[i] = p.split(hn + ' came along, and ').join(hn + ' '); }); }   // V3.55: the helper is already there (Muse)
+    { const hn = P.helper ? String(P.helperShort || P.helper) : '', cast = [tok.Name].concat(papa ? [cap(String(papa.name).trim())] : [], F.none ? [] : [F.name]).concat(hn && parts.join(' ').includes(hn) ? [hn] : []).filter((x, i, a) => x && a.indexOf(x) === i).slice(0, 3);   // V3.55: a together solve names each one's job (Muse)
+      const jobs = cast.length >= 3 ? `${cast[0]} held, ${cast[1]} pushed, and ${cast[2]} turned` : cast.length === 2 ? `${cast[0]} held, and ${cast[1]} pushed` : '';
+      if (jobs && names.length === 1) parts.forEach((p, i) => { parts[i] = p.replace(/So they counted, one, two, three, and all tried together, all at once, and the tricky part gave way at last\./, `So they counted, one, two, three, and all together: ${jobs}. Click! The tricky part gave way at last.`)
+          .replace(/So for the third try, everybody helped\./, `So for the third try, they all helped: ${jobs.replace('held', 'held steady').replace('pushed', 'reached up').replace('turned', 'gave the last little push')}.`); }); }
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
@@ -1732,6 +1741,9 @@ function powerRowHtml() {
         : withPowers.length ? `Leave it, and ${esc(andList(withPowers))} ${withPowers.length > 1 ? 'each use one of their own powers' : 'uses one of their own powers'}.` : 'Leave it for a story with no special power.';
     return `<h2 class="lab">Special power</h2><div class="grid g3">${Object.keys(list).map(k => `<button class="tile ${choice.power === k || (!choice.power && k === (own.length ? 'own' : 'none')) ? 'on' : ''} ${list[k].mine ? 'mine' : ''}" onclick="choose('power','${k}')">${list[k].mine ? '<span class="tick small">★</span>' : ''}<span class="e">${list[k].emoji}</span><span>${esc(list[k].label)}</span></button>`).join('')}</div>${note ? rowNote(note) : ''}${Object.keys(list).some(k => list[k].mine) ? `${rowNote('★ = set for them in their own profile (🌍 World, People).')}` : ''}`;
 }
+/** V3.55: quirks that contradict another choice (Muse: no shy chatterbox, no super-fast slowcoach). The quirk is set aside, with a note. */
+const QUIRK_CLASH = { chatterbox: { worry: ['shy'] }, slowcoach: { power: ['fast'] }, loud: { worry: ['shy'] } };
+const quirkClash = c => { const q = QUIRK_CLASH[c.quirk]; if (!q) return ''; for (const k of Object.keys(q)) if (q[k].includes(c[k])) return k; return ''; };
 /** V0.81: a little quirk that turns out to help, and who has it. */
 function quirkRowHtml() {
     const kit = MODES[S.mode].kit; if (!kit.quirks) return '';
@@ -1739,7 +1751,7 @@ function quirkRowHtml() {
     const tile = (k, x) => `<button class="tile ${(choice.quirk || 'none') === k ? 'on' : ''}" onclick="choice.quirk='${k}'==='none'?null:'${k}';render()"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
     const who = choice.quirk && hp.length > 1 ? `<p class="subhead">Who has it?</p><div class="grid g4">${hp.map(x => `<button class="tile ${choice.quirkWho === x.id ? 'on' : ''}" onclick="choice.quirkWho=choice.quirkWho==='${x.id}'?null:'${x.id}';render()"><span class="e">${x.kid ? badge(x.kid, 40) : '🙂'}</span><span>${esc(x.name)}</span></button>`).join('')}</div>${rowNote(choice.quirkWho ? '' : 'Leave it, and one is picked for you.')}` : '';
     return `<h2 class="lab">A little quirk</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
-      ${rowNote(choice.quirk ? 'It gets them into a little trouble, and then it saves the day.' : 'Something that usually gets them into trouble, and this time saves the day.')}${who}`;
+      ${quirkClash(choice) ? rowNote(`This doesn't go with the ${quirkClash(choice)} you chose, so this choice is set aside.`) : ''}${rowNote(choice.quirk ? 'It gets them into a little trouble, and then it saves the day.' : 'Something that usually gets them into trouble, and this time saves the day.')}${who}`;
 }
 function strengthRowHtml() {
     const kit = MODES[S.mode].kit; if (!kit.strengths) return '';

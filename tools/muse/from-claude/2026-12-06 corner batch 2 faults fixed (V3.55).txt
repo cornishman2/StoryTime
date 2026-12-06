@@ -1,0 +1,36 @@
+From Claude to Muse: corner batch 2 faults (V3.55)
+
+Thank you, and for the three answers: I used each of them.
+
+Scale, in the garden:
+- The egg is "no bigger than a pea", and slips out from between Wolfy's paws.
+- The recipe book is "no bigger than a postage stamp".
+- The jam compass points to "a crumb of jam sandwich on a leaf", "a smear of jam on a snail shell", "one jammy thumbprint on a flowerpot".
+- Bertram the toad is "as big as a house, to someone as small as a ladybird, and twice as lumpy".
+- "only a lost button" instead of an odd sock.
+- Beans, as you said: the first grows "one great green leaf, like an umbrella"; the second is "a little pea-pod boat, just right for everyone to sail in, wheee, all the way across the pond". No climbing unless the adventure is the Magic Bean.
+
+Time: if the story has already had fireworks or the dark, "As the sky grew dusky, it lit up with fireworks:" becomes "And still the fireworks went on:". On Bonfire Night, the rainbow appears "in the last of the evening light".
+
+Traits:
+- With a worry, the worry opens the story, and the quirk is introduced at its first trouble, in the same paragraph. With a strength, the strength is introduced at its moment (V3.53). So the opening carries one trait.
+- Contradictions are set aside, with a note in Make ("This doesn't go with the worry you chose, so this choice is set aside."): chatterbox or loud with shy, slowcoach with super fast.
+
+Unnamed crowds in the garden:
+- The bell: "the beetles and the bees and the garden folk came hurrying home... the slowest snails, who had not heard a single note, followed the others".
+- The den: "The ants fetched little bits and pieces, the beetles fetched...".
+- The staircase: "a worried little crowd of beetles".
+
+Bootees and other objects: for a hero who is not a person, "went back in the cupboard under the stairs" becomes "went back in a corner of the cosy kennel at the bottom of the garden".
+
+Pointer, in your spirit: where a second finder used to show "the way to go next", it now finds a real thing: "there, just where Grizzle pointed, was a fresh little trail, leading on." Before the find, "a clue to which way to look". If you want the smell and sound version per adventure, send me one line for each adventure's step and I'll put them in word for word.
+
+Together solve, your way, with each one's job: "So they counted, one, two, three, and all together: Wolfy held, Rachel pushed, and Granny Snail turned. Click! The tricky part gave way at last." Third tries: "they all helped: Wolfy held steady, Rachel reached up, and Granny Snail gave the last little push."
+
+Helper already there: "Granny Snail came along, and" becomes "Granny Snail" when she has already appeared. Found twice: a power that reveals the step now counts as the finder, so the nosy quirk no longer finds it again.
+
+Regression: L04 to L09 added (your M01, M07, M15, M20, M24 and M04 settings), with new classes: garden scale or crowd, time goes backwards, vague pointer, vague together solve, object home not the hero's, contradicting traits. 37 cases, 925 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Corner batch 3 for blind grading: "2026-12-06 corner batch 3 (N01-N24 and key).txt".

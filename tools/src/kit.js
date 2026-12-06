@@ -6558,6 +6558,7 @@ const KIT_LITTLE = {
             [/\bfolding (his|her|their) arms\b/g, "planting $1 paws firmly"],
             [/\bfolded (his|her|their) arms\b/g, "planted $1 paws firmly"],
             [/(\w+) put a finger to (his|her|their) lips\./g, "$1 held up a paw, for quiet."],
+            [/went wobbling right out of (\w+)'s arms/g, "went wobbling right out from between $1's paws"],   // V3.55
             [/a pair of magic seven-league boots, small and red and a little bit scuffed/g, "four magic seven-league bootees, one for each paw, small and red and a little bit scuffed"],
             [/seven-league boots/g, "seven-league bootees"],   // V3.46: paws for animals
             [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
@@ -6616,9 +6617,22 @@ const KIT_LITTLE = {
             [/a flask of hot chocolate/g, "an acorn cup of warm honey"],   // V3.54: ladybird-sized (Muse, corner batch)
             [/a mug of hot chocolate/g, "an acorn cup of warm honey"],
             [/a very long ladder/g, "a little ladder made of twigs"],
-            [/grew into a beanstalk so tall that everyone could see right across the garden/g, "grew into a bean shoot that, to someone as small as a ladybird, was as tall as a tower, so everyone could see right across the garden"],
+            [/Up it shot, twisting and twirling, and grew into a beanstalk so tall that everyone could see right across the garden\./g, "Up it popped, and unfolded one great green leaf, like an umbrella, and from the top of its stalk everyone could see right across the garden."],   // V3.55: smaller beans in the garden (Muse)
+            [/up popped a beanstalk with a big, wide leaf, just right for everyone to ride on, wheee, all the way down again/g, "up popped a little pea-pod boat, just right for everyone to sail in, wheee, all the way across the pond"],
             [/paper and crayons/g, "a petal and some berry juice"],
-            [/put a smooth pebble on each corner/g, "put a tiny seed on each corner"]
+            [/put a smooth pebble on each corner/g, "put a tiny seed on each corner"],
+            [/It was big, as big as a football,/g, "It was no bigger than a pea,"],   // V3.55: ladybird-sized (Muse, corner batch 2)
+            [/recipe book lay open/g, "recipe book, no bigger than a postage stamp, lay open"],
+            [/a jam sandwich on a windowsill/g, "a crumb of jam sandwich on a leaf"],
+            [/a jam tart on a stall/g, "a smear of jam on a snail shell"],
+            [/one jammy thumbprint on a gate/g, "one jammy thumbprint on a flowerpot"],
+            [/a perfect jam sandwich, sitting on a wall all by itself/g, "a perfect crumb of jam sandwich, sitting on a leaf all by itself"],
+            [/as big as an armchair and twice as lumpy/g, "as big as a house, to someone as small as a ladybird, and twice as lumpy"],
+            [/there was only an odd sock/g, "there was only a lost button"],
+            [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the beetles and the bees and the garden folk came hurrying home"],
+            [/the grown-ups, who had not heard a single note, followed the children/g, "the slowest snails, who had not heard a single note, followed the others"],
+            [/The littlest ones fetched little bits and pieces, the others fetched/g, "The ants fetched little bits and pieces, the beetles fetched"],
+            [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of beetles in the garden at the foot of the great staircase"]
         ],
         sea: [
             // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)
