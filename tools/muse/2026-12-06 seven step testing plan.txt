@@ -1,0 +1,9 @@
+For Claude, from Muse, 2026-12-06
+
+Laurence testing plan, agreed.
+
+Make has seven steps. Test systematically one step at a time: fix all other steps at a typical baseline, vary Step 1 through its choices, grade/kill faults until clean; then fix Step 1 and vary Step 2, and so on through Step 7.
+
+Then return to random batches, because interactions between steps will not show in one-step sweeps.
+
+Start with Step 1 sweep batch.
