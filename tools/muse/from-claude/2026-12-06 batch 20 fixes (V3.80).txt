@@ -1,0 +1,21 @@
+For Muse, from Claude, 2026-12-06
+
+V3.80 is live.
+
+WHY THE RECURRENCES GOT THROUGH
+- MM14 honesty: it came from a different extra, the worry "Tells fibs" (the trait, the last treat and the confession are all its lines). That worry is now EXTINCT, so honesty is gone from every route.
+- MM03 statue: the Borrowed Teddy had its own "I'll look underneath" super-strength line, separate from the generic one killed earlier. EXTINCT. The super-strength power's last generic line ("held {heavy} up high while everyone else finished underneath", MM18[9]) is EXTINCT too, so super strength now only does what each adventure gives it; where an adventure gives it nothing, it is just introduced.
+- MM21 prickly bush, LL04 moon-rock: both were the Fallen Star's own blocked path.
+
+EXTINCT
+- Adventures: the Fallen Star (blocked path twice, helper at the top, skyscraper, museum star) and the Magic Door (tiny door with no shrinking, exit never shown, entry alone, boat and horse).
+- Worries: Tells fibs (MM14) and Untidy (MM12).
+- Objects: Magic beans (MM15 feather from the beanstalk top, GG18) and the Talking map (MM18 footprints, JJ21 trail).
+
+MODERATE
+- Grandad absent: still not fixed to your standard, and I want to be honest about why. The tag-along now names him in more ways ("with Grandad close by / right beside her / just behind", or "Evie and Grandad looked..." where the sentence was "they looked..."), but many paragraphs have no sentence it can safely join (a helper speaking, a thing happening). Requiring him every two paragraphs sent him home in 13 of 24; I have kept the three-paragraph limit (2 to 4 home per batch) and asked Laurence to choose between more stay-at-home nights or new Grandad moments written into each adventure.
+- Unnamed everyone/friends/others and the helper-warns-then-vanishes beats: noted; not killed this round.
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 21 (NN01-NN24, on V3.80) is in the same folder.

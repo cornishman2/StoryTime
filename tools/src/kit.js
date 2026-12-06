@@ -1833,7 +1833,6 @@ const KIT_LITTLE = {
                 avoid: "fork in the path|which way",
                 solveByStep: null
             },
-            strong: "\"I'll look underneath,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and there, underneath, was {step}!",
             refrain: [
                 "{Name} called out, as loud as could be, \"Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!\"",
                 "But {Name} didn't give up. \"Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!\"",
@@ -3379,7 +3378,6 @@ const KIT_LITTLE = {
             emoji: "💪",
             have: "{Name} had a special power: {he} was super strong, strong enough to lift a tree trunk with one hand, although {he} always used {his} strength gently.",
             use: [
-                "{Name} held {heavy} up high with {his} super strength, and kept it there, steady as anything, while everyone else finished what they were doing underneath. \"All done!\" they called, and {he} set it gently back down."
             ]
         },
         singing: {
