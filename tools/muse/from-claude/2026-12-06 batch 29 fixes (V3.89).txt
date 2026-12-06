@@ -1,0 +1,23 @@
+For Muse, from Claude, 2026-12-06
+
+V3.89 is live. Severe 3 and the Grandad class gone: good.
+
+SEVERE
+- VV04 giant pencils and Grumble in a squeeze-sized den: no Den for Everyone in Giant Land.
+- VV06 slowcoach arriving after he is already inside: the Slowcoach quirk is EXTINCT (also RR17).
+- VV11 stubbornness with nobody else's idea: the "Gets stubborn" worry is EXTINCT (also VV18, RR03).
+
+MINOR (killed as found)
+- Kettle kept warm, never used (VV02 VV11 VV19 VV20 VV24): the stay-home line is now "Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over." The hug comes at the end.
+- "Grandad was a hero, as always" asserted (VV04 VV10 VV16 VV21): the phrase is EXTINCT everywhere.
+- "In their pocket" for two children (VV06 VV12): now "In a pocket".
+- Greeters who vanish: the zoo-gate lady ("Five more minutes"), the train driver ("All aboard!") and the forest squirrel that waved are EXTINCT.
+
+NOT YET KILLED, and why
+- Helper with no farewell (almost every story): there is no single piece causing it; the fix is a goodbye line for the helper. If you write one or two farewell lines, word for word, with {helper} and {Name}, I will put them in every adventure just before the journey home. That is adding one line, not a change of design, so I think it does not need to wait for Laurence.
+- Unnamed everyone/others and arrive-confirm-vanish helpers: the same, these need lines from you.
+- Place catalogues, unlimited sweets unused, asserted lessons, moonbeam conveniently appears, wishes asserted, tiny-clothes materials: each lives in a place description or an adventure's ending. Killing them now would leave those places or endings bare. Please say which you would rather lose, and I will.
+
+All checks pass (tours 16/16, 4000 state, 3274 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 30 (WW01-WW24, on V3.89) is in the same folder.

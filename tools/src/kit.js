@@ -196,7 +196,7 @@ const KIT_LITTLE = {
             groundIn: "into the soft earth",
             arrive: [
                 "One evening, {Name} went for a walk in the forest. The trees were tall and friendly, the moss was soft underfoot, and the fireflies were just switching on their little lights, one by one.",
-                "{Name} skipped along the forest path, where the bluebells nodded and the leaves made a rustly green roof overhead. A squirrel waved from a branch, and somewhere far away, a bird sang goodnight."
+                "{Name} skipped along the forest path, where the bluebells nodded and the leaves made a rustly green roof overhead. Somewhere far away, a bird sang goodnight."
             ],
             wander: [
                 "Along the way, {Name} met a family of hedgehogs going for an evening stroll. \"Good evening,\" said {Name}. \"Good evening,\" they snuffled, and the littlest one gave a tiny wave.",
@@ -207,7 +207,7 @@ const KIT_LITTLE = {
             inPlace: "in the forest",
             there: [
                 "The forest was tall and green, with soft moss underfoot, and the fireflies were just switching on their little lights, one by one.",
-                "In the forest, the bluebells nodded, and the leaves made a rustly green roof overhead. A squirrel waved from a branch."
+                "In the forest, the bluebells nodded, and the leaves made a rustly green roof overhead."
             ],
             heavy: "a great big boulder",
             snugPrep: "in",
@@ -337,7 +337,7 @@ const KIT_LITTLE = {
             groundIn: "into the soft earth by the monkey trees",
             bridge: "the little bridge over the flamingo pond",
             arrive: [
-                "One evening, {Name} went to the zoo, just as it was closing. \"Five more minutes,\" said the kind lady at the gate, with a wink.",
+                "One evening, {Name} went to the zoo, just as it was closing.",
                 "{Name} had been looking forward to the zoo all week, and at last, there it was: the big gates, the flags, and the sound of an elephant trumpeting hello."
             ],
             there: [
@@ -3951,7 +3951,7 @@ const KIT_LITTLE = {
                 "france"
             ],
             magic: " Then something magical happened: the track curled up into the sky, and the little train chugged along it, up through the clouds and in among the stars.",
-            setoff: "{Name} climbed aboard a shiny green steam train, with {friend} close behind. \"All aboard!\" called the driver. The whistle went toot, toot, and with a puff of white steam, off {tThey} chugged.",
+            setoff: "{Name} climbed aboard a shiny green steam train, with {friend} close behind. The whistle went toot, toot, and with a puff of white steam, off {tThey} chugged.",
             journey: "Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack.{magic} At last, the train puffed to a stop, and {tThey} climbed out {inPlace}.",
             home: "Then {tThey} climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.",
             onway: [
@@ -6494,7 +6494,7 @@ const KIT_LITTLE = {
         trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "witchland", "pudding"],   // V3.87: no ordinary-sized toad in Giant Land; not indoors (Muse)
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
+        den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.89: no squeeze-sized den in Giant Land (Muse)
         star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],   // V3.79: no skyscraper climbing (Muse)
         race: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],

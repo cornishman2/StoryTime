@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.88';
+const APP_VERSION = '3.89';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -693,7 +693,7 @@ const AGES = ['little', 'junior', 'older', 'adult'], AGE_LABEL = { little: '🧒
 const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult' : 'little');
 const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
 const PROBLEMS_OFF = ['bean', 'crown', 'tries', 'christmas', 'birthday', 'easter', 'race', 'egg', 'star', 'door', 'poorly', 'rainbow', 'oops'];
-{ const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map'], ['quirks', 'stubborn'], ['quirks', 'chatterbox'], ['objects', 'boots'], ['quirks', 'loud']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
+{ const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map'], ['quirks', 'stubborn'], ['quirks', 'chatterbox'], ['objects', 'boots'], ['quirks', 'loud'], ['quirks', 'slowcoach'], ['worries', 'stubborn']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
 const probOk = (k, aud) => { if (PROBLEMS_OFF.includes(k)) return false; const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
 function buildStory(o) {
     if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
@@ -1452,6 +1452,7 @@ function buildStory(o) {
             if (!c.length || (c.length === 1 && /^[^.!?]*\b(each other|together|they|their|them|all)\b/.test(seg.slice(off + m.length)))) return m; if (c.length > 1 && /^\s+(is|does|was|has)\b/.test(seg.slice(off + m.length))) return m; const nm = andList(c), cp = /^[A-Z]/.test(w) ? cap(nm) : nm;
             return pre + cp + (vb ? (c.length > 1 ? ({ was: ' were', has: ' have' })[vb] : ' ' + vb) : ''); })).join(''); }); }   // V3.76: "everyone" is named (Muse: no unnamed everyone)
     parts.forEach((t, i) => { parts[i] = t.replace(/,? (and floated gently back down )?to tell everyone\b/g, (m, f) => f ? ' and floated gently back down' : ''); });   // V3.81: nobody to tell (Muse)
+    parts.forEach((t, i) => { parts[i] = t.replace(/\s*[A-Z][a-z]+ was a hero, as always\./g, '').replace(/\bIn their pocket,/g, 'In a pocket,'); }); for (let i = parts.length - 1; i >= 0; i--) if (!parts[i].trim()) parts.splice(i, 1);   // V3.89: no hero-as-always assertion; one pocket (Muse: minor)
     if (names.length === 1 && !papa && F.none) parts.forEach((t, i) => { parts[i] = t.replace(/"We'll (have to|think)/g, '"I\'ll $1').replace(/how clever they had been/g, 'how clever ' + (ppl[0] && ppl[0].pron === 'he' || (sh.fiction && H.pron === 'he') ? 'he' : 'she') + ' had been'); });   // V3.86: a hero on her own is not "we" (Muse)
     if (papa) { const pn = cap(String(papa.name).trim()), i0 = parts.findIndex(p => p.includes(pn)), nm = String(tok.Name || names[0] || ''), esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const re = new RegExp('(^|[.!?] )' + esc(nm) + ' (?!was\\b|were\\b|had\\b|felt\\b|knew\\b|could\\b|said\\b|loved\\b|wanted\\b|thought\\b|floated\\b|zoomed\\b|whooshed\\b|shrank\\b|vanished\\b|disappeared\\b|giggled\\b|laughed\\b|smiled\\b|yawned\\b|whispered\\b|called\\b|cried\\b|asked\\b|answered\\b|nodded\\b|gasped\\b|sighed\\b)([a-z]+ed|ran|went|sat|stood|took|found|saw|made|began|came|held|caught|gave|got|put|kept)\\b');
@@ -2737,7 +2738,7 @@ function buildStoryChecked(o) {
         const pn = best.plan.papa; let b2 = null, f2 = 1e9;
         for (let i = 0; i < 4; i++) { const s = buildStory(Object.assign({}, o, { papa: false })), f = storyRecord(s) + storyFaults(s); if (f < f2) { b2 = s; f2 = f; } if (f === 0) break; }
         if (b2 && pn) { const P = b2.paras, hero = (b2.plan.heroes || []).join(' and ');
-            P.splice(1, 0, `${pn} was staying at home tonight, keeping the kettle warm, ready for when the adventure was over.`);
+            P.splice(1, 0, `${pn} was staying at home tonight, ready for a goodnight hug when the adventure was over.`);
             { const hug = `${pn} gave ${hero} a big goodnight hug.`, L0 = P.length - 1; let f0 = P[L0]; const k0 = f0.search(/[.!?] [A-Z]/), homeB = P.slice(Math.floor(L0 / 2), L0).some(x => /\b(Back home|Home at last|got home)\b/.test(x)) || !/^Then (they|he|she|the [a-z-]+)\b[^.]*\bhome\b/.test(P[L0 - 1] || ''); if (k0 > 0 && !/asleep|Sweet dreams|Goodnight|closed (his|her|their) eyes/.test(f0.slice(0, k0 + 1))) P[L0] = f0.slice(0, k0 + 2) + hug + ' ' + f0.slice(k0 + 2); else { f0 = f0.replace(/^(Home at last|Back home),? (and )?/, ''); P[L0] = (homeB ? '' : 'Back home, ') + hug + ' ' + cap(f0); } }   // V3.73: after arriving home, before sleep (Muse)
             b2.plan.papaHome = pn; return b2; } }
     return best;
