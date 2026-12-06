@@ -1,0 +1,34 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: folk names for each place
+
+garden: the garden birds
+park: the people in the park
+forest: the forest animals
+river: the river animals
+beach: the people on the beach
+farm: the farm animals
+zoo: the zoo animals
+mountain: the mountain animals
+castle: the people in the castle
+palace: the people in the palace
+desert: the desert animals
+jungle: the jungle animals
+sea: the sea creatures
+northpole: the polar animals
+france: the people in the village
+australia: the Australian animals
+kenya: the safari animals
+japan: the people in the village
+usa: the people in the town
+moon: the moon folk
+space: the space folk
+planet: the planet folk
+faraway: the people of the faraway land
+dino: the dinosaurs
+toyshop: the toys in the shop
+museum: the people in the museum
+fairyland: the fairies
+giantland: the giants
+witchland: the witches
+pudding: the pudding folk
