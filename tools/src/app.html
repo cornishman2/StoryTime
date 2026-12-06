@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.65';
+const APP_VERSION = '3.66';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -714,7 +714,7 @@ function buildStory(o) {
     // Every story has a journey, unless "No journey" is chosen: mostly the Secret Way, otherwise a way of travelling that suits the place
     const suits = others.filter(k => (TR[k].natural || []).includes(placeK));
     // V0.66: the Secret Way (and its gatekeeper) only when chosen; otherwise a way of travelling that suits the place
-    let transK = o.transport === 'none' ? null : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
+    let transK = o.transport === 'none' && NEAR_PLACES.includes(placeK) ? null : o.transport === 'none' ? rnd(suits.length ? suits : others) : (o.transport && TR[o.transport]) ? o.transport : rnd(suits.length && Math.random() < 0.8 ? suits : others);
     { const pw = String((kit.places[placeK] || {}).place || '').replace(/^the /i, '').toLowerCase(); if (sh.fiction && !ppl.length && pw && String(H.home || '').toLowerCase().includes(pw)) transK = null; }   // V3.31: a storybook hero who lives there already doesn't fly there (Wolfy's kennel is in the garden)
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
@@ -758,6 +758,7 @@ function buildStory(o) {
         ['cast: one hero alone is not "everyone"', () => partySize() === 1, t => /\b[Ee]veryone (squeezed|huddled|crowded|hid|piled|snuggled)\b/.test(preview(t))],
         ['scene: indoors there are no puddles, nests or meadows', () => INDOOR.includes(placeK), t => /\b(puddles?|a nest|its nest|meadows?|bushes)\b/.test(preview(t))],
         ['scale: someone ladybird-sized cannot use big things', () => { const T = parts.join(' '), a = T.search(/as small as (a )?ladybirds?|\bshrank\b|began to shrink|turned into a mouse/), b = T.search(/back to (their|his|her) (usual|own|proper) size|grew (back|bigger and bigger)|turned back into/); return a >= 0 && !(b > a); }, t => /\b(jars?|wheelbarrows?|buckets?|marshmallows?|mugs?|flasks?|sledges?|ladders?|spades?|bonfires?|wellies)\b/.test(preview(t))],   // V3.52: how big we are (Muse)
+        ['detachable: no snack, sticker or passing rabbit in an extra (the extinct rule)', () => true, t => /\b(snack|sticker)\b|\brabbit\b/.test(preview(t))],
         ['history: nobody trips twice', () => /\btripped\b/.test(parts.join(' ')), t => { const m = String(t).match(/\{(Name|pal|papa)\} tripped\b/); if (!m) return false; const who = m[1] === 'Name' ? tok.Name : m[1] === 'pal' ? tok.pal : papa ? cap(String(papa.name).trim()) : ''; return !!who && parts.join(' ').includes(who + ' tripped'); }]
     ];
     const needsFail = (t, key) => { if (!GATED.test(String(key || '')) || !/[a-z]/.test(String(t))) return ''; const r = NEEDS.find(([, when, test]) => when() && test(t)); return r ? r[0] : ''; };
@@ -832,7 +833,7 @@ function buildStory(o) {
     if (probK === 'storm' || probK === 'lullaby') { const sn = String(P.snug || '').toLowerCase(), clash = x => String(x).toLowerCase().split(/\W+/).some(w => w.length > 3 && !['with', 'that', 'little', 'great', 'very'].includes(w) && sn.includes(w)) ? 1 : 0; spots.sort((a, b) => clash(a) - clash(b)); }   // V2.13: the shelter that works is never the one already tried
     const fhe = F.pron === 'he', nhe = N && N.pron === 'he';
     // The gatekeeper (one of your characters, if they guard this land; otherwise the land's own), and Papa
-    const G = kit.gates[placeK] || null, gateOn = !!(T && G && (T.gate || !G.onlyGate));   // Albert only comes by the magic globe
+    const G = kit.gates[placeK] || null, gateOn = !!(T && G && (T.gate || (!G.onlyGate && placeK === 'sea')));   // V3.66: changes of form only come by the Secret Way (the extinct rule), except under the sea, where the merfolk change is how anyone gets there   // Albert only comes by the magic globe
     const ownKeeper = charsAll().find(c => !c.spell && c.gate && c.place === placeK);
     const keeper = !G || !(T && T.gate) ? null :   // V0.66: the gatekeeper only comes with the Secret Way
          ownKeeper ? { name: ownKeeper.name, kind: kit.charTypes[ownKeeper.type].kind, pron: ownKeeper.pron, chant: String(ownKeeper.chant || '').replace(/[{}]/g, '').trim() || G.keeper.chant } : G.keeper;
@@ -1017,11 +1018,12 @@ function buildStory(o) {
     if (F.quirkLine) glue(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'ftraits'); }
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
-    powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
+    const lateP = !!(powerPlan.length && (worryPlan || quirkPlan || strengthPlan));   // V3.66: one trait in the opening; a power is introduced when it is first used (the extinct rule)
+    if (!lateP) powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
     const lateQ = !!(quirkPlan && worryPlan && !tiny && n >= 2 && quirkPlan.key !== 'clumsy' && !(quirkPlan.key === 'stubborn' && conflictK));   // V3.55: the worry opens; the quirk is introduced at its first trouble (Muse: one trait in the opening)
     if (quirkPlan && !lateQ) (strengthPlan && /^(pintro|fintro|fabout|papathere|papahero)/.test(segs[segs.length - 1] || '') ? put : glue)(forWho(quirkPlan.Q.intro, quirkPlan.who), 'qintro.' + quirkPlan.key);   // V3.51: two chosen traits get their own paragraph, not stacked on the friend's arrival (Muse)
-    const lateS = !!(strengthPlan && quirkPlan && strengthPlan.key !== 'thankful');   // V3.53: one trait in the opening; the strength is introduced where it matters (Muse)
+    const lateS = !!(strengthPlan && (quirkPlan || worryPlan) && strengthPlan.key !== 'thankful');   // V3.66: with a worry too   // V3.53: one trait in the opening; the strength is introduced where it matters (Muse)
     const sIn = t => lateS ? forWho(strengthPlan.S.intro, strengthPlan.who) + ' ' + t : t;
     if (strengthPlan && !lateS) glue(forWho(strengthPlan.S.intro, strengthPlan.who), 'sintro.' + strengthPlan.key);   // V0.81: the quirk, mentioned at the start
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
@@ -1101,7 +1103,7 @@ function buildStory(o) {
         return { t: forWho(Q.powerStep ? list[i].replace(/\{step\}/g, Q.powerStep) : list[i], q.who), id: 'puse.' + q.key + '#' + (list0.indexOf(list[i]) >= 0 ? list0.indexOf(list[i]) : 'd' + i) }; };   // V2.39: the id names the real piece, even when some are kept out   // V1.81: a power points the way, never finds the goal or a clue nobody reads
     const moments = [], late = []; let wobbled = false;
     if (papa && T && T.gate && !(quirkPlan && quirkPlan.key === 'clumsy') && !sbi.some(i => /\btripped\b/.test(SBK[i]))) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
-    if (powerPlan[0]) moments.push(powerUse(powerPlan[0]));
+    if (powerPlan[0]) { const m = powerUse(powerPlan[0]); if (lateP && m) m.t = powerPlan.map(q => forWho(kit.powers[q.key].have, q.who)).join(' ') + ' ' + m.t; moments.push(m); }
     const giantF = /giant/i.test(String(F.charType || F.petKind || friendK || '')) && kit.giantFor && kit.giantFor[probK];   // V1.11: a giant friend's moment, made for this adventure
     // V1.49: a listening friend hears a sound, but spots an object
     const hearOrSee = t => { const nx = String(Q.steps ? Q.steps[tok.stepNo % Q.steps.length] : tok.step || '');
@@ -1652,6 +1654,7 @@ function tiles(group, obj, cls) {
 }
 /** V3.62: where an adventure can happen (Muse's table), and the two-extras limit (Laurence: simplify instead of patch). */
 const PLACE_FOLK = {"Subject": "folk names for each place", "garden": "the garden birds", "park": "the people in the park", "forest": "the forest animals", "river": "the river animals", "beach": "the people on the beach", "farm": "the farm animals", "zoo": "the zoo animals", "mountain": "the mountain animals", "castle": "the people in the castle", "palace": "the people in the palace", "desert": "the desert animals", "jungle": "the jungle animals", "sea": "the sea creatures", "northpole": "the polar animals", "france": "the people in the village", "australia": "the Australian animals", "kenya": "the safari animals", "japan": "the people in the village", "usa": "the people in the town", "moon": "the moon folk", "space": "the space folk", "planet": "the planet folk", "faraway": "the people of the faraway land", "dino": "the dinosaurs", "toyshop": "the toys in the shop", "museum": "the people in the museum", "fairyland": "the fairies", "giantland": "the giants", "witchland": "the witches", "pudding": "the pudding folk"};   // V3.64: who "everyone" is, when it means the place's own folk (Muse)
+const NEAR_PLACES = ['garden', 'park', 'forest', 'river', 'beach', 'farm', 'zoo'];   // V3.66: only near places can start with no journey (the extinct rule: no missing journeys)
 const fitsPlace = (prob, place) => { const AP = (MODES[S.mode].kit.adventurePlaces || {})[prob]; return !prob || !place || !AP || AP.includes(place); };
 const EXTRA_KEYS = ['season', 'worry', 'quirk', 'strength', 'power', 'object', 'themes', 'conflict', 'naughty'], MAX_EXTRAS = 2;
 const extrasOf = c => EXTRA_KEYS.reduce((n, k) => n + (k === 'themes' ? (c.themes || []).length : c[k] && c[k] !== 'none' && c[k] !== 'own' ? 1 : 0), 0);
@@ -1832,7 +1835,7 @@ function partFor(el) { const sec = el && el.closest && el.closest('#mkpage > [da
 function buildHtml() {
     const kit = MODES[S.mode].kit;
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
-    const trans = Object.assign({ none: { label: 'None', emoji: '🚫' } }, kit.transport);
+    const trans = Object.assign(!choice.place || NEAR_PLACES.includes(choice.place) ? { none: { label: 'None', emoji: '🚫' } } : {}, kit.transport);
     const conf = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.conflicts);
     const rs = remakeFrom && saved.find(s => s.id === remakeFrom);
     if (remakeFrom && !rs) remakeFrom = null;
@@ -1845,7 +1848,7 @@ function buildHtml() {
         () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
-        () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
+        () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport === 'none' && choice.place && !NEAR_PLACES.includes(choice.place) ? rowNote('A faraway place needs a journey, so one is picked for you.') : ''}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote(`The ${(kit.problems[choice.problem] || {}).label || 'adventure'} has a map of its own, so this choice is set aside.`) : choice.object ? '' : rowNote('Leave it for no magic object.')}
       ${powerRowHtml()}`,
@@ -2686,9 +2689,23 @@ function storyRecord(s) {
     s.record = faults;
     return faults.reduce((n, f) => n + f.w, 0);
 }
+/** V3.66: does the grown-up who came along stay in the story? Named at the start, in the middle, near the end and at the goodnight (the extinct rule: no vanishing companion). */
+function grownUpStays(s) {
+    const pn = s.plan && s.plan.papa; if (!pn) return true; const P = s.paras || [], n = P.length, has = (a, b) => P.slice(Math.max(0, a), Math.max(0, b)).some(p => p.includes(pn));
+    const i0 = P.findIndex(p => p.includes(pn)); if (i0 < 0) return false;
+    const mid = P.slice(i0 + 2, n - 4), gap = mid.reduce((g, p) => p.includes(pn) ? Object.assign(g, { run: 0 }) : Object.assign(g, { run: g.run + 1, max: Math.max(g.max, g.run + 1) }), { run: 0, max: 0 }).max;
+    return has(i0 + 2, n - 4) && has(n - 4, n) && gap <= 5;   // named in the adventure, at the end, and never gone for more than five paragraphs
+}
 function buildStoryChecked(o) {
     let best = null, bf = 1e9;
-    for (let i = 0; i < 6; i++) { const s = buildStory(o), f = storyRecord(s) + storyFaults(s); if (f < bf) { best = s; bf = f; } if (f === 0) break; }   // V1.26: six tries, with the story record
+    for (let i = 0; i < 6; i++) { const s = buildStory(o), f = storyRecord(s) + storyFaults(s) + (grownUpStays(s) ? 0 : 6); if (f < bf) { best = s; bf = f; } if (f === 0) break; }   // V1.26: six tries, with the story record
+    if (best && o.papa && !grownUpStays(best)) {   // V3.66: if the grown-up would vanish, they stay at home this time, and still say goodnight
+        const pn = best.plan.papa; let b2 = null, f2 = 1e9;
+        for (let i = 0; i < 4; i++) { const s = buildStory(Object.assign({}, o, { papa: false })), f = storyRecord(s) + storyFaults(s); if (f < f2) { b2 = s; f2 = f; } if (f === 0) break; }
+        if (b2 && pn) { const P = b2.paras, hero = (b2.plan.heroes || []).join(' and ');
+            P.splice(1, 0, `${pn} was staying at home tonight, keeping the kettle warm, ready for when the adventure was over.`);
+            P[P.length - 1] = P[P.length - 1].replace(/(Sweet dreams|Goodnight, |That night|Home at last|Back home)/, m => `${pn} gave ${hero} a big goodnight hug. ` + m);
+            b2.plan.papaHome = pn; return b2; } }
     return best;
 }
 function pickPlot(k, want) { if (want === 1 || want === 2) return want === 2; const last = LS.get('plots', {}); const two = last[k] ? last[k] === 1 : Math.random() < .5; last[k] = two ? 2 : 1; LS.set('plots', last); return two; }

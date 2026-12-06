@@ -116,7 +116,7 @@ with sync_playwright() as p:
         if (kit.places[P.place] && kit.places[P.place].hello && s.segs.filter(x=>x.startsWith('hello.')).length!==1) B('hello not once');
         if (P.place==='faraway' && (!/the Land of /i.test(t) || !P.land || !s.segs.some(x=>x.startsWith('there.faraway')))) B('faraway not named or described');
         if (o.transport!=='none' && !s.segs.some(x=>x.startsWith('tset.')) && !s.segs.some(x=>x.startsWith('arrive.'))) B('no journey');   // V3.31: a storybook hero who lives there already has no journey
-        if (o.transport==='none' && s.segs.some(x=>x.startsWith('tset.'))) B('journey when none chosen');
+        if (o.transport==='none' && NEAR_PLACES.includes(P.place) && s.segs.some(x=>x.startsWith('tset.'))) B('journey when none chosen');   // V3.66: a faraway place always has a journey
         if (P.transport && P.transport!=='secret' && !s.segs.some(x=>x.startsWith('tset.')&&x)) B('no setoff');
         if (P.transport && P.transport!=='secret' && !/(They|She|He|It) (were|was) off to|All the way to|all the way to/.test(t)) B('destination not said');
         if (/Albert the Albatross/.test(t) && P.transport!=='secret') B('Albert without the globe');

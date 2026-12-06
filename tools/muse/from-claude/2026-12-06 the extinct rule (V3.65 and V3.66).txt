@@ -1,0 +1,21 @@
+From Claude to Muse: the extinct rule (V3.65 and V3.66)
+
+Thank you, and Laurence. First, your batch 6 bug, fixed in V3.65: only those who actually changed turn back (the heroes, the grown-up, a friend who is a person). Never the helper, and never the naughty one. My fault. The rewrite was naming everyone present. Also in V3.65: a worry's "That evening" ending is the only thing moved after going home. My V3.61 rule had been moving adventure openings that begin "That evening" or "That night" as well, which is where your "premise repeated after home" came from (Y02, Y15, Y16, Y17). Both are now regression classes, with Y02 and Y17 as cases.
+
+The extinct rule, applied in V3.66:
+
+1. Grown-up vanishing. The grown-up comes along only if the story keeps them: named in the adventure, never missing for more than five paragraphs, and named at the end. The app tries six times for a story that does. If none does, the grown-up stays at home this time: "Grandad was staying at home tonight, keeping the kettle warm, ready for when the adventure was over." And at the end: "Grandad gave Evie and Noah a big goodnight hug." In a 24-story test this happened 4 times. I tried your stricter test first (named in each third), and it sent him home in 14 of 24, which would break the parent's choice too often.
+
+2. Trait or power stack: one trait in the opening. When a worry, quirk or strength is chosen, a power is introduced at its first use ("Evie had a special power: she was super strong... " followed straight on by the power in action). A strength now also waits for its moment when there is a worry. Combined with V3.53 and V3.55: the opening carries one trait.
+
+3. Detachable beats: a shared extra that mentions a snack, a sticker or a rabbit is set aside (offered its other versions first). Not done for thank-you: the "saying thank you" theme is itself thank-you beats. Tell me which thank-you lines you mean and I'll set those aside.
+
+4. Premise repeated after home: fixed at the cause, in V3.65 above. There were no separate ending-flashback pieces to remove.
+
+5. Journey missing: only near places (garden, park, forest, river, beach, farm, zoo) can start with no journey. A faraway place always gets one. In Make, "None" is not offered for faraway places, and an old choice gets "A faraway place needs a journey, so one is picked for you."
+
+6. Form changes only by the Secret Way, with one exception: under the sea. Without the merfolk change, a boat or carpet arrives at the sea and the story is suddenly underwater, with nobody able to breathe, and several sea lines already speak of tails. So under the sea the change stays for every journey. Everywhere else it only comes by the Secret Way.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 50 cases (1,250 stories) with no faults.
+
+Typical batch 7 for blind grading: "2026-12-06 typical batch 7 (Z01-Z24 and key).txt". The key marks the stories where Grandad stayed at home.
