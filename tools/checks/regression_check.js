@@ -43,7 +43,12 @@ const CASES={
  L06:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"compass","quirk":"bossy","length":"medium"},
  L07:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"treasure","strength":"honest","power":"singing","quirk":"nosy","length":"medium"},
  L08:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"staircase","themes":["yourself"],"strength":"countonme","power":"fast","object":"cloak","quirk":"slowcoach","length":"medium"},
- L09:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"egg","strength":"forgiving","naughty":"troll","worry":"sharing","object":"boots","length":"medium"}
+ L09:{"_grown":"Rachel","heroes":["wolfy"],"papa":true,"place":"garden","season":"bonfire","problem":"egg","strength":"forgiving","naughty":"troll","worry":"sharing","object":"boots","length":"medium"},
+ T01:{"heroes":["kid:k1"],"papa":true,"place":"sea","length":"medium"},
+ T03:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"faraway","transport":"none","length":"medium"},
+ T05:{"heroes":["kid:k1"],"papa":true,"place":"museum","season":"snow","length":"medium"},
+ T15:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"museum","problem":"star","length":"medium"},
+ T24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"castle","problem":"poorly","length":"medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -100,6 +105,15 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if((o.quirk==='chatterbox'||o.quirk==='loud')&&o.worry==='shy'||o.quirk==='slowcoach'&&o.power==='fast'){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
  // V3.59: the helper is named only after being met
  {const pk=kit.places[o.place]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&o.place!=='fairyland'){const a=T.indexOf(sh),b=T.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
+ // V3.60: form state and place (typical batch)
+ {const a=P.findIndex(p=>/\bturned into\b/.test(p));if(a>=0){let b=P.findIndex((p,i)=>i>a&&/turned back into|back into themselves/.test(p));if(b<0)b=P.length;const W=P.slice(a+1,b).join(' ').replace(/"[^"]*"/g,''),form=(P[a].match(/turned into ([^,.]+)/)||['',''])[1];
+  if(/merm|merfolk/.test(form)&&/\b(his|her|their|my|your) (feet|legs|toes)\b/.test(W))add('form body (merfolk)',ex(/[^.]*\b(his|her|their|my|your) (feet|legs|toes)\b[^.]*/));
+  if(/mouse|mice/.test(form)&&/\b(his|her|their|my|your) (hands|shoulders|fingers)\b/.test(W))add('form body (mouse)',ex(/[^.]*\b(his|her|their|my|your) (hands|shoulders|fingers)\b[^.]*/));}}
+ if(/Evie and Noah turned into little knights and princesses/.test(T))add('knights and princesses for two',id);
+ if(o.heroes.length>1&&/carried them on (his|her) shoulders/.test(T))add('two on one pair of shoulders',id);
+ if(/market stall/.test(T)&&!['france','usa','kenya','japan','australia'].includes(o.place))add('market stall out of place',id);
+ if(o.place==='sea'&&/\brabbit\b/.test(T))add('rabbit under the sea',id);
+ if(/snowy day in the (museum|castle|palace|toyshop)/.test(T))add('snow indoors',id);
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));

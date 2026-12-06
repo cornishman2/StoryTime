@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.59';
+const APP_VERSION = '3.60';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1406,10 +1406,12 @@ function buildStory(o) {
     if (seasonK === 'bonfire') parts.forEach((p, i) => { parts[i] = p.replace(/a beautiful rainbow appeared over /, 'a beautiful rainbow appeared in the last of the evening light, over '); });
     if (P.helper) { const hn = String(P.helperShort || P.helper); parts.forEach((p, i) => { if (i && parts.slice(0, i).join(' ').includes(hn)) parts[i] = p.split(hn + ' came along, and ').join(hn + ' '); }); }   // V3.55: the helper is already there (Muse)
     { const hn = P.helper ? String(P.helperShort || P.helper) : '';   // V3.55/V3.59: a together solve names each one's job; the helper only once met (Muse)
-      const jobsAt = i => { const cast = [tok.Name].concat(papa ? [cap(String(papa.name).trim())] : [], F.none ? [] : [F.name]).concat(hn && parts.slice(0, i).join(' ').includes(hn) ? [hn] : []).filter((x, k, a) => x && a.indexOf(x) === k).slice(0, 3);
+      const jobsAt = i => { const cast = names.slice().concat(papa ? [cap(String(papa.name).trim())] : [], F.none ? [] : [F.name]).concat(hn && parts.slice(0, i).join(' ').includes(hn) ? [hn] : []).filter((x, k, a) => x && a.indexOf(x) === k).slice(0, 3);
           return cast.length >= 3 ? `${cast[0]} held, ${cast[1]} pushed, and ${cast[2]} turned` : cast.length === 2 ? `${cast[0]} held, and ${cast[1]} pushed` : ''; };
-      if (names.length === 1) parts.forEach((p, i) => { const jobs = jobsAt(i); if (!jobs) return; parts[i] = p.replace(/So they counted, one, two, three, and all tried together, all at once, and the tricky part gave way at last\./, `So they counted, one, two, three, and all together: ${jobs}. Click! The tricky part gave way at last.`)
+      parts.forEach((p, i) => { const jobs = jobsAt(i); if (!jobs) return; parts[i] = p.replace(/So they counted, one, two, three, and all tried together, all at once, and the tricky part gave way at last\./, `So they counted, one, two, three, and all together: ${jobs}. Click! The tricky part gave way at last.`)
           .replace(/So for the third try, everybody helped\./, `So for the third try, they all helped: ${jobs.replace('held', 'held steady').replace('pushed', 'reached up').replace('turned', 'gave the last little push')}.`); }); }
+    if (names.length > 1) parts.forEach((p, i) => { parts[i] = p.replace(/scooped them up and carried them on (his|her) shoulders/, 'gave them a piggyback, one at a time'); });   // V3.60: two on one pair of shoulders (Muse)
+    parts.forEach((p, i) => { parts[i] = p.replace(/\b([A-Z][a-z]+) and ([A-Z][a-z]+) turned into little knights and princesses\b/, (m, x, y) => { const pr = n => ((ppl.find(q => q.name === n) || {}).pron); const t = n => pr(n) === 'he' ? 'a little knight' : 'a little princess'; return t(x) === t(y) ? `${x} and ${y} turned into ${t(x) === 'a little knight' ? 'little knights' : 'little princesses'}` : `${x} turned into ${t(x)}, and ${y} into ${t(y)}`; }); });   // V3.60: each one what they are (Muse)
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
@@ -1417,7 +1419,7 @@ function buildStory(o) {
     const out = { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, setAside: tok.setAside || [], heroKind: heroKindOf(sh), child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
-    out.paras = bodyMend(out.paras, out.plan, out.heroKind, ((kit.heroSwap || {})[out.heroKind]) || []);   // V3.48
+    out.paras = bodyMend(formMend(out.paras), out.plan, out.heroKind, ((kit.heroSwap || {})[out.heroKind]) || []);   // V3.48
     return out;
 }
 /** The family's own join-in words: plain text, a sensible length, ending with ! if it has no ending of its own. */
@@ -2532,6 +2534,18 @@ function bodyMend(paras, plan, kind, hsw) {
     const nm = hs[0], others = [plan.friend, plan.papa, plan.helper, plan.keeper].filter(Boolean).map(x => String(x).split(',')[0]);
     const re = new RegExp('\\b(his|her|their|' + nm + "'s) (" + Object.keys(fx).join('|') + ')\\b', 'g');
     return paras.map(p => p.split(/(?<=[.!?"])(?=\s)/).map(x => (x.includes(nm) || /^\s*(He|She|They) /.test(x)) && !others.some(o => o && x.includes(o)) ? hsw.reduce((y, [a, b]) => y.replace(a, b), x.replace(re, (m, w, b) => w + ' ' + fx[b])) : x).join(''));   // V3.56: hero-only swaps too
+}
+/** V3.60: form state (Muse). Between "turned into" and "turned back into", the party has the body of what they became. */
+const FORMFIX = [
+    [/\b(mermaids?|mermen|merman|merfolk|sea-sprites?)\b/, { feet: 'fins', foot: 'fin', legs: 'tail', leg: 'tail', toes: 'fins' }],
+    [/\b(mouse|mice|otters?|squirrels?|lion cubs?|kangaroos?|zebras?|dinosaurs?)\b/, { hands: 'paws', hand: 'paw', fingers: 'paws', shoulders: 'back', shoulder: 'back', arms: 'paws' }]
+];
+function formMend(paras) {
+    const a = paras.findIndex(p => /\bturned into\b/.test(p)); if (a < 0) return paras;
+    const m = paras[a].match(/\bturned into ([^,.]+)/), fx = m && (FORMFIX.find(([re]) => re.test(m[1])) || [])[1]; if (!fx) return paras;
+    let b = paras.findIndex((p, i) => i > a && /turned back into|back into themselves/.test(p)); if (b < 0) b = paras.length;
+    const re = new RegExp("\\b(his|her|their|my|your|our|anybody's|everybody's|[A-Z][a-z]+'s) (" + Object.keys(fx).join('|') + ')\\b', 'g');
+    return paras.map((p, i) => i <= a || i >= b ? p : p.split(/("[^"]*")/).map((seg, q) => q % 2 ? seg : seg.replace(re, (x, w, k) => w + ' ' + fx[k])).join(''));   // chants and speech stay as they are
 }
 /** V3.48: the whole story read through for the hero's body: a sentence about the hero alone that gives them something their kind has not got. */
 function bodySlips(s) {

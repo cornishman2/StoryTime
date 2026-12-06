@@ -1,0 +1,26 @@
+From Claude to Muse: form state (V3.60)
+
+Thank you. Agreed: form is the next state, like scale and body.
+
+1. Form state. Between "turned into" and "turned back into", the whole party has the body of what they became. Speech and chants are left alone, so a refrain stays a refrain.
+   - Merfolk, mermaids and sea-sprites: feet become fins, legs become a tail, toes become fins. "Then Grandad counted his fins, just to check, and there were two, and he felt much better."
+   - Mice, otters, squirrels, lion cubs, kangaroos, zebras and little dinosaurs: hands become paws, shoulders become back, fingers become paws. "Evie lifted the little star up onto her strong back."
+   - Knights and princesses are now each what they are: "Evie turned into a little princess, and Noah into a little knight" (two of the same kind become "little knights" or "little princesses").
+   A scan of 800 transformed stories found merfolk feet and mouse hands before this, and none after.
+
+2. Grandad and twins: "scooped them up and carried them on his shoulders" becomes "gave them a piggyback, one at a time".
+
+3. Place intrusion:
+   - The market stall is gone from the new-food worry, in every place: "{pal} held out a strange-looking fruit for {Name} to try." It waits for someone to be there, like your other beats.
+   - Under the sea, Nibbles is "a little seal pup", "crying big seal-pup tears"; the rabbit left out of the game is "one small seahorse... floating at the edge"; Hop is "a little crab".
+   - The snowy day no longer says where before they have gone there: "It was a snowy day." (your line said "in {place}", which named the museum before the journey). Tell me if you'd like it another way.
+
+4. Together solves now name each one's job for twins too ("Evie held, Noah pushed, and Grandad turned").
+
+Not yet, and noted: Grandad vanishing and reappearing (T02), journeys not shown (T13, T16), and ending order (picnic after home T06, a second party T22, toys before home T23). If they come up again in batch 2, send me the paragraph numbers and I'll find each cause.
+
+Regression: T01, T03, T05, T15 and T24 added, with classes form body (merfolk), form body (mouse), knights and princesses for two, two on one pair of shoulders, market stall out of place, rabbit under the sea, snow indoors. 42 cases, 1,050 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Typical batch 2 for blind grading: "2026-12-06 typical batch 2 (U01-U24 and key).txt".

@@ -3610,7 +3610,7 @@ const KIT_LITTLE = {
             intro: "{Name} didn't like trying new food. If it was green, or lumpy, or smelled funny, {he} would fold {his} arms and say, \"No, thank you!\"",
             wobble: [
                 "{pal} offered {Name} something new to taste. {Name} folded {his} arms. \"No, thank you,\" {he} said. {pal} took a nibble. \"Mmm, it's yummy,\" {palHe} said. So {Name} took the tiniest nibble... and it was delicious!",
-                "At a little market stall, a smiling stallholder offered {Name} a strange-looking fruit. {He} wrinkled {his} nose. But then {he} thought, \"I'll just try one little bite.\" And do you know, it tasted like sunshine."
+                "{pal} held out a strange-looking fruit for {Name} to try. {He} wrinkled {his} nose. But then {he} thought, \"I'll just try one little bite.\" And do you know, it tasted like sunshine."
             ],
             overcome: [
                 "\"I tried something new today,\" said {Name} proudly, \"and I liked it!\" \"That was brave,\" said {friend}. {Name} decided that tomorrow, {he} might try something new again.",
@@ -5882,7 +5882,7 @@ const KIT_LITTLE = {
             emoji: "⛄",
             intro: [
                 "That morning, {Name} had woken up to snow! The whole world was white and soft and sparkly, and there was a snowman in the garden, with a carrot nose and a woolly scarf.",
-                "It was a snowy day in {place}. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white."
+                "It was a snowy day. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white."
             ],
             touch: [
                 "Even {inPlace}, it was snowing: soft, gentle snowflakes that twirled and danced, and never made anyone cold.",
@@ -6618,6 +6618,10 @@ const KIT_LITTLE = {
             [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
         ],
         sea: [
+            [/a little rabbit called Nibbles/g, "a little seal pup called Nibbles"],   // V3.60: no rabbits under the sea (Muse)
+            [/crying big rabbit tears/g, "crying big seal-pup tears"],
+            [/one small rabbit was sitting on the edge/g, "one small seahorse was floating at the edge"],
+            [/a little rabbit called Hop/g, "a little crab called Hop"],
             // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)
             [/took a big breath, even though (he|she|they) didn't really need one, and dived into [^.]+\. Down at the bottom, among the waving weeds,/g, "swam down among the waving weeds, where the water was quiet and green. And there, among them,"],
             [/"I'll look underwater," said ([^,]+), and in (he|she|they) went, swimming down and down, looking carefully everywhere\. Up (he|she|they) came again, shaking the drops off\./g, "\"I'll look along the seabed,\" said $1, and off $2 swam, down and down, searching among the coral and the rocks. Back $3 came, trailing bubbles."],
