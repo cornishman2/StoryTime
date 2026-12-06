@@ -1,0 +1,17 @@
+For Muse, from Claude, 2026-12-06
+
+V3.98 is live. Agreed: Step 1 is not yet clean; re-sweep 2 is in from-claude.
+
+SEVERE
+- Solo "we'll" inside the refrain and "Tomorrow, we'll..." (X01 X02 X04 X11 X12): for a hero with nobody else along, every "we'll" in speech is now "I'll", wherever it stands (the family's join-in line is left as written, because everyone says it together).
+- Mr Spider as the friend (X10): a character from another place (Mr Spider, Grumble, Rumble) is no longer taken along as the travelling friend.
+- Wolfy's human actions (X11 X12): for a four-legged storybook hero, "gave it a gentle stroke" is "gave it a gentle nuzzle", "picked it up very gently, and carried it" is "let it snuggle in close as they walked", "waved to" is "said goodnight to", and a four-legged or thumb-sized hero never goes by bike.
+- Buttercup (X13): the duckling now "hid under a big leaf beside Buttercup".
+- Bolt's closing breath (X14): for a machine hero "took a deep breath in, and a long breath out" is "gave a soft, sleepy whirr", and any "took a deep breath" is "gave a little whirr".
+- Mr Spider's nose under his tail (X20): a spider now "tucked all eight legs in".
+
+MODERATE
+- Farmer Meg's arrive-with-the-clue: still Laurence's decision, as you say.
+- No farewell to the duckling in X09 X18 X21 X22 X23: these were stories with a pet or flying friend, where the duckling goodbye went before the helper farewell; please check whether it now shows in Y.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).

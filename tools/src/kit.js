@@ -6433,6 +6433,9 @@ const KIT_LITTLE = {
     heroKind: { wolfy: "animal", bunny: "animal", hedgehog: "animal", dragon: "animal", robot: "machine", knight: "person", pirate: "person", buttercup: "fairy" },
     heroSwap: {   // V3.56: swaps for the hero's own body, used only in sentences about the hero alone (Muse: no paws for Rachel or the witch)
         animal: [
+            [/\bgave it a gentle stroke\b/g, "gave it a gentle nuzzle"],   // V3.98 (Muse): no hands for a four-legged hero
+            [/\bpicked it up very gently, and carried it, snug and safe,/g, "let it snuggle in close as they walked, snug and safe,"],
+            [/\b(waved|waves) to\b/g, "said goodnight to"],
             [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
             [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],
             [/\bwith one hand\b/g, "with one paw"],
@@ -6525,6 +6528,8 @@ const KIT_LITTLE = {
             [/messy pockets/g, "messy satchel"]
         ],
         machine: [
+            [/\btook a deep breath in, and a long breath out\b/g, "gave a soft, sleepy whirr"],   // V3.98 (Muse): a machine does not breathe
+            [/\btook a deep breath\b/g, "gave a little whirr"],
             [/\btook three big breaths, in and out, in and out, in and out\b/g, "counted to three, very slowly"],   // V3.97: a robot does not breathe (Muse)
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
@@ -6555,6 +6560,7 @@ const KIT_LITTLE = {
             [/messy pockets/g, "messy compartments"]
         ],
         fairy: [
+            [/\bhid behind ([A-Z][a-z]+)\b/g, "hid under a big leaf beside $1"],   // V3.98 (Muse): thumb-sized
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
             [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
             [/'s shoes had been hidden away/g, "'s wand had been hidden away"],
