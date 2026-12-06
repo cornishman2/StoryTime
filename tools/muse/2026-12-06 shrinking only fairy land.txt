@@ -1,0 +1,12 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: decision, shrinking only in Fairy Land
+
+Laurence decided: shrinking and growing only in Fairy Land.
+
+- Garden told at normal size for every adventure. Muse will write normal-size garden helper and lines if you send schema fields needed; otherwise draft and Muse checks.
+- Shrinks Tiny power: only works in Fairy Land, or replace with squeeze/hide anywhere. Muse preference replace, simpler.
+- Shrinking Giant: restrict to Fairy Land, keep adventure.
+- Tiny door/bumblebee shrink arrivals outside Fairy Land removed.
+- Secret Way form changes: check each place; size change only Fairy Land, other places form change without size or normal.
+- Corner batch 4 grading paused until garden normal, then re-run corner.
