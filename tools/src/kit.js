@@ -711,7 +711,7 @@ const KIT_LITTLE = {
                 "{Name} tried to count the zebras, but they kept moving about, and all the stripes got muddled up.",
                 "{Name} watched the sun go down over the grassland, big and orange, like a giant glowing ball."
             ],
-            hello: "As {he} explored, {he} learned some new words. \"Jambo!\" said a smiling girl on her way home from school. \"Jambo!\" said {Name}. That's Swahili for hello. And when {Name} gave her a sticker, she said \"Asante!\", which means thank you.",
+            hello: "As {he} explored, {he} learned some new words. \"Jambo!\" said a smiling girl on her way home from school. \"Jambo!\" said {Name}. That's Swahili for hello. And when {Name} held the gate open for her, she said \"Asante!\", which means thank you.",
             heavy: "a great big boulder",
             snugPrep: "in",
             snugShort: "the shade",
@@ -1978,8 +1978,8 @@ const KIT_LITTLE = {
                 "From inside the cottage came a small sound. Sniff. Sniff. Someone was a little bit sad."
             ],
             helper: [
-                "{helper} had climbed up the beanstalk too. \"I climbed up once, years ago,\" {hshe} whispered. \"I knocked at that cottage, and a voice called out, 'Nobody ever comes to see me,' and the door stayed shut. I never knocked again.\" \"She thinks nobody would climb all this way for her!\" said {Name}. \"A knock could be anybody, or nobody. I have to call out who I am, so she knows it's a visitor!\" \"I knocked, and went away,\" said {helper}. \"It never once crossed my mind to call out.\"",
-                "{helper} had climbed up the beanstalk too. \"From my garden, I can see that cottage,\" {hshe} said. \"One light, in one little window, on very late, every night, as if somebody up there cannot sleep.\" \"One light, late, and the sniffing we heard,\" said {Name} slowly. \"She isn't frightening. She's lonely. I'll knock, and call out, so she knows a friend has come.\" \"I watched that light for years, and only wondered,\" said {helper}. \"You listened once, and knew.\""
+                "{helper} was waiting at the top of the beanstalk, as if {hshe} had known they would come. \"I climbed up once, years ago,\" {hshe} whispered. \"I knocked at that cottage, and a voice called out, 'Nobody ever comes to see me,' and the door stayed shut. I never knocked again.\" \"She thinks nobody would climb all this way for her!\" said {Name}. \"A knock could be anybody, or nobody. I have to call out who I am, so she knows it's a visitor!\" \"I knocked, and went away,\" said {helper}. \"It never once crossed my mind to call out.\"",
+                "{helper} was waiting at the top of the beanstalk, as if {hshe} had known they would come. \"From my garden, I can see that cottage,\" {hshe} said. \"One light, in one little window, on very late, every night, as if somebody up there cannot sleep.\" \"One light, late, and the sniffing we heard,\" said {Name} slowly. \"She isn't frightening. She's lonely. I'll knock, and call out, so she knows a friend has come.\" \"I watched that light for years, and only wondered,\" said {helper}. \"You listened once, and knew.\""
             ],
             solve: [
                 "{Name} knocked on the door, and called out, \"It's only {Name}! {We}'ve climbed the beanstalk to visit you!\" A gentle giant with a smile as wide as a rainbow opened it. \"Visitors!\" she cried happily. She made them tea in thimble-sized cups, and gave them slices of cake as big as pillows. \"You weren't lonely,\" said {Name}. \"You were just waiting for a visitor.\" They laughed and talked until the stars came out. \"Come back soon,\" said the Giant. \"We will,\" promised {Name}. Then {he} climbed all the way back down, one leaf at a time, until {his} feet touched the ground again.",

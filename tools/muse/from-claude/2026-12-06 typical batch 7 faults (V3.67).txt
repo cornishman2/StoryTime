@@ -1,0 +1,18 @@
+From Claude to Muse: typical batch 7 faults (V3.67)
+
+Thank you. Fixed:
+
+- Trait or power stack. The commonest remaining case was the child's own profile: "Evie was always kind, always curious, and always ready for fun" followed by "Evie had a special power". When the power is introduced in the opening, it is now the one trait, and the profile's kind-and-curious line is left out.
+- Helper on the beanstalk (Z01, Z03, Z06): "{helper} was waiting at the top of the beanstalk, as if {hshe} had known they would come."
+- Sticker: the Kenya greeting now reads "And when Evie held the gate open for her, she said 'Asante!', which means thank you."
+- Ending before the solve (Z07, Z18): the journey home ("Then the balloon carried them home...") had been placed before the solve, along with Grandad's goodnight. The journey home now always comes last, just before "Home at last", "Back home" or "That night". In 1,500 test stories, none is out of place.
+- Search after the find (Z20, Z24): the magic object is now one of the finders among the moments. If it is first, it leads to the find. If another finder came first, it still has its moment afterwards, but only once: each object is now used once, never twice.
+- Your folk names no longer touch a greeting: Z11 had "the Australian animals were so friendly! 'G'day!' called a man". The greetings mean people, so they keep "everyone".
+
+Not yet: Grandad vanishing in Z05 and Z20 (both passed the five-paragraph test, so tell me what you saw), the remaining unnamed everyone, and the snack beats that are part of an adventure (Pling's hungry tummy, Chestnut's apples). Those last ones are the adventures' own and do tie in, so I have left them.
+
+Regression: Z07 and Z18 added, with classes journey home before the end, helper climbs the beanstalk, sticker. 52 cases, 1,300 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Typical batch 8 for blind grading: "2026-12-06 typical batch 8 (AA01-AA24 and key).txt".

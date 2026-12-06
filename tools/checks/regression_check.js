@@ -56,7 +56,9 @@ const CASES={
  U21:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"desert","object":"map","length":"medium"},
  U24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"sea","problem":"poorly","length":"medium"},
  Y02:{"heroes":["kid:k2"],"papa":true,"place":"giantland","problem":"echo","naughty":"troll","length":"medium"},
- Y17:{"heroes":["kid:k1"],"papa":true,"place":"space","problem":"upsidedown","worry":"missing","length":"medium"}
+ Y17:{"heroes":["kid:k1"],"papa":true,"place":"space","problem":"upsidedown","worry":"missing","length":"medium"},
+ Z07:{"heroes":["kid:k1"],"papa":true,"place":"museum","problem":"shadow","transport":"balloon","length":"medium"},
+ Z18:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"palace","problem":"teddy","transport":"balloon","length":"medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -135,6 +137,10 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  // V3.65
  {const tb=(T.match(/[^.]*turned back into themselves[^.]*/)||[''])[0];const hs=(kit.places[PL]||{}).helperShort;if(hs&&tb.includes(hs))add('helper turned back',id+': '+tb.slice(0,100));if(/Grumble|Gobbo|Grizzle/.test(tb))add('naughty one turned back',id);}
  {const h=P.findIndex(p=>/\b(went slowly home|set off (for )?home)\b/.test(p));if(h>=0&&P.slice(h+1).some(p=>/^(That evening|That night), [^.]*(was helping to look|floated up, up, up|when a voice)/.test(p)))add('premise after going home',id);}
+ // V3.67
+ {const hi=P.findIndex(p=>/^Then (the|they)[^.]*\bhome\b/.test(p));let ei=-1;P.forEach((p,k)=>{if(/^(Home at last|Back home|That night|When [^.]* got home)/.test(p))ei=k});if(hi>=0&&ei>hi+1&&P.slice(hi+1,ei).some(p=>/Time to go home|party|danced|found|there was/.test(p)))add('journey home before the end',id);}
+ if(/had climbed up the beanstalk too/.test(T))add('helper climbs the beanstalk',id);
+ if(/gave her a sticker/.test(T))add('sticker',id);
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));

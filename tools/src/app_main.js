@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.66';
+const APP_VERSION = '3.67';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -596,7 +596,7 @@ function buildStory(o) {
         f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.split(/(?<=[.!?])\s+/).map(x => { const who = cast.filter(c => !x.includes(c) && !(aboutHero && names.includes(c))); if (!who.length) return x; const L = andList(who), pl = who.length > 1;   // never inside speech: "everyone makes mistakes" is meant
             const VB = full ? '\\w+ed|was|were|had|came|went|sat|ran|felt|saw|could|would|knew|stood|held|took|gave|got|began|fell|grew|made|found|said|wondered|listened|cheered|watched|clapped|stopped|turned' : 'laughed|giggled|gasped|cheered|clapped|sat|watched|listened|stopped|helped|smiled|waved|hugged|sang|danced|joined'; /* V3.63: in an adventure's own pieces, only the party's own reactions; a place's folk may be meant otherwise */
             return x.replace(/\b(everyone|everybody) turned back into themselves\b/gi, () => { const ch = who.filter(c => c !== hn && (names.includes(c) || (papa && c === cap(String(papa.name).trim())) || (!F.none && c === F.name))); return ch.length ? andList(ch) + ' turned back into themselves' : 'everyone turned back into themselves'; }).replace(new RegExp("\\b(Everyone|everyone|Everybody|everybody)\\b(?! else)(?!'s)(?= (" + VB + ")\\b)( was\\b)?", 'g'), (m, e, v, w) => L + (w ? (pl ? ' were' : ' was') : '')); /* V3.65: only those who changed turn back, never the helper (Muse) */ }).join(' ')).join('');
-        if (!full && PLACE_FOLK[placeK]) { const fk = PLACE_FOLK[placeK]; f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[.!?] )(Everyone|Everybody) (was|were)\b/g, (m, a, e, v) => a + cap(fk) + ' were').replace(/\b(everyone|everybody) (was|were)\b(?! (going|coming|ready))/g, fk + ' were')).join(''); }   /* V3.64: the place's own folk (Muse) */
+        if (!full && PLACE_FOLK[placeK] && !/^hello\b/.test(String(id))) { const fk = PLACE_FOLK[placeK]; f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[.!?] )(Everyone|Everybody) (was|were)\b/g, (m, a, e, v) => a + cap(fk) + ' were').replace(/\b(everyone|everybody) (was|were)\b(?! (going|coming|ready))/g, fk + ' were')).join(''); }   /* V3.64: the place's own folk (Muse) */
         return f; };   // only in the telling (past tense); "everyone finds things hard" is a truth, not a crowd
     const orphan = (f, id) => GATED.test(String(id)) && /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b|^[a-z]|^\W*(felt|was|were) /.test(f);   // V3.47: a beat whose opening was lost (Muse)
     const toPal = (text, id) => F.none && GATED.test(String(id)) && /\{(friend|fhe|fhis|fhim)\}/.test(text) && !/\{(FHe|FHis|friendS)\}/.test(text) ? String(text).replace(/\{friend\}/g, '{pal}').replace(/\{fhe\}/g, '{palHe}').replace(/\{fhis\}/g, '{palHis}').replace(/\{fhim\}/g, '{palHim}') : text;   // V3.47: with no friend, someone who is there stands in (Muse: atomic beats)
@@ -668,14 +668,14 @@ function buildStory(o) {
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
     const friendTr = F.pal || F.none ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
     const MO = kit.moods || {}, BE = kit.bests || {};
-    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] && !busy ? charLine(MO[heroTr.mood].intro, H.name, H.pron) : '',   // V3.51: no stack of traits (Muse)
+    const lateP = !!(powerPlan.length && (worryPlan || quirkPlan || strengthPlan));   // V3.66: one trait in the opening; a power is introduced when it is first used (the extinct rule)
+    if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] && !busy && !(powerPlan.length && !lateP) ?   /* V3.67: a power in the opening is the one trait (Muse) */ charLine(MO[heroTr.mood].intro, H.name, H.pron) : '',   // V3.51: no stack of traits (Muse)
         looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'htraits'); }
     if (F.none) { /* nobody along as a friend */ } else if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
     if (F.about && !F.petKind && !F.pal && !F.charType) glue(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
     if (F.quirkLine) glue(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'ftraits'); }
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
-    const lateP = !!(powerPlan.length && (worryPlan || quirkPlan || strengthPlan));   // V3.66: one trait in the opening; a power is introduced when it is first used (the extinct rule)
     if (!lateP) powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
     const lateQ = !!(quirkPlan && worryPlan && !tiny && n >= 2 && quirkPlan.key !== 'clumsy' && !(quirkPlan.key === 'stubborn' && conflictK));   // V3.55: the worry opens; the quirk is introduced at its first trouble (Muse: one trait in the opening)
@@ -686,7 +686,7 @@ function buildStory(o) {
     const JT = kit.joinText, jc = joinLine ? pickN(JT.cue, 'jcue', 2) : [];
     if (joinLine) add(JT.intro, 'jintro');   // the special words, so the children can join in
     if (OB) put(OB.have, 'ohave.' + objK);
-    const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : []; let ouLate = false;
+    const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : []; let ouLate = false, objFinder = false;
     const stepKnown = () => { const st = String(fill(String(tok.step || ''))).toLowerCase().replace(/^(a|an|the|some) /, '').slice(0, 24); return !st || parts.join(' ').toLowerCase().includes(st); };
     if (papa && !T) put(S.papaJoke === false && kit.papaThereNoJoke ? kit.papaThereNoJoke : kit.papaThere, 'papathere');   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)
     // --- The journey there ---
@@ -740,7 +740,7 @@ function buildStory(o) {
     if (sbi[0] != null && !tiny && !busy && n >= 2 && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? (feelR.pet ? kit.feelings.setbackPet : kit.feelings.setback) : kit.feelings.setbackAlone, feelR ? (feelR.pet ? 'feel.setP' : 'feel.set') : 'feel.setA', feelFill);   // V1.06: a feeling, named
     if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
-    else if (OB && /\{step\}/.test(OB.use[ou[0]]) && !stepKnown()) ouLate = true;   // V3.38: an object that points at the goal waits until the goal is known (Muse)
+    else if (OB && /\{step\}/.test(OB.use[ou[0]]) && !stepKnown()) objFinder = true;   // V3.67: the object is a finder among the moments, so it leads to the find, once (Muse: no search after the find)   // V3.38: an object that points at the goal waits until the goal is known (Muse)
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
     if (TL && n >= 2) add(TL.mid, 'tlmid.' + tellK);
     if (TL && TL.papa && papa && !tiny) add(TL.papa, 'tlpapa.' + tellK);
@@ -759,6 +759,7 @@ function buildStory(o) {
         usedUse[q.key] = i;
         return { t: forWho(Q.powerStep ? list[i].replace(/\{step\}/g, Q.powerStep) : list[i], q.who), id: 'puse.' + q.key + '#' + (list0.indexOf(list[i]) >= 0 ? list0.indexOf(list[i]) : 'd' + i) }; };   // V2.39: the id names the real piece, even when some are kept out   // V1.81: a power points the way, never finds the goal or a clue nobody reads
     const moments = [], late = []; let wobbled = false;
+    if (objFinder) moments.push({ t: OB.use[ou[0]], id: 'ouse.' + objK + '#' + ou[0] });   // V3.67: the magic object leads to the find
     if (papa && T && T.gate && !(quirkPlan && quirkPlan.key === 'clumsy') && !sbi.some(i => /\btripped\b/.test(SBK[i]))) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
     if (powerPlan[0]) { const m = powerUse(powerPlan[0]); if (lateP && m) m.t = powerPlan.map(q => forWho(kit.powers[q.key].have, q.who)).join(' ') + ' ' + m.t; moments.push(m); }
     const giantF = /giant/i.test(String(F.charType || F.petKind || friendK || '')) && kit.giantFor && kit.giantFor[probK];   // V1.11: a giant friend's moment, made for this adventure
@@ -815,7 +816,8 @@ function buildStory(o) {
     const findI = (Q.search || []).findIndex(t => /\{step\}/.test(String(t))), helperEarly = !!(Q.helperFound && Q.helper && (Q0.ages || []).includes('junior') && findI >= 1 && findI < nSearch && Math.random() < .5), helperLate = helperEarly && !!Q.helperLate;   // V2.85: where the helper's data is about the trail itself, it comes after the evidence, at the usual helper place   // V2.80: sometimes the helper arrives before the find, so HELPER 1 and 2 bring their data first (Laurence's decision A)
     for (let i = 1; i < nSearch; i++) { if (helperEarly && !helperLate && i === findI) add(Q.helper, 'helper.' + pid); if (Q.arriveLast !== false && i === nSearch - 1) moments.splice(0).forEach(m => put(m.t, m.id)); if (i === 1 && sbi[1] != null && Q.sbBefore !== false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); put(Q.searchAlt && Q.searchAlt[i] && Q.searchAltIf && seenIn(Q.searchAltIf) && (!Q.searchAltNeeds || new RegExp(Q.searchAltNeeds, 'i').test(parts.slice(advStartAt).join(' ')))   /* V1.73: a clue found in this adventure, not a trail of sparkles on the way */ ? Q.searchAlt[i] : Q.search[i], 'search.' + pid + '#' + i);   /* V1.41: when the place is already found, the search just follows the clues there */ if (i === 1 && sbi[1] != null && Q.sbBefore === false) put(SBK[sbi[1]], 'setback.' + pid + '#' + sbi[1]); if (i === 1 && gaps === 3) takeMoments(); }
     if (ouLate) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);   // V3.38: now the goal is known
-    else if (OB && n >= 2 && ou[1] != null && !(probK === 'race' && OB.race)) put(OB.use[ou[1]], 'ouse.' + objK + '#' + ou[1]);
+    if (OB && objFinder && !segs.some(x => /^ouse\./.test(x)) && !(probK === 'race' && OB.race)) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);   // V3.67: if another finder came first, the object still has its moment
+    // V3.67: each magic object is used once (Muse)
     if (nSearch < 2) themes.filter(k => !kit.themes[k].late).forEach(k => add(kit.themes[k].acts, 'theme.' + k));
     if (worryPlan && !tiny && worryPlan.key === 'shy' && probK !== 'oops') wobbled = true, putOne(kit.worries.shy.wobble, 'wwob.shy', t => forWho(t, worryPlan.wWho));   // V1.41: shy at an earlier meeting, so the brave hello can come when the helper arrives
     moments.splice(0).forEach(m => put(m.t, m.id));   // the rest, just before help arrives
@@ -1054,6 +1056,8 @@ function buildStory(o) {
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
+    if (T && T.home) { const hl = String(fill(T.home)).slice(0, 28), hi = hl.length > 10 ? parts.findIndex(p => p.startsWith(hl)) : -1; let ei = -1; parts.forEach((p, k) => { if (/^(Home at last|Back home|That night|When [^.]* got home)/.test(p)) ei = k; });
+      if (hi >= 0 && ei > hi + 1) { const [pp] = parts.splice(hi, 1); parts.splice(ei - 1, 0, pp); } }   // V3.67: the journey home comes last, just before home (Muse: ending before solve)
     { const h = parts.findIndex(p => /\b(went slowly home|set off (for )?home|went home)\b/.test(p)); if (h > 0) for (let i = h - 1; i >= 0; i--) if (/^(That evening|That night), \S+( and \S+)? (didn't ask for the television|put a few toys back|put all the toys back|smiled a sleepy smile)/.test(parts[i]) && i > 2)   /* V3.65: only a worry's own ending moves, never an adventure's start (Muse: premise repeated after home) */ { const x = parts.splice(i, 1)[0]; parts.splice(h, 0, x); } }   // V3.61: what happens "that evening" at home comes after going home (Muse)
     if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
     { const comp = (F.none ? [] : [F.name]).concat(papa ? [cap(String(papa.name).trim())] : []).filter(Boolean), nm = tok.Name;   // V3.43/V3.45: the friend and the grown-up arrive too, whatever the first move (Muse)
