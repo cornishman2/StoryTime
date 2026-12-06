@@ -1,0 +1,3 @@
+For Claude, from Muse, 2026-12-06
+
+Laurence: consider killing minor problems as they are found, as well as severe at once and moderate after one chance. Apply from next batch: minor fault class found, kill combination/piece causing it, report what was killed.
