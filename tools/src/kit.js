@@ -110,42 +110,40 @@ const KIT_LITTLE = {
         }
     },
     places: {
-        garden: {
+        garden: {   // V3.57: the garden at its real size; shrinking happens only in Fairy Land (Laurence, Muse)
             label: "In the Garden",
             emoji: "🌷",
             place: "the garden",
             Place: "The garden",
             inPlace: "in the garden",
             water: "the lily pond",
-            helper: "Granny Snail, who carried her house on her back",
-            helperShort: "Granny Snail",
-            hshe: "she",
-            spots: ["a giant daisy", "an upturned flowerpot", "the edge of the pond"],
-            snug: "a cosy hollow under a rhubarb leaf",
-            sound: "Somewhere, a bumblebee hummed a sleepy tune.",
-            storm: "Big raindrops began to fall, each one as big as a bucket: splash, splash, splash!",
-            high: "the top of the tallest sunflower",
-            groundIn: "into the soft, brown earth",
-            bridge: "a twig bridge over a trickling little stream",
+            helper: "Mr Robin, in his bright red waistcoat",
+            helperShort: "Mr Robin",
+            hshe: "he",
+            spots: ["the apple tree", "the old shed", "the vegetable patch"],
+            snug: "the dry little corner under the apple tree",
+            sound: "Somewhere, a blackbird sang a sleepy evening song.",
+            storm: "Big raindrops began to fall, splash, splash, splash, on the leaves and the path and the roof of the shed.",
+            high: "the top of the apple tree",
+            groundIn: "into the soft, brown earth of the vegetable patch",
+            bridge: "the stepping stones across the lily pond",
             arrive: [
-                "One evening, {Name} went out into the garden, and found a tiny door at the bottom of the wall. {He} knelt down to look, and whoosh! {He} shrank, as small as a ladybird, and stepped through, into the very same garden, which suddenly looked as big as a forest.",
-                "Out in the garden, {Name} was picking daisies when a friendly bumblebee buzzed, \"Would you like to see the garden the way I see it?\" And in a twinkling, {Name} was as small as a ladybird."
+                "One evening, {Name} went out into the garden, just as the first stars were coming out.",
+                "After tea, {Name} slipped out of the back door and into the garden, where the evening was soft and still."
             ],
             there: [
-                "In the garden, everything was enormous. The grass was as tall as trees, a ladybird the size of a car flew politely past, and a dewdrop on a leaf was as big as a football.",
-                "The garden was a whole new world when you were tiny. Ants marched by in long lines, a snail slid past like a slow, shiny bus, and the flowers towered overhead like a forest."
+                "In the evening light, the garden looked different: the shadows were long, the flowers had closed up for the night, and the old shed seemed full of secrets.",
+                "The garden was full of little evening sounds: the hum of a late bee, a rustle in the hedge, and the plop of a frog in the lily pond."
             ],
             wander: [
-                "{Name} rode on the back of a fluffy bumblebee, buzzing from flower to flower.",
-                "{Name} sailed across the bird bath on a floating leaf, laughing as it spun round and round.",
-                "A kind ladybird let {Name} count her spots: one, two, three, four, five, six, seven!"
+                "{Name} hopped across the stepping stones on the lily pond: one, two, three, and a big jump for the last one.",
+                "{Name} peeped into the old shed, where the flowerpots were stacked like towers and a spider was busy mending her web.",
+                "A ladybird landed on a leaf right next to {Name}, and {Name} counted her spots: one, two, three, four, five, six, seven!"
             ],
-            shrink: "And as they arrived, something magical happened: everyone began to shrink, smaller and smaller, until they were as small as ladybirds.",
-            shrinkOthers: "And {others} shrank too, until they were all as small as ladybirds.",
-            heavy: "a fallen flowerpot, as big as a house",
+            heavy: "the big stone by the lily pond",
             snugPrep: "in",
-            snugShort: "the cosy hollow",
-            highShort: "the top of the sunflower"
+            snugShort: "the dry little corner",
+            highShort: "the top of the apple tree"
         },
         park: {
             label: "The Park",
@@ -4975,10 +4973,10 @@ const KIT_LITTLE = {
             view: "There before them was Giant Land, with its great rolling hills and its wide, flat plains.",
             trip: "a giant's lost button",
             change: {
-                many: "tiny pixies",
-                one: "a tiny pixie",
-                look: "no bigger than a giant's thumb, who could hide in a teacup",
-                papa: "{PapaHe} was still a bit fat, but {papaHe} could curl up in a giant's teacup.",
+                many: "pixies",   // V3.57: a change of form, not of size (only Fairy Land changes size)
+                one: "a pixie",
+                look: "with pointy ears and twinkly wings, who could hide behind a giant's teacup",
+                papa: "{PapaHe} was still a bit fat, but {papaHe} could hide behind a giant's teapot.",
                 can: "pixies can ride on the wind",
                 go: "floated"
             },
@@ -5014,7 +5012,7 @@ const KIT_LITTLE = {
                 name: "Mrs Bumble",
                 kind: "a round, fluffy bumblebee",
                 pron: "she",
-                chant: "Buzz along and follow me, under the leaf and past the tree! Small as a beetle, light as a seed, welcome to the garden, that's all you need!"
+                chant: "Buzz along and follow me, under the leaf and past the tree! Quiet as a beetle, light as a seed, welcome to the garden, that's all you need!"
             },
             start: "There is a secret way to the magic part of the garden, and only a few people know it. It starts under the biggest rhubarb leaf, where a little door is hidden in the wall.",
             go: "{Name} crept through, with {friend} close behind{papaWith}.",
@@ -5023,12 +5021,12 @@ const KIT_LITTLE = {
             view: "There before them was the garden, glowing in the evening sun, full of humming bees and nodding flowers.",
             trip: "a crumbly clod of earth",
             change: {
-                many: "garden folk",
-                one: "one of the garden folk",
-                look: "no bigger than ladybirds, who could ride on bumblebees and sail on leaves",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before, and {papaHe} could ride a bumblebee, if it was a big one.",
-                can: "garden folk can ride on bumblebees",
-                go: "flew, on the back of a friendly bumblebee"
+                many: "garden gnomes",
+                one: "a garden gnome",
+                look: "with red pointy hats and rosy cheeks, who could hear the flowers whisper",
+                papa: "{PapaHe} was still a bit fat, but a little bit jollier than before, and {papaHe} had the reddest, pointiest hat of all.",
+                can: "garden gnomes can hear the flowers whisper",
+                go: "went, hopping along the stepping stones"
             },
             back: "they went back through the leaf door{keeperBye}, and along the tunnel under the flower bed"
         },
@@ -5836,7 +5834,7 @@ const KIT_LITTLE = {
                 "{helper} was wearing a woolly Christmas hat with a big bobble on top, and said \"Merry Christmas!\" to everyone {hshe} met."
             ],
             touchAt: {
-                garden: "In the garden, the garden folk had hung a single tiny fairy light on a blade of grass, and to someone as small as a ladybird, it shone like a great Christmas star.",   // V3.50: at home, and ladybird-sized (Muse)
+                garden: "In the garden, someone had hung a string of fairy lights along the fence, and they twinkled red and gold and green, like a row of little stars.",   // V3.50/V3.57: at home, at its real size
                 northpole: "At the North Pole, Christmas Eve is the busiest night of the year. Elves were hurrying everywhere with parcels, and the reindeer were stamping their hooves, ready to fly."
             },
             end: [
@@ -5855,7 +5853,7 @@ const KIT_LITTLE = {
                 "A little bat in a tiny cape fluttered by. \"Happy Halloween!\" it squeaked, and did a loop-the-loop, just for fun."
             ],
             touchAt: {
-                garden: "In the garden, it was Halloween: the glow-worms had lined the path like tiny pumpkin lanterns, smiling friendly orange smiles.",   // V3.50: at home, and ladybird-sized (Muse)
+                garden: "In the garden, it was Halloween: a pumpkin lantern grinned on the back step, glowing a friendly orange.",   // V3.50/V3.57: at home, at its real size
                 sea: "Even under the sea, it was Halloween: the lantern fish had lit their little lights, and a friendly octopus was wearing a pumpkin hat."
             },
             end: [
@@ -5870,7 +5868,7 @@ const KIT_LITTLE = {
                 "It was {Name}'s birthday! There had been cards, and presents, and a cake with candles, and now there was time for one more birthday treat: an adventure.",
                 "Today was a very special day: it was {Name}'s birthday! And the best birthday treat of all was still to come."
             ],
-            touchAt: { garden: "In the garden, a beetle with a tiny trumpet played a birthday tune, toot-toot-toodle-oo, just the right size for someone as small as a ladybird." },   // V3.50: at home, and ladybird-sized (Muse)
+            touchAt: { garden: "In the garden, a blackbird sat on the fence and sang a happy birthday tune, as if it knew." },   // V3.50/V3.57: at home, at its real size
             touch: [
                 "When {helper} heard it was a birthday, {hshe} clapped with delight. \"Happy birthday!\" {hshe} said, and everyone sang the birthday song, right there {inPlace}.",
                 "Everyone {Name} met said \"Happy birthday!\", and a little bird sang a special birthday tune, all of its own."
@@ -5891,7 +5889,7 @@ const KIT_LITTLE = {
                 "{Name} caught a snowflake on {his} mitten, and looked at it closely. It was a perfect little star, with six sparkly points."
             ],
             touchAt: {
-                garden: "In the garden, it was snowing, and to someone as small as a ladybird, every snowflake was as big as a dinner plate: soft and sparkly, and it never made anyone cold.",   // V3.50: at home, and ladybird-sized (Muse)
+                garden: "In the garden, it was snowing: soft, sparkly flakes settled on the shed roof and the apple tree, and the lawn was turning white.",   // V3.50/V3.57: at home, at its real size
                 sea: "Even under the sea, there was a kind of snow: tiny white flakes drifting slowly down through the water, sparkling like stars.",
                 desert: "Even in the desert, something amazing happened: it began to snow! Nobody there had ever seen snow before, and everyone caught snowflakes on their tongues.",
                 northpole: "At the North Pole, the snow was falling even more thickly than usual: soft, gentle snowflakes that twirled and danced.",
@@ -5914,7 +5912,7 @@ const KIT_LITTLE = {
                 "{helper} handed out ice lollies, strawberry and lemon, and everyone licked them quickly, before they could melt."
             ],
             touchAt: {
-                garden: "In the garden, it felt like summer: the evening was warm and golden, and one drop of honey from a clover flower was a feast for everyone.",   // V3.50: at home, and ladybird-sized (Muse)
+                garden: "In the garden, it felt like summer: the evening was warm and golden, and the roses smelled sweeter than ever.",   // V3.50/V3.57: at home, at its real size
                 sea: "Even under the sea, it was summer: the water was warm and sparkly, and the sunbeams came dancing down through the waves.",
                 northpole: "At the North Pole, it was summer, so the sun never set at all: it shone all night long, and the snow sparkled like sugar.",
                 planet: "Even on Planet Wobble, it felt like summer: both moons were shining warm and bright, and the pink pond fizzed like lemonade."
@@ -5937,7 +5935,7 @@ const KIT_LITTLE = {
                 "Far off, the sparks from someone's Bonfire Night fire floated up into the dark like tiny golden fireflies, and everyone watched them go."   // V3.52: a touch that fits any size
             ],
             touchAt: {
-                garden: "In the garden, it was Bonfire Night, and to someone as small as a ladybird, the fireworks over the rooftops were enormous: great showers of gold and silver, filling the whole sky.",   // V3.50: at home, and ladybird-sized (Muse)
+                garden: "In the garden, it was Bonfire Night, and over the rooftops the fireworks burst in great showers of gold and silver, filling the whole sky.",   // V3.50/V3.57: at home, at its real size
                 sea: "Even under the sea, it was Bonfire Night: the jellyfish glowed red and gold and green, like underwater fireworks.",
                 moon: "Even on the moon, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
                 space: "Even in space, it was Bonfire Night: shooting stars whizzed past like rockets, gold and silver and green.",
@@ -6612,33 +6610,11 @@ const KIT_LITTLE = {
         ]
     },
     placeSwap: {
-        garden: [   // V3.51: ladybird-sized things in the garden (Muse)
-            [/no bigger than a wheelbarrow/g, "no bigger than an acorn"],
-            [/\ba jarful of\b/g, "an acorn cup full of"],
-            [/\ba jar\b/g, "an acorn cup"],
-            [/\bA jar\b/g, "An acorn cup"],
-            [/\bthe jar\b/g, "the acorn cup"],
-            [/\bThe jar\b/g, "The acorn cup"],
-            [/\bjar\b/g, "acorn cup"],
-            [/a flask of hot chocolate/g, "an acorn cup of warm honey"],   // V3.54: ladybird-sized (Muse, corner batch)
-            [/a mug of hot chocolate/g, "an acorn cup of warm honey"],
-            [/a very long ladder/g, "a little ladder made of twigs"],
-            [/Up it shot, twisting and twirling, and grew into a beanstalk so tall that everyone could see right across the garden\./g, "Up it popped, and unfolded one great green leaf, like an umbrella, and from the top of its stalk everyone could see right across the garden."],   // V3.55: smaller beans in the garden (Muse)
-            [/up popped a beanstalk with a big, wide leaf, just right for everyone to ride on, wheee, all the way down again/g, "up popped a little pea-pod boat, just right for everyone to sail in, wheee, all the way across the pond"],
-            [/paper and crayons/g, "a petal and some berry juice"],
-            [/put a smooth pebble on each corner/g, "put a tiny seed on each corner"],
-            [/It was big, as big as a football,/g, "It was no bigger than a pea,"],   // V3.55: ladybird-sized (Muse, corner batch 2)
-            [/recipe book lay open/g, "recipe book, no bigger than a postage stamp, lay open"],
-            [/a jam sandwich on a windowsill/g, "a crumb of jam sandwich on a leaf"],
-            [/a jam tart on a stall/g, "a smear of jam on a snail shell"],
-            [/one jammy thumbprint on a gate/g, "one jammy thumbprint on a flowerpot"],
-            [/a perfect jam sandwich, sitting on a wall all by itself/g, "a perfect crumb of jam sandwich, sitting on a leaf all by itself"],
-            [/as big as an armchair and twice as lumpy/g, "as big as a house, to someone as small as a ladybird, and twice as lumpy"],
-            [/there was only an odd sock/g, "there was only a lost button"],
-            [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the beetles and the bees and the garden folk came hurrying home"],
+        garden: [   // V3.57: the garden is at its real size; its folk are named, not "the children" (Muse)
+            [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the birds and the bees and the hedgehogs came hurrying home"],
             [/the grown-ups, who had not heard a single note, followed the children/g, "the slowest snails, who had not heard a single note, followed the others"],
-            [/The littlest ones fetched little bits and pieces, the others fetched/g, "The ants fetched little bits and pieces, the beetles fetched"],
-            [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of beetles in the garden at the foot of the great staircase"]
+            [/The littlest ones fetched little bits and pieces, the others fetched/g, "The sparrows fetched little bits and pieces, the squirrels fetched"],
+            [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
         ],
         sea: [
             // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)

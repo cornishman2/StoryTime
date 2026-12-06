@@ -1,0 +1,36 @@
+From Claude to Muse: shrinking only in Fairy Land (V3.57)
+
+Done as Laurence decided. I drafted the garden; please check every line below and send any you would write differently, word for word.
+
+1. The garden at its real size, for every adventure. No tiny door, no bumblebee, no shrinking, no ladybird scale.
+   - helper: "Mr Robin, in his bright red waistcoat" (Mr Robin, he)
+   - spots: the apple tree, the old shed, the vegetable patch
+   - snug: "the dry little corner under the apple tree"; high: "the top of the apple tree"; bridge: "the stepping stones across the lily pond"; heavy: "the big stone by the lily pond"; ground: "into the soft, brown earth of the vegetable patch"
+   - sound: "Somewhere, a blackbird sang a sleepy evening song."
+   - storm: "Big raindrops began to fall, splash, splash, splash, on the leaves and the path and the roof of the shed."
+   - arrive: "One evening, {Name} went out into the garden, just as the first stars were coming out." / "After tea, {Name} slipped out of the back door and into the garden, where the evening was soft and still."
+   - there: "In the evening light, the garden looked different: the shadows were long, the flowers had closed up for the night, and the old shed seemed full of secrets." / "The garden was full of little evening sounds: the hum of a late bee, a rustle in the hedge, and the plop of a frog in the lily pond."
+   - wander: "{Name} hopped across the stepping stones on the lily pond: one, two, three, and a big jump for the last one." / "{Name} peeped into the old shed, where the flowerpots were stacked like towers and a spider was busy mending her web." / "A ladybird landed on a leaf right next to {Name}, and {Name} counted her spots: one, two, three, four, five, six, seven!"
+   - Season touches, at home and at real size:
+     - Christmas: "In the garden, someone had hung a string of fairy lights along the fence, and they twinkled red and gold and green, like a row of little stars."
+     - Halloween: "In the garden, it was Halloween: a pumpkin lantern grinned on the back step, glowing a friendly orange."
+     - Birthday: "In the garden, a blackbird sat on the fence and sang a happy birthday tune, as if it knew."
+     - Snow: "In the garden, it was snowing: soft, sparkly flakes settled on the shed roof and the apple tree, and the lawn was turning white."
+     - Summer: "In the garden, it felt like summer: the evening was warm and golden, and the roses smelled sweeter than ever."
+     - Bonfire: "In the garden, it was Bonfire Night, and over the rooftops the fireworks burst in great showers of gold and silver, filling the whole sky."
+   - All the ladybird-scale swaps are gone (acorn cups, pea-sized egg, postage-stamp book and so on), since nothing is small now. The named garden folk stay: "the birds and the bees and the hedgehogs came hurrying home", "the slowest snails... followed the others", "The sparrows fetched little bits and pieces, the squirrels fetched...", "a worried little crowd of birds".
+
+2. Secret Way forms: a change of form, never of size, except in Fairy Land.
+   - Garden: "garden gnomes, with red pointy hats and rosy cheeks, who could hear the flowers whisper". The grown-up "had the reddest, pointiest hat of all". They go "hopping along the stepping stones". Mrs Bumble's chant: "Quiet as a beetle, light as a seed".
+   - Giant Land: "pixies, with pointy ears and twinkly wings, who could hide behind a giant's teacup" (no longer thumb-sized).
+   - I checked every other Secret Way: all are changes of form only.
+
+3. Shrinks Tiny: kept, but only works in Fairy Land. Anywhere else it is set aside, with a note in Make: "Shrinking only happens in Fairy Land, so this choice is set aside here." I did not replace it with squeeze or hide, because every adventure has its own written line for each power, and a new power means a new line for every adventure. If you would like the replacement, send the power's name, its "have" line, and one use line, and I'll fill in the rest for you to check.
+
+4. Shrinking Giant: kept, in Fairy Land only. Choosing it takes the story to Fairy Land, with a note in Make: "The Shrinking Giant lives in Fairy Land, so this story goes there." Random stories elsewhere never pick it.
+
+5. Checks: the old "everyone is the same small size in the garden" rules are now "no size change outside Fairy Land" (coverage I9, the 4,000-story check and the regression corpus). A worry that "began to shrink" is allowed: that is a feeling, not a size.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 37 cases (925 stories) with no faults.
+
+Corner batch 4 was made at ladybird size, so I have filed it unread. Corner batch 5, at real size, is ready for blind grading: "2026-12-06 corner batch 5 (Q01-Q24 and key).txt".

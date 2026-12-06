@@ -132,7 +132,7 @@ with sync_playwright() as p:
         if (/\{|\}/.test(t)) B('token left: '+t.match(/.{20}[{}].{20}/)[0]);
         if (/\bhim best hat\b|\bhe hat\b/.test(t)) B('hat pronoun: '+t.match(/.{40}(\bhim best hat\b|\bhe hat\b).{20}/)[0]);
         if (P.place==='sea' && P.transport==='secret' && ((o.heroes.length?o.heroes:['kid:k1']).some(id=>/^(kid|pal):/.test(id))||o.papa) && !/merfolk|a mermaid|a merman/.test(t)) B('no merfolk under the sea');
-        if (P.place==='garden' && !/ladybird|garden folk/.test(t)) B('no shrinking in the garden');
+        if (P.place!=='fairyland' && /\b(?<!worry )(shrank|began to shrink)\b|as small as (a )?ladybirds?/.test(t)) B('size change outside Fairy Land');   // V3.57 (Laurence)
         const PEOPLE=['Frankie','Flora','Maisie','Tom'], chars=P.heroes.filter(x=>!PEOPLE.includes(x)), kidsIn=P.heroes.filter(x=>PEOPLE.includes(x));
         if (P.heroes.includes('Wolfy') && kidsIn.length) { const t2=s.paras.join(' '); const iw=t2.indexOf('Wolfy said goodnight, and went off to a cosy kennel'); if (iw<0) B('Wolfy did not go to his kennel'); if (/Wolfy[^.]*said goodnight, and set off/.test(t2)) B('Wolfy left separately'); const ih=Math.max(t2.lastIndexOf('home again'),t2.lastIndexOf('drove slowly home'),t2.lastIndexOf('got home')); }
         if (chars.length && P.heroes.length>1) { if (!/This story is about|said goodnight, and set off/.test(t)) B('mixed: no join/leave'); 

@@ -18,10 +18,8 @@ function run(batch,o,joke){
     const back=T.search(/turned back into themselves|back to (their|his|her) (usual|own) size|grew to (their|his|her)/);const pre=back>0?T.slice(0,back):T;
     const re=new RegExp('[^.!?]*\\b'+nm+'\\b[^.!?]*\\b(shrank|turned into (one of|a|an|little)|was as small as)\\b[^.!?]*[.!?]','g');const m=pre.match(re)||[];
     if(m.length>1)add('I1 size or form changed twice',tag(nm+': '+m.map(x=>x.trim().slice(0,90)).join(' | ')));});
-  // I9 the garden: every member of the party is the same size
-  if(pl.place==='garden'&&o.transport!=='none'&&!/everyone began to shrink/.test(T)){
-    const party=(pl.heroes||[]).concat(pl.friend?[pl.friend]:[]).concat(o.papa&&pl.papa?[pl.papa]:[]);
-    party.forEach(nm=>{if((pl.heroes||[]).length===1&&nm===pl.heroes[0]&&/\b(He|She) shrank\b|was as small as a ladybird/.test(T))return;if(!new RegExp('\\b'+nm+'\\b[^.!?]*(shrank|garden folk|as small as)|(shrank|garden folk)[^.!?]*\\b'+nm+'\\b').test(T)&&!new RegExp('And [^.]*\\b'+nm+'\\b[^.]* shrank too').test(T))add('I9 garden party not all small',tag(nm));});}
+  // I9 (V3.57) shrinking and growing only in Fairy Land (Laurence)
+  if(pl.place!=='fairyland'&&/\b(?<!worry )(shrank|began to shrink)\b|as small as (a )?ladybirds?/.test(T))add('I9 size change outside Fairy Land',tag((T.match(/[^.]*(shrank|began to shrink|as small as (a )?ladybirds?)[^.]*/)||[''])[0].slice(0,90)));
   // I2 the helper is met once
   {const hs=pl.helper,full=hs&&kit.places[pl.place]&&kit.places[pl.place].helper;if(full&&full!==hs&&T.split(full).length>2)add('I2 helper introduced twice',tag(full));
    const hi=sg.findIndex(x=>/^helper\./.test(x));if(hs&&hi>0){const before=P.slice(0,hi).join(' ');if(before.includes(hs)&&/\b(came to see|came along|came by|arrived|appeared)\b/.test(P[hi])&&P[hi].indexOf(hs)<40&&/^(stouch|sintro)/.test(sg[P.findIndex(t=>t.includes(hs))]||''))add('I2 helper met in the season, arrives again',tag(P[hi].slice(0,90)));}}

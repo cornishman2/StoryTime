@@ -80,7 +80,6 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  // V3.50: a season in the garden is at home and ladybird-sized (Laurence's real story)
  if(o.place==='garden'&&/Even in the garden|toast marshmallows|warm (their|his|her) hands/.test(T))add('garden season touch',ex(/[^.]*(Even in the garden|toast marshmallows|warm (their|his|her) hands)[^.]*/));
  // V3.51: Laurence's real Wolfy story (G02)
- if(o.place==='garden'&&/stepped inside\.|no bigger than a wheelbarrow|\bjar\b/.test(T))add('garden scale or door',ex(/[^.]*(stepped inside\.|no bigger than a wheelbarrow|carrying a jar|in a jar\b)[^.]*/));
  if(/ colours faded/.test(T)&&/undid every bit of the mischief/.test(T)&&!/colours came flooding back/.test(T))add('colours never come back',id);
  if(/Nobody has tried doing it all together yet/.test(T))add('vague chatterbox solve',id);
  if(o.quirk&&o.strength&&P.some(p=>{const n=(p.match(/\b(was a chatterbox|was always the very best of friends|was always cheerful|was a bit of a slowcoach|was very nosy|could be a little bit bossy|was a little bit clumsy|was a daydreamer)\b/g)||[]).length;return n>=3}))add('trait stack',id);
@@ -92,7 +91,8 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(o.papa&&new RegExp((c._grown||'Grandad')+' arrived with').test(T))add('grown-up arrives though already there',id);
  if(!/Goodnight[^.]*\.$/.test(P[P.length-1]))add('goodnight not the last word',id+': '+P[P.length-1].slice(-60));
  // V3.55: corner batch 2
- if(o.place==='garden'&&/big, as big as a football|as big as an armchair|on a windowsill|on a stall|odd sock|the children and the animals|The littlest ones/.test(T))add('garden scale or crowd (2)',ex(/[^.]*(big, as big as a football|as big as an armchair|on a windowsill|on a stall|odd sock|the children and the animals|The littlest ones)[^.]*/));
+ if(o.place==='garden'&&/the children and the animals|The littlest ones/.test(T))add('garden crowd',ex(/[^.]*(the children and the animals|The littlest ones)[^.]*/));
+ if(o.place!=='fairyland'&&/\b(?<!worry )(shrank|began to shrink)\b|as small as (a )?ladybirds?/.test(T))add('size change outside Fairy Land',ex(/[^.]*(shrank|began to shrink|as small as (a )?ladybirds?)[^.]*/));
  {const f=T.search(/firework|began to get dark/i),k=T.indexOf('As the sky grew dusky, it lit up with fireworks');if(f>=0&&k>f)add('time goes backwards',id);}
  if(/the way to go next/.test(T))add('vague pointer',ex(/[^.]*the way to go next[^.]*/));
  if(/all tried together, all at once|So for the third try, everybody helped/.test(T))add('vague together solve',id);
