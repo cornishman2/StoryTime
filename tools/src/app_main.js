@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.80';
+const APP_VERSION = '3.81';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -350,7 +350,7 @@ const AGES = ['little', 'junior', 'older', 'adult'], AGE_LABEL = { little: '🧒
 const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult' : 'little');
 const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
 const PROBLEMS_OFF = ['bean', 'crown', 'tries', 'christmas', 'birthday', 'easter', 'race', 'egg', 'star', 'door'];
-{ const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
+{ const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map'], ['quirks', 'stubborn']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
 const probOk = (k, aud) => { if (PROBLEMS_OFF.includes(k)) return false; const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
 function buildStory(o) {
     if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
@@ -380,7 +380,7 @@ function buildStory(o) {
     { const pw = String((kit.places[placeK] || {}).place || '').replace(/^the /i, '').toLowerCase(); if (sh.fiction && !ppl.length && pw && String(H.home || '').toLowerCase().includes(pw)) transK = null; }   // V3.31: a storybook hero who lives there already doesn't fly there (Wolfy's kennel is in the garden)
     let conflictK = o.conflict && kit.conflicts[o.conflict] ? o.conflict : null;
     // A season or special day, and its favourite ending (now and then, if no ending is chosen)
-    const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] && !['christmas', 'easter'].includes(probK) ? o.season : null, SE = seasonK ? SEAS[seasonK] : null;
+    const SEAS = kit.seasons || {}, seasonK = o.season && SEAS[o.season] && !['christmas', 'easter'].includes(probK) && !(o.season === 'bonfire' && ['northpole', 'sea', 'moon', 'space', 'planet'].includes(placeK)) ? o.season : null,   /* V3.81: no Bonfire Night at the North Pole (Muse) */ SE = seasonK ? SEAS[seasonK] : null;
     const endK = o.ending && kit.endingsList[o.ending] ? o.ending : len === 'tiny' || len === 'short' ? 'sleep'
         : SE && SE.endPref && kit.endingsList[SE.endPref] && Math.random() < 0.6 ? SE.endPref : 'sleep';   // V3.76: no party, picnic or sing-song unless a grown-up or a season asks (Muse: detachable)   // V1.71: fireworks need open sky
     // The join-in line: one of the kit's, or the family's own words
@@ -1105,6 +1105,7 @@ function buildStory(o) {
             const c = [...new Set(cast)].filter(x => !new RegExp('\\b' + x + '\\b[^.!?]*$').test(sent) || names.length === 1 && x === names[0] && false);
             if (!c.length || (c.length === 1 && /^[^.!?]*\b(each other|together|they|their|them|all)\b/.test(seg.slice(off + m.length)))) return m; if (c.length > 1 && /^\s+(is|does|was|has)\b/.test(seg.slice(off + m.length))) return m; const nm = andList(c), cp = /^[A-Z]/.test(w) ? cap(nm) : nm;
             return pre + cp + (vb ? (c.length > 1 ? ({ was: ' were', has: ' have' })[vb] : ' ' + vb) : ''); })).join(''); }); }   // V3.76: "everyone" is named (Muse: no unnamed everyone)
+    if (names.length === 1 && !papa && F.none) parts.forEach((t, i) => { parts[i] = t.replace(/,? (and floated gently back down )?to tell everyone\b/g, (m, f) => f ? ' and floated gently back down' : ''); });   // V3.81: nobody to tell (Muse)
     if (papa) { const pn = cap(String(papa.name).trim()), i0 = parts.findIndex(p => p.includes(pn)), nm = String(tok.Name || names[0] || ''), esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const re = new RegExp('(^|[.!?] )' + esc(nm) + ' (?!was\\b|were\\b|had\\b|felt\\b|knew\\b|could\\b|said\\b|loved\\b|wanted\\b|thought\\b|floated\\b|zoomed\\b|whooshed\\b|shrank\\b|vanished\\b|disappeared\\b|giggled\\b|laughed\\b|smiled\\b|yawned\\b|whispered\\b|called\\b|cried\\b|asked\\b|answered\\b|nodded\\b|gasped\\b|sighed\\b)([a-z]+ed|ran|went|sat|stood|took|found|saw|made|began|came|held|caught|gave|got|put|kept)\\b');
       if (i0 >= 0 && nm) { let run = 0, tagN = 0; for (let i = i0 + 1; i < parts.length - 2; i++) { const t = parts[i]; if (t.includes(pn) || /^🤔/.test(t) || /\n/.test(t)) { run = 0; continue; } run++; if (run >= 2) { const segs2 = t.split(/("[^"]*")/); let done = false; for (let q = 0; q < segs2.length && !done; q += 2) if (re.test(segs2[q])) { segs2[q] = segs2[q].replace(re, (m, a, v) => a + nm + ', ' + ['with ' + pn + ' close by', 'with ' + pn + ' right beside ' + (names.length > 1 ? 'them' : (tok.him || 'them')), 'with ' + pn + ' just behind'][tagN++ % 3] + ', ' + v); done = true; } if (!done && run >= 2) { const TH = /(^|[.!?] |, and |\bThen |\bSo |\band then )(they|They)\b(?= [a-z]+ed\b| (went|ran|set off|climbed|followed|looked|hurried|tiptoed|crept|walked|sat|stood|came|found|saw|heard)\b)/; for (let q = 0; q < segs2.length && !done; q += 2) if (TH.test(segs2[q])) { segs2[q] = segs2[q].replace(TH, (m, a, t) => a + andList(names.concat(pn).filter((x, k, A) => A.indexOf(x) === k))); done = true; } } if (done) { parts[i] = segs2.join(''); run = 0; } } } } }   // V3.80: or the party is named, Grandad with them   // V3.76: the grown-up who came along stays in the story (Muse: Grandad absent)

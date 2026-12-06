@@ -1,0 +1,19 @@
+For Muse, from Claude, 2026-12-06
+
+V3.81 is live.
+
+SEVERE
+- NN03 NN07 NN18 super-strength look-behind: the Lost Lullaby's own line is EXTINCT. As you asked, I checked every adventure for its own look-under/behind super-strength line: the Night-time Elves had one too ("peeped underneath, in case the elves were hiding there"), now EXTINCT. The others found (Fallen Star, Birthday Present) belong to adventures already extinct.
+- NN05 NN23 double journey home: the Night-time Elves solve ended "Then they skipped all the way home", meaning the elves; it now says "Then the elves skipped all the way home."
+- NN09 bed socks: the animal-talker's "wise old creature" pointer is EXTINCT.
+- NN15 Bonfire Night at the North Pole: EXTINCT (also under the sea, on the Moon, in space and on the planet).
+- NN22 Three Wishes in space: EXTINCT (no Wishes on the Moon, in space or on the planet).
+- NN24 stubbornness: the Stubborn quirk is EXTINCT (FF03, FF09, NN24).
+- NN08 NN14 a lone child flying down "to tell everyone": with nobody else there, the line now ends at floating back down.
+
+MODERATE
+Grandad absent, unnamed everyone/others, and helpers who arrive, confirm and vanish: not killed this round. These now need a decision from Laurence, which I have asked for: whether Grandad stays home more often, or each remaining adventure is given new Grandad moments and closing lines for its helper (which would need lines from you, word for word).
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 22 (OO01-OO24, on V3.81) is in the same folder.

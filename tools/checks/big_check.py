@@ -86,7 +86,7 @@ with sync_playwright() as p:
         if (P.heroes[0]==='Ember' && P.heroes.length===1 && o.length!=='tiny' && !/tall and scruffy|tall, scruffy/.test(t)) B('dragon looks missing');
         if (/\b(in|over|through|to) under the sea\b/.test(t)) B('under the sea grammar: '+t.match(/.{20}\b(in|over|through|to) under the sea.{5}/)[0]);
         { const SE=kit.seasons[P.season];
-          if (o.season && P.season!==o.season && !['christmas','easter'].includes(P.problem)) B('season not used');
+          if (o.season && P.season!==o.season && !['christmas','easter'].includes(P.problem) && !(o.season==='bonfire' && ['northpole','sea','moon','space','planet'].includes(P.place)) && KIT_LITTLE.seasons[o.season]) B('season not used');
           if (SE && !SE.intro.some(x=>seg.includes('sintro.'+P.season+'#'+SE.intro.indexOf(x)))) B('no season intro');
           if (SE && !seg.some(x=>x.startsWith('send.'+P.season))) B('no season end');
           if (SE && o.length!=='tiny' && ((SE.touch||[]).length || (SE.touchAt||{})[P.place]) && !seg.some(x=>x.startsWith('stouch.'+P.season))) B('no season touch');

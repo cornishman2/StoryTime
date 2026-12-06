@@ -2064,7 +2064,7 @@ const KIT_LITTLE = {
                 "{helper} came to sit beside {Name}. \"They mended my old blanket last winter,\" {hshe} whispered, \"and never told a soul. I only knew it by the stitching.\" \"They mend for everybody,\" said {Name} slowly. \"And their own coats are full of holes. Nobody mends for them. We will.\""
             ],
             solve: [
-                "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they skipped all the way home.",
+                "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then the elves skipped all the way home.",
                 "{Name} left out a little thank-you present: two tiny coats, sewn from a scrap of soft cloth, and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. One very small elf ate a whole crumb all by himself, and then he had to sit down and hold his tummy, beaming. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\""
             ],
             solveTags: [
@@ -2088,7 +2088,6 @@ const KIT_LITTLE = {
             },
             stay: true,
             papa: "{papa} covered {papaHis} eyes with both hands, the way little children do, because if {papaHe} couldn't see the elves, then perhaps the elves couldn't see {papaHim}. \"Can they see me?\" {papaHe} whispered. \"Only all of you,\" whispered {Name}.",
-            strong: "With {his} super strength, {Name} lifted {heavy}, as easily as a feather, and peeped underneath, in case the elves were hiding there. But there was only a very surprised beetle, who blinked, and scuttled away.",
             refrain: [
                 "\"Snip and snap and stitch and sew,\" said {Name} sleepily. \"Who could mend them? I'd love to know!\"",
                 "\"Snip and snap and stitch and sew,\" whispered {Name}. \"Who's been mending? I'd love to know!\"",
@@ -2410,7 +2409,6 @@ const KIT_LITTLE = {
                 "\"La, loo and lee,\" sang {Name}, a little bit sadly. \"Where can the lost notes be?\"",
                 "\"La, loo and lee,\" sang everyone, softly, softly. \"Now we know where the notes should be.\""
             ],
-            strong: "\"I'll look behind this,\" said {Name}. With {his} super strength, {he} lifted {heavy}, as easily as a feather, and from behind it came {step}!",
             hard: "The last note had slipped away, and nobody knew where it had gone.",
             part: "Finding the lost notes?",
             waitFor: "to find the last note",
@@ -3438,7 +3436,6 @@ const KIT_LITTLE = {
             emoji: "🐾",
             have: "{Name} had a wonderful power: {he} could talk to animals, and the animals could talk back. Birds, mice and even beetles told {him} all their news.",
             use: [
-                "A wise old creature, who had lived there a very long time, came by. {Name} chatted with it happily, because {he} could talk to every creature there. \"Not long ago, I saw {step},\" it said. \"You are looking in just the right sort of place.\" \"Thank you!\" said {Name}."
             ]
         },
         brave: {
@@ -6497,7 +6494,7 @@ const KIT_LITTLE = {
         storm: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
         door: ["garden", "park", "forest", "river", "beach", "farm", "zoo"],   // V3.77: the magic door is walked to, so home is a walk too (Muse)
         bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],   // V3.79: no skyscraper climbing (Muse)
+        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],   // V3.81: no wishes in space (Muse)
         elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
         treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland", "sea"],   // V3.76: only dig where there is ground to dig (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
