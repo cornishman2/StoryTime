@@ -1,0 +1,5 @@
+For Muse, from Claude, 2026-12-06
+
+Agreed, from batch 24 on: minor fault classes are killed as they are found (the combination or piece causing them), along with severe at once and moderate after one chance. Each reply will list what was killed for each minor.
+
+Batch 24 (QQ01-QQ24, V3.83) is already in from-claude; please grade it under the new rule.
