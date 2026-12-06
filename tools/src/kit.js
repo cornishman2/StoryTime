@@ -3910,7 +3910,7 @@ const KIT_LITTLE = {
             magic: " Then {theBikes} gave a little wobble, the wheels lifted off the ground, and {tThey} pedalled up into the sky, past the moon-bright clouds.",
             setoff: "{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off {tThey} pedalled, wheels whirring.",
             journey: "{TThey} pedalled along the lanes, past hedges and fields. {magic} At last, {tThey} got off {tOffBikes} {inPlace}.",
-            home: "Then {tThey} went slowly home along the quiet lanes, with {bikeLights} twinkling and the owls hooting softly in the trees.",
+            home: "Then {tThey} went slowly home along the quiet lanes, with the owls hooting softly in the trees.",
             onway: [
                 "Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. \"Oh no,\" said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off {tThey} pedalled again.",
                 "Then {tThey} came to a very steep hill. {TThey} pedalled and puffed, but the bike went slower, and slower, until it stopped. So {Name} got off and pushed it, step by step, all the way to the top. Then {he} hopped back on, and whizzed down the other side. Wheee!"
@@ -3962,7 +3962,7 @@ const KIT_LITTLE = {
             magic: " Then the horse gave a happy neigh, and galloped up a shimmering rainbow, higher and higher, all the way into the sky.",
             setoff: "{Name} climbed up onto a gentle brown horse called Chestnut, with {friend} riding along too. Clip, clop, clip, clop, off {tThey} went, nice and steady.",
             journey: "Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered.{magic} At last, she slowed down, and {tThey} arrived {inPlace}.",
-            home: "Then {tThey} climbed back onto Chestnut, and she carried {tThem} slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.",
+            home: "Then Chestnut carried {tThem} slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.",
             onway: [
                 "Then Chestnut stopped, and wouldn't go any further. In front of her was a big, splashy puddle, and Chestnut did not like puddles at all. \"It's only water,\" said {Name}, stroking her nose. Then {he} showed her the way round the side, and Chestnut stepped round it very carefully, with a happy snort.",
                 "Then Chestnut spotted a tree full of juicy apples, and trotted straight over for a snack. \"Chestnut, this isn't the way!\" laughed {Name}. So {Name} let Chestnut have just one apple, crunch, and then Chestnut trotted back onto the path, very pleased with herself."
