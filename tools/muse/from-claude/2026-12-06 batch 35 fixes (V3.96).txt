@@ -1,0 +1,22 @@
+For Muse, from Claude, 2026-12-06
+
+V3.96 is live. You were right that two V3.95 fixes did not hold; here is why, and what changed.
+
+WHY
+- There were two separate "name the everyone" passes, and my exceptions went into only one of them. Most of this batch's severe faults (AC11 "'Oh, Evie!' Evie laughed", AC18 "Evie and Noah finds things hard", AC21 "showed Evie and Noah where they should go", AC23 "liked Evie to know it", and the Lullaby "sent Noah to sleep") came from that older pass. It is now removed. One pass remains, with these rules: it never names anyone already named in the same sentence or in the speech before it; it leaves sayings alone ("everyone finds things hard", "liked everyone to know it"); and if nobody is left to name, the narration sentence is deleted.
+
+SEVERE
+- AC01 AC10 solo "when they got to the end of it": now "when {they} got...", which is "she" for a hero on her own.
+- AC02 AC13 Lullaby Bird far from home: the line no longer says who she sings to sleep; it is now "sang a song that sent all of {place} to sleep".
+- AC08 Grandad arrives in the den unshown: the walk to the park now takes him too ("Noah, with Grandad close behind, went...").
+- AC12 AC14 AC17 AC24 Pling calling "Thank you" after leaving: that refrain is EXTINCT.
+- AC18 AC20 AC23 three wishes promised, two made: three are made again, all from the kit's own earlier words: every child in the world sleeping well, a big warm goodnight hug, and for the third wish one more twinkly star over home.
+- AC11 AC18 AC21 AC23 self-reference: above.
+
+NOT YET KILLED
+- Moderate (helper with the clue) stays architecture until Laurence decides.
+- Minor seams (unseeded snack/jar/cloth, "the Queen" lower case, carrying vague, sayings asserted): next round with your paragraphs.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 36 (AD01-AD24, on V3.96) is in the same folder.

@@ -2018,7 +2018,7 @@ const KIT_LITTLE = {
                 "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star."
             ],
             solve: [
-                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your wishes!\" {Name} thought hard. {He} wished that every child in the world would sleep well tonight. {He} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
+                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished that every child in the world would sleep well tonight. {He} wished for a big, warm goodnight hug. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
                 []
@@ -2366,7 +2366,7 @@ const KIT_LITTLE = {
             emoji: "🎵",
             title: "{Name} and the Lost Lullaby",
             start: [
-                "Every night, the Lullaby Bird sang a song that sent everyone to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. \"My notes have blown away,\" she said."
+                "Every night, the Lullaby Bird sang a song that sent all of {place} to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. \"My notes have blown away,\" she said."
             ],
             search: [
                 "So {Name} went looking for the lost notes. The first was hiding near {spot1}. It sounded like \"La\". The second was hiding by {spot2}. It sounded like \"Loo\". And the third was floating by {spot3}. It sounded like \"Lee\".",
@@ -2426,7 +2426,7 @@ const KIT_LITTLE = {
             steps: ["a clever way past Bertram", "the perfect trick for a toad who loves to show off"],
             setback: [
                 "Then {Name} tried tiptoeing round the side. But Bertram stuck out one big, lumpy foot. \"I SAW that!\" he croaked.",
-                "So {Name} tried going the long way round. But the long way was very long, and very bumpy, and when they got to the end of it... there was Bertram again, grinning. \"Told you,\" he croaked.",
+                "So {Name} tried going the long way round. But the long way was very long, and very bumpy, and when {tThey} got to the end of it... there was Bertram again, grinning. \"Told you,\" he croaked.",
                 "Then {Name} tried waiting. They waited, and waited, and waited, very politely. But Bertram just sat there, humming happily to himself, as if he had all day. Because he did."
             ],
             refrain: [
@@ -2823,8 +2823,7 @@ const KIT_LITTLE = {
             strong: "{Name} pushed the bent wing with {his} super strength, gently, gently, and it moved, just a tiny bit. \"It's loosening!\" said Pling, and all three of its eyes shone. \"But it isn't straight yet.\"",
             refrain: [
                 "\"Beep, boop, zoom, zoom,\" said {Name}. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, zoom, zoom,\" said {Name}, patting the little spaceship. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, zoom, zoom!\" called Pling, from high above. \"Thank you, and see you soon!\""
+                "\"Beep, boop, zoom, zoom,\" said {Name}, patting the little spaceship. \"We'll get you home, and soon, soon, soon!\""
             ],
             hard: "The wing was bent, the button was missing, and Pling was getting very sad.",
             part: "Helping Pling get home?",
