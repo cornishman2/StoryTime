@@ -7,155 +7,359 @@ Same shape. Please grade each story Severe / Moderate / Minor with exact paragra
 ============================================================
 AC01: Evie and the Boastful Toad
 ============================================================
-[1] Once upon a time, far, far away, there lived a little girl called Evie. She lived in the cosy house with the red front door, and every day was full of little adventures. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. She was off to the jungle!
+[3] Evie climbed into a little sailing boat with a white sail. The wind filled the sail, and off she sailed, bobbing gently over the water. She was off to Japan!
 
-[4] She floated over fields and forests, rivers and towns, so quietly that she could hear the birds singing below. Below, the jungle spread out in every shade of green, and bright birds rose from the treetops as she came near. Then the balloon drifted gently down, and landed in the jungle, with a soft bump.
+[4] Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello. Little houses with curved roofs went by, and gardens with ponds, and temple bells rang softly somewhere ahead. At last, the boat bumped gently to a stop, and she stepped out in Japan.
 
-[5] Nearby lived Mother Elephant, who knew this place well.
+[5] Nearby lived Grandma Hana, who knew this place well.
 
-[6] Sitting right in the middle of the path by a giant leaf was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "Ahem!" he croaked. "I'm the biggest, best and cleverest toad in the whole of the jungle!" "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
+[6] Before long, she came to the little red bridge over the koi pond, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "This is MY bridge!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
 
 [7] Evie tried asking nicely. "Please will you let me past?" "NO," croaked Bertram. So Evie tried her biggest, friendliest smile. "NO!" croaked Bertram, even louder. "I'll have to be clever," whispered Evie. "Very clever indeed."
 
 [8] So Evie tried going the long way round. But the long way was very long, and very bumpy, and when they got to the end of it... there was Bertram again, grinning. "Told you," he croaked. "Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"
 
-[9] Just then, Mother Elephant came by. "You should have seen him at teatime," she said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
+[9] Just then, Grandma Hana came by. "You should have seen him at teatime," she said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
 
 [10] Evie thought, and thought, and thought. Then she noticed something: Bertram kept puffing out his chest and turning this way and that, so that Evie could admire him properly. "He loves showing off," whispered Evie. "I've got an idea."
 
 [11] "Bertram," said Evie, "I bet even you can't puff yourself up as big as a balloon." "Of course I can!" croaked Bertram, and he puffed, and puffed, and PUFFED, until he was as round as a balloon, and he floated gently up into the air. And while he was busy floating, Evie walked right past underneath. When Bertram drifted down again, he saw how clever Evie had been, and he laughed so much that he forgot to show off at all. "You can come past any time you like," he chuckled. "There's always a clever way past," said Evie. "Croak, croak," sang Bertram. "You got past me, and so did the flea!"
 
-[12] Before going home, Evie waved to Mother Elephant. "Thank you for helping," said Evie. "Goodnight." Mother Elephant waved back. "Goodnight, Evie," said Mother Elephant. "Sleep well."
+[12] Before going home, Evie waved to Grandma Hana. "Thank you for helping," said Evie. "Goodnight." Grandma Hana waved back. "Goodnight, Evie," said Grandma Hana. "Sleep well."
 
-[13] Then the balloon carried her home, drifting slowly through the starry sky.
+[13] Then she sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
 
-[14] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+[14] Evie tiptoed into the cosy house with the red front door and climbed into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then she was fast asleep. Goodnight, Evie.
 
 
 ============================================================
-AC02: Noah and the Lost Lullaby
+AC02: Noah and the Treasure Hunt
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little boy called Noah was getting ready for an adventure.
+[1] Not so very long ago, when the evening sky was turning pink, a little boy called Noah was getting ready for an adventure. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad, the grown-up who always came along on adventures, was coming too. Adventures were always better with Grandad. Noah climbed into the basket of a big, round hot-air balloon, striped red and yellow, with Grandad close behind. Whoosh went the burner, and the balloon rose gently up into the sky. They were off to the river!
+
+[3] They floated over fields and forests, rivers and towns, so quietly that they could hear the birds singing below. Below, the river wound away like a ribbon of light, curving round fields and under bridges, on and on to the sea. Then the balloon drifted gently down, and landed by the river, with a soft bump.
+
+[4] Nearby lived Grandpa Vole, who knew this place well.
+
+[5] Lying on the ground by the old willow tree was an old map, rolled up and tied with a red ribbon. Noah, with Grandad close by, unrolled it. There was a dotted line, a big X, and some words that said: Follow the clues to find the treasure. Noah read out the words at the top of the map: "X marks the spot, X marks the spot, whatever is there, we'll find the lot!"
+
+[6] The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by the little wooden jetty, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.
+
+[7] Then, whoosh! The map slipped out of Noah's hands and went tumbling away. They chased it this way, and that way, round and round, until at last it landed by the tall reeds by the bank with a soft flump. "Got it!" puffed Noah. "Now, where were we?"
+
+[8] "Hmmph!" said Noah. "I feel frustrated. When things are tricky, I go all fizzy inside." Grandad nodded. "Let's take three big breaths," he said. So they did, and the fizzy feeling began to settle. "X marks the spot," sang Noah. "X marks the spot, whatever is there, we'll find the lot!"
+
+[9] Step by step, clue by clue, they followed the dotted line, past the tall reeds by the bank, round and round. "Cosy and round," said Noah. "Not one or the other. Both at once." And then... there it was: a cosy hollow under the willow roots, just the cosy, round place the clue had meant! And right beside it was a big red X.
+
+[10] "Is this where we dig?" asked Noah. Grandpa Vole came along with a little spade. "Treasure is always buried just a little bit deep," he said with a wink. "Let's dig together."
+
+[11] They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! Noah wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So Noah and Grandad had a chocolate coin, and listened to the music box, all together. "X marked the spot!" Noah, Grandad and Grandpa Vole cheered. "And we found the lot!"
+
+[12] Before going home, Noah waved to Grandpa Vole. "Thank you for helping," said Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Noah," said Grandpa Vole. "Sleep well."
+
+[13] Then the balloon carried them home, drifting slowly through the starry sky.
+
+[14] Noah tiptoed into the cosy house with the red front door and climbed into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a goodnight cuddle. Everything was quiet. The moon peeped in through the window, and Noah whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then he was fast asleep. Goodnight, Noah.
+
+
+============================================================
+AC03: Evie, Noah and the Lost Duckling
+============================================================
+[1] Once upon a time, in a land of soft green hills, there lived two children called Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] It was Bonfire Night, the night of sparklers, hot chocolate, and fireworks that go whoosh and fizz. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to the farm!
 
-[4] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. First came the farmyard smells on the wind, hay and animals and warm earth, and then the gate and the lane. At last, she slowed down, and they arrived on the farm.
 
-[5] Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off he went, nice and steady. He was off to the mountain!
+[5] Nearby lived Farmer Meg, who knew this place well.
 
-[6] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The way grew steeper and the air colder and clearer, and the mountain stood taller and taller the nearer he came. At last, she slowed down, and he arrived on the mountain.
+[6] "Peep, peep," said a tiny voice. There, by the muddy duck pond, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
-[7] Nearby lived Mo, who knew this place well.
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
 
-[8] Every night, the Lullaby Bird sang a song that sent Noah to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. "My notes have blown away," she said. Noah hummed softly to himself, "La, loo and lee, where can the lost notes be?"
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
-[9] So Noah went looking for the lost notes. The first was hiding near a little mountain stream. It sounded like "La". The second was hiding by a mossy boulder. It sounded like "Loo". And the third was floating by a patch of purple heather. It sounded like "Lee".
+[9] Evie and Noah waved their hand, and a shower of golden sparkles swirled through the air. Twinkle, twinkle! The sparkles didn't fix anything, but they made Evie and Noah smile, and feel as if something good was on its way.
 
-[10] Noah lined the three notes up in a row, La, loo and lee, and counted them, very carefully. "One, two, three," said Noah. "But a lullaby needs four. There is one more note to find!"
+[10] Then Evie tripped over her own feet, and landed flat on her tummy with a bump. "Oh, Evie!" Noah laughed. But down there, nose to the ground, Evie saw something nobody else had noticed: some big webbed footprints, much too big to be the duckling's, right in front of her. "Look!" she said. Sometimes falling over is the best way to find things.
 
-[11] Noah hummed the notes together, to see how they sounded. "Lee, la, loo." That wasn't right. "Loo, lee, la." That wasn't right either. "It still doesn't sound like a lullaby," said Noah, puzzled. "La, loo and lee," sang Noah, a little bit sadly. "Where can the lost notes be?"
+[11] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
-[12] Noah flew up high and listened very hard. Far, far away, there was the softest little hum. "One more note is out there somewhere," he said.
+[12] Farmer Meg came hurrying over. "I heard her too!" she said. "But she is further away than she sounds, and her calling is getting slower and wearier. If she stops calling, we shall lose her."
 
-[13] Mo smiled. "I saw the last note drifting past," she said. "Looking for somewhere to settle. But it would not come to me. It is too shy." "Then it will settle in the cosiest place of all," said Noah. "And that is a cosy cave with a view of the valley!" "Of course!" said Mo. "I never thought to look where it would choose to be."
+[13] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
 
-[14] There it was, curled up in the cave, fast asleep. It sounded like "Hmmm". Noah carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: "La, loo, lee, hmmm..." It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. "A song is only lost things, found in the right order," she murmured. "La, loo and lee," sang Noah, softly, softly. "Now we know where the notes should be."
+[14] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[15] Before going home, Noah waved to Mo. "Thank you for helping," said Noah. "Goodnight." Mo waved back. "Goodnight, Noah," said Mo. "Sleep well."
+[15] Before going home, Evie and Noah waved to Farmer Meg. "Thank you for helping," said Evie and Noah. "Goodnight." Farmer Meg waved back. "Goodnight, Evie and Noah," said Farmer Meg. "Sleep well."
 
-[16] Then he climbed back onto Chestnut, and she carried him slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+[16] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
 
-[17] Back home, Noah looked out of the window just in time to see the very last firework fizz softly across the sky, gold and silver. Then everything was quiet.
-
-[18] In the cosy house with the red front door, Noah had a warm drink, brushed his teeth, and snuggled down into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a big goodnight hug. Noah thought about all the lovely things that had happened tonight. His eyes grew heavy... and heavier... and soon Noah was fast asleep, dreaming happy dreams. Goodnight, Noah.
+[17] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
 
 
 ============================================================
-AC03: Evie, Noah and the Lost Teddy
-============================================================
-[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Evie and Noah didn't like the dark very much. At bedtime, they always wanted the little night-light on, just in case.
-
-[3] Grandad had come to spend the evening with Evie and Noah. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
-
-[4] Evie and Noah, with Grandad close behind, climbed over a stile, and there was the farm, with its big red barn and its fields full of sheep.
-
-[5] Evie and Noah sat down to rest and reached for Mr Buttons, their soft old teddy with one button eye. But the teddy wasn't there. "He must be somewhere close by," said Evie bravely. "I'll find him before bedtime." Noah called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[6] Evie and Noah, with Grandad close by, looked by the muddy duck pond. Not there. They peeped round the hay bales. Not there either. They even checked near the big red barn, just in case. "Mr Buttons!" they called softly. "Where are you?" Somewhere, a sleepy cow said, "Moo."
-
-[7] Then Evie and Noah spotted something brown and fluffy, peeping out from behind a great big boulder. "Mr Buttons!" Evie cried, and ran to look. But it wasn't Mr Buttons at all. "Oh," sighed Noah. "Not Mr Buttons after all." But Evie and Noah didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[8] It began to get dark, and Evie and Noah felt a bit scared. Their hearts went thump, thump! But then they noticed that the dark was soft and quiet, like a big cosy blanket over everything.
-
-[9] Evie and Noah were always the very best of friends: always there, and always ready to listen. When Grandad tripped and bumped his knee, Noah was there in a flash, and stayed close until Grandad felt better. That's what good friends do.
-
-[10] Evie and Noah looked high and low, all over the farm. Evie asked everyone they met along the way, but nobody had seen Mr Buttons. "Never mind," said Noah. "Somebody must know."
-
-[11] Just then, Farmer Meg, who had the kindest smile in the county, came along. "A lost teddy?" she said. "Teddies always find the cosiest spot to wait in, you know. And look at the cushion at a warm corner of the barn, full of soft hay: there is a dent in it, teddy-sized and still warm, as if somebody small had curled up there and settled down to wait." "Then that is where he is!" cried Evie. "In the cosiest spot, just where a teddy would wait!"
-
-[12] And there he was! Mr Buttons was sitting in the barn, as if he had been waiting all along. Evie and Noah, with Grandad right beside them, scooped him up and gave him the biggest, squeeziest hug. "Thank you, Farmer Meg," said Noah. "We're all together again." "Mr Buttons, Mr Buttons, here you'll be," sang Evie and Noah happily, "snuggled up safe, right here with me!"
-
-[13] Evie and Noah smiled at the dark, all around. "Night night, dark," Evie said. "I'm not scared of you now."
-
-[14] "Time to go home," said Farmer Meg, with a gentle smile. "Goodnight, Evie and Noah." "Goodnight," they said, and they went slowly home, under a sky full of sleepy stars.
-
-[15] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a goodnight cuddle. Everything was quiet. The moon peeped in through the window, and Noah whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
-
-
-============================================================
-AC04: Noah and the Treasure Hunt
+AC04: Noah and the Little Lost Alien
 ============================================================
 [1] Once upon a time, in a land of soft green hills, there lived a little boy called Noah, in the cosy house with the red front door. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
+[3] Noah hopped onto a bike with a shiny bell. Ring, ring went the bell, and off he pedalled, wheels whirring. And where was he going? All the way to the forest!
 
-[4] Noah climbed over a stile, and there was the farm, with its big red barn and its fields full of sheep.
+[4] He pedalled along the lanes, past hedges and fields. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, he got off the bike in the forest.
 
-[5] Lying on the ground by the big red barn was an old map, rolled up and tied with a red ribbon. Noah unrolled it. There was a dotted line, a big X, and some words that said: Follow the clues to find the treasure. Noah read out the words at the top of the map: "X marks the spot, X marks the spot, whatever is there, we'll find the lot!"
+[5] Nearby lived Old Owl, who knew this place well.
 
-[6] The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by the hay bales, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.
+[6] Bump! Something small and round and shiny landed by a pile of crunchy leaves, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling, with three eyes and two wiggly antennae. "Oh dear," said Pling, in a voice like a squeaky toy. "My spaceship has broken, and I don't know how to get home." "Beep, boop, zoom, zoom," said Noah. "We'll get you home, and soon, soon, soon!"
 
-[7] Then, whoosh! The map slipped out of Noah's hands and went tumbling away. He chased it this way, and that way, round and round, until at last it landed by the muddy duck pond with a soft flump. "Got it!" puffed Noah. "Now, where were we?" "X marks the spot," sang Noah. "X marks the spot, whatever is there, we'll find the lot!"
+[7] So he looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
 
-[8] "Hold on!" said Noah, and up he flew. From high above, he could see the dotted line, going on and on. "It goes that way!" he called and floated gently back down.
+[8] Then Pling tried the engine. BANG! A big puff of purple smoke came out, and Noah coughed, and giggled. "Not ready yet," sighed Pling. "Beep, boop, zoom, zoom," said Noah, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
 
-[9] Step by step, clue by clue, he followed the dotted line, past the muddy duck pond, round and round. "Cosy and round," said Noah. "Not one or the other. Both at once." And then... there it was: a warm corner of the barn, full of soft hay, just the cosy, round place the clue had meant! And right beside it was a big red X.
+[9] They looked high and low, and at last Noah picked up the big red button, shining by a mossy log. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
 
-[10] Farmer Meg, who had the kindest smile in the county, came along. "What did the clue say, exactly?" she asked. "Cosy and round," said Noah. "Then let's look together," said Farmer Meg, "in all the hiding places."
+[10] Old Owl came to see what the fuss was about. "A spaceship!" she said. "I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer." And she set down the jar she was carrying. "It's asking for starlight!" said Noah. "The jar! Hold it up to the star, and catch the sparkle!" "Catch starlight in a jar!" said Old Owl. "I never knew it was a star-catcher."
 
-[11] They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! Noah wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So Noah had a chocolate coin, and listened to the music box, all together. "X marked the spot!" Noah and Farmer Meg cheered. "And we found the lot!"
+[11] So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! "Thank you!" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. "Blink, blink," said Noah. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
 
-[12] Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+[12] Before going home, Noah waved to Old Owl. "Thank you for helping," said Noah. "Goodnight." Old Owl waved back. "Goodnight, Noah," said Old Owl. "Sleep well."
 
-[13] "Time to go home," said Farmer Meg, with a gentle smile. "Goodnight, Noah." "Goodnight," he said, and he went slowly home to the cosy house with the red front door, under a sky full of sleepy stars.
+[13] Then he went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
 
-[14] Home at last. Grandad gave Noah a big goodnight hug. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
+[14] When Noah got home to the cosy house with the red front door, everything was warm and still. Grandad gave Noah a big goodnight hug. He put on his softest pyjamas and climbed into his own snug bed, with its soft, squashy pillow. "What a night," Noah yawned. "Tomorrow, we'll have another adventure." And with a smile, Noah closed his eyes and drifted off to sleep. Goodnight, Noah.
 
 
 ============================================================
-AC05: Evie and the Night-time Elves
+AC05: Evie and the Den for Everyone
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] In her pocket, Evie had a wishing stone: smooth and grey, with a white stripe all the way round. Hold it tight and make a wish, and sometimes, just sometimes, the wish comes true.
+
+[3] Grandad, the grown-up who always came along on adventures, was coming too. Adventures were always better with Grandad. Evie climbed onto a long broomstick, with Grandad holding on tight behind. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. They were off to Fairyland!
+
+[4] The broomstick swooped and swerved, and did one little loop-the-loop that made Evie and Grandad giggle. Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers. Down it zoomed, and landed in Fairyland with a gentle bump.
+
+[5] Nearby lived Mr Spider, who knew this place well.
+
+[6] "Let's build a den!" said Evie. "A little den, right here by a ring of toadstools." So they built a small, snug den, with a roof and a tiny door, just big enough. "Just right for us," said Evie. "And if anyone knocks, we'll say: squeeze up, squeeze up, open the door, there's always room for one more!"
+
+[7] Knock, knock. It was a tiny little visitor, with bright, hopeful eyes. "May I come in?" "Of course," said Evie, and Grandad squeezed up. Knock, knock. "May I come in too?" "Of course!" "Everyone breathe in!" said Evie.
+
+[8] Then came another knock, and another, and another! Three more visitors had arrived, all hoping to come in, and the little den was already full to bursting. "Oh dear," said Evie. "There is no room at all." "Squeeze up, squeeze up," giggled Evie, from the bottom of the heap. "But there's nowhere left to squeeze!"
+
+[9] Evie, with Grandad close by, held the wishing stone tight and closed her eyes. "I wish for a little bit of help," whispered Evie. The stone grew warm, and glowed, and a trail of tiny sparkles appeared, leading the way to a big pile of long sticks.
+
+[10] Grandad sat down among the spare long sticks, puffing a bit. "Do you know," he said, "I think the next den should be big enough for me too." Evie giggled, and Grandad was a hero, as always, for making them laugh.
+
+[11] Evie and Grandad sat down among the spare long sticks, big ones and small ones, and looked at each other. "Nobody should be left out," said Evie firmly. "Not ever."
+
+[12] Just then, along came Mr Spider. "Is there room for me?" he asked, and Evie and Grandad laughed, because there wasn't even room for a beetle. "Oh my," he said. "What a lot of friends, and what a little den!" "You're not one too many!" said Evie. "Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!" "Built by everyone it has to hold," said Mr Spider. "I never thought of counting hands."
+
+[13] So Evie, Grandad and Mr Spider helped. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for Evie and Grandad. "There's always room for one more," said Evie, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. "The best part of a den is the door," said Evie, "because it opens." "Open the door, open it wide," laughed Evie. "Now there's room for everyone inside!"
+
+[14] Before going home, Evie waved to Mr Spider. "Thank you for helping," said Evie. "Goodnight." Mr Spider waved back. "Goodnight, Evie," said Mr Spider. "Sleep well."
+
+[15] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
+
+[16] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+AC06: Evie, Noah and the Night-time Elves
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] It was Bonfire Night. The river animals were wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
+
+[4] Evie and Noah followed a little path down through the meadow, all the way to the river, where the water sparkled in the evening sun.
+
+[5] Evie and Noah sat down for a rest and looked at their boots. Oh dear! There was a hole in the toe, and the laces were all tangled. "These are my favourite boots," said Evie. "I don't know how to mend them." So they left them neatly by the old willow tree, and curled up nearby to wait. "Snip and snap and stitch and sew," said Noah sleepily. "Who could mend them? I'd love to know!"
+
+[6] When Evie and Noah looked again a little later, something wonderful had happened. Their boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow. "Who could have done this?" wondered Evie.
+
+[7] Evie and Noah watched and watched, but nobody came. They waited, and waited, until their eyes grew heavy, and their heads began to nod. "I'm not asleep," they mumbled. "I'm just resting my eyes." "Snip and snap and stitch and sew," whispered Noah. "Who's been mending? I'd love to know!"
+
+[8] Then Evie tripped over her own feet, and landed flat on her tummy with a bump. "Oh, Evie!" Noah laughed. But down there, nose to the ground, Evie saw something nobody else had noticed: a tiny, tiny hat, dropped by an elf, right in front of her. "Look!" she said. Sometimes falling over is the best way to find things.
+
+[9] So Evie and Noah curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. Their own tiny coats were full of holes, and one little hat had a tear right across the front. "Stitch and sew, stitch and sew, mend it up and off we go!" they sang, very quietly. Evie and Noah hardly dared to breathe. They were the tiniest, neatest people in the whole world, with boots no bigger than berries, and they thought their hearts might burst, just watching them.
+
+[10] Grandpa Vole, who had lived by the river all his life, came to sit beside Evie and Noah. "They mended my old blanket last winter," he whispered, "and never told a soul. I only knew it by the stitching." "They mend for everybody," said Evie slowly. "And their own coats are full of holes. Nobody mends for them. We will."
+
+[11] In a pocket was a scrap of soft cloth, brought from home for mending. So Evie and Noah had an idea. With Grandpa Vole's help, they made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. They left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. "Thank you," they squeaked. "Kindness is the best mending of all." Then they all skipped all the way home. And from far away came a tiny song: "Snip and snap and stitch and sew, thank you, thank you, now off we go!"
+
+[12] As the sky grew dusky, it lit up with fireworks: gentle ones that went pop and fizz, and sparkled red, gold and green. Evie and Noah sat together with Grandpa Vole and said "Ooooh" and "Aaaah" at every one.
+
+[13] "Time to go home," said Grandpa Vole, with a gentle smile. "Goodnight, Evie and Noah." "Goodnight," they said, and they went slowly home, under a sky full of sleepy stars.
+
+[14] Back home, Evie and Noah looked out of the window just in time to see the very last firework fizz softly across the sky, gold and silver. Then everything was quiet.
+
+[15] Grandad gave Evie and Noah a big goodnight hug. Evie and Noah snuggled into their snug beds, each with a soft, squashy pillow, and closed their eyes. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+AC07: Evie and the Lost Duckling
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. She was off to Fairyland!
+
+[4] The broomstick swooped and swerved, and did one little loop-the-loop that made her giggle. Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers. Down it zoomed, and landed in Fairyland with a gentle bump.
+
+[5] Nearby lived Mr Spider, who knew this place well.
+
+[6] "Peep, peep," said a tiny voice. There, by a little chocolate stream, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[9] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[10] Mr Spider came hurrying over. "I heard her too!" he said. "But she is further away than she sounds, and her calling is getting slower and wearier. If she stops calling, we shall lose her."
+
+[11] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Spider. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[12] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[13] Before going home, Evie waved to Mr Spider. "Thank you for helping," said Evie. "Goodnight." Mr Spider waved back. "Goodnight, Evie," said Mr Spider. "Sleep well."
+
+[14] Then she climbed back onto the broomstick, and it carried her home through the starry sky, swishing softly all the way.
+
+[15] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+AC08: Noah and the Lost Duckling
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived a little boy named Noah, in the cosy house with the red front door. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Noah was a little bit clumsy. He tripped over things, bumped into things and dropped things, but he always laughed about it.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Noah hopped onto a bike with a shiny bell. Ring, ring went the bell, and off he pedalled, wheels whirring. And where was he going? All the way to the forest!
+
+[4] He pedalled along the lanes, past hedges and fields. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, he got off the bike in the forest.
+
+[5] Nearby lived Old Owl, who knew this place well.
+
+[6] Noah heard a small "peep". Sitting by the roots of a big oak tree was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Noah gave it a gentle stroke. "We'll take you home," he said. "Waddle, waddle, quack, quack, quack," sang Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
+
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[9] Then Noah tripped over his own feet, and landed flat on his tummy with a bump. "Oh, Noah!" Noah laughed. But down there, nose to the ground, Noah saw something nobody else had noticed: some big webbed footprints, much too big to be the duckling's, right in front of him. "Look!" he said. Sometimes falling over is the best way to find things.
+
+[10] "Listen," said Noah. Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon. Noah flew up high, where it was quieter, and listened very hard. "The calling is coming from over there!" he called down. "Now we know which way!"
+
+[12] Old Owl came hurrying over. "I heard her too!" she said. "But she is further away than she sounds, and her calling is getting slower and wearier. If she stops calling, we shall lose her."
+
+[13] Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
+
+[14] Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," he said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[15] Before going home, Noah waved to Old Owl. "Thank you for helping," said Noah. "Goodnight." Old Owl waved back. "Goodnight, Noah," said Old Owl. "Sleep well."
+
+[16] Then he went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
+
+[17] Home at last. Grandad gave Noah a big goodnight hug. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
+
+
+============================================================
+AC09: Evie, Noah and the Three Wishes
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie and Noah were always the very best of friends: always there, and always ready to listen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. They were off to Dinosaur Valley!
+
+[4] The broomstick swooped and swerved, and did one little loop-the-loop that made Evie and Noah giggle. Then they flew higher still, up and up among the twinkling stars. Below, everything was enormous: giant ferns, giant footprints in the mud, and far away, the long neck of a dinosaur among the trees. Down it zoomed, and landed in Dinosaur Valley with a gentle bump.
+
+[5] High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. As night fell, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by the warm springs. It was no bigger than a button. "Oh dear," said the star. "I've fallen out of the sky, and I don't know how to get back up." Evie and Noah smiled at the little star. "Twinkle bright and twinkle high," Noah said, "we'll get you home into the sky!"
+
+[6] Evie and Noah held the little star carefully and looked around. "We need somewhere high," Evie said. They climbed up to the top of the tallest tree fern. But the sky was still far, far away, and the little star sighed.
+
+[7] Then a big, soft cloud drifted over the sky, and the little star couldn't see its home at all. "Where is it?" it whispered. "Don't worry," said Noah. "Clouds always drift away again." "Twinkle bright and twinkle high," said Evie, gently. "We'll get you home into the sky."
+
+[8] "Let's think about this," said Noah. They counted, and looked for clues, and put everything together like a jigsaw. "So that's where it is!" Evie said. And there was a tiny silver sparkle from the little star's tail, glinting in the grass!
+
+[9] "Maybe you need a really big jump," said Noah. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star.
+
+[10] The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. "Thank you!" it called. "Now make your wishes!" Evie and Noah thought hard. They wished that every child in the world would sleep well tonight. They wished for one more twinkly star in the sky, right over home. And when they looked up, there it was, twinkling. "The best wishes," said Evie, "are the ones you give away." "Twinkle bright and twinkle high," whispered Noah. "Goodnight, little star, up in the sky."
+
+[11] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
+
+[12] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
+
+
+============================================================
+AC10: Noah and the Treasure Hunt
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived a little boy named Noah, in the cosy house with the red front door. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
+
+[4] Noah unrolled the magic carpet, with its swirly patterns of red and gold, and sat down in the middle. "Up, please," said Noah, and the carpet rose gently into the air. He was off to Australia!
+
+[5] The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind, and it was so comfortable that it felt like flying in a bed. Below, the land lay red and gold and enormous, with dry rivers curving like ribbons through the dust. Then it floated gently down, and landed in Australia.
+
+[6] Nearby lived Mrs Koala, who knew this place well.
+
+[7] Lying on the ground by the edge of the bush was an old map, rolled up and tied with a red ribbon. Noah unrolled it. There was a dotted line, a big X, and some words that said: Follow the clues to find the treasure. Noah read out the words at the top of the map: "X marks the spot, X marks the spot, whatever is there, we'll find the lot!"
+
+[8] The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by a big gum tree, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.
+
+[9] The second clue was tricky. He looked in the cosiest corner he could find, but it wasn't round. He looked in the roundest place he could find, but it wasn't cosy. "Hmm," said Noah. "Cosy and round. Where can it be?"
+
+[10] "Hmmph!" said Noah. "I feel frustrated." So he took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. "X marks the spot," sang Noah. "X marks the spot, whatever is there, we'll find the lot!"
+
+[11] "Hold on!" said Noah, and up he flew. From high above, he could see the dotted line, going on and on. "It goes that way!" he called and floated gently back down.
+
+[12] Step by step, clue by clue, he followed the dotted line, past the golden beach, round and round. "Cosy and round," said Noah. "Not one or the other. Both at once." And then... there it was: a cosy hollow in an old gum tree, just the cosy, round place the clue had meant! And right beside it was a big red X.
+
+[13] "Is this where we dig?" asked Noah. Mrs Koala came along with a little spade. "Treasure is always buried just a little bit deep," she said with a wink. "Let's dig together."
+
+[14] They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So Noah shared it out, until Noah had something special. "X marked the spot!" Noah and Mrs Koala cheered. "And we found the lot!"
+
+[15] Before going home, Noah waved to Mrs Koala. "Thank you for helping," said Noah. "Goodnight." Mrs Koala waved back. "Goodnight, Noah," said Mrs Koala. "Sleep well."
+
+[16] Then he sat on the magic carpet again, and it carried him home, slowly and smoothly, under a sky full of stars.
+
+[17] Home at last. Grandad gave Noah a big goodnight hug. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
+
+
+============================================================
+AC11: Evie and the Night-time Elves
 ============================================================
 [1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie climbed aboard a shiny green steam train. The whistle went toot, toot, and with a puff of white steam, off she chugged. And where was she going? All the way to the river!
+[3] Evie climbed aboard a shiny green steam train. The whistle went toot, toot, and with a puff of white steam, off she chugged. And where was she going? All the way to the museum!
 
-[4] Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, the train puffed to a stop, and she climbed out by the river.
+[4] Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack. Then the museum stood ahead, grand and grey, its wide steps busy with people and its tall doors standing open. At last, the train puffed to a stop, and she climbed out at the museum.
 
-[5] Nearby lived Grandpa Vole, who knew this place well.
+[5] Nearby lived Walter, who knew this place well.
 
-[6] Evie sat down for a rest and looked at her boots. Oh dear! There was a hole in the toe, and the laces were all tangled. "These are my favourite boots," said Evie. "I don't know how to mend them." So she left them neatly by the little wooden jetty, and curled up nearby to wait. "Snip and snap and stitch and sew," said Evie sleepily. "Who could mend them? I'd love to know!"
+[6] Evie sat down for a rest and looked at her boots. Oh dear! There was a hole in the toe, and the laces were all tangled. "These are my favourite boots," said Evie. "I don't know how to mend them." So she left them neatly by the dinosaur hall, and curled up nearby to wait. "Snip and snap and stitch and sew," said Evie sleepily. "Who could mend them? I'd love to know!"
 
 [7] When Evie looked again a little later, something wonderful had happened. Her boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow. "Who could have done this?" wondered Evie.
 
@@ -165,205 +369,11 @@ AC05: Evie and the Night-time Elves
 
 [10] So Evie curled up and pretended to be asleep, as still as a statue, and waited very quietly. Then out came two tiny elves, no bigger than teaspoons, tiptoeing. They peeped at their mending, and nodded, very pleased with it. Their own tiny coats were full of holes, and one little hat had a tear right across the front. "Stitch and sew, stitch and sew, mend it up and off we go!" they sang, very quietly. Evie hardly dared to breathe. They were the tiniest, neatest people in the whole world, with boots no bigger than berries, and she thought her heart might burst, just watching them.
 
-[11] Grandpa Vole came to sit beside Evie. "They mended my old blanket last winter," he whispered, "and never told a soul. I only knew it by the stitching." "They mend for everybody," said Evie slowly. "And their own coats are full of holes. Nobody mends for them. We will."
+[11] Walter came to sit beside Evie. "They mended my old blanket last winter," he whispered, "and never told a soul. I only knew it by the stitching." "They mend for everybody," said Evie slowly. "And their own coats are full of holes. Nobody mends for them. We will."
 
-[12] In a pocket was a scrap of soft cloth, brought from home for mending. So Evie had an idea. With Grandpa Vole's help, she made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. She left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. "Thank you," they squeaked. "Kindness is the best mending of all." Then they all skipped all the way home. And from far away came a tiny song: "Snip and snap and stitch and sew, thank you, thank you, now off we go!"
+[12] In a pocket was a scrap of soft cloth, brought from home for mending. So Evie had an idea. With Walter's help, she made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. She left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. "Thank you," they squeaked. "Kindness is the best mending of all." Then they all skipped all the way home. And from far away came a tiny song: "Snip and snap and stitch and sew, thank you, thank you, now off we go!"
 
-[13] Before going home, Evie waved to Grandpa Vole. "Thank you for helping," said Evie. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie," said Grandpa Vole. "Sleep well."
-
-[14] Then she climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.
-
-[15] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-AC06: Evie, Noah and the Lost Lullaby
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
-
-[2] Grandad had come to spend the evening with Evie and Noah. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
-
-[3] After tea, Evie and Noah, with Grandad close behind, slipped out of the back door and into the garden, where the evening was soft and still.
-
-[4] Every night, the Lullaby Bird sang a song that sent Evie, Noah and Grandad to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. "My notes have blown away," she said. Evie and Noah hummed softly to themselves, "La, loo and lee, where can the lost notes be?"
-
-[5] So Evie and Noah went looking for the lost notes. The first was hiding near the old shed. It sounded like "La". The second was hiding by the vegetable patch. It sounded like "Loo". And the third was floating by a quiet little corner. It sounded like "Lee".
-
-[6] Evie and Noah, with Grandad close by, lined the three notes up in a row, La, loo and lee, and counted them, very carefully. "One, two, three," said Noah. "But a lullaby needs four. There is one more note to find!"
-
-[7] Evie and Noah hummed the notes together, to see how they sounded. "Lee, la, loo." That wasn't right. "Loo, lee, la." That wasn't right either. "It still doesn't sound like a lullaby," said Evie, puzzled. "La, loo and lee," sang Evie and Noah, a little bit sadly. "Where can the lost notes be?"
-
-[8] Then Evie tripped over her own feet, and landed flat on her tummy with a bump. "Oh, Evie!" Grandad laughed. But down there, nose to the ground, Evie saw something nobody else had noticed: a tiny humming sound: the last lost note, drifting away, too quick and too quiet to follow, right in front of her. "Look!" she said. Sometimes falling over is the best way to find things.
-
-[9] Mr Robin, in his bright red waistcoat, came along, and smiled. "I saw the last note drifting past," he said. "Looking for somewhere to settle. But it would not come to me. It is too shy." "Then it will settle in the cosiest place of all," said Evie. "And that is the dry little corner under the apple tree!" "Of course!" said Mr Robin. "I never thought to look where it would choose to be."
-
-[10] There it was, curled up in the dry little corner, fast asleep. It sounded like "Hmmm". Evie and Noah carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: "La, loo, lee, hmmm..." It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. "A song is only lost things, found in the right order," she murmured. "La, loo and lee," sang Evie, Noah and Grandad, softly, softly. "Now we know where the notes should be."
-
-[11] "Thank you for coming with me," Noah said to Grandad. "I couldn't have done it without you." Grandad went pink with happiness. "Thank you for asking me," he said.
-
-[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie and Noah." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
-
-[13] Home at last. Grandad gave Evie and Noah a goodnight cuddle. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
-
-
-============================================================
-AC07: Evie and the Lost Teddy
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad, the grown-up who always came along on adventures, was coming too. Adventures were always better with Grandad. Evie hopped onto a bike with a shiny bell, with Grandad riding alongside. Ring, ring went the bell, and off they pedalled, wheels whirring. They were off to the palace!
-
-[3] They pedalled along the lanes, past hedges and fields. Then the trees parted, and there was the palace, white and shining, with its long windows catching the light. At last, they got off their bikes at the palace.
-
-[4] Nearby lived the Queen, who knew this place well.
-
-[5] Evie, with Grandad close by, sat down to rest and reached for Mr Buttons, her soft old teddy with one button eye. But the teddy wasn't there. "He must be somewhere close by," said Evie bravely. "I'll find him before bedtime." Evie called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[6] Evie looked by the throne room. Not there. She peeped round the royal rose garden. Not there either. She even checked near the grand staircase, just in case. "Mr Buttons!" she called softly. "Where are you?" Somewhere, a clock chimed, bong, bong, and a guard gave a little yawn.
-
-[7] Evie, with Grandad right beside her, followed a little trail of brown fluff, round and round, this way and that, until it stopped. The trail had run out, and Mr Buttons was nowhere to be seen. Evie sat down with a bump. "Oh, Mr Buttons," she whispered. "Where can you be?" But Evie didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[8] Evie looked high and low, all over the palace. She asked everyone she met along the way, but nobody had seen Mr Buttons. "Never mind," said Evie. "Somebody must know."
-
-[9] Just then, the Queen came along, with a big, kind smile. "A lost teddy?" she said. "Teddies always find the cosiest spot to wait in, you know. And look at the cushion at a cosy window seat, piled with velvet cushions: there is a dent in it, teddy-sized and still warm, as if somebody small had curled up there and settled down to wait." "Then that is where he is!" cried Evie. "In the cosiest spot, just where a teddy would wait!"
-
-[10] And there he was! Mr Buttons was sitting on the window seat, as if he had been waiting all along. Evie, with Grandad just behind, scooped him up and gave him the biggest, squeeziest hug. "Thank you, the Queen," said Evie. "We're all together again." "Mr Buttons, Mr Buttons, here you'll be," sang Evie happily, "snuggled up safe, right here with me!"
-
-[11] Before going home, Evie waved to the Queen. "Thank you for helping," said Evie. "Goodnight." the Queen waved back. "Goodnight, Evie," said the Queen. "Sleep well."
-
-[12] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
-
-[13] Evie tiptoed into the cosy house with the red front door and climbed into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a goodnight cuddle. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then she was fast asleep. Goodnight, Evie.
-
-
-============================================================
-AC08: Noah and the Den for Everyone
-============================================================
-[1] Once upon a time, far, far away, there lived a little boy called Noah. He lived in the cosy house with the red front door, and every day was full of little adventures. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad had come to spend the evening with Noah. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
-
-[3] Noah walked to the park with a bag of crusts for the ducks, just as the street lamps were coming on.
-
-[4] Noah had built a little den by the big slide, all snug and cosy, just the right size. "Perfect," said Noah, wriggling inside. "Just right for us," said Noah. "And if anyone knocks, we'll say: squeeze up, squeeze up, open the door, there's always room for one more!"
-
-[5] Knock, knock. It was a tiny little visitor, with bright, hopeful eyes. "May I come in?" "Of course," said Noah, and Grandad squeezed up. Knock, knock. "May I come in too?" "Of course!" "Everyone breathe in!" said Noah.
-
-[6] Then came another knock, and another, and another! Three more visitors had arrived, all hoping to come in, and the little den was already full to bursting. "Oh dear," said Noah. "There is no room at all." "Squeeze up, squeeze up," giggled Noah, from the bottom of the heap. "But there's nowhere left to squeeze!"
-
-[7] Grandad sat down among the spare long sticks, puffing a bit. "Do you know," he said, "I think the next den should be big enough for me too." Noah giggled, and Grandad was a hero, as always, for making them laugh.
-
-[8] Grandad did something clever, in his own way. Noah smiled. "I like how you do it," he said, "and I like being me." And they carried on, each in their own way.
-
-[9] Noah and Grandad sat down among the spare long sticks, big ones and small ones, and looked at each other. "Nobody should be left out," said Noah firmly. "Not ever."
-
-[10] Just then, along came Mr Parkin the park keeper, with a jingly bunch of keys. "Is there room for me?" he asked, and Noah and Grandad laughed, because there wasn't even room for a beetle. "Oh my," he said. "What a lot of friends, and what a little den!" "You're not one too many!" said Noah. "Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!" "Built by everyone it has to hold," said Mr Parkin. "I never thought of counting hands."
-
-[11] Together they built the biggest den in the park: long and wide and tall, with lots of little windows and one great big door. Noah and Grandad found a cosy spot inside, big ones and small ones, and nobody was squashed at all. "The best den ever," said Noah. "Because it's big enough for all our friends. The best part of a den is the door, because it opens." "Open the door, open it wide," laughed Noah. "Now there's room for everyone inside!"
-
-[12] "Time to go home," said Mr Parkin, with a gentle smile. "Goodnight, Noah." "Goodnight," they said, and they went slowly home, under a sky full of sleepy stars.
-
-[13] Back home in the cosy house with the red front door, Noah had a warm drink, brushed his teeth, and snuggled down into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a goodnight cuddle. Noah thought about all the lovely things that had happened tonight. His eyes grew heavy... and heavier... and soon Noah was fast asleep, dreaming happy dreams. Goodnight, Noah.
-
-
-============================================================
-AC09: Evie, Noah and the Lost Teddy
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Noah was a little bit clumsy. He tripped over things, bumped into things and dropped things, but he always laughed about it.
-
-[2] Grandad, the grown-up who always came along on adventures, was coming too. Adventures were always better with Grandad. Evie and Noah climbed into a little sailing boat with a white sail, with Grandad close behind. The wind filled the sail, and off they sailed, bobbing gently over the water. They were off to America!
-
-[3] Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello. The land ahead grew bigger and busier, with wide rivers, long bridges, and cities shining in the sun. At last, the boat bumped gently to a stop, and they stepped out in America.
-
-[4] Nearby lived Grandpa Bison, who knew this place well.
-
-[5] Evie and Noah, with Grandad close by, sat down to rest and reached for Mr Buttons, their soft old teddy with one button eye. But the teddy wasn't there. "He must be somewhere close by," said Evie bravely. "I'll find him before bedtime." Noah called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[6] Evie and Noah looked by a big yellow taxi. Not there. They peeped round a diner with shiny red seats. Not there either. They even checked near the Statue of Liberty, just in case. "Mr Buttons!" they called softly. "Where are you?" Somewhere, a big yellow school bus gave a friendly honk.
-
-[7] Evie and Noah, with Grandad right beside them, followed a little trail of brown fluff, round and round, this way and that, until it stopped. The trail had run out, and Mr Buttons was nowhere to be seen. Evie and Noah sat down with a bump. "Oh, Mr Buttons," Evie whispered. "Where can you be?" But Evie and Noah didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[8] Evie and Noah were magical! With a wave of their hand and a little sparkle, they could make small, wonderful things happen. "A little bit of magic should help," said Noah. Evie whispered a magic word, and with a soft pop and a puff of glitter, a tiny shower of sparkles rained gently down on Evie, Noah and Grandad, and they all felt warm and tingly and ready to try again.
-
-[9] Then Noah tripped over his own feet, and landed flat on his tummy with a bump. "Oh, Noah!" Grandad laughed. But down there, nose to the ground, Noah saw something nobody else had noticed: more brown fluff, leading on and on, right in front of him. "Look!" he said. Sometimes falling over is the best way to find things.
-
-[10] Evie and Noah looked high and low, all over America. Noah asked everyone they met along the way, but nobody had seen Mr Buttons. "Never mind," said Evie. "Somebody must know."
-
-[11] Just then, Grandpa Bison came along. "Evie and Noah, you look worried," said Grandpa Bison. "Can I help?" Evie and Noah explained about Mr Buttons. "I have not seen Mr Buttons," said Grandpa Bison. "But passing a cosy booth in the diner, with squashy red seats just now, I glimpsed something small and brown tucked in there, and I could not tell what it was." "Small and brown," said Noah, "and tucked away in the cosy place. That is Mr Buttons, waiting to be found!"
-
-[12] And there he was! Mr Buttons was sitting in the diner, as if he had been waiting all along. Evie and Noah, with Grandad just behind, scooped him up and gave him the biggest, squeeziest hug. "Thank you, Grandpa Bison," said Evie. "We're all together again." "Mr Buttons, Mr Buttons, here you'll be," sang Evie and Noah happily, "snuggled up safe, right here with me!"
-
-[13] Before going home, Evie and Noah waved to Grandpa Bison. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Bison waved back. "Goodnight, Evie and Noah," said Grandpa Bison. "Sleep well."
-
-[14] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[15] Back home in the cosy house with the red front door, Evie and Noah had a warm drink, brushed their teeth, and snuggled down into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a goodnight cuddle. Evie and Noah thought about all the lovely things that had happened tonight. Their eyes grew heavy... and heavier... and soon Evie and Noah were fast asleep, dreaming happy dreams. Goodnight, Evie and Noah.
-
-
-============================================================
-AC10: Noah and the Boastful Toad
-============================================================
-[1] Once upon a time, far, far away, there lived a little boy called Noah. He lived in the cosy house with the red front door, and every day was full of little adventures. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
-
-[4] Noah unrolled the magic carpet, with its swirly patterns of red and gold, and sat down in the middle. "Up, please," said Noah, and the carpet rose gently into the air. And where was he going? All the way to the forest!
-
-[5] The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind, and it was so comfortable that it felt like flying in a bed. Below, the forest spread out like a deep green sea, its tallest trees rocking gently, and a river shining through the middle. Then it floated gently down, and landed in the forest.
-
-[6] Nearby lived Old Owl, who knew this place well.
-
-[7] Before long, he came to a little wooden bridge over a stream, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "This is MY bridge!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
-
-[8] Noah tried asking nicely. "Please will you let me past?" "NO," croaked Bertram. So Noah tried his biggest, friendliest smile. "NO!" croaked Bertram, even louder. "I'll have to be clever," whispered Noah. "Very clever indeed."
-
-[9] So Noah tried going the long way round. But the long way was very long, and very bumpy, and when they got to the end of it... there was Bertram again, grinning. "Told you," he croaked. "Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"
-
-[10] Noah tried flying over the top, but Bertram puffed out a great big breath, and blew him gently back down again. "I'll have to be clever instead," said Noah.
-
-[11] Just then, Old Owl came by. "You should have seen him at teatime," she said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
-
-[12] Noah thought, and thought, and thought. Then he noticed something: Bertram kept puffing out his chest and turning this way and that, so that Noah could admire him properly. "He loves showing off," whispered Noah. "I've got an idea."
-
-[13] "Bertram," said Noah, "I bet you can't count all the way to a hundred with your eyes shut." "Of course I can!" croaked Bertram. He shut his eyes tight. "One... two... three..." And by the time he got to a hundred, Noah was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. "Clever, very clever," he said. "Next time, just say hello, and I'll hop out of the way." "There's always a clever way past," said Noah. "Croak, croak," sang Bertram. "You got past me, and so did the flea!"
-
-[14] Before going home, Noah waved to Old Owl. "Thank you for helping," said Noah. "Goodnight." Old Owl waved back. "Goodnight, Noah," said Old Owl. "Sleep well."
-
-[15] Then he sat on the magic carpet again, and it carried him home, slowly and smoothly, under a sky full of stars.
-
-[16] Home at last. Grandad gave Noah a big goodnight hug. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
-
-
-============================================================
-AC11: Evie and the Lost Teddy
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie climbed aboard a shiny green steam train. The whistle went toot, toot, and with a puff of white steam, off she chugged. She was off to the toyshop!
-
-[4] Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack. Then a shop window shone out ahead, full of colour and light, and somewhere a tiny bell tinkled a welcome. At last, the train puffed to a stop, and she climbed out at the toyshop.
-
-[5] Nearby lived Patch, who knew this place well.
-
-[6] Evie sat down to rest and reached for Mr Buttons, her soft old teddy with one button eye. But the teddy wasn't there. "He must be somewhere close by," said Evie bravely. "I'll find him before bedtime." Evie called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[7] Evie looked by the toy train set. Not there. She peeped round the dolls' house. Not there either. She even checked near the shelf of teddy bears, just in case. "Mr Buttons!" she called softly. "Where are you?" Somewhere, a music box played a sleepy little tune.
-
-[8] Evie followed a little trail of brown fluff, round and round, this way and that, until it stopped. The trail had run out, and Mr Buttons was nowhere to be seen. Evie sat down with a bump. "Oh, Mr Buttons," she whispered. "Where can you be?" But Evie didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[9] Then Evie tripped over her own feet, and landed flat on her tummy with a bump. "Oh, Evie!" Evie laughed. But down there, nose to the ground, Evie saw something nobody else had noticed: a little button, shining on the ground, just like Mr Buttons's eye, right in front of her. "Look!" she said. Sometimes falling over is the best way to find things.
-
-[10] Evie looked high and low, all over the toyshop. She asked everyone she met along the way, but nobody had seen Mr Buttons. "Never mind," said Evie. "Somebody must know."
-
-[11] Just then, Patch came along, with a big, kind smile. "A lost teddy?" she said. "Teddies always find the cosiest spot to wait in, you know. And look at the cushion at the little bed in the dolls' house: there is a dent in it, teddy-sized and still warm, as if somebody small had curled up there and settled down to wait." "Then that is where he is!" cried Evie. "In the cosiest spot, just where a teddy would wait!"
-
-[12] And there he was! Mr Buttons was sitting in the dolls' house, as if he had been waiting all along, but one of his button eyes was missing! "So that's where it went," laughed Evie, and she pressed the little button back into place, click, just where it belonged. Then she scooped him up and gave him the biggest, squeeziest hug. "Thank you, Patch," said Evie. "We're all together again." "Mr Buttons, Mr Buttons, here you'll be," sang Evie happily, "snuggled up safe, right here with me!"
-
-[13] Before going home, Evie waved to Patch. "Thank you for helping," said Evie. "Goodnight." Patch waved back. "Goodnight, Evie," said Patch. "Sleep well."
+[13] Before going home, Evie waved to Walter. "Thank you for helping," said Evie. "Goodnight." Walter waved back. "Goodnight, Evie," said Walter. "Sleep well."
 
 [14] Then she climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.
 
@@ -373,333 +383,69 @@ AC11: Evie and the Lost Teddy
 ============================================================
 AC12: Evie, Noah and the Little Lost Alien
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie and Noah climbed into a shiny silver rocket. Five, four, three, two, one... blast off! Whoosh! Up, up, up it went, leaving a trail of sparkles behind. They were off to the Moon!
-
-[4] They zoomed past the clouds, past the birds, and out among the stars. Below, the Moon grew bigger and paler, its craters soft grey circles, and far behind, the Earth shone small and blue. Then the rocket came gently down on the Moon, with a soft bump.
-
-[5] Nearby lived Luna, who knew this place well.
-
-[6] Bump! Something small and round and shiny landed by a silver crater, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling, with three eyes and two wiggly antennae. "Oh dear," said Pling, in a voice like a squeaky toy. "My spaceship has broken, and I don't know how to get home." "Beep, boop, zoom, zoom," said Evie. "We'll get you home, and soon, soon, soon!"
-
-[7] So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
-
-[8] Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry, and my dinner is all the way at home." So Evie and Noah shared a little snack, and Pling nibbled it, and felt a tiny bit braver. "Beep, boop, zoom, zoom," said Noah, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
-
-[9] Then Evie tripped over her own feet and landed with a bump. Evie and Noah laughed so much that the whole adventure felt a little bit easier. "Sometimes falling over is the best medicine," giggled Evie.
-
-[10] Kindness always came first for Evie and Noah. Just then, Noah noticed a little creature sitting all alone, looking sad. Even though they were busy, Noah stopped, and went over to it. "Would you like to come with us?" he asked. "I'm waiting here," said the little creature, smiling, "but I don't feel lonely any more." And its whole face lit up.
-
-[11] They looked high and low, and at last Evie and Noah picked up the big red button, shining by a sparkly moon-rock. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
-
-[12] Luna came by, carrying a jar. "First star is out," she said, looking up. "Make a wish!" "I don't need a wish," said Evie suddenly. "I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!" "Catch it in a jar," said Luna, holding it up, amazed. "All these years I have made wishes at that star, and never once thought of catching it."
-
-[13] So they caught a jarful of starlight, gently bent the wing back until it was straight, and popped the red button back into place, and soon the spaceship was as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum, and did one little loop-the-loop, just to show off. "Come and visit one day!" called Pling, and up it went. Zoom! Higher and higher, until it was just one more twinkling star. Far beyond it, a bigger light blinked to meet it: Pling's mummy, waiting at home. And every night after that, a little light winked from the sky, just for Evie and Noah. "Blink, blink," whispered Noah. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
-
-[14] Before going home, Evie and Noah waved to Luna. "Thank you for helping," said Evie and Noah. "Goodnight." Luna waved back. "Goodnight, Evie and Noah," said Luna. "Sleep well."
-
-[15] Then they climbed back into the silver rocket. Three, two, one... whoosh! Back through the stars they zoomed, and landed softly in the garden.
-
-[16] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
-
-
-============================================================
-AC13: Evie and the Lost Lullaby
-============================================================
-[1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad, the grown-up who always came along on adventures, was coming too. Adventures were always better with Grandad. Evie climbed into a little sailing boat with a white sail, with Grandad close behind. The wind filled the sail, and off they sailed, bobbing gently over the water. They were off to the river!
-
-[3] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, the boat bumped gently to a stop, and they stepped out by the river.
-
-[4] Nearby lived Grandpa Vole, who knew this place well.
-
-[5] Every night, the Lullaby Bird sang a song that sent Evie and Grandad to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. "My notes have blown away," she said. Evie hummed softly to herself, "La, loo and lee, where can the lost notes be?"
-
-[6] So Evie went looking for the lost notes. The first was hiding near the little wooden jetty. It sounded like "La". The second was hiding by the tall reeds by the bank. It sounded like "Loo". And the third was floating by a quiet little corner. It sounded like "Lee".
-
-[7] Evie, with Grandad close by, lined the three notes up in a row, La, loo and lee, and counted them, very carefully. "One, two, three," said Evie. "But a lullaby needs four. There is one more note to find!"
-
-[8] But as Evie carried the notes along, she gave a great big yawn, and the notes slipped out of her hands! La, loo and lee went floating off in every direction. "Oh no!" said Evie. Luckily, they caught them all again before they floated too far.
-
-[9] "Hmmph!" said Evie. "I feel frustrated. When things are tricky, I go all fizzy inside." Grandad nodded. "Let's take three big breaths," he said. So they did, and the fizzy feeling began to settle. "La, loo and lee," sang Evie, a little bit sadly. "Where can the lost notes be?"
-
-[10] Grandpa Vole smiled. "I saw the last note drifting past," he said. "Looking for somewhere to settle. But it would not come to me. It is too shy." "Then it will settle in the cosiest place of all," said Evie. "And that is a cosy hollow under the willow roots!" "Of course!" said Grandpa Vole. "I never thought to look where it would choose to be."
-
-[11] There it was, curled up in the hollow, fast asleep. It sounded like "Hmmm". Evie carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: "La, loo, lee, hmmm..." It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. "A song is only lost things, found in the right order," she murmured. "La, loo and lee," sang Evie and Grandad, softly, softly. "Now we know where the notes should be."
-
-[12] "Do you know what I'm feeling?" said Evie. "Proud. And happy. And just a little bit sleepy." Grandad laughed. "That's the very best mixture of feelings," he said.
-
-[13] Before going home, Evie waved to Grandpa Vole. "Thank you for helping," said Evie. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie," said Grandpa Vole. "Sleep well."
-
-[14] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[15] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-AC14: Noah and the Little Lost Alien
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little boy named Noah, in the cosy house with the red front door. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Noah climbed into a little sailing boat with a white sail. The wind filled the sail, and off he sailed, bobbing gently over the water. And where was he going? All the way to the jungle!
-
-[4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The trees closed in, tall and tangled, the air smelled rich and damp, and something unseen called from deep inside. At last, the boat bumped gently to a stop, and he stepped out in the jungle.
-
-[5] Nearby lived Mother Elephant, who knew this place well.
-
-[6] By a giant leaf, Noah found a little round spaceship, no bigger than a wheelbarrow, with one of its wings bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae, looking very sad. "My spaceship won't go," sniffed Pling. "And my mummy will be waiting for me." "Beep, boop, zoom, zoom," said Noah. "We'll get you home, and soon, soon, soon!"
-
-[7] So he looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
-
-[8] Then Pling tried the engine. BANG! A big puff of purple smoke came out, and Noah coughed, and giggled. "Not ready yet," sighed Pling. "Beep, boop, zoom, zoom," said Noah, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
-
-[9] They looked high and low, and at last Noah picked up the big red button, shining by a big hollow log. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
-
-[10] Mother Elephant came to see what the fuss was about. "A spaceship!" she said. "I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer." And she set down the jar she was carrying. "It's asking for starlight!" said Noah. "The jar! Hold it up to the star, and catch the sparkle!" "Catch starlight in a jar!" said Mother Elephant. "I never knew it was a star-catcher."
-
-[11] So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! "Thank you!" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. "Blink, blink," said Noah. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
-
-[12] Before going home, Noah waved to Mother Elephant. "Thank you for helping," said Noah. "Goodnight." Mother Elephant waved back. "Goodnight, Noah," said Mother Elephant. "Sleep well."
-
-[13] Then he sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[14] Noah tiptoed into the cosy house with the red front door and climbed into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Noah whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then he was fast asleep. Goodnight, Noah.
-
-
-============================================================
-AC15: Evie, Noah and the Best Den Ever
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad had come to spend the evening with Evie and Noah. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
-
-[3] After tea, Evie and Noah, with Grandad close behind, slipped out of the back door and into the garden, where the evening was soft and still.
-
-[4] Evie and Noah had a wonderful idea: a den! A secret, cosy den in the garden, big enough for Evie, Noah and Grandad. "Bit by bit, and side by side," sang Evie and Noah, "we'll build a den to snuggle inside!"
-
-[5] So they gathered whatever they could find: long sticks for the walls, big leafy branches for the roof, and an old blanket for the floor. Evie and Noah carried the big things and the little things, and bit by bit, the den began to grow.
-
-[6] Then they found that the big leafy branches kept sliding off the roof. They put one on, and another slid off. They put that one back, and pop! Off came the first one again. "Hmm," said Evie. "This is trickier than I thought." "Bit by bit, and side by side," said Noah, starting again. "We'll build a den to snuggle inside!"
-
-[7] Grandad carried long sticks, puffing a bit, two at a time, and held them steady while everybody else fixed them in place. "Teamwork!" said Grandad.
-
-[8] Grandad found a shiny pebble, just the right size for a pocket, and Evie wanted it so much. "That's not fair," she whispered. The prickly feeling was back. But then she saw how happy Grandad looked, and before long, she was smiling too.
-
-[9] But then, uh-oh! Evie and Noah leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. "Oh no!" said Evie. Then Evie, Noah and Grandad took a deep breath. "Never mind," said Noah. "We'll build it again, even better."
-
-[10] Mr Robin, in his bright red waistcoat, came to see what all the bustle was about. He stood a stick up straight, let go, and down it fell. "Sticks will not stand up for me," he sighed. "They're not meant to stand alone!" said Evie. "Lean them together, so they hold each other up!" "Leaning on each other!" said Mr Robin. "All my life I have been letting go of sticks."
-
-[11] At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Evie, Noah and Grandad squeezed inside, Mr Robin too, and Mr Robin got the warmest corner, and it was the cosiest place in the whole of the garden. "The best den ever," said Noah, and it was. "A den is only sticks until somebody snuggles inside." "Bit by bit, and side by side," whispered Evie, "we built a den to snuggle inside."
-
-[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie and Noah." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
-
-[13] "Do you know," said Evie sleepily, "being happy for other people feels much nicer than being jealous." And she was right.
-
-[14] When Evie and Noah got home, everything was warm and still. Grandad gave Evie and Noah a goodnight cuddle. They put on their softest pyjamas and climbed into their snug beds, each with a soft, squashy pillow. "What a night," Noah yawned. "Tomorrow, we'll have another adventure." And with a smile, Evie and Noah closed their eyes and drifted off to sleep. Goodnight, Evie and Noah.
-
-
-============================================================
-AC16: Noah and the Treasure Hunt
-============================================================
-[1] Once upon a time, far, far away, there lived a little boy called Noah. He lived in the cosy house with the red front door, and every day was full of little adventures. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
-
-[4] Noah climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. And where was he going? All the way to Dinosaur Valley!
-
-[5] He floated over fields and forests, rivers and towns, so quietly that he could hear the birds singing below. Then he went higher and higher, so high that the birds below looked like tiny dots. Below, everything was enormous: giant ferns, giant footprints in the mud, and far away, the long neck of a dinosaur among the trees. Then the balloon drifted gently down, and landed in Dinosaur Valley, with a soft bump.
-
-[6] Nearby lived Grandma Diplodocus, who knew this place well.
-
-[7] Lying on the ground by a big nest of speckled eggs was an old map, rolled up and tied with a red ribbon. Noah unrolled it. There was a dotted line, a big X, and some words that said: Follow the clues to find the treasure. Noah read out the words at the top of the map: "X marks the spot, X marks the spot, whatever is there, we'll find the lot!"
-
-[8] The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by the warm springs, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.
-
-[9] Then, whoosh! The map slipped out of Noah's hands and went tumbling away. He chased it this way, and that way, round and round, until at last it landed by the giant ferns with a soft flump. "Got it!" puffed Noah. "Now, where were we?"
-
-[10] "Hmmph!" said Noah. "I feel frustrated." So he took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. "X marks the spot," sang Noah. "X marks the spot, whatever is there, we'll find the lot!"
-
-[11] "Hold on!" said Noah, and up he flew. From high above, he could see the dotted line, going on and on. "It goes that way!" he called and floated gently back down.
-
-[12] Step by step, clue by clue, he followed the dotted line, past the giant ferns, round and round. "Cosy and round," said Noah. "Not one or the other. Both at once." And then... there it was: a cosy cave behind the waterfall, just the cosy, round place the clue had meant! And right beside it was a big red X.
-
-[13] Grandma Diplodocus came along. "What did the clue say, exactly?" she asked. "Cosy and round," said Noah. "Then let's look together," said Grandma Diplodocus, "in all the hiding places."
-
-[14] They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So Noah shared it out, until Noah had something special. "X marked the spot!" Noah and Grandma Diplodocus cheered. "And we found the lot!"
-
-[15] Before going home, Noah waved to Grandma Diplodocus. "Thank you for helping," said Noah. "Goodnight." Grandma Diplodocus waved back. "Goodnight, Noah," said Grandma Diplodocus. "Sleep well."
-
-[16] Then the balloon carried him home, drifting slowly through the starry sky.
-
-[17] Home at last. Grandad gave Noah a big goodnight hug. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
-
-
-============================================================
-AC17: Evie and the Little Lost Alien
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie climbed into a little sailing boat with a white sail. The wind filled the sail, and off she sailed, bobbing gently over the water. And where was she going? All the way to the river!
-
-[4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, the boat bumped gently to a stop, and she stepped out by the river.
-
-[5] Nearby lived Grandpa Vole, who knew this place well.
-
-[6] Bump! Something small and round and shiny landed by the tall reeds by the bank, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling, with three eyes and two wiggly antennae. "Oh dear," said Pling, in a voice like a squeaky toy. "My spaceship has broken, and I don't know how to get home." "Beep, boop, zoom, zoom," said Evie. "We'll get you home, and soon, soon, soon!"
-
-[7] So she looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
-
-[8] Then Pling tried the engine. BANG! A big puff of purple smoke came out, and Evie coughed, and giggled. "Not ready yet," sighed Pling. "Beep, boop, zoom, zoom," said Evie, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
-
-[9] They looked high and low, and at last Evie picked up the big red button, shining by the old willow tree. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
-
-[10] Grandpa Vole came by, carrying a jar. "First star is out," he said, looking up. "Make a wish!" "I don't need a wish," said Evie suddenly. "I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!" "Catch it in a jar," said Grandpa Vole, holding it up, amazed. "All these years I have made wishes at that star, and never once thought of catching it."
-
-[11] So they caught a jarful of starlight, gently bent the wing back until it was straight, and popped the red button back into place, and soon the spaceship was as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum, and did one little loop-the-loop, just to show off. "Come and visit one day!" called Pling, and up it went. Zoom! Higher and higher, until it was just one more twinkling star. Far beyond it, a bigger light blinked to meet it: Pling's mummy, waiting at home. And every night after that, a little light winked from the sky, just for Evie. "Blink, blink," whispered Evie. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
-
-[12] Before going home, Evie waved to Grandpa Vole. "Thank you for helping," said Evie. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie," said Grandpa Vole. "Sleep well."
-
-[13] Then she sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[14] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-AC18: Evie, Noah and the Three Wishes
-============================================================
-[1] Once upon a time, in a land of soft green hills, there lived two children called Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. When something was tricky, Evie and Noah sometimes wanted to give up straight away. "I can't do it," they would say, before they had even really tried. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie and Noah climbed into a little sailing boat with a white sail. The wind filled the sail, and off they sailed, bobbing gently over the water. They were off to Australia!
-
-[4] Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello. The land grew redder and wider, the trees stood far apart, and a kangaroo watched from the shade as they went by. At last, the boat bumped gently to a stop, and they stepped out in Australia.
-
-[5] High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. Something was glinting by the edge of the bush. Evie and Noah went to look, and found a little star that had fallen out of the sky. "Please help me," said the star in a tinkly voice. "If you help me get home to the sky, I'll give you three wishes." Evie and Noah smiled at the little star. "Twinkle bright and twinkle high," Evie said, "we'll get you home into the sky!"
-
-[6] Evie and Noah held the little star carefully and looked around. "We need somewhere high," Noah said. They climbed up to the top of the tallest gum tree. But the sky was still far, far away, and the little star sighed.
-
-[7] Then a big, soft cloud drifted over the sky, and the little star couldn't see its home at all. "Where is it?" it whispered. "Don't worry," said Evie. "Clouds always drift away again." "Twinkle bright and twinkle high," said Noah, gently. "We'll get you home into the sky."
-
-[8] Evie had a special power: she was super strong, strong enough to lift a tree trunk with one hand, although she always used her strength gently. Evie lifted the little star up onto her strong shoulders, as high as could be. But the sky was still much too far away.
-
-[9] It was tricky, and Evie and Noah wanted to stop. But then they remembered: Evie and Noah finds things hard at first. "I'll keep trying," Evie said, and they did.
-
-[10] Then Evie tripped over her own feet and landed with a bump. Evie and Noah laughed so much that the whole adventure felt a little bit easier. "Sometimes falling over is the best medicine," giggled Evie.
-
-[11] "Maybe you need a really big jump," said Noah. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star.
-
-[12] The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. "Thank you!" it called. "Now make your wishes!" Evie and Noah thought hard. They wished that every child in the world would sleep well tonight. They wished for one more twinkly star in the sky, right over home. And when they looked up, there it was, twinkling. "The best wishes," said Evie, "are the ones you give away." "Twinkle bright and twinkle high," whispered Noah. "Goodnight, little star, up in the sky."
-
-[13] Evie and Noah smiled a big smile. They had tried, and tried again, and all that trying had really helped. "Keep going," Evie whispered. "That's the secret."
-
-[14] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
-
-
-============================================================
-AC19: Evie and the Lost Teddy
-============================================================
-[1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad, the grown-up who always came along on adventures, was coming too. Adventures were always better with Grandad. Evie hopped onto a bike with a shiny bell, with Grandad riding alongside. Ring, ring went the bell, and off they pedalled, wheels whirring. And where were they going? All the way to the palace!
-
-[3] They pedalled along the lanes, past hedges and fields. Then the trees parted, and there was the palace, white and shining, with its long windows catching the light. At last, they got off their bikes at the palace.
-
-[4] Nearby lived the Queen, who knew this place well.
-
-[5] Evie, with Grandad close by, sat down to rest and reached for Mr Buttons, her soft old teddy with one button eye. But the teddy wasn't there. "He must be somewhere close by," said Evie bravely. "I'll find him before bedtime." Evie called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[6] Evie looked by the throne room. Not there. She peeped round the grand staircase. Not there either. She even checked near the royal rose garden, just in case. "Mr Buttons!" she called softly. "Where are you?" Somewhere, a clock chimed, bong, bong, and a guard gave a little yawn.
-
-[7] Then Evie spotted something brown and fluffy, peeping out from behind an enormous marble statue. "Mr Buttons!" she cried, and ran to look. But it wasn't Mr Buttons at all. "Oh," sighed Evie. "Not Mr Buttons after all." But Evie didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
-
-[8] Evie, with Grandad right beside her, looked high and low, all over the palace. She asked everyone she met along the way, but nobody had seen Mr Buttons. "Never mind," said Evie. "Somebody must know."
-
-[9] Just then, the Queen came along. "Evie, you look worried," said the Queen. "Can I help?" Evie explained about Mr Buttons. "I have not seen Mr Buttons," said the Queen. "But passing a cosy window seat, piled with velvet cushions just now, I glimpsed something small and brown tucked in there, and I could not tell what it was." "Small and brown," said Evie, "and tucked away in the cosy place. That is Mr Buttons, waiting to be found!"
-
-[10] And there he was! Mr Buttons was sitting on the window seat, as if he had been waiting all along. Evie, with Grandad just behind, scooped him up and gave him the biggest, squeeziest hug. "Thank you, the Queen," said Evie. "We're all together again." "Mr Buttons, Mr Buttons, here you'll be," sang Evie happily, "snuggled up safe, right here with me!"
-
-[11] Before going home, Evie waved to the Queen. "Thank you for helping," said Evie. "Goodnight." the Queen waved back. "Goodnight, Evie," said the Queen. "Sleep well."
-
-[12] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
-
-[13] Back home in the cosy house with the red front door, Evie had a warm drink, brushed her teeth, and snuggled down into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a goodnight cuddle. Evie thought about all the lovely things that had happened tonight. Her eyes grew heavy... and heavier... and soon Evie was fast asleep, dreaming happy dreams. Goodnight, Evie.
-
-
-============================================================
-AC20: Noah and the Three Wishes
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little boy called Noah was getting ready for an adventure. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Noah was a little bit clumsy. He tripped over things, bumped into things and dropped things, but he always laughed about it.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Noah walked to the park with a bag of crusts for the ducks, just as the street lamps were coming on.
-
-[4] High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. As night fell, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by the bandstand. It was no bigger than a button. "Oh dear," said the star. "I've fallen out of the sky, and I don't know how to get back up." Noah smiled at the little star. "Twinkle bright and twinkle high," he said, "we'll get you home into the sky!"
-
-[5] Noah held the little star carefully and looked around. "We need somewhere high," he said. They climbed up to the top of the tallest climbing frame. But the sky was still far, far away, and the little star sighed.
-
-[6] Then a big, soft cloud drifted over the sky, and the little star couldn't see its home at all. "Where is it?" it whispered. "Don't worry," said Noah. "Clouds always drift away again." "Twinkle bright and twinkle high," said Noah, gently. "We'll get you home into the sky."
-
-[7] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon. Noah flew up as high as he could, holding the little star very gently. But the sky was much too far away, even for flying.
-
-[8] Then Noah tripped over his own feet and landed with a bump. Noah laughed so much that the whole adventure felt a little bit easier. "Sometimes falling over is the best medicine," giggled Noah.
-
-[9] "Maybe you need a really big jump," said Noah. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star.
-
-[10] The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. "Thank you!" it called. "Now make your wishes!" Noah thought hard. He wished that every child in the world would sleep well tonight. He wished for one more twinkly star in the sky, right over home. And when he looked up, there it was, twinkling. "The best wishes," said Noah, "are the ones you give away." "Twinkle bright and twinkle high," whispered Noah. "Goodnight, little star, up in the sky."
-
-[11] A soft, silvery light lit the way home. Noah waved goodbye to the park. "We'll come back another day," Noah promised.
-
-[12] Back home in the cosy house with the red front door, Noah had a warm drink, brushed his teeth, and snuggled down into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a big goodnight hug. Noah thought about all the lovely things that had happened tonight. His eyes grew heavy... and heavier... and soon Noah was fast asleep, dreaming happy dreams. Goodnight, Noah.
-
-
-============================================================
-AC21: Evie, Noah and the Den for Everyone
-============================================================
 [1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] One evening, Evie and Noah went out into the garden, just as the first stars were coming out.
+[3] Evie and Noah loved the television and the tablet, and always wanted just one more programme, or just one more game.
 
-[4] "Let's build a den!" said Evie. "A little den, right here by the old shed." So they built a small, snug den, with a roof and a tiny door, just big enough. "Just right for us," said Noah. "And if anyone knocks, we'll say: squeeze up, squeeze up, open the door, there's always room for one more!"
+[4] Evie and Noah unrolled the magic carpet, with its swirly patterns of red and gold, and sat down in the middle. "Up, please," said Evie, and the carpet rose gently into the air. And where were they going? All the way to Dinosaur Valley!
 
-[5] Knock, knock. It was a tiny little visitor, with bright, hopeful eyes. "May I come in?" "Of course," said Evie, and Noah squeezed up. Knock, knock. "May I come in too?" "Of course!" "Everyone breathe in!" said Noah.
+[5] The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind, and it was so comfortable that it felt like flying in a bed. Below, everything was enormous: giant ferns, giant footprints in the mud, and far away, the long neck of a dinosaur among the trees. Then it floated gently down, and landed in Dinosaur Valley.
 
-[6] Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Evie and Noah tumbled out in a giggly heap. "Oh dear," said Evie. "Our den was much too small." "Squeeze up, squeeze up," giggled Evie and Noah, from the bottom of the heap. "But there's nowhere left to squeeze!"
+[6] Nearby lived Grandma Diplodocus, who knew this place well.
 
-[7] A little mouse called Crumb found a shiny pebble, just the right size for a pocket, and Evie wanted it so much. "That's not fair," she whispered. The prickly feeling was back. But then she saw how happy Crumb looked, and before long, she was smiling too.
+[7] Bump! Something small and round and shiny landed by the giant ferns, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling, with three eyes and two wiggly antennae. "Oh dear," said Pling, in a voice like a squeaky toy. "My spaceship has broken, and I don't know how to get home." "Beep, boop, zoom, zoom," said Noah. "We'll get you home, and soon, soon, soon!"
 
-[8] The next part took a very long time, and it would have been easy to give up. But Evie and Noah kept going, slowly and carefully, a little bit at a time. "Good things are worth waiting for," Noah said. And they were right.
+[8] So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
 
-[9] Evie and Noah sat down among the fallen long sticks, big ones and small ones, and looked at each other. "Nobody should be left out," said Evie firmly. "Not ever."
+[9] Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry, and my dinner is all the way at home." So Evie and Noah shared a little snack, and Pling nibbled it, and felt a tiny bit braver. "Beep, boop, zoom, zoom," said Evie, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
 
-[10] Just then, along came Mr Robin, in his bright red waistcoat. "Is there room for me?" he asked, and Evie and Noah laughed, because there wasn't even room for a beetle. "Oh my," he said. "What a lot of friends, and what a little den!" "You're not one too many!" said Noah. "Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!" "Built by everyone it has to hold," said Mr Robin. "I never thought of counting hands."
+[10] For a moment, Evie and Noah wished they were at home, watching a programme. Then they looked around. "This is better than any programme!" Noah said.
 
-[11] So Evie, Noah and Mr Robin helped. The sparrows fetched little bits and pieces, the squirrels fetched big leafy branches, Evie and Noah carried long sticks, and Evie and Noah showed Evie and Noah where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for Evie and Noah. "There's always room for one more," said Evie, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. "The best part of a den is the door," said Noah, "because it opens." "Open the door, open it wide," laughed Evie. "Now there's room for everyone inside!"
+[11] They looked high and low, and at last Evie and Noah picked up the big red button, shining by the warm springs. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
 
-[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie and Noah." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+[12] Grandma Diplodocus came by, carrying a jar. "First star is out," she said, looking up. "Make a wish!" "I don't need a wish," said Evie suddenly. "I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!" "Catch it in a jar," said Grandma Diplodocus, holding it up, amazed. "All these years I have made wishes at that star, and never once thought of catching it."
 
-[13] "Do you know," said Evie sleepily, "being happy for other people feels much nicer than being jealous." And she was right.
+[13] So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! "Thank you!" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. "Blink, blink," said Noah. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
 
-[14] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+[14] Evie and Noah had found out something wonderful: the very best adventures don't happen on a screen. They happen when you go out and play.
+
+[15] Before going home, Evie and Noah waved to Grandma Diplodocus. "Thank you for helping," said Evie and Noah. "Goodnight." Grandma Diplodocus waved back. "Goodnight, Evie and Noah," said Grandma Diplodocus. "Sleep well."
+
+[16] Then they sat on the magic carpet again, and it carried them home, slowly and smoothly, under a sky full of stars.
+
+[17] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
 
 
 ============================================================
-AC22: Noah and the Lost Duckling
+AC13: Evie and the Boastful Toad
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad had come to spend the evening with Evie. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
+
+[3] After tea, Evie, with Grandad close behind, slipped out of the back door and into the garden, where the evening was soft and still.
+
+[4] Before long, they came to the stepping stones across the lily pond, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "This is MY bridge!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
+
+[5] Evie, with Grandad close by, tried asking nicely. "Please will you let me past?" "NO," croaked Bertram. So Evie tried her biggest, friendliest smile. "NO!" croaked Bertram, even louder. "We'll have to be clever," whispered Evie. "Very clever indeed."
+
+[6] Then Evie tried waiting. They waited, and waited, and waited, very politely. But Bertram just sat there, humming happily to himself, as if he had all day. Because he did. "Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"
+
+[7] Just then, Mr Robin, in his bright red waistcoat, came by. "You should have seen him at teatime," he said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
+
+[8] Evie thought, and thought, and thought. Then she noticed something: Bertram kept puffing out his chest and turning this way and that, so that Evie and Grandad could admire him properly. "He loves showing off," whispered Evie. "I've got an idea."
+
+[9] "Bertram," said Evie, "I bet you can't count all the way to a hundred with your eyes shut." "Of course I can!" croaked Bertram. He shut his eyes tight. "One... two... three..." And by the time he got to a hundred, Evie and Grandad were safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. "Clever, very clever," he said. "Next time, just say hello, and I'll hop out of the way." "There's always a clever way past," said Evie. "Croak, croak," sang Bertram. "You got past me, and so did the flea!"
+
+[10] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+
+[11] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+AC14: Noah and the Three Wishes
 ============================================================
 [1] Once upon a time, in a land of soft green hills, there lived a little boy called Noah, in the cosy house with the red front door. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
@@ -707,173 +453,467 @@ AC22: Noah and the Lost Duckling
 
 [3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
 
-[4] Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off he went, nice and steady. He was off to the beach!
+[4] Noah unrolled the magic carpet, with its swirly patterns of red and gold, and sat down in the middle. "Up, please," said Noah, and the carpet rose gently into the air. And where was he going? All the way to the desert!
 
-[5] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The sand grew nearer, pale and smooth, the waves broke in a long white line, and the whole shore smelled of salt. At last, she slowed down, and he arrived on the beach.
+[5] The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind, and it was so comfortable that it felt like flying in a bed. Below, the desert rolled away in golden waves of sand, dune after dune, all the way to the edge of the sky. Then it floated gently down, and landed in the desert.
 
-[6] Nearby lived Clem, who knew this place well.
+[6] High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. As night fell, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by a tall cactus. It was no bigger than a button. "Oh dear," said the star. "I've fallen out of the sky, and I don't know how to get back up." Noah smiled at the little star. "Twinkle bright and twinkle high," he said, "we'll get you home into the sky!"
 
-[7] Noah heard a small "peep". Sitting by a big sandcastle was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Noah gave it a gentle stroke. "We'll take you home," he said. "Waddle, waddle, quack, quack, quack," sang Noah. "We'll find your mummy and bring you back!"
+[7] Noah held the little star carefully and looked around. "We need somewhere high," he said. They climbed up to the top of the tallest sand dune. But the sky was still far, far away, and the little star sighed.
 
-[8] So off they went together, the duckling following close behind Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
+[8] Then the little star began to shiver. "I'm so tired," it whispered, "and my twinkle is going out." Noah cupped it gently in his hands, to keep it warm. "Don't give up," said Noah. "I'll think of something." "Twinkle bright and twinkle high," said Noah, gently. "We'll get you home into the sky."
 
-[9] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Noah stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again.
+[9] Noah flew up as high as he could, holding the little star very gently. But the sky was much too far away, even for flying.
 
-[10] "Hmmph!" said Noah. "I feel frustrated." So he took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+[10] "Maybe you need a really big jump," said Noah. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star.
 
-[11] "Listen," said Noah. Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+[11] The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. "Thank you!" it called. "Now make your wishes!" Noah thought hard. He wished that every child in the world would sleep well tonight. He wished for one more twinkly star in the sky, right over home. And when he looked up, there it was, twinkling. "The best wishes," said Noah, "are the ones you give away." "Twinkle bright and twinkle high," whispered Noah. "Goodnight, little star, up in the sky."
 
-[12] Noah flew up high, where it was quieter, and listened very hard. "The calling is coming from over there!" he called down. "Now we know which way!"
+[12] Then he sat on the magic carpet again, and it carried him home, slowly and smoothly, under a sky full of stars.
 
-[13] Clem listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+[13] Back home in the cosy house with the red front door, Noah had a warm drink, brushed his teeth, and snuggled down into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a big goodnight hug. Noah thought about all the lovely things that had happened tonight. His eyes grew heavy... and heavier... and soon Noah was fast asleep, dreaming happy dreams. Goodnight, Noah.
 
-[14] Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
 
-[15] Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," he said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+============================================================
+AC15: Evie, Noah and the Lost Teddy
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
-[16] Before going home, Noah waved to Clem. "Thank you for helping," said Noah. "Goodnight." Clem waved back. "Goodnight, Noah," said Clem. "Sleep well."
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[17] Then he climbed back onto Chestnut, and she carried him slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+[3] Evie and Noah didn't like the dark very much. At bedtime, they always wanted the little night-light on, just in case.
 
-[18] Back home in the cosy house with the red front door, Noah had a warm drink, brushed his teeth, and snuggled down into his own snug bed, with its soft, squashy pillow. Grandad gave Noah a big goodnight hug. Noah thought about all the lovely things that had happened tonight. His eyes grew heavy... and heavier... and soon Noah was fast asleep, dreaming happy dreams. Goodnight, Noah.
+[4] In a pocket, Evie and Noah had a wishing stone: smooth and grey, with a white stripe all the way round. Hold it tight and make a wish, and sometimes, just sometimes, the wish comes true.
+
+[5] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. They were off to the park!
+
+[6] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, she slowed down, and they arrived in the park.
+
+[7] Nearby lived Mr Parkin, who knew this place well.
+
+[8] Evie and Noah had brought their favourite teddy along, a soft brown bear called Mr Buttons. But when they turned round, Mr Buttons was gone! "Oh dear," said Evie. "Don't worry, Mr Buttons. We're coming to find you." Noah called out, as loud as could be, "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
+
+[9] Evie and Noah looked by the bandstand. Not there. They peeped round the big slide. Not there either. They even checked near the swings, just in case. "Mr Buttons!" they called softly. "Where are you?" Somewhere, a duck gave a sleepy quack.
+
+[10] Then Evie and Noah spotted something brown and fluffy, peeping out from behind a great big boulder. "Mr Buttons!" Evie cried, and ran to look. But it wasn't Mr Buttons at all. "Oh," sighed Noah. "Not Mr Buttons after all." But Evie and Noah didn't give up. "Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!"
+
+[11] Evie and Noah held the wishing stone tight and closed their eyes. "I wish for a little bit of help," whispered Evie. The stone grew warm, and glowed, and a trail of tiny sparkles appeared, leading the way to more brown fluff, leading on and on.
+
+[12] It began to get dark, and Evie and Noah felt a bit scared. Their hearts went thump, thump! But then they noticed that the dark was soft and quiet, like a big cosy blanket over everything.
+
+[13] Evie and Noah looked high and low, all over the park. Noah asked everyone they met along the way, but nobody had seen Mr Buttons. "Never mind," said Evie. "Somebody must know."
+
+[14] Just then, Mr Parkin came along, with a big, kind smile. "A lost teddy?" he said. "Teddies always find the cosiest spot to wait in, you know. And look at the cushion at a cosy corner of the bandstand: there is a dent in it, teddy-sized and still warm, as if somebody small had curled up there and settled down to wait." "Then that is where he is!" cried Noah. "In the cosiest spot, just where a teddy would wait!"
+
+[15] There, all snuggled up in the bandstand, was Mr Buttons! He looked very comfy indeed. "You found a cosy spot, didn't you?" laughed Evie. They hugged him tight, thanked Mr Parkin with a big smile, and tucked Mr Buttons under their arm, right where he belonged. "Mr Buttons, Mr Buttons, here you'll be," sang Evie and Noah happily, "snuggled up safe, right here with me!"
+
+[16] Evie and Noah smiled at the dark, all around. "Night night, dark," Noah said. "I'm not scared of you now."
+
+[17] Before going home, Evie and Noah waved to Mr Parkin. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Parkin waved back. "Goodnight, Evie and Noah," said Mr Parkin. "Sleep well."
+
+[18] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[19] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+AC16: Noah and the Boastful Toad
+============================================================
+[1] Once upon a time, far, far away, there lived a little boy called Noah. He lived in the cosy house with the red front door, and every day was full of little adventures. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
+
+[4] Noah climbed onto a long broomstick. "Up, please!" said Noah, and whoosh! Up it went, over the rooftops and into the evening sky. He was off to the Land of Starry Hollow!
+
+[5] The broomstick swooped and swerved, and did one little loop-the-loop that made him giggle. Below, a land he had never seen before was unrolling, stranger and more wonderful the nearer it came. Down it zoomed, and landed in the Land of Starry Hollow with a gentle bump.
+
+[6] In the Land of Starry Hollow, nothing was quite the way you'd expect. There was a lake of purple water that sparkled like a thousand tiny stars, and giant mushrooms as tall as houses, with little round windows and doors, and snails with shells shaped like teapots came out to say hello.
+
+[7] Nearby lived Old Mossbeard, who knew this place well.
+
+[8] Before long, he came to a little bridge over the giggling stream, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "This is MY bridge!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
+
+[9] Noah tried asking nicely. "Please will you let me past?" "NO," croaked Bertram. So Noah tried his biggest, friendliest smile. "NO!" croaked Bertram, even louder. "I'll have to be clever," whispered Noah. "Very clever indeed."
+
+[10] So Noah tried going the long way round. But the long way was very long, and very bumpy, and when they got to the end of it... there was Bertram again, grinning. "Told you," he croaked.
+
+[11] "Hmmph!" said Noah. "I feel frustrated." So he took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. "Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"
+
+[12] Noah tried flying over the top, but Bertram puffed out a great big breath, and blew him gently back down again. "I'll have to be clever instead," said Noah.
+
+[13] Just then, Old Mossbeard came by. "You should have seen him at teatime," he said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
+
+[14] Noah thought, and thought, and thought. Then he noticed something: Bertram kept puffing out his chest and turning this way and that, so that Noah could admire him properly. "He loves showing off," whispered Noah. "I've got an idea."
+
+[15] "Bertram," said Noah, "I bet even you can't puff yourself up as big as a balloon." "Of course I can!" croaked Bertram, and he puffed, and puffed, and PUFFED, until he was as round as a balloon, and he floated gently up into the air. And while he was busy floating, Noah walked right past underneath. When Bertram drifted down again, he saw how clever Noah had been, and he laughed so much that he forgot to show off at all. "You can come past any time you like," he chuckled. "There's always a clever way past," said Noah. "Croak, croak," sang Bertram. "You got past me, and so did the flea!"
+
+[16] Before going home, Noah waved to Old Mossbeard. "Thank you for helping," said Noah. "Goodnight." Old Mossbeard waved back. "Goodnight, Noah," said Old Mossbeard. "Sleep well."
+
+[17] Then he climbed back onto the broomstick, and it carried him home through the starry sky, swishing softly all the way.
+
+[18] Home at last. Grandad gave Noah a big goodnight hug. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
+
+
+============================================================
+AC17: Evie and the Borrowed Teddy
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie hopped onto a bike with a shiny bell. Ring, ring went the bell, and off she pedalled, wheels whirring. And where was she going? All the way to the farm!
+
+[4] She pedalled along the lanes, past hedges and fields. First came the farmyard smells on the wind, hay and animals and warm earth, and then the gate and the lane. At last, she got off the bike on the farm.
+
+[5] Nearby lived Farmer Meg, who knew this place well.
+
+[6] Evie sat down for a little rest, with Mr Buttons, her soft old teddy with one button eye, beside her. But when Evie looked round, Mr Buttons wasn't there! All that was left was a row of tiny footprints, no bigger than buttons, going away. "Somebody has borrowed Mr Buttons," said Evie. "Let's find out who." "Tiptoe, tiptoe, quiet as a mouse," whispered Evie. "Who's got Mr Buttons in their house?"
+
+[7] Evie followed the tiny footprints, past the big red barn and round the hay bales. Then she heard something: a tiny voice, humming a lullaby, very softly, somewhere close by. "Listen," whispered Evie. "Somebody is singing Mr Buttons to sleep."
+
+[8] Then the tiny footprints stopped, right in the middle of nowhere. There were no more footprints at all, not one. "Oh," whispered Evie. "Now we shall have to listen instead." So on she went, very softly: "Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?"
+
+[9] Evie tiptoed towards the sound, this way and that, as quiet as quiet can be. Soon she could hear the humming again, closer and closer. "Mr Buttons is being well looked after," whispered Evie. "Whoever it is, they're being very gentle."
+
+[10] Just then, Farmer Meg stopped, and listened. "Listen," she whispered. "It keeps stopping, and starting again, softer every time. Whoever is singing is nearly asleep themselves." "Then Mr Buttons is doing his job," whispered Evie. "Somebody is being sung to sleep with him, and the singer is going too. We follow the humming while it lasts, and we go quieter than ever from here." "I shall hold my breath and follow," said Farmer Meg. "Lead on, quietly."
+
+[11] By a warm corner of the barn, full of soft hay, fast asleep, was Farmer Meg's littlest cousin, very small, with Mr Buttons in a great big hug. Evie didn't have the heart to wake the little one, so she sat down and waited. When the little one woke up, Evie said gently, "That's Mr Buttons. Mr Buttons lives with me, but you can come and visit whenever you like." The little one gave Mr Buttons one last squeeze, and gave Evie a shy little smile. Mr Buttons was squeezed quite flat, and puffed himself slowly back up, very pleased with himself. And from then on, they were the very best of friends. "A cuddle lent is a friend made," said Evie. And as they tiptoed away, Evie whispered, "Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house."
+
+[12] Before going home, Evie waved to Farmer Meg. "Thank you for helping," said Evie. "Goodnight." Farmer Meg waved back. "Goodnight, Evie," said Farmer Meg. "Sleep well."
+
+[13] Then she went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
+
+[14] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+AC18: Evie, Noah and the Lost Lullaby
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] It was Christmas Eve. There was holly on the door, paper chains across the ceiling, and the whole house smelled of mince pies. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[4] Evie and Noah found waiting very hard. They always wanted everything right now, this very minute, not later.
+
+[5] Evie and Noah climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. And where were they going? All the way to Fairyland!
+
+[6] The broomstick swooped and swerved, and did one little loop-the-loop that made Evie and Noah giggle. Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers. Down it zoomed, and landed in Fairyland with a gentle bump.
+
+[7] Nearby lived Mr Spider, who knew this place well.
+
+[8] Every night, the Lullaby Bird sang a song that sent everyone to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. "My notes have blown away," she said. Evie and Noah hummed softly to themselves, "La, loo and lee, where can the lost notes be?"
+
+[9] So Evie and Noah went looking for the lost notes. The first was hiding near a ring of toadstools. It sounded like "La". The second was hiding by a little chocolate stream. It sounded like "Loo". And the third was floating by a bush covered in sweets. It sounded like "Lee".
+
+[10] Evie and Noah lined the three notes up in a row, La, loo and lee, and counted them, very carefully. "One, two, three," said Evie. "But a lullaby needs four. There is one more note to find!"
+
+[11] But as Evie and Noah carried the notes along, they gave a great big yawn, and the notes slipped out of their hands! La, loo and lee went floating off in every direction. "Oh no!" said Noah. Luckily, they caught them all again before they floated too far. "La, loo and lee," sang Evie and Noah, a little bit sadly. "Where can the lost notes be?"
+
+[12] Evie and Noah wanted to hurry, but this was a job for slow and careful. They took a deep breath, and waited, and watched. And waiting turned out to be not so bad after all.
+
+[13] Mr Spider smiled. "I saw the last note drifting past," he said. "Looking for somewhere to settle. But it would not come to me. It is too shy." "Then it will settle in the cosiest place of all," said Noah. "And that is a cosy toadstool house!" "Of course!" said Mr Spider. "I never thought to look where it would choose to be."
+
+[14] There it was, curled up in the toadstool house, fast asleep. It sounded like "Hmmm". Evie and Noah carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: "La, loo, lee, hmmm..." It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. "A song is only lost things, found in the right order," she murmured. "La, loo and lee," sang Evie and Noah, softly, softly. "Now we know where the notes should be."
+
+[15] Before it was time to go, Evie, Noah and Mr Spider exchanged little gifts. Evie and Noah gave Mr Spider a daisy chain. In return, Mr Spider gave Evie and Noah an acorn cup full of fairy dust, so that they would always remember this night.
+
+[16] "I waited patiently today," said Evie, "and good things happened." "You did," said Mr Spider. "I'm proud of you." Evie and Noah smiled. Some of the best things are worth waiting for.
+
+[17] Before going home, Evie and Noah waved to Mr Spider. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Spider waved back. "Goodnight, Evie and Noah," said Mr Spider. "Sleep well."
+
+[18] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
+
+[19] Back home, the Christmas tree was twinkling in the dark. Evie and Noah put out a mince pie for Father Christmas and a carrot for the reindeer, and then it was straight off to bed, because Father Christmas only comes when Evie and Noah are fast asleep.
+
+[20] Grandad gave Evie and Noah a big goodnight hug. Evie and Noah snuggled into their snug beds, each with a soft, squashy pillow, and closed their eyes. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+AC19: Evie and the Little Lost Alien
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. She was off to the Land of Moonberry!
+
+[4] She floated over fields and forests, rivers and towns, so quietly that she could hear the birds singing below. Below, a land she had never seen before was unrolling, stranger and more wonderful the nearer it came. Then the balloon drifted gently down, and landed in the Land of Moonberry, with a soft bump.
+
+[5] In the Land of Moonberry, nothing was quite the way you'd expect. There were flowers as big as umbrellas, that sang softly in the breeze, and islands that floated in the sky, tied to the ground with silver ribbons, and tiny dragons, no bigger than kittens, who purred instead of roaring came out to say hello.
+
+[6] Nearby lived Old Mossbeard, who knew this place well.
+
+[7] Bump! Something small and round and shiny landed by a floating island, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling, with three eyes and two wiggly antennae. "Oh dear," said Pling, in a voice like a squeaky toy. "My spaceship has broken, and I don't know how to get home." "Beep, boop, zoom, zoom," said Evie. "We'll get you home, and soon, soon, soon!"
+
+[8] So she looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
+
+[9] Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry, and my dinner is all the way at home." So Evie shared a little snack, and Pling nibbled it, and felt a tiny bit braver.
+
+[10] "I feel disappointed," said Evie, in a small voice. Then she took a big breath. "It's all right to feel disappointed," she said. "Feelings come, and then they go, like clouds." "Beep, boop, zoom, zoom," said Evie, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
+
+[11] They looked high and low, and at last Evie picked up the big red button, shining by a whispering tree. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
+
+[12] Old Mossbeard came by, carrying a jar. "First star is out," he said, looking up. "Make a wish!" "I don't need a wish," said Evie suddenly. "I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!" "Catch it in a jar," said Old Mossbeard, holding it up, amazed. "All these years I have made wishes at that star, and never once thought of catching it."
+
+[13] So they caught a jarful of starlight, gently bent the wing back until it was straight, and popped the red button back into place, and soon the spaceship was as good as new. Pling climbed in, pressed the big red button, and the spaceship began to hum, and did one little loop-the-loop, just to show off. "Come and visit one day!" called Pling, and up it went. Zoom! Higher and higher, until it was just one more twinkling star. Far beyond it, a bigger light blinked to meet it: Pling's mummy, waiting at home. And every night after that, a little light winked from the sky, just for Evie. "Blink, blink," whispered Evie. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
+
+[14] Before going home, Evie waved to Old Mossbeard. "Thank you for helping," said Evie. "Goodnight." Old Mossbeard waved back. "Goodnight, Evie," said Old Mossbeard. "Sleep well."
+
+[15] Then the balloon carried her home, drifting slowly through the starry sky.
+
+[16] Evie tiptoed into the cosy house with the red front door and climbed into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then she was fast asleep. Goodnight, Evie.
+
+
+============================================================
+AC20: Noah and the Boastful Toad
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little boy called Noah was getting ready for an adventure. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Noah was a little bit clumsy. He tripped over things, bumped into things and dropped things, but he always laughed about it.
+
+[2] Grandad had come to spend the evening with Noah. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
+
+[3] One evening, Noah, with Grandad close behind, went out into the garden, just as the first stars were coming out.
+
+[4] Sitting right in the middle of the path by the apple tree was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "Ahem!" he croaked. "I'm the biggest, best and cleverest toad in the whole of the garden!" "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
+
+[5] Noah, with Grandad close by, tried asking nicely. "Please will you let me past?" "NO," croaked Bertram. So Noah tried his biggest, friendliest smile. "NO!" croaked Bertram, even louder. "We'll have to be clever," whispered Noah. "Very clever indeed."
+
+[6] Then Noah tried tiptoeing round the side. But Bertram stuck out one big, lumpy foot. "I SAW that!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"
+
+[7] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon. Noah, with Grandad right beside him, tried flying over the top, but Bertram puffed out a great big breath, and blew him gently back down again. "We'll have to be clever instead," said Noah.
+
+[8] Then Noah tripped over his own feet and landed with a bump. Grandad laughed so much that the whole adventure felt a little bit easier. "Sometimes falling over is the best medicine," giggled Noah.
+
+[9] Just then, Mr Robin, in his bright red waistcoat, came by. "You should have seen him at teatime," he said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
+
+[10] Noah thought, and thought, and thought. Then he noticed something: Bertram kept puffing out his chest and turning this way and that, so that Noah and Grandad could admire him properly. "He loves showing off," whispered Noah. "I've got an idea."
+
+[11] "Bertram," said Noah, "I bet you can't count all the way to a hundred with your eyes shut." "Of course I can!" croaked Bertram. He shut his eyes tight. "One... two... three..." And by the time he got to a hundred, Noah and Grandad were safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. "Clever, very clever," he said. "Next time, just say hello, and I'll hop out of the way." "There's always a clever way past," said Noah. "Croak, croak," sang Bertram. "You got past me, and so did the flea!"
+
+[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Noah." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+
+[13] Home at last. Grandad gave Noah a goodnight cuddle. Noah curled up in his own snug bed, with its soft, squashy pillow, and pulled the covers up to his chin. Outside, the stars twinkled, and the night was quiet and still. Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Noah. Goodnight.
+
+
+============================================================
+AC21: Evie, Noah and the Lost Duckling
+============================================================
+[1] Once upon a time, in a land of soft green hills, there lived two children called Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. They were off to the forest!
+
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, she slowed down, and they arrived in the forest.
+
+[5] Nearby lived Old Owl, who knew this place well.
+
+[6] "Peep, peep," said a tiny voice. There, by a mossy log, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
+
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[9] Then Evie tripped over her own feet, and landed flat on her tummy with a bump. "Oh, Evie!" Noah laughed. But down there, nose to the ground, Evie saw something nobody else had noticed: some big webbed footprints, much too big to be the duckling's, right in front of her. "Look!" she said. Sometimes falling over is the best way to find things.
+
+[10] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Old Owl listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie and Noah loved giving things, just to see people smile. Old Owl had nothing to play with, so Noah gave her one of his own favourite things to play with. "You have it first," said Noah. And Old Owl's smile was the biggest smile of the day.
+
+[13] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Old Owl. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
+
+[14] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[15] Before going home, Evie and Noah waved to Old Owl. "Thank you for helping," said Evie and Noah. "Goodnight." Old Owl waved back. "Goodnight, Evie and Noah," said Old Owl. "Sleep well."
+
+[16] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[17] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+AC22: Noah and the Treasure Hunt
+============================================================
+[1] In a quiet corner of the world, where the stars come out early, there lived a little boy named Noah, in the cosy house with the red front door. Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Noah had a magical power: he could fly! Just a little hop, and he would float up into the air, as light as a balloon.
+
+[4] Noah climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. He was off to Kenya!
+
+[5] He floated over fields and forests, rivers and towns, so quietly that he could hear the birds singing below. Below, the grassland rolled away golden to the hills, dotted with flat topped trees and the tiny shapes of animals. Then the balloon drifted gently down, and landed in Kenya, with a soft bump.
+
+[6] Nearby lived Mama Tembo, who knew this place well.
+
+[7] A little bottle came rolling to Noah's feet. Inside was a map! It showed Kenya, with a twisty dotted line and a big red X. "A treasure hunt!" said Noah. "Let's go!" Noah read out the words at the top of the map: "X marks the spot, X marks the spot, whatever is there, we'll find the lot!"
+
+[8] The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by the watering hole, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.
+
+[9] The second clue was tricky. He looked in the cosiest corner he could find, but it wasn't round. He looked in the roundest place he could find, but it wasn't cosy. "Hmm," said Noah. "Cosy and round. Where can it be?" "X marks the spot," sang Noah. "X marks the spot, whatever is there, we'll find the lot!"
+
+[10] "Hold on!" said Noah, and up he flew. From high above, he could see the dotted line, going on and on. "It goes that way!" he called and floated gently back down.
+
+[11] Step by step, clue by clue, he followed the dotted line, past the tall golden grass, round and round. "Cosy and round," said Noah. "Not one or the other. Both at once." And then... there it was: a cool, shady spot under a big acacia tree, just the cosy, round place the clue had meant! And right beside it was a big red X.
+
+[12] "Is this where we dig?" asked Noah. Mama Tembo came along with a little spade. "Treasure is always buried just a little bit deep," she said with a wink. "Let's dig together."
+
+[13] They dug and dug, and then, clonk! They had found a little wooden chest. Inside were shiny shells, coloured ribbons, glowing pebbles, and a note that said: The best treasure is the treasure you share. So Noah shared it out, until Noah had something special. "X marked the spot!" Noah and Mama Tembo cheered. "And we found the lot!"
+
+[14] Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+
+[15] Before going home, Noah waved to Mama Tembo. "Thank you for helping," said Noah. "Goodnight." Mama Tembo waved back. "Goodnight, Noah," said Mama Tembo. "Sleep well."
+
+[16] Then the balloon carried him home, drifting slowly through the starry sky.
+
+[17] When Noah got home to the cosy house with the red front door, everything was warm and still. Grandad gave Noah a big goodnight hug. He put on his softest pyjamas and climbed into his own snug bed, with its soft, squashy pillow. "What a night," Noah yawned. "Tomorrow, we'll have another adventure." And with a smile, Noah closed his eyes and drifted off to sleep. Goodnight, Noah.
 
 
 ============================================================
 AC23: Evie and the Three Wishes
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was clever and good at lots of things, and she liked Evie to know it. Sometimes she showed off just a little bit too much.
-
-[2] Grandad had come to spend the evening with Evie. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
-
-[3] Evie had been looking forward to the zoo all week, and at last, there it was: the big gates, the flags, and the sound of an elephant trumpeting hello.
-
-[4] High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. Something was glinting by the elephant house. Evie, with Grandad close by, went to look, and found a little star that had fallen out of the sky. "Please help me," said the star in a tinkly voice. "If you help me get home to the sky, I'll give you three wishes." Evie smiled at the little star. "Twinkle bright and twinkle high," she said, "we'll get you home into the sky!"
-
-[5] Evie held the little star carefully and looked around. "We need somewhere high," she said. They climbed up to the top of the giraffe house. But the sky was still far, far away, and the little star sighed.
-
-[6] Then a big, soft cloud drifted over the sky, and the little star couldn't see its home at all. "Where is it?" it whispered. "Don't worry," said Evie. "Clouds always drift away again." "Twinkle bright and twinkle high," said Evie, gently. "We'll get you home into the sky."
-
-[7] Evie had a special power: she was super strong, strong enough to lift a tree trunk with one hand, although she always used her strength gently. Evie, with Grandad right beside her, lifted the little star up onto her strong shoulders, as high as could be. But the sky was still much too far away.
-
-[8] "Watch me! Watch me!" said Evie, and did a great big jump, and a twirl, and another jump. But nobody was watching, because Grandad was busy helping.
-
-[9] "Maybe you need a really big jump," said Evie. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star.
-
-[10] The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. "Thank you!" it called. "Now make your wishes!" Evie thought hard. She wished that every child in the world would sleep well tonight. She wished for one more twinkly star in the sky, right over home. And when she looked up, there it was, twinkling. "The best wishes," said Evie, "are the ones you give away." "Twinkle bright and twinkle high," whispered Evie. "Goodnight, little star, up in the sky."
-
-[11] Before they set off for home, Evie thought about Grandad. "You were really good today," she said, and Grandad beamed.
-
-[12] A soft, silvery light lit the way home. Evie waved goodbye to the zoo. "We'll come back another day," Evie promised.
-
-[13] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-AC24: Evie, Noah and the Little Lost Alien
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Noah was a little bit clumsy. He tripped over things, bumped into things and dropped things, but he always laughed about it.
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie was a little bit clumsy. She tripped over things, bumped into things and dropped things, but she always laughed about it.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah climbed into a little sailing boat with a white sail. The wind filled the sail, and off they sailed, bobbing gently over the water. And where were they going? All the way to the North Pole!
+[3] Evie climbed into a little sailing boat with a white sail. The wind filled the sail, and off she sailed, bobbing gently over the water. She was off to Australia!
 
-[4] Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello. The world grew whiter and quieter and colder, until the snow sparkled like sugar and the air smelled clean as clean. At last, the boat bumped gently to a stop, and they stepped out at the North Pole.
+[4] Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello. The land grew redder and wider, the trees stood far apart, and a kangaroo watched from the shade as she went by. At last, the boat bumped gently to a stop, and she stepped out in Australia.
 
-[5] Nearby lived Pola, who knew this place well.
+[5] High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. As night fell, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by a big gum tree. It was no bigger than a button. "Oh dear," said the star. "I've fallen out of the sky, and I don't know how to get back up." Evie smiled at the little star. "Twinkle bright and twinkle high," she said, "we'll get you home into the sky!"
 
-[6] By a big snowdrift, Evie and Noah found a little round spaceship, no bigger than a wheelbarrow, with one of its wings bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae, looking very sad. "My spaceship won't go," sniffed Pling. "And my mummy will be waiting for me." "Beep, boop, zoom, zoom," said Evie. "We'll get you home, and soon, soon, soon!"
+[6] Evie held the little star carefully and looked around. "We need somewhere high," she said. They climbed up to the top of the tallest gum tree. But the sky was still far, far away, and the little star sighed.
 
-[7] So they looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.
+[7] Then the little star began to shiver. "I'm so tired," it whispered, "and my twinkle is going out." Evie cupped it gently in her hands, to keep it warm. "Don't give up," said Evie. "I'll think of something." "Twinkle bright and twinkle high," said Evie, gently. "We'll get you home into the sky."
 
-[8] Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry, and my dinner is all the way at home." So Evie and Noah shared a little snack, and Pling nibbled it, and felt a tiny bit braver. "Beep, boop, zoom, zoom," said Noah, patting the little spaceship. "We'll get you home, and soon, soon, soon!"
+[8] Evie had a special power: she was super strong, strong enough to lift a tree trunk with one hand, although she always used her strength gently. Evie lifted the little star up onto her strong shoulders, as high as could be. But the sky was still much too far away.
 
-[9] Then Noah tripped over his own feet and landed with a bump. Evie and Noah laughed so much that the whole adventure felt a little bit easier. "Sometimes falling over is the best medicine," giggled Noah.
+[9] Then Evie tripped over her own feet and landed with a bump. Evie laughed so much that the whole adventure felt a little bit easier. "Sometimes falling over is the best medicine," giggled Evie.
 
-[10] They looked high and low, and at last Evie and Noah picked up the big red button, shining by a frozen pond. But one thing was still missing. "She runs on starlight," said Pling sadly, "and there is hardly a blink of it left in her."
+[10] "Maybe you need a really big jump," said Evie. The star jumped. Boing! It came back down. It tried again. Boing! "It's no good," said the star.
 
-[11] Pola came to see what the fuss was about. "A spaceship!" she said. "I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer." And she set down the jar she was carrying. "It's asking for starlight!" said Evie. "The jar! Hold it up to the star, and catch the sparkle!" "Catch starlight in a jar!" said Pola. "I never knew it was a star-catcher."
+[11] The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. "Thank you!" it called. "Now make your wishes!" Evie thought hard. She wished that every child in the world would sleep well tonight. She wished for one more twinkly star in the sky, right over home. And when she looked up, there it was, twinkling. "The best wishes," said Evie, "are the ones you give away." "Twinkle bright and twinkle high," whispered Evie. "Goodnight, little star, up in the sky."
 
-[12] So they gently bent the wing back until it was nice and straight, and pressed the red button back into place: click! Then they held up the jar, and the first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! "Thank you!" said Pling, waving both antennae, and with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. And from very far away came one last blink, blink. And then, further still, a bigger light blinked back: Pling's mummy, awake and watching. "Blink, blink," said Noah. "Home safe." "Beep, boop, zoom, zoom!" called Pling, from high above. "Thank you, and see you soon!"
+[12] Then she sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
 
-[13] Before going home, Evie and Noah waved to Pola. "Thank you for helping," said Evie and Noah. "Goodnight." Pola waved back. "Goodnight, Evie and Noah," said Pola. "Sleep well."
+[13] When Evie got home to the cosy house with the red front door, everything was warm and still. Grandad gave Evie a big goodnight hug. She put on her softest pyjamas and climbed into her own snug bed, with its soft, squashy pillow. "What a night," Evie yawned. "Tomorrow, we'll have another adventure." And with a smile, Evie closed her eyes and drifted off to sleep. Goodnight, Evie.
 
-[14] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
 
-[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+============================================================
+AC24: Evie, Noah and the Boastful Toad
+============================================================
+[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen. Evie and Noah were clever and good at lots of things, and they liked Evie and Noah to know it. Sometimes they showed off just a little bit too much.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. And where were they going? All the way to the jungle!
+
+[4] They floated over fields and forests, rivers and towns, so quietly that they could hear the birds singing below. Below, the jungle spread out in every shade of green, and bright birds rose from the treetops as they came near. Then the balloon drifted gently down, and landed in the jungle, with a soft bump.
+
+[5] Nearby lived Mother Elephant, who knew this place well.
+
+[6] Before long, they came to a wobbly rope bridge across the river, and sitting right in the middle of it was an enormous toad called Bertram, as big as an armchair and twice as lumpy. "This is MY bridge!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram. "Not you, not you, and not even a flea!"
+
+[7] Evie and Noah tried asking nicely. "Please will you let us past?" "NO," croaked Bertram. So Evie and Noah tried their biggest, friendliest smile. "NO!" croaked Bertram, even louder. "We'll have to be clever," whispered Evie. "Very clever indeed."
+
+[8] Then Evie and Noah tried tiptoeing round the side. But Bertram stuck out one big, lumpy foot. "I SAW that!" he croaked. "Croak, croak, nobody gets past me!" sang Bertram again, grinning. "Not you, not you, and not even a flea!"
+
+[9] Evie and Noah had a magical power: they could fly! Just a little hop, and they would float up into the air, as light as a balloon. Evie and Noah tried flying over the top, but Bertram puffed out a great big breath, and blew them gently back down again. "We'll have to be clever instead," said Noah.
+
+[10] "I can do it better than anybody," said Noah, puffing out his chest. Then he heard how loud he sounded, all on his own, and it didn't feel very nice at all.
+
+[11] Just then, Mother Elephant came by. "You should have seen him at teatime," she said. "He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him."
+
+[12] Evie and Noah thought, and thought, and thought. Then they noticed something: Bertram kept puffing out his chest and turning this way and that, so that Evie and Noah could admire him properly. "He loves showing off," whispered Evie. "I've got an idea."
+
+[13] "Bertram," said Noah, "I bet you can't count all the way to a hundred with your eyes shut." "Of course I can!" croaked Bertram. He shut his eyes tight. "One... two... three..." And by the time he got to a hundred, Evie and Noah were safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. "Clever, very clever," he said. "Next time, just say hello, and I'll hop out of the way." "There's always a clever way past," said Evie. "Croak, croak," sang Bertram. "You got past me, and so did the flea!"
+
+[14] Before going home, Evie and Noah waved to Mother Elephant. "Thank you for helping," said Evie and Noah. "Goodnight." Mother Elephant waved back. "Goodnight, Evie and Noah," said Mother Elephant. "Sleep well."
+
+[15] Before they set off for home, Noah thought about Mother Elephant. "You were really good today," he said, and Mother Elephant beamed.
+
+[16] Then the balloon carried them home, drifting slowly through the starry sky.
+
+[17] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
 
 
 ============================================================
 KEY
 ============================================================
 
-AC01  heroes Evie; with Grandad (Grandad stayed at home this time); place asked jungle; adventure trick; length medium
+AC01  heroes Evie; with Grandad (Grandad stayed at home this time); place asked japan; adventure trick; length short
      extras 0: none
 
-AC02  heroes Noah; with Grandad (Grandad stayed at home this time); place asked mountain; adventure lullaby; length medium
-     extras 1: season bonfire
+AC02  heroes Noah; with Grandad; place asked river; adventure treasure; length short
+     extras 1: power shrink
 
-AC03  heroes Evie, Noah; with Grandad; place asked farm; adventure teddy; length medium
-     extras 2: worry dark; strength goodfriend
-
-AC04  heroes Noah; with Grandad (Grandad stayed at home this time); place asked farm; adventure treasure; length medium
-     extras 0: none
-
-AC05  heroes Evie; with Grandad (Grandad stayed at home this time); place asked planet; adventure elves; length medium
-     extras 1: quirk clumsy
-
-AC06  heroes Evie, Noah; with Grandad; place asked garden; adventure lullaby; length long
-     extras 2: quirk clumsy; theme thanks
-
-AC07  heroes Evie; with Grandad; place asked palace; adventure teddy; length medium
-     extras 0: none
-
-AC08  heroes Noah; with Grandad; place asked park; adventure den; length medium
-     extras 1: theme yourself
-
-AC09  heroes Evie, Noah; with Grandad; place asked usa; adventure teddy; length long
+AC03  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked farm; adventure duckling; length short
      extras 2: quirk clumsy; power magic
 
-AC10  heroes Noah; with Grandad (Grandad stayed at home this time); place asked forest; adventure trick; length short
+AC04  heroes Noah; with Grandad (Grandad stayed at home this time); place asked forest; adventure alien; length long
      extras 0: none
 
-AC11  heroes Evie; with Grandad (Grandad stayed at home this time); place asked toyshop; adventure teddy; length medium
-     extras 1: quirk clumsy
+AC05  heroes Evie; with Grandad; place asked palace; adventure den; length medium
+     extras 1: object stone
 
-AC12  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked moon; adventure alien; length medium
-     extras 2: quirk clumsy; strength kind
-
-AC13  heroes Evie; with Grandad; place asked river; adventure lullaby; length medium
-     extras 0: none
-
-AC14  heroes Noah; with Grandad (Grandad stayed at home this time); place asked sea; adventure alien; length medium
-     extras 1: power magic
-
-AC15  heroes Evie, Noah; with Grandad; place asked museum; adventure den; length long
-     extras 2: worry jealous; power shrink
-
-AC16  heroes Noah; with Grandad (Grandad stayed at home this time); place asked dino; adventure treasure; length short
-     extras 0: none
-
-AC17  heroes Evie; with Grandad (Grandad stayed at home this time); place asked river; adventure alien; length medium
-     extras 1: power reader
-
-AC18  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked museum; adventure wishes; length long
-     extras 2: worry giveup; quirk clumsy
-
-AC19  heroes Evie; with Grandad; place asked palace; adventure teddy; length short
-     extras 0: none
-
-AC20  heroes Noah; with Grandad (Grandad stayed at home this time); place asked park; adventure wishes; length short
-     extras 1: quirk clumsy
-
-AC21  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked france; adventure den; length medium
-     extras 2: worry jealous; theme patience
-
-AC22  heroes Noah; with Grandad (Grandad stayed at home this time); place asked planet; adventure duckling; length medium
-     extras 0: none
-
-AC23  heroes Evie; with Grandad; place asked palace; adventure wishes; length long
-     extras 1: worry showoff
-
-AC24  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked northpole; adventure alien; length medium
+AC06  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked river; adventure elves; length short
      extras 2: quirk clumsy; season bonfire
+
+AC07  heroes Evie; with Grandad (Grandad stayed at home this time); place asked sea; adventure duckling; length medium
+     extras 0: none
+
+AC08  heroes Noah; with Grandad (Grandad stayed at home this time); place asked forest; adventure duckling; length medium
+     extras 1: quirk clumsy
+
+AC09  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked castle; adventure wishes; length long
+     extras 2: strength goodfriend; power clever
+
+AC10  heroes Noah; with Grandad (Grandad stayed at home this time); place asked space; adventure treasure; length medium
+     extras 0: none
+
+AC11  heroes Evie; with Grandad (Grandad stayed at home this time); place asked museum; adventure elves; length long
+     extras 1: quirk clumsy
+
+AC12  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked dino; adventure alien; length short
+     extras 2: worry screens; theme teamwork
+
+AC13  heroes Evie; with Grandad; place asked garden; adventure trick; length short
+     extras 0: none
+
+AC14  heroes Noah; with Grandad (Grandad stayed at home this time); place asked desert; adventure wishes; length medium
+     extras 1: theme loyalty
+
+AC15  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked park; adventure teddy; length medium
+     extras 2: worry dark; object stone
+
+AC16  heroes Noah; with Grandad (Grandad stayed at home this time); place asked faraway; adventure trick; length medium
+     extras 0: none
+
+AC17  heroes Evie; with Grandad (Grandad stayed at home this time); place asked farm; adventure teddy; length long
+     extras 1: power water
+
+AC18  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked palace; adventure lullaby; length long
+     extras 2: worry waiting; season christmas
+
+AC19  heroes Evie; with Grandad (Grandad stayed at home this time); place asked museum; adventure alien; length medium
+     extras 0: none
+
+AC20  heroes Noah; with Grandad; place asked garden; adventure trick; length long
+     extras 1: quirk clumsy
+
+AC21  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked forest; adventure duckling; length long
+     extras 2: quirk clumsy; strength generous
+
+AC22  heroes Noah; with Grandad (Grandad stayed at home this time); place asked kenya; adventure treasure; length medium
+     extras 0: none
+
+AC23  heroes Evie; with Grandad (Grandad stayed at home this time); place asked toyshop; adventure wishes; length long
+     extras 1: quirk clumsy
+
+AC24  heroes Evie, Noah; with Grandad (Grandad stayed at home this time); place asked jungle; adventure trick; length long
+     extras 2: worry showoff; power fly
