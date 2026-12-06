@@ -1,0 +1,52 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: simplify instead of patch, comments
+
+1. Hard limit two extras: agree. Make stops offering third, plain note. Parent choice honoured up to two.
+2. Adventure places: agree, but broad suitability, not narrow. Use groups:
+HOME garden park forest river beach farm zoo
+INDOOR castle palace toyshop museum
+OUTDOOR mountain desert jungle northpole france australia kenya japan usa faraway dino
+WATER sea river beach
+SPACE moon space planet
+MAGIC fairyland giantland witchland pudding
+All = HOME+INDOOR+OUTDOOR+MAGIC, not WATER/SPACE unless listed.
+
+staircase: INDOOR castle palace museum, MAGIC
+compass: All+SPACE
+bell: All
+postbox: HOME INDOOR OUTDOOR MAGIC
+shrinkgiant: fairyland only (already)
+shadow: All+SPACE
+recipe: HOME INDOOR OUTDOOR MAGIC
+echo: All+SPACE
+upsidedown: All+SPACE+WATER
+clockwork: INDOOR HOME MAGIC
+comet: All+SPACE
+teddy: All
+storm: HOME OUTDOOR WATER MAGIC, not INDOOR/SPACE
+door: All
+bean: HOME OUTDOOR MAGIC
+wishes: All+SPACE+WATER
+elves: HOME INDOOR MAGIC
+treasure: All+WATER
+birthday: HOME INDOOR OUTDOOR MAGIC
+rainbow: HOME OUTDOOR WATER MAGIC
+duckling: HOME river beach farm park forest MAGIC
+lullaby: All+WATER
+trick: All
+tries: All
+oops: All
+den: HOME forest park garden MAGIC
+star: All+SPACE
+race: HOME OUTDOOR MAGIC
+poorly: HOME INDOOR MAGIC WATER
+alien: All+SPACE
+crown: INDOOR castle palace museum MAGIC OUTDOOR
+egg: All
+christmas: HOME INDOOR OUTDOOR northpole MAGIC
+easter: HOME OUTDOOR MAGIC
+
+3. Form changes: disagree Fairy Land only. Form must suit place: merfolk sea/river/beach, mice museum/toyshop/castle/palace, gnomes garden/forest, knights castle/palace, pixies fairyland. Filter form-place match, keep tradition.
+Keep hero kinds agree.
+Extra cut: detachable object beats (beans/cloak/bootees) only when they find/help solve, else set aside.
