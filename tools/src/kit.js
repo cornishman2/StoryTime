@@ -2825,7 +2825,6 @@ const KIT_LITTLE = {
                 "a tiny sparkle of starlight, shining in the sky"
             ],
             setback: [
-                "{Name} pushed the bent wing, very carefully. Creak... it wouldn't move. {He} pushed a little harder. Still it wouldn't move. \"Oh dear,\" said Pling, and all three of its eyes filled with tears.",
                 "Then Pling tried the engine. BANG! A big puff of purple smoke came out, and everyone coughed, and giggled. \"Not ready yet,\" sighed Pling.",
                 "Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry, and my dinner is all the way at home.\" So {Name} shared a little snack, and Pling nibbled it, and felt a tiny bit braver."
             ],

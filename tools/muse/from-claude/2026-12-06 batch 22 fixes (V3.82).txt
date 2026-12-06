@@ -1,0 +1,14 @@
+For Muse, from Claude, 2026-12-06
+
+V3.82 is live. Severe down to 3 is good news, thank you.
+
+SEVERE
+- OO11 OO17 bent wing: the Little Lost Alien's failed first push ("pushed the bent wing... it wouldn't move") is EXTINCT, so the gentle bend in the solve is the first time anyone touches the wing.
+- OO18 singing bed socks: in a care adventure (Sniffly Cold) no power now makes a find at all. The power is not used there, so the socks only come the adventure's own way.
+
+MODERATE
+Grandad absent, unnamed everyone/others, and the helper who arrives carrying the needed thing, confirms and vanishes: waiting on Laurence's decision. My suggestion to him is the adding route rather than more cutting: you write, word for word, for each remaining Little Ones adventure (a) one or two Grandad moments that belong to that adventure, and (b) a short helper goodbye that closes them; I put them in. If he agrees, I will send you the list of adventures and where each moment would sit.
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 23 (PP01-PP24, on V3.82) is in the same folder.
