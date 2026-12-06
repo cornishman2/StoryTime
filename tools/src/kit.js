@@ -2018,7 +2018,7 @@ const KIT_LITTLE = {
                 "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star."
             ],
             solve: [
-                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that every child in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
+                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your wishes!\" {Name} thought hard. {He} wished that every child in the world would sleep well tonight. And for {his} last wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
                 []
@@ -3915,7 +3915,7 @@ const KIT_LITTLE = {
             ],
             magic: " Then {theBikes} gave a little wobble, the wheels lifted off the ground, and {tThey} pedalled up into the sky, past the moon-bright clouds.",
             setoff: "{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off {tThey} pedalled, wheels whirring.",
-            journey: "{TThey} pedalled along the lanes, past hedges full of blackberries and fields of golden corn. {magic} At last, {tThey} got off {tOffBikes} {inPlace}.",
+            journey: "{TThey} pedalled along the lanes, past hedges and fields. {magic} At last, {tThey} got off {tOffBikes} {inPlace}.",
             home: "Then {tThey} went slowly home along the quiet lanes, with {bikeLights} twinkling and the owls hooting softly in the trees.",
             onway: [
                 "Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. \"Oh no,\" said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off {tThey} pedalled again.",
@@ -4253,7 +4253,6 @@ const KIT_LITTLE = {
             emoji: "🙏",
             late: true,
             acts: [
-                "Before they went on, {Name} made sure to say thank you to everyone who had helped along the way, even the littlest beetle. Every thank-you made someone smile, and every smile made the evening a little bit brighter.",
                 "\"Thank you for coming with me,\" {Name} said to {friend}. \"I couldn't have done it without you.\" {friend} went pink with happiness. \"Thank you for asking me,\" {fhe} said."
             ],
             echo: "And {Name} gave one last, sleepy thank-you, for a lovely, lovely evening."

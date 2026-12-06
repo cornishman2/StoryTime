@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.93';
+const APP_VERSION = '3.94';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1229,7 +1229,7 @@ function buildStory(o) {
     const homeAfter = !sh.fiction && chs.length && ppl.length ? members.filter(m => m.char && /garden/i.test(m.home || '')) : [];
     if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
     else if (T) { if (tok.changeBack) { put(String(tok.changeBack).replace(/^On the way, /, 'As {tThey} set off for home, '), 'gback'); glue(soloTr(T.home), 'thome.' + transK); } else put(soloTr(T.home), 'thome.' + transK); }   // V1.17: the magic fades before they land   // home the way they came, and the magic fades on the way
-    else if (n >= 2) add(kit.goingHome, 'home');
+    else if (n >= 2) { const gh = kit.goingHome.filter(t => !/\{helper/.test(t) || segs.some(x => /^helper\./.test(x))); add(gh.length ? gh : kit.goingHome, 'home'); }   // V3.94: no goodbye from a helper never met (Muse)
     if (homeAfter.length) {   // e.g. Wolfy trots off to his kennel, and the children go to bed
         put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
         setCast(members.filter(m => !m.char));
@@ -1455,12 +1455,12 @@ function buildStory(o) {
             return pre + cp + (vb ? (c.length > 1 ? ({ was: ' were', has: ' have' })[vb] : ' ' + vb) : ''); })).join(''); }); }   // V3.76: "everyone" is named (Muse: no unnamed everyone)
     parts.forEach((t, i) => { parts[i] = t.replace(/,? (and floated gently back down )?to tell everyone\b/g, (m, f) => f ? ' and floated gently back down' : ''); });   // V3.81: nobody to tell (Muse)
     if (P.helperShort && segs.some(x => /^helper\./.test(x))) { const hs = String(P.helperShort), esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), hi = parts.findIndex(p => p.includes(hs)), said = parts.some((p, k) => k > hi && p.includes(hs) && /goodbye|Goodbye|Goodnight|goodnight|Time to go home|waved/.test(p));
-      if (hi >= 0 && !said) { const HL = T ? String(fill(T.gate ? kit.gateText.home : soloTr(T.home)) || '').slice(0, 24) : ''; let ti = HL ? parts.findIndex((p, k) => k > hi && p.startsWith(HL)) : -1; if (ti < 0) ti = parts.findIndex((p, k) => k > hi && /^(Then |And then )?(they|he|she|[A-Z][a-z]+( and [A-Z][a-z]+)?) (went (slowly )?home|went back indoors|walked home)/.test(p)); if (ti < 0) ti = parts.length - 1; { const qi = parts.findIndex((p, k) => k > hi && k < ti && /^🤔/.test(p)); if (qi >= 0) ti = qi; } const nm = tok.Name || names[0];
+      if (hi >= 0 && !said) { const HL = T ? String(fill(T.gate ? kit.gateText.home : soloTr(T.home)) || '').slice(0, 24) : ''; let ti = HL ? parts.findIndex((p, k) => k > hi && p.startsWith(HL)) : -1; if (ti < 0) ti = parts.findIndex((p, k) => k > hi && /^(Then |And then )?(they|he|she|[A-Z][a-z]+( and [A-Z][a-z]+)?) (went (slowly )?home|went back indoors|walked home)/.test(p)); if (ti < 0) ti = parts.length - 1; { const qi = parts.findIndex((p, k) => k > hi && k < ti && /^🤔/.test(p)); if (qi >= 0) ti = qi; } const nm = tok.Name || names[0]; while (ti - 1 > hi && /^Before (they|he|she|[A-Z][a-z]+( and [A-Z][a-z]+)?) set off for home/.test(parts[ti - 1])) ti--;
         parts.splice(ti, 0, `Before going home, ${nm} waved to ${hs}. "Thank you for helping," said ${nm}. "Goodnight." ${hs} waved back. "Goodnight, ${nm}," said ${hs}. "Sleep well."`); if (papa) { const pn = cap(String(papa.name).trim()), L0 = parts.length - 1; if (!parts.slice(-2).some(p => p.includes(pn))) { const f0 = parts[L0], k0 = f0.search(/[.!?] [A-Z]/), hug = `${pn} gave ${nm} a goodnight cuddle.`; parts[L0] = k0 > 0 && !/asleep|Sweet dreams|Goodnight|closed (his|her|their) eyes/.test(f0.slice(0, k0 + 1)) ? f0.slice(0, k0 + 2) + hug + ' ' + f0.slice(k0 + 2) : hug + ' ' + f0; } } } }   // V3.90: Muse's helper farewell, word for word (the grown-up still says goodnight)
     { const EV = /\b(everyone|everybody|Everyone|Everybody)\b/, SOME = /\b(others|someone|somebody|Someone|Somebody|anyone)\b/, pn0 = papa ? cap(String(papa.name).trim()) : '', home0 = /staying at home tonight/.test(parts.join(' '));
       parts.forEach((t, i) => { if (/^🤔/.test(t) || /\n/.test(t)) return; const cast0 = names.concat(pn0 && !home0 && parts.slice(0, i + 1).join(' ').includes(pn0) ? [pn0] : []);
         const segsQ = t.split(/("[^"]*")/); for (let g = 0; g < segsQ.length; g += 2) { let seg = segsQ[g]; if (!seg) continue;
-          seg = seg.split(/(?<=[.!?])\s+/).map(x => /\b(wrapped|mittens|scarves|hats|coats|boots|pyjamas|wellies|shivered)\b/.test(x) ? x : x.replace(/\b(everyone|everybody|Everyone|Everybody)\b(\s+(was|has|is)\b)?/g, (m, w, x2, v) => { const nm = /^E/.test(w) ? cap(andList(cast0)) : andList(cast0); return nm + (v ? (cast0.length > 1 ? ({ was: ' were', has: ' have', is: ' are' })[v] : ' ' + v) : ''); })).join(' ');
+          seg = seg.split(/(?<=[.!?])\s+/).map(x => /\b(wrapped|mittens|scarves|hats|coats|boots|pyjamas|wellies|shivered)\b/.test(x) ? x : x.replace(/\b(everyone|everybody|Everyone|Everybody)\b(?! (else|in |who|they |he |she |we |you |I |nearby|around|below|at |on ))(\s+(was|has|is)\b)?/g, (m, w, x0, x2, v) => { const nm = /^E/.test(w) ? cap(andList(cast0)) : andList(cast0); return nm + (v ? (cast0.length > 1 ? ({ was: ' were', has: ' have', is: ' are' })[v] : ' ' + v) : ''); })).join(' ');
           if (SOME.test(seg)) { const ss = seg.split(/(?<=[.!?])\s+/), first = g > 0, last = g < segsQ.length - 1; seg = ss.filter((x, k) => !(SOME.test(x) && !(first && k === 0) && !(last && k === ss.length - 1))).join(' '); if (segsQ[g].startsWith(' ') && !seg.startsWith(' ')) seg = ' ' + seg; if (/\s$/.test(segsQ[g]) && !/\s$/.test(seg)) seg += ' '; }
           segsQ[g] = seg; }
         parts[i] = segsQ.join('').replace(/\s{2,}/g, ' ').trim(); }); for (let i = parts.length - 1; i >= 0; i--) if (!parts[i]) parts.splice(i, 1); }   // V3.92: an unnamed crowd in the narration is named, or the sentence goes; speech is never touched (Muse)

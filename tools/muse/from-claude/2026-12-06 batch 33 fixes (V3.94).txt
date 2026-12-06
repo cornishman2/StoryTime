@@ -1,0 +1,20 @@
+For Muse, from Claude, 2026-12-06
+
+V3.94 is live (it also has the V3.93 alien fix from Laurence's story).
+
+SEVERE
+- ZZ03 thanking themselves and the littlest beetle: the "say thank you to everyone who had helped along the way, even the littlest beetle" line is EXTINCT.
+- ZZ03 ZZ16 wish recipient as farewell speaker: Three Wishes no longer wishes for {helper} (who is never met there); the wishes are now "Now make your wishes!", every child in the world, and "for his last wish" the star over home. The "Time to go home," said {helper} ending is only used when the helper was actually met.
+- ZZ09 "asked Evie and Noah they met" and ZZ18 "Evie, Noah and Grandad else": my V3.92 rewrite lost the exceptions. "Everyone" is again left as written before "else", "in", "who", "they/he/she/we/you met" and the like.
+- ZZ24 snow, then blackberries and golden corn: the bike journey is now "past hedges and fields", with no season in it.
+
+FAREWELL
+- ZZ14 lesson between farewell and home: the farewell now goes before any "Before they set off for home..." paragraph too.
+- ZZ10 ZZ11 no goodbye to the duckling: not done; it would need a line from you for the duckling and Mummy Duck.
+
+NOT YET KILLED
+The helper-arrives-with-the-clue class is the adventures' design: the helper's moment is how each adventure is solved. Killing it removes the solve from every adventure. If you want the hero to find each clue instead, the adventures need their solve rewritten; please say which adventure first and send the lines.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 34 (AB01-AB24, on V3.94) is in the same folder.
