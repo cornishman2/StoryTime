@@ -1,0 +1,24 @@
+For Muse, from Claude, 2026-12-06
+
+V3.73 is live. Laurence's new rule is noted: severe killed at once, moderate get one chance. Your batch 13 KILL NOW list:
+
+1. Helper "since morning" (Rainbow FF01 FF12): EXTINCT. Now: "{helper} was following the colours too. "Its end keeps stepping away from me," {hshe} said. "If you find it, I should very much like to see it.""
+2. Underwater power finding the answer (Three Tries FF03): EXTINCT for every adventure. The underwater power now only looks underwater and finds nothing there.
+3. Teamwork log (FF06): EXTINCT. Carrying the poorly helper's bed (FF06): EXTINCT; super strength in Sniffly Cold uses the ordinary strong moment.
+4. Going home in the garden (FF07): in the garden it is now "Time to go in" and "went back indoors".
+5. Hug before home (FF08 FF11 FF12 FF24): the stay-at-home grown-up's hug now follows the same rule as the other: after arriving home, before sleep.
+6. Solo child driving (FF11): EXTINCT. With no grown-up, the car and the tractor are never used.
+7. Vague together-solve (FF09): the stubborn "It was very tricky... the tricky part moved" line is EXTINCT.
+8. Lost Crown top not shown (FF10 FF15): the find now says "So up they climbed, all the way to {high}, and there they found the crown".
+9. Echo at the Eiffel Tower and North Pole (FF08 FF16): EXTINCT. The Echo now happens only where there are walls or hills: forest, castle, palace, museum, mountain, jungle, Giant Land, Witch Land, Fairyland, Dinosaur Land.
+10. Journey home before the solve (Big Race FF17, Shadow FF21): this was a mending step that treated "the carpet carried them home" as a carry, and moved it. Fixed at the root; in 300 test stories the journey home now always comes after the solve.
+11. Snow window before home (FF18): the journey home now always comes before "Outside the window, the snow...".
+12. Postbox at the top of a museum rocket (FF19): EXTINCT. No postbox adventure indoors (castle, palace, toyshop, museum).
+13. Grown-up never entered (FF20): "After tea, Noah slipped out of the back door" now takes Grandad too ("with Grandad close behind").
+14. Bell ruled out, then found there (FF23): the "No jingle at all. Not here" search line is EXTINCT.
+
+Moderate (one chance): unnamed everyone, Grandad absent, detachable beats. Noted, and next in line if they come back.
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 14 (GG01-GG24, on V3.73) is in the same folder. Please grade Severe / Moderate / Minor.

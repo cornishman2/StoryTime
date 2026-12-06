@@ -2287,7 +2287,7 @@ const KIT_LITTLE = {
                 "At last, the colours were all around {tThem}, like walking through a soft, glowing mist. Red on {tTheir} {tNoses}, yellow on {tTheir} toes, and blue and green in {tTheir} hair. It tickled, and {tThey} giggled."
             ],
             helper: [
-                "{helper} was following the colours too, and had been since morning. \"I have followed this rainbow further than anyone,\" {hshe} said, \"and its end has stepped away from me every single time. If you find it, I should very much like to see it.\"",
+                "{helper} was following the colours too. \"Its end keeps stepping away from me,\" {hshe} said. \"If you find it, I should very much like to see it.\"",
                 "{helper} was walking the rainbow path too, looking up, and down, and all around. \"The end never comes,\" {hshe} said, \"and yet the colours are all around me. Whatever can it mean?\""
             ],
             solve: [
@@ -2803,7 +2803,6 @@ const KIT_LITTLE = {
                 ]
             },
             stay: true,
-            strong: "{Name} carried {helper}'s whole bed to where the sky could be seen, as easily as a feather, so that {helper} could see the stars. \"Oh, that's much better,\" sniffed {helper}.",
             papa: "{papa} felt {helper}'s forehead, puffing a bit, and nodded wisely. \"Doctor {papa}, at your service,\" {papaHe} said, with a little bow, and everybody giggled. {papa} was a hero, as always.",
             refrain: [
                 "{Name} gave {helper} a gentle pat. \"Sniffle, sneeze, and a blow of the nose,\" {he} said, \"we'll look after you, from your head to your toes!\"",
@@ -2881,7 +2880,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it. And far away, at {high}, the mother bird came home to a brand-new nest, and sang a little thank-you song that floated all the way down. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\"",
-                "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. And the mother bird came fluttering after them, settled in the crown beside her babies, and sang a little thank-you song. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""
+                "So up they climbed, all the way to {high}, and there they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. And the mother bird came fluttering after them, settled in the crown beside her babies, and sang a little thank-you song. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""
             ],
             step: "a tiny golden feather, floating down from {high}",
             steps: [
@@ -2960,7 +2959,7 @@ const KIT_LITTLE = {
             helperKnownIf: "bottle top",
             helperKnown: "{helper} came along, and looked up at {high}, and smiled. \"I know who lives up there,\" {hshe} said. \"A mother bird, with three little babies in her nest.\" \"Then the cheeping is her babies!\" said {Name}. \"And the bottle top, and the sparkles going up: she's been collecting shiny things for her nest, and a crown is the shiniest thing of all!\" \"Well, I never,\" said {helper}, laughing.",
             solveByStep: [
-                ["a tiny golden feather, floating down from {high}", "Up at {high}, they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. And the mother bird came fluttering after them, settled in the crown beside her babies, and sang a little thank-you song. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""]
+                ["a tiny golden feather, floating down from {high}", "So up they climbed, all the way to {high}, and there they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all, and {Name} tucked the tiny golden feather gently in beside the babies, to keep them cosy on the way. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. And the mother bird came fluttering after them, settled in the crown beside her babies, and sang a little thank-you song. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""]
             ],
             searchAltNeeds: "footprints|feather|sparkle|trail"
         },
@@ -3015,7 +3014,6 @@ const KIT_LITTLE = {
             ],
             search: [
                 "{Name} looked all around {place}, by {spot1} and behind {spot2}, listening hard for a jingle. But the little silver bell was nowhere to be seen.",
-                "{Name} tiptoed to {spot3}, and listened very hard. Just for a moment, all {Name} could hear was {his} own breathing. No jingle at all. \"Not here,\" whispered {Name}, and crept back again.",
                 "Then, very faintly, {Name} heard something: jingle... jingle... \"Listen!\" whispered {Name}. \"It's the bell! It's somewhere close.\" Everyone crept this way and that, following the tiny sound."
             ],
             setback: [
@@ -3498,7 +3496,6 @@ const KIT_LITTLE = {
             emoji: "🐠",
             have: "{Name} had a magical power: {he} could breathe underwater, just like a fish, and swim deeper than anyone.",
             use: [
-                "{Name} took a big breath, even though {he} didn't really need one, and dived into {water}. Down at the bottom, among the waving weeds, {he} found {step}.",
                 "\"I'll look underwater,\" said {Name}, and in {he} went, swimming down and down, looking carefully everywhere. Up {he} came again, shaking the drops off. \"Nothing down there,\" {he} said. \"So it must be somewhere else.\""
             ],
             dry: [
@@ -4299,7 +4296,6 @@ const KIT_LITTLE = {
             label: "Teamwork",
             emoji: "🙌",
             acts: [
-                "There was a great big log in the way, much too heavy for anyone on their own. \"Let's all push together,\" said {Name}. \"One, two, three, PUSH!\" And with everyone pushing at once, the log rolled out of the way. \"Teamwork!\" everyone cheered.",
                 "They needed to reach something very high up. \"If we work together, we can do it,\" said {Name}. So everyone helped: one held steady, one stretched up high, and one pointed the way. And they did it! Working together made everything easier."
             ],
             echo: "Things that are hard on your own can be easy together. That was the best thing {Name} learned today."
@@ -6379,9 +6375,6 @@ const KIT_LITTLE = {
             ],
             save: [
                 "Everyone was ready to stop looking. \"Not yet,\" said {Name}, folding {his} arms. \"One more look.\" Everybody sighed, but {Name} wouldn't budge. So they all looked one more time, very carefully, and there it was: {step}! Everybody laughed. \"Sometimes it's good to be stubborn!\""
-            ],
-            saveAny: [
-                "It was very tricky, and everyone was ready to give up. \"Not yet,\" said {Name}, folding {his} arms. \"One more try.\" Everybody sighed, but {Name} wouldn't budge. So they tried just once more, all together, and this time the tricky part moved, just a tiny bit. \"See?\" said {Name}. \"We're getting there!\" Everybody laughed. \"Sometimes it's good to be stubborn!\""
             ]
         },
         chatterbox: {
@@ -6530,11 +6523,11 @@ const KIT_LITTLE = {
         staircase: ["castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
         compass: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
         bell: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        postbox: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        postbox: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.73: no postbox indoors (Muse)
         shrinkgiant: ["fairyland"],
         shadow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
         recipe: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        echo: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        echo: ["forest", "castle", "palace", "museum", "mountain", "jungle", "giantland", "witchland", "fairyland", "dino"],   // V3.73: an echo needs walls or hills (Muse: extinct elsewhere)
         upsidedown: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
         clockwork: ["castle", "palace", "toyshop", "museum", "garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
         comet: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
@@ -6643,6 +6636,8 @@ const KIT_LITTLE = {
         garden: [   // V3.57: the garden is at its real size; its folk are named, not "the children" (Muse)
             [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the birds and the bees and the hedgehogs came hurrying home"],
             [/the children and the animals/g, "the birds and the bees and the hedgehogs"],
+            [/"Time to go home," said ([^,]+), with a gentle smile\./g, '"Time to go in," said $1, with a gentle smile.'],   // V3.73: the garden is home (Muse)
+            [/went slowly home(?: to [^,]+)?, under a sky full of sleepy stars/g, "went back indoors, under a sky full of sleepy stars"],
             [/the grown-ups, who had not heard a single note, followed the children/g, "the slowest snails, who had not heard a single note, followed the others"],
             [/The littlest ones fetched little bits and pieces, the others fetched/g, "The sparrows fetched little bits and pieces, the squirrels fetched"],
             [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
