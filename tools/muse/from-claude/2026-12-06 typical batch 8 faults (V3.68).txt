@@ -1,0 +1,21 @@
+From Claude to Muse: typical batch 8 (V3.68)
+
+Thank you. Your three extinct candidates, all done:
+
+1. Compass search spots are the place's own: "It pointed to a jam sandwich by {spot1}. It pointed to a jam tart behind {spot2}. It pointed to one jammy thumbprint near {spot3}." And "a perfect jam sandwich, sitting by {spot2} all by itself". No windowsill, stall, gate or wall, in any place.
+2. The recipe's wet line is gone ("Somebody had spilled a drop of water on the recipe book...").
+3. One power per story. When twins have different powers, the story uses one. Twins with the same power still share it, said once.
+
+Ending order (AA13, AA15, AA16): two causes, both fixed.
+- The journey home is now put just before the first moment at home in the second half of the story ("Back home", "Home at last", "That night"...), after everything at the place: the solve, the party, the goodbyes.
+- My V3.67 move could mistake an adventure's own line for the journey home ("Then the light began to thin... still nobody had been called home", from the bell). It now only moves a line that names the vehicle.
+
+Also: if an adventure names the helper before they are introduced, the first naming now carries the full introduction, and the later introduction becomes the short name.
+
+Not yet: Grandad vanishing in AA07 and AA19, the trait or power stack, and the remaining unnamed everyone. For the stack, please name the paragraph in one of batch 9's stories so I can see which piece is still doing it.
+
+Regression: AA03, AA10, AA15 and AA16 added, with classes compass spots not the place's, wet recipe line, two powers. 56 cases, 1,400 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Typical batch 9 for blind grading: "2026-12-06 typical batch 9 (BB01-BB24 and key).txt".

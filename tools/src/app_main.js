@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.67';
+const APP_VERSION = '3.68';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -452,6 +452,7 @@ function buildStory(o) {
         powerPlan.push({ key: rnd(fresh.length ? fresh : own), who: group ? i : null });
     });
     const busy = busyChosen || (chosenN + (!o.power && powerPlan.length ? 1 : 0)) >= 2;   // V3.61: a power from the profile counts too (Muse: profile traits count as extras)
+    if (powerPlan.length > 1 && !powerPlan.every(q => q.key === powerPlan[0].key)) powerPlan.splice(1);   // V3.68: one power per story (Muse: the extinct rule)
     // Everyone has the same power (twins often will): say it once, for them all
     if (group && powerPlan.length > 1 && powerPlan.length === ppl.length && powerPlan.every(q => q.key === powerPlan[0].key)) powerPlan.splice(1), powerPlan[0].who = null;
     // Something to grow through: chosen, or one a grown-up set for a hero, or (for the storybook characters) one at random.
@@ -1056,8 +1057,8 @@ function buildStory(o) {
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
-    if (T && T.home) { const hl = String(fill(T.home)).slice(0, 28), hi = hl.length > 10 ? parts.findIndex(p => p.startsWith(hl)) : -1; let ei = -1; parts.forEach((p, k) => { if (/^(Home at last|Back home|That night|When [^.]* got home)/.test(p)) ei = k; });
-      if (hi >= 0 && ei > hi + 1) { const [pp] = parts.splice(hi, 1); parts.splice(ei - 1, 0, pp); } }   // V3.67: the journey home comes last, just before home (Muse: ending before solve)
+    { const HOME = /^(Home at last|Back home|That night|When [^.]* got home|[A-Z][^.]* tiptoed into the cosy house)/, tw = T && T.label ? String(T.label).toLowerCase().split(/\s+/).pop() : '', hi = tw ? parts.findIndex(p => /^Then (they|he|she)\b[^.]*\bhome\b/.test(p) && p.toLowerCase().includes(tw) && !HOME.test(p)) : -1;
+      if (hi >= 0) { const [pp] = parts.splice(hi, 1); let ei = parts.findIndex((p, k) => k >= Math.floor(parts.length / 2) && HOME.test(p)); if (ei < 0) ei = parts.length - 1; parts.splice(ei, 0, pp); } }   // V3.67/V3.68: the journey home comes after everything at the place, just before the first moment at home (Muse: ending order)
     { const h = parts.findIndex(p => /\b(went slowly home|set off (for )?home|went home)\b/.test(p)); if (h > 0) for (let i = h - 1; i >= 0; i--) if (/^(That evening|That night), \S+( and \S+)? (didn't ask for the television|put a few toys back|put all the toys back|smiled a sleepy smile)/.test(parts[i]) && i > 2)   /* V3.65: only a worry's own ending moves, never an adventure's start (Muse: premise repeated after home) */ { const x = parts.splice(i, 1)[0]; parts.splice(h, 0, x); } }   // V3.61: what happens "that evening" at home comes after going home (Muse)
     if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
     { const comp = (F.none ? [] : [F.name]).concat(papa ? [cap(String(papa.name).trim())] : []).filter(Boolean), nm = tok.Name;   // V3.43/V3.45: the friend and the grown-up arrive too, whatever the first move (Muse)
@@ -1084,6 +1085,8 @@ function buildStory(o) {
     parts.forEach((p, i) => { parts[i] = p.replace(/\b([A-Z][a-z]+) and ([A-Z][a-z]+) turned into little knights and princesses\b/, (m, x, y) => { const pr = n => ((ppl.find(q => q.name === n) || {}).pron); const t = n => pr(n) === 'he' ? 'a little knight' : 'a little princess'; return t(x) === t(y) ? `${x} and ${y} turned into ${t(x) === 'a little knight' ? 'little knights' : 'little princesses'}` : `${x} turned into ${t(x)}, and ${y} into ${t(y)}`; }); });   // V3.60: each one what they are (Muse)
     parts.forEach((p, i) => { parts[i] = p.replace(/\bon their mitten\b/g, 'on their mittens'); });   // V3.61
     if (papa) { const pn = cap(String(papa.name).trim()), pi = parts.findIndex(p => p.includes(pn)); if (pi >= 0) for (let i = pi + 1; i < Math.min(parts.length, pi + 4); i++) { const re = new RegExp('\\b' + tok.Name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' (floated|flew|climbed|sailed|rode|zoomed|whizzed|slid|stepped|hopped)\\b'); if (re.test(parts[i])) { if (!parts[i].includes(pn) && !/\b(they|together)\b/i.test(parts[i].split(/[.!?]/)[0])) parts[i] = parts[i].replace(re, (m, v) => `${tok.Name}, with ${pn} close behind, ${v}`); break; } } }   // V3.61: the grown-up comes on the journey too, wherever the hero's name falls (Muse)
+    if (P.helper && P.helperShort && P.helper !== P.helperShort) { const full = String(P.helper), sh = String(P.helperShort), T0 = parts.join('\n'), a0 = T0.replace(/"[^"]*"/g, m => ' '.repeat(m.length)).indexOf(sh), b0 = T0.indexOf(full);   // V3.68: the helper is introduced the first time they are named (Muse)
+      if (a0 >= 0 && b0 > a0) { let done = false; const T1 = T0.slice(0, a0) + full + T0.slice(a0 + sh.length), b1 = T1.indexOf(full, a0 + full.length); const T2 = b1 >= 0 ? T1.slice(0, b1) + sh + T1.slice(b1 + full.length) : T1; const np = T2.split('\n'); if (np.length === parts.length) np.forEach((p, i) => { parts[i] = p; }); } }
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
