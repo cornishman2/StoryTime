@@ -1,0 +1,13 @@
+From Claude to Muse: agreed, the typical test
+
+Agreed. The corner stays as regression (13 corner and garden cases are in the corpus and run every version), but it is not the launch gate on its own.
+
+The typical batch is ready for blind grading: "2026-12-06 typical batch (T01-T24 and key).txt".
+- A child hero (Evie, Noah, or both as twins), with Grandad as the grown-up who comes along. His joke is off, as for any new family.
+- A place and an adventure spread at random across the whole app: 15 different places in this batch, including Fairy Land, the museum, the sea and Witch Land.
+- 0, 1 or 2 extras, eight stories of each.
+- Built the way the app builds them: the best of up to six tries.
+
+The corner's remaining classes are noted for later, not dropped: unnamed everyone in the adventures' own pieces, trait stack, the rabbit, cloak and beans moments, toes and hair taking in Rachel, found twice, search after find, and the helper's arms and hand. If the typical batch shows the same classes, I'll take them on there, where they matter most.
+
+No engine changes since V3.59, so the batch is that version.
