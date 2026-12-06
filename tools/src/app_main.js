@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.64';
+const APP_VERSION = '3.65';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -594,7 +594,7 @@ function buildStory(o) {
         const full = GATED.test(String(id)) || /^(end|gnight|gback|thome)\b/.test(String(id));
         f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.split(/(?<=[.!?])\s+/).map(x => { const who = cast.filter(c => !x.includes(c) && !(aboutHero && names.includes(c))); if (!who.length) return x; const L = andList(who), pl = who.length > 1;   // never inside speech: "everyone makes mistakes" is meant
             const VB = full ? '\\w+ed|was|were|had|came|went|sat|ran|felt|saw|could|would|knew|stood|held|took|gave|got|began|fell|grew|made|found|said|wondered|listened|cheered|watched|clapped|stopped|turned' : 'laughed|giggled|gasped|cheered|clapped|sat|watched|listened|stopped|helped|smiled|waved|hugged|sang|danced|joined'; /* V3.63: in an adventure's own pieces, only the party's own reactions; a place's folk may be meant otherwise */
-            return x.replace(new RegExp("\\b(Everyone|everyone|Everybody|everybody)\\b(?! else)(?!'s)(?= (" + VB + ")\\b)( was\\b)?", 'g'), (m, e, v, w) => L + (w ? (pl ? ' were' : ' was') : '')).replace(/\b(everyone|everybody) turned back into themselves\b/gi, L + ' turned back into themselves'); }).join(' ')).join('');
+            return x.replace(/\b(everyone|everybody) turned back into themselves\b/gi, () => { const ch = who.filter(c => c !== hn && (names.includes(c) || (papa && c === cap(String(papa.name).trim())) || (!F.none && c === F.name))); return ch.length ? andList(ch) + ' turned back into themselves' : 'everyone turned back into themselves'; }).replace(new RegExp("\\b(Everyone|everyone|Everybody|everybody)\\b(?! else)(?!'s)(?= (" + VB + ")\\b)( was\\b)?", 'g'), (m, e, v, w) => L + (w ? (pl ? ' were' : ' was') : '')); /* V3.65: only those who changed turn back, never the helper (Muse) */ }).join(' ')).join('');
         if (!full && PLACE_FOLK[placeK]) { const fk = PLACE_FOLK[placeK]; f = f.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[.!?] )(Everyone|Everybody) (was|were)\b/g, (m, a, e, v) => a + cap(fk) + ' were').replace(/\b(everyone|everybody) (was|were)\b(?! (going|coming|ready))/g, fk + ' were')).join(''); }   /* V3.64: the place's own folk (Muse) */
         return f; };   // only in the telling (past tense); "everyone finds things hard" is a truth, not a crowd
     const orphan = (f, id) => GATED.test(String(id)) && /^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b|^[a-z]|^\W*(felt|was|were) /.test(f);   // V3.47: a beat whose opening was lost (Muse)
@@ -1052,7 +1052,7 @@ function buildStory(o) {
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
-    { const h = parts.findIndex(p => /\b(went slowly home|set off (for )?home|went home)\b/.test(p)); if (h > 0) for (let i = h - 1; i >= 0; i--) if (/^(That evening|That night), /.test(parts[i]) && i > 2) { const x = parts.splice(i, 1)[0]; parts.splice(h, 0, x); } }   // V3.61: what happens "that evening" at home comes after going home (Muse)
+    { const h = parts.findIndex(p => /\b(went slowly home|set off (for )?home|went home)\b/.test(p)); if (h > 0) for (let i = h - 1; i >= 0; i--) if (/^(That evening|That night), \S+( and \S+)? (didn't ask for the television|put a few toys back|put all the toys back|smiled a sleepy smile)/.test(parts[i]) && i > 2)   /* V3.65: only a worry's own ending moves, never an adventure's start (Muse: premise repeated after home) */ { const x = parts.splice(i, 1)[0]; parts.splice(h, 0, x); } }   // V3.61: what happens "that evening" at home comes after going home (Muse)
     if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)
     { const comp = (F.none ? [] : [F.name]).concat(papa ? [cap(String(papa.name).trim())] : []).filter(Boolean), nm = tok.Name;   // V3.43/V3.45: the friend and the grown-up arrive too, whatever the first move (Muse)
       if (comp.length && nm) { const lastIntro = Math.max(...comp.map(c => parts.findIndex(p => p.includes(c))));
@@ -2214,7 +2214,7 @@ function bodyMend(paras, plan, kind, hsw) {
 const FORMFIX = [
     [/\b(mermaids?|mermen|merman|merfolk|sea-sprites?)\b/, { feet: 'fins', foot: 'fin', legs: 'tail', leg: 'tail', toes: 'fins' }],
     [/\b(dinosaurs?)\b/, { hands: 'claws', hand: 'claw', fingers: 'claws', finger: 'claw' }, [[/\btiptoed\b/g, 'crept'], [/\btiptoe\b/g, 'creep'], [/\bclapped (their|his|her) (hands|claws)\b/g, 'stomped $1 feet'], [/\bclapped\b/g, 'stomped']]],   // V3.64: dinosaurs creep and stomp (Muse)
-    [/\b(mouse|mice|otters?|squirrels?|lion cubs?|kangaroos?|zebras?)\b/, { hands: 'paws', hand: 'paw', fingers: 'paws', finger: 'paw', shoulders: 'back', shoulder: 'back', arms: 'paws' }]
+    [/\b(mouse|mice|otters?|squirrels?|lion cubs?|kangaroos?|zebras?)\b/, { hands: 'paws', hand: 'paw', fingers: 'paws', finger: 'paw', shoulders: 'back', shoulder: 'back', arms: 'paws' }, [[/\b(both|two|one|little) hands?\b/g, (m, w) => w + (w === 'one' ? ' paw' : ' paws')]]]   // V3.65: hands without a his or her (Muse)
 ];
 function formMend(paras) {
     const a = paras.findIndex(p => /\bturned into\b/.test(p)); if (a < 0) return paras;

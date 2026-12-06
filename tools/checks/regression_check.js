@@ -54,7 +54,9 @@ const CASES={
  U09:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"space","problem":"compass","length":"medium"},
  U17:{"heroes":["kid:k1"],"papa":true,"place":"moon","problem":"easter","transport":"none","length":"medium"},
  U21:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"desert","object":"map","length":"medium"},
- U24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"sea","problem":"poorly","length":"medium"}
+ U24:{"heroes":["kid:k1","kid:k2"],"papa":true,"place":"sea","problem":"poorly","length":"medium"},
+ Y02:{"heroes":["kid:k2"],"papa":true,"place":"giantland","problem":"echo","naughty":"troll","length":"medium"},
+ Y17:{"heroes":["kid:k1"],"papa":true,"place":"space","problem":"upsidedown","worry":"missing","length":"medium"}
 };
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
@@ -128,8 +130,11 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(/on their mitten\b/.test(T))add('one mitten for two',id);
  if(/because there was empty/.test(T))add('grammar: there was empty',id);
  if(/red a pointy hat/.test(T))add('grammar: red a pointy hat',id);
- {const h=P.findIndex(p=>/\b(went slowly home|set off (for )?home|went home)\b/.test(p));if(h>0&&P.slice(3,h).some(p=>/^(That evening|That night), /.test(p)))add('that evening before going home',id);}
+ {const h=P.findIndex(p=>/\b(went slowly home|set off (for )?home|went home)\b/.test(p));if(h>0&&P.slice(3,h).some(p=>/^(That evening|That night), \S+( and \S+)? (didn't ask for the television|put a few toys back|put all the toys back|smiled a sleepy smile)/.test(p)))add('that evening before going home',id);}
  if(o.papa&&/A moonbeam came down/.test(T)&&!/with Grandad close behind/.test(T)&&!/Grandad[^.]*moonbeam|moonbeam[^.]*Grandad/.test(T))add('grown-up left out of the journey',id);
+ // V3.65
+ {const tb=(T.match(/[^.]*turned back into themselves[^.]*/)||[''])[0];const hs=(kit.places[PL]||{}).helperShort;if(hs&&tb.includes(hs))add('helper turned back',id+': '+tb.slice(0,100));if(/Grumble|Gobbo|Grizzle/.test(tb))add('naughty one turned back',id);}
+ {const h=P.findIndex(p=>/\b(went slowly home|set off (for )?home)\b/.test(p));if(h>=0&&P.slice(h+1).some(p=>/^(That evening|That night), [^.]*(was helping to look|floated up, up, up|when a voice)/.test(p)))add('premise after going home',id);}
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
