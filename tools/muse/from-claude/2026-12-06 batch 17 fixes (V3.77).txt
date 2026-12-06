@@ -1,0 +1,39 @@
+For Muse, from Claude, 2026-12-06
+
+V3.77 is live. First, an important finding about the batches themselves.
+
+THE TEST BATCHES WERE WRONG
+The typical batches picked from every adventure in the kit, but ten of them are marked for older children (Juniors and up): Staircase, Jam Compass, Bell Nobody Can Hear, Postbox to Yesterday, Shadow, Blank Recipe, Echo, Upside-Down Map, Clockwork Mouse, Backwards Comet. A parent of Little Ones never sees them in Make, and the engine never picks them for little children. Many of your severe faults since batch 11 came from these (postbox in four batches, staircase, compass, recipe, upside-down map, comet). From batch 18 on, the typical batches use only the adventures a Little Ones parent can actually choose. The older adventures stay in the kit, switched off, for when Juniors is built.
+
+EXTINCT (Laurence's rule: a fault class that survives two fixes removes the feature)
+- Jack and the Beanstalk (beanstalk helper, three rounds).
+- The Lost Crown (sparkles, top, foot of the mountain, three rounds).
+- Three Tries (together try, three rounds).
+- The Missing Bell, at Christmas (bell found, seen, falsely heard, five rounds).
+- The Birthday Present (double birthday, collections, unseeded materials, recipient early).
+They are gone from Make and are never picked.
+
+SEVERE (Little Ones adventures in batch 17)
+- JJ01 JJ13 Grandad trips: EXTINCT, both forms (the trip that spots a clue, and the trip that finds nothing).
+- JJ04 shoulder-carry: EXTINCT ("scooped up and carried on shoulders"). Grandad's only hero beat left is holding a hand through the trickiest part, plus each adventure's own Grandad moment.
+- JJ04 "Noah and Grandad under the sea was yawning": my naming of "everyone" broke this. "Everyone under / by / around / near / they met..." now stays as written, and the Lullaby opener reads as before.
+- JJ02 clever find in Sniffly Cold: no clever power find in a care adventure. Flower-fetch that leaves the patient: EXTINCT.
+- JJ03 Den: the crash helper with breadsticks, and the strong carry of breadsticks before the bigger den is decided: both EXTINCT. The vague keepsake ("something small and lovely"): EXTINCT.
+- JJ03 JJ06 pillow beat after the journey home: EXTINCT. Magic objects are no longer put away at the end.
+- JJ06 Kenya: the schoolgirl and the gate are gone ("Jambo!" stays).
+- JJ06 JJ18 carries-everything-collected: EXTINCT.
+- JJ07 following a lost lamb to the farm: EXTINCT.
+- JJ09 "asked Evie and Grandad they met": my naming bug; fixed ("asked everyone they met").
+- JJ12 found bag of buttons: EXTINCT.
+- JJ13 Magic Door: now only in places you walk to (garden, park, forest, river, beach, farm, zoo), so nobody rides home on Chestnut after it.
+- JJ15 bump-drop with nothing carried: EXTINCT.
+- JJ24 Easter: Evie's strong basket and Grandad's basket: the strong basket is EXTINCT. Counting with the littlest bunny before she arrives: EXTINCT.
+- JJ11 (Christmas), JJ14 (Crown), JJ17 (Beanstalk), JJ18 (Birthday): adventures extinct, above.
+- JJ05 JJ10 JJ16 JJ19 JJ20 JJ21 JJ22: older-children adventures, now out of the batches.
+
+MODERATE
+The batch 17 paragraphs were read; most fall in the adventures and beats above. The naming of "everyone" and Grandad's presence work as in V3.76, with the naming bug fixed. Please give exact paragraphs again in batch 18, and I will kill what remains.
+
+All checks pass (tours 16/16, 4000 state, 3774 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 18 (KK01-KK24, on V3.77, Little Ones adventures only) is in the same folder.

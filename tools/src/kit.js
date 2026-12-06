@@ -304,7 +304,6 @@ const KIT_LITTLE = {
             groundIn: "into the soft, muddy field",
             bridge: "a little wooden bridge over the stream",
             arrive: [
-                "One evening, {Name} followed a little lost lamb down the lane, all the way to the farm.",
                 "{Name} climbed over a stile, and there was the farm, with its big red barn and its fields full of sheep."
             ],
             there: [
@@ -711,7 +710,7 @@ const KIT_LITTLE = {
                 "{Name} tried to count the zebras, but they kept moving about, and all the stripes got muddled up.",
                 "{Name} watched the sun go down over the grassland, big and orange, like a giant glowing ball."
             ],
-            hello: "As {he} explored, {he} learned some new words. \"Jambo!\" said a smiling girl on her way home from school. \"Jambo!\" said {Name}. That's Swahili for hello. And when {Name} held the gate open for her, she said \"Asante!\", which means thank you.",
+            hello: "As {he} explored, {he} learned some new words. \"Jambo!\" said a smiling girl on her way home from school. \"Jambo!\" said {Name}. That's Swahili for hello.",
             heavy: "a great big boulder",
             snugPrep: "in",
             snugShort: "the shade",
@@ -2262,7 +2261,6 @@ const KIT_LITTLE = {
                 "And {Name} whispered it again, very softly: \"Hush, hush, not a peep, the party is a secret we must keep!\"",
                 "\"Happy birthday!\" laughed {Name}. \"No more hush and no more peep, that was the secret we had to keep!\""
             ],
-            papa: "{papa} carried everything they had collected, puffing a bit, very, very carefully, and didn't drop a single thing. {papa} was a hero, as always.",
             part: "The surprise party?",
             hard: "There was so much still to do, and the party was nearly here.",
             waitFor: "the party to start",
@@ -2636,8 +2634,7 @@ const KIT_LITTLE = {
                     "Then, just as one last little visitor squeezed in, the walls went creak... and the roof went crack... and the whole den went flump! Everybody tumbled out in a giggly heap. \"Oh dear,\" said {Name}. \"Our den was much too small.\""
                 ],
                 helper: [
-                    "Just then, along came {helper}. \"Is there room for me?\" {hshe} asked, and everybody laughed, because there wasn't even room for a beetle. \"Oh my,\" {hshe} said. \"What a lot of friends, and what a little den!\" \"You're not one too many!\" said {Name}. \"Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!\" \"Built by everyone it has to hold,\" said {helper}. \"I never thought of counting hands.\"",
-                    "Just then, along came {helper}, carrying an armful of {sticks}. \"I heard a crash,\" {hshe} said, \"and brought the strongest pieces I could find, to mend it.\" \"Don't mend it!\" said {Name}. \"Build it bigger! Every knocking friend is another pair of hands, and nobody should be left out. Not ever.\" \"Bigger, then!\" said {helper}. \"My armful is only the start.\""
+                    "Just then, along came {helper}. \"Is there room for me?\" {hshe} asked, and everybody laughed, because there wasn't even room for a beetle. \"Oh my,\" {hshe} said. \"What a lot of friends, and what a little den!\" \"You're not one too many!\" said {Name}. \"Nobody is. The den is too small. And look: every friend who knocks is another pair of hands. We shan't mend it. We'll build a bigger one, all together!\" \"Built by everyone it has to hold,\" said {helper}. \"I never thought of counting hands.\""
                 ],
                 solve: [
                     "So everybody helped. The littlest ones fetched little bits and pieces, the others fetched {leafy}, {Name} carried {sticks}, and {Name} showed everyone where they should go. Soon there was a great big den, with a good strong roof, a door wide enough for anybody, and room inside for everyone. \"There's always room for one more,\" said {Name}, and they all snuggled down together, and the tiny little visitor, who had knocked first of all, got the cosiest spot, right in the middle. \"The best part of a den is the door,\" said {Name}, \"because it opens.\"",
@@ -2645,7 +2642,6 @@ const KIT_LITTLE = {
                 ],
                 step: "a big pile of {sticks}",
                 steps: ["a big pile of {sticks}"],
-                strong: "{Name} carried the biggest, heaviest armful of {sticks}, as easily as a feather, ready for a new, bigger den.",
                 papa: "{papa} sat down among the fallen {sticks}, puffing a bit. \"Do you know,\" {papaHe} said, \"I think the next den should be big enough for me too.\" Everybody giggled, and {papa} was a hero, as always, for making them laugh.",
                 refrain: [
                     "\"Just right for {tUs},\" said {Name}. \"And if anyone knocks, we'll say: squeeze up, squeeze up, open the door, there's always room for one more!\"",
@@ -2769,8 +2765,7 @@ const KIT_LITTLE = {
             ],
             search: [
                 "{Name} plumped up the pillows, {friend} fetched a cosy blanket, and together they tucked {helper} in, nice and snug. Then they made a warm drink of honey and lemon, and blew on it, so it wasn't too hot.",
-                "{Name} fetched a big pile of soft tissues, and {helper} blew {hhis} nose, long and loud. \"Ahhh,\" {hshe} croaked. \"That's better.\"",
-                "\"What would make you feel better?\" asked {Name}. \"Some sunshine flowers,\" sniffed {helper}. \"They grow by {spot3}, and they always make me smile.\" So off they went to pick a big bunch, and {helper} smiled the moment {hshe} saw them."
+                "{Name} fetched a big pile of soft tissues, and {helper} blew {hhis} nose, long and loud. \"Ahhh,\" {hshe} croaked. \"That's better.\""
             ],
             helper: [
                 "{helper} sipped the warm drink, and gave a little smile. \"Now,\" {hshe} said in a croaky voice, \"the very best medicine of all is a story. Would you tell me one?\""
@@ -2792,8 +2787,7 @@ const KIT_LITTLE = {
             ],
             alone: {
                 search: [
-                    "{Name} plumped up the pillows, fetched a cosy blanket, and tucked {helper} in, nice and snug. Then {he} made a warm drink of honey and lemon, and blew on it, so it wasn't too hot.",
-                    "\"What would make you feel better?\" asked {Name}. \"Some sunshine flowers,\" sniffed {helper}. \"They grow by {spot3}, and they always make me smile.\" So off they went to pick a big bunch, and {helper} smiled the moment {hshe} saw them."
+                    "{Name} plumped up the pillows, fetched a cosy blanket, and tucked {helper} in, nice and snug. Then {he} made a warm drink of honey and lemon, and blew on it, so it wasn't too hot."
                 ],
                 solve: [
                     "So {Name} told {helper} a story, all about a brave little hero who went on an adventure, with all the funny voices. By the end, {helper}'s nose wasn't so red, and {hshe} was smiling a big smile. \"I feel better already,\" {hshe} said. \"The first medicine is asking,\" said {Name}."
@@ -3052,7 +3046,6 @@ const KIT_LITTLE = {
             ],
             search: [
                 "{Name} looked everywhere {inPlace}: by {spot1}, behind {spot2}, and in every nook and corner. {He} found a blue painted egg that somebody had already found, but no golden egg.",
-                "Then {Name} and the littlest bunny counted the painted eggs that had been found: one, two, three, four, five, six, seven. \"Seven,\" said {Name}. \"So only the golden one is still hiding.\"",
                 "Then {Name} had an idea. \"Let's ask the littlest bunny to help,\" {he} said. The littlest bunny was very small, with a very twitchy nose, and she hopped along beside them, sniffing at everything."
             ],
             setback: [
@@ -3081,7 +3074,6 @@ const KIT_LITTLE = {
                 "\"Hop, hop, hop, where can it be?\" said {Name}, hopping a little faster. \"Golden egg, golden egg, hiding from me!\"",
                 "\"Hop, hop, hop, and now we can see,\" said {Name}, \"a golden egg, for sharing, you and me!\""
             ],
-            strong: "The Easter Bunny's basket was very heavy, so {Name} carried it with {his} super strength, as easily as a feather, and held it so steadily that not a single egg rolled about.",
             fly: "{Name} flew up high and looked down over {place} for a glint of gold. But from up there, every bush and corner looked the same, and nothing shone. \"It must be tucked away somewhere,\" {he} said, and floated gently back down.",
             hard: "The golden egg was hidden so well, and the littlest bunny was getting sad.",
             part: "Finding the golden egg?",
@@ -3766,7 +3758,6 @@ const KIT_LITTLE = {
             emoji: "🫶",
             intro: "{Name} was kind and fun, but saying sorry felt very hard. The word always got stuck, somewhere between {his} tummy and {his} mouth.",
             wobble: [
-                "Oops! {Name} bumped right into {pal}, and down went everything {palHe} was carrying. {Name} knew {he} should say sorry, but the word got stuck, so {he} looked at {his} feet instead.",
                 "{Name} had been grumpy with {pal}, and {he} knew it. \"Sorry\" was right there, but it just wouldn't come out."
             ],
             overcome: [
@@ -3780,8 +3771,7 @@ const KIT_LITTLE = {
             intro: "{Name} was missing somebody very special, who was far away just now. Sometimes the missing felt like a little ache, right in the middle of {his} chest.",
             wobble: [
                 "For a moment, {Name} thought about {his} special somebody, far away, and felt a little ache. \"I miss them,\" {he} whispered. {friend} snuggled up close. \"They love you, all the way from there,\" {fhe} said.",
-                "For a moment, {Name} went quiet. {He} was thinking about {his} special somebody, and wishing they were here too. Then {he} remembered: love stretches all the way, however far.",
-                "{Name} found something small and lovely, and kept it safe. \"I'm going to show this to my special somebody,\" {he} said. \"And tell them all about tonight.\" And the missing feeling felt a little bit smaller."
+                "For a moment, {Name} went quiet. {He} was thinking about {his} special somebody, and wishing they were here too. Then {he} remembered: love stretches all the way, however far."
             ],
             overcome: [
                 "At bedtime, {Name} blew a goodnight kiss out of the window, all the way to {his} special somebody. \"Missing someone just means you love them,\" {he} whispered, and the little ache felt warm instead.",
@@ -4712,8 +4702,6 @@ const KIT_LITTLE = {
         backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time."
     },
     papaHero: [
-        "Then {papa} tripped over {tripOver}, and landed flat on {papaHis} tummy with a great big OOF. But from down there, nose to the ground, {papaHe} spotted {step}! \"I meant to do that,\" {papaHe} puffed. {papa} was a hero, as always.",
-        "When {Name} began to feel tired, {papa} scooped {him} up and carried {him} on {papaHis} shoulders, puffing and panting, but smiling. \"What would we do without {papa}?\" said {Name}. {papa} was a hero, as always.",
         "{papa} held {Name}'s hand through the trickiest part, puffing a bit. \"Steady now,\" {papaHe} said. \"I've got you.\" {papa} was a hero, as always."
     ],
     gates: {
@@ -6519,7 +6507,7 @@ const KIT_LITTLE = {
         comet: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
         teddy: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         storm: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
-        door: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        door: ["garden", "park", "forest", "river", "beach", "farm", "zoo"],   // V3.77: the magic door is walked to, so home is a walk too (Muse)
         bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
         elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
@@ -7043,7 +7031,6 @@ const KIT_LITTLE = {
             emoji: "💎",
             intro: "{Name} always told the truth, even when it was hard.",
             moment: [
-                "Then {Name} found something lying on the ground: a little bag, full of shiny buttons. It would have been easy to keep it. But {Name} called out, \"Has anybody lost this?\" \"Me!\" called a little voice, so happily. \"Thank you for being so honest!\"",
                 "\"Did you take the last treat?\" asked {pal}. {Name} could have said no. But {he} said, \"Yes, it was me. I'm sorry.\" And because {Name} always told the truth, {pal} trusted {him} completely."
             ],
             end: "{Name} smiled with {aClearHeart}, because telling the truth always feels good."

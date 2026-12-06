@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.76';
+const APP_VERSION = '3.77';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -349,8 +349,10 @@ function noFriend(s, group) {
 const AGES = ['little', 'junior', 'older', 'adult'], AGE_LABEL = { little: '🧒 Little one (3–6)', junior: '🧑‍🎓 Junior (7–10)', older: '🧑 Older child (11+)', adult: '🧑‍🦳 Grown-up' };
 const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult' : 'little');
 const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
-const probOk = (k, aud) => { const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
+const PROBLEMS_OFF = ['bean', 'crown', 'tries', 'christmas', 'birthday'];   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
+const probOk = (k, aud) => { if (PROBLEMS_OFF.includes(k)) return false; const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
 function buildStory(o) {
+    if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
     { let n = 0; o = Object.assign({}, o); EXTRA_KEYS.forEach(k => { if (k === 'themes') { o.themes = (o.themes || []).filter(() => n < MAX_EXTRAS ? (n++, true) : false); return; } if (o[k] && o[k] !== 'none' && o[k] !== 'own') { if (n < MAX_EXTRAS) n++; else o[k] = k === 'naughty' || k === 'conflict' ? 'none' : null; } }); }   // V3.62: two extras at most, in Make's order
     const kit = MODES[S.mode].kit, friends = friendList();
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
@@ -765,7 +767,7 @@ function buildStory(o) {
     const moments = [], late = []; let wobbled = false;
     if (objFinder) moments.push({ t: OB.use[ou[0]], id: 'ouse.' + objK + '#' + ou[0] });   // V3.67: the magic object leads to the find
     if (papa && T && T.gate && !(quirkPlan && quirkPlan.key === 'clumsy') && !sbi.some(i => /\btripped\b/.test(SBK[i]))) moments.push({ t: kit.gateText.trip, id: 'ptrip' });   // V0.72: Papa trips over, just like always, in the middle of the adventure
-    if (powerPlan[0]) { const m = powerUse(powerPlan[0]); if (lateP && m) m.t = powerPlan.map(q => forWho(kit.powers[q.key].have, q.who)).join(' ') + ' ' + m.t; moments.push(m); }
+    if (powerPlan[0]) { const m = Q.stay && powerPlan[0].key === 'clever' ? null : powerUse(powerPlan[0]); if (lateP && m) m.t = powerPlan.map(q => forWho(kit.powers[q.key].have, q.who)).join(' ') + ' ' + m.t; if (m) moments.push(m); }   /* V3.77: no clever find in a care adventure (Muse) */
     const giantF = /giant/i.test(String(F.charType || F.petKind || friendK || '')) && kit.giantFor && kit.giantFor[probK];   // V1.11: a giant friend's moment, made for this adventure
     // V1.49: a listening friend hears a sound, but spots an object
     const hearOrSee = t => { const nx = String(Q.steps ? Q.steps[tok.stepNo % Q.steps.length] : tok.step || '');
@@ -775,7 +777,7 @@ function buildStory(o) {
     if (skills.length && !tiny && !(kidLifts && !giantOK && LIFT.test(F.skill[skills[0]]))) moments.push(giantOK ? { t: giantOK, id: 'skill.gfor.' + probK } : { t: pStep(hearOrSee(F.skill[skills[0]])), id: skillKey + '#' + skills[0] });
     if (papa && Q.papa) moments.push({ t: Q.papa, id: 'papahero.' + pid });   // V0.94
     else if (papa) { const papaOK = kit.papaHero.filter(t => !KO(t)).filter(t => !(powerPlan.some(q => q.key === 'strong') && /across the way/.test(t)) && !(T && T.gate && /tripped over/.test(t)) && !(quirkPlan && quirkPlan.key === 'clumsy' && /tripped over/.test(t)) && !(sbi.some(i => /\btripped\b/.test(SBK[i])) && /tripped over/.test(t)) && !(probK === 'egg' && /\{step\}/.test(t))).filter(t => !(members.some(m => m.char) && /tired/.test(t)) && !(/wings/.test(t) && !/fair/.test(tok.changeMany))); const spotter = powerPlan.some(q => q.key === 'fly') || (quirkPlan && quirkPlan.key === 'clumsy'), papaBest = papaOK.filter(t => !/trickiest part/.test(t) && !(spotter && /\{step\}/.test(t))), pp = pick(papaBest.length ? papaBest : papaOK, 'papahero'); (/tired/.test(pp.text) ? late : moments).push({ t: pp.text, id: pp.id }); }   // carrying the little ones when they're tired comes near the end
-    powerPlan.slice(1).forEach(q => moments.push(powerUse(q)));
+    powerPlan.slice(1).forEach(q => { const m = Q.stay && q.key === 'clever' ? null : powerUse(q); if (m) moments.push(m); });
     if (false && friendTr && !tiny && BE[friendTr.best]) { const b = pick(BE[friendTr.best].shine.map(t => charLine(t, F.name, F.pron)), 'best.' + friendTr.best); moments.push({ t: b.text, id: b.id }); }   // the friend's moment to shine
     if (false && heroTr && n >= 2 && BE[heroTr.best] && (!friendTr || friendTr.best !== heroTr.best)) { const b = pick(BE[heroTr.best].shine.map(t => charLine(t, H.name, H.pron)), 'hbest.' + heroTr.best); moments.push({ t: b.text, id: b.id }); }
     if (skills[1] != null && n === 3 && !(friendTr && BE[friendTr.best])) moments.push({ t: pStep(F.skill[skills[1]]), id: skillKey + '#' + skills[1] });
@@ -885,7 +887,7 @@ function buildStory(o) {
         setCast(members.filter(m => !m.char));
     }
     if (SE) add(SE.end, 'send.' + seasonK);
-    if (OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
+    if (false && OB) (SE ? glue : put)(SE ? OB.back.replace(/^Back home, (\w)/, (m, c) => c.toUpperCase()) : OB.back, 'oback.' + objK);   // the magic object put safely away (with the season's "Back home", if there is one)   // the tree twinkling, the snow still falling...
     if (themes.length && !segs.some(x => /^(wover|send)\./.test(x))) put(kit.themes[themes[0]].echo, 'techo');
     wrapLater.forEach(w => { if (w.done) { parts.push(w.done[0]); segs.push(w.done[1]); } else put(w.t, w.id); });   // V1.07: the sleepy wrap-up, once they're home
     if (asks) ask('end');   // V1.19: the question before the sleepy wind-down
@@ -1096,7 +1098,7 @@ function buildStory(o) {
     if (P.helperShort) { const hs = String(P.helperShort), hf = String(P.helper || hs), fi = parts.findIndex(p => p.includes(hs)); if (fi > 0 && (parts[fi].startsWith(hs) || parts[fi].startsWith(hf))) { const p0 = parts[fi], sen = (p0.split(/(?<=[.!?]["”]?)\s+/).find(x => x.includes(hs)) || ''); if (!/\b(came|come|along|arrived|hurried|appeared|waiting|was standing|lived|met|popped|flew down|waddled|swam up|scuttled|trotted|wandered|bustled|said hello|called out|was there)\b/.test(sen)) { const k = p0.indexOf(hf); parts[fi] = k < 0 ? 'Just then, along came ' + hf + '. ' + p0 : 'Just then, along came ' + hf + '. ' + p0.slice(0, k) + hs + p0.slice(k + hf.length + (p0.charAt(k + hf.length) === ',' && hf.includes(',') ? 1 : 0)); } } }   // V3.76: nobody appears without arriving (Muse: no bare helpers)
     { const pn = papa ? cap(String(papa.name).trim()) : '', hs = P.helperShort ? String(P.helperShort) : '';
       parts.forEach((t, i) => { if (/^🤔/.test(t) || /\n/.test(t)) return; const before = parts.slice(0, i).join(' ');
-        parts[i] = t.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[^\w])(everyone|everybody|Everyone|Everybody)(?! (else|in |below|at |on |who|there|here|all over))(\s+(was|has)\b)?/g, (m, pre, w, x, xx, vb, off) => {
+        parts[i] = t.split(/("[^"]*")/).map((seg, qi) => qi % 2 ? seg : seg.replace(/(^|[^\w])(everyone|everybody|Everyone|Everybody)(?! (else|in |below|at |on |who|there|here|all over|under |by |around |near|they |we |you |she |he |I |could |would ))(\s+(was|has)\b)?/g, (m, pre, w, x, xx, vb, off) => {
             if (/\b(makes?|making|for|to|of|with|tell|tells|told)\s+$/.test(seg.slice(Math.max(0, off - 12), off + pre.length))) return m; if (/^[^.!?]*\b(wrapped|mittens|scarves|hats|coats|boots|pyjamas|wellies|shivered|warm)\b/.test(seg.slice(off + m.length))) return m;   /* clothes and bodies stay general (heroKind) */
             const sent = seg.slice(0, off), cast = names.concat(!F.none && F.name && before.includes(F.name) ? [F.name] : [], pn && before.includes(pn) && !new RegExp('\\b' + pn + '\\b[^.!?]*$').test(sent) ? [pn] : []);
             const c = [...new Set(cast)].filter(x => !new RegExp('\\b' + x + '\\b[^.!?]*$').test(sent) || names.length === 1 && x === names[0] && false);

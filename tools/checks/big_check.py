@@ -126,7 +126,7 @@ with sync_playwright() as p:
         if (/folding their arms|digging their heels/.test(t)) B('one stubborn line for two');
         if (o.object && P.object!==o.object && extrasOf(o)<=MAX_EXTRAS && !((kit.objects[o.object].clash||[]).includes(P.problem))) B('object not used');   // V3.62: beyond two extras it is set aside on purpose   // V3.37: set aside, and Make says so
         if (P.object && !seg.includes('ohave.'+P.object)) B('object not introduced');
-        if (P.object && !seg.includes('oback.'+P.object)) B('object not put away');
+        /* V3.77: objects are no longer put away (Muse: pillow beat) */
         if (P.object && !seg.some(x=>x.startsWith('ouse.'+P.object)||x.startsWith('orace.'))) B('object never used');
         if (P.object==='beans' && P.problem==='bean' && o.problem!=='bean') B('beans twice');
         if (/\{|\}/.test(t)) B('token left: '+t.match(/.{20}[{}].{20}/)[0]);

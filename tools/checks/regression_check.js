@@ -9,7 +9,7 @@ S.children[0].friends=[{name:'Rachel',pron:'she'}];
 const CASES={
  B04:{heroes:['robot'],place:'moon',problem:'door',worry:'showoff',quirk:'slowcoach',season:'bonfire',length:'medium'},
  B06:{heroes:['buttercup'],place:'garden',problem:'storm',worry:'bedtime',quirk:'stubborn',object:'cloak',season:'christmas',naughty:'fox',length:'long'},
- B10:{heroes:['robot'],place:'river',problem:'bean',transport:'rocket',power:'water',naughty:'giant',themes:['thanks'],length:'long'},
+ B10:{heroes:['robot'],place:'river',problem:'storm',transport:'rocket',power:'water',naughty:'giant',themes:['thanks'],length:'long'},
  B14:{heroes:['kid:k1','kid:k2'],place:'beach',problem:'door',papa:true,quirk:'nosy',object:'stone',length:'short'},
  B19:{heroes:['kid:k1','kid:k2'],place:'palace',problem:'birthday',transport:'horse',friend:'pal:rachel',worry:'bedtime',power:'brave',object:'beans',themes:['kindness'],length:'medium'},
  B20:{heroes:['kid:k1','kid:k2'],place:'australia',problem:'egg',transport:'none',papa:true,quirk:'bossy',power:'water',length:'short'},
