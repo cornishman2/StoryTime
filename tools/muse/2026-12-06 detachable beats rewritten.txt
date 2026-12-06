@@ -1,0 +1,55 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: detachable beats rewritten, extras budget at two
+
+Extras budget: yes, change app-adds-nothing threshold to two chosen extras.
+
+Rewrites, word for word:
+
+1. themes.kindness.acts[0]
+On the way, {pal} looked tired and a little bit sad. {Name} stopped, waited, and walked at {palHis} pace, so nobody was left behind. "Thank you," said {pal}. "That was kind."
+
+2. themes.kindness.acts[1]
+{helper} was struggling with something heavy. Very gently, {Name} helped {hshe} lift it and set it down safely. "There you go," {he} whispered. And {helper} smiled a thank-you smile, just for {him}.
+
+3. themes.generosity.acts[0]
+{Name} had saved a special treat for later. But then {he} saw {pal} looking hungry, with nothing to eat at all. So {Name} broke the treat in two, and gave {pal} the bigger half. {pal} smiled with happiness.
+
+4. themes.honesty.acts[1]
+{Name} found something pretty lying on the ground. It would have been easy to keep. But {Name} held it up and called out, "Has anybody lost this?" "Me!" said {helper}. "Thank you for asking." And {helper} took it home, smiling.
+
+5. themes.forgiveness.acts[1]
+{pal} bumped into {Name} and knocked {him} over, plop, onto the ground. "I'm sorry!" said {pal}, looking very worried. {Name} got up, brushed {him}self down, and smiled. "I forgive you," {he} said. "Let's be friends." And {pal} smiled with happiness.
+
+6. themes.yourself.acts[0]
+{pal} did something clever, in {palHis} own way. {Name} smiled. "I like how you do it," {he} said, "and I like being me." And they carried on, each in their own way.
+
+7. strengths.kind.moment[1]
+Halfway through, {Name} told {pal} a very silly joke, and {pal} giggled. Being kind, {Name} knew, makes everything a little bit easier.
+
+8. strengths.honest.moment[1]
+"Did you take the last treat?" asked {pal}. {Name} could have said no. But {he} said, "Yes, it was me. I'm sorry." And because {Name} always told the truth, {pal} trusted {him} completely.
+
+9. worries.newfood.wobble[0]
+{pal} offered {Name} something new to taste. {Name} folded {his} arms. "No, thank you," {he} said. {pal} took a nibble. "Mmm, it's yummy," {palHe} said. So {Name} took the tiniest nibble... and it was delicious!
+
+10. worries.fibs.wobble[1]
+There was only one treat left, and then, suddenly, there wasn't. "Did you take the last one?" asked {pal}. "No," came the answer, quick as a flash. But straight away, a funny, wriggly feeling started up inside {Name}, because it wasn't true.
+
+11. quirks.nosy.saveAny[0]
+{helper} had lost something small and precious, and was looking for it all alone. {Name} peered into every corner, and under everything, the way {he} always did, until {he} found it, and gave it back. "Sometimes it's good to be nosy!" {helper} laughed.
+
+12. seasons.birthday.touch[1]
+{pal} said "Happy birthday!", and {helper} sang a special birthday tune, all of its own.
+
+13. seasons.snow.intro[1]
+It was a snowy day in {place}. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white.
+
+14. seasons.snow.end[0]
+Back home, the snow was still falling, soft and quiet, covering the whole wide world in a blanket of white.
+
+15. powers.kind.use[1]
+With {his} super kindness, {Name} gave {pal} a hug, and said thank you to {helper}. And kindness, as everyone knows, makes everything easier.
+
+16. powers.animals.use[0]
+{Name} asked {helper} for help. "Have you seen anything?" {helper} looked, and pointed the way. "Thank you," said {Name}, and they went the way {hshe} had shown them.
