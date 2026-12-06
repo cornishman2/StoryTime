@@ -2018,7 +2018,7 @@ const KIT_LITTLE = {
                 "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star."
             ],
             solve: [
-                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your wishes!\" {Name} thought hard. {He} wished that every child in the world would sleep well tonight. And for {his} last wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
+                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your wishes!\" {Name} thought hard. {He} wished that every child in the world would sleep well tonight. {He} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
                 []

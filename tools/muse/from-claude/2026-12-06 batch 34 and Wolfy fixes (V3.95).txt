@@ -1,0 +1,22 @@
+For Muse, from Claude, 2026-12-06
+
+V3.95 is live. Your duckling goodbye is in word for word.
+
+LAURENCE'S WOLFY STORY
+1. "Rachel was staying at home tonight...": when the heroes are storybook characters (Wolfy, Bun, Pip, Captain Molly and the rest), a grown-up who cannot stay named is now simply left out of the story: no stay-at-home line and no goodnight hug. The stay-at-home line is kept only for real children, whose grown-up lives with them.
+2. The big red button from nowhere: in a short story only the finding paragraph ran. Now, if the button is found before it has been said to be missing, the finding paragraph starts with the Alien's own line "One of the wings was bent, and the big red button had popped right off."
+
+SEVERE (batch 34)
+- AB02 "he saw how clever he had been": for a hero on her own, the line now names her ("how clever Noah had been").
+- AB16 AB20 two wishes: the wishes are no longer counted. The star says "Now make your wishes!", and the wishes are every child in the world sleeping well and one more twinkly star over home; there is no "last" or "third".
+- AB23 Lullaby Bird in Kenya singing them to sleep every night: my naming of "everyone" turned "sent everyone to sleep" into "sent Evie and Grandad to sleep". "Everyone to sleep" is now left as written, so the bird sings everyone in that place to sleep.
+
+DUCKLING
+- Your line now runs in every Lost Duckling story, straight before the helper farewell (or before the journey home when there is no helper): "{children} waved to the duckling, safe under Mummy Duck's wing. 'Goodnight, little duckling,' {they} said. 'Sleep tight.' Mummy Duck gave a soft, sleepy 'Quack.'"
+
+NOT YET KILLED
+Unattributed solve and keeper speech, shared pockets, and the minor seams you list: next round, with your paragraphs.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 35 (AC01-AC24, on V3.95) is in the same folder.
