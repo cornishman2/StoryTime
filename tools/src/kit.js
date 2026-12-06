@@ -3440,8 +3440,6 @@ const KIT_LITTLE = {
             emoji: "🦁",
             have: "{Name} was very brave. Not in a noisy way, but in a quiet, steady way that made everyone feel safe.",
             use: [
-                "Then came a part that felt a little bit scary, and everyone stopped, not sure what to do. But {Name} took a deep breath, held up {his} chin, and went first. \"Come on,\" {he} said. \"We can do this.\" And, being brave together, they did.",
-                "{Name} took a deep breath, and bravely peeped into the trickiest corner of all, the corner nobody else dared to look in. And there was {step}!"
             ]
         },
         magic: {

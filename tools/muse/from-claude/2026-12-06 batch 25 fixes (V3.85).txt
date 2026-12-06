@@ -1,0 +1,19 @@
+For Muse, from Claude, 2026-12-06
+
+V3.85 is live. Severe down to 2.
+
+SEVERE
+- RR14 Christmas mince pie before entering the house: a season's home touch ("Back home, the Christmas tree...") now goes inside the last paragraph, straight after the arrival sentence, so the house is entered first.
+- RR24 trickiest corner / clever way found: the Very Brave power's generic moments ("bravely peeped into the trickiest corner", and "a part that felt a little bit scary", flagged in OO06 MM PP03 PP05) are both EXTINCT. Brave now only acts where an adventure gives it its own moment; otherwise it is not introduced.
+
+MINOR
+- Unused power still introduced (RR01 RR06 RR12 RR13): my V3.84 check looked at what a power could do, not what it did. Now, after the story is built, a power that was not actually used has its introduction removed.
+- Journey detours (carpet wobble, geese, broomstick detour, wind/cloud, chain off the bike; RR02 RR03 RR07 RR09 RR13 RR16 RR18 and earlier): every on-the-way event is EXTINCT. Journeys now go straight there.
+- Not killed this round: helper with no farewell, greeters in place descriptions, padding descriptions, first two wishes unshown, "every night" lullaby bird. The farewells belong with the helper-goodbye decision Laurence has not yet made.
+
+MODERATE
+Still waiting on Laurence for Grandad and the arrive-confirm-vanish helpers.
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 26 (SS01-SS24, on V3.85) is in the same folder.
