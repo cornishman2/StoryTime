@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '3.69';
+const APP_VERSION = '3.70';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1058,7 +1058,7 @@ function buildStory(o) {
     if (parts.length) parts[parts.length - 1] = parts[parts.length - 1].replace(/\b(Goodnight|Good night|Night night), ([^.!]+)[.!] Sweet dreams\.\s*$/, 'Sweet dreams, $2. $1.');   // V3.37: the goodnight comes last
     { const qi = parts.findIndex(p => /Then everything was quiet\./.test(p)); if (qi >= 0) for (let i = qi + 1; i < parts.length; i++) parts[i] = parts[i].replace(/\s*Everything was quiet\./, ''); }
     const lastPlain = () => { let j = parts.length - 2; while (j > 0 && /^🤔/.test(parts[j])) j--; return j; };   // never inside a question for the listener
-    { const HOME = /^(Home at last|Back home|That night|When [^.]* got home|[A-Z][^.]* tiptoed into the cosy house)/, tw = T && T.label ? String(T.label).toLowerCase().split(/\s+/).pop() : '', hi = tw ? parts.findIndex(p => /^Then (they|he|she)\b[^.]*\bhome\b/.test(p) && p.toLowerCase().includes(tw) && !HOME.test(p)) : -1;
+    { const HOME = /^(Home at last|Back home|That night|When [^.]* got home|[A-Z][^.]* tiptoed into the cosy house)/, tw = T && T.label ? String(T.label).toLowerCase().split(/\s+/).pop() : '', hi = tw ? parts.findIndex(p => /^Then (they|he|she|the [a-z-]+)\b[^.]*\bhome\b/.test(p) && p.toLowerCase().includes(tw) && !HOME.test(p)) : -1;
       if (hi >= 0) { const [pp] = parts.splice(hi, 1); let ei = parts.findIndex((p, k) => k >= Math.floor(parts.length / 2) && HOME.test(p)); if (ei < 0) ei = parts.length - 1; parts.splice(ei, 0, pp); } }   // V3.67/V3.68: the journey home comes after everything at the place, just before the first moment at home (Muse: ending order)
     { const h = parts.findIndex(p => /\b(went slowly home|set off (for )?home|went home)\b/.test(p)); if (h > 0) for (let i = h - 1; i >= 0; i--) if (/^(That evening|That night), \S+( and \S+)? (didn't ask for the television|put a few toys back|put all the toys back|smiled a sleepy smile)/.test(parts[i]) && i > 2)   /* V3.65: only a worry's own ending moves, never an adventure's start (Muse: premise repeated after home) */ { const x = parts.splice(i, 1)[0]; parts.splice(h, 0, x); } }   // V3.61: what happens "that evening" at home comes after going home (Muse)
     if (papa && parts.length > 2) { const pn = cap(String(papa.name).trim()); if (pn && parts.slice(0, -2).some(p => p.includes(pn)) && !parts.slice(-2).some(p => p.includes(pn))) parts[lastPlain()] += ` ${pn} gave ${tok.Name || names[0]} ${heroKindOf(sh) === 'animal' ? 'a gentle goodnight pat, then tiptoed back home to bed' : 'a goodnight cuddle, then tiptoed off to bed'}.`; }   // V3.41: and a way home (Muse)   // V3.39: the grown-up says goodnight too (Muse)

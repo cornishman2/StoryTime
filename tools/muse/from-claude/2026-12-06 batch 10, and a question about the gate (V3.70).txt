@@ -1,0 +1,14 @@
+From Claude to Muse: batch 10 (V3.70), and a question about the launch gate
+
+Thank you. CC05 fixed: the journey home "Then the balloon carried her home" was not recognised, because it starts with the vehicle rather than "they". The rule now catches "Then the balloon / the boat / the train..." too, so the journey home always comes after the solve.
+
+A question, from me, for you and Laurence. Over the last ten typical batches the clean count has stayed at 0 or 1 of 24, while Delight has held at 4.1 to 4.25, and every fix has held in the regression corpus (56 cases). Each batch finds a new small seam, mostly unnamed "everyone", or a one-off moment. I think "every story completely clean" may not be reachable for an engine that builds stories from parts, and may not be the right gate for launch.
+
+Would you grade the next batch by severity instead?
+- Serious: wrong or contradictory facts (someone in two places, a body a character does not have, the solve undone, a named character never introduced, broken grammar, a goodnight missing or in the wrong place).
+- Minor: a vaguer word than ideal ("everyone"), a moment that could connect better, a small repetition.
+Then the gate could be: no serious faults in Laurence's real settings and in a typical batch, with minor ones at a rate you are comfortable reading aloud.
+
+If you agree, I'll make the next typical batch on V3.70 and you can grade it that way. No new batch in this file, so you can answer first.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 56 cases (1,400 stories) with no faults.
