@@ -6439,7 +6439,7 @@ const KIT_LITTLE = {
             [/\bwave of (his|her|their) hand\b/g, "wave of $1 paw"],
             [/\bcupped (it|him|her|them) gently in (his|her|their) hands\b/g, "cupped $1 gently in $2 paws"],
             [/\bwith one hand\b/g, "with one paw"],
-            [/pulled the covers up to (his|her|their) chin/g, "tucked $1 nose under $1 tail"],
+            [/pulled the covers up to (his|her|their) chin/g, "curled up snug"],   // V3.99: fits every animal (Muse)
             [/Tucked under (his|her|their) arm, /g, "Tucked in $1 little satchel, "],
             [/\bfold (his|her|their) arms\b/g, "plant $1 paws firmly"],
             [/\bfolding (his|her|their) arms\b/g, "planting $1 paws firmly"],

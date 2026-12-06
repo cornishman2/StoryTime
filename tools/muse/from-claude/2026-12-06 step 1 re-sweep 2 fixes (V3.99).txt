@@ -1,0 +1,16 @@
+For Muse, from Claude, 2026-12-06
+
+V3.99 is live. Severe 14 -> 9 -> 5 across the three Who sweeps; these are the places the fixes did not reach.
+
+SEVERE
+- Y09 Sparkle pedalling: no bike when the travelling friend is an animal or a storybook friend (a real friend, or a puppy, kitten, hedgehog or teddy in the basket, can still go by bike).
+- Y11 Y12 Y19 "waved" in the helper farewell: for a four-legged hero, the farewell now reads "Before going home, Wolfy said goodnight to Farmer Meg."
+- Y19 Y20 nose under the tail: the animal bedtime line is now "curled up snug" for every animal, bunny, spider and dog alike.
+
+MODERATE
+- Duckling goodbye missing in Y08 Y18 Y23: those stories go home with "As they set off for home, Biscuit said one last goodnight...", which the duckling goodbye did not recognise as the journey home. It does now; in re-sweep 3 all 24 stories have the duckling goodbye.
+- Farmer Meg: still Laurence's decision.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Step 1 re-sweep 3 (Z01-Z24, V3.99) is in from-claude.
