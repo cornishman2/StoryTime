@@ -2023,7 +2023,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that everyone in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\"",
-                "Up floated the little star, back to its place in the sky. It twinkled brightly to say thank you, and gave {Name} three wishes. {Name} wished for a sky full of twinkling stars tonight, for all {his} friends to be happy, and for a big, warm goodnight hug. And do you know, all three wishes came true, and the hug came first, from {helper}, who had been waiting to give it. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
+                "Up floated the little star, back to its place in the sky. It twinkled brightly to say thank you, and gave {Name} three wishes. {Name} wished for a sky full of twinkling stars tonight, for all {his} friends to be happy, and for a big, warm goodnight hug. And do you know, all three wishes came true. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
                 [],
@@ -2586,8 +2586,7 @@ const KIT_LITTLE = {
                 "But then, uh-oh! Somebody leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
             ],
             helper: [
-                "{helper} came to see what all the bustle was about. {hshe} stood a stick up straight, let go, and down it fell. \"Sticks will not stand up for me,\" {hshe} sighed. \"They're not meant to stand alone!\" said {Name}. \"Lean them together, so they hold each other up!\" \"Leaning on each other!\" said {helper}. \"All my life I have been letting go of sticks.\"",
-                "{helper} came to see what all the bustle was about. \"I propped your {sticks} together while my hands were full, and do you know, they are still standing.\" \"They're holding each other up!\" said {Name}. \"That's the secret! Lean them all together, and the den holds itself!\" \"Holding itself up,\" said {helper}, \"while I was only trying to put them down. Well!\""
+                "{helper} came to see what all the bustle was about. {hshe} stood a stick up straight, let go, and down it fell. \"Sticks will not stand up for me,\" {hshe} sighed. \"They're not meant to stand alone!\" said {Name}. \"Lean them together, so they hold each other up!\" \"Leaning on each other!\" said {helper}. \"All my life I have been letting go of sticks.\""
             ],
             solve: [
                 "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {friend} and {helper} too, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\"",
@@ -3361,8 +3360,7 @@ const KIT_LITTLE = {
             emoji: "🌫️",
             have: "{Name} had a secret special power. Whenever {he} wanted, {he} could become invisible, just by closing {his} eyes and counting: one, two, three.",
             use: [
-                "{Name} had an idea. {He} closed {his} eyes and counted: one, two, three... and became invisible! Nobody could see {him} at all, so {he} could look and look, as closely as {he} liked, without disturbing a thing. Then {he} popped back into sight with a grin. \"I've found {step}!\"",
-                "\"Watch this,\" whispered {Name}. In a twinkle, {he} vanished! Only {his} giggle could be heard. While nobody could see {him}, {he} peeped into all the corners nobody else could get close to, and there was {step}! Then, pop! Back {he} came, grinning."
+                "{Name} had an idea. {He} closed {his} eyes and counted: one, two, three... and became invisible! Nobody could see {him} at all, so {he} could look and look, as closely as {he} liked, without disturbing a thing. Then {he} popped back into sight with a grin. \"I've found {step}!\""
             ]
         },
         strong: {
@@ -6493,7 +6491,7 @@ const KIT_LITTLE = {
         rainbow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
         duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
         lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],
-        trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.84 (Muse: place/scale)
+        trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "witchland", "pudding"],   // V3.87: no ordinary-sized toad in Giant Land; not indoors (Muse)
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],

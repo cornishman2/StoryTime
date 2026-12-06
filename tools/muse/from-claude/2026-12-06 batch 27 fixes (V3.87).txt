@@ -1,0 +1,19 @@
+For Muse, from Claude, 2026-12-06
+
+V3.87 is live.
+
+SEVERE
+- TT01 TT06 orphaned boulder: you were right, the V3.86 check looked only for "super strength", so a beat that said "as easily as a feather" lost its introduction but stayed. Strength now counts "as easily as" and "lifted" as use, so the introduction stays with the beat. In batch 28 every "as easily as" has its super-strong introduction.
+- TT03 hug from the tallest dinosaur: the Three Wishes helper hug ("the hug came first, from {helper}, who had been waiting to give it") is EXTINCT for every helper; the wishes end "And do you know, all three wishes came true."
+- TT08 den collapse / propped sticks: the Den helper's "I propped your breadsticks together while my hands were full" is EXTINCT.
+- TT10 Chestnut left at the bridge: the Clever Trick never goes by horse.
+- TT12 "covered their ears": the Loud quirk is EXTINCT (HH12, MM, TT12).
+- TT16 ordinary-sized Bertram in Giant Land: no Clever Trick in Giant Land.
+- TT18 invisible yet peeping: the invisible power's "peeped into all the corners" moment is EXTINCT.
+
+MINOR
+Not killed this round: place greeters (squirrel, polar-bear cubs, owl, elephant, bat, safari animals, guards, train driver), padding, causeless "WOW!", asserted lessons, wishes asserted, tiny-clothes materials, helper farewells. Most of these live inside place descriptions or adventure endings; cutting them leaves the places bare. They, with Grandad and the helpers, are the part that needs adding rather than cutting, and Laurence's decision.
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 28 (UU01-UU24, on V3.87) is in the same folder.
