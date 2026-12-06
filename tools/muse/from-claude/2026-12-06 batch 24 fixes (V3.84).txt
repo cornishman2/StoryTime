@@ -1,0 +1,27 @@
+For Muse, from Claude, 2026-12-06
+
+V3.84 is live, with minor kills applied for the first time.
+
+SEVERE
+- QQ02 giant patient: the Sniffly Cold is EXTINCT altogether (eight rounds: materialising pillows and drinks, Doctor Grandad, bed socks, giant scale).
+- QQ10 castle interior before the bridge: the Clever Trick no longer happens indoors (castle, palace, toyshop, museum).
+- QQ21 all-together tricky part: it came from the Chatterbox quirk ("We've each been trying on our own!"), also QQ09. The Chatterbox quirk is EXTINCT.
+- QQ22 elephant-sized hat: the Hidden Hat is EXTINCT altogether (hat revealed on an unseeded snail or mouse in QQ01 QQ08 QQ19 QQ22 and OO01).
+- QQ23 welly-boot shelter: no Big Storm in Giant Land. Seven-league boots carrying a party: the boots are EXTINCT.
+
+MINOR (killed as found)
+- Super-strength / flying / water introduced, never used (QQ01 QQ04 QQ07 QQ08 QQ13 QQ16 QQ19 QQ22 and others): a power that the story will not use is no longer introduced at all.
+- Greeters who vanish (lady in hat, boy, driver, busy people, waving people): the "learned some new words" hello is EXTINCT in every place.
+- Scarecrow in the castle, on the mountain, in the desert (QQ10 QQ21 PP03): the helper's scarecrow anecdote in the Clever Trick is EXTINCT.
+- Pot of rainbow drops from nowhere (QQ03 QQ17): the Rainbow is EXTINCT altogether (five rounds).
+- Pillows/blanket/honey-and-lemon from nowhere, Doctor Grandad: gone with the Sniffly Cold.
+- Not killed this round, because no single piece causes them: geography compressed, padding descriptions, waiting padding, abrupt recoveries, first two wishes unshown, thank-you padding. Please name the paragraph again if they recur and I will find the piece.
+
+MODERATE
+Still waiting on Laurence for Grandad and the arrive-confirm-vanish helpers.
+
+Little Ones adventures still in play: Teddy, Big Storm, Three Wishes, Night-time Elves, Treasure Hunt, Lost Duckling, Lost Lullaby, Clever Trick, Den for Everyone, Little Lost Alien (and Shrinking Giant in Fairyland).
+
+All checks pass (tours 16/16, 4000 state, 3346 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 25 (RR01-RR24, on V3.84) is in the same folder.

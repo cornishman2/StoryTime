@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.83';
+const APP_VERSION = '3.84';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -692,8 +692,8 @@ function noFriend(s, group) {
 const AGES = ['little', 'junior', 'older', 'adult'], AGE_LABEL = { little: '🧒 Little one (3–6)', junior: '🧑‍🎓 Junior (7–10)', older: '🧑 Older child (11+)', adult: '🧑‍🦳 Grown-up' };
 const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult' : 'little');
 const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
-const PROBLEMS_OFF = ['bean', 'crown', 'tries', 'christmas', 'birthday', 'easter', 'race', 'egg', 'star', 'door'];
-{ const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map'], ['quirks', 'stubborn']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
+const PROBLEMS_OFF = ['bean', 'crown', 'tries', 'christmas', 'birthday', 'easter', 'race', 'egg', 'star', 'door', 'poorly', 'rainbow', 'oops'];
+{ const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map'], ['quirks', 'stubborn'], ['quirks', 'chatterbox'], ['objects', 'boots']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
 const probOk = (k, aud) => { if (PROBLEMS_OFF.includes(k)) return false; const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
 function buildStory(o) {
     if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
@@ -1026,6 +1026,7 @@ function buildStory(o) {
     if (F.quirkLine) glue(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'ftraits'); }
     // Then the children: what each is good at, and anything they're growing through, in one paragraph
+    { const usable = q => !Q.stay && !(probK === 'race' && q.key === 'fast') && (typeof Q[q.key] === 'string' || (q.key !== 'water' && ((kit.powers[q.key] || {}).use || []).length > 0)); for (let i = powerPlan.length - 1; i >= 0; i--) if (!usable(powerPlan[i])) powerPlan.splice(i, 1); }   // V3.84: a power that will not be used is not introduced (Muse: minor)
     if (!lateP) powerPlan.forEach((q, i) => (i ? glue : put)(forWho(kit.powers[q.key].have, q.who), 'phave.' + q.key));   // short stories show the power in action instead
     if (worryPlan) (n >= 2 && powerPlan.length ? glue : put)(forWho(kit.worries[worryPlan.key].intro, worryPlan.who), 'wintro.' + worryPlan.key);
     const lateQ = !!(quirkPlan && worryPlan && !tiny && n >= 2 && quirkPlan.key !== 'clumsy' && !(quirkPlan.key === 'stubborn' && conflictK));   // V3.55: the worry opens; the quirk is introduced at its first trouble (Muse: one trait in the opening)
@@ -1048,7 +1049,7 @@ function buildStory(o) {
         put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
         put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
         if (P.shrink) { if (!tok.gardenChanged) put(names.length === 1 && F.none && !papa ? 'And as {Name} arrived, something magical happened: {he} began to shrink, smaller and smaller, until {he} was as small as a ladybird.' : P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31: the garden folk are tiny already; anyone not changed shrinks, once
-        if (P.hello) put(P.hello, 'hello.' + placeK);   // a word or two of the language
+        /* V3.84: no hello greeter who vanishes (Muse) */
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // in a short story, the view from the door is enough (but a Faraway Land needs describing)
     } else if (T) {
         put((papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
@@ -1060,7 +1061,7 @@ function buildStory(o) {
                if (land && land.trim()) glue((ride ? ride + ' ' : '') + land.trim().replace(/^(Then|Before long),? /, 'At last, ').replace(/^At last, (\w)/, (m, c) => 'At last, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival
         if ((gateOn || tok.talkOnly) && tok.changeLine) put(tok.changeLine, 'gate.' + placeK);   // the magic of the land (the gatekeeper only comes by the Secret Way)
         if (P.shrink) { if (!tok.gardenChanged) put(names.length === 1 && F.none && !papa ? 'And as {Name} arrived, something magical happened: {he} began to shrink, smaller and smaller, until {he} was as small as a ladybird.' : P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31
-        if (P.hello) put(P.hello, 'hello.' + placeK);
+        /* V3.84: no hello greeter */
         if (n >= 2 || P.make) add(P.there, 'there.' + placeK);   // V1.10: a short story keeps moving
     }
     else { add(P.arrive, 'arrive.' + placeK); { const so = (!F.none ? [F.name] : []).concat(papa ? [cap(String(papa.name).trim())] : []); if (P.shrinkOthers && so.length) put(P.shrinkOthers.replace('{others}', andList(so)), 'shrink'); }   /* V3.31: the friend shrinks too, when there's no journey */ if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello

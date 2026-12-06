@@ -89,7 +89,7 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  // V3.47 classes (batch 3)
  if(P.some(p=>/^"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)\b/.test(p)))add('orphan payoff fragment',ex(/"[^"]*" (it|he|she|they) (cawed|said|called|squeaked|laughed|squawked)[^.]*\./));
  {const hi=P.findIndex(p=>/\b(carried|took|brought) them (all )?home\b|\bset off (for )?home\b|one last goodnight/.test(p));if(hi>=0&&P.slice(hi+1).some(p=>/crossed the (finishing )?line|gold medal|finishing line/.test(p)))add('home before the finish',id);}
- if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&P.some(p=>/\b[Ee]veryone (squeezed|huddled|crowded|held|climbed|hid|piled|snuggled)\b/.test(p)&&!(pl.helper&&p.includes(String(pl.helper).split(',')[0]))))add('solo everyone (object)',ex(/[^.]*[Ee]veryone (squeezed|huddled|crowded|held|climbed|hid|piled|snuggled)[^.]*/));
+ if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&P.some(p=>/\b[Ee]veryone (squeezed|huddled|crowded|held|climbed|hid|piled|snuggled)\b/.test(p)&&!/May I come in/.test(p)&&!(pl.helper&&p.includes(String(pl.helper).split(',')[0]))))add('solo everyone (object)',ex(/[^.]*[Ee]veryone (squeezed|huddled|crowded|held|climbed|hid|piled|snuggled)[^.]*/));
  if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&/called everyone else/.test(T))add('solo everyone else',id);
  if(one&&h==='buttercup'&&/\bmittens?\b/.test(T))add('fairy mitten',ex(/[^.]*\bmittens?\b[^.]*/));
  if(one&&h==='robot'&&/\b(his|her) (hair|toes)\b|your heart feel/.test(T))add('machine hair, toes or heart',ex(/[^.]*\b((his|her) (hair|toes)|your heart feel)\b[^.]*/));

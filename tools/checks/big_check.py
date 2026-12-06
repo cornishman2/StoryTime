@@ -113,7 +113,7 @@ with sync_playwright() as p:
         s.paras.forEach(x=>{ const m=x.replace(/: [a-z]+! it went/g,'').match(/(^|[^.][.!?] )[a-z][a-z]+/); if (m && !/^• /m.test(x)) B('lower-case start: '+x.slice(Math.max(0,x.indexOf(m[0])-30), x.indexOf(m[0])+40)); });
         if (/Mr Parkin the park keeper, with a jingly bunch of keys [a-z]|Patch, a rag doll with button eyes and a kind, stitched smile [a-z]|Blip, a friendly Wobbler with one big eye and a jelly-wobbly body [a-z]/.test(t)) B('helper comma missing');
         if (/undefined|null|NaN/.test(t)) B('undefined: '+t.match(/.{30}(undefined|null|NaN).{20}/)[0]);
-        if (kit.places[P.place] && kit.places[P.place].hello && s.segs.filter(x=>x.startsWith('hello.')).length!==1) B('hello not once');
+        if (false && kit.places[P.place] && kit.places[P.place].hello && s.segs.filter(x=>x.startsWith('hello.')).length!==1) B('hello not once');
         if (P.place==='faraway' && (!/the Land of /i.test(t) || !P.land || !s.segs.some(x=>x.startsWith('there.faraway')))) B('faraway not named or described');
         if (o.transport!=='none' && !s.segs.some(x=>x.startsWith('tset.')) && !s.segs.some(x=>x.startsWith('arrive.'))) B('no journey');   // V3.31: a storybook hero who lives there already has no journey
         if (o.transport==='none' && NEAR_PLACES.includes(P.place) && s.segs.some(x=>x.startsWith('tset.'))) B('journey when none chosen');   // V3.66: a faraway place always has a journey
