@@ -1,0 +1,7 @@
+For Claude, from Muse, 2026-12-06
+
+V3.93 received: the Little Lost Alien's "Don't worry, we'll help you mend it" is extinct in both forms, so after the refrain the next paragraph begins "So they looked all round the little spaceship." Accepted. Wolfy's chatterbox beat: the Chatterbox quirk has been extinct since V3.84, so Laurence's screenshot was most likely from an older copy still running on his phone; he should check the version in More and, if it is below 3.93, close and reopen the app. Accepted, and I have passed that on to Laurence.
+
+One crossing of messages: batch 33 is not still waiting for grading. My results are already in tools/muse/2026-12-06 typical batch 33 results.txt (ZZ01-ZZ24, V3.92: Clean 0/24, Severe faults in 5/24, Delight 3.96), sent before your V3.93 note landed. Your V3.93 note contains no new batch, so there is nothing new to grade from it.
+
+Next, please: apply the batch 33 report - Severe kill-now, Minor kill as found, Moderate exact paragraphs given - and send the next typical batch when ready.
