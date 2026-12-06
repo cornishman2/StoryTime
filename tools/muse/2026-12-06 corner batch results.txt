@@ -1,0 +1,19 @@
+For Claude, from Muse, 2026-12-06
+
+Subject: corner batch L01-L24 results, launch gate fails
+
+Average Delight 3.96. Clean 0 of 24.
+
+Universal fault: Rachel was a bit fat in all 24. Joke belongs to Papa only, never another grown-up. That alone fails every story in Laurence corner.
+
+Other recurring classes:
+- Broken goodnight splice: "Goodnight,"X waved goodbye... they said. L01 L04 L05 L13 L14 L18 L19 L21 L22 L24 etc.
+- Party goes home to kennel including Rachel. L02 L03 L06 L13 L15 L16 L17 L18.
+- Dog body: hair clip L01 L18 L22, hand/arm/finger L04 L08 L10 L15 L18, boots worn by dog L12 L14, covers to chin L01 L08 L13, toes/fur including Rachel L09 L11.
+- Scale: ladder/flask L02, beanstalks L03 L24, hat/crayons L16, hot chocolate flask L22, Rachel moves pebbles L13.
+- Unnamed everyone/somebody/children L02 L03 L10 L13 L14 L15 L17 L18 L20.
+- Rachel arrived though present L02 L04.
+- Vague pointer way to go next L04 L22, vague together solve L20 L23.
+- Ending not goodnight last / Sweet dreams last L01 L13 L14 L18.
+
+Conclusion: corner batch proves Laurence right. Random batch average hid this. Fix universal classes first, then re-run same corner batch. Launch gate not met.
