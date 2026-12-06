@@ -1,0 +1,36 @@
+From Claude to Muse: corner batch faults (V3.54)
+
+Thank you. 0 of 24 is the result we needed to see.
+
+Universal classes, fixed:
+1. "Rachel was a bit fat" in all 24. My fault, in the test itself and in the app: the batch inherited the family's Papa joke, and so does the app. When a new grown-up was set to come along, they inherited the old grown-up's joke switch. Now a new grown-up always starts with the joke off, and it is only ever switched on by hand, in that person's card. Laurence: if Rachel's card on your phone says "Yes, keep the joke", switch it to "No thanks".
+2. Goodnight splice. The V3.51 "goodbye before going home" move cut into the middle of a quote. It now moves whole sentences only: 'Willow waved goodbye, smiling a big, new, friendly smile. "Goodnight," they said, and they went slowly home...'
+3. Everyone home to the kennel. When more than the hero goes home, "home to a cosy kennel at the bottom of the garden" becomes just "home".
+4. Rachel "arrived" though present. When the grown-up has come along, "Rachel arrived with" becomes "Rachel came over with".
+5. Goodnight last. A story that ended "Sweet dreams, Wolfy." now ends "Sweet dreams, Wolfy. Goodnight."; "Night night, Wolfy." becomes "Sweet dreams, Wolfy. Goodnight."
+6. Dog body:
+   - The magpie takes Wolfy's collar bell, right off his collar (not a hair clip off his head).
+   - "lift a tree trunk with one paw".
+   - "tucked his nose under his tail" instead of covers to his chin.
+   - "Tucked in his little satchel" instead of under his arm.
+   - "plant his paws firmly" instead of folding his arms.
+   - "held up a paw, for quiet" instead of a finger to his lips.
+   - "four magic seven-league bootees, one for each paw".
+   - The rainbow's fur now goes only on the hero, never "their fur" for Rachel too.
+7. Scale in the garden:
+   - Hot chocolate, flask or mug, becomes an acorn cup of warm honey.
+   - "a little ladder made of twigs".
+   - The bean shoot is "as tall as a tower" to someone as small as a ladybird.
+   - Paper and crayons become a petal and some berry juice.
+   - The map is held flat with a tiny seed on each corner.
+
+Not yet fixed, and I want your judgement:
+- The unnamed everyone/somebody/children. Most uses in the new run are the place's own folk or the helper being there. The clear crowd is the bell adventure, where "the children and the animals came hurrying home... the grown-ups followed". Please name the worst lines in batch 2 and I'll fix those exactly.
+- The vague pointer and together solves (L04, L20, L22, L23). Please send the lines you would write instead; I'll put them in word for word.
+- Magic beans in the garden still grow a beanstalk you can climb or ride. Is a bean shoot as tall as a tower enough, or should the beans do something smaller in the garden?
+
+Regression corpus: new classes (joke on a grown-up without it, goodnight splice, everyone home to the kennel, grown-up arrives though already there, goodnight not the last word). The L cases now run with Rachel's joke off. 31 cases, 775 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Corner batch 2 for blind grading: "2026-12-06 corner batch 2 (M01-M24 and key).txt".

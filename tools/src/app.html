@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.53';
+const APP_VERSION = '3.54';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1390,7 +1390,10 @@ function buildStory(o) {
     if (F.pal && parts.length > 2 && !parts.slice(-2).some(p => p.includes(F.name))) parts[lastPlain()] += ` ${F.name} waved goodnight, and hurried home to ${F.pron === 'he' ? 'his' : 'her'} own bed.`;
     parts.forEach((p, i) => { parts[i] = p.replace(/ And (she|he|they) undid every bit of the mischief (she|he|they) had made\./, (m, a, b) => / colours faded/.test(parts.slice(0, i).join(' ')) ? ` And ${a} undid every bit of the mischief ${b} had made, and all the colours came flooding back.` : m)   // V3.51: say what was put right (Muse)
         .replace(/("Goodnight," they said, and they went slowly home[^.]*\.) ([A-Z]\w+ waved goodbye too[^.]*\.)/, '$2 $1'); });
-    parts.forEach((p, i) => { const m = p.match(/ ([A-Z]\w+) waved goodbye too, ([^.]*\.)/); if (!m) return; const q = p.replace(m[0], ''), k = q.search(/[^.!?"]*\b(set off for|went slowly home|set off home|went home)\b/); if (k > 0) parts[i] = q.slice(0, k) + `${m[1]} waved goodbye, ${m[2]} ` + q.slice(k); });   // V3.51: the goodbye comes before setting off   // V3.51: goodbyes before going home (Muse)
+    parts.forEach((p, i) => { const m = p.match(/ ([A-Z]\w+) waved goodbye too, ([^.]*\.)/); if (!m) return; const ss = p.replace(m[0], '').split(/(?<=[.!?]"?)\s+(?=["A-Z])/), k = ss.findIndex(x => /\b(set off for|went (slowly )?home|set off home)\b/.test(x)); if (k < 0) return; ss.splice(k, 0, `${m[1]} waved goodbye, ${m[2]}`); parts[i] = ss.join(' '); });   // V3.51/V3.54: the goodbye comes before setting off, as a whole sentence (Muse)
+    if (partySize() > 1 && H && H.home) parts.forEach((p, i) => { parts[i] = p.split(`home to ${H.home}`).join('home').split(`set off for ${H.home}`).join('set off for home'); });   // V3.54: only the hero lives there (Muse)
+    if (papa) { const pn = cap(String(papa.name).trim()); parts.forEach((p, i) => { parts[i] = p.split(pn + ' arrived with').join(pn + ' came over with'); }); }   // V3.54: the grown-up is already there (Muse)
+    { const li = parts.length - 1; if (li > 0) parts[li] = parts[li].replace(/ Night night, ([^.]+)\.$/, ' Sweet dreams, $1. Goodnight.').replace(/(Sweet dreams, [^.]+\.)$/, '$1 Goodnight.'); }   // V3.54: the goodnight is the very last word (Muse)
     if (partySize() === 1) (kit.soloSwap || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, String(b).replace(/\{Name\}/g, tok.Name)); }));   // V3.47: one hero alone (Muse)
     { const kind = heroKindOf(sh);   // V3.36: compatibility swaps by the hero's kind (kit.kindSwap)
       ((kit.kindSwap || {})[kind] || []).forEach(([a, b]) => parts.forEach((p, i) => { parts[i] = p.replace(a, b.replace(/\{he\}/g, (ppl.length + chs.length) > 1 ? 'they' : H.pron === 'she' ? 'she' : 'he').replace(/\{was\}/g, (ppl.length + chs.length) > 1 ? 'were' : 'was')); })); }
@@ -3945,7 +3948,7 @@ function peopleHtml() {
 }
 function personOpen(id) { openPerson = openPerson === id ? null : id; openPart = 'about'; editKid = openPerson; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
 function personClose() { const c = childById(openPerson); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openPerson = null; editKid = null; saveSettings(); render(); toast('Saved'); }
-function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); const g = childById(id); if (g && g.along && g.joke == null) g.joke = S.papaJoke !== false; activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
+function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); const g = childById(id); if (g && g.along && g.joke == null) g.joke = false; /* V3.54: a new grown-up starts without the running joke (Muse) */ activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
 function personJoke(id, v) { const g = childById(id); if (g) { g.joke = v === 'on'; saveSettings(); render(); } }
 function personAdd(adult) { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; if (adult) { c.adult = true; c.age = 'adult'; } S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
 function personPicAdd(id) {

@@ -42,7 +42,7 @@ const CASES={
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
 Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
- if(gp){gp.name=c._grown||'Grandad';gp.pron=c._grown?'she':'he';}const o=Object.assign(CHOICE0(),c);delete o._grown;let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
+ if(gp){gp.name=c._grown||'Grandad';gp.pron=c._grown?'she':'he';gp.joke=!c._grown;}S.papaJoke=!c._grown;const o=Object.assign(CHOICE0(),c);delete o._grown;let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
  n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},one=o.heroes.length===1,h=o.heroes[0];
  const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);
  const ex=re=>id+': '+((T.match(re)||[''])[0]).slice(0,110);
@@ -79,6 +79,12 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(/Nobody has tried doing it all together yet/.test(T))add('vague chatterbox solve',id);
  if(o.quirk&&o.strength&&P.some(p=>{const n=(p.match(/\b(was a chatterbox|was always the very best of friends|was always cheerful|was a bit of a slowcoach|was very nosy|could be a little bit bossy|was a little bit clumsy|was a daydreamer)\b/g)||[]).length;return n>=3}))add('trait stack',id);
  {const k=P.findIndex(p=>/waved goodbye too/.test(p));if(k>=0&&/went slowly home[^.]*\.[^"]*waved goodbye too/.test(P[k]))add('goodbye after going home',id);}
+ // V3.54: Laurence's corner batch (Muse: 0 of 24 clean)
+ if(c._grown&&/a bit fat/.test(T))add('joke on a grown-up without it',id);
+ if(/"Goodnight,"[A-Z]/.test(T))add('goodnight splice',ex(/"Goodnight,"[A-Z][^.]*/));
+ if(party>1&&/\b(home to|set off for) a cosy kennel/.test(T))add('everyone goes home to the kennel',id);
+ if(o.papa&&new RegExp((c._grown||'Grandad')+' arrived with').test(T))add('grown-up arrives though already there',id);
+ if(!/Goodnight[^.]*\.$/.test(P[P.length-1]))add('goodnight not the last word',id+': '+P[P.length-1].slice(-60));
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));

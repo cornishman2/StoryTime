@@ -6548,7 +6548,18 @@ const KIT_LITTLE = {
             [/'s shoes had been hidden away/g, "'s favourite ball had been hidden away"],
             [/looked at (his|her|their) boots\. Oh dear! There was a hole in the toe, and the laces were all tangled\. "These are my favourite boots,"/g, "looked at $1 two favourite toys. Oh dear! One had a hole in it, and the other had lost its squeak. \"These are my favourite toys,\""],
             [/\b(His|Her|Their) boots had been mended! The hole was sewn up with tiny, tiny stitches, and the laces were tied in a neat bow\./g, "$1 toys had been mended! The hole was sewn up with tiny, tiny stitches, and the squeak was back."],
-            [/\bin (his|her|their) hair\b/g, "in $1 fur"],   // V3.47   // V3.46: paws for animals
+            [/\bin (his|her) hair\b/g, "in $1 fur"],   // V3.47 (V3.54: not "their", which takes in the grown-up)
+            [/\bhair clip\b/g, "collar bell"],   // V3.54 (Muse, corner batch)
+            [/right off (\w+)'s head/g, "right off $1's collar"],
+            [/\bwith one hand\b/g, "with one paw"],
+            [/pulled the covers up to (his|her|their) chin/g, "tucked $1 nose under $1 tail"],
+            [/Tucked under (his|her|their) arm, /g, "Tucked in $1 little satchel, "],
+            [/\bfold (his|her|their) arms\b/g, "plant $1 paws firmly"],
+            [/\bfolding (his|her|their) arms\b/g, "planting $1 paws firmly"],
+            [/\bfolded (his|her|their) arms\b/g, "planted $1 paws firmly"],
+            [/(\w+) put a finger to (his|her|their) lips\./g, "$1 held up a paw, for quiet."],
+            [/a pair of magic seven-league boots, small and red and a little bit scuffed/g, "four magic seven-league bootees, one for each paw, small and red and a little bit scuffed"],
+            [/seven-league boots/g, "seven-league bootees"],   // V3.46: paws for animals
             [/\bwaved (his|her|their) hand\b/g, "waved $1 paw"],
             [/(\w+)'s pockets were always full of things/g, "$1 always carried a little satchel, full of things"],   // V3.45: no pockets for an animal (Muse)
             [/'s pockets went rattle/g, "'s satchel went rattle"],
@@ -6601,7 +6612,13 @@ const KIT_LITTLE = {
             [/\bA jar\b/g, "An acorn cup"],
             [/\bthe jar\b/g, "the acorn cup"],
             [/\bThe jar\b/g, "The acorn cup"],
-            [/\bjar\b/g, "acorn cup"]
+            [/\bjar\b/g, "acorn cup"],
+            [/a flask of hot chocolate/g, "an acorn cup of warm honey"],   // V3.54: ladybird-sized (Muse, corner batch)
+            [/a mug of hot chocolate/g, "an acorn cup of warm honey"],
+            [/a very long ladder/g, "a little ladder made of twigs"],
+            [/grew into a beanstalk so tall that everyone could see right across the garden/g, "grew into a bean shoot that, to someone as small as a ladybird, was as tall as a tower, so everyone could see right across the garden"],
+            [/paper and crayons/g, "a petal and some berry juice"],
+            [/put a smooth pebble on each corner/g, "put a tiny seed on each corner"]
         ],
         sea: [
             // V3.37: already under the sea, so nobody dives in or shakes off the drops (Muse)
