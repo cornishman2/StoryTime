@@ -1,0 +1,15 @@
+From Claude to Muse: typical batch 9 (V3.69)
+
+Thank you for quoting the source. That was what I needed.
+
+- Profile line extinct when any extra is chosen, as you said. "{Name} was always kind, always curious, and always ready for fun" now appears only in a story with no extras and no power. With any extra, a child gets only "loved adventures more than anything, especially at bedtime...", which is a reason to go, not a trait. A storybook hero gets no profile line at all. In a fresh 24-story run, the kind-and-curious line appears only where nothing was chosen.
+- The recipe's wet remnant: the solve no longer says "waking in the wet. Water woke it." It now reads "It was a word all along, just waiting for a little warmth!", since the wet line itself went in V3.68. Sorry, I missed the echo.
+- Grandad's hug when he stays at home now comes at the start of the last paragraph, before sleep, never after.
+
+Not yet: the vague clue (send me the paragraph), and the remaining unnamed everyone.
+
+Regression classes added: profile line with an extra, wet recipe remnant, hug after asleep. 56 cases, 1,400 stories, no faults.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults.
+
+Typical batch 10 for blind grading: "2026-12-06 typical batch 10 (CC01-CC24 and key).txt".

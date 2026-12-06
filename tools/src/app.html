@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.68';
+const APP_VERSION = '3.69';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1006,7 +1006,8 @@ function buildStory(o) {
     } else add(kit.openings, 'open');
     if (SE) add(SE.intro, 'sintro.' + seasonK);   // Christmas Eve, a snowy day...
     if (n >= 2 || !sh.fiction) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');   // V1.65: short stories describe the child too
-        pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(tr[i], key + '#' + i)); }
+        const anyExtra = chosenN >= 1 || powerPlan.length > 0;   // V3.69: with any extra, the profile line is the stack (Muse): a child gets only the love of adventures, a storybook hero none
+        if (!anyExtra) pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(tr[i], key + '#' + i)); else if (!sh.fiction) glue(tr[0], key + '#0'); }
     if (!SE && !/adventure/i.test(parts[parts.length - 1] || '')) glue(rnd(['And tonight, {he} had a feeling that an adventure was waiting.', 'And tonight was going to be a very special night.', 'And tonight, something exciting was about to happen.']), 'openbridge');   // V1.65: a reason to set off
     if (H.quirkLine) glue(H.quirkLine, 'quirk');
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
@@ -2711,7 +2712,7 @@ function buildStoryChecked(o) {
         for (let i = 0; i < 4; i++) { const s = buildStory(Object.assign({}, o, { papa: false })), f = storyRecord(s) + storyFaults(s); if (f < f2) { b2 = s; f2 = f; } if (f === 0) break; }
         if (b2 && pn) { const P = b2.paras, hero = (b2.plan.heroes || []).join(' and ');
             P.splice(1, 0, `${pn} was staying at home tonight, keeping the kettle warm, ready for when the adventure was over.`);
-            P[P.length - 1] = P[P.length - 1].replace(/(Sweet dreams|Goodnight, |That night|Home at last|Back home)/, m => `${pn} gave ${hero} a big goodnight hug. ` + m);
+            P[P.length - 1] = `${pn} gave ${hero} a big goodnight hug. ` + P[P.length - 1];   // V3.69: before sleep, never after
             b2.plan.papaHome = pn; return b2; } }
     return best;
 }

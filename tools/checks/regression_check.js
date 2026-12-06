@@ -149,6 +149,10 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(/jam sandwich on a windowsill|jam tart on a stall|thumbprint on a gate/.test(T))add('compass spots not the place\'s',id);
  if(/spilled a drop of water on the recipe book/.test(T))add('wet recipe line',id);
  if((pl.powers||[]).length>1&&!(pl.powers||[]).every(q=>q.key===pl.powers[0].key))add('two powers',id);
+ // V3.69
+ if(/always kind, always curious, and always ready for fun/.test(T)&&(pl.quirk||pl.strength||pl.worry||(pl.powers||[]).length||(pl.themes||[]).length||pl.object||pl.season))add('profile line with an extra',id);
+ if(/waking in the wet/.test(T))add('wet recipe remnant',id);
+ if(/asleep[^.]*\.[^"]*gave [^.]* a big goodnight hug/.test(P[P.length-1]))add('hug after asleep',id);
  // V3.48: the hero's body, read through the whole story (Muse, batch 4)
  {const b=bodySlips(s);if(b.length)add('body anywhere in the story',id+': '+b[0].slice(0,110));}
  if(/[\u0001-\u0004]|\{\w+\}/.test(T))add('leftover marker',ex(/[^.]*([\u0001-\u0004]|\{\w+\})[^.]*/));
