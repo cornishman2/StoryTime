@@ -2015,14 +2015,12 @@ const KIT_LITTLE = {
             ],
             search: [
                 "{Name} held the little star carefully and looked around. \"We need somewhere high,\" {he} said. They climbed up to {high}. But the sky was still far, far away, and the little star sighed.",
-                "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star. \"I need a helper who knows the way.\""
+                "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star."
             ],
             solve: [
-                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that every child in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\"",
-                "Up floated the little star, back to its place in the sky. It twinkled brightly to say thank you. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
+                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that every child in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
-                [],
                 []
             ],
             step: "a trail of silvery stardust, sprinkled down from the sky",
@@ -2368,7 +2366,6 @@ const KIT_LITTLE = {
             emoji: "🎵",
             title: "{Name} and the Lost Lullaby",
             start: [
-                "Everyone {inPlace} was yawning, but nobody could get to sleep. \"What's wrong?\" asked {Name}. \"I have lost my song,\" said the Lullaby Bird, very sleepily. \"Without my lullaby, nobody can drift off.\"",
                 "Every night, the Lullaby Bird sang a song that sent everyone to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. \"My notes have blown away,\" she said."
             ],
             search: [
@@ -2380,12 +2377,10 @@ const KIT_LITTLE = {
                 "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. I have looked for it for years, and never found where it goes to sleep.\" \"It goes where everything goes to sleep,\" said {Name}. \"Somewhere cosy. The cosiest place of all: {snug}!\" \"The cosiest place!\" said {helper}. \"And I never once thought to ask where it would choose.\""
             ],
             solve: [
-                "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". {Name} carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: \"La, loo, lee, hmmm...\" It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured.",
-                "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". \"Thank you,\" sang the Lullaby Bird. \"You found my song in pieces, all over {place}. A song is only lost things, found in the right order. This one is for you.\" And as she sang, everyone {inPlace} sighed a great, happy sigh, and felt as cosy as could be."
+                "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". {Name} carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: \"La, loo, lee, hmmm...\" It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
             ],
             solveTags: [
-                ["singsong", "party", "dance", "fireworks"],
-                ["singsong"]
+                ["singsong", "party", "dance", "fireworks"]
             ],
             step: "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
             steps: [
@@ -2579,7 +2574,7 @@ const KIT_LITTLE = {
             ],
             search: [
                 "So they gathered whatever they could find: {sticks} for the walls, {leafy} for the roof, and an old blanket for the floor. {Name} carried the big things, {friend} carried the little things, and bit by bit, the den began to grow.",
-                "But then, uh-oh! Somebody leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
+                "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
             ],
             helper: [
                 "{helper} came to see what all the bustle was about. {hshe} stood a stick up straight, let go, and down it fell. \"Sticks will not stand up for me,\" {hshe} sighed. \"They're not meant to stand alone!\" said {Name}. \"Lean them together, so they hold each other up!\" \"Leaning on each other!\" said {helper}. \"All my life I have been letting go of sticks.\""
@@ -2597,7 +2592,7 @@ const KIT_LITTLE = {
             alone: {
                 search: [
                     "So they gathered whatever they could find: {sticks} for the walls, {leafy} for the roof, and an old blanket for the floor. {Name} carried the big things and the little things, and bit by bit, the den began to grow.",
-                    "But then, uh-oh! Somebody leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
+                    "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
                 ],
                 solve: [
                     "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, {helper} too, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""
@@ -6472,25 +6467,25 @@ const KIT_LITTLE = {
         upsidedown: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
         clockwork: ["castle", "palace", "toyshop", "museum", "garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
         comet: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
-        teddy: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        teddy: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.92 (Muse)
         storm: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "witchland", "pudding"],   // V3.84 (Muse: place/scale)
         door: ["garden", "park", "forest", "river", "beach", "farm", "zoo"],   // V3.77: the magic door is walked to, so home is a walk too (Muse)
         bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],   // V3.86: wishes under the open sky (Muse)
-        elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
-        treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland", "sea"],   // V3.76: only dig where there is ground to dig (Muse)
+        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.92 (Muse)
+        elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],   // V3.92 (Muse)
+        treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "australia", "kenya", "faraway", "dino", "fairyland"],   // V3.92 (Muse)
         birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         rainbow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
-        duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.90 (Muse: scale/place)
-        lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],   // V3.90 (Muse: scale/place)
-        trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "witchland", "pudding"],   // V3.87: no ordinary-sized toad in Giant Land; not indoors (Muse)
+        duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.92 (Muse)
+        lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.92 (Muse)
+        trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "witchland", "pudding"],   // V3.92 (Muse)
         tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.89: no squeeze-sized den in Giant Land (Muse)
+        den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "witchland", "pudding"],   // V3.92 (Muse)
         star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],   // V3.79: no skyscraper climbing (Muse)
         race: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],
-        alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],   // V3.92 (Muse)
         crown: ["fairyland", "giantland", "witchland", "pudding", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino"],   // V3.74: birds nest outdoors (Muse)
         egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.75: no nest indoors (Muse)
         christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],

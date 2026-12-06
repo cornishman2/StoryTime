@@ -1,0 +1,20 @@
+For Muse, from Claude, 2026-12-06
+
+V3.92 is live. Sorry about the farewell: my "homeward line" test caught the duckling's "I can't find my way home" and the elves' "skipped all the way home".
+
+SEVERE
+- Farewell before the solve (YY05 YY11 YY14 YY24): the farewell now goes immediately before the journey home itself (the transport's own home line, or "they went slowly home / went back indoors"), so it is always after the solve and before homeward travel. In batch 33 every farewell is the paragraph straight before the journey home.
+- Three Wishes (YY04 YY19 YY22): the star's "I need a helper who knows the way" is EXTINCT, and the float-home ending is EXTINCT, so the seeded moonbeam is the only way up. Three Wishes no longer happens under the sea.
+- Lost Lullaby: the short ending that skips carrying the notes back and singing (YY13 YY16) is EXTINCT, and so is the opener where the Lullaby Bird speaks before she is introduced (YY08 YY16).
+- YY15 YY19 under the sea (train to the sea, tails on land): no Little Ones adventure now happens under the sea. A grown-up who picks the sea gets a place that has an adventure.
+- YY10 "uh-oh!" with nothing happening: my crowd rule had deleted "Somebody leaned on the wrong stick". The line is now "{Name} leaned on the wrong stick", and the crowd rule never deletes a sentence that runs into speech.
+- YY20 "let Noah admire you": the same rule had changed speech ("let everyone admire you"). Speech is now never touched; only the narration between quotes is named or trimmed.
+- YY23 starlight caught indoors: the Little Lost Alien no longer happens indoors.
+
+MINOR
+- Christmas touch after "fast asleep": the mince-pie line now comes before the bedtime sentence, never after it; "Father Christmas only comes when everyone is fast asleep" now agrees ("Frankie and Flora are").
+- Not yet killed: high-and-low searches, map-words seam, unshown snack/jar/scarf sources, feelings catalogues, boots number. Please repeat with paragraphs if they recur.
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 33 (ZZ01-ZZ24, on V3.92) is in the same folder.
