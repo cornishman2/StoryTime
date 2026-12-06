@@ -1754,7 +1754,7 @@ const KIT_LITTLE = {
             step: "a little button, shining on the ground, just like Mr Buttons's eye",
             steps: ["a little button, shining on the ground, just like Mr Buttons's eye"],
             setback: [
-                "Then {Name} spotted something brown and fluffy, peeping out from behind {heavy}. \"Mr Buttons!\" {he} cried, and ran to look. But it wasn't Mr Buttons at all. It was only a fluffy brown pom-pom from somebody's hat. \"Oh,\" sighed {Name}. \"Not Mr Buttons after all.\"",
+                "Then {Name} spotted something brown and fluffy, peeping out from behind {heavy}. \"Mr Buttons!\" {he} cried, and ran to look. But it wasn't Mr Buttons at all. It was only a fluffy brown pom-pom, fallen off a winter hat. \"Oh,\" sighed {Name}. \"Not Mr Buttons after all.\"",
             ],
             notTeddy: [
                 [
@@ -1812,7 +1812,7 @@ const KIT_LITTLE = {
                 ],
                 helper: [
                     "Just then, {helper} came along, and stopped, and listened. \"That humming,\" {hshe} said softly. \"I hear it most nights, about this time, always from over there. And it always ends the same way, as if something has been sung fast asleep.\" \"Most nights!\" whispered {Name}. \"Then it isn't stealing. Nobody sings a lullaby to something they have stolen. Whoever it is, they borrow him, and sing to him, and I think they need him.\" \"Borrowed,\" said {helper} softly. \"All this time I only ever listened. You are the first one who ever followed it.\"",
-                    "Just then, {helper} came along, and stopped, and listened. \"Listen,\" {hshe} whispered. \"It keeps stopping, and starting again, softer every time. Whoever is singing is nearly asleep themselves.\" \"Then Mr Buttons is doing his job,\" whispered {Name}. \"Somebody is being sung to sleep with him, and the singer is going too. We follow the humming while it lasts, and we go quieter than ever from here.\" \"I shall hold my breath and follow,\" said {helper}. \"Lead on, quietly.\""
+                    "Just then, {helper} came along, and stopped, and listened. \"Listen,\" {hshe} whispered. \"It keeps stopping, and starting again, softer every time.\" \"Then Mr Buttons is doing his job,\" whispered {Name}. \"Somebody is being sung to sleep with him, and the singer is going too. We follow the humming while it lasts, and we go quieter than ever from here.\" \"I shall hold my breath and follow,\" said {helper}. \"Lead on, quietly.\""   // V4.11: the "nearly asleep themselves" inference is extinct (Muse takeover, Step 3 loop 3): the helper brings the observation only; the singer-is-falling-asleep deduction is the child's own, in the next line
                 ],
                 solve: [
                     "By {snug}, fast asleep, was {helper}'s littlest cousin, very small, with Mr Buttons in a great big hug. {Name} didn't have the heart to wake the little one, so {he} sat down and waited. When the little one woke up, {Name} said gently, \"That's Mr Buttons. Mr Buttons lives with {meUs}, but you can come and visit whenever you like.\" The little one gave Mr Buttons one last squeeze, and gave {Name} a shy little smile. Mr Buttons was squeezed quite flat, and puffed himself slowly back up, very pleased with himself. And from then on, they were the very best of friends. \"A cuddle lent is a friend made,\" said {Name}."
@@ -2100,8 +2100,8 @@ const KIT_LITTLE = {
                 "A little bottle came rolling to {Name}'s feet. Inside was a map! It showed {place}, with a twisty dotted line and a big red X. \"A treasure hunt!\" said {Name}. \"Let's go!\""
             ],
             search: [
-                "The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by {spot2}, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and round.",
-                "Step by step, clue by clue, {tThey} followed the dotted line, past {spot3}, round and round. \"Cosy and round,\" said {Name}. \"Not one or the other. Both at once.\" And then... there it was: {snug}, just the cosy, round place the clue had meant! And right beside it was a big red X."
+                "The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. And there, by {spot2}, was the second clue, tucked under a pebble. It said: Now look for somewhere cosy and quiet.",   // V4.11: the clue's "round" is extinct across the clue family (Muse takeover, Step 3 loop 3): the answer is the place's {snug}, which is a corner or a boat or a palm shade at most treasure places, so the shape demand could never be earned
+                "Step by step, clue by clue, {tThey} followed the dotted line, past {spot3}, round and round. \"Cosy and quiet,\" said {Name}. \"Not one or the other. Both at once.\" And then... there it was: {snug}, just the cosy, quiet place the clue had meant! And right beside it was a big red X."
             ],
             helper: [
                 "\"Is this where we dig?\" asked {Name}. {helper} came along with a little spade. \"Treasure is always buried just a little bit deep,\" {hshe} said with a wink. \"Let's dig together.\"",
@@ -2119,7 +2119,7 @@ const KIT_LITTLE = {
             powerStep: "an arrow scratched on a stone, pointing just the way the map said",
             steps: ["the next clue", "a tiny dotted line, just like the one on the map"],
             setback: [
-                "The second clue was tricky. {TThey} looked in the cosiest corner {tThey} could find, but it wasn't round. {TThey} looked in the roundest place {tThey} could find, but it wasn't cosy. \"Hmm,\" said {Name}. \"Cosy and round. Where can it be?\"",
+                "The second clue was tricky. {TThey} looked in the cosiest corner {tThey} could find, but it wasn't quiet. {TThey} looked in the quietest place {tThey} could find, but it wasn't cosy. \"Hmm,\" said {Name}. \"Cosy and quiet. Where can it be?\"",
                 "Then, whoosh! The map slipped out of {Name}'s hands and went tumbling away. {TThey} chased it this way, and that way, round and round, until at last it landed by {spot3} with a soft flump. \"Got it!\" puffed {Name}. \"Now, where were we?\""
             ],
             sbBefore: true,
@@ -2330,7 +2330,7 @@ const KIT_LITTLE = {
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [
-                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on.\""
+                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles.\""   // V4.11: the peep-mechanism clause is extinct (Muse takeover, Step 3 loop 3): the helper report handed the children the whole deduction; she now brings the observation only, and the moving-on inference is the children's own idea in the solve
             ],
             solve: [
                 "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang, and far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
@@ -2365,7 +2365,7 @@ const KIT_LITTLE = {
             ],
             helper: [
                 "{helper} came along, and smiled. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy.\" \"Then it will settle in the cosiest place of all,\" said {Name}. \"And that is {snug}!\" \"Of course!\" said {helper}. \"I never thought to look where it would choose to be.\"",
-                "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. I have looked for it for years, and never found where it goes to sleep.\" \"It goes where everything goes to sleep,\" said {Name}. \"Somewhere cosy. The cosiest place of all: {snug}!\" \"The cosiest place!\" said {helper}. \"And I never once thought to ask where it would choose.\""
+                "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone.\" \"It goes where everything goes to sleep,\" said {Name}. \"Somewhere cosy. The cosiest place of all: {snug}!\" \"The cosiest place!\" said {helper}. \"And I never once thought to ask where it would choose.\""
             ],
             solve: [
                 "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". {Name} carried it back and gave all the notes to the Lullaby Bird, who fluffed her feathers and sang: \"La, loo, lee, hmmm...\" It was the softest, sweetest song in the world, so soft that the Lullaby Bird's own eyes began to close, and she sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
@@ -2378,8 +2378,7 @@ const KIT_LITTLE = {
                 "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
                 "a tiny humming sound: the last lost note, drifting away, too quick and too quiet to follow"
             ],
-            setback: [
-                "But as {Name} carried the notes along, {he} gave a great big yawn, and the notes slipped out of {his} hands! La, loo and lee went floating off in every direction. \"Oh no!\" said {Name}. Luckily, {tThey} caught them all again before they floated too far.",
+            setback: [   // V4.11: the drop-and-catch setback is extinct (Muse takeover, Step 3 loop 3): it restaged the adventure's own loss (notes lost, then caught again) as a mid-story beat
                 "{Name} hummed the notes together, to see how they sounded. \"Lee, la, loo.\" That wasn't right. \"Loo, lee, la.\" That wasn't right either. \"It still doesn't sound like a lullaby,\" said {Name}, puzzled.",
                 "But {tEvery} was so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."
             ],
@@ -2404,14 +2403,14 @@ const KIT_LITTLE = {
             ],
             search: [
                 "{Name} tried asking nicely. \"Please will you let {meUs} past?\" \"NO,\" croaked Bertram. So {Name} tried {his} biggest, friendliest smile. \"NO!\" croaked Bertram, even louder. \"We'll have to be clever,\" whispered {Name}. \"Very clever indeed.\"",
-                "{Name} thought, and thought, and thought. Then {he} noticed something: Bertram kept puffing out his chest and turning this way and that, so that everybody could admire him properly. \"He loves showing off,\" whispered {Name}. \"I've got an idea.\""
+                "{Name} thought, and thought, and thought. Then {he} noticed something: Bertram kept puffing out his chest and turning this way and that, so that everybody could admire him properly. \"He loves showing off,\" whispered {Name}."   // V4.11: the "I've got an idea" announcement is extinct in trick (Muse takeover, Step 3 loop 3): the rotating {Speaker} tag could give the announcement to one child and the trick itself to another; the idea is now shown by the solve, never announced
             ],
             helper: [
                 "Just then, {helper} came by. \"You should have seen him at teatime,\" {hshe} said. \"He puffed himself up at the ducks on the pond, bigger and bigger, and he would not stop until every single duck was watching him.\""
             ],
             solve: [
                 "\"Bertram,\" said {Name}, \"I bet even you can't puff yourself up as big as a balloon.\" \"Of course I can!\" croaked Bertram, and he puffed, and puffed, and PUFFED, until he was as round as a balloon, and he floated gently up into the air. And while he was busy floating, everyone walked right past underneath. When Bertram drifted down again, he saw how clever they had been, and he laughed so much that he forgot to show off at all. \"You can come past any time you like,\" he chuckled. \"There's always a clever way past,\" said {Name}.",
-                "\"Bertram,\" said {Name}, \"I bet you can't count all the way to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. \"Clever, very clever,\" he said. \"Next time, just say hello, and I'll hop out of the way.\" \"There's always a clever way past,\" said {Name}."
+                "\"Bertram,\" said {Name}, \"I bet you can't count all the way to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. \"Clever, very clever,\" he said. \"There's always a clever way past,\" said {Name}."
             ],
             step: "a clever way past Bertram",
             steps: ["a clever way past Bertram", "the perfect trick for a toad who loves to show off"],
@@ -2429,13 +2428,13 @@ const KIT_LITTLE = {
                 title: "{Name} and the Clever Trick",
                 search: [
                     "{Name} tried asking nicely. \"Please will you let {meUs} past?\" \"NO,\" croaked Bertram. So {Name} tried {his} biggest, friendliest smile. \"NO!\" croaked Bertram, even louder. \"We'll have to be clever,\" whispered {Name}. \"Very clever indeed.\"",
-                    "{Name} thought, and thought, and thought. Then {he} noticed something: Bertram couldn't stop counting things. He counted the stones, he counted the clouds, and he even counted his own toes. \"Bertram loves counting,\" whispered {Name}. \"I've got an idea.\""
+                    "{Name} thought, and thought, and thought. Then {he} noticed something: Bertram couldn't stop counting things. He counted the stones, he counted the clouds, and he even counted his own toes. \"Bertram loves counting,\" whispered {Name}."   // V4.11: announcement extinct, as above
                 ],
                 helper: [
                     "Just then, {helper} came by. \"He counted the fence posts all the way home once,\" {hshe} said, \"and missed his tea entirely, because the count had not finished. Once Bertram starts counting, he has to get to the end.\""
                 ],
                 solve: [
-                    "\"Bertram,\" said {Name}, \"I bet you can't count all the way to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. \"Clever, very clever,\" he said. \"Next time, just say hello, and I'll hop out of the way.\" \"There's always a clever way past,\" said {Name}."
+                    "\"Bertram,\" said {Name}, \"I bet you can't count all the way to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. \"Clever, very clever,\" he said. \"There's always a clever way past,\" said {Name}."
                 ],
                 solveTags: [
                     []
@@ -2570,21 +2569,18 @@ const KIT_LITTLE = {
                 "{helper} came to see what all the bustle was about. {hshe} stood a stick up straight, let go, and down it fell. \"Sticks will not stand up for me,\" {hshe} sighed. \"They're not meant to stand alone!\" said {Name}. \"Lean them together, so they hold each other up!\" \"Leaning on each other!\" said {helper}. \"All my life I have been letting go of sticks.\""
             ],
             solve: [
-                "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""
+                "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."
             ],
             step: "the best sticks for the den",
             steps: ["the best sticks for the den", "a big, soft blanket to hang up as a door"],
-            setback: [
-                "Then they found that the {leafy} kept sliding off the roof. They put one on, and another slid off. They put that one back, and pop! Off came the first one again. \"Hmm,\" said {Name}. \"This is trickier than I thought.\"",
-                "Then they found that none of the {sticks} was long enough to reach right across the top. \"Hmm,\" said {Name}. \"Then we'll tie two together, end to end!\""
-            ],
+            setback: [],   // V4.11: both den setbacks are extinct (Muse takeover, Step 3 loop 3): each seeded a second building problem (the sliding roof branches; sticks too short, to be tied end to end) that the solve never dramatised, so the finished den was asserted, not earned. The den's one problem is now the falling-down den itself, solved on the page by leaning the sticks together.
             alone: {
                 search: [
                     "So they gathered whatever they could find: {sticks} for the walls, {leafy} for the roof, and an old blanket for the floor. {Name} carried the big things and the little things, and bit by bit, the den began to grow.",
                     "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
                 ],
                 solve: [
-                    "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""
+                    "At last, the den was finished. It had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."
                 ]
             },
             stay: true,
@@ -2595,10 +2591,10 @@ const KIT_LITTLE = {
                 "\"Bit by bit, and side by side,\" whispered {Name}, \"we built a den to snuggle inside.\""
             ],
             papa: "{papa} carried {sticks}, puffing a bit, two at a time, and held them steady while everybody else fixed them in place. \"Teamwork!\" said {papa}. {papa} was a hero, as always.",
-            hard: "The roof kept sliding off, again and again and again.",
+            hard: "The den kept falling down, again and again and again.",   // V4.11: the falling-down den is the problem the solve answers (Muse takeover)
             waitFor: "the den to be finished",
             solveByStep: [
-                ["the best sticks for the den", "At last, the den was finished. The best sticks stood strong and straight all round for its walls, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside.\""],
+                ["the best sticks for the den", "At last, the den was finished. The best sticks stood strong and straight all round for its walls, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."],
                 ["a big, soft blanket to hang up as a door", "They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with the big, soft blanket hanging in the doorway for a door, that everyone could push aside and duck under. Everyone squeezed inside, and {helper}, ducking under very carefully, came through wearing the blanket, like a very surprised ghost. \"We made it together,\" said {Name}. \"That's why it's the best.\""]
             ]
         },
@@ -2761,8 +2757,8 @@ const KIT_LITTLE = {
                 "the first star of the evening, twinkling just above {spot3}",
                 "a tiny sparkle of starlight, shining in the sky"
             ],
+            // V4.11: the engine-try bang setback is extinct (Muse takeover, Step 3 loop 3): Pling tried the engine after the inspection had found the button popped off and before any mending - a try staged out of order.
             setback: [
-                "Then Pling tried the engine. BANG! A big puff of purple smoke came out, and everyone coughed, and giggled. \"Not ready yet,\" sighed Pling.",
                 "Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry, and my dinner is all the way at home.\" So {Name} shared a little snack, and Pling nibbled it, and felt a tiny bit braver."
             ],
             alone: {
@@ -2776,7 +2772,7 @@ const KIT_LITTLE = {
             refrain: [
                 "\"Beep, boop, zoom, zoom,\" said {Name}. \"We'll get you home, and soon, soon, soon!\"",
                 "\"Beep, boop, zoom, zoom,\" said {Name}, patting the little spaceship. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, blink, blink,\" came a tiny voice from the little spaceship. \"Home safe, home safe, beneath the moon!\""
+                "\"Beep, boop, blink, blink,\" whispered {Name}, watching the little spaceship blink away. \"Home safe, home safe, beneath the moon!\""
             ],
             hard: "The wing was bent, the button was missing, and Pling was getting very sad.",
             part: "Helping Pling get home?",
