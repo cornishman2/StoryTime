@@ -6002,9 +6002,8 @@ const KIT_LITTLE = {
             label: "Seven-league boots",
             emoji: "👢",
             have: "On this adventure, {Name} had something very special: a pair of magic seven-league boots, small and red and a little bit scuffed. With one step in seven-league boots, you can go very, very far.",
-            use: [
-                "\"Boots, please!\" said {Name}. One step, two steps, whoosh! In a twinkling, {tThey} {tWere} right across {place}, by {spot3}, and there, right in front of {tThem}, was {step}!",
-                "{Name} took one tiny step in the seven-league boots, and whoosh! went zooming far past {spot2}, and had to come tiptoeing back again, giggling."
+            use: [   // V3.62: a magic object always helps toward the goal (Muse)
+                "\"Boots, please!\" said {Name}. One step, two steps, whoosh! In a twinkling, {tThey} {tWere} right across {place}, by {spot3}, and there, right in front of {tThem}, was {step}!"
             ],
             race: "{Name} looked down at the seven-league boots. One step, and the race would be won, easily. \"No,\" said {Name}. \"That wouldn't be fair.\" So off came the boots, and everyone finished the race the ordinary way, laughing.",
             back: "Back home, the seven-league boots went back in the cupboard under the stairs, ready for the next adventure."
@@ -6013,7 +6012,7 @@ const KIT_LITTLE = {
             label: "Wishing stone",
             emoji: "🪨",
             have: "In {his} pocket, {Name} had a wishing stone: smooth and grey, with a white stripe all the way round. Hold it tight and make a wish, and sometimes, just sometimes, the wish comes true.",
-            use: [
+            use: [   // V3.62: a magic object always helps toward the goal (Muse)
                 "{Name} held the wishing stone tight and closed {his} eyes. \"I wish for a little bit of help,\" whispered {Name}. The stone grew warm, and glowed, and a trail of tiny sparkles appeared, leading the way to {step}.",
                 "The wishing stone gave a little wobble, and a glow. \"I think it wants to help,\" said {Name}. And it did: the closer they got to {step}, the brighter it glowed."
             ],
@@ -6023,9 +6022,8 @@ const KIT_LITTLE = {
             label: "Invisible cloak",
             emoji: "🧥",
             have: "{Name} had brought something very special along: an invisible cloak, soft and silvery and as light as a cobweb, and just big enough for everyone. Put it on, and nobody can see you at all.",
-            use: [
-                "\"Quick, under the cloak!\" whispered {Name}. Everyone squeezed underneath, giggling very quietly, and tiptoed right past {spot2}, completely invisible.",
-                "{Name} hid under the invisible cloak, just for fun, and said a tiny \"Boo!\" to {friend}, who jumped, and then laughed and laughed."
+            use: [   // V3.62: a magic object always helps toward the goal (Muse)
+                "\"Quick, under the cloak!\" whispered {Name}. Under it, {tThey} tiptoed right past {spot2}, completely invisible, and there, right in front of {tThem}, was {step}."
             ],
             back: "Back home, the invisible cloak was folded up and put away, which is quite hard when you can't see it."
         },
@@ -6034,8 +6032,7 @@ const KIT_LITTLE = {
             clash: ["treasure"],   // V3.37: the Treasure Hunt has its own map (Muse)
             emoji: "🗺️",
             have: "Tucked under {his} arm, {Name} had a talking map, rolled up and tied with a green ribbon. When you unrolled it, it cleared its throat and said, \"Ahem. Where shall we go?\"",
-            use: [
-                "\"Which way now?\" asked {Name}, unrolling the talking map. \"Left at {spot2}, then straight on,\" said the map, in a crackly, papery voice. \"And mind the puddles.\"",
+            use: [   // V3.62: a magic object always helps toward the goal (Muse)
                 "The talking map gave a wriggle. \"Psst,\" it whispered. \"Look over there, behind you.\" And there was {step}."
             ],
             back: "Back home, the talking map was rolled up again. \"Goodnight,\" it said, with a papery yawn. \"Same time tomorrow?\""
@@ -6044,9 +6041,8 @@ const KIT_LITTLE = {
             label: "Magic beans",
             emoji: "🫘",
             have: "In {his} pocket, {Name} had a little bag with three magic beans inside. \"Only use them when you really need them,\" the old lady at the market had said, with a twinkle in her eye.",
-            use: [
-                "{Name} planted one of the magic beans {groundIn}. Up it shot, twisting and twirling, and grew into a beanstalk so tall that everyone could see right across {place}.",
-                "{Name} planted another magic bean, and up popped a beanstalk with a big, wide leaf, just right for everyone to ride on, wheee, all the way down again."
+            use: [   // V3.62: a magic object always helps toward the goal (Muse)
+                "{Name} planted one of the magic beans {groundIn}. Up it shot, twisting and twirling, into a beanstalk so tall that from the top of it {tThey} could see right across {place}, and there, far off, was {step}."
             ],
             back: "Back home, the magic beans that were left went back in their little bag, saved for another day."
         }
@@ -6537,6 +6533,43 @@ const KIT_LITTLE = {
             [/\bdug (his|her|their) heels in\b/g, "dug $1 paws in"]
         ]
     },
+    // V3.62: where each adventure can happen (Muse, 2026-12-06). Make offers only these; the app never puts an adventure anywhere else.
+    adventurePlaces: {
+        staircase: ["castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
+        compass: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        bell: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        postbox: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        shrinkgiant: ["fairyland"],
+        shadow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        recipe: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        echo: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        upsidedown: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
+        clockwork: ["castle", "palace", "toyshop", "museum", "garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
+        comet: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        teddy: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        storm: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
+        door: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        bean: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        wishes: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet", "sea"],
+        elves: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
+        treasure: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],
+        birthday: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        rainbow: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "sea", "fairyland", "giantland", "witchland", "pudding"],
+        duckling: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
+        lullaby: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "sea"],
+        trick: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        tries: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        oops: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        den: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "fairyland", "giantland", "witchland", "pudding"],
+        star: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        race: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        poorly: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "sea"],
+        alien: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding", "moon", "space", "planet"],
+        crown: ["castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino"],
+        egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"]
+    },
     soloSwap: [   // V3.47: one hero alone, with nobody along (Muse)
         [/Everyone squeezed underneath, giggling very quietly,/g, "{Name} slipped underneath, trying very hard not to giggle,"],
         [/the storm grew louder and wilder, and everyone huddled close together\./g, "the storm grew louder and wilder, and {Name} huddled down, small and snug."],
@@ -6622,7 +6655,8 @@ const KIT_LITTLE = {
             [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
         ],
         sea: [
-            [/plumped up the pillows, fetched a cosy blanket,/g, "plumped up the soft sea sponges, fetched a cosy blanket of seaweed,"],   // V3.61: under the sea (Muse)
+            [/plumped up the pillows/g, "plumped up the soft sea sponges"],   // V3.61: under the sea (Muse)
+            [/fetched a cosy blanket/g, "fetched a cosy blanket of seaweed"],
             [/the blanket flew right off the bed/g, "the seaweed blanket floated right off the bed"],
             [/Some sunshine flowers/g, "Some sea-flowers"],
             [/to pick the sunshine flowers/g, "to pick the sea-flowers"],

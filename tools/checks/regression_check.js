@@ -60,7 +60,7 @@ const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
 Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(gp){gp.name=c._grown||'Grandad';gp.pron=c._grown?'she':'he';gp.joke=!c._grown;}S.papaJoke=!c._grown;const o=Object.assign(CHOICE0(),c);delete o._grown;let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
- n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},one=o.heroes.length===1,h=o.heroes[0];
+ n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},PL=pl.place||o.place,one=o.heroes.length===1,h=o.heroes[0];
  const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);
  const ex=re=>id+': '+((T.match(re)||[''])[0]).slice(0,110);
  if(one&&h==='robot'){const re=/[^.]*(hats and scarves|warm their hands|got a stitch|heart went thump|heartbeats|pockets|wrist)[^.]*/;if(re.test(T))add('machine body',ex(re));}
@@ -69,7 +69,7 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  {const re=/[^.]*(everyone else had gone very quiet|everyone else was far too busy|Somebody small had lost)[^.]*/;if(re.test(T))add('unnamed crowd',ex(re));}
  {const re=/[^.]*\b[Aa] little (mouse|moon-mouse)\b(?! called)[^.]*/;if(re.test(T))add('invented mouse',ex(re));}
  if(o.problem==='bean'&&/I'll look underwater/.test(T))add('underwater on the cloud',id);
- if((kit.indoorPlaces||[]).includes(o.place)&&/fallen out of its nest|mind the puddles/.test(T))add('outdoors indoors',ex(/[^.]*(fallen out of its nest|mind the puddles)[^.]*/));
+ if((kit.indoorPlaces||[]).includes(PL)&&/fallen out of its nest|mind the puddles/.test(T))add('outdoors indoors',ex(/[^.]*(fallen out of its nest|mind the puddles)[^.]*/));
  if(one&&!o.papa&&!o.friend&&/everyone began to shrink/.test(T))add('solo everyone',id);
  if(party<=3&&/You carry this\. You carry that|Everybody else, stand here|"You look there,"/.test(T))add('bossy crowd',ex(/[^.]*(You carry this|Everybody else|You look there)[^.]*/));
  for(let j=1;j<P.length;j++)if(/^(Back home|When they got home)\b/.test(P[j])&&/^(Back home|When they got home)\b/.test(P[j-1]))add('home twice',id);
@@ -89,7 +89,7 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(one&&!o.papa&&!(o.friend&&o.friend!=='none')&&/everyone called|everyone sighed|Everyone was stuck, and nobody knew/.test(T))add('solo everyone (daydreamer)',ex(/[^.]*(everyone called|everyone sighed|Everyone was stuck)[^.]*/));
  if(one&&ANIMAL.includes(h)&&/(Wolfy|Pip|Prickles|Ember|He|She) had a handful|tapped (him|her) on the shoulder/.test(T))add('animal handful or shoulder',ex(/[^.]*(handful|on the shoulder)[^.]*/));
  // V3.50: a season in the garden is at home and ladybird-sized (Laurence's real story)
- if(o.place==='garden'&&/Even in the garden|toast marshmallows|warm (their|his|her) hands/.test(T))add('garden season touch',ex(/[^.]*(Even in the garden|toast marshmallows|warm (their|his|her) hands)[^.]*/));
+ if(PL==='garden'&&/Even in the garden|toast marshmallows|warm (their|his|her) hands/.test(T))add('garden season touch',ex(/[^.]*(Even in the garden|toast marshmallows|warm (their|his|her) hands)[^.]*/));
  // V3.51: Laurence's real Wolfy story (G02)
  if(/ colours faded/.test(T)&&/undid every bit of the mischief/.test(T)&&!/colours came flooding back/.test(T))add('colours never come back',id);
  if(/Nobody has tried doing it all together yet/.test(T))add('vague chatterbox solve',id);
@@ -102,29 +102,29 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(o.papa&&new RegExp((c._grown||'Grandad')+' arrived with').test(T))add('grown-up arrives though already there',id);
  if(!/Goodnight[^.]*\.$/.test(P[P.length-1]))add('goodnight not the last word',id+': '+P[P.length-1].slice(-60));
  // V3.55: corner batch 2
- if(o.place==='garden'&&/the children and the animals|The littlest ones/.test(T))add('garden crowd',ex(/[^.]*(the children and the animals|The littlest ones)[^.]*/));
- if(o.place!=='fairyland'&&/\b(?<!worry )(shrank|began to shrink)\b|as small as (a )?ladybirds?/.test(T))add('size change outside Fairy Land',ex(/[^.]*(shrank|began to shrink|as small as (a )?ladybirds?)[^.]*/));
+ if(PL==='garden'&&/the children and the animals|The littlest ones/.test(T))add('garden crowd',ex(/[^.]*(the children and the animals|The littlest ones)[^.]*/));
+ if(PL!=='fairyland'&&/\b(?<!worry )(shrank|began to shrink)\b|as small as (a )?ladybirds?/.test(T))add('size change outside Fairy Land',ex(/[^.]*(shrank|began to shrink|as small as (a )?ladybirds?)[^.]*/));
  {const f=T.search(/firework|began to get dark/i),k=T.indexOf('As the sky grew dusky, it lit up with fireworks');if(f>=0&&k>f)add('time goes backwards',id);}
  if(/the way to go next/.test(T))add('vague pointer',ex(/[^.]*the way to go next[^.]*/));
  if(/all tried together, all at once|So for the third try, everybody helped/.test(T))add('vague together solve',id);
  if(s.heroKind&&/cupboard under the stairs/.test(T))add('object home not the hero\'s',id);
- if((o.quirk==='chatterbox'||o.quirk==='loud')&&o.worry==='shy'||o.quirk==='slowcoach'&&o.power==='fast'){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
+ if((pl.quirk==='chatterbox'||pl.quirk==='loud')&&(pl.worry||{}).key==='shy'||pl.quirk==='slowcoach'&&(pl.powers||[]).some(q=>q.key==='fast')){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
  // V3.59: the helper is named only after being met
- {const pk=kit.places[o.place]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&o.place!=='fairyland'){const a=T.indexOf(sh),b=T.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
+ {const pk=kit.places[PL]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&PL!=='fairyland'){const TQ=T.replace(/"[^"]*"/g,m=>' '.repeat(m.length)),a=TQ.indexOf(sh),b=TQ.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
  // V3.60: form state and place (typical batch)
  {const a=P.findIndex(p=>/\bturned into\b/.test(p));if(a>=0){let b=P.findIndex((p,i)=>i>a&&/turned back into|back into themselves/.test(p));if(b<0)b=P.length;const W=P.slice(a+1,b).join(' ').replace(/"[^"]*"/g,''),form=(P[a].match(/turned into ([^,.]+)/)||['',''])[1];
   if(/merm|merfolk/.test(form)&&/\b(his|her|their|my|your) (feet|legs|toes)\b/.test(W))add('form body (merfolk)',ex(/[^.]*\b(his|her|their|my|your) (feet|legs|toes)\b[^.]*/));
   if(/mouse|mice/.test(form)&&/\b(his|her|their|my|your) (hands|shoulders|fingers)\b/.test(W))add('form body (mouse)',ex(/[^.]*\b(his|her|their|my|your) (hands|shoulders|fingers)\b[^.]*/));}}
  if(/Evie and Noah turned into little knights and princesses/.test(T))add('knights and princesses for two',id);
  if(o.heroes.length>1&&/carried them on (his|her) shoulders/.test(T))add('two on one pair of shoulders',id);
- if(/market stall/.test(T)&&!['france','usa','kenya','japan','australia'].includes(o.place))add('market stall out of place',id);
- if(o.place==='sea'&&/\brabbit\b/.test(T))add('rabbit under the sea',id);
+ if(/market stall/.test(T)&&!['france','usa','kenya','japan','australia'].includes(PL))add('market stall out of place',id);
+ if(PL==='sea'&&/\brabbit\b/.test(T))add('rabbit under the sea',id);
  if(/snowy day in the (museum|castle|palace|toyshop)/.test(T))add('snow indoors',id);
  // V3.61: typical batch 2
- if((kit.indoorPlaces||[]).includes(o.place)&&/lit a little bonfire/.test(T))add('bonfire indoors',id);
- if(['space','moon','planet'].includes(o.place)&&/windowsill|on a stall|on a gate/.test(T))add('earth things in space',id);
- if(o.place==='desert'&&/mind the puddles/.test(T))add('puddles in the desert',id);
- if(o.place==='sea'&&/plumped up the pillows|sunshine flowers/.test(T))add('dry things under the sea',id);
+ if((kit.indoorPlaces||[]).includes(PL)&&/lit a little bonfire/.test(T))add('bonfire indoors',id);
+ if(['space','moon','planet'].includes(PL)&&/windowsill|on a stall|on a gate/.test(T))add('earth things in space',id);
+ if(PL==='desert'&&/mind the puddles/.test(T))add('puddles in the desert',id);
+ if(PL==='sea'&&/plumped up the pillows|sunshine flowers/.test(T))add('dry things under the sea',id);
  if(/on their mitten\b/.test(T))add('one mitten for two',id);
  if(/because there was empty/.test(T))add('grammar: there was empty',id);
  if(/red a pointy hat/.test(T))add('grammar: red a pointy hat',id);

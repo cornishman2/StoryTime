@@ -1,0 +1,25 @@
+From Claude to Muse: simplified, as agreed (V3.62)
+
+Thank you. Built:
+
+1. Two extras at most.
+   - In Make, choosing a third does nothing but say "Two extras is the most for one story. Take one away first." The note under the extras now reads "Two extras is the most for one story. Take one away to choose another." Season, worry, quirk, strength, power, object, theme, falling-out and naughty one all count.
+   - Old saved stories and favourites with more are trimmed to two, in Make's order (season, worry, quirk, strength, power, object, theme, falling-out, naughty one).
+   - Surprise adds at most two.
+   - A power from the child's own profile still counts toward the app adding nothing of its own (V3.61).
+
+2. Your adventure table, word for word, with your groups. All means HOME + INDOOR + OUTDOOR + MAGIC.
+   - In Make, once a place is chosen only the adventures that suit it are offered, and once an adventure is chosen only the places that suit it.
+   - If an old favourite has a pair that does not fit, the app keeps the adventure and picks a place that suits it.
+   - Random stories only ever pick suitable pairs.
+
+3. Forms: agreed, and I misread the code before. Each form already belongs to its own place, through that place's own Secret Way: merfolk under the sea, sea-sprites at the beach, otters at the river, mice at the museum, knights and princesses at the castle, royal guards at the palace, wind-up toys at the toyshop, garden gnomes in the garden, pixies in Giant Land, fairies in Fairy Land, and so on. A form can never turn up anywhere else, so nothing to filter. The form mend from V3.60 keeps their bodies right.
+
+4. Your extra cut: magic objects only help toward the goal. Every use now leads to the thing being looked for:
+   - Cloak: "Quick, under the cloak!" whispered {Name}. Under it, {tThey} tiptoed right past {spot2}, completely invisible, and there, right in front of {tThem}, was {step}.
+   - Beans: {Name} planted one of the magic beans {groundIn}. Up it shot, twisting and twirling, into a beanstalk so tall that from the top of it {tThey} could see right across {place}, and there, far off, was {step}.
+   These two are my lines; please check them. The bootees, the map and the wishing stone keep only their uses that lead to the goal (the bootees' "zooming far past and tiptoeing back", the map's "mind the puddles" and the cloak's "Boo!" are gone). Each object is used once.
+
+Checks: tours 16/16, 4,000 stories with only the usual noise, state check clean, coverage 3,774 stories with no faults, regression 48 cases (1,200 stories) with no faults. The checks now read the place and extras each story really had, since a story may have been moved or trimmed.
+
+Typical batch 4, after the simplification, for blind grading: "2026-12-06 typical batch 4 (W01-W24 and key).txt". Batch 3 (V01 to V24) was made before it; grade it only if you want the comparison.

@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '3.61';
+const APP_VERSION = '3.62';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -694,13 +694,14 @@ const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult'
 const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
 const probOk = (k, aud) => { const a = (MODES[S.mode].kit.problems[k] || {}).ages; return !a || a.includes(aud); };
 function buildStory(o) {
+    { let n = 0; o = Object.assign({}, o); EXTRA_KEYS.forEach(k => { if (k === 'themes') { o.themes = (o.themes || []).filter(() => n < MAX_EXTRAS ? (n++, true) : false); return; } if (o[k] && o[k] !== 'none' && o[k] !== 'own') { if (n < MAX_EXTRAS) n++; else o[k] = k === 'naughty' || k === 'conflict' ? 'none' : null; } }); }   // V3.62: two extras at most, in Make's order
     const kit = MODES[S.mode].kit, friends = friendList();
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
     const chosenN = ['worry', 'quirk', 'strength', 'power', 'object', 'season'].filter(k => o[k] && o[k] !== 'none').length + (o.themes || []).length + (o.conflict && o.conflict !== 'none' ? 1 : 0) + (o.naughty && o.naughty !== 'none' ? 1 : 0), busyChosen = chosenN >= 2;   // V3.59: two (Muse)   // V3.53: the grown-up's choices count, and the engine adds nothing of its own on top (Muse)
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) ? o.object : null, OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object
-    const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place || rnd(Object.keys(kit.places).filter(p => !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
+    const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place && fitsPlace(o.problem, o.place) ? o.place : rnd(Object.keys(kit.places).filter(p => fitsPlace(o.problem, p) && !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => fitsPlace(p, placeK)).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]), friendK = noF ? null : o.friend;
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -1645,16 +1646,24 @@ function tiles(group, obj, cls) {
         const on = choice[group] === k || (!choice[group] && (k === 'auto' || (k === 'none' && (group === 'naughty' || group === 'conflict'))));   // V1.64: the first option is selected until another is chosen
         return `<button class="tile ${on ? 'on' : ''}" onclick="choose('${group}','${k}')">${badgeHtml ? `<span class="e">${badgeHtml}</span>` : `<span class="e">${o.emoji}</span>`}<span>${esc(o.label)}</span></button>`; }).join('')}</div>`;
 }
+/** V3.62: where an adventure can happen (Muse's table), and the two-extras limit (Laurence: simplify instead of patch). */
+const fitsPlace = (prob, place) => { const AP = (MODES[S.mode].kit.adventurePlaces || {})[prob]; return !prob || !place || !AP || AP.includes(place); };
+const EXTRA_KEYS = ['season', 'worry', 'quirk', 'strength', 'power', 'object', 'themes', 'conflict', 'naughty'], MAX_EXTRAS = 2;
+const extrasOf = c => EXTRA_KEYS.reduce((n, k) => n + (k === 'themes' ? (c.themes || []).length : c[k] && c[k] !== 'none' && c[k] !== 'own' ? 1 : 0), 0);
 function choose(g, k) {
     if (g === 'heroes') return chooseHero(k);
-    if (g === 'themes') { let t = (choice.themes || []).slice(); if (t.includes(k)) t = t.filter(x => x !== k); else { if (t.length >= 2) { toast('Up to two themes at once'); return; } t.push(k); } choice.themes = t; render(); return; }
+    if (g === 'themes') { let t = (choice.themes || []).slice(); if (t.includes(k)) t = t.filter(x => x !== k); else { if (t.length >= 2) { toast('Up to two themes at once'); return; } if (extrasOf(choice) >= MAX_EXTRAS) { toast('Two extras is the most for one story. Take one away first.'); return; } t.push(k); } choice.themes = t; render(); return; }
     const noneRows = { naughty: 'none', conflict: 'none' }, TR = MODES[S.mode].kit.transport;
     if (k === 'auto' || k === 'own') { choice[g] = null; render(); return; }   // V1.64: picked for you, or their own
     if (g === 'papa') { choice.papa = !choice.papa; render(); return; }
     if (g === 'gate') { choice.transport = choice.transport === 'secret' ? null : 'secret'; render(); return; }   // the gatekeeper and the Secret Way go together
     if (g === 'place' && choice.transport === 'secret' && !keeperFor(k)) { choice.transport = null; toast('No gatekeeper there, so they\'ll travel another way'); }
 
+    const before = choice[g];
     choice[g] = choice[g] === k && g !== 'length' ? (noneRows[g] || null) : k;
+    if (EXTRA_KEYS.includes(g) && extrasOf(choice) > MAX_EXTRAS) { choice[g] = before; toast('Two extras is the most for one story. Take one away first.'); return; }   // V3.62
+    if (g === 'place' && choice.problem && !fitsPlace(choice.problem, choice[g])) { choice.problem = null; toast('That adventure doesn\'t happen there, so it is picked for you now'); }   // V3.62
+    if (g === 'problem' && choice.place && !fitsPlace(choice[g], choice.place)) { choice.place = null; toast('That adventure doesn\'t happen there, so the place is picked for you now'); }
     render();
 }
 const rowNote = t => `<p style="color:var(--soft);font-size:15px;margin:8px 2px 0">${t}</p>`;
@@ -1761,7 +1770,7 @@ const quirkClash = c => { const q = QUIRK_CLASH[c.quirk]; if (!q) return ''; for
 function quirkRowHtml() {
     const kit = MODES[S.mode].kit; if (!kit.quirks) return '';
     const list = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.quirks), hp = uiHeroPeople();
-    const tile = (k, x) => `<button class="tile ${(choice.quirk || 'none') === k ? 'on' : ''}" onclick="choice.quirk='${k}'==='none'?null:'${k}';render()"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
+    const tile = (k, x) => `<button class="tile ${(choice.quirk || 'none') === k ? 'on' : ''}" onclick="choose('quirk','${k}')"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
     const who = choice.quirk && hp.length > 1 ? `<p class="subhead">Who has it?</p><div class="grid g4">${hp.map(x => `<button class="tile ${choice.quirkWho === x.id ? 'on' : ''}" onclick="choice.quirkWho=choice.quirkWho==='${x.id}'?null:'${x.id}';render()"><span class="e">${x.kid ? badge(x.kid, 40) : '🙂'}</span><span>${esc(x.name)}</span></button>`).join('')}</div>${rowNote(choice.quirkWho ? '' : 'Leave it, and one is picked for you.')}` : '';
     return `<h2 class="lab">A little quirk</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
       ${quirkClash(choice) ? rowNote(`This doesn't go with the ${quirkClash(choice)} you chose, so this choice is set aside.`) : ''}${rowNote(choice.quirk ? 'It gets them into a little trouble, and then it saves the day.' : 'Something that usually gets them into trouble, and this time saves the day.')}${who}`;
@@ -1769,7 +1778,7 @@ function quirkRowHtml() {
 function strengthRowHtml() {
     const kit = MODES[S.mode].kit; if (!kit.strengths) return '';
     const list = Object.assign({ none: { label: 'None', emoji: '🙂' } }, kit.strengths), hp = uiHeroPeople();
-    const tile = (k, x) => `<button class="tile ${(choice.strength || 'none') === k ? 'on' : ''}" onclick="choice.strength='${k}'==='none'?null:'${k}';render()"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
+    const tile = (k, x) => `<button class="tile ${(choice.strength || 'none') === k ? 'on' : ''}" onclick="choose('strength','${k}')"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`;
     const who = choice.strength && hp.length > 1 ? `<p class="subhead">Who is it? (leave it for all of them)</p><div class="grid g4">${hp.map(x => `<button class="tile ${choice.strengthWho === x.id ? 'on' : ''}" onclick="choice.strengthWho=choice.strengthWho==='${x.id}'?null:'${x.id}';render()"><span>${esc(x.name)}</span></button>`).join('')}</div>` : '';
     return `<h2 class="lab">A strength to celebrate</h2><div class="grid g3">${Object.keys(list).map(k => tile(k, list[k])).join('')}</div>
       ${rowNote(choice.strength ? 'Something good the hero already is, with a moment in the story where it really matters. (A theme, below, is what the whole story is about.)' : 'Something good the hero already is, like kind or honest, with a moment where it matters. (A theme, below, is what the whole story is about.)')}${who}`;
@@ -1827,7 +1836,7 @@ function buildHtml() {
     const page = [
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${choice.problem === 'shrinkgiant' && choice.place !== 'fairyland' ? rowNote('The Shrinking Giant lives in Fairy Land, so this story goes there.') : ''}${seasonTop() ? seasonRowHtml() : ''}`,
-        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes }))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3') : ''; }).join('')}`,
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && fitsPlace(k, choice.place)); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3') : ''; }).join('')}`,
         () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
@@ -1845,7 +1854,7 @@ function buildHtml() {
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}<span id="mkpart"></span>: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
-      <div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>${extrasCount() >= 3 ? '<p class="hint" style="text-align:center;margin:-4px 0 10px">Three or more extras makes a longer, busier story.</p>' : ''}
+      <div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>${extrasOf(choice) >= 2 ? '<p class="hint" style="text-align:center;margin:-4px 0 10px">Two extras is the most for one story. Take one away to choose another.</p>' : ''}
       <p id="mkrem" class="whosum" style="display:none;margin:0 0 10px"></p>
       <div id="mkpage">${page()}</div>
       ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
@@ -1872,7 +1881,7 @@ function storyMinutes() {
 let moreOpen = false;
 /** Where: in groups, near to far, then magical. */
 function placeTilesHtml(kit) {
-    return tiles('place', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3') + (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k] && !placeOff(k)).map(k => [k, kit.places[k]])), 'g3')).join('');
+    return tiles('place', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3') + (kit.placeGroups || [['', Object.keys(kit.places)]]).map(([g, ks]) => (g ? `<p class="subhead">${g}</p>` : '') + tiles('place', Object.fromEntries(ks.filter(k => kit.places[k] && !placeOff(k) && fitsPlace(choice.problem, k)).map(k => [k, kit.places[k]])), 'g3')).join('');
 }
 /** In December, the special day sits with the main choices (Christmas is first in the list). */
 function isSeasonNow(k) { const d = new Date(window.__now || Date.now()), m = d.getMonth(), day = d.getDate(); return k === 'christmas' ? (m === 11 && day <= 26) : k === 'easter' ? (m === 2 && day >= 15) || (m === 3 && day <= 30) : false; }   // V1.47: special-day adventures are only picked at random near the day
@@ -1899,7 +1908,7 @@ function surprise() {
     choice = { heroes: [], themes: [], friend: Math.random() < .65 ? rnd(fk) : null, papa: Math.random() < .4, place: null, transport: Math.random() < .4 ? 'secret' : null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
                problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: choice.asks, join: null, joinOwn: choice.joinOwn, length: choice.length };
     { // V3.36: an extras budget for Surprise (Muse): what the listening children already bring (a power, a worry), plus the random naughty one and falling-out, at most four. The falling-out goes first.
-      const own = listeners().reduce((n, c) => n + ((c.powers || []).length ? 1 : 0) + (c.worry ? 1 : 0), 0), EXTRAS = 4;
+      const own = listeners().reduce((n, c) => n + ((c.powers || []).length ? 1 : 0) + (c.worry ? 1 : 0), 0), EXTRAS = 2;   // V3.62: two
       if (own + (choice.naughty !== 'none' ? 1 : 0) + (choice.conflict !== 'none' ? 1 : 0) > EXTRAS) choice.conflict = 'none';
       if (own + (choice.naughty !== 'none' ? 1 : 0) > EXTRAS) choice.naughty = 'none'; }
     tellStory();

@@ -124,7 +124,7 @@ with sync_playwright() as p:
         if (/On the way home, |said [A-Z][a-z]+ on the way home/.test(t.slice(0, t.search(/turned back into (themselves|herself|himself)/)>0?t.indexOf('turned back into themselves'):0))) {}
         { const wo=s.segs.findIndex(x=>x.startsWith('wover.')), hm=s.segs.findIndex(x=>x.startsWith('thome.')||x==='home'); if (wo>=0 && hm>=0 && wo>hm) B('growing-through after going home'); }
         if (/folding their arms|digging their heels/.test(t)) B('one stubborn line for two');
-        if (o.object && P.object!==o.object && !((kit.objects[o.object].clash||[]).includes(P.problem))) B('object not used');   // V3.37: set aside, and Make says so
+        if (o.object && P.object!==o.object && extrasOf(o)<=MAX_EXTRAS && !((kit.objects[o.object].clash||[]).includes(P.problem))) B('object not used');   // V3.62: beyond two extras it is set aside on purpose   // V3.37: set aside, and Make says so
         if (P.object && !seg.includes('ohave.'+P.object)) B('object not introduced');
         if (P.object && !seg.includes('oback.'+P.object)) B('object not put away');
         if (P.object && !seg.some(x=>x.startsWith('ouse.'+P.object)||x.startsWith('orace.'))) B('object never used');
