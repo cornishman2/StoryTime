@@ -342,7 +342,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.00';
+const APP_VERSION = '4.01';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1054,7 +1054,7 @@ function buildStory(o) {
         if (P.shrink) { if (!tok.gardenChanged) put(names.length === 1 && F.none && !papa ? 'And as {Name} arrived, something magical happened: {he} began to shrink, smaller and smaller, until {he} was as small as a ladybird.' : P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31: the garden folk are tiny already; anyone not changed shrinks, once
         /* V3.84: no hello greeter who vanishes (Muse) */
         if (P.make) add(P.there, 'there.' + placeK);   // a Faraway Land still needs naming
-        if (P.helperShort && (Q.helper || Q.helperFound)) put('Nearby lived {helperS}, who knew this place well.', 'there.seed');   // V3.90: the helper is seeded on arrival; no place catalogue (Muse)
+        if (P.helperShort && (Q.helper || Q.helperFound || (Q.plot2 && Q.plot2.helper))) put('Nearby lived {helperS}, who knew this place well. {HShe} came along to help.', 'there.seed');   // V3.90: the helper is seeded on arrival; no place catalogue (Muse)
     } else if (T) {
         put((papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
         if (false && T.onway && T.onway.length && (n === 3 || Math.random() < .5)) {   /* V3.85: no journey detours (Muse: minor) */   /* V3.14: half the time, now every story is medium */ sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
@@ -1067,9 +1067,9 @@ function buildStory(o) {
         if (P.shrink) { if (!tok.gardenChanged) put(names.length === 1 && F.none && !papa ? 'And as {Name} arrived, something magical happened: {he} began to shrink, smaller and smaller, until {he} was as small as a ladybird.' : P.shrink, 'shrink'); else if (shrinkWho.length) put(P.shrinkOthers.replace('{others}', andList(shrinkWho)), 'shrink'); }   // V3.31
         /* V3.84: no hello greeter */
         if (P.make) add(P.there, 'there.' + placeK);
-        if (P.helperShort && (Q.helper || Q.helperFound)) put('Nearby lived {helperS}, who knew this place well.', 'there.seed');   // V3.90 (Muse)
+        if (P.helperShort && (Q.helper || Q.helperFound || (Q.plot2 && Q.plot2.helper))) put('Nearby lived {helperS}, who knew this place well. {HShe} came along to help.', 'there.seed');   // V3.90 (Muse)
     }
-    else { add(P.arrive, 'arrive.' + placeK); { const so = (!F.none ? [F.name] : []).concat(papa ? [cap(String(papa.name).trim())] : []); if (P.shrinkOthers && so.length) put(P.shrinkOthers.replace('{others}', andList(so)), 'shrink'); }   /* V3.31: the friend shrinks too, when there's no journey */ if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
+    else { add(P.arrive, 'arrive.' + placeK); if (P.helperShort && (Q.helper || Q.helperFound || (Q.plot2 && Q.plot2.helper))) put('Nearby lived {helperS}, who knew this place well. {HShe} came along to help.', 'there.seed');   /* V4.01: seeded at home too (Laurence) */ { const so = (!F.none ? [F.name] : []).concat(papa ? [cap(String(papa.name).trim())] : []); if (P.shrinkOthers && so.length) put(P.shrinkOthers.replace('{others}', andList(so)), 'shrink'); }   /* V3.31: the friend shrinks too, when there's no journey */ if (P.make) add(P.there, 'there.' + placeK); if (P.hello) put(P.hello, 'hello.' + placeK); }   // no journey: still the land, and the hello
     if (n === 3) pickN(P.wander, 'wander.' + placeK, 1).forEach(i => glue(P.wander[i], 'wander.' + placeK + '#' + i));   // the sights (V0.71: one is enough; the extra words go into the adventure)
     if (TL && !tiny) add(TL.early, 'tlearly.' + tellK);
     if (SE && !tiny) { const at = SE.touchAt && SE.touchAt[placeK]; if (at) put(at, 'stouch.' + seasonK + '.' + placeK); else if ((SE.touch || []).length) { const nt = SE.touch.filter(t => !/\{helper/.test(t)); add(nt.length ? nt : SE.touch, 'stouch.' + seasonK); } }   // V3.31: the helper is met in the adventure, not before it (Muse)
@@ -1450,6 +1450,13 @@ function buildStory(o) {
     powerPlan.forEach(q => { const PWRE = { fly: /\b(flew|floated|flying|fly)\b/, strong: /super strength|super strong|as easily as|lifted/, fast: /\b(zoom|zoomed|whoosh|fast as)\b/i, magic: /\bmagic\b/, invisible: /invisible|vanished/, singing: /\b(sang|singing)\b/, animals: /\btalk/, clever: /clever/, brave: /brave/, water: /underwater|swam/ }[q.key], hT = fill(forWho(kit.powers[q.key].have, q.who)), rest = parts.join(' ').replace(hT, ''); if (segs.some(x => /^puse\./.test(x)) && (!PWRE || PWRE.test(rest)) && !(q.key === 'fly' && placeK === 'sea')) return; const h = fill(forWho(kit.powers[q.key].have, q.who)); parts.forEach((t, i) => { if (t.includes(h)) parts[i] = t.replace(h, '').replace(/\s{2,}/g, ' ').trim(); }); }); for (let i = parts.length - 1; i >= 0; i--) if (!parts[i]) parts.splice(i, 1);   // V3.85: a power that was not used is not introduced (Muse)
     /* V3.96: the old naming pass is gone; one pass, below */
     parts.forEach((t, i) => { parts[i] = t.replace(/,? (and floated gently back down )?to tell everyone\b/g, (m, f) => f ? ' and floated gently back down' : ''); });   // V3.81: nobody to tell (Muse)
+    if (P.helperShort && segs.includes('there.seed')) { const h = String(P.helperShort).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const R = [[new RegExp('Just then, ' + h + ' came along, with a big, kind smile\\.'), P.helperShort + ' gave a big, kind smile.'], [new RegExp('Just then, ' + h + ' came along, and stopped, and listened\\.'), P.helperShort + ' stopped, and listened.'],
+        [new RegExp('Just then, ' + h + ' came (along|by)\\. '), P.helperShort + ' smiled. '], [new RegExp(h + ' came to sit beside '), P.helperShort + ' sat down beside '], [new RegExp(h + ' came along with a little spade\\.'), P.helperShort + ' had brought a little spade.'],
+        [new RegExp(h + ' came along, and listened too\\.'), P.helperShort + ' listened too.'], [new RegExp(h + ' came along, and smiled\\.'), P.helperShort + ' smiled.'], [new RegExp('(^|\\. )' + h + ' came along\\. '), '$1' + P.helperShort + ' smiled. '],
+        [new RegExp(h + ' came to see what (all )?the (bustle|fuss) was about\\. '), P.helperShort + ' took a good look. '], [new RegExp(h + ' came by, carrying a jar\\.'), P.helperShort + ' held up the jar ' + (P.hshe === 'he' ? 'he' : 'she') + ' had brought.'], [new RegExp('And (he|she) set down the jar (he|she) was carrying\\.'), 'And $1 set down the jar $2 had brought.'],
+        [new RegExp('Just then, along came ' + h + '\\. '), P.helperShort + ' smiled. '], [new RegExp(h + ' came hurrying over\\. '), P.helperShort + ' smiled. '], [new RegExp('Just then, ' + h + '(, [^.]*?)? stopped, and listened\\.'), P.helperShort + ' stopped, and listened.']];
+      parts.forEach((t, i) => { if (/^Nearby lived /.test(t)) return; let x = t; R.forEach(([a, b]) => { x = x.replace(a, b); }); parts[i] = x.replace(/^([a-z])/, m => m.toUpperCase()); }); }   // V4.01: the helper comes along from the start, so never appears suddenly with the answer (Laurence)
     if (/Spider/.test(names.join(' '))) parts.forEach((t, i) => { parts[i] = t.replace(/tucked (his|her) nose under (his|her) tail/g, 'tucked all eight legs in'); });   // V3.98: a spider has no tail (Muse)
     if (/elephant|giant|bear|bison|hippo|whale|diplodocus|dinosaur|Giant/i.test(String(P.helper))) parts.forEach((t, i) => { parts[i] = t.replace(/(\S+)'s littlest cousin, very small,/g, 'a tiny mouse who lived nearby,'); });   // V3.97: no tiny elephant (Muse)
     { const bi = parts.findIndex(p => /big red button/.test(p)); if (bi >= 0 && !/popped right off|popped off|button had popped/.test(parts.slice(0, bi + 1).join(' ')) && /(picked up|spotted|there it was: the) (the )?big red button/.test(parts[bi])) parts[bi] = 'One of the wings was bent, and the big red button had popped right off. ' + parts[bi]; }   // V3.95: the button is missing before it is found (Laurence's story)

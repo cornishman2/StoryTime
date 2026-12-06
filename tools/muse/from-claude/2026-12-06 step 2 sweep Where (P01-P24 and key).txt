@@ -1,7 +1,7 @@
-STEP 2 SWEEP: WHERE (V4.00, Little Ones only)
+STEP 2 SWEEP: WHERE (V4.01, Little Ones only)
 For Muse, from Claude, 2026-12-06
 
-Step 2 of Laurence's plan. Who is now fixed (Evie, or Evie and Noah, with Grandad ticked), Adventure is the Lost Duckling, usual telling, journey picked for you, no object, no extras, no season, ending picked for you, medium. Only Where changes, through every place the Lost Duckling can happen for Little Ones: garden, park, forest, river, beach, farm, zoo, Fairyland, Witch Land and Pudding Land (24 stories, so the first four places come round three times). The other places are covered when Step 3 varies the adventure. Please grade Severe / Moderate / Minor with exact paragraph numbers, plus Delight and Clean. Numbered P01 to P24, key at the end.
+Step 2 of Laurence's plan. Who is now fixed (Evie, or Evie and Noah, with Grandad ticked), Adventure is the Lost Duckling, usual telling, journey picked for you, no object, no extras, no season, ending picked for you, medium. Only Where changes, through every place the Lost Duckling can happen for Little Ones: garden, park, forest, river, beach, farm, zoo, Fairyland, Witch Land and Pudding Land (24 stories, so the first four places come round three times). The other places are covered when Step 3 varies the adventure. The helper is now seeded on arrival and comes along from the start (Laurence's Farmer Meg decision). Please grade Severe / Moderate / Minor with exact paragraph numbers, plus Delight and Clean. Numbered P01 to P24, key at the end.
 
 
 ============================================================
@@ -11,41 +11,43 @@ P01: Evie and the Lost Duckling
 
 [2] Grandad had come to spend the evening with Evie. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
 
-[3] One evening, Evie, with Grandad close behind, went out into the garden, just as the first stars were coming out.
+[3] After tea, Evie, with Grandad close behind, slipped out of the back door and into the garden, where the evening was soft and still.
 
-[4] "Peep, peep," said a tiny voice. There, by the apple tree, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "We'll find your mummy and bring you back!"
+[4] Nearby lived Mr Robin, who knew this place well. He came along to help.
 
-[5] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+[5] Evie heard a small "peep". Sitting by the old shed was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie, with Grandad close by, gave it a gentle stroke. "We'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "We'll find your mummy and bring you back!"
 
-[6] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie and Grandad stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+[6] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
-[7] "Listen," said Evie. Evie and Grandad stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+[7] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie, trembling. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
-[8] Mr Robin, in his bright red waistcoat, came along, and listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+[8] "Listen," said Evie. Evie and Grandad stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
-[9] Evie, with Grandad close by, stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Robin. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+[9] Mr Robin listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
 
-[10] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[10] Evie, with Grandad right beside her, stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
 
-[11] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+[11] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[12] Evie tiptoed into the cosy house with the red front door and climbed into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a goodnight cuddle. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then she was fast asleep. Goodnight, Evie.
+[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+
+[13] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
 
 
 ============================================================
 P02: Evie, Noah and the Lost Duckling
 ============================================================
-[1] Once upon a time, in a land of soft green hills, there lived two children called Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. They were off to the park!
+[3] Evie and Noah hopped onto their shiny bikes. Ring, ring went the bells, and off they pedalled, wheels whirring. And where were they going? All the way to the park!
 
-[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, she slowed down, and they arrived in the park.
+[4] They pedalled along the lanes, past hedges and fields. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, they got off their bikes in the park.
 
-[5] Nearby lived Mr Parkin, who knew this place well.
+[5] Nearby lived Mr Parkin, who knew this place well. He came along to help.
 
-[6] Evie and Noah heard a small "peep". Sitting by the swings was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Evie said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by the big slide, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
 
@@ -57,385 +59,31 @@ P02: Evie, Noah and the Lost Duckling
 
 [11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Parkin. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
 
-[12] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[12] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
 
-[13] Before going home, Evie and Noah waved to Mr Parkin. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Parkin waved back. "Goodnight, Evie and Noah," said Mr Parkin. "Sleep well."
+[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[14] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+[14] Before going home, Evie and Noah waved to Mr Parkin. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Parkin waved back. "Goodnight, Evie and Noah," said Mr Parkin. "Sleep well."
 
-[15] When Evie and Noah got home, everything was warm and still. Grandad gave Evie and Noah a big goodnight hug. They put on their softest pyjamas and climbed into their snug beds, each with a soft, squashy pillow. "What a night," Evie yawned. "Tomorrow, we'll have another adventure." And with a smile, Evie and Noah closed their eyes and drifted off to sleep. Goodnight, Evie and Noah.
+[15] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
+
+[16] Back home in the cosy house with the red front door, Evie and Noah had a warm drink, brushed their teeth, and snuggled down into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah thought about all the lovely things that had happened tonight. Their eyes grew heavy... and heavier... and soon Evie and Noah were fast asleep, dreaming happy dreams. Goodnight, Evie and Noah.
 
 
 ============================================================
 P03: Evie and the Lost Duckling
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off she went, nice and steady. She was off to the forest!
-
-[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, she slowed down, and she arrived in the forest.
-
-[5] Nearby lived Old Owl, who knew this place well.
-
-[6] Evie heard a small "peep". Sitting by a mossy log was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
-
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
-
-[9] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[10] Old Owl listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[11] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Old Owl. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[12] Evie felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
-
-[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[14] Before going home, Evie waved to Old Owl. "Thank you for helping," said Evie. "Goodnight." Old Owl waved back. "Goodnight, Evie," said Old Owl. "Sleep well."
-
-[15] Then she climbed back onto Chestnut, and she carried her slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
-
-[16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-P04: Evie, Noah and the Lost Duckling
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie and Noah climbed into a little sailing boat with a white sail. The wind filled the sail, and off they sailed, bobbing gently over the water. They were off to the river!
-
-[4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, the boat bumped gently to a stop, and they stepped out by the river.
-
-[5] Nearby lived Grandpa Vole, who knew this place well.
-
-[6] "Peep, peep," said a tiny voice. There, by the old willow tree, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
-
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking.
-
-[9] "I feel disappointed," said Evie, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Noah said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
-
-[10] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[11] Grandpa Vole listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Grandpa Vole. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
-
-[13] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
-
-[14] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[15] Before going home, Evie and Noah waved to Grandpa Vole. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie and Noah," said Grandpa Vole. "Sleep well."
-
-[16] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[17] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
-
-
-============================================================
-P05: Evie and the Lost Duckling
-============================================================
-[1] Once upon a time, far, far away, there lived a little girl called Evie. She lived in the cosy house with the red front door, and every day was full of little adventures. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie climbed aboard a shiny green steam train. The whistle went toot, toot, and with a puff of white steam, off she chugged. And where was she going? All the way to the beach!
-
-[4] Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack. The sand grew nearer, pale and smooth, the waves broke in a long white line, and the whole shore smelled of salt. At last, the train puffed to a stop, and she climbed out on the beach.
-
-[5] Nearby lived Clem, who knew this place well.
-
-[6] "Peep, peep," said a tiny voice. There, by a heap of seaweed, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
-
-[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie, trembling.
-
-[9] "Hmmph!" said Evie. "I feel frustrated." So she took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
-
-[10] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[11] Clem listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[14] Before going home, Evie waved to Clem. "Thank you for helping," said Evie. "Goodnight." Clem waved back. "Goodnight, Evie," said Clem. "Sleep well."
-
-[15] Then she climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.
-
-[16] Back home in the cosy house with the red front door, Evie had a warm drink, brushed her teeth, and snuggled down into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a big goodnight hug. Evie thought about all the lovely things that had happened tonight. Her eyes grew heavy... and heavier... and soon Evie was fast asleep, dreaming happy dreams. Goodnight, Evie.
-
-
-============================================================
-P06: Evie, Noah and the Lost Duckling
-============================================================
-[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to the farm!
-
-[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. First came the farmyard smells on the wind, hay and animals and warm earth, and then the lane and the gate. At last, she slowed down, and they arrived on the farm.
-
-[5] Nearby lived Farmer Meg, who knew this place well.
-
-[6] Evie and Noah heard a small "peep". Sitting by the big red barn was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Evie said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
-
-[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie and Noah, trembling.
-
-[9] "I feel disappointed," said Evie, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Noah said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
-
-[10] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[11] Farmer Meg listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Farmer Meg. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
-
-[13] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
-
-[14] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[15] Before going home, Evie and Noah waved to Farmer Meg. "Thank you for helping," said Evie and Noah. "Goodnight." Farmer Meg waved back. "Goodnight, Evie and Noah," said Farmer Meg. "Sleep well."
-
-[16] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
-
-[17] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
-
-
-============================================================
-P07: Evie and the Lost Duckling
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. And where was she going? All the way to the zoo!
-
-[4] She floated over fields and forests, rivers and towns, so quietly that she could hear the birds singing below. Below was the zoo, its paths winding between green enclosures, and somewhere down there a lion roared, very small and far away. Then the balloon drifted gently down, and landed at the zoo, with a soft bump.
-
-[5] Nearby lived Zara, who knew this place well.
-
-[6] Evie heard a small "peep". Sitting by the monkey trees was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
-
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking.
-
-[9] "I feel disappointed," said Evie, in a small voice. Then she took a big breath. "It's all right to feel disappointed," she said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
-
-[10] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[11] Zara listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[14] Before going home, Evie waved to Zara. "Thank you for helping," said Evie. "Goodnight." Zara waved back. "Goodnight, Evie," said Zara. "Sleep well."
-
-[15] Then the balloon carried her home, drifting slowly through the starry sky.
-
-[16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-P08: Evie, Noah and the Lost Duckling
-============================================================
-[1] Once upon a time, in a land of soft green hills, there lived two children called Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie and Noah climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. They were off to Fairyland!
-
-[4] The broomstick swooped and swerved, and did one little loop-the-loop that made Evie and Noah giggle. Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers. Down it zoomed, and landed in Fairyland with a gentle bump.
-
-[5] Nearby lived Mr Spider, who knew this place well.
-
-[6] "Peep, peep," said a tiny voice. There, by a ring of toadstools, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Noah gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
-
-[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie and Noah stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again.
-
-[9] "I feel disappointed," said Noah, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Evie said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
-
-[10] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[11] Mr Spider listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[14] Before going home, Evie and Noah waved to Mr Spider. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Spider waved back. "Goodnight, Evie and Noah," said Mr Spider. "Sleep well."
-
-[15] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
-
-[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
-
-
-============================================================
-P09: Evie and the Lost Duckling
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. And where was she going? All the way to Witch Land!
-
-[4] The broomstick swooped and swerved, and did one little loop-the-loop that made her giggle. Below, the crooked chimneys of Witch Land poked up through the trees, each with its own curl of coloured smoke. Down it zoomed, and landed in Witch Land with a gentle bump.
-
-[5] Nearby lived Mother Moss, who knew this place well.
-
-[6] Evie heard a small "peep". Sitting by a bubbling cauldron was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
-
-[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
-
-[9] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[10] Mother Moss listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[11] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[12] Evie felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
-
-[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[14] Before going home, Evie waved to Mother Moss. "Thank you for helping," said Evie. "Goodnight." Mother Moss waved back. "Goodnight, Evie," said Mother Moss. "Sleep well."
-
-[15] Then she climbed back onto the broomstick, and it carried her home through the starry sky, swishing softly all the way.
-
-[16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
-
-
-============================================================
-P10: Evie, Noah and the Lost Duckling
-============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie and Noah climbed into a little sailing boat with a white sail. The wind filled the sail, and off they sailed, bobbing gently over the water. And where were they going? All the way to Pudding Land!
-
-[4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The nearer they came, the sweeter the air smelled, until it was like travelling through the smell of a warm pudding. At last, the boat bumped gently to a stop, and they stepped out in Pudding Land.
-
-[5] Nearby lived Mr Crumble, who knew this place well.
-
-[6] "Peep, peep," said a tiny voice. There, by a wobbly jelly hill, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
-
-[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie and Noah stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again.
-
-[9] "Hmmph!" said Evie. "I feel frustrated." So they took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
-
-[10] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[11] Mr Crumble listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Crumble. Mummy Duck gathered her baby under her wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[14] Before going home, Evie and Noah waved to Mr Crumble. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Crumble waved back. "Goodnight, Evie and Noah," said Mr Crumble. "Sleep well."
-
-[15] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
-
-
-============================================================
-P11: Evie and the Lost Duckling
-============================================================
 [1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
-[2] Grandad had come to spend the evening with Evie. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
-
-[3] After tea, Evie, with Grandad close behind, slipped out of the back door and into the garden, where the evening was soft and still.
-
-[4] "Peep, peep," said a tiny voice. There, by the old shed, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "We'll find your mummy and bring you back!"
-
-[5] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
-
-[6] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie and Grandad stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
-
-[7] "Listen," said Evie. Evie and Grandad stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[8] Mr Robin, in his bright red waistcoat, came along, and listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[9] Evie, with Grandad close by, stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
-
-[10] "How do you feel now?" asked Grandad. "Proud," said Evie, "and happy, and a tiny bit tired." "Me too," said Grandad.
-
-[11] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
-
-[13] Back home in the cosy house with the red front door, Evie had a warm drink, brushed her teeth, and snuggled down into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a goodnight cuddle. Evie thought about all the lovely things that had happened tonight. Her eyes grew heavy... and heavier... and soon Evie was fast asleep, dreaming happy dreams. Goodnight, Evie.
-
-
-============================================================
-P12: Evie, Noah and the Lost Duckling
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah hopped onto their shiny bikes. Ring, ring went the bells, and off they pedalled, wheels whirring. And where were they going? All the way to the park!
-
-[4] They pedalled along the lanes, past hedges and fields. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, they got off their bikes in the park.
-
-[5] Nearby lived Mr Parkin, who knew this place well.
-
-[6] "Peep, peep," said a tiny voice. There, by the big slide, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
-
-[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
-
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
-
-[9] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
-
-[10] Mr Parkin listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
-
-[11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Parkin. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
-
-[12] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
-
-[13] Before going home, Evie and Noah waved to Mr Parkin. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Parkin waved back. "Goodnight, Evie and Noah," said Mr Parkin. "Sleep well."
-
-[14] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
-
-[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
-
-
-============================================================
-P13: Evie and the Lost Duckling
-============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
-
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
-
-[3] Evie hopped onto a bike with a shiny bell. Ring, ring went the bell, and off she pedalled, wheels whirring. She was off to the forest!
+[3] Evie hopped onto a bike with a shiny bell. Ring, ring went the bell, and off she pedalled, wheels whirring. And where was she going? All the way to the forest!
 
 [4] She pedalled along the lanes, past hedges and fields. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, she got off the bike in the forest.
 
-[5] Nearby lived Old Owl, who knew this place well.
+[5] Nearby lived Old Owl, who knew this place well. She came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by a mossy log, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+[6] Evie heard a small "peep". Sitting by the roots of a big oak tree was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
@@ -457,19 +105,19 @@ P13: Evie and the Lost Duckling
 
 
 ============================================================
-P14: Evie, Noah and the Lost Duckling
+P04: Evie, Noah and the Lost Duckling
 ============================================================
 [1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah climbed into a little sailing boat with a white sail. The wind filled the sail, and off they sailed, bobbing gently over the water. And where were they going? All the way to the river!
+[3] Evie and Noah hopped onto their shiny bikes. Ring, ring went the bells, and off they pedalled, wheels whirring. They were off to the river!
 
-[4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, the boat bumped gently to a stop, and they stepped out by the river.
+[4] They pedalled along the lanes, past hedges and fields. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, they got off their bikes by the river.
 
-[5] Nearby lived Grandpa Vole, who knew this place well.
+[5] Nearby lived Grandpa Vole, who knew this place well. He came along to help.
 
-[6] Evie and Noah heard a small "peep". Sitting by the tall reeds by the bank was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Evie said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by the tall reeds by the bank, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
 
@@ -481,31 +129,29 @@ P14: Evie, Noah and the Lost Duckling
 
 [11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Grandpa Vole. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
 
-[12] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+[12] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[13] Before going home, Evie and Noah waved to Grandpa Vole. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie and Noah," said Grandpa Vole. "Sleep well."
 
-[14] Before going home, Evie and Noah waved to Grandpa Vole. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie and Noah," said Grandpa Vole. "Sleep well."
+[14] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
 
-[15] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
 
 
 ============================================================
-P15: Evie and the Lost Duckling
+P05: Evie and the Lost Duckling
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie unrolled the magic carpet, with its swirly patterns of red and gold, and sat down in the middle. "Up, please," said Evie, and the carpet rose gently into the air. She was off to the beach!
+[3] Evie hopped onto a bike with a shiny bell. Ring, ring went the bell, and off she pedalled, wheels whirring. And where was she going? All the way to the beach!
 
-[4] The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind, and it was so comfortable that it felt like flying in a bed. Below, the sand lay in a long pale curve, the sea sparkled all the way to the sky, and tiny waves broke white. Then it floated gently down, and landed on the beach.
+[4] She pedalled along the lanes, past hedges and fields. The sand grew nearer, pale and smooth, the waves broke in a long white line, and the whole shore smelled of salt. At last, she got off the bike on the beach.
 
-[5] Nearby lived Clem, who knew this place well.
+[5] Nearby lived Clem, who knew this place well. He came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by a rock pool, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+[6] Evie heard a small "peep". Sitting by a rock pool was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
@@ -523,29 +169,29 @@ P15: Evie and the Lost Duckling
 
 [14] Before going home, Evie waved to Clem. "Thank you for helping," said Evie. "Goodnight." Clem waved back. "Goodnight, Evie," said Clem. "Sleep well."
 
-[15] Then she sat on the magic carpet again, and it carried her home, slowly and smoothly, under a sky full of stars.
+[15] Then she went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
 
 [16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
 
 
 ============================================================
-P16: Evie, Noah and the Lost Duckling
+P06: Evie, Noah and the Lost Duckling
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah hopped onto their shiny bikes. Ring, ring went the bells, and off they pedalled, wheels whirring. And where were they going? All the way to the farm!
+[3] Evie and Noah climbed aboard a shiny green steam train. The whistle went toot, toot, and with a puff of white steam, off they chugged. They were off to the farm!
 
-[4] They pedalled along the lanes, past hedges and fields. First came the farmyard smells on the wind, hay and animals and warm earth, and then the lane and the gate. At last, they got off their bikes on the farm.
+[4] Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack. First came the farmyard smells on the wind, hay and animals and warm earth, and then the lane and the gate. At last, the train puffed to a stop, and they climbed out on the farm.
 
-[5] Nearby lived Farmer Meg, who knew this place well.
+[5] Nearby lived Farmer Meg, who knew this place well. She came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by the hay bales, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by the big red barn, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
 
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie and Noah, trembling. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
 [9] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
@@ -557,15 +203,15 @@ P16: Evie, Noah and the Lost Duckling
 
 [13] Before going home, Evie and Noah waved to Farmer Meg. "Thank you for helping," said Evie and Noah. "Goodnight." Farmer Meg waved back. "Goodnight, Evie and Noah," said Farmer Meg. "Sleep well."
 
-[14] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
+[14] Then they climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.
 
 [15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
 
 
 ============================================================
-P17: Evie and the Lost Duckling
+P07: Evie and the Lost Duckling
 ============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
@@ -573,9 +219,363 @@ P17: Evie and the Lost Duckling
 
 [4] She pedalled along the lanes, past hedges and fields. Then the zoo gates stood ahead, tall and wide, and from inside came a wonderful muddle of roars, trumpets and chatter. At last, she got off the bike at the zoo.
 
-[5] Nearby lived Zara, who knew this place well.
+[5] Nearby lived Zara, who knew this place well. She came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by the penguin pool, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+[6] Evie heard a small "peep". Sitting by the penguin pool was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+
+[9] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[10] Zara listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[11] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[12] Evie felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+
+[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[14] Before going home, Evie waved to Zara. "Thank you for helping," said Evie. "Goodnight." Zara waved back. "Goodnight, Evie," said Zara. "Sleep well."
+
+[15] Then she went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
+
+[16] Back home in the cosy house with the red front door, Evie had a warm drink, brushed her teeth, and snuggled down into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a big goodnight hug. Evie thought about all the lovely things that had happened tonight. Her eyes grew heavy... and heavier... and soon Evie was fast asleep, dreaming happy dreams. Goodnight, Evie.
+
+
+============================================================
+P08: Evie, Noah and the Lost Duckling
+============================================================
+[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. And where were they going? All the way to Fairyland!
+
+[4] The broomstick swooped and swerved, and did one little loop-the-loop that made Evie and Noah giggle. Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers. Down it zoomed, and landed in Fairyland with a gentle bump.
+
+[5] Nearby lived Mr Spider, who knew this place well. He came along to help.
+
+[6] Evie and Noah heard a small "peep". Sitting by a bush covered in sweets was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Noah said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie and Noah, trembling.
+
+[9] "I feel disappointed," said Noah, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Evie said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[10] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Mr Spider listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[14] Before going home, Evie and Noah waved to Mr Spider. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Spider waved back. "Goodnight, Evie and Noah," said Mr Spider. "Sleep well."
+
+[15] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
+
+[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+P09: Evie and the Lost Duckling
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. And where was she going? All the way to Witch Land!
+
+[4] She floated over fields and forests, rivers and towns, so quietly that she could hear the birds singing below. Then she went higher and higher, so high that the birds below looked like tiny dots. Below, the crooked chimneys of Witch Land poked up through the trees, each with its own curl of coloured smoke. Then the balloon drifted gently down, and landed in Witch Land, with a soft bump.
+
+[5] Nearby lived Mother Moss, who knew this place well. She came along to help.
+
+[6] "Peep, peep," said a tiny voice. There, by a bubbling cauldron, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+
+[9] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[10] Mother Moss listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[11] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[12] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[13] Before going home, Evie waved to Mother Moss. "Thank you for helping," said Evie. "Goodnight." Mother Moss waved back. "Goodnight, Evie," said Mother Moss. "Sleep well."
+
+[14] Then the balloon carried her home, drifting slowly through the starry sky.
+
+[15] When Evie got home to the cosy house with the red front door, everything was warm and still. Grandad gave Evie a big goodnight hug. She put on her softest pyjamas and climbed into her own snug bed, with its soft, squashy pillow. "What a night," Evie yawned. "Tomorrow, I'll have another adventure." And with a smile, Evie closed her eyes and drifted off to sleep. Goodnight, Evie.
+
+
+============================================================
+P10: Evie, Noah and the Lost Duckling
+============================================================
+[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah unrolled the magic carpet, with its swirly patterns of red and gold, and sat down in the middle. "Up, please," said Evie, and the carpet rose gently into the air. And where were they going? All the way to Pudding Land!
+
+[4] The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind, and it was so comfortable that it felt like flying in a bed. Below lay Pudding Land, soft and round and golden, and the air that rose from it smelled of custard and jam. Then it floated gently down, and landed in Pudding Land.
+
+[5] Nearby lived Mr Crumble, who knew this place well. He came along to help.
+
+[6] "Peep, peep," said a tiny voice. There, by the warm custard river, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Noah gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie and Noah stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[9] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[10] Mr Crumble listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Crumble. Mummy Duck gathered her baby under her wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[12] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[13] Before going home, Evie and Noah waved to Mr Crumble. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Crumble waved back. "Goodnight, Evie and Noah," said Mr Crumble. "Sleep well."
+
+[14] Then they sat on the magic carpet again, and it carried them home, slowly and smoothly, under a sky full of stars.
+
+[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+P11: Evie and the Lost Duckling
+============================================================
+[1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad had come to spend the evening with Evie. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
+
+[3] One evening, Evie, with Grandad close behind, went out into the garden, just as the first stars were coming out.
+
+[4] Nearby lived Mr Robin, who knew this place well. He came along to help.
+
+[5] Evie heard a small "peep". Sitting by the vegetable patch was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie, with Grandad close by, gave it a gentle stroke. "We'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "We'll find your mummy and bring you back!"
+
+[6] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[7] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie, trembling.
+
+[8] "I feel a bit worried," whispered Evie. Grandad smiled. "Thank you for telling me," he said. "Saying how you feel makes it smaller, doesn't it?" And it did. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[9] "Listen," said Evie. Evie and Grandad stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[10] Mr Robin listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[11] Evie, with Grandad right beside her, stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[12] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[13] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+
+[14] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+P12: Evie, Noah and the Lost Duckling
+============================================================
+[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to the park!
+
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, she slowed down, and they arrived in the park.
+
+[5] Nearby lived Mr Parkin, who knew this place well. He came along to help.
+
+[6] "Peep, peep," said a tiny voice. There, by the swings, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
+
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie and Noah, trembling.
+
+[9] "Hmmph!" said Evie. "I feel frustrated." So they took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[10] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Mr Parkin listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[13] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+
+[14] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[15] Before going home, Evie and Noah waved to Mr Parkin. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Parkin waved back. "Goodnight, Evie and Noah," said Mr Parkin. "Sleep well."
+
+[16] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[17] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+P13: Evie and the Lost Duckling
+============================================================
+[1] Once upon a time, far, far away, there lived a little girl called Evie. She lived in the cosy house with the red front door, and every day was full of little adventures. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off she went, nice and steady. And where was she going? All the way to the forest!
+
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, she slowed down, and she arrived in the forest.
+
+[5] Nearby lived Old Owl, who knew this place well. She came along to help.
+
+[6] "Peep, peep," said a tiny voice. There, by the roots of a big oak tree, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie, trembling.
+
+[9] "Hmmph!" said Evie. "I feel frustrated." So she took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+
+[10] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Old Owl listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Old Owl. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[14] Before going home, Evie waved to Old Owl. "Thank you for helping," said Evie. "Goodnight." Old Owl waved back. "Goodnight, Evie," said Old Owl. "Sleep well."
+
+[15] Then she climbed back onto Chestnut, and she carried her slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+P14: Evie, Noah and the Lost Duckling
+============================================================
+[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to the river!
+
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, she slowed down, and they arrived by the river.
+
+[5] Nearby lived Grandpa Vole, who knew this place well. He came along to help.
+
+[6] "Peep, peep," said a tiny voice. There, by the little wooden jetty, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
+
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking.
+
+[9] "I feel disappointed," said Evie, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Noah said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[10] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Grandpa Vole listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
+
+[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[14] Before going home, Evie and Noah waved to Grandpa Vole. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie and Noah," said Grandpa Vole. "Sleep well."
+
+[15] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[16] When Evie and Noah got home, everything was warm and still. Grandad gave Evie and Noah a big goodnight hug. They put on their softest pyjamas and climbed into their snug beds, each with a soft, squashy pillow. "What a night," Evie yawned. "Tomorrow, we'll have another adventure." And with a smile, Evie and Noah closed their eyes and drifted off to sleep. Goodnight, Evie and Noah.
+
+
+============================================================
+P15: Evie and the Lost Duckling
+============================================================
+[1] Once upon a time, far, far away, there lived a little girl called Evie. She lived in the cosy house with the red front door, and every day was full of little adventures. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie hopped onto a bike with a shiny bell. Ring, ring went the bell, and off she pedalled, wheels whirring. And where was she going? All the way to the beach!
+
+[4] She pedalled along the lanes, past hedges and fields. The sand grew nearer, pale and smooth, the waves broke in a long white line, and the whole shore smelled of salt. At last, she got off the bike on the beach.
+
+[5] Nearby lived Clem, who knew this place well. He came along to help.
+
+[6] Evie heard a small "peep". Sitting by a big sandcastle was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie gave it a gentle stroke. "I'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie, trembling.
+
+[9] "I feel disappointed," said Evie, in a small voice. Then she took a big breath. "It's all right to feel disappointed," she said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+
+[10] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Clem listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Clem. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+
+[13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[14] Before going home, Evie waved to Clem. "Thank you for helping," said Evie. "Goodnight." Clem waved back. "Goodnight, Evie," said Clem. "Sleep well."
+
+[15] Then she went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
+
+[16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+
+
+============================================================
+P16: Evie, Noah and the Lost Duckling
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to the farm!
+
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. First came the farmyard smells on the wind, hay and animals and warm earth, and then the lane and the gate. At last, she slowed down, and they arrived on the farm.
+
+[5] Nearby lived Farmer Meg, who knew this place well. She came along to help.
+
+[6] Evie and Noah heard a small "peep". Sitting by the muddy duck pond was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Evie said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+
+[7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
+
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie and Noah, trembling.
+
+[9] "I feel disappointed," said Evie, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Noah said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+
+[10] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+
+[11] Farmer Meg listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+
+[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
+
+[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+
+[14] Before going home, Evie and Noah waved to Farmer Meg. "Thank you for helping," said Evie and Noah. "Goodnight." Farmer Meg waved back. "Goodnight, Evie and Noah," said Farmer Meg. "Sleep well."
+
+[15] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+
+
+============================================================
+P17: Evie and the Lost Duckling
+============================================================
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+
+[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+
+[3] Evie climbed into the basket of a big, round hot-air balloon, striped red and yellow. Whoosh went the burner, and the balloon rose gently up into the sky. And where was she going? All the way to the zoo!
+
+[4] She floated over fields and forests, rivers and towns, so quietly that she could hear the birds singing below. Below was the zoo, its paths winding between green enclosures, and somewhere down there a lion roared, very small and far away. Then the balloon drifted gently down, and landed at the zoo, with a soft bump.
+
+[5] Nearby lived Zara, who knew this place well. She came along to help.
+
+[6] "Peep, peep," said a tiny voice. There, by the elephant house, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
@@ -591,29 +591,29 @@ P17: Evie and the Lost Duckling
 
 [13] Before going home, Evie waved to Zara. "Thank you for helping," said Evie. "Goodnight." Zara waved back. "Goodnight, Evie," said Zara. "Sleep well."
 
-[14] Then she went slowly home along the quiet lanes, with the bike's little light twinkling and the owls hooting softly in the trees.
+[14] Then the balloon carried her home, drifting slowly through the starry sky.
 
-[15] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+[15] Evie tiptoed into the cosy house with the red front door and climbed into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then she was fast asleep. Goodnight, Evie.
 
 
 ============================================================
 P18: Evie, Noah and the Lost Duckling
 ============================================================
-[1] In a quiet corner of the world, where the stars come out early, there lived two children named Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. And where were they going? All the way to Fairyland!
+[3] Evie and Noah climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. They were off to Fairyland!
 
 [4] The broomstick swooped and swerved, and did one little loop-the-loop that made Evie and Noah giggle. Far below, a soft light shone up through the trees, and tiny bells rang sweetly, and the air smelled of flowers. Down it zoomed, and landed in Fairyland with a gentle bump.
 
-[5] Nearby lived Mr Spider, who knew this place well.
+[5] Nearby lived Mr Spider, who knew this place well. He came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by a ring of toadstools, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Noah gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+[6] Evie and Noah heard a small "peep". Sitting by a little chocolate stream was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Noah said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
-[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie and Noah, trembling. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
 [9] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
@@ -621,21 +621,19 @@ P18: Evie, Noah and the Lost Duckling
 
 [11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Spider. Mummy Duck gathered her baby under her wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
 
-[12] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+[12] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[13] Before going home, Evie and Noah waved to Mr Spider. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Spider waved back. "Goodnight, Evie and Noah," said Mr Spider. "Sleep well."
 
-[14] Before going home, Evie and Noah waved to Mr Spider. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Spider waved back. "Goodnight, Evie and Noah," said Mr Spider. "Sleep well."
+[14] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
 
-[15] Then they climbed back onto the broomstick, and it carried them home through the starry sky, swishing softly all the way.
-
-[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+[15] When Evie and Noah got home, everything was warm and still. Grandad gave Evie and Noah a big goodnight hug. They put on their softest pyjamas and climbed into their snug beds, each with a soft, squashy pillow. "What a night," Noah yawned. "Tomorrow, we'll have another adventure." And with a smile, Evie and Noah closed their eyes and drifted off to sleep. Goodnight, Evie and Noah.
 
 
 ============================================================
 P19: Evie and the Lost Duckling
 ============================================================
-[1] Once upon a time, in a land of soft green hills, there lived a little girl called Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
@@ -643,21 +641,21 @@ P19: Evie and the Lost Duckling
 
 [4] The broomstick swooped and swerved, and did one little loop-the-loop that made her giggle. Below, the crooked chimneys of Witch Land poked up through the trees, each with its own curl of coloured smoke. Down it zoomed, and landed in Witch Land with a gentle bump.
 
-[5] Nearby lived Mother Moss, who knew this place well.
+[5] Nearby lived Mother Moss, who knew this place well. She came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by a crooked chimney, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by a bubbling cauldron, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking.
+[8] Then they heard a loud quack. "Mummy?" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. "Not MY duckling!" it quacked, and hurried away. The little duckling hid behind Evie, trembling.
 
-[9] "I feel disappointed," said Evie, in a small voice. Then she took a big breath. "It's all right to feel disappointed," she said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+[9] "Hmmph!" said Evie. "I feel frustrated." So she took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
 
 [10] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
 [11] Mother Moss listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
 
-[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mother Moss. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
 
 [13] Evie felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
 
@@ -667,41 +665,43 @@ P19: Evie and the Lost Duckling
 
 [16] Then she climbed back onto the broomstick, and it carried her home through the starry sky, swishing softly all the way.
 
-[17] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+[17] Back home in the cosy house with the red front door, Evie had a warm drink, brushed her teeth, and snuggled down into her own snug bed, with its soft, squashy pillow. Grandad gave Evie a big goodnight hug. Evie thought about all the lovely things that had happened tonight. Her eyes grew heavy... and heavier... and soon Evie was fast asleep, dreaming happy dreams. Goodnight, Evie.
 
 
 ============================================================
 P20: Evie, Noah and the Lost Duckling
 ============================================================
-[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Once upon a time, in a land of soft green hills, there lived two children called Evie and Noah, in the cosy house with the red front door. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah hopped onto their shiny bikes. Ring, ring went the bells, and off they pedalled, wheels whirring. They were off to Pudding Land!
+[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to Pudding Land!
 
-[4] They pedalled along the lanes, past hedges and fields. The nearer they came, the sweeter the air smelled, until it was like travelling through the smell of a warm pudding. At last, they got off their bikes in Pudding Land.
+[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The nearer they came, the sweeter the air smelled, until it was like travelling through the smell of a warm pudding. At last, she slowed down, and they arrived in Pudding Land.
 
-[5] Nearby lived Mr Crumble, who knew this place well.
+[5] Nearby lived Mr Crumble, who knew this place well. He came along to help.
 
-[6] Evie and Noah heard a small "peep". Sitting by a wobbly jelly hill was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Evie said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by a heap of fluffy marshmallows, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
 
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking.
 
-[9] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+[9] "Hmmph!" said Evie. "I feel frustrated." So they took three big breaths, in and out, in and out, in and out, and the fizzy feeling began to settle. The duckling gave a sad little peep, so Noah said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
-[10] Mr Crumble listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+[10] "Listen," said Evie. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
-[11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Crumble. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
+[11] Mr Crumble listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
 
-[12] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Crumble. Mummy Duck gathered her baby under her wing. "A peep is small," said Noah, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
 
-[13] Before going home, Evie and Noah waved to Mr Crumble. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Crumble waved back. "Goodnight, Evie and Noah," said Mr Crumble. "Sleep well."
+[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[14] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
+[14] Before going home, Evie and Noah waved to Mr Crumble. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Crumble waved back. "Goodnight, Evie and Noah," said Mr Crumble. "Sleep well."
 
-[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+[15] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+
+[16] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Noah whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
 
 
 ============================================================
@@ -709,29 +709,31 @@ P21: Evie and the Lost Duckling
 ============================================================
 [1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
-[2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
+[2] Grandad had come to spend the evening with Evie. He was the grown-up who always came along on adventures, partly to keep an eye on things, and partly because he loved them too. Adventures were always better with Grandad.
 
-[3] After tea, Evie slipped out of the back door and into the garden, where the evening was soft and still.
+[3] One evening, Evie, with Grandad close behind, went out into the garden, just as the first stars were coming out.
 
-[4] "Peep, peep," said a tiny voice. There, by the old shed, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+[4] Nearby lived Mr Robin, who knew this place well. He came along to help.
 
-[5] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
+[5] Evie heard a small "peep". Sitting by the old shed was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie, with Grandad close by, gave it a gentle stroke. "We'll help you find your way," she said. "Waddle, waddle, quack, quack, quack," sang Evie. "We'll find your mummy and bring you back!"
 
-[6] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+[6] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
-[7] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+[7] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
-[8] Mr Robin, in his bright red waistcoat, came along, and listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+[8] "Listen," said Evie. Evie and Grandad stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
-[9] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+[9] Mr Robin listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
 
-[10] Evie felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+[10] Evie, with Grandad right beside her, stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Mr Robin. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
 
-[11] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[11] "How do you feel now?" asked Grandad. "Proud," said Evie, "and happy, and a tiny bit tired." "Me too," said Grandad.
 
-[12] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," she said, and she went back indoors, under a sky full of sleepy stars.
+[12] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[13] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
+[13] "Time to go in," said Mr Robin, with a gentle smile. "Goodnight, Evie." "Goodnight," they said, and they went back indoors, under a sky full of sleepy stars.
+
+[14] Home at last. Grandad gave Evie a goodnight cuddle. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
 
 
 ============================================================
@@ -741,11 +743,11 @@ P22: Evie, Noah and the Lost Duckling
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie and Noah climbed up onto a gentle brown horse called Chestnut. Clip, clop, clip, clop, off they went, nice and steady. And where were they going? All the way to the park!
+[3] Evie and Noah hopped onto their shiny bikes. Ring, ring went the bells, and off they pedalled, wheels whirring. They were off to the park!
 
-[4] Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, she slowed down, and they arrived in the park.
+[4] They pedalled along the lanes, past hedges and fields. The park gates stood open ahead, and through them came the smell of cut grass and the sound of the pond's ducks. At last, they got off their bikes in the park.
 
-[5] Nearby lived Mr Parkin, who knew this place well.
+[5] Nearby lived Mr Parkin, who knew this place well. He came along to help.
 
 [6] Evie and Noah heard a small "peep". Sitting by the bandstand was a little lost duckling. "I went exploring, and now I can't find my way home," it said. Evie and Noah gave it a gentle stroke. "We'll help you find your way," Evie said. "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
@@ -763,43 +765,43 @@ P22: Evie, Noah and the Lost Duckling
 
 [13] Before going home, Evie and Noah waved to Mr Parkin. "Thank you for helping," said Evie and Noah. "Goodnight." Mr Parkin waved back. "Goodnight, Evie and Noah," said Mr Parkin. "Sleep well."
 
-[14] Then they climbed back onto Chestnut, and she carried them slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.
+[14] Then they went slowly home along the quiet lanes, with the bikes' little lights twinkling and the owls hooting softly in the trees.
 
-[15] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+[15] Evie and Noah tiptoed into the cosy house with the red front door and climbed into their snug beds, each with a soft, squashy pillow. Grandad gave Evie and Noah a big goodnight hug. Everything was quiet. The moon peeped in through the window, and Evie whispered, "Night night, Moon. Night night, stars. Night night, everyone." And then they were fast asleep. Goodnight, Evie and Noah.
 
 
 ============================================================
 P23: Evie and the Lost Duckling
 ============================================================
-[1] Not so very long ago, when the evening sky was turning pink, a little girl called Evie was getting ready for an adventure. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] In a quiet corner of the world, where the stars come out early, there lived a little girl named Evie, in the cosy house with the red front door. Evie loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
-[3] Evie climbed into a little sailing boat with a white sail. The wind filled the sail, and off she sailed, bobbing gently over the water. And where was she going? All the way to the forest!
+[3] Evie climbed onto a long broomstick. "Up, please!" said Evie, and whoosh! Up it went, over the rooftops and into the evening sky. And where was she going? All the way to the forest!
 
-[4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The trees grew taller and closer together, the light turned green, and the forest smelled of earth and leaves and rain. At last, the boat bumped gently to a stop, and she stepped out in the forest.
+[4] The broomstick swooped and swerved, and did one little loop-the-loop that made her giggle. Below, the forest spread out like a deep green sea, its tallest trees rocking gently, and a river shining through the middle. Down it zoomed, and landed in the forest with a gentle bump.
 
-[5] Nearby lived Old Owl, who knew this place well.
+[5] Nearby lived Old Owl, who knew this place well. She came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by a mossy log, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by the roots of a big oak tree, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "I'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie. "I'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie. "Is this the way?" asked Evie. "I'm not sure," peeped the duckling.
 
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
+[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie picked it up very gently, and carried it, snug and safe, while they kept on looking.
 
-[9] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+[9] "I feel disappointed," said Evie, in a small voice. Then she took a big breath. "It's all right to feel disappointed," she said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, I'll find your mummy and bring you back!"
 
-[10] Old Owl listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+[10] "Listen," said Evie. Evie stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
-[11] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
+[11] Old Owl listened too. "I passed her a while ago," she said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
 
-[12] Evie felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+[12] Evie stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Evie. "You found your mummy, and now you're back!"
 
 [13] Evie waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," she said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
 [14] Before going home, Evie waved to Old Owl. "Thank you for helping," said Evie. "Goodnight." Old Owl waved back. "Goodnight, Evie," said Old Owl. "Sleep well."
 
-[15] Then she sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
+[15] Then she climbed back onto the broomstick, and it carried her home through the starry sky, swishing softly all the way.
 
 [16] Home at last. Grandad gave Evie a big goodnight hug. Evie curled up in her own snug bed, with its soft, squashy pillow, and pulled the covers up to her chin. Outside, the stars twinkled, and the night was quiet and still. Evie took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie. Goodnight.
 
@@ -807,7 +809,7 @@ P23: Evie and the Lost Duckling
 ============================================================
 P24: Evie, Noah and the Lost Duckling
 ============================================================
-[1] Once upon a time, far, far away, there lived two children called Evie and Noah. They lived in the cosy house with the red front door, and every day was full of little adventures. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
+[1] Not so very long ago, when the evening sky was turning pink, two children called Evie and Noah were getting ready for an adventure. Evie and Noah loved adventures more than anything, especially at bedtime, when the world went quiet and anything could happen.
 
 [2] Grandad was staying at home tonight, ready for a goodnight hug when the adventure was over.
 
@@ -815,31 +817,29 @@ P24: Evie, Noah and the Lost Duckling
 
 [4] Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel. The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green. At last, the boat bumped gently to a stop, and they stepped out by the river.
 
-[5] Nearby lived Grandpa Vole, who knew this place well.
+[5] Nearby lived Grandpa Vole, who knew this place well. He came along to help.
 
-[6] "Peep, peep," said a tiny voice. There, by the old willow tree, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
+[6] "Peep, peep," said a tiny voice. There, by the little wooden jetty, was a fluffy yellow duckling, all on its own. "I've lost my mummy," it peeped. "Don't worry," said Evie gently. "We'll help you find her." "Waddle, waddle, quack, quack, quack," sang Evie and Noah. "We'll find your mummy and bring you back!"
 
 [7] So off they went together, the duckling following close behind Evie and Noah. "Is this the way?" asked Noah. "I'm not sure," peeped the duckling.
 
-[8] The duckling was getting tired, and moving slower and slower. "I can't keep up any more," it peeped, and stopped still. So Evie and Noah picked it up very gently, and carried it, snug and safe, while they kept on looking.
+[8] The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So Evie and Noah stopped for a cuddle, until the duckling felt a little bit braver, and then they went on their way again. The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
 
-[9] "I feel disappointed," said Evie, in a small voice. Then they took a big breath. "It's all right to feel disappointed," Noah said. "Feelings come, and then they go, like clouds." The duckling gave a sad little peep, so Evie said it again: "Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!"
+[9] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
 
-[10] "Listen," said Noah. Evie and Noah stayed very still. And far away, they heard a sound: "Quack! Quack! Quack!" The duckling flapped its little wings. "That's my mummy!"
+[10] Grandpa Vole listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
 
-[11] Grandpa Vole listened too. "I passed her a while ago," he said. "She is calling and calling, and turning in circles. She hears a peep, and turns and hurries towards it, and by the time she gets there, it has moved on. She is looking for you where you were, not where you are!"
+[11] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and in came Mummy Duck, flapping like brakes to stop. "That's it exactly!" said Grandpa Vole. Mummy Duck gathered her baby under her wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
 
-[12] Evie and Noah stopped. "We chase her voice, and she chases ours, and we miss! Stand still. Let the peeping do the walking." The duckling peeped, and Evie and Noah sang, and far away came "Quack!", and nearer, and nearer, and there they were: Mummy Duck and the brothers and sisters, piling into one cuddle, until only Mummy's tail stuck out. And the duckling snuggled under its mummy's wing. "A peep is small," said Evie, "but it travels home." "Waddle, waddle, quack, quack, quack," laughed Noah. "You found your mummy, and now you're back!"
+[12] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
 
-[13] Evie and Noah felt proud, and happy, and just a tiny bit tired. What a lot of feelings for one adventure!
+[13] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
 
-[14] Evie and Noah waved to the duckling, safe under Mummy Duck's wing. "Goodnight, little duckling," they said. "Sleep tight." Mummy Duck gave a soft, sleepy "Quack."
+[14] Before going home, Evie and Noah waved to Grandpa Vole. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie and Noah," said Grandpa Vole. "Sleep well."
 
-[15] Before going home, Evie and Noah waved to Grandpa Vole. "Thank you for helping," said Evie and Noah. "Goodnight." Grandpa Vole waved back. "Goodnight, Evie and Noah," said Grandpa Vole. "Sleep well."
+[15] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
 
-[16] Then they sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.
-
-[17] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
+[16] Home at last. Grandad gave Evie and Noah a big goodnight hug. Evie and Noah curled up in their snug beds, each with a soft, squashy pillow, and pulled the covers up to their chins. Outside, the stars twinkled, and the night was quiet and still. Evie and Noah took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, Evie and Noah. Goodnight.
 
 
 ============================================================
@@ -865,7 +865,7 @@ P17  place zoo; heroes Evie; with Grandad (he stayed at home this time)
 P18  place fairyland; heroes Evie, Noah; with Grandad (he stayed at home this time)
 P19  place witchland; heroes Evie; with Grandad (he stayed at home this time)
 P20  place pudding; heroes Evie, Noah; with Grandad (he stayed at home this time)
-P21  place garden; heroes Evie; with Grandad (he stayed at home this time)
+P21  place garden; heroes Evie; with Grandad
 P22  place park; heroes Evie, Noah; with Grandad (he stayed at home this time)
 P23  place forest; heroes Evie; with Grandad (he stayed at home this time)
 P24  place river; heroes Evie, Noah; with Grandad (he stayed at home this time)
