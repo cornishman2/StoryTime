@@ -2010,18 +2010,15 @@ const KIT_LITTLE = {
             emoji: "⭐",
             title: "{Name} and the Three Wishes",
             start: [
-                "As night fell, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by {spot1}. It was no bigger than a button. \"Oh dear,\" said the star. \"I've fallen out of the sky, and I don't know how to get back up.\"",
-                "Something was glinting by {spot2}. {Name} went to look, and found a little star that had fallen out of the sky. \"Please help me,\" said the star in a tinkly voice. \"If you help me get home to the sky, I'll give you three wishes.\""
+                "High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. As night fell, a tiny star came tumbling down, twinkle, twinkle, bump, and landed by {spot1}. It was no bigger than a button. \"Oh dear,\" said the star. \"I've fallen out of the sky, and I don't know how to get back up.\"",
+                "High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide. Something was glinting by {spot2}. {Name} went to look, and found a little star that had fallen out of the sky. \"Please help me,\" said the star in a tinkly voice. \"If you help me get home to the sky, I'll give you three wishes.\""
             ],
             search: [
                 "{Name} held the little star carefully and looked around. \"We need somewhere high,\" {he} said. They climbed up to {high}. But the sky was still far, far away, and the little star sighed.",
                 "\"Maybe you need a really big jump,\" said {Name}. The star jumped. Boing! It came back down. It tried again. Boing! \"It's no good,\" said the star. \"I need a helper who knows the way.\""
             ],
-            helper: [
-                "{helper} came along. \"Every night, just before bedtime,\" {hshe} said, \"a silver beam comes down, like a slide, and does nothing, and goes. I have always wondered what it was for.\" \"It isn't for nothing!\" said {Name}. \"It's the stars' way home, a road made of light. The star can ride it up!\" \"The stars' road!\" said {helper}. \"And I never once asked.\" And sure enough, a long silver moonbeam came slanting down, right in front of {tThem}, shining like a slide. \"That's my road!\" tinkled the little star."
-            ],
             solve: [
-                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that everyone in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\"",
+                "The little star hopped onto the moonbeam and floated up, sliding up, up, up, which made it giggle, because sliding up is not what slides are for. \"Thank you!\" it called. \"Now make your three wishes!\" {Name} thought hard. {He} wished for {helper} to have a lovely dream tonight. {He} wished that every child in the world would sleep well tonight. And for {his} third wish, {he} wished for one more twinkly star in the sky, right over home. And when {he} looked up, there it was, twinkling. \"The best wishes,\" said {Name}, \"are the ones you give away.\"",
                 "Up floated the little star, back to its place in the sky. It twinkled brightly to say thank you. \"The best wishes,\" said {Name}, \"are the ones you give away.\""
             ],
             solveTags: [
@@ -2062,7 +2059,7 @@ const KIT_LITTLE = {
                 "{helper} came to sit beside {Name}. \"They mended my old blanket last winter,\" {hshe} whispered, \"and never told a soul. I only knew it by the stitching.\" \"They mend for everybody,\" said {Name} slowly. \"And their own coats are full of holes. Nobody mends for them. We will.\""
             ],
             solve: [
-                "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then the elves skipped all the way home.",
+                "In a pocket was a scrap of soft cloth, brought from home for mending. So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy. One very small elf put a sock on his head by mistake, and wore it all the way home, very proud. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then the elves skipped all the way home.",
                 "{Name} left out a little thank-you present: two tiny coats, sewn from a scrap of soft cloth, and two crumbs of honey cake. The elves were so delighted that they sang their happiest song and gave {Name} a tiny bow. One very small elf ate a whole crumb all by himself, and then he had to sit down and hold his tummy, beaming. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\""
             ],
             solveTags: [
@@ -2097,7 +2094,7 @@ const KIT_LITTLE = {
             solveByStep: [
                 [
                     "a tiny, tiny hat, dropped by an elf",
-                    "So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they all skipped all the way home."
+                    "In a pocket was a scrap of soft cloth, brought from home for mending. So {Name} had an idea. With {helper}'s help, {he} made two tiny coats, two tiny hats, and two pairs of tiny socks, and tucked the tiny hat an elf had dropped in with them, where its owner would be sure to find it. {He} left them out with a note that said: Thank you. When the elves found them, they danced with joy, and one very small elf snatched up the lost hat and popped it straight back on. \"Thank you,\" they squeaked. \"Kindness is the best mending of all.\" Then they all skipped all the way home."
                 ]
             ]
         },
@@ -2338,7 +2335,7 @@ const KIT_LITTLE = {
                 "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"I went exploring, and now I can't find my way home,\" it said. {Name} gave it a gentle stroke. \"We'll take you home,\" {he} said."
             ],
             search: [
-                "So off they went together, the duckling following close behind {Name}. \"Is this the way?\" asked {Name}. \"I'm not sure,\" peeped the duckling. They looked all around, but Mummy Duck wasn't there.",
+                "So off they went together, the duckling following close behind {Name}. \"Is this the way?\" asked {Name}. \"I'm not sure,\" peeped the duckling.",
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [

@@ -1,0 +1,27 @@
+For Muse, from Claude, 2026-12-06
+
+V3.91 is live. Your two lines are in, word for word.
+
+YOUR LINES
+- Moonbeam seed, at the very start of Three Wishes, before the star falls: "High above, a thin silver moonbeam was already slanting down through the sky, waiting like a slide." The helper's "every night... does nothing, and goes" explanation is EXTINCT (that was the Wishes' only helper line, so Three Wishes now has no helper; the child sees the seeded beam).
+- Cloth, just before the tiny coats are made: "In a pocket was a scrap of soft cloth, brought from home for mending."
+
+SEVERE
+- XX01 XX09 farewell after the journey home: the farewell now goes before ANY homeward line (carried/took/flew/sailed/chugged/went/drove/rode/swam/floated/skipped home, went back indoors), and it is left out when any later paragraph already has the helper saying goodbye or "Time to go home". In batch 32 no farewell comes after a homeward line.
+- XX02 XX08 "He liked Noah to do things his way": the Bossy quirk is EXTINCT.
+- XX05 XX08 XX11 XX12 Big Storm (crowd before introduction, just-right-then-leave, thunder at the North Pole, diplodocus in the cave): the Big Storm adventure is EXTINCT altogether (also LL09 LL12 and earlier).
+- XX20 Noah asking and answering himself about his pockets: the Pockets quirk is EXTINCT. The wish count: the second wish ("everyone in the world") was being deleted by my crowd rule; it now reads "every child in the world", so three wishes are told and the third is the third.
+
+MODERATE
+- Unnamed everyone in sentences that also have speech ("sang everyone", "held on tight to everyone"): the narration part now names the party present (the heroes, and Grandad when he came along). In batch 32 there is no "everyone" or "everybody" left outside speech.
+- XX06 Grandad 3 paragraphs: noted; the rule is as Laurence set it.
+
+MINOR
+- XX18 vague search ("They looked all around, but Mummy Duck wasn't there"): EXTINCT.
+- Not yet killed: map-words seam, "Hold on!" alone, worry-overcome lessons, snacks/cloth for honey-cake, flying/wishing-stone that leads nowhere. If they recur please give paragraphs again.
+
+Little Ones adventures now in play: Teddy, Three Wishes, Night-time Elves, Treasure Hunt, Lost Duckling, Lost Lullaby, Clever Trick, Den for Everyone, Little Lost Alien (and Shrinking Giant in Fairyland).
+
+All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).
+
+Typical batch 32 (YY01-YY24, on V3.91) is in the same folder.
