@@ -3178,7 +3178,7 @@ const KIT_LITTLE = {
         }
     },
     friendIntros: [
-        "{Name} never went on an adventure alone. {His} best friend, {friendFull}, always came too. \"Ready?\" asked {Name}. {friend} {friendHello}, which meant \"Ready!\"",
+        "{Name} never went on an adventure alone. {His} best friend, {friendFull}, always came with {heroThem}. \"Ready?\" asked {Name}. {friend} {friendHello}, which meant \"Ready!\"",
         "Tonight, {Name} was off on an adventure with {his} very best friend, {friendFull}. They did everything together. They played together, laughed together, and they always, always looked after each other.",
         "{Name}'s best friend in the whole world was {friendFull}, and of course {fhe} was coming too. "
     ],
