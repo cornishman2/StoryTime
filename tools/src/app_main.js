@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.47';
+const APP_VERSION = '4.48';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1798,7 +1798,7 @@ ${S.papaJoke === false ? '- Don\'t describe anyone as fat.\n' : '- Papa is alway
 - Don't explain the problem, the answer or the lesson twice. The helper brings useful information; the hero has the key idea.
 ${aiRules(s)}
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
-- If the story has a short rhyming refrain, keep it exactly as it stands, word for word, at all three of its appearances: at the start, at the hardest moment, and with a happy twist at the end. The third appearance is MEANT to be different — new words that grow out of the first two (a happy echo, not a copy). Keep each appearance exactly as written, including the different one: never 'restore' the third to match the others. Don't reword it, shorten it, thin it out or drop any appearance, and don't reduce it to a greeting or a goodbye.
+- If the story has a short rhyming refrain, keep it exactly as it stands, word for word, at all three of its appearances: at the start, at the hardest moment, and with a happy twist at the end. The third appearance is MEANT to be different — new words that grow out of the first two (a happy echo, not a copy). Keep each appearance exactly as written, including the different one: never 'restore' the third to match the others. Don't reword it, shorten it, thin it out or drop any appearance, and don't reduce it to a greeting or a goodbye. Keep each appearance in its own paragraph, where the story has it so.
 - Good writing, mending mistakes and saying goodnight to everyone matter more than keeping any particular original wording, and more than saving words.
 - Before you reply, check silently: the length; who is there; each character's size and form; where everyone is; who has each important object; who knows what; whether anyone is introduced twice or disappears; and whether the final goodnight comes last. Fix anything wrong first.
 - Reply with the story only: the title on the first line, then each paragraph, with a blank line between paragraphs. No headings or bold text. After the story, add one last line starting "Changes:" that says briefly what you changed, including any mistakes you mended. Only claim changes you really made. Changing who is in the story, anyone's size or form, or the order of the solution is not an improvement: don't do it, and never present it as one.
@@ -1810,7 +1810,7 @@ const aiRhyme = s => `Please retell this bedtime story for young children in gen
 - Keep everything that happens, in the same order, with the same names: the heroes, the friend, the helper, the place and the calm, sleepy ending.
 - If the story has them, keep these family traditions: the Secret Way and its gatekeeper's chant (word for word: it already rhymes), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk. Papa is always "a bit fat": use those exact words.
 - Keep any special words that everyone says together (the join-in line) word for word, each time they come.
-- If the story has a short rhyming refrain, keep it word for word at all three of its appearances (it already rhymes): don't reword it, shorten it or drop an appearance.
+- If the story has a short rhyming refrain, keep it word for word at all three of its appearances (it already rhymes): don't reword it, shorten it or drop an appearance, and keep each appearance in its own paragraph where the story has it so.
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
 - Make each verse a paragraph of four to eight lines, with the lines of a verse together and a blank line between verses.
 ${aiRules(s)}
@@ -2069,7 +2069,7 @@ function aiFacts(s) {
     const sz = (pre.match(/[^.!?"]*\b(shrank|turned into|as small as|began to shrink|stayed just the same)\b[^.!?"]*[.!?]/g) || []).map(x => x.trim().replace(/^(He|She) /, m => (p.heroes || []).length === 1 ? p.heroes[0] + ' ' : m));
     if (sz.length) L.push('Size and form, exactly as the story has them: ' + sz.join(' ') + ' They stay that way together until the story changes them back. Never change only some of them.');
     const Q = kit.problems[p.problem], rq = Q && Q.refrain ? (String(Q.refrain[0]).match(/"([^"]+)"/g) || []) : [], rf = rq.length ? rq.slice().sort((a, b) => b.length - a.length)[0].slice(1, -1) : '';   // the chant is the longest quote
-    if (rf && T.includes(rf.slice(0, 12))) L.push(`The refrain: "${rf}" It comes at the start, at the hardest moment, and with a happy twist at the end. Keep every appearance word for word, exactly as written. The last appearance is a deliberate variation; keep it as it stands.`);
+    if (rf && T.includes(rf)) L.push(`The refrain: "${rf}" It comes at the start, at the hardest moment, and with a happy twist at the end. Keep every appearance word for word, exactly as written, and in its own paragraph where the story has it so. The last appearance is a deliberate variation; keep it as it stands.`);   // V4.48: the refrain line is emitted only when the FULL quoted refrain appears verbatim in the story - it was taken from the base adventure and fired on a 12-character prefix match, so a plot-2 story's fact sheet quoted plot 1's refrain ("Mr Buttons, Mr Buttons, where can you be?...", matched on "Mr Buttons, ") and instructed the improver to keep a refrain that never appears; an improver might 'restore' the phantom into the story (V4.47 Improve comparison). Option (a) of the comparison's draft fix; (b) (reading the refrain from the merged telling) was not cleanly available here - aiFacts sees only the plan, not the built telling - and (a) alone makes a phantom impossible
     if (s.stepText && s.stepText.length > 6) { const key = s.stepText.replace(/^(a|an|the|some) /i, '').slice(0, 20).toLowerCase(), k = s.paras.findIndex(t => t.toLowerCase().includes(key)); if (k >= 0) L.push(`The goal: ${s.stepText}. It is first found or named in paragraph ${k + 1}: don't reveal or use it any earlier.`); }
     const close = (p.heroes || []).concat(says(p.friend) ? [p.friend] : []).concat(says(p.papa) ? [p.papa] : []);
     if (close.length > 1) L.push('Each of these needs a goodnight or a clear way home before the end: ' + andList(close) + '.');
