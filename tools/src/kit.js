@@ -3051,7 +3051,7 @@ const KIT_LITTLE = {
     endings: [
         "Back home in {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {friendBed} {Name} thought about all the lovely things that had happened tonight. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
         "When {Name} got home to {home}, everything was warm and still. {He} put on {his} softest pyjamas and climbed into {bed}. {friendBed} \"What a night,\" {Name} yawned. \"Tomorrow, we'll have another adventure.\" And with a smile, {Name} closed {his} eyes and drifted off to sleep.",
-        "Home at last. {Name} curled up in {bed}, and pulled the covers up to {his} chin. {friendBed} Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {NameAll}.",
+        "Home at last. {Name} snuggled down in {bed}, and pulled the covers up to {his} chin. {friendBed} Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {NameAll}.",
         "{Name} tiptoed into {home} and climbed into {bed}. {friendBed} Everything was quiet. The moon peeped in through the window, and {Name} whispered, \"Night night, Moon. Night night, stars. Night night, everyone.\" And then {he} was fast asleep. Goodnight, {NameAll}."
     ],
     friends: {

@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.31';
+const APP_VERSION = '4.32';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1127,7 +1127,7 @@ function buildStory(o) {
       const R = [[new RegExp('Just then, ' + h + ' came along, with a big, kind smile\\.'), P.helperShort + ' gave a big, kind smile.'], [new RegExp('Just then, ' + h + ' came along, and stopped, and listened\\.'), P.helperShort + ' stopped, and listened.'],
         [new RegExp('Just then, ' + h + ' came (along|by)\\. '), P.helperShort + ' smiled. '], [new RegExp(h + ' came to sit beside '), P.helperShort + ' sat down beside '], [new RegExp(h + ' came along with a little spade\\.'), P.helperShort + ' had brought a little spade.'],
         [new RegExp(h + ' came along, and listened too\\.'), P.helperShort + ' listened too.'], [new RegExp(h + ' came along, and smiled\\.'), P.helperShort + ' smiled.'], [new RegExp('(^|\\. )' + h + ' came along\\. '), '$1' + P.helperShort + ' smiled. '],
-        [new RegExp(h + ' came to see what (all )?the (bustle|fuss) was about\\. '), P.helperShort + ' took a good look. '], [new RegExp(h + ' came by, carrying a jar\\.'), P.helperShort + ' held up the jar ' + (P.hshe === 'he' ? 'he' : 'she') + ' had brought.'], [new RegExp('And (he|she) set down the jar (he|she) was carrying\\.'), 'And $1 set down the jar $2 had brought.'],
+        [new RegExp(h + ' came to see what (all )?the (bustle|fuss) was about\\. '), P.helperShort + ' took a good look. '], [new RegExp(h + ' came by, carrying a jar\\.'), P.helperShort + ' went off and came back with a jar.'], [new RegExp('And (he|she) set down the jar (he|she) was carrying\\.'), 'And $1 set down the jar $2 had brought.'],
         [new RegExp('Just then, along came ' + h + '\\. '), P.helperShort + ' smiled. '], [new RegExp(h + ' came hurrying over\\. '), P.helperShort + ' smiled. '], [new RegExp('Just then, ' + h + '(, [^.]*?)? stopped, and listened\\.'), P.helperShort + ' stopped, and listened.']];
       parts.forEach((t, i) => { if (/^Nearby lived /.test(t)) return; let x = t; R.forEach(([a, b]) => { x = x.replace(a, b); }); parts[i] = x.replace(/^([a-z])/, m => m.toUpperCase()); }); }   // V4.01: the helper comes along from the start, so never appears suddenly with the answer (Laurence)
     if (/Spider/.test(names.join(' '))) parts.forEach((t, i) => { parts[i] = t.replace(/tucked (his|her) nose under (his|her) tail/g, 'tucked all eight legs in'); });   // V3.98: a spider has no tail (Muse)
