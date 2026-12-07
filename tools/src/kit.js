@@ -119,6 +119,9 @@ const KIT_LITTLE = {
             water: "the lily pond",
             helper: "Mr Robin, in his bright red waistcoat",
             helperShort: "Mr Robin",
+            seed: [
+                "Nearby lived {helper}. {HShe} was by the apple tree, watching over the garden, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the apple tree", "the old shed", "the vegetable patch"],
             snug: "the dry little corner under the apple tree",
@@ -154,6 +157,9 @@ const KIT_LITTLE = {
             water: "the duck pond",
             helper: "Mr Parkin the park keeper, with a jingly bunch of keys",
             helperShort: "Mr Parkin",
+            seed: [
+                "Nearby lived {helper}. {HShe} was doing {hhis} last round of the paths, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the swings", "the big slide", "the bandstand"],
             snug: "a cosy corner of the bandstand",
@@ -187,6 +193,9 @@ const KIT_LITTLE = {
             Place: "The forest",
             helper: "Old Owl",
             helperShort: "Old Owl",
+            seed: [
+                "Nearby lived {helper}. {HShe} was sitting high in the old oak tree, watching the paths below, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a mossy log", "a pile of crunchy leaves", "the roots of a big oak tree"],
             snug: "a cosy hollow in an old oak tree",
@@ -223,6 +232,9 @@ const KIT_LITTLE = {
             water: "the river",
             helper: "Grandpa Vole, who had lived by the river all his life",
             helperShort: "Grandpa Vole",
+            seed: [
+                "Nearby lived {helper}. {HShe} was sitting on the little wooden jetty, dangling {hhis} feet over the water, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the old willow tree", "the little wooden jetty", "the tall reeds by the bank"],
             snug: "a cosy hollow under the willow roots",
@@ -255,6 +267,9 @@ const KIT_LITTLE = {
             Place: "The beach",
             helper: "Clem the crab",
             helperShort: "Clem",
+            seed: [
+                "Nearby lived {helper}. {HShe} was by the rock pools, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a rock pool", "a big sandcastle", "a heap of seaweed"],
             snug: "an old rowing boat turned upside down",
@@ -294,6 +309,9 @@ const KIT_LITTLE = {
             water: "the duck pond",
             helper: "Farmer Meg, who had the kindest smile in the county",
             helperShort: "Farmer Meg",
+            seed: [
+                "Nearby lived {helper}. {HShe} was feeding the ducks at the muddy duck pond, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the big red barn", "the hay bales", "the muddy duck pond"],
             snug: "a warm corner of the barn, full of soft hay",
@@ -328,6 +346,9 @@ const KIT_LITTLE = {
             water: "the penguin pool",
             helper: "Zara the zookeeper, who knew every animal by name",
             helperShort: "Zara",
+            seed: [
+                "Nearby lived {helper}. {HShe} was at the penguin pool, watching the penguins waddle, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the penguin pool", "the elephant house", "the monkey trees"],
             snug: "a warm corner of the elephant house, full of soft straw",
@@ -362,6 +383,9 @@ const KIT_LITTLE = {
             inPlace: "on the mountain",
             helper: "Mo the marmot, who knew every rock on the mountain",
             helperShort: "Mo",
+            seed: [
+                "Nearby lived {helper}. {HShe} was sitting on a mossy boulder, looking out over the valley, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a mossy boulder", "a little mountain stream", "a patch of purple heather"],
             snug: "a cosy cave with a view of the valley",
@@ -395,6 +419,9 @@ const KIT_LITTLE = {
             Place: "The castle",
             helper: "Sir Whiskers, the castle cat",
             helperShort: "Sir Whiskers",
+            seed: [
+                "Nearby lived {helper}. {HShe} was curled on the big squashy armchair by the fire, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a velvet curtain", "a shiny suit of armour", "the long dining table"],
             snug: "the big squashy armchair by the fire",
@@ -433,6 +460,9 @@ const KIT_LITTLE = {
             water: "the palace fountain",
             helper: "the Queen, who was very kind and loved a good cup of tea",
             helperShort: "the Queen",
+            seed: [
+                "Nearby lived {helper}. {HShe} was coming down the grand staircase, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the grand staircase", "the throne room", "the royal rose garden"],
             snug: "a cosy window seat, piled with velvet cushions",
@@ -469,6 +499,9 @@ const KIT_LITTLE = {
             inPlace: "in the desert",
             helper: "Cleo the camel",
             helperShort: "Cleo",
+            seed: [
+                "Nearby lived {helper}. {HShe} was resting in the shade of a tall cactus, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a tall cactus", "a golden sand dune", "a smooth red rock"],
             snug: "the shady palm trees by the oasis",
@@ -506,6 +539,9 @@ const KIT_LITTLE = {
             water: "the wide, green river",
             helper: "Old Mother Elephant, who remembered everything",
             helperShort: "Mother Elephant",
+            seed: [
+                "Nearby lived {helper}. {HShe} was standing in the shade of a giant leaf, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a giant leaf", "a twisty vine", "a big hollow log"],
             snug: "a cosy hollow between the roots of a giant tree",
@@ -541,6 +577,9 @@ const KIT_LITTLE = {
             water: "the deep blue water",
             helper: "Grandma Turtle, who was a hundred and one years old",
             helperShort: "Grandma Turtle",
+            seed: [
+                "Nearby lived {helper}. {HShe} was swimming slowly over the big pink coral, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big pink coral", "a sunken treasure chest", "a forest of waving seaweed"],
             snug: "a cosy cave of shells",
@@ -578,6 +617,9 @@ const KIT_LITTLE = {
             inPlace: "at the North Pole",
             helper: "Pola the polar bear",
             helperShort: "Pola",
+            seed: [
+                "Nearby lived {helper}. {HShe} was walking across the big snowdrifts, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big snowdrift", "a sparkly ice cave", "a frozen pond"],
             snug: "a cosy igloo with a lantern inside",
@@ -616,6 +658,9 @@ const KIT_LITTLE = {
             water: "the river Seine",
             helper: "Madame Colette, who ran the little bakery by the river",
             helperShort: "Madame Colette",
+            seed: [
+                "Nearby lived {helper}. {HShe} was in the little bakery, where the warm smell of bread filled the air, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the Eiffel Tower", "the little bakery", "the old carousel by the river"],
             snug: "a cosy corner of the bakery, warm from the ovens",
@@ -652,6 +697,9 @@ const KIT_LITTLE = {
             water: "the warm blue sea",
             helper: "Mrs Koala, who was very sleepy but very wise",
             helperShort: "Mrs Koala",
+            seed: [
+                "Nearby lived {helper}. {HShe} was resting under the big gum tree, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big gum tree", "the golden beach", "the edge of the bush"],
             snug: "a cosy hollow in an old gum tree",
@@ -688,6 +736,9 @@ const KIT_LITTLE = {
             water: "the watering hole",
             helper: "Mama Tembo, the wise old elephant",
             helperShort: "Mama Tembo",
+            seed: [
+                "Nearby lived {helper}. {HShe} was standing in the shade of the big acacia tree, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big acacia tree", "the watering hole", "the tall golden grass"],
             snug: "a cool, shady spot under a big acacia tree",
@@ -724,6 +775,9 @@ const KIT_LITTLE = {
             water: "the koi pond",
             helper: "Grandma Hana, who made the best rice balls in the whole of Japan",
             helperShort: "Grandma Hana",
+            seed: [
+                "Nearby lived {helper}. {HShe} was by the koi pond, scattering crumbs for the fish, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the cherry blossom trees", "the little red bridge", "the koi pond"],
             snug: "a cosy little tea house with paper walls",
@@ -760,6 +814,9 @@ const KIT_LITTLE = {
             water: "the wide river",
             helper: "Grandpa Bison, big and shaggy and very kind",
             helperShort: "Grandpa Bison",
+            seed: [
+                "Nearby lived {helper}. {HShe} was standing by the big yellow taxi, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the Statue of Liberty", "a big yellow taxi", "a diner with shiny red seats"],
             snug: "a cosy booth in the diner, with squashy red seats",
@@ -794,6 +851,9 @@ const KIT_LITTLE = {
             Place: "The Moon",
             helper: "Luna the moon-rabbit",
             helperShort: "Luna",
+            seed: [
+                "Nearby lived {helper}. {HShe} was hopping between the silver craters, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a silver crater", "a sparkly moon-rock", "a little dusty hill"],
             snug: "a little crater shaped like a smile",
@@ -831,6 +891,9 @@ const KIT_LITTLE = {
             inPlace: "on a tiny planet, far out in space",
             helper: "Nova the friendly alien",
             helperShort: "Nova",
+            seed: [
+                "Nearby lived {helper}. {HShe} was floating among the shining space dust, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a ring of shining space dust", "a twinkly comet tail", "a bumpy purple space rock"],
             snug: "a cosy little moon shaped like a cushion",
@@ -868,6 +931,9 @@ const KIT_LITTLE = {
             water: "the bubbling pink pond",
             helper: "Blip, a friendly Wobbler with one big eye and a jelly-wobbly body",
             helperShort: "Blip",
+            seed: [
+                "Nearby lived {helper}. {HShe} was wobbling by the bubbling pink pond, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the giant purple jelly-tree", "the bubbling pink pond", "the crater full of glowing pebbles"],
             snug: "a cosy bubble-house, as soft as a marshmallow",
@@ -922,6 +988,9 @@ const KIT_LITTLE = {
             water: "the warm, steamy lake",
             helper: "Grandma Diplodocus, the tallest and gentlest dinosaur of all",
             helperShort: "Grandma Diplodocus",
+            seed: [
+                "Nearby lived {helper}. {HShe} was among the giant ferns, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the giant ferns", "the warm springs", "a big nest of speckled eggs"],
             snug: "a cosy cave behind the waterfall",
@@ -956,6 +1025,9 @@ const KIT_LITTLE = {
             inPlace: "in the toyshop",
             helper: "Patch, a rag doll with button eyes and a kind, stitched smile",
             helperShort: "Patch",
+            seed: [
+                "Nearby lived {helper}. {HShe} was among the shelves of teddy bears, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the dolls' house", "the toy train set", "the shelf of teddy bears"],
             snug: "the little bed in the dolls' house",
@@ -984,7 +1056,7 @@ const KIT_LITTLE = {
             snugShort: "the dolls' house",
             highShort: "the top shelf"
         },
-        museum: {   // V3.23: Muse. The Natural History and Science Museums in one, for Evie and Rosie's London visit
+        museum: {   // V3.23: Muse. The Natural History and Science Museums in one, for Frankie and Flora's London visit
             label: "The Museum",
             emoji: "🏛️",
             place: "the museum",
@@ -992,6 +1064,9 @@ const KIT_LITTLE = {
             inPlace: "at the museum",
             helper: "Walter the watchman, who knew every room in the museum",
             helperShort: "Walter",
+            seed: [
+                "Nearby lived {helper}. {HShe} was doing {hhis} rounds of the quiet halls, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the dinosaur hall", "the rocket gallery", "the room of old toys"],
             snug: "a cosy corner of the dinosaur hall, right under the great tail",
@@ -1028,6 +1103,9 @@ const KIT_LITTLE = {
             inPlace: "in Fairyland",
             helper: "Buttercup the fairy, who lived in a toadstool house",
             helperShort: "Buttercup",
+            seed: [
+                "Nearby lived {helper}. {HShe} was dancing round the ring of toadstools, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             helperAlt: "the Fairy Queen, with her silver crown",
             helperAltShort: "the Fairy Queen",
@@ -1067,6 +1145,9 @@ const KIT_LITTLE = {
             inPlace: "in Giant Land",
             helper: "Granny Giant, who was the gentlest giant of all",
             helperShort: "Granny Giant",
+            seed: [
+                "Nearby lived {helper}. {HShe} was sitting in {hhis} huge, cosy armchair by the fire, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a daisy as tall as a tree", "a giant's welly boot", "a pebble as big as a house"],
             snug: "a huge, cosy armchair by the fire in his house",
@@ -1103,6 +1184,9 @@ const KIT_LITTLE = {
             inPlace: "in Witch Land",
             helper: "Old Mother Moss, a kind old witch",
             helperShort: "Mother Moss",
+            seed: [
+                "Nearby lived {helper}. {HShe} was by the bubbling cauldron, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a bubbling cauldron", "a crooked chimney", "a pumpkin patch"],
             snug: "a cosy cottage with a crooked chimney and a crackling fire",
@@ -1140,6 +1224,9 @@ const KIT_LITTLE = {
             inPlace: "in Pudding Land",
             helper: "Mr Crumble the gingerbread man",
             helperShort: "Mr Crumble",
+            seed: [
+                "Nearby lived {helper}. {HShe} was wobbling down from the jelly hill, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a wobbly jelly hill", "the warm custard river", "a heap of fluffy marshmallows"],
             snug: "a cosy cottage made of gingerbread",
@@ -2814,7 +2901,7 @@ const KIT_LITTLE = {
                 "{helper} had seen the trail too. \"Shiny things have been going up all evening,\" {hshe} said. \"A button off my line, a spoon off my step, a shiny ring-pull: all taken, all upwards, and I never saw what took them.\" \"Shiny things going up, and cheeping at the top!\" said {Name}. \"Something that flies has been collecting shiny things, and a crown is the shiniest thing of all. A bird! A bird has carried it up to {high}, and the cheeping is her babies!\" \"My button, my spoon, and now the King's crown,\" said {helper}. \"Everything that shines, she takes it up there. Whatever can she be doing with it all?\""
             ],
             solve: [
-                "And there, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it. And far away, at {high}, the mother bird came home to a brand-new nest, and sang a little thank-you song that floated all the way down. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\"",
+                "There, at {high}, was the crown, upside down, with three baby birds tucked up cosily inside it, like a little golden nest. \"Oh!\" whispered {Name}. \"We mustn't wake them.\" So everyone helped build a new nest, soft and snug, out of all the softest things they could find, and gently, gently, moved the baby birds into it. Then they carried the crown back to the King. \"Thank you!\" said the King, and put it on, a little bit wonky, with one small feather still stuck to it. And far away, at {high}, the mother bird came home to a brand-new nest, and sang a little thank-you song that floated all the way down. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\"",
                 "So up they climbed, all the way to {high}, and there they found the crown, with three baby birds fast asleep inside it. They carried it back very carefully, birds and all. The King peeped in, and smiled. \"Well,\" he whispered, \"they need it more than I do tonight.\" So he wore a crown of flowers to the royal party instead, and said it was the comfiest crown he had ever worn. And the mother bird came fluttering after them, settled in the crown beside her babies, and sang a little thank-you song. \"It was a nest first,\" said {Name}. \"That's the best kind of crown.\""
             ],
             step: "a tiny golden feather, floating down from {high}",
@@ -3057,7 +3144,9 @@ const KIT_LITTLE = {
         "Back home in {home}, {Name} had a warm drink, brushed {his} teeth, and snuggled down into {bed}. {friendBed} {Name} thought about all the lovely things that had happened tonight. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
         "When {Name} got home to {home}, everything was warm and still. {He} put on {his} softest pyjamas and climbed into {bed}. {friendBed} \"What a night,\" {Name} yawned. \"Tomorrow, we'll have another adventure.\" And with a smile, {Name} closed {his} eyes and drifted off to sleep.",
         "Home at last. {Name} snuggled down in {bed}, and pulled the covers up to {his} chin. {friendBed} Outside, the stars twinkled, and the night was quiet and still. {Name} took a deep breath in, and a long breath out, and fell fast asleep. Sweet dreams, {NameAll}.",
-        "{Name} tiptoed into {home} and climbed into {bed}. {friendBed} Everything was quiet. The moon peeped in through the window, and {Name} whispered, \"Night night, Moon. Night night, stars. Night night, everyone.\" And then {he} was fast asleep. Goodnight, {NameAll}."
+        "{Name} tiptoed into {home} and climbed into {bed}. {friendBed} Everything was quiet. The moon peeped in through the window, and {Name} whispered, \"Night night, Moon. Night night, stars. Night night, everyone.\" And then {he} was fast asleep. Goodnight, {NameAll}.",
+        "When {Name} got home to {home}, the house was warm and quiet, and everything was just where it should be. {He} climbed into {bed} and snuggled down. {gnPals}{friendBed} {Name} thought about the adventure, and all the friends in it, and smiled. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep. Goodnight, {NameAll}.",   // V4.44: P2 - a spoken goodnight for everyone who came home (the polish study): {gnPals} names the grown-up and the friend, or is nothing when neither is there
+        "Back home in {home}, {Name} climbed into {bed} and pulled the covers up, cosy and warm. {gnPals}{friendBed} Outside the window, the moon shone in, soft and silvery. {Name} gave one last, happy sigh, and closed {his} eyes, and drifted off to sleep. Goodnight, {NameAll}."   // V4.44: P2, the second of the pair
     ],
     friends: {
         unicorn: {
@@ -3156,7 +3245,7 @@ const KIT_LITTLE = {
             full: "{a_friend} called {friendName}, with a long, silky mane",
             hello: "swished {fhis} tail",
             skill: [
-                "\"Climb on my back,\" said {friend}. {Name} climbed on and held on tight, and away {fhe} trotted, clip-clop, clip-clop, much faster than walking.",
+                "\"Climb on my back,\" said {friend}. {Name} climbed on and held on tight, and away {friend} trotted, clip-clop, clip-clop, much faster than walking.",   // V4.44: P4 - the pony is named (the polish study): "away she trotted" left "she" floating between Clover and a girl hero
                 "{friend} stopped, and looked all around, this way and that, very carefully. Then {fhe} turned {fhis} head, and pointed with {fhis} nose. {Name} looked — and there it was: {step}!"
             ],
             bed: "{friend} settled down in a cosy stable full of fresh straw, just outside the window.",
@@ -3220,7 +3309,7 @@ const KIT_LITTLE = {
             join: "{naughty} the troll was there too, wearing {nhis} very best hat.",
             said: "grumbled",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} stood up tall, and peered over everything, where nobody else could see, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."
+                "Then {naughty} turned out to be a big help after all. {NHe} stood up tall, and peered over everything, where nobody else could see, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."   // V4.44: P5 - the helps openers varied (the polish study): all five opened "And now..." in every story; the phrase "turned out to be a big help" stays, as the V2.61/V2.70 mends key on it
             ]
         },
         fox: {
@@ -3240,7 +3329,7 @@ const KIT_LITTLE = {
             join: "{naughty} the fox was there too, and {nhe} didn't play a single trick for the rest of the evening.",
             said: "sniggered",
             helps: [
-                "And now {naughty} used {nhis} clever nose to help instead. Sniff, sniff, sniff... and in a twinkling, {nhe} pointed {nhis} nose. {Name} looked, and there, just where {naughty} pointed, was {step}."
+                "{naughty} turned out to be a big help too, with {nhis} clever nose. Sniff, sniff, sniff... and in a twinkling, {nhe} pointed {nhis} nose. {Name} looked, and there, just where {naughty} pointed, was {step}."   // V4.44: P5 - opener varied, as the troll's above
             ]
         },
         giant: {
@@ -3260,7 +3349,7 @@ const KIT_LITTLE = {
             join: "{naughty} the ogre was there too, and {nhe} tiptoed over so softly that nobody heard {nhim} coming.",
             said: "boomed",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} looked over the top of everything, ever so quietly, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."
+                "{naughty} turned out to be a big help in the end. {NHe} looked over the top of everything, ever so quietly, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."   // V4.44: P5 - opener varied, as the troll's above
             ]
         },
         goblin: {
@@ -3280,7 +3369,7 @@ const KIT_LITTLE = {
             join: "{naughty} the goblin was there too, being kind and fair to everyone, all evening.",
             said: "snapped",
             helps: [
-                "And now {naughty} turned out to be a big help. {NHe} knew all the hiding places, because hiding things away was what {nhe} did best, and in no time at all, {nhe} was pointing. {Name} looked, and there, just where {naughty} pointed, was {step}."
+                "{naughty} turned out to be a big help, in {nhis} own way. {NHe} knew all the hiding places, because hiding things away was what {nhe} did best, and in no time at all, {nhe} was pointing. {Name} looked, and there, just where {naughty} pointed, was {step}."   // V4.44: P5 - opener varied, as the troll's above
             ]
         },
         witch: {
@@ -3440,7 +3529,7 @@ const KIT_LITTLE = {
             intro: "{Name} didn't like the dark very much. At bedtime, {he} always wanted the little night-light on, just in case.",
             wobble: [
                 "As it grew darker, {Name} felt a shiver. \"I don't like the dark,\" {he} whispered. {friend} snuggled up close. \"Listen,\" {fhe} said. And in the dark, everything sounded soft, and quiet, and friendly.",
-                "It began to get dark, and {Name} felt a bit scared. {His} heart went thump, thump! But then {he} noticed that the dark was soft and quiet, like a big cosy blanket over everything."
+                "It began to get dark, and {Name} felt a bit scared. {His} heart went thump, thump! {He} took a deep breath, and kept looking, even though {his} knees felt wobbly."   // V4.44: P3 - the beat now notices without concluding (the polish study): the cosy-blanket lesson was stated here and again at the close, and the improver cut it here; the lesson is learned once, in the overcome
             ],
             overcome: [
                 "Before they set off for home, {Name} realised something. \"The dark isn't scary at all,\" {he} said. \"It's just the day having a rest.\" \"That's right,\" said {friend}. \"And you were very brave.\" {Name} felt warm and proud inside.",
@@ -3479,7 +3568,7 @@ const KIT_LITTLE = {
             intro: "{Name} found waiting very hard. {He} always wanted everything right now, this very minute, not later.",
             wobble: [
                 "\"Is it time yet? Is it time yet?\" asked {Name}, hopping from foot to foot, because {he} wanted {waitFor} straight away. \"Not yet,\" said {friend}. So {Name} counted {his} heartbeats while {he} waited: one, two, three, four... and it made the waiting go much faster.",
-                "{Name} wanted to hurry, but this was a job for slow and careful. {He} took a deep breath, and waited, and watched. And waiting turned out to be not so bad after all."
+                "{Name} wanted to hurry, but this was a job for slow and careful. {He} took a deep breath, and waited, and watched, even though {his} toes were wriggling to be off."   // V4.44: P3 - the same double lesson as the dark beat: "not so bad after all" concluded here what the overcome concludes again at the close; now the beat only notices the waiting
             ],
             overcome: [
                 "\"I waited patiently today,\" said {Name}, as they got ready to go home, \"and good things happened.\" \"You did,\" said {friend}. \"I'm proud of you.\" {Name} smiled. Some of the best things are worth waiting for.",
@@ -4092,7 +4181,7 @@ const KIT_LITTLE = {
             emoji: "🎉",
             festive: true,
             scene: "Then it was time for a party! There were paper lanterns, tiny sandwiches, and a cake with pink icing. {helper} was there, of course. {naughtyJoin} They laughed and played games until the moon was high.",
-            more: "And then there was a little party, with music, games, and more cake than anyone could eat, until everyone was yawning. {naughtyJoin}"   // V4.16: the continuation now begins the party itself, gently - the old text presupposed a party the story may never have shown (Step 7 loop 1)
+            more: "Then there was a little party, with music, games, and more cake than anyone could eat, until everyone was yawning. {naughtyJoin}"   // V4.16: the continuation now begins the party itself, gently - the old text presupposed a party the story may never have shown (Step 7 loop 1)   // V4.44: P5 - the opener varied ("And then..." opened every continuation)
         },
         dance: {
             label: "A dance",
@@ -4120,7 +4209,7 @@ const KIT_LITTLE = {
             emoji: "🎆",
             festive: true,
             scene: "As the sky grew dusky, it lit up with fireworks: gentle ones that went pop and fizz, and sparkled red, gold and green. Everyone sat together with {helper} and said \"Ooooh\" and \"Aaaah\" at every one. {naughtyJoin}",
-            more: "And then, to finish, there were fireworks: gentle ones that sparkled red, gold and green, while everyone said \"Ooooh\". {naughtyJoin}"
+            more: "Last of all, there were fireworks: gentle ones that sparkled red, gold and green, while everyone said \"Ooooh\". {naughtyJoin}"   // V4.44: P5 - the opener varied, as the party continuation above
         },
         singsong: {
             label: "A sing-song",
@@ -6245,7 +6334,7 @@ const KIT_LITTLE = {
     ],
     destText: ["{TThey} {tWere} off to {dest}!", "And where {tWere} {tThey} going? All the way to {dest}!"],
     naughtyHelps: [
-        "And now {naughty} turned out to be a big help. \"This way, quick! Follow me!\" said {naughty}. {Name} looked, and there, just where {naughty} pointed, was {step}.",
+        "{naughty} turned out to be a big help. \"This way, quick! Follow me!\" said {naughty}. {Name} looked, and there, just where {naughty} pointed, was {step}.",   // V4.44: P5 - the shared helps pool opened "And now..." too; varied with the rest
         "{naughty} wanted to make up for the trouble. \"I'm sorry I made things harder,\" {nhe} said. \"But please don't give up. I believe in you.\" And somehow, hearing that made the hard part feel a little bit smaller."
     ],
     // V3.35: the grown-up is introduced properly: who they are and why they're there (Muse, Laurence)
