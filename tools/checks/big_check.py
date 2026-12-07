@@ -7,13 +7,13 @@ srv.RequestHandlerClass.log_message=lambda *a:None
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 res=[]
 def ck(n,ok,info=''): res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ')+n, info if not ok else '')
-KIDS=[{'id':'k1','name':'Frankie','pron':'she','pet':{'name':'Biscuit','kind':'puppy','pron':'he'},'limit':0,'powers':['strong','fly'],'worry':'dark','friends':[{'name':'Maisie','pron':'she'},{'name':'Flora','pron':'she'}]},
-      {'id':'k2','name':'Flora','pron':'she','pet':{'name':'','kind':'puppy','pron':'he'},'limit':0,'powers':['magic','singing'],'worry':None,'friends':[{'name':'maisie','pron':'she'},{'name':'Tom','pron':'he'}]}]
+KIDS=[{'id':'k1','name':'Evie','pron':'she','pet':{'name':'Biscuit','kind':'puppy','pron':'he'},'limit':0,'powers':['strong','fly'],'worry':'dark','friends':[{'name':'Maisie','pron':'she'},{'name':'Rosie','pron':'she'}]},
+      {'id':'k2','name':'Rosie','pron':'she','pet':{'name':'','kind':'puppy','pron':'he'},'limit':0,'powers':['magic','singing'],'worry':None,'friends':[{'name':'maisie','pron':'she'},{'name':'Tom','pron':'he'}]}]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':400,'height':860}); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto('http://127.0.0.1:9675/index.html'); pg.evaluate(f"localStorage.setItem('st_settings', JSON.stringify({{children:{json.dumps(KIDS)},papa:{{name:'Papa',pron:'he'}}}}))"); pg.reload(); pg.wait_for_timeout(600); J=pg.evaluate
     J("pickChildren(['k1','k2'])")
-    ck('no duplicate friends (Maisie once, Flora skipped as she is a child)', J("palsAll().map(f=>f.name)")==['Maisie','Tom'], J("palsAll()"))
+    ck('no duplicate friends (Maisie once, Rosie skipped as she is a child)', J("palsAll().map(f=>f.name)")==['Maisie','Tom'], J("palsAll()"))
     out=J(r"""(()=>{
       S.charMods={'hero:dragon':{mood:'gloomy',looks:['tall','scruffy','red'],best:'patient'},'friend:puppy':{mood:'clumsy',looks:['tiny','freckles'],best:'funny'},'friend:kitten':{looks:['glasses']},'hero:hedgehog':{mood:'silly',best:'listener'}};
       charsAll(); S.chars.push({id:'cb',name:'Bramble',type:'animal',species:'badger',pron:'he',place:'forest',house:'',quirk:'',spell:false,mood:'wise',looks:['round','beard','green'],best:'clever'});
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         m=t.match(/.{25}\bto[.!?"]/); if (m) B('ends with to: '+m[0]);
         m=t.match(/\b(They|they) (was|has|is|wasn't|doesn't)\b.{0,20}/); if (m) B('grammar: '+m[0]);
         if (group) { m=t.match(new RegExp('(?:'+P.heroes.slice(0,-1).join(', ')+' and '+P.heroes[P.heroes.length-1]+') (was|has|is)\\b.{0,20}')); if (m) B('group grammar: '+m[0]);
-                     if (P.heroes.every(h=>['Frankie','Flora','Maisie','Tom'].includes(h)) && /\b(a little girl|a little boy)\b/.test(t)) B('singular hero words');
+                     if (P.heroes.every(h=>['Evie','Rosie','Maisie','Tom'].includes(h)) && /\b(a little girl|a little boy)\b/.test(t)) B('singular hero words');
                      P.heroes.forEach(h=>{ const c=(t.match(new RegExp('\\b'+h+'\\b','g'))||[]).length; if (c<2) B('hero only '+c+' times: '+h); }); }
         if (!P.heroes.every(h=>t.includes(h))) B('a hero is missing');
         if (P.friend && !t.includes(P.friend)) B('friend missing');
@@ -133,7 +133,7 @@ with sync_playwright() as p:
         if (/\bhim best hat\b|\bhe hat\b/.test(t)) B('hat pronoun: '+t.match(/.{40}(\bhim best hat\b|\bhe hat\b).{20}/)[0]);
         if (P.place==='sea' && P.transport==='secret' && ((o.heroes.length?o.heroes:['kid:k1']).some(id=>/^(kid|pal):/.test(id))||o.papa) && !/merfolk|a mermaid|a merman/.test(t)) B('no merfolk under the sea');
         if (P.place!=='fairyland' && /\b(?<!worry )(shrank|began to shrink)\b|as small as (a )?ladybirds?/.test(t)) B('size change outside Fairy Land');   // V3.57 (Laurence)
-        const PEOPLE=['Frankie','Flora','Maisie','Tom'], chars=P.heroes.filter(x=>!PEOPLE.includes(x)), kidsIn=P.heroes.filter(x=>PEOPLE.includes(x));
+        const PEOPLE=['Evie','Rosie','Maisie','Tom'], chars=P.heroes.filter(x=>!PEOPLE.includes(x)), kidsIn=P.heroes.filter(x=>PEOPLE.includes(x));
         if (P.heroes.includes('Wolfy') && kidsIn.length) { const t2=s.paras.join(' '); const iw=t2.indexOf('Wolfy said goodnight, and went off to a cosy kennel'); if (iw<0) B('Wolfy did not go to his kennel'); if (/Wolfy[^.]*said goodnight, and set off/.test(t2)) B('Wolfy left separately'); const ih=Math.max(t2.lastIndexOf('home again'),t2.lastIndexOf('drove slowly home'),t2.lastIndexOf('got home')); }
         if (chars.length && P.heroes.length>1) { if (!/This story is about|said goodnight, and set off/.test(t)) B('mixed: no join/leave'); 
             if (kidsIn.length) { const last=s.paras.slice(-2).join(' '); chars.forEach(c=>{ if (new RegExp('\\b'+c+'\\b').test(last.replace(/[^.]*said goodnight, and (went off|set off)[^.]*\./g,'')) && !/happily/.test(last)) B('character in bed: '+c+' | '+last.slice(0,80)); }); } }

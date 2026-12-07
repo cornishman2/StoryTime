@@ -8,8 +8,8 @@ threading.Thread(target=srv.serve_forever,daemon=True).start()
 res=[]
 def ck(n,ok,info=''): res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ')+n, '' if ok else info)
 STUB="window.__said=[];Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{speak:u=>{window.__said.push(u.text)},cancel(){},getVoices:()=>[],pause(){},resume(){},speaking:false}});window.SpeechSynthesisUtterance=function(t){this.text=t};"
-KIDS=[{'id':'k1','name':'Frankie','pron':'she','pet':{'name':'','kind':'puppy','pron':'he'},'limit':0,'powers':[],'worry':None,'friends':[]},
-      {'id':'k2','name':'Flora','pron':'she','pet':{'name':'','kind':'puppy','pron':'he'},'limit':0,'powers':[],'worry':None,'friends':[]}]
+KIDS=[{'id':'k1','name':'Evie','pron':'she','pet':{'name':'','kind':'puppy','pron':'he'},'limit':0,'powers':[],'worry':None,'friends':[]},
+      {'id':'k2','name':'Rosie','pron':'she','pet':{'name':'','kind':'puppy','pron':'he'},'limit':0,'powers':[],'worry':None,'friends':[]}]
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':400,'height':860}); ctx.add_init_script(STUB); pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); J=pg.evaluate
     pg.goto('http://127.0.0.1:9674/index.html'); J("s=>{localStorage.setItem('st_settings', JSON.stringify(s)); localStorage.setItem('st_welcomed','true')}",{'children':KIDS}); pg.reload(); pg.wait_for_timeout(400)

@@ -984,7 +984,7 @@ const KIT_LITTLE = {
             snugShort: "the dolls' house",
             highShort: "the top shelf"
         },
-        museum: {   // V3.23: Muse. The Natural History and Science Museums in one, for Frankie and Flora's London visit
+        museum: {   // V3.23: Muse. The Natural History and Science Museums in one, for Evie and Rosie's London visit
             label: "The Museum",
             emoji: "🏛️",
             place: "the museum",

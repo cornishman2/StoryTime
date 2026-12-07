@@ -12,7 +12,7 @@ SEVERE
 - YY23 starlight caught indoors: the Little Lost Alien no longer happens indoors.
 
 MINOR
-- Christmas touch after "fast asleep": the mince-pie line now comes before the bedtime sentence, never after it; "Father Christmas only comes when everyone is fast asleep" now agrees ("Frankie and Flora are").
+- Christmas touch after "fast asleep": the mince-pie line now comes before the bedtime sentence, never after it; "Father Christmas only comes when everyone is fast asleep" now agrees ("Evie and Rosie are").
 - Not yet killed: high-and-low searches, map-words seam, unshown snack/jar/scarf sources, feelings catalogues, boots number. Please repeat with paragraphs if they recur.
 
 All checks pass (tours 16/16, 4000 state, 3202 coverage, 1400 regression, big check at its usual noise).

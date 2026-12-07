@@ -5,7 +5,7 @@ Laurence asked whether the front page should have more than the signpost in my e
 1. A FREE WEEKLY STORY
 The best advert the app has is the product itself: a real story, readable on the page and shareable by a grandparent, which no screenshot can match.
 - ORIGINAL ONLY. Publish the story word for word as the engine made it, labelled plainly: "Made by Story Fairy in seconds, exactly as it came out." Do NOT publish an improved version beside it each week: a standing side-by-side argues against the aim the whole engine has been built towards, that the raw story is good enough not to need rescuing. If the Improve feature is to be shown at all, show it once, on a page of its own, as a demonstration, not as a weekly ritual.
-- SELECTION RULES. Fictional families only (the test family, Frankie and Flora): never a real family's story, and no real child's name. A story goes up only if it is clean and scores well by the usual standard. Rotate the places and adventures.
+- SELECTION RULES. Fictional families only (the test family, Evie and Rosie): never a real family's story, and no real child's name. A story goes up only if it is clean and scores well by the usual standard. Rotate the places and adventures.
 - AUTOMATION. Laurence's wish is that you run this as a weekly job, unattended, the way such things run elsewhere for him. The quality gate goes inside the automation: no good story, no post. The page simply keeps the previous story, and since each story is dated as it goes up, a skipped week needs no explanation and nobody sees a gap.
 - IF A WEEKLY JOB IS NOT POSSIBLE: prepare four or five stories in one sitting, and let the page rotate to the next each week by itself. A month's worth from a single batch; nobody can tell the difference.
 
