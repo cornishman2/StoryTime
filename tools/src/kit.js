@@ -1767,7 +1767,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}.",
-                "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, and tucked Mr Buttons under {his} arm, right where he belonged."
+                "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, and tucked Mr Buttons under {leadHis} arm, right where he belonged."
             ],
             powerStep: "a little trail of brown fluff, leading towards {snug}",   // V4.19: friend and power beats point at this, never at the plotted step - plot 2's step is a footprint trail the story itself ends, and a beat that "found" more footprints after the trail stopped contradicted it and dangled (Phase 3, random round 3)   // V4.37: the trail leads towards the snug, where the helper's glimpse and the find both are, so a pointing beat pays off instead of dangling on an unidentified "something small" (Laurence's third Report to Muse)
             step: "a little button, shining on the ground, just like Mr Buttons's eye",
@@ -5167,7 +5167,7 @@ const KIT_LITTLE = {
                 chant: "Spin the globe and round it goes, where it stops, nobody knows! Over the mountains and over the sea, France, here we come, one, two, three!"
             },
             start: "There is a secret way to anywhere in the whole world, and only a few people know it. It starts in the study, where a big old globe sits on the desk. You spin it, and wherever your finger lands, that's where you go.",
-            go: "{Name} spun the globe, round and round, and when it stopped, {his} finger was on France. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
+            go: "{Name} spun the globe, round and round, and when it stopped, {leadHis} finger was on France. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
             passage: "Whoosh! The globe grew bigger and bigger, until they were flying right into it, over mountains and seas, clouds and cities, all the way to France.",
             obstacle: "They landed in front of the big blue door of a little bakery. \"Everybody push!\" said {Name}. They pushed and pushed, and with a creak, they were through.",
             view: "There before them was Paris, with the Eiffel Tower twinkling in the evening light.",
@@ -5191,7 +5191,7 @@ const KIT_LITTLE = {
                 chant: "Spin the globe and round it goes, where it stops, nobody knows! Over the mountains and over the sea, Australia, here we come, one, two, three!"
             },
             start: "There is a secret way to anywhere in the whole world, and only a few people know it. It starts in the study, where a big old globe sits on the desk. You spin it, and wherever your finger lands, that's where you go.",
-            go: "{Name} spun the globe, round and round, and when it stopped, {his} finger was on Australia. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
+            go: "{Name} spun the globe, round and round, and when it stopped, {leadHis} finger was on Australia. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
             passage: "Whoosh! The globe grew bigger and bigger, until they were flying right into it, over mountains and seas, clouds and cities, all the way to Australia.",
             obstacle: "They landed in front of a big wooden gate at the edge of the bush. \"Everybody push!\" said {Name}. They pushed and pushed, and with a creak, they were through.",
             view: "There before them was Australia, with its golden beaches, red earth and tall gum trees, all glowing in the low light.",
@@ -5215,7 +5215,7 @@ const KIT_LITTLE = {
                 chant: "Spin the globe and round it goes, where it stops, nobody knows! Over the mountains and over the sea, Kenya, here we come, one, two, three!"
             },
             start: "There is a secret way to anywhere in the whole world, and only a few people know it. It starts in the study, where a big old globe sits on the desk. You spin it, and wherever your finger lands, that's where you go.",
-            go: "{Name} spun the globe, round and round, and when it stopped, {his} finger was on Kenya. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
+            go: "{Name} spun the globe, round and round, and when it stopped, {leadHis} finger was on Kenya. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
             passage: "Whoosh! The globe grew bigger and bigger, until they were flying right into it, over mountains and seas, clouds and cities, all the way to Kenya.",
             obstacle: "They landed in front of the tall wooden gate of the safari park. \"Everybody push!\" said {Name}. They pushed and pushed, and with a creak, they were through.",
             view: "There before them was Kenya, golden and wide, with giraffes and zebras and elephants, as far as the eye could see.",
@@ -5239,7 +5239,7 @@ const KIT_LITTLE = {
                 chant: "Spin the globe and round it goes, where it stops, nobody knows! Over the mountains and over the sea, Japan, here we come, one, two, three!"
             },
             start: "There is a secret way to anywhere in the whole world, and only a few people know it. It starts in the study, where a big old globe sits on the desk. You spin it, and wherever your finger lands, that's where you go.",
-            go: "{Name} spun the globe, round and round, and when it stopped, {his} finger was on Japan. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
+            go: "{Name} spun the globe, round and round, and when it stopped, {leadHis} finger was on Japan. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
             passage: "Whoosh! The globe grew bigger and bigger, until they were flying right into it, over mountains and seas, clouds and cities, all the way to Japan.",
             obstacle: "They landed in front of the sliding wooden door of a little tea house. \"Everybody push!\" said {Name}. They pushed and pushed, and the door slid open, as smooth as silk.",
             view: "There before them was Japan, with cherry blossom everywhere, and snowy Mount Fuji far away.",
@@ -5263,7 +5263,7 @@ const KIT_LITTLE = {
                 chant: "Spin the globe and round it goes, where it stops, nobody knows! Over the mountains and over the sea, America, here we come, one, two, three!"
             },
             start: "There is a secret way to anywhere in the whole world, and only a few people know it. It starts in the study, where a big old globe sits on the desk. You spin it, and wherever your finger lands, that's where you go.",
-            go: "{Name} spun the globe, round and round, and when it stopped, {his} finger was on America. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
+            go: "{Name} spun the globe, round and round, and when it stopped, {leadHis} finger was on America. Everyone held on tight, {Name} at the front, with {friend} close behind{papaWith}.",
             passage: "Whoosh! The globe grew bigger and bigger, until they were flying right into it, over mountains and seas, clouds and cities, all the way to America.",
             obstacle: "They landed in front of the big glass doors at the bottom of a tall skyscraper. \"Everybody push!\" said {Name}. They pushed and pushed, and with a creak, they were through.",
             view: "There before them was America, with tall buildings, yellow taxis, and the Statue of Liberty holding up her torch.",
