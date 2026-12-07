@@ -37,7 +37,7 @@ if(k==='recipe'&&P.filter(t=>/(pointed straight to|found|there was) (a )?(smooth
 // 19: the Secret Way gatekeeper travels with the party from the entrance; the same person may not be introduced again as the place's helper
 {const pl=s.plan||{};if(pl.keeper&&pl.helper===pl.keeper&&P.some(t=>t.includes('Nearby lived '+pl.keeper)))add('19 gatekeeper introduced twice (as keeper and as helper)',k);}
 // 20: two heroes do not share one body part
-{const pl=s.plan||{};if((pl.heroes||[]).length>1&&P.some(t=>/\btheir (hand|paw|nose|foot)\b/.test(t)))add('20 two heroes share one body part',k);}
+{const pl=s.plan||{};if((pl.heroes||[]).length>1&&P.some(t=>/\btheir (hand|paw|nose|foot|head)\b/.test(t)))add('20 two heroes share one body part',k);}
 // 21: a power whose use piece is in the story must have been introduced
 {const JUNIOR=['staircase','compass','bell','postbox','shrinkgiant','shadow','recipe','echo','upsidedown','clockwork','comet'];const pl=s.plan||{},fn=pl.friend;if(!JUNIOR.includes(k)&&fn&&['Spike','Daisy','Mittens'].includes(fn)&&pl.transport!=='secret'&&!P.some(t=>/began to talk/.test(t))&&P.some(t=>!/goodnight in words/.test(t)&&new RegExp('(said|asked|whispered) '+fn+'\\b|'+fn+' (said|asked|whispered)\\b').test(t)))add('23 a friend speaks with no talking ever established',k+': '+fn);}
 // 25: an ending with a scene, once chosen, actually happens (its marker appears outside the listener questions)
@@ -45,7 +45,18 @@ if(k==='recipe'&&P.filter(t=>/(pointed straight to|found|there was) (a )?(smooth
 // 24: no production text in a story - version comments belong in code comments, never inside a piece string
 {if(P.some(t=>/\/\/ V\d|\(Muse|\(Muse takeover\)/.test(t)))add('24 production note leaked into story text',k);}
 // 22: two heroes do not share one joint either ("Evie and Noah's elbow")
-{const pl=s.plan||{};if((pl.heroes||[]).length>1&&P.some(t=>/\band [A-Z][a-z]+'s (elbow|arm|leg|hand|foot|shoulder)\b/.test(t)))add('22 two heroes share one joint',k);}
+{const pl=s.plan||{};if((pl.heroes||[]).length>1&&P.some(t=>/\band [A-Z][a-z]+'s (elbow|arm|leg|hand|foot|shoulder|head)\b/.test(t)))add('22 two heroes share one joint',k);}
+// V4.17 (Phase 3, random round 1): interaction classes the single-step sweeps could not see
+// 26: the helper may not be mentioned (outside listener questions) after ANY farewell form - the hug goodbye and the place goodnight exchange, not only the "Before going home" paragraph class 18 watches
+{const pl=s.plan||{},hs2=pl.helper;if(hs2){const esc26=hs2.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),fw=P.findIndex(t=>t.includes(hs2)&&!/waved to the duckling/.test(t)&&(/^Before going home,/.test(t)||/time to say goodbye/.test(t)||new RegExp('(said goodbye to|waved to|said goodnight to) '+esc26+'\\b').test(t)||new RegExp('"Goodnight[^"]*," said '+esc26+'\\b').test(t)||new RegExp(esc26+' smiled\\. "Goodnight').test(t)));if(fw>=0){const lh=P.map((t,j)=>j>fw&&t.includes(hs2)&&!/^🤔/.test(t)&&!/"Goodnight|went back indoors|said goodbye to|waved goodbye/.test(t)?j:-1).filter(x=>x>=0).pop();if(lh!=null)add('26 helper mentioned after her farewell (any form)',at(lh));}}}
+// 27: the fireworks continuation wording presupposes a display already begun
+{P.forEach((t,j)=>{if(/still the fireworks went on/.test(t)&&!P.slice(0,j).some(x=>/firework/i.test(x)))add('27 fireworks went on, but none had begun',at(j));})}
+// 28: no long paragraph may appear twice (refrains and join-in lines are short or glued)
+{const seen=new Set();P.forEach((t,j)=>{if(t.length>=80&&!/^🤔/.test(t)&&!/\n/.test(t)){if(seen.has(t))add('28 a long paragraph appears twice',at(j));else seen.add(t);}})}
+// 29: a friend waved goodbye after she was already accounted for (goodnight in words, or back indoors with the party) is accounted for twice
+{const pl=s.plan||{},fn=pl.friend;if(fn){const acc=P.map((t,j)=>t.includes(fn)&&(/goodnight in words/.test(t)||/went back indoors/.test(t))?j:-1).filter(x=>x>=0).pop(),wv=P.map((t,j)=>t.includes(fn)&&/waved goodbye, and went on/.test(t)?j:-1).filter(x=>x>=0).pop();if(acc!=null&&wv!=null&&acc<wv)add('29 friend accounted for twice (exit after her close)',at(wv));}}
+// 30: the hero is bedded once, at the end - a "Home at last" paragraph may not follow a paragraph that already snuggled her down or put her to sleep (V4.18, Phase 3 random round 2)
+{const ha=P.findIndex(t=>/Home at last/.test(t));if(ha>0&&P.slice(0,ha).some(t=>/snuggled down|fell (fast )?asleep|tucked up in|climbed into (his|her|their) bed/.test(t)))add('30 bedded before Home at last (bedded twice)',at(ha));}
 // 15: a feeling may not come "back" before it has been shown once
 {const pi=P.findIndex(t=>/prickly feeling was back/.test(t));if(pi>0&&!P.slice(0,pi).some(t=>/prickly feeling/.test(t)))add('15 a feeling returns before it has been',at(pi));}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}

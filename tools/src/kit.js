@@ -1751,6 +1751,7 @@ const KIT_LITTLE = {
                 "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}.",
                 "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, and tucked Mr Buttons under {his} arm, right where he belonged."
             ],
+            powerStep: "something small, just ahead",   // V4.19: friend and power beats point at this, never at the plotted step - plot 2's step is a footprint trail the story itself ends, and a beat that "found" more footprints after the trail stopped contradicted it and dangled (Phase 3, random round 3)
             step: "a little button, shining on the ground, just like Mr Buttons's eye",
             steps: ["a little button, shining on the ground, just like Mr Buttons's eye"],
             setback: [
@@ -2594,7 +2595,7 @@ const KIT_LITTLE = {
             hard: "The den kept falling down, again and again and again.",   // V4.11: the falling-down den is the problem the solve answers (Muse takeover)
             waitFor: "the den to be finished",
             solveByStep: [
-                ["the best sticks for the den", "At last, the den was finished. The best sticks stood strong and straight all round for its walls, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."],
+                ["the best sticks for the den", "At last, the den was finished. The best sticks leaned together all round for its walls, holding each other up, and it had a good strong roof, a doorway just the right size, and a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner, and it was the cosiest place in the whole of {place}. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."],
                 ["a big, soft blanket to hang up as a door", "They worked together, passing and holding and fixing, until the den was finished: strong and cosy, with the big, soft blanket hanging in the doorway for a door, that everyone could push aside and duck under. Everyone squeezed inside, and {helper}, ducking under very carefully, came through wearing the blanket, like a very surprised ghost. \"We made it together,\" said {Name}. \"That's why it's the best.\""]
             ]
         },
@@ -2746,7 +2747,7 @@ const KIT_LITTLE = {
                 "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
             ],
             helper: [
-                "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer.\" And {hshe} set down the jar {hshe} was carrying. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"I never knew it was a star-catcher.\"",
+                "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look: the first star is out, and your ship just blinked at it, faint as you like, trying to answer.\" And {hshe} set down the jar {hshe} always carried, for wishes. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"All these years I have made wishes at that star, and never once thought of catching it.\"",
                 "{helper} came by, carrying a jar. \"First star is out,\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
             ],
             solve: [
@@ -3093,7 +3094,7 @@ const KIT_LITTLE = {
             full: "{a_friend} called {friendName}",
             hello: "gave {Name} a big, soft hug",
             skill: [
-                "{friend} was very good at listening. {FHe} sat very still, with {fhis} soft ears listening as hard as they could. \"Listen!\" {fhe} whispered. And in the quiet, there was {step}!"
+                "{friend} was very good at looking. {FHe} sat very still, and looked all around, up and down and everywhere. \"Look!\" {fhe} whispered. And there, sure enough, was {step}!"
             ],
             bed: "{friend} snuggled in close, the way teddies do, ready for a whole night of cuddles.",
             about: "{friend} had a patched-up ear and a red bow tie. {FHe} had been hugged so much that {fhis} fur had gone all soft and fluffy, and {fhe} gave the very best cuddles in the whole world."
@@ -3138,7 +3139,7 @@ const KIT_LITTLE = {
             hello: "swished {fhis} tail",
             skill: [
                 "\"Climb on my back,\" said {friend}. {Name} climbed on and held on tight, and away {fhe} trotted, clip-clop, clip-clop, much faster than walking.",
-                "{friend} pricked up {fhis} ears. {FHe} could hear the faintest sounds, the sounds nobody else could hear at all. {FHe} stood very still, listening, and then turned {fhis} head, and pointed with {fhis} nose. {Name} looked, and there was {step}!"
+                "{friend} stopped, and looked all around, this way and that, very carefully. Then {fhe} turned {fhis} head, and pointed with {fhis} nose. {Name} looked, and there was {step}!"
             ],
             bed: "{friend} settled down in a cosy stable full of fresh straw, just outside the window.",
             about: "{friend} had a white star on {fhis} nose, a long swishy tail, and hooves that went clip-clop, clip-clop, wherever {fhe} went."
@@ -3152,7 +3153,7 @@ const KIT_LITTLE = {
             full: "{a_friend} called {friendName}, with soft brown prickles",
             hello: "twitched {fhis} little pointy nose",
             skill: [
-                "{friend} snuffled along the ground with {fhis} little pointy nose. Snuffle, snuffle, snuffle... and there, right under {fhis} nose, was {step}!"
+                "{friend} bustled about, looking here, looking there, snuffle, snuffle, snuffle... and then {fhe} stopped, and pointed with {fhis} little pointy nose. {Name} looked, and there was {step}!"
             ],
             bed: "{friend} curled up into a cosy, prickly ball in a nest of leaves at the foot of the bed.",
             about: "{friend} had tiny black eyes that twinkled like currants."
@@ -3411,7 +3412,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off for home, {Name} realised something. {He} had felt shy, but the fluttery feeling had melted away, and {he} had talked and laughed like anything. {Name} smiled a big, proud smile.",   // V4.15: no unshown brave act presupposed (Step 6 loop 3)
-                "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
+                "\"I was shy at first,\" said {Name}, \"but then I found my voice, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
             ]
             // V4.06: the shy greeting beats are extinct (Muse takeover): the "say hello to {helper}" wobble and both brave hellos always landed after the helper had already arrived and spoken, so the greeting was out of order in every story that used them.
         },
@@ -3487,7 +3488,7 @@ const KIT_LITTLE = {
             intro: "{Name} was a bit of a worrier. {He} worried about all sorts of things: what if it rains, what if we get lost, what if something goes wrong?",
             wobble: [
                 "\"What if it all goes wrong?\" worried {Name}. {friend} smiled. \"What if it all goes right?\" {fhe} said. {Name} thought about that: what if it all goes right? And the worry began to shrink, smaller and smaller.",
-                "A worry popped into {Name}'s head, like a little grey cloud. \"What if it all goes wrong?\" {he} said, out loud. And somehow, once it was said, it didn't feel so big any more."
+                "A worry came drifting, like a little grey cloud. \"What if it all goes wrong?\" {he} said, out loud. And somehow, once it was said, it didn't feel so big any more."
             ],
             overcome: [
                 "\"I was worried,\" said {Name}, as they got ready to go home, \"but it all turned out fine.\" \"It usually does,\" said {friend}. {Name} felt light and happy, as if all {his} worries had floated away like balloons.",
@@ -3528,7 +3529,7 @@ const KIT_LITTLE = {
                 "{friend} yawned and stretched. \"Bedtime soon,\" {fhe} said. \"Not for me!\" said {Name}, though {he} had to rub {his} eyes."
             ],
             overcome: [
-                "That night, {Name} smiled a sleepy smile. \"Do you know,\" {he} said, \"bed is the best place of all, after a big adventure.\" And {he} snuggled down, all by {him}self.",
+                "That night, {Name} smiled a sleepy smile. \"Do you know,\" {he} said, \"bed is the best place of all, after a big adventure.\" And {he} gave a great big yawn.",
                 "{Name} had learned a secret: the sooner you go to sleep, the sooner it's tomorrow, and the sooner the next adventure begins."
             ]
         },
@@ -3654,7 +3655,7 @@ const KIT_LITTLE = {
             emoji: "🌟",
             intro: "{Name} was clever and good at lots of things, and {he} liked everyone to know it. Sometimes {he} showed off just a little bit too much.",
             wobble: [
-                "\"Watch me! Watch me!\" said {Name}, and did a great big jump, and a twirl, and another jump. But nobody was watching, because everyone was busy helping.",
+                "\"Watch me! Watch me!\" said {Name}, and did a great big jump, and a twirl, and another jump. But nobody was watching, because they were all busy helping.",
                 "\"I can do it better than anybody,\" said {Name}, puffing out {his} chest. Then {he} heard how loud {he} sounded, all on {his} own, and it didn't feel very nice at all."
             ],
             overcome: [
@@ -4093,7 +4094,7 @@ const KIT_LITTLE = {
             label: "Picnic under the stars",
             emoji: "🧺",
             festive: true,
-            scene: "Then they all sat down for a picnic, as the evening grew soft and still. There were jam sandwiches, warm drinks and sweet strawberries. Everyone sat close together, and {helper} told stories while they munched happily. {naughtyJoin}",
+            scene: "Then they all sat down for a picnic under the first stars, as the evening grew soft and still. There were jam sandwiches, warm drinks and sweet strawberries. Everyone sat close together, and {helper} told stories while they munched happily. {naughtyJoin}",
             more: "And the picnic went on under the twinkling stars, with stories and laughter, until the very last crumb was gone. {naughtyJoin}"
         },
         fireworks: {
@@ -7121,7 +7122,7 @@ const KIT_LITTLE = {
         },
         {
             re: /"Climb on my back,"/,
-            problems: ["den", "race", "birthday", "poorly", "tries", "trick", "elves"]
+            problems: ["den", "race", "birthday", "poorly", "tries", "trick", "elves", "duckling"]   // V4.18: duckling too - the ride trots off faster than walking and strands the tired duckling (and the helper) who were following on foot (Phase 3, random round 2)
         },
         {
             re: /Pixies know every tiny shortcut/,
