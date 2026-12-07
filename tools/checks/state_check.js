@@ -84,6 +84,22 @@ if(k==='recipe'&&P.filter(t=>/(pointed straight to|found|there was) (a )?(smooth
 {for(let j=0;j<P.length;j++){if(/held up the jar (he|she) had brought/.test(P[j])&&!P.slice(0,j).some(t=>/\bjar\b/.test(t))){add('42 the jar presupposed, never introduced',at(j));break}}}
 // 43: the alien's jar is fetched, never carried in as a standing habit - the first helper variant had the helper 'set down the jar he always carried, for wishes', keeping a wishing jar on his person; Laurence's ruling (second Report to Muse, 2026-12-07) is that the helper goes off and comes back with one, as the seeded rewrite of the second variant already does since V4.32 (V4.33).
 {for(let j=0;j<P.length;j++){if(/\bjar\b/.test(P[j])&&/always carried/.test(P[j])){add('43 the jar carried in, not fetched',at(j));break}}}
+// 44: the refrain is introduced once, immediately before its FIRST appearance only, and every appearance stands in a paragraph of its own (V4.35, Laurence: "before anyone says the first refrain there should be a little introduction to the refrain", and "the refrain should be in a little paragraph of its own"). Before V4.35 every appearance was glued onto the end of the paragraph before it. Two adventures introduce themselves and get no intro paragraph: race (its first refrain opens by singing "a little song to get ready") and egg (its first refrain is the hero's whispered answer to the egg's tap); the trick's refrain is Bertram's boast, introduced by Bertram. A helper/papa presence tag ("X was still with them.") appended to a refrain paragraph by the presence keepers is not embedding - the length bound below allows for it.
+{const pl=s.plan||{},Qp=kit.problems[pl.problem]||Q,Qe=(pl.plot===2&&Qp.plot2)?Object.assign({},Qp,Qp.plot2):Qp;
+if(Qe.refrain&&Qe.refrain.length){const INTRORE=/knew a little song for a journey like this|sang a little song (he|she|they) knew|boastful little song/;
+// appearances are matched by word subsequences of their templates' chunks (the words between tokens and quotes): rendering swaps names, pronouns and whole words (the trick's Bertram becomes the naughty one, "Croak" becomes "Ho, ho"; under the sea "Tiptoe" becomes "Softly"), so a chunk matches if its words appear in order, with token-glued fragments ("self" in "herself", "ll" in "I'll") matching by suffix. Appearances are assigned greedily in story order: each takes the earliest unclaimed paragraph matching at least half its chunk words.
+const W=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
+const weq=(a,b)=>a===b||(a.length>=3&&b.length>=3&&(a.endsWith(b)||b.endsWith(a)))||({was:'were',were:'was',has:'have',have:'has',is:'are',are:'is',"we'll":"i'll","i'll":"we'll",we:'i',i:'we'})[a]===b;
+const lcs=(pw,sw)=>{const dp=new Array(sw.length+1).fill(0);for(const w of pw){let prev=0;for(let j=0;j<sw.length;j++){const t=dp[j+1];if(weq(w,sw[j]))dp[j+1]=prev+1;else if(dp[j]>dp[j+1])dp[j+1]=dp[j];prev=t}}return dp[sw.length]};
+const chunks=t=>String(t).split(/\{[^}]+\}|["“”]/).map(c=>W(c)).filter(c=>c.length>=3||c.join(' ').length>=9);
+const PW=P.map(W),used=new Set(),R=[];
+Qe.refrain.forEach((t,i)=>{const cs=chunks(t),tot=cs.reduce((a,c)=>a+c.length,0);let best=-1,bestScore=0;
+PW.forEach((pw,j)=>{if(used.has(j))return;const sc=cs.reduce((a,c)=>a+lcs(pw,c),0);if(sc>=Math.max(4,tot*0.6)&&sc>bestScore){best=j;bestScore=sc}});
+if(best>=0){used.add(best);R.push(best)}else R.push(-1)});
+Qe.refrain.forEach((t,i)=>{if(R[i]<0)add('44 refrain appearance not found as its own paragraph',k+' '+pl.problem+' #'+i);else if(P[R[i]].length>String(t).length+170)add('44 refrain embedded in a longer paragraph',at(R[i]))});
+if(R.every(r=>r>=0)){const introAt=P.map((p,j)=>INTRORE.test(p)&&!R.includes(j)?j:-1).filter(x=>x>=0);
+if(pl.problem==='race'||pl.problem==='egg'){if(introAt.length)add('44 a self-introducing refrain given an intro paragraph too',at(introAt[0]))}
+else if(introAt.length!==1||introAt[0]!==R[0]-1)add('44 refrain introduction missing, duplicated, or not immediately before the first appearance',k+' '+pl.problem+' intros='+introAt.join(',')+' first='+R[0]);}}}
 // 15: a feeling may not come "back" before it has been shown once
 {const pi=P.findIndex(t=>/prickly feeling was back/.test(t));if(pi>0&&!P.slice(0,pi).some(t=>/prickly feeling/.test(t)))add('15 a feeling returns before it has been',at(pi));}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}

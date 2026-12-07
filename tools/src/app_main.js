@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.34';
+const APP_VERSION = '4.35';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -644,6 +644,12 @@ function buildStory(o) {
     const add = (list, key) => { if (!list || (Array.isArray(list) && !list.length)) return; let p = pick(list, key);
         if (F.none && !dryFill(p.text)) { const alt = list.map((t, i) => ({ text: t, id: key + '#' + i })).find(x => dryFill(x.text)); if (alt) p = alt; }
         put(p.text, p.id); return p; };
+    // V4.35: the refrain is introduced before its first appearance, and every appearance stands in a paragraph of its own (Laurence). One fixed intro per hero: a fitted little action where the hero has an obvious one (Wolfy wags his tail), a plain line otherwise. Two adventures introduce themselves and get no intro: the race's refrain opens by singing "a little song to get ready", and the egg's refrain is the hero's whispered answer to the egg's tap. The trick's refrain is not the hero's song at all - it is Bertram's boast, so Bertram introduces it.
+    const refrainIntro = () => { if (!Q.refrain || probK === 'race' || probK === 'egg') return '';
+        if (probK === 'trick') return 'Bertram puffed out his great big chest, and sang his boastful little song.';
+        if (names.length > 1) return '{Name} knew a little song for a journey like this.';
+        const act = { wolfy: '{Name} wagged {his} tail, and sang a little song {he} knew.', bunny: '{Name} twitched {his} nose, and sang a little song {he} knew.', hedgehog: '{Name} gave a happy little snuffle, and sang a little song {he} knew.', dragon: '{Name} puffed out one tiny cloud of sparkly smoke, and sang a little song {he} knew.', robot: "{Name}'s lights flashed once, and {he} sang a little song {he} knew.", buttercup: '{Name} fluttered {his} wings, and sang a little song {he} knew.', knight: '{Name} stood up tall and straight, and sang a little song {he} knew.', pirate: '{Name} tipped {his} big pirate hat, and sang a little song {he} knew.' }[sh.fiction || ''];
+        return act || '{Name} knew a little song for a journey like this, and {he} sang it.'; };
     const forWho = (text, who) => who == null ? text : aboutOne(text, typeof who === 'object' ? who : ppl[who]);
     // V1.41: a peacemaker settles a squabble between people already in the story, never a stranger
     const squabFix = text => { if (!/\{pal\} and a little (creature|rabbit)/.test(text)) return text;
@@ -738,7 +744,7 @@ function buildStory(o) {
     // --- The adventure ---
     sec = 'adventure';
     addStart();
-    if (Q.refrain) glue(Q.refrain[0], 'refrain.' + pid + '#0');   // V0.96: the refrain, for joining in
+    if (Q.refrain) { const ri = refrainIntro(); if (ri) put(ri, 'rintro.' + pid); put(Q.refrain[0], 'refrain.' + pid + '#0'); }   // V4.35: introduced first, then the refrain in a paragraph of its own (Laurence)   // V0.96: the refrain, for joining in
     if (false && friendTr && !tiny && MO[friendTr.mood]) add(MO[friendTr.mood].react.map(t => charLine(t, F.name, F.pron)), 'mood.' + friendTr.mood);
     if (joinLine) put(JT.cue[jc[0]], 'jcue#' + jc[0]);
     // V0.87: no question at the start: nothing has happened yet to ask about
@@ -756,7 +762,7 @@ function buildStory(o) {
     const petQuiet = !F.none && !F.pal && !F.charType && ['unicorn', 'puppy', 'kitten', 'owl', 'teddy', 'pony', 'hedgehog'].includes(F.petKind || friendK) && !tok.changeAnimal;
     const feelR = !F.none && !petQuiet && probK !== 'birthday' ? { n: '{friend}', he: '{fhe}' } : papa ? { n: '{papa}', he: '{papaHe}' } : petQuiet && probK !== 'birthday' ? { n: '{friend}', he: '{fhe}', pet: true } : null, feelFill = t => feelR ? t.replace(/\{R\}/g, feelR.n).replace(/\{Rhe\}/g, feelR.he) : t;
     if (sbi[0] != null && !tiny && !busy && n >= 2 && !worryPlan && kit.feelings && Math.random() < .45) putOne(feelR ? (feelR.pet ? kit.feelings.setbackPet : kit.feelings.setback) : kit.feelings.setbackAlone, feelR ? (feelR.pet ? 'feel.setP' : 'feel.set') : 'feel.setA', feelFill);   // V1.06: a feeling, named
-    if (Q.refrain && !tiny) glue(Q.refrain[1], 'refrain.' + pid + '#1');   // …again, at the hardest moment
+    if (Q.refrain && !tiny) put(Q.refrain[1], 'refrain.' + pid + '#1');   // V4.35: its own paragraph too, no introduction   // …again, at the hardest moment
     if (OB && probK === 'race' && OB.race) put(OB.race, 'orace.' + objK);   // magic boots in a race: that wouldn't be fair
     else if (OB && /\{step\}/.test(OB.use[ou[0]]) && !stepKnown()) objFinder = true;   // V3.67: the object is a finder among the moments, so it leads to the find, once (Muse: no search after the find)   // V3.38: an object that points at the goal waits until the goal is known (Muse)
     else if (OB) put(OB.use[ou[0]], 'ouse.' + objK + '#' + ou[0]);
@@ -868,7 +874,7 @@ function buildStory(o) {
     if (byStep) put(noFr(byStep[1]), 'solve.' + pid + '#by' + (Q.solveByStep.indexOf(byStep)));
     else if (Q.solveStep && (Q.solveStepIf || Q.step) && Q.solve[0] !== Q.magicSolve && parts.join(' ').toLowerCase().includes(fill(String(Q.solveStepIf || Q.step)).replace(/^(a|an|the) /, '').toLowerCase())) put(noFr(Q.solveStep), 'solve.' + pid + '#step');   // V1.32: something found to stand on is what the third try uses
     else put(Q.solve[solveI], 'solve.' + pid + '#' + solveI);
-    if (Q.refrain && Q.refrain[2]) glue(Q.refrain[2], 'refrain.' + pid + '#2');   // …and with a happy twist at the end
+    if (Q.refrain && Q.refrain[2]) put(Q.refrain[2], 'refrain.' + pid + '#2');   // V4.35: its own paragraph too, no introduction   // …and with a happy twist at the end
     if (strengthPlan && strengthPlan.key === 'thankful') putOne(strengthPlan.S.moment, 'smoment.thankful', t => forWho(t, strengthPlan.mWho));   // V1.12: thanks, once there's been help
     if (probK === 'trick' && N && N.spell) { add(N.won, 'nwon.' + naughtyK); tok.naughty = N.spell.name; }   // V1.07: the trickster was under a spell
     /* V4.05: the post-solve proud/happy feelings beat is extinct (Laurence: kill the class) - it interrupted the reunion/ending in every sweep */
@@ -1045,7 +1051,7 @@ function buildStory(o) {
         if (sI > tI + 1) { const hC = typeof Q.helperFound === 'string' ? big(Q.helperFound) : '', hI = hC.length > 12 ? parts.findIndex((t, j) => j > tI && j < sI && t.includes(hC)) : -1, to = hI >= 0 ? hI : sI, x = parts.splice(tI, 1)[0]; parts.splice(to - 1, 0, x); } }
       if (probK === 'shrinkgiant') { const tp = parts.findIndex(t => /round toe prints/.test(t)); parts.forEach((t, i) => { if (tp < 0 || tp > i) parts[i] = t.replace(/looked at the toe prints, and then/, 'looked at the prints, and then'); }); }   // V2.85: no toe prints are named before they have been seen
       if (probK === 'shrinkgiant') parts.forEach((t, i) => { parts[i] = t.replace(/(Toes down, heels up," said [^.]+\. ")That's [a-z ]+!/, "$1That's tiptoeing!"); });   // V2.52: the child's deduction keeps its own word, even under the sea
-      if (probK === 'lullaby') { const s0 = parts.findIndex(t => /went looking for the lost notes/.test(t)), c = parts.findIndex(t => /But a lullaby needs four/.test(t)); if (s0 >= 0 && c > s0 + 1) parts.splice(s0 + 1, 0, parts.splice(c, 1)[0]); }   // V2.47 (state audit): the count comes first, so every later piece knows there is a fourth note
+      if (probK === 'lullaby') { const s0 = parts.findIndex(t => /went looking for the lost notes/.test(t)), c = parts.findIndex(t => /But a lullaby needs four/.test(t)); if (s0 >= 0 && c > s0 + 1) { let dest = s0 + 1; const rc = dryFill(Q.refrain ? Q.refrain[0] : '').slice(0, 30); while (dest < c && (/knew a little song for a journey like this|sang a little song (he|she|they) knew|boastful little song/.test(parts[dest]) || (rc && parts[dest].includes(rc)))) dest++; if (dest < c) parts.splice(dest, 0, parts.splice(c, 1)[0]); } }   // V4.35: the count still comes first, but never between the refrain's introduction and the refrain itself   // V2.47 (state audit): the count comes first, so every later piece knows there is a fourth note
       if (parts.some(t => /was always a hero/.test(t))) parts.forEach((t, i) => { parts[i] = t.replace(/ [A-Z][\w' ]{0,20} was a hero, as always\./g, ''); });   // V1.90: the hero line once
       { const end = parts.findIndex(t => /no more footprints at all/.test(t)); if (end >= 0) for (let i = end + 1; i < parts.length; i++) parts[i] = parts[i].replace(/tiptoed after the tiny footprints/g, 'tiptoed towards the sound').replace(/followed the tiny footprints/g, 'followed the sound'); }   // V1.83: a trail that has ended is not followed
       parts.forEach((t, i) => { parts[i] = t.replace(/\bTheir voice was small, but it was there\b/g, 'Their voices were small, but they were there').replace(/\b(smile|grin)([^.]*?), (appeared|came along|came by),? with (?:a big, kind smile|a smile|a big smile)\./g, '$1$2, $3.'); });   // V1.87: two voices; one smile
