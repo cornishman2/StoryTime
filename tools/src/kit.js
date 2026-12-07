@@ -1843,7 +1843,7 @@ const KIT_LITTLE = {
                 "older"
             ],
             start: [
-                "{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons. But when {he} turned round, Mr Buttons was gone! \"Oh dear,\" said {Name}. \"Don't worry, Mr Buttons. We're coming to find you.\"",
+                "{Name} had brought Mr Buttons along, a soft brown bear with one button eye. But when {he} turned round, Mr Buttons was gone! \"Oh dear,\" said {Name}. \"Don't worry, Mr Buttons. We're coming to find you.\"",   // V4.49: no joint bringing - the old line had the party bring "their favourite teddy along", but the boarding paragraph names one carrier (Mr Buttons, the lead hero's teddy, under the lead hero's arm); a party does not jointly own or carry him, and at the museum this start no longer appears at all (the museum always tells its own telling now)
                 "{Name} sat down to rest, with Mr Buttons, {his} soft old teddy with one button eye, beside {him}. Then {he} reached out to give Mr Buttons a little squeeze. But the teddy wasn't there. \"He must be somewhere close by,\" said {Name} bravely. \"I'll find him before bedtime.\""
             ],
             search: [
@@ -1864,8 +1864,8 @@ const KIT_LITTLE = {
             ],
             notTeddy: [
                 [
-                    /favourite teddy along, a soft brown bear called Mr Buttons/g,
-                    "favourite toy along, a soft grey elephant called Ellie"
+                    /had brought Mr Buttons along, a soft brown bear with one button eye/g,
+                    "had brought Ellie along, a soft grey elephant with one floppy ear"
                 ],
                 [/I thought we'd found him/g, "I thought we'd found her"],
                 [/right where he belonged/g, "right where she belonged"],
@@ -1904,7 +1904,7 @@ const KIT_LITTLE = {
             plot2: {
                 title: "{Name} and the Borrowed Teddy",
                 start: [
-                    "{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons, and tucked him up for a rest by {spot1}. But when {Name} came back, Mr Buttons was gone! In the very same spot lay a tiny shiny pebble, like a little thank-you, and a row of tiny footprints, no bigger than buttons, going away. \"Somebody has borrowed Mr Buttons,\" said {Name}. \"Let's find out who.\"",
+                    "{Name} had brought Mr Buttons along, a soft brown bear with one button eye, and tucked him up for a rest by {spot1}. But when {Name} came back, Mr Buttons was gone! In the very same spot lay a tiny shiny pebble, like a little thank-you, and a row of tiny footprints, no bigger than buttons, going away. \"Somebody has borrowed Mr Buttons,\" said {Name}. \"Let's find out who.\"",   // V4.49: the same joint-bringing claim as plot 1's start, dropped for the same reason - one carrier brings him (named at the boarding), never the whole party jointly
                     "{Name} sat down for a little rest, with Mr Buttons, {his} soft old teddy with one button eye, beside {him}. But when {Name} looked round, Mr Buttons wasn't there! All that was left was a row of tiny footprints, no bigger than buttons, going away. \"Somebody has borrowed Mr Buttons,\" said {Name}. \"Let's find out who.\""
                 ],
                 search: [
@@ -6339,7 +6339,7 @@ const KIT_LITTLE = {
         },
         "museum": {
             "air": "Below stood the museum, grand and stone, with wide steps, tall windows, and a glass roof shining in the light.",
-            "ground": "Then the museum stood ahead, grand and grey, its wide steps busy with people and its tall doors standing open."
+            "ground": "Then the museum stood ahead, grand and grey, its wide steps empty and quiet, and its tall doors standing open."   // V4.49: the busy side was wrong - these are evening stories and an arranged tour: the museum is closed, Walter waits by the tall doors, and the seed and the search both put the party in "the quiet halls" (Laurence: "it says people were on the museum steps, so why should it be quiet?")
         }
     },
     placeGroups: [
@@ -6364,7 +6364,6 @@ const KIT_LITTLE = {
             ["faraway", "dino", "toyshop", "fairyland", "giantland", "witchland", "pudding"]
         ]
     ],
-    destText: ["{TThey} {tWere} off to {dest}!", "And where {tWere} {tThey} going? All the way to {dest}!"],
     tripLead: ["On this particular day, {tThey} had planned a trip to {dest}. And now it was time to leave.", "That day, {tThey} had planned a trip to {dest}, and now it was time to leave."],   // V4.45: the journey no longer begins mid-air - the trip was planned, and now it is time to go (Laurence's reader redesign: the boarding paragraph arrived abruptly)
     naughtyHelps: [
         "{naughty} turned out to be a big help. \"This way, quick! Follow me!\" said {naughty}. {Name} looked, and there, just where {naughty} pointed, was {step}.",   // V4.44: P5 - the shared helps pool opened "And now..." too; varied with the rest
