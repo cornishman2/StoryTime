@@ -343,7 +343,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.37';
+const APP_VERSION = '4.38';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1057,11 +1057,12 @@ function buildStory(o) {
     const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : []; let ouLate = false, objFinder = false;
     const stepKnown = () => { const st = String(fill(String(tok.step || ''))).toLowerCase().replace(/^(a|an|the|some) /, '').slice(0, 24); return !st || parts.join(' ').toLowerCase().includes(st); };
     if (papa && !T) put(S.papaJoke === false && kit.papaThereNoJoke ? kit.papaThereNoJoke : kit.papaThere, 'papathere');   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)
+    const teddyBoard = probK === 'teddy' ? ' ' + (Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? 'Ellie' : 'Mr Buttons') + ' was tucked under {his} arm.' : '';   // V4.38: the teddy boards with the party (Laurence's fourth Report to Muse) — he travels out (brought along, or beside the hero) and home (scooped up, tucked under his arm), and no boarding sentence named him; the name follows the notTeddy swap (Ellie when the friend is a teddy)
     // --- The journey there ---
     sec = 'journey';
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
         const GT = kit.gateText;
-        put(G.start + ' ' + (keeperIn ? GT.meetIn : GT.meet) + ' ' + G.go, 'tset.' + transK);   // V0.86: meet the gatekeeper, then go through
+        put(G.start + ' ' + (keeperIn ? GT.meetIn : GT.meet) + ' ' + G.go + teddyBoard, 'tset.' + transK);   // V0.86: meet the gatekeeper, then go through
         // In a longer story the place is described next, so no view.
         put([G.passage, GT.chant, G.obstacle, n >= 2 ? '' : G.view].filter(Boolean).join(' '), 'tjour.' + transK);
         put([G.run || GT.run, tok.changeLine].filter(Boolean).join(' '), 'gate.' + placeK);   // (Papa's trip is now in the adventure)
@@ -1070,7 +1071,7 @@ function buildStory(o) {
         if (P.make) add(P.there, 'there.' + placeK);   // a Faraway Land still needs naming
         if (P.helperShort && !(gateOn && keeper && P.helperShort === keeper.name) && (Q.helper || Q.helperFound || (Q.plot2 && Q.plot2.helper))) put('Nearby lived {helper}. {HShe} came along too.', 'there.seed');   // V4.14: the gatekeeper is already with them - no second introduction as the helper (Step 5 loop 1)   // V3.90: the helper is seeded on arrival; no place catalogue (Muse)
     } else if (T) {
-        put((papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + setoffFor(soloTr(T.setoff)) + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
+        put((papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + setoffFor(soloTr(T.setoff)) + teddyBoard + ' ' + pick(kit.destText.filter(t => !(/\boff (they|\{tThey\})\b/i.test(T.setoff) && /^Off (they|\{tThey\})/.test(t))), 'dest').text.replace('{dest}', P.dest || P.place), 'tset.' + transK);
         if (false && T.onway && T.onway.length && (n === 3 || Math.random() < .5)) {   /* V3.85: no journey detours (Muse: minor) */   /* V3.14: half the time, now every story is medium */ sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
         const NL = (kit.nearLines || {})[placeK] || {}, AIRT = ['carpet', 'broom', 'balloon', 'rocket', 'plane'];   // V3.15: the place coming near
         const nearL = transK === 'submarine' ? NL.water : AIRT.includes(transK) || tok.magic ? (NL.air || NL.ground) : (NL.ground || NL.air);
@@ -1249,8 +1250,8 @@ function buildStory(o) {
     }
     sec = 'home';
     const homeAfter = !sh.fiction && chs.length && ppl.length ? members.filter(m => m.char && /garden/i.test(m.home || '')) : [];
-    if (T && T.gate) put(kit.gateText.home, 'thome.' + transK);   // home the same secret way
-    else if (T) { if (tok.changeBack) { put(String(tok.changeBack).replace(/^On the way, /, 'As {tThey} set off for home, '), 'gback'); glue(soloTr(T.home), 'thome.' + transK); } else put(soloTr(T.home), 'thome.' + transK); }   // V1.17: the magic fades before they land   // home the way they came, and the magic fades on the way
+    if (T && T.gate) put(teddyBoard ? kit.gateText.home.replace('{gateBack}.', '{gateBack}.' + teddyBoard) : kit.gateText.home, 'thome.' + transK);   // home the same secret way
+    else if (T) { if (tok.changeBack) { put(String(tok.changeBack).replace(/^On the way, /, 'As {tThey} set off for home, '), 'gback'); glue(soloTr(T.home).replace(/^([^.!?]*[.!?])/, '$1' + teddyBoard), 'thome.' + transK); } else put(soloTr(T.home).replace(/^([^.!?]*[.!?])/, '$1' + teddyBoard), 'thome.' + transK); }   // V1.17: the magic fades before they land   // home the way they came, and the magic fades on the way
     else if (n >= 2) { const gh = kit.goingHome.filter(t => !/\{helper/.test(t) || segs.some(x => /^helper\./.test(x))); add(gh.length ? gh : kit.goingHome, 'home'); }   // V3.94: no goodbye from a helper never met (Muse)
     if (homeAfter.length) {   // e.g. Wolfy trots off to his kennel, and the children go to bed
         put(homeAfter.map(m => `${m.name} said goodnight, and went off to ${m.home}.`).join(' '), 'leave');
