@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.35';
+const APP_VERSION = '4.36';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -445,10 +445,12 @@ function buildStory(o) {
     const pron = sh.fiction ? H.pron : group ? 'they' : (ppl[0].pron === 'he' ? 'he' : 'she');
     const [he, him, his, He, His] = PRONOUNS[pron];
     // Who the story is about: people (children, friends) and characters, each as a 'member'
-    const peoplePhrase = list => list.length === 1 ? (list[0].pron === 'he' ? 'a little boy' : 'a little girl')
-        : ['', '', 'two', 'three', 'four'][list.length] + ' ' + (list.every(x => x.pron !== 'he') ? 'little girls' : list.every(x => x.pron === 'he') ? 'little boys' : 'children');
+    const onePerson = m => m.adult ? (m.pron === 'he' ? 'a man' : 'a woman') : (m.pron === 'he' ? 'a little boy' : 'a little girl');   // V4.36: a grown-up hero is a man or a woman, never a little boy or girl (Laurence's third Report to Muse)
+    const peoplePhrase = list => { if (list.length === 1) return onePerson(list[0]);
+        if (list.every(m => !!m.adult === !!list[0].adult)) return ['', '', 'two', 'three', 'four'][list.length] + ' ' + (list[0].adult ? (list.every(x => x.pron !== 'he') ? 'women' : list.every(x => x.pron === 'he') ? 'men' : 'grown-ups') : (list.every(x => x.pron !== 'he') ? 'little girls' : list.every(x => x.pron === 'he') ? 'little boys' : 'children'));
+        return andList(list.map(onePerson)); };   // V4.36: a mixed party is named person by person, so a grown-up is never flattened into a group of little children
     const members = sh.fiction ? [{ name: H.name, pron: H.pron, a_hero: H.a_hero, home: H.home, bed: H.bed, char: true }]
-        : ppl.map(x => ({ name: x.name, pron: x.pron === 'he' ? 'he' : 'she' })).concat(chs.map(c => ({ name: c.name, pron: c.pron, a_hero: c.a_hero, home: c.home, bed: c.bed, char: true, quirkLine: c.quirkLine, tr: c.tr || (MODES[S.mode].kit.heroes[c.id] ? traitsFor('hero', c.id) : null) })));
+        : ppl.map(x => ({ name: x.name, pron: x.pron === 'he' ? 'he' : 'she', adult: !!(x.kid && x.kid.adult) })).concat(chs.map(c => ({ name: c.name, pron: c.pron, a_hero: c.a_hero, home: c.home, bed: c.bed, char: true, quirkLine: c.quirkLine, tr: c.tr || (MODES[S.mode].kit.heroes[c.id] ? traitsFor('hero', c.id) : null) })));
     const castPhrase = list => { const pp = list.filter(m => !m.char), cc = list.filter(m => m.char); return andList((pp.length ? [peoplePhrase(pp)] : []).concat(cc.map(m => m.a_hero))); };
     const aHero = sh.fiction ? H.a_hero : castPhrase(members);
 
@@ -1874,7 +1876,7 @@ async function aiPasteBack(id) {
 function lookOf(name, friendObj) {
     const kit = MODES[S.mode].kit, low = String(name || '').toLowerCase();
     const plus = (base, looks) => [String(base || '').trim(), looksPhrase(looks)].filter(Boolean).join(', ');
-    const kid = S.children.find(c => c.name.trim().toLowerCase() === low); if (kid) return plus((kid.look || '').trim() || (kid.pron === 'he' ? 'a little boy' : 'a little girl'), kid.looks);
+    const kid = S.children.find(c => c.name.trim().toLowerCase() === low); if (kid) return plus((kid.look || '').trim() || (kid.adult ? (kid.pron === 'he' ? 'a man' : 'a woman') : (kid.pron === 'he' ? 'a little boy' : 'a little girl')), kid.looks);   // V4.36: the picture prompt too - a grown-up is drawn as a man or a woman
     const ch = (S.chars || []).find(c => c.name.trim().toLowerCase() === low); if (ch) return plus((ch.look || '').trim() || ctype(ch).look || '', traitsFor('char', null, ch).looks);
     const hk = Object.keys(kit.heroes).find(k => kit.heroes[k].name.toLowerCase() === low); if (hk) return plus(kit.looks[hk] || kit.heroes[hk].a_hero, traitsFor('hero', hk).chosenLooks);
     if (friendObj) { if (friendObj.pal) return (palsAll().find(f => f.name.toLowerCase() === low) || {}).look || kit.looks.pal; if (friendObj.charType) return ''; const fk2 = friendObj.petKind || Object.keys(kit.friends).find(k => kit.friends[k].name === friendObj.name); return plus(kit.looks[fk2] || friendObj.kind || '', fk2 ? traitsFor('friend', fk2).chosenLooks : []); }

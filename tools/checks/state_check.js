@@ -100,6 +100,10 @@ Qe.refrain.forEach((t,i)=>{if(R[i]<0)add('44 refrain appearance not found as its
 if(R.every(r=>r>=0)){const introAt=P.map((p,j)=>INTRORE.test(p)&&!R.includes(j)?j:-1).filter(x=>x>=0);
 if(pl.problem==='race'||pl.problem==='egg'){if(introAt.length)add('44 a self-introducing refrain given an intro paragraph too',at(introAt[0]))}
 else if(introAt.length!==1||introAt[0]!==R[0]-1)add('44 refrain introduction missing, duplicated, or not immediately before the first appearance',k+' '+pl.problem+' intros='+introAt.join(',')+' first='+R[0]);}}}
+// 45: a grown-up hero is a man or a woman, never a little boy or girl (V4.36, Laurence's third Report to Muse: "Papa is an adult in the world setting, not a little boy"). The opening's cast phrase was built from he/she alone, so a grown-up hero opened as "a little boy called Papa", and a mixed party was flattened into "two little girls". The phrase is now keyed to each person's grown-up flag (a mixed party is named person by person). Silent in the standard child-settings run; fires in the grown-up-settings sweep, where k1/k2 are adults.
+{const pl=s.plan||{},adN=(S.children||[]).filter(c=>c.adult).map(c=>c.name.trim().toLowerCase()),pplN=(S.children||[]).map(c=>c.name.trim().toLowerCase()),hs=(pl.heroes||[]).map(x=>String(x).trim().toLowerCase()),pplHs=hs.filter(x=>pplN.includes(x)),grown=pplHs.filter(x=>adN.includes(x));
+if(grown.length&&grown.length===pplHs.length&&/\blittle (boy|girl|boys|girls)\b/.test(P[0]||''))add('45 grown-up hero framed as a little child in the opening',at(0));
+if(grown.length&&grown.length<pplHs.length&&/\blittle (boys|girls) (called|named)\b/.test(P[0]||''))add('45 grown-up flattened into a group of little children in the opening',at(0));}
 // 15: a feeling may not come "back" before it has been shown once
 {const pi=P.findIndex(t=>/prickly feeling was back/.test(t));if(pi>0&&!P.slice(0,pi).some(t=>/prickly feeling/.test(t)))add('15 a feeling returns before it has been',at(pi));}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
