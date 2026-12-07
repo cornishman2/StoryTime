@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.30';
+const APP_VERSION = '4.31';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1810,6 +1810,20 @@ function storyDetails(s) {
     if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
     return lines.join('\n');
 }
+/** V4.31: Report to Muse. At the end of a story, a grown-up can send the story to the support address, so a fault they spotted can be fixed in the app itself. Behind the PIN, like sending to an AI: it leaves the phone. */
+const REPORT_TO = 'support.fairystory@gmail.com';
+/** The report itself: room at the top for the reader's own words, then the story exactly as it was told, then the choices it was made from, so the very same story can be built again. */
+const reportText = s => '\n\n' + storyText(s) + '\n\n— — —\n' + storyDetails(s) + '\n';
+const reportUrl = s => { const subj = 'Story Fairy report: ' + s.title, body = reportText(s); return { url: 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body), short: 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(subj) }; };
+function reportToMuse() {
+    if (!cur) return;
+    const s = cur, back = screen, { url, short } = reportUrl(s), long = url.length >= 18000;   // V3.11's limit: past this, a link may not carry the words, so they are copied instead
+    requirePin(() => {
+        if (screen !== back) { screen = back; render(); }   // back to the story first, as aiGate does
+        copyText(reportText(s), long ? 'Report copied: the story is too long for the email to carry itself, so paste it into the email' : 'Report copied too: if the email opens empty, paste it in');
+        location.href = long ? short : url;
+    }, 'Type your PIN to report this story to Muse.');
+}
 function aiWaiting() { return saved.filter(s => s.aiAt && Date.now() - s.aiAt < 3 * 86400000).sort((a, b) => b.aiAt - a.aiAt)[0] || null; }
 function aiWaitingBanner(s) {
     const w = s || aiWaiting(); if (!w) return '';
@@ -2283,6 +2297,7 @@ function storyHtml() {
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
             return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
         <div class="end">✨ The End ✨</div>
+        <button class="report" onclick="reportToMuse()">Something wrong with this story? Report it to Muse</button>
 </div>
       <div class="bar" id="bar">${playing() ? playerBar() : ''}</div>`;
 }

@@ -61,6 +61,7 @@ h2.lab{font-size:20px;margin:18px 2px 8px;color:var(--gold)}
 .story p{font-family:Georgia,"Times New Roman",serif;margin:0 0 1em;padding:6px 10px;border-radius:14px;transition:background .4s, color .4s;color:#ece6d2}
 .story p.now{background:rgba(255,210,122,.13);color:#fff8e6}
 .story .end{text-align:center;font-family:Georgia,serif;font-size:1.3em;color:var(--gold);margin:24px 0}
+.story .report{display:block;margin:6px auto 14px;background:none;border:0;font:inherit;font-size:14px;color:var(--soft);text-align:center;cursor:pointer;padding:8px 12px;text-decoration:underline}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(180deg,rgba(12,18,48,0),rgba(12,18,48,.96) 30%)}
 .bar .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
 .bar button{flex:1;padding:14px 6px;border-radius:18px;background:var(--card);font-size:16px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -342,7 +343,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.30';
+const APP_VERSION = '4.31';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2153,6 +2154,20 @@ function storyDetails(s) {
     if (s.segs && s.segs.length) lines.push(`Pieces: ${s.segs.join(' ')}`);
     return lines.join('\n');
 }
+/** V4.31: Report to Muse. At the end of a story, a grown-up can send the story to the support address, so a fault they spotted can be fixed in the app itself. Behind the PIN, like sending to an AI: it leaves the phone. */
+const REPORT_TO = 'support.fairystory@gmail.com';
+/** The report itself: room at the top for the reader's own words, then the story exactly as it was told, then the choices it was made from, so the very same story can be built again. */
+const reportText = s => '\n\n' + storyText(s) + '\n\n— — —\n' + storyDetails(s) + '\n';
+const reportUrl = s => { const subj = 'Story Fairy report: ' + s.title, body = reportText(s); return { url: 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body), short: 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(subj) }; };
+function reportToMuse() {
+    if (!cur) return;
+    const s = cur, back = screen, { url, short } = reportUrl(s), long = url.length >= 18000;   // V3.11's limit: past this, a link may not carry the words, so they are copied instead
+    requirePin(() => {
+        if (screen !== back) { screen = back; render(); }   // back to the story first, as aiGate does
+        copyText(reportText(s), long ? 'Report copied: the story is too long for the email to carry itself, so paste it into the email' : 'Report copied too: if the email opens empty, paste it in');
+        location.href = long ? short : url;
+    }, 'Type your PIN to report this story to Muse.');
+}
 function aiWaiting() { return saved.filter(s => s.aiAt && Date.now() - s.aiAt < 3 * 86400000).sort((a, b) => b.aiAt - a.aiAt)[0] || null; }
 function aiWaitingBanner(s) {
     const w = s || aiWaiting(); if (!w) return '';
@@ -2626,6 +2641,7 @@ function storyHtml() {
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
             return cur.paras.map((p, i) => (at[i] ? `<img class="spic inline" id="pp${i}" data-pk="${at[i].k}" data-v="${at[i].t}" alt="">` : '') + `<p id="p${i}"${/^🤔/.test(p) ? ' class="ask"' : ''} onclick="readFrom(${i})">${esc(p)}</p>`).join(''); })()}
         <div class="end">✨ The End ✨</div>
+        <button class="report" onclick="reportToMuse()">Something wrong with this story? Report it to Muse</button>
 </div>
       <div class="bar" id="bar">${playing() ? playerBar() : ''}</div>`;
 }
