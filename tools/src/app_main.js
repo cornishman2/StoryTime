@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.45';
+const APP_VERSION = '4.46';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1779,7 +1779,7 @@ const storyAge = s => { const hs = (s && s.plan && s.plan.heroes) || []; const k
 const forAge = (s, t) => { const a = storyAge(s); if (a !== 'junior' && a !== 'older') return t; return t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', a === 'junior' ? 'Please improve this story for children aged 7 to 10, so that it is a better story and reads well aloud: livelier words, a little gentle peril, humour, and a clever twist, with a kind ending.' : 'Please improve this story for children aged 11 and over, so that it is a better story and reads well aloud: a proper plot, real suspense, wit, and a satisfying ending.').replace(" Don't make it longer: it's a bedtime story.", " Don't make it much longer."); };
 const aiImprove = s => forAdult(s, forAge(s, aiImprove0(s)));
 const aiImprove0 = s => `Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.
-- Polish the wording only. Keep every character, every event and every fact exactly as the story has them: invent nothing (no new people, places, objects, events or explanations) and reverse nothing, however odd a fact may seem. Making the story different is not improving it.
+- Polish the wording only. Keep every character, every event and every fact exactly as the story has them: invent nothing (no new people, places, objects, events or explanations) and reverse nothing, however odd a fact may seem. A name the story gives a character before they are met — in narration, or in another character's words — is one of those facts: never replace it with a bare job or description, and never strike it because the character has not appeared yet; the story may be planting who they are. Making the story different is not improving it.
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
 - Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
 - If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
@@ -2067,7 +2067,7 @@ function aiFacts(s) {
     const close = (p.heroes || []).concat(says(p.friend) ? [p.friend] : []).concat(says(p.papa) ? [p.papa] : []);
     if (close.length > 1) L.push('Each of these needs a goodnight or a clear way home before the end: ' + andList(close) + '.');
     L.push('The final goodnight is the last line.');
-    return 'FACT SHEET (from the app). Preserve every fact in this fact sheet exactly. Improve the writing, transitions and continuity, but do not change who is present, their kind, home, size or form, the refrain\'s appearances, the order in which things are discovered, or who gets a goodnight. If the story seems to contradict the fact sheet, follow the fact sheet and mend the prose.\n' + L.map(x => '- ' + x).join('\n') + '\n\n';
+    return 'FACT SHEET (from the app). Preserve every fact in this fact sheet exactly. Improve the writing, transitions and continuity, but do not change who is present, their kind, home, size or form, the refrain\'s appearances, the order in which things are discovered, or who gets a goodnight. A name the story gives a character before they are met is a fact of the story too: keep it exactly as the story gives it, never a bare job or description in its place. If the story seems to contradict the fact sheet, follow the fact sheet and mend the prose.\n' + L.map(x => '- ' + x).join('\n') + '\n\n';
 }
 const impText = st => aiFor(st) + aiFacts(st) + feelText(st, imp) + `Here is the story:\n\n` + storyText(st);
 /** V3.27: sending to an AI or a chat is a grown-up's decision, so it sits behind the PIN (asked at most once in five minutes). */
