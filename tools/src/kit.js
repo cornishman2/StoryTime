@@ -1750,6 +1750,11 @@ const KIT_LITTLE = {
             label: "Lost Teddy",
             emoji: "🧸",
             title: "{Name} and the Lost Teddy",
+            "ages": [
+                "little",
+                "junior",
+                "older"
+            ],
             start: [
                 "{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons. But when {he} turned round, Mr Buttons was gone! \"Oh dear,\" said {Name}. \"Don't worry, Mr Buttons. We're coming to find you.\"",
                 "{Name} sat down to rest, with Mr Buttons, {his} soft old teddy with one button eye, beside {him}. Then {he} reached out to give Mr Buttons a little squeeze. But the teddy wasn't there. \"He must be somewhere close by,\" said {Name} bravely. \"I'll find him before bedtime.\""
