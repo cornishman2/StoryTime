@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.39';
+const APP_VERSION = '4.40';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -713,7 +713,8 @@ function buildStory(o) {
     const ou = OB ? pickN(OB.use, 'ouse.' + objK, 2).sort() : []; let ouLate = false, objFinder = false;
     const stepKnown = () => { const st = String(fill(String(tok.step || ''))).toLowerCase().replace(/^(a|an|the|some) /, '').slice(0, 24); return !st || parts.join(' ').toLowerCase().includes(st); };
     if (papa && !T) put(S.papaJoke === false && kit.papaThereNoJoke ? kit.papaThereNoJoke : kit.papaThere, 'papathere');   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)
-    const teddyBoard = probK === 'teddy' ? ' ' + (Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? 'Ellie' : 'Mr Buttons') + ' was tucked under {his} arm.' : '';   // V4.38: the teddy boards with the party (Laurence's fourth Report to Muse) — he travels out (brought along, or beside the hero) and home (scooped up, tucked under his arm), and no boarding sentence named him; the name follows the notTeddy swap (Ellie when the friend is a teddy)
+    const teddyHis = members.length && members[0].pron === 'he' ? 'his' : 'her';   // V4.40: the teddy is carried under ONE hero's arm - the lead hero's (the first-named member, the engine's oneName) - so the word is baked in here, not left to the {his} token: that token is the whole party's and read "their" for a party, and the home boarding is filled after the cast may have narrowed, so the two boardings could even disagree (Laurence, from a screenshot of Papa, Amanda and Rumble: "Should be his or her arm")
+    const teddyBoard = probK === 'teddy' ? ' ' + (Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? 'Ellie' : 'Mr Buttons') + ' was tucked under ' + teddyHis + ' arm.' : '';   // V4.38: the teddy boards with the party (Laurence's fourth Report to Muse) — he travels out (brought along, or beside the hero) and home (scooped up, tucked under his arm), and no boarding sentence named him; the name follows the notTeddy swap (Ellie when the friend is a teddy)
     // --- The journey there ---
     sec = 'journey';
     if (T && T.gate) {   // the Secret Way: the way in, the gatekeeper's chant, the door, the view, Papa's trip and the magic
