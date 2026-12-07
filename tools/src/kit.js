@@ -2759,7 +2759,7 @@ const KIT_LITTLE = {
             ],
             // V4.11: the engine-try bang setback is extinct (Muse takeover, Step 3 loop 3): Pling tried the engine after the inspection had found the button popped off and before any mending - a try staged out of order.
             setback: [
-                "Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry, and my dinner is all the way at home.\" So {Name} shared a little snack, and Pling nibbled it, and felt a tiny bit braver."
+                "Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry, and my dinner is all the way at home.\" So {Name} sat down beside Pling for a little rest, and Pling felt a tiny bit braver."
             ],
             alone: {
                 search: [
@@ -3137,7 +3137,7 @@ const KIT_LITTLE = {
             full: "{a_friend} called {friendName}, with a long, silky mane",
             hello: "swished {fhis} tail",
             skill: [
-                "\"Climb on my back,\" said {friend}, and away they trotted, clip-clop, clip-clop, much faster than walking.",
+                "\"Climb on my back,\" said {friend}. {Name} climbed on and held on tight, and away {fhe} trotted, clip-clop, clip-clop, much faster than walking.",
                 "{friend} pricked up {fhis} ears. {FHe} could hear the faintest sounds, the sounds nobody else could hear at all. {FHe} stood very still, listening, and then turned {fhis} head, and pointed with {fhis} nose. {Name} looked, and there was {step}!"
             ],
             bed: "{friend} settled down in a cosy stable full of fresh straw, just outside the window.",
@@ -3161,7 +3161,7 @@ const KIT_LITTLE = {
     friendIntros: [
         "{Name} never went on an adventure alone. {His} best friend, {friendFull}, always came too. \"Ready?\" asked {Name}. {friend} {friendHello}, which meant \"Ready!\"",
         "Tonight, {Name} was off on an adventure with {his} very best friend, {friendFull}. They did everything together. They played together, laughed together, and they always, always looked after each other.",
-        "{Name}'s best friend in the whole world was {friendFull}. "
+        "{Name}'s best friend in the whole world was {friendFull}, and of course {fhe} was coming too. "
     ],
     naughty: {
         magpie: {
@@ -3232,7 +3232,7 @@ const KIT_LITTLE = {
             full: "a big, noisy ogre called Bodger",
             meet: [
                 "THUD! THUD! THUD! The ground began to shake. Along came {naughtyFull}, stomping and crashing, and singing at the top of {nhis} voice. \"LA LA LA!\" All the little creatures covered their ears. Nobody could hear themselves think!",
-                "\"WHERE ARE MY SLIPPERS?\" boomed a great big voice. It was {naughtyFull}, stomping about and looking under everything, making a terrible din. Everyone nearby woke up with a start. Then {naughty} looked down. \"Oh,\" {nhe} said, much more quietly. \"They're on my feet.\""
+                "\"WHERE ARE MY SLIPPERS?\" boomed a great big voice. It was {naughtyFull}, stomping about and looking under everything, making a terrible din. Then {naughty} looked down. \"Oh,\" {nhe} said, much more quietly. \"They're on my feet.\""
             ],
             won: [
                 "{Name} waved up at the ogre. \"Excuse me, {naughty},\" {he} called. \"Could you be a little bit quieter? Nobody can hear themselves think.\" {naughty} looked down at all the little faces. \"Oh dear,\" {nhe} whispered. \"I didn't know. I'm sorry.\" And from then on, {nhe} walked on tiptoe, very, very softly.",
@@ -3507,7 +3507,6 @@ const KIT_LITTLE = {
             emoji: "🐐",
             intro: "{Name} could be a little bit stubborn. Once {he} had made up {his} mind, {he} would fold {his} arms and say, \"No! This way!\", even when there was a better idea.",
             wobble: [
-                "{friend} had a different idea. But {Name} folded {his} arms. \"No! {We} do it my way!\" {friend} waited quietly. \"My idea might be good too,\" {fhe} said gently. \"Shall we try both?\" {Name} thought about it, and slowly unfolded {his} arms. \"All right. Let's try both.\"",
                 "Then everyone had a different idea about what to do next, but {Name} wanted to do it {his} own way. {He} dug {his} heels in, just like a stubborn little goat. But {his} way wasn't working, not even a tiny bit. {He} took a deep breath. \"Maybe,\" {he} said, \"maybe we could try somebody else's idea.\" And do you know, everyone felt much better."
             ],
             overcome: [
@@ -4027,9 +4026,7 @@ const KIT_LITTLE = {
                 "{cA} wanted to hurry, but {cB} wanted to go slowly and carefully. \"Fast is best,\" said {cA}. \"No, slow and careful is best!\" said {cB}. And for a little while, they were stuck."
             ],
             mend: [
-                "\"How about we take turns choosing?\" said {cB}. \"That's fair,\" said {cA}. So they shook hands, and from then on, they took turns, and everything went much better.",
-                "\"What if we try your idea first, and then mine?\" said {cA}. {cB} smiled. \"That sounds fair.\" So they tried both ideas, one after the other, and working together was much better than arguing.",
-                "\"What if we put both ideas together?\" said {cA}. So they did a bit of one idea, and a bit of the other, and the new idea was better than both of them. And they shook hands, and smiled."
+                "\"How about we take turns choosing?\" said {cB}. \"That's fair,\" said {cA}. So they shook hands, and from then on, they took turns, and everything went much better."
             ]
         },
         fallingout: {
@@ -5847,7 +5844,7 @@ const KIT_LITTLE = {
             "{Name} had some special words, the ones for being brave. Can you say them too? Here they are: \"{join}\""
         ],
         cue: [
-            "\"Uh-oh,\" said {Speaker}. \"Time for the special words!\" And everyone said them together: \"{join}\"",
+            /* V4.13: the "Uh-oh" cue is extinct - it presupposes fresh trouble, and the second chant slot can land straight after the "That's my mummy!" success beat, sounding an alarm at the moment of success (Muse takeover, Step 4 loop 2) */
             "Everyone took a deep breath, and said the special words, loud and clear: \"{join}\"",
             "\"All together now!\" said {Speaker}. And they all said: \"{join}\"",
             "{friend} looked at {Name}, and {Name} looked at {friend}, and everyone knew just what to say: \"{join}\""
@@ -5916,9 +5913,6 @@ const KIT_LITTLE = {
             mid: [
                 "Just then, somebody's tummy gave an enormous rumble: GRUMBLE-RUMBLE-RUMBLE! \"Was that thunder?\" asked {friend}, looking all around. \"No,\" said {Name}, giggling. \"That was a tummy!\"",
                 "{friend} tried to whistle a happy tune, but all that came out was a very silly raspberry: PFFFT! Everyone laughed until their sides ached."
-            ],
-            papa: [
-                "Then Papa sneezed. It was such an enormous sneeze, A-A-A-TISHOO!, that his hat flew right off his head and landed on {friend}'s ears. \"It suits you,\" said Papa, and everyone fell about laughing."
             ],
             late: [
                 "To celebrate, everyone did the silliest dance they could think of: wiggling, wobbling, and flapping their arms like chickens. {friend} danced the silliest of all.",

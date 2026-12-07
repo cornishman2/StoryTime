@@ -23,6 +23,18 @@ Every adventure is a journey through more than one state space. Place is only th
   - strand-knowledge separation: no strand uses the other's data before the rejoin
   - the rejoin marked as a state both strands must reach
 
+## The cast ledger (V4.12, Muse takeover — the state-model correction)
+Presence is a state, carried for every named character, not patched per piece:
+- **Entry:** nobody speaks or acts before they have entered. A friend's entry is the fintro/pintro piece, and every variant of it must actually bring the friend along (a "best friend" description that never brings her is not an entry).
+- **Presence:** a character who came along is re-named after three silent paragraphs (the presence keepers), and counts in every "everyone" line until their exit (the crowd pass).
+- **Exit:** everyone who entered is accounted for at the close — a farewell, a bed line, or a way home. The helper's exit is her "Before going home" paragraph; a won-over naughty one's exit is inserted by the engine when no piece provides one; a travelling friend's exit is inserted the same way (before V4.12 it was carried only by the sleep ending's bed line, so with any other ending the friend vanished). State check classes 13, 14 and 16 guard entry and exit.
+- **A farewell is final in position as well as in count (V4.13):** the helper's farewell may not be placed before her last act — her datum, her confirmation of the solve. The farewell pass clamps its insertion point to after the last paragraph in which the helper acts or speaks (listener questions and the duckling-goodbye crowd line do not count). Before V4.13 the pass's "before the listener question" rule pulled the farewell mid-search in every story with questions on. State check class 18 guards it.
+- **Closing beats are gated against journey state (V4.13):** the wind-down beats (the sleepy lines, the join-in closing whisper) belong after the journey home; the pass that moves the journey-home paragraph "after everything at the place" must stop before them, not leapfrog them. A telling's "late" beat has no legal slot in a duckling story (the reunion and the ducks' goodbye are the ending), so that combination is extinct.
+- **A piece may not presuppose an absent cast member (V4.13):** telling pieces built on {friend} are ineligible when there is no friend — fill silently drops her sentences and leaves a rump that presupposes what was dropped (a denial answering a question nobody asked, laughter with no cause). Presupposition by absence is the same family as presupposition by history (class 15).
+- **Produced and consumed:** every find, clue, problem, sub-problem (including one a setback seeds — the Den's sliding roof was a dangling output, a produced problem with no consumer), promise or question a piece raises must be consumed or explicitly closed. A beat that produces nothing and consumes nothing (a scouting beat that finds nothing, an argument over ideas never stated) is a dangling beat and is killed, not patched.
+- **Presupposition is a state fault:** a piece may not assert a return ("the prickly feeling was back"), a repeat, or a consequence of something the ledger does not show. The eligibility gate carries this as a history rule (state check class 15).
+- **Journey state:** transport is part of the ledger. What the party rode constrains what can happen to them (the shoes of children who pedalled here are on their feet) and how they get home (the vehicle that brought them takes them back).
+
 ## Two carriers
 - Any beat a solve spends needs either a guaranteed piece or a second carrier, so that no draw can strand it (Muse, annotations 11 to 14). Examples:
   - the Oops wobble, carried by the setbacks and again by both helper pieces
