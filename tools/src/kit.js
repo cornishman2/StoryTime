@@ -1062,11 +1062,11 @@ const KIT_LITTLE = {
             place: "the museum",
             Place: "The museum",
             inPlace: "at the museum",
-            helper: "Walter the watchman, who knew every room in the museum",
+            helper: "Walter the curator, who knew every room in the museum",
             helperShort: "Walter",
             seed: [
-                "Nearby lived {helper}. {HShe} was doing {hhis} rounds of the quiet halls, and {hshe} came along with {tThem}."
-            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
+                "Nearby lived {helper}. {HShe} was walking through the quiet halls, and {hshe} came along with {tThem}."
+            ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)   // V4.45: Walter is the museum's curator, its boss, not a watchman (Laurence's reader redesign of the museum Lost Teddy)
             hshe: "he",
             spots: ["the dinosaur hall", "the rocket gallery", "the room of old toys"],
             snug: "a cosy corner of the dinosaur hall, right under the great tail",
@@ -1077,7 +1077,7 @@ const KIT_LITTLE = {
             bridge: "the high bridge across the dinosaur hall",
             arrive: [
                 "On a wet and windy day, {Name} went to the museum, where it was warm and dry, and every room was full of wonders.",
-                "At last, the museum! {Name} ran up the wide steps, past the carved stone animals, and in through the tall doors, where the dinosaur was waiting."
+                "The museum! {Name} ran up the wide steps, past the carved stone animals, and in through the tall doors, where the dinosaur was waiting."
             ],
             there: [
                 "The museum was full of wonders, room after room: a dinosaur as long as a bus, a whale as big as a house, rockets, trains, and clocks that had ticked for two hundred years.",
@@ -1909,7 +1909,7 @@ const KIT_LITTLE = {
                 ],
                 search: [
                     "{Name} followed the tiny footprints, past {spot2} and round {spot3}. Then {he} heard something: a tiny voice, humming a lullaby, very softly, somewhere close by. \"Listen,\" whispered {Name}. \"Somebody is singing Mr Buttons to sleep.\"",
-                    "{Name} tiptoed after the tiny footprints, this way and that, as quiet as quiet can be. Soon {he} could hear the humming again, closer and closer. \"Mr Buttons is being well looked after,\" whispered {Name}. \"Whoever it is, they're being very gentle.\""
+                    "{Name} tiptoed after the tiny footprints, this way and that, as quiet as quiet can be. Soon {he} could hear the humming again, closer and closer. \"Whoever is humming,\" whispered {Name}, \"I hope they are being very gentle with him.\""   // V4.45: the hero may hope, not know - all the story has shown is humming (Laurence caught the knowledge overreach in the museum telling; the fault was in this shared piece)
                 ],
                 setback: [
                     "Then the humming stopped. {Name} stood very still and listened, but there was nothing to hear at all. \"Oh,\" whispered {Name}. \"Now which way do we go?\"",
@@ -1933,7 +1933,34 @@ const KIT_LITTLE = {
                 hard: "The humming had stopped, and the footprints had run out.",
                 part: "Finding who borrowed Mr Buttons?",
                 avoid: "fork in the path|which way",
-                solveByStep: null
+                solveByStep: null,
+                at: {   // V4.45: the museum telling, retold to Laurence's reader redesign (2026-12-07). He read the generic telling live and dictated the shape: Mr Buttons is precious, so he is given to Walter for safe keeping and locked in a cupboard; Walter's tour is told; the refrain is a finding-spell the upset party chants; the trail is the dirty footprints on the floor Gobbo polished; the bed is arrived at, and the footprints end there; the deduction is staged in steps; and the littlest cousin confesses - puddles, keys, humming, footprints and all. These pieces replace the plot's own for the museum only; every other place keeps the generic telling above.
+                    museum: {
+                        seed: [
+                            "Nearby lived {helper}. {Name} had asked {hher} for a tour of the museum, so {hshe} was waiting by the tall doors to meet {tThem}, and {hshe} came along with {tThem}."
+                        ],
+                        start: [
+                            "Inside the museum, {Name} gave Mr Buttons carefully to {helper}, because Mr Buttons was much too precious to lose. \"I shall keep him quite safe,\" said {helperS}, and {hshe} put Mr Buttons in a cupboard, and locked the door with a little key. Then {helperS} showed {tThem} all round the museum. {TThey} saw the dinosaur, as long as a bus, and the great blue whale floating overhead, and the rockets, and the clocks that had ticked for two hundred years. The tour took a whole hour, and every minute of it was wonderful. But when the tour was over, and they came back to the cupboard, {helperS} turned the little key, click, and opened the door — and the cupboard was empty. Mr Buttons was gone! \"Oh no,\" said {Name}. \"He was locked safely away. He can't be gone.\" But he was."
+                        ],
+                        refrainIntro: "{TThey} {tWere} very upset. But {Name} knew a spell for finding, a spell for finding lost and precious things, and {he} chanted it, clear and strong:",
+                        search: [
+                            "As soon as the spell was finished, {Name} looked down — and there, across the polished floor, was a trail of dirty footprints, tiny ones, going away. The floor had been polished that very morning, and Gobbo the cleaner would not be pleased at all. \"Somebody has been walking in mud,\" said {Name}. \"Let's follow the footprints, and see where they go.\" So {Name} followed the dirty footprints, past {spot2} and round {spot3}. Then {he} heard something: a tiny voice, humming a lullaby, very softly, somewhere close by. \"Listen,\" whispered {Name}. \"Somebody is singing Mr Buttons to sleep.\"",
+                            "{Name} tiptoed on, this way and that, as quiet as quiet can be, listening hard. Soon {he} could hear the humming again, closer and closer. \"Whoever is humming,\" whispered {Name}, \"I hope they are being very gentle with him.\""
+                        ],
+                        setback: [
+                            "Then {Name} turned a corner, and pushed open a little door. Inside was a little bed, all soft and snug, just the right size for Mr Buttons — and the dirty footprints ended right beside it. But the bed was empty. \"Somebody was here,\" said {Name}. \"And not very long ago.\" {His} shoulders went down. \"Hmmmph,\" {he} said, very disappointed."
+                        ],
+                        helper: [
+                            "Just then, {helper} stopped, and listened. \"That humming,\" {hshe} said softly. \"I hear it most nights, about this time, always from over there. And it always ends the same way, as if something has been sung fast asleep.\" \"Oh,\" said {Name}. \"If you hear it most nights, then maybe someone is humming a lullaby?\" {Name} thought hard. \"And if Mr Buttons is here, he might not be lost, or stolen, after all. Nobody sings a lullaby to something they have stolen. Whoever it is, they borrow him, and sing to him, and I think they need him.\" \"Borrowed,\" said {helper} softly. \"All this time I only ever listened. You are the first one who ever followed it.\""
+                        ],
+                        solve: [
+                            "By {snug}, fast asleep, was {helper}'s littlest cousin, very small, with Mr Buttons in a great big hug. {Name} didn't have the heart to wake the little one, so {he} sat down and waited. When she woke up, she rubbed her eyes. \"I'm sorry,\" she said. \"I got ever so tired, playing in the muddy puddles. I saw Mr Buttons locked away in the cupboard, and I wanted a nap and a cuddle, so I borrowed the keys and took him out. I hummed him a lullaby, because he looked lonely. And I'm sorry about the muddy footprints. I have cleaned some of them already, and I shall clean the rest when I have had my nap.\" \"That's Mr Buttons,\" said {Name} gently. \"Mr Buttons lives with {meUs}, but you can come and visit whenever you like.\" She gave Mr Buttons one last squeeze, and gave {Name} a shy little smile. Mr Buttons was squeezed quite flat, and puffed himself slowly back up, very pleased with himself. And from then on, they were the very best of friends. \"A cuddle lent is a friend made,\" said {Name}."
+                        ],
+                        powerStep: "one more muddy footprint, leading towards {snug}",
+                        rideFlight: "\"Climb on my back,\" said {friend}. \"I have an idea.\" {Name} climbed on and held on tight, and up flew {friend}, higher and higher, until the museum below looked tiny. From up there, they could see everything, and they looked and looked, all round the museum, searching for Mr Buttons.",
+                        rideFlightGobbo: "\"Climb on my back,\" said {friend}. \"I have an idea.\" {Name} climbed on and held on tight, and up flew {friend}, higher and higher, until the museum below looked tiny. From up there, they could see everything, and they looked and looked, all round the museum, searching for Mr Buttons. And then {Name} noticed something, far below: a little goblin, bossing all the museum people about. \"Look,\" said {Name}. \"Down there.\" So {friend} flew down, down, and landed very gently, and {Name} climbed down and went over to the goblin. {Name} knew that a bossy goblin could not be a very happy goblin."
+                    }
+                }
             },
             refrain: [
                 "{Name} called out, as loud as could be, \"Mr Buttons, Mr Buttons, where can you be? Mr Buttons, Mr Buttons, come back to me!\"",
@@ -3360,11 +3387,11 @@ const KIT_LITTLE = {
             full: "a bossy little goblin called Gobbo",
             meet: [
                 "Sitting right in the middle of everything was {naughtyFull}, with a big pile of toys and sweets all around {nhim}. \"These are all MINE,\" {nhe} said. \"And this spot is mine too. Go away!\"",
-                "{naughtyFull} was standing up as tall as {nhe} could, pointing at {Name}. \"You! Carry this! You! Fetch that! And nobody plays here unless I say so!\""
+                "{naughtyFull} was standing up as tall as {nhe} could, pointing at {Name}. \"You! Carry this box for me! You! Fetch my hat! And nobody plays here unless I say so!\""   // V4.45: the goblin's demands name what he wants carried and fetched (Laurence's reader redesign; the nobody-flies-here line lives only in the museum flight beat - Gobbo is met in many stories where nobody flies)
             ],
             won: [
                 "\"Wouldn't it be more fun to share?\" asked {Name}. \"Share?\" said {naughty}, puzzled. \"What's that?\" So {Name} showed {nhim}. {He} shared {his} snack, and gave {naughty} the first bite, and {naughty} found that sharing felt warm and lovely inside. \"I'm sorry I was bossy,\" {nhe} said. \"I like sharing!\"",
-                "\"Being bossy is lonely, isn't it?\" said {Name} gently. {naughty}'s lip wobbled, and {nhe} nodded. \"Then try saying please,\" said {Name}. \"Please may I play too?\" said {naughty}, trying it out. \"Of course!\" said {Name}. And {naughty} said sorry, and wasn't bossy any more."
+                "\"Being bossy is lonely, isn't it?\" said {Name} gently. {naughty}'s lip wobbled, and {nhe} nodded. \"Then try saying please,\" said {Name}. \"Please may I play too?\" said {naughty}, trying it out. \"Of course!\" said {Name}. And {naughty} said sorry — and do you know, saying sorry made {nhim} feel better at once, and {nhe} promised {nhim}self, quietly, that {nhe} would never be bossy again."   // V4.45: the goblin's change of heart has its beat - the sorry, feeling better at once, and a promise made to himself, not flat narration (Laurence's reader redesign)
             ],
             join: "{naughty} the goblin was there too, being kind and fair to everyone, all evening.",
             said: "snapped",
@@ -3937,7 +3964,7 @@ const KIT_LITTLE = {
             ],
             magic: " When the road came to an end, something magical happened: a shimmering rainbow road appeared, and {tThey} carried on along it, up and up, all the way.",
             setoff: "{Name} climbed into the little red car, with {friend} in the seat alongside. Beep, beep! Off {tThey} drove, waving goodbye, with the windows down and the breeze in {tTheir} hair.",
-            journey: "{TThey} drove along winding lanes, past fields of sleepy sheep and cottages with smoke curling from their chimneys.{magic} At last, {tThey} arrived {inPlace}.",
+            journey: "{TThey} drove along winding lanes, past fields of sleepy sheep and cottages with smoke curling from their chimneys.{magic} After a little while, the car slowed down, and {tThey} arrived {inPlace}.",
             home: "Then {tThey} climbed back into the little red car, and drove slowly home through the quiet, starry night, with the headlights making a path of gold.",
             onway: [
                 "Then the little red car went bump, and then wobble, wobble, wobble. A flat tyre! \"Oh no,\" said {Name}. So {tEvery} climbed out and {tHelpedChange} the wheel, turning the nuts round and round, until the new wheel was on, and off {tThey} drove again.",
@@ -3964,7 +3991,7 @@ const KIT_LITTLE = {
             ],
             magic: " Then {theBikes} gave a little wobble, the wheels lifted off the ground, and {tThey} pedalled up into the sky, past the moon-bright clouds.",
             setoff: "{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off {tThey} pedalled, wheels whirring.",
-            journey: "{TThey} pedalled along the lanes, past hedges and fields. {magic} At last, {tThey} got off {tOffBikes} {inPlace}.",
+            journey: "{TThey} pedalled along the lanes, past hedges and fields. {magic} After a little while, {tThey} slowed down, and got off {tOffBikes} {inPlace}.",
             home: "Then {tThey} climbed back on {tOffBikes} and pedalled slowly home along the quiet lanes, with the owls hooting softly in the trees.",
             onway: [
                 "Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. \"Oh no,\" said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off {tThey} pedalled again.",
@@ -3991,7 +4018,7 @@ const KIT_LITTLE = {
             ],
             magic: " Then something magical happened: the track curled up into the sky, and the little train chugged along it, up through the clouds and in among the stars.",
             setoff: "{Name} climbed aboard a shiny green steam train, with {friend} close behind. The whistle went toot, toot, and with a puff of white steam, off {tThey} chugged.",
-            journey: "Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack.{magic} At last, the train puffed to a stop, and {tThey} climbed out {inPlace}.",
+            journey: "Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack.{magic} After a little while, the train slowed down, slower and slower, and puffed to a stop, and {tThey} climbed out {inPlace}.",
             home: "Then {tThey} climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.",
             onway: [
                 "Then, with a long squeal, the train stopped. A cow was standing right in the middle of the line, chewing slowly, and looking at the train as if it had never seen one before. \"Toot, toot!\" went the whistle. The cow didn't move. So {Name} climbed down and offered it a handful of hay, and the cow followed {him} happily off the track.",
@@ -4016,7 +4043,7 @@ const KIT_LITTLE = {
             ],
             magic: " Then the horse gave a happy neigh, and galloped up a shimmering rainbow, higher and higher, all the way into the sky.",
             setoff: "{Name} climbed up onto a gentle brown horse called Chestnut, with {friend} riding along too. Clip, clop, clip, clop, off {tThey} went, nice and steady.",
-            journey: "Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered.{magic} At last, she slowed down, and {tThey} arrived {inPlace}.",
+            journey: "Chestnut trotted along country lanes and across green meadows, swishing her tail and nodding her head. Sometimes she walked, sometimes she trotted, and once, just for fun, she cantered.{magic} After a little while, she slowed down, slower and slower, and stopped, and {tThey} arrived {inPlace}.",
             home: "Then Chestnut carried {tThem} slowly home under the moon, clip, clop, clip, clop, as gentle as a rocking chair.",
             onway: [
                 "Then Chestnut stopped, and wouldn't go any further. In front of her was a big, splashy puddle, and Chestnut did not like puddles at all. \"It's only water,\" said {Name}, stroking her nose. Then {he} showed her the way round the side, and Chestnut stepped round it very carefully, with a happy snort.",
@@ -4029,7 +4056,7 @@ const KIT_LITTLE = {
             natural: ["forest", "beach", "castle", "desert", "northpole", "mountain", "pudding", "farm"],
             magic: " When the road came to an end, something magical happened: a shimmering rainbow road appeared, and {tThey} carried on along it, up and up, all the way.",
             setoff: "{Name} climbed up into the cab of a big green tractor, with {friend} squeezed in alongside. Brrrm, brrrm went the engine, and off {tThey} rumbled down the farm track.",
-            journey: "The tractor rumbled along muddy lanes, past cows and sheep and a field of tall sunflowers. The big wheels went bump, bump over the puddles, splash!{magic} At last, the tractor chugged to a stop, and {tThey} climbed down {inPlace}.",
+            journey: "The tractor rumbled along muddy lanes, past cows and sheep and a field of tall sunflowers. The big wheels went bump, bump over the puddles, splash!{magic} After a little while, the tractor slowed down, and chugged to a stop, and {tThey} climbed down {inPlace}.",
             home: "Then the big green tractor carried {tThem} home, rumbling softly down the lanes, with its lamps glowing like two friendly eyes in the dark.",
             onway: [
                 "Then, squelch! The big back wheel sank deep into the mud, and the tractor wouldn't move. Brrrm, brrrm went the engine, but {tThey} {tWere} stuck. So {Name} found some old planks, and pushed the planks under the wheel, and with one more brrrm, out the tractor came. Hooray!",
@@ -4054,7 +4081,7 @@ const KIT_LITTLE = {
             ],
             magic: " When the water came to an end, a magic sky-wind filled the sail and lifted {tThem} up like a kite, and {tThey} sailed on through the air, gliding over the clouds.",
             setoff: "{Name} climbed into a little sailing boat with a white sail, with {friend} close behind. The wind filled the sail, and off {tThey} sailed, bobbing gently over the water.",
-            journey: "Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello.{magic} At last, the boat bumped gently to a stop, and {tThey} stepped out {inPlace}.",
+            journey: "Splish, splash went the waves against the boat. Seagulls called, and once, a friendly dolphin leapt out of the water to say hello.{magic} After a little while, the boat slowed down, and bumped gently to a stop, and {tThey} stepped out {inPlace}.",
             home: "Then {tThey} sailed home in the little boat, rocking gently on the dark water, with the stars twinkling above and the water whispering below.",
             // V3.21: on a river (Muse): a river ride, the same wind moment, and a heron instead of the sea turtle
             river: {
@@ -4065,7 +4092,7 @@ const KIT_LITTLE = {
                     "jungle",
                     "pudding"
                 ],
-                "journey": "Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel.{magic} At last, the boat bumped gently to a stop, and {tThey} stepped out {inPlace}.",
+                "journey": "Slip, slop went the water against the boat, and the green banks slid slowly by, all reeds and willows. Ducks paddled out of the way, dragonflies skimmed the water, and once, a kingfisher flashed past, blue as a jewel.{magic} After a little while, the boat slowed down, and bumped gently to a stop, and {tThey} stepped out {inPlace}.",
                 "onway": [
                     "Then the wind stopped blowing, and the sail went floppy. The little boat bobbed about, but it didn't go anywhere. \"Hmm,\" said {Name}. So {tEverybody} blew into the sail, as hard as {tThey} could, puff, puff, puff, until a friendly breeze came along and joined in, and off {tThey} sailed again.",
                     "Just ahead, in the middle of the river, stood a heron, still as a statue, watching the water for fish. {TThey} waited without a word, until it spread its great wings and rose away, and then {tThey} sailed on."
@@ -4082,7 +4109,7 @@ const KIT_LITTLE = {
             natural: ["beach", "castle", "desert", "northpole", "pudding"],
             magic: " When there was nowhere left to skim, the hovercraft simply floated up into the air, and skimmed across the clouds instead.",
             setoff: "{Name} climbed into a bright orange hovercraft, with {friend} close behind. Its big skirt puffed up with air, and with a roar and a whoosh, it floated just above the ground and zoomed away.",
-            journey: "The hovercraft skimmed over water and sand, mud and puddles, as smooth as anything. Whoosh! Spray splashed up on both sides, and {tThey} laughed.{magic} At last, it settled down with a big sigh of air, and {tThey} stepped out {inPlace}.",
+            journey: "The hovercraft skimmed over water and sand, mud and puddles, as smooth as anything. Whoosh! Spray splashed up on both sides, and {tThey} laughed.{magic} After a little while, it slowed down, and settled with a big sigh of air, and {tThey} stepped out {inPlace}.",
             home: "Then the hovercraft carried {tThem} home, skimming softly through the night, with the stars twinkling all around {tThem}.",
             onway: [
                 "Then, pffft! The big puffy skirt began to go flat, and the hovercraft sank down with a sigh. \"There's a little hole,\" said {Name}. {He} found a sticky patch and pressed it on, very firmly. Whoosh! Up puffed the skirt again, and away {tThey} zoomed.",
@@ -4095,7 +4122,7 @@ const KIT_LITTLE = {
             natural: ["beach", "northpole", "pudding", "sea"],
             magic: " Then, with a magical wiggle, the submarine swam on and on, through water that sparkled like stars.",
             setoff: "{Name} climbed down into a little yellow submarine, with {friend} close behind. The hatch closed with a clunk, and down, down, down {tThey} went, under the waves.",
-            journey: "Through the round windows, {tThey} saw shoals of silver fish, waving seaweed, and a big, slow turtle who winked at {tThem}. Bubbles went blub, blub, blub.{magic} At last, the submarine rose up, up, up, and popped out of a magic pool {inPlace}, and {tThey} climbed out.",
+            journey: "Through the round windows, {tThey} saw shoals of silver fish, waving seaweed, and a big, slow turtle who winked at {tThem}. Bubbles went blub, blub, blub.{magic} After a little while, the submarine rose up, up, up, and popped out of a magic pool {inPlace}, and {tThey} climbed out.",
             home: "Then the little yellow submarine carried {tThem} home, gliding softly through the deep, quiet water, where all the fish were fast asleep.",
             onway: [
                 "Then a curious octopus wrapped all eight arms around the submarine, and gave it a big squeeze. The submarine stopped, and the lights flickered. \"I think it wants to say hello,\" said {Name}, and waved through the round window. The octopus waved back with all eight arms, and let {tThem} go.",
@@ -6333,6 +6360,7 @@ const KIT_LITTLE = {
         ]
     ],
     destText: ["{TThey} {tWere} off to {dest}!", "And where {tWere} {tThey} going? All the way to {dest}!"],
+    tripLead: ["On this particular day, {tThey} had planned a trip to {dest}, and it was now time to leave.", "That day, {tThey} had planned a trip to {dest}, and now it was time to leave."],   // V4.45: the journey no longer begins mid-air - the trip was planned, and now it is time to go (Laurence's reader redesign: the boarding paragraph arrived abruptly)
     naughtyHelps: [
         "{naughty} turned out to be a big help. \"This way, quick! Follow me!\" said {naughty}. {Name} looked, and there, just where {naughty} pointed, was {step}.",   // V4.44: P5 - the shared helps pool opened "And now..." too; varied with the rest
         "{naughty} wanted to make up for the trouble. \"I'm sorry I made things harder,\" {nhe} said. \"But please don't give up. I believe in you.\" And somehow, hearing that made the hard part feel a little bit smaller."
@@ -7122,7 +7150,7 @@ const KIT_LITTLE = {
     feelings: {
         setback: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" {R} snuggled up close. \"It's all right to feel disappointed,\" {Rhe} said. \"Feelings come, and then they go, like clouds.\"",
-            "\"Hmmph!\" said {Name}. \"I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} nodded. \"Let's take three big breaths,\" {Rhe} said. So they did, and the fizzy feeling began to settle.",
+            "\"Hmmph!\" said {Name}. \"I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} was upset and worried too. {Rhe} sighed. \"Let's take three big breaths,\" {Rhe} said. \"It might help us think.\" So they did, and the fizzy feeling began to settle.",   // V4.45: the friend shares the feeling, and the breaths have their purpose (Laurence's reader redesign)
             "\"What if we can't do it?\" whispered {Name}. \"I feel a bit worried.\" {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\" And it did."
         ],
         setbackAlone: [
