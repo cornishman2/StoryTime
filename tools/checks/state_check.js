@@ -33,6 +33,13 @@ if(k==='recipe'&&P.filter(t=>/(pointed straight to|found|there was) (a )?(smooth
 {const pl=s.plan||{},nk=pl.naughty,nn=nk&&kit.naughty[nk]?(kit.naughty[nk].name||''):'';if(nn&&P.filter(t=>t.includes(nn)&&/waved goodbye/.test(t)).length>1)add('17 a farewell said twice',k);}
 // 18: a farewell is final in position too - the helper may not act or speak after her "Before going home" farewell (listener questions and the duckling goodbye crowd line do not count as acting)
 {const pl=s.plan||{},hs2=pl.helper;if(hs2){const fw=P.findIndex(t=>/^Before going home, /.test(t)&&t.includes(hs2));if(fw>=0){const lh=P.map((t,j)=>j>fw&&t.includes(hs2)&&!/^🤔/.test(t)?j:-1).filter(x=>x>=0).pop();if(lh!=null)add('18 helper farewell before her last act (farewell out of position)',at(fw));}}}
+// V4.14 (Step 5): journey and magic classes
+// 19: the Secret Way gatekeeper travels with the party from the entrance; the same person may not be introduced again as the place's helper
+{const pl=s.plan||{};if(pl.keeper&&pl.helper===pl.keeper&&P.some(t=>t.includes('Nearby lived '+pl.keeper)))add('19 gatekeeper introduced twice (as keeper and as helper)',k);}
+// 20: two heroes do not share one body part
+{const pl=s.plan||{};if((pl.heroes||[]).length>1&&P.some(t=>/\btheir (hand|paw|nose|foot)\b/.test(t)))add('20 two heroes share one body part',k);}
+// 21: a power whose use piece is in the story must have been introduced
+{const JUNIOR=['staircase','compass','bell','postbox','shrinkgiant','shadow','recipe','echo','upsidedown','clockwork','comet'],INTRO={magic:/were magical|was magical|magical power/,shrink:/shrink|magical power/,fly:/could fly|float up|magical power/,invisible:/invisible/,strong:/super strength|super strong|strongest/,fast:/fast as|faster than|speedy/,singing:/could sing|singing voice/,animals:/talk to animals|talking to animals/,reader:/could read|reading/,kind:/kindness|kind heart/,clever:/clever/,brave:/brave/,water:/breathe underwater|underwater/};if(!JUNIOR.includes(k)){const pl=s.plan||{};(pl.powers||[]).forEach(q=>{const key=typeof q==='string'?q:q.key;if(sg.some(x=>x.startsWith('puse.'+key))&&INTRO[key]&&!INTRO[key].test(P.join(' ')))add('21 power used but never introduced',k+': '+key);});}}   // Little Ones only: junior adventures carry their own self-contained power moments
 // 15: a feeling may not come "back" before it has been shown once
 {const pi=P.findIndex(t=>/prickly feeling was back/.test(t));if(pi>0&&!P.slice(0,pi).some(t=>/prickly feeling/.test(t)))add('15 a feeling returns before it has been',at(pi));}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}

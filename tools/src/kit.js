@@ -3295,7 +3295,7 @@ const KIT_LITTLE = {
             emoji: "🌫️",
             have: "{Name} had a secret special power. Whenever {he} wanted, {he} could become invisible, just by closing {his} eyes and counting: one, two, three.",
             use: [
-                "{Name} had an idea. {He} closed {his} eyes and counted: one, two, three... and became invisible! Nobody could see {him} at all, so {he} could look and look, as closely as {he} liked, without disturbing a thing. Then {he} popped back into sight with a grin. \"I've found {step}!\""
+                "{Name} had an idea. {He} closed {his} eyes and counted: one, two, three... and became invisible! Nobody could see {him} at all, so {he} could look and look, as closely as {he} liked, without disturbing a thing. Then {he} popped back into sight with a grin."
             ]
         },
         strong: {
@@ -4980,7 +4980,7 @@ const KIT_LITTLE = {
                 can: "otters are wonderful climbers",
                 go: "climbed"
             },
-            back: "they rowed back through the lock gate{keeperBye}, and along the little stream under the hedge"
+            back: "they made their way back through the lock gate{keeperBye}, and along the little stream under the hedge"   // V4.14: the boat is not taken through the gate, so they do not row back (Step 5 loop 1)
         },
         park: {
             keeper: {
