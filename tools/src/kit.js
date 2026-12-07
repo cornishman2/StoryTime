@@ -1752,19 +1752,19 @@ const KIT_LITTLE = {
             title: "{Name} and the Lost Teddy",
             start: [
                 "{Name} had brought {his} favourite teddy along, a soft brown bear called Mr Buttons. But when {he} turned round, Mr Buttons was gone! \"Oh dear,\" said {Name}. \"Don't worry, Mr Buttons. We're coming to find you.\"",
-                "{Name} sat down to rest and reached for Mr Buttons, {his} soft old teddy with one button eye. But the teddy wasn't there. \"He must be somewhere close by,\" said {Name} bravely. \"I'll find him before bedtime.\""
+                "{Name} sat down to rest, with Mr Buttons, {his} soft old teddy with one button eye, beside {him}. Then {he} reached out to give Mr Buttons a little squeeze. But the teddy wasn't there. \"He must be somewhere close by,\" said {Name} bravely. \"I'll find him before bedtime.\""
             ],
             search: [
-                "{Name} looked by {spot1}. Not there. {He} peeped round {spot2}. Not there either. {He} even checked near {spot3}, just in case. \"Mr Buttons!\" {he} called softly. \"Where are you?\" {sound}"
+                "{Name} looked all round {spot1}, high and low. No sign of Mr Buttons. {He} peeped round {spot2}. No sign there either. {He} even checked near {spot3}, just in case. \"Mr Buttons!\" {he} called softly. \"Where are you?\" {sound}"
             ],
             helper: [
-                "{helper} had been searching too, up and down, and now {hshe} stopped. \"Passing {snug} just now,\" {hshe} said, \"I glimpsed something small and brown tucked in there, and I could not tell what it was.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
+                "{helper} had been searching too, up and down, and now {hshe} came back from {snug}. \"I glimpsed something there,\" {hshe} said. \"Something small and brown, tucked away where I could not quite see it.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
             ],
             solve: [
                 "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}.",
                 "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, and tucked Mr Buttons under {his} arm, right where he belonged."
             ],
-            powerStep: "something small, just ahead",   // V4.19: friend and power beats point at this, never at the plotted step - plot 2's step is a footprint trail the story itself ends, and a beat that "found" more footprints after the trail stopped contradicted it and dangled (Phase 3, random round 3)
+            powerStep: "a little trail of brown fluff, leading towards {snug}",   // V4.19: friend and power beats point at this, never at the plotted step - plot 2's step is a footprint trail the story itself ends, and a beat that "found" more footprints after the trail stopped contradicted it and dangled (Phase 3, random round 3)   // V4.37: the trail leads towards the snug, where the helper's glimpse and the find both are, so a pointing beat pays off instead of dangling on an unidentified "something small" (Laurence's third Report to Muse)
             step: "a little button, shining on the ground, just like Mr Buttons's eye",
             steps: ["a little button, shining on the ground, just like Mr Buttons's eye"],
             setback: [
@@ -5309,7 +5309,7 @@ const KIT_LITTLE = {
         people: "And {changeWhen}, something magical began to happen. Slowly, {changePeople} turned into {changeMany}, {changeLook}.",
         papa: "Even {papa} turned into {changeOne}. {changePapa}",
         papaOnly: "And {changeWhen}, something magical began to happen. Slowly, {papa} turned into {changeOne}, {changeLook}. {changePapa}",
-        animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Because on a magic night like this, animals and toys can talk too.",
+        animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" The magic had done it: tonight the magic was everywhere, and when the magic is about, animals and toys can talk too.",
         home: "When it was time to go home, {gateBack}. {changeBack}",
         back: "On the way, the magic gently faded, and {tEvery} turned back into {tSelf} again.",
         backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time."
