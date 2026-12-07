@@ -1748,8 +1748,8 @@ const KIT_LITTLE = {
                 "{helper} had been searching too, up and down, and now {hshe} stopped. \"Passing {snug} just now,\" {hshe} said, \"I glimpsed something small and brown tucked in there, and I could not tell what it was.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
             ],
             solve: [
-                "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"Thank you, {helper},\" said {Name}. \"We're all together again.\"",
-                "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, thanked {helper} with a big smile, and tucked Mr Buttons under {his} arm, right where he belonged."
+                "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}.",
+                "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, and tucked Mr Buttons under {his} arm, right where he belonged."
             ],
             step: "a little button, shining on the ground, just like Mr Buttons's eye",
             steps: ["a little button, shining on the ground, just like Mr Buttons's eye"],
@@ -1841,7 +1841,7 @@ const KIT_LITTLE = {
             solveByStep: [
                 [
                     "a little button, shining on the ground, just like Mr Buttons's eye",
-                    "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along, but one of his button eyes was missing! \"So that's where it went,\" laughed {Name}, and {he} pressed the little button back into place, click, just where it belonged. Then {he} scooped him up and gave him the biggest, squeeziest hug. \"Thank you, {helper},\" said {Name}. \"We're all together again.\""
+                    "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along, but one of his button eyes was missing! \"So that's where it went,\" laughed {Name}, and {he} pressed the little button back into place, click, just where it belonged. Then {he} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}."
                 ]
             ]
         },
@@ -2558,7 +2558,7 @@ const KIT_LITTLE = {
             emoji: "🏕️",
             title: "{Name} and the Best Den Ever",
             start: [
-                "\"Let's build a den!\" said {Name}. \"The best den ever, right here by {spot1}.\" \"What a wonderful idea!\" said {friend}.",
+                "\"Let's build a den!\" said {Name}. \"The best den ever, right here by {spot1}.\" {friend} thought that was a wonderful idea, and nodded and nodded.",
                 "{Name} had a wonderful idea: a den! A secret, cosy den {inPlace}, big enough for everyone."
             ],
             search: [
@@ -3406,9 +3406,11 @@ const KIT_LITTLE = {
             label: "A bit shy",
             emoji: "🙈",
             intro: "{Name} was a little bit shy. Meeting new friends felt fluttery and strange, and sometimes {he} hid away and didn't say a word.",
-            wobble: [],
+            wobble: [
+                "When it was {Name}'s turn to speak, the fluttery feeling came. {He} wanted to hide away and not say a word, and {he} stayed very quiet, and wished the moment would pass."   // V4.15: an internal wobble (Step 6 loop 3) - the V4.06 greeting beats stay extinct, but an empty wobble list left the shy intro dangling with no arc at all
+            ],
             overcome: [
-                "Before they set off for home, {Name} realised something. {He} had felt shy, but {he} had been brave with someone brand new, all by {him}self! {Name} smiled a big, proud smile.",
+                "Before they set off for home, {Name} realised something. {He} had felt shy, but the fluttery feeling had melted away, and {he} had talked and laughed like anything. {Name} smiled a big, proud smile.",   // V4.15: no unshown brave act presupposed (Step 6 loop 3)
                 "\"I was shy at first,\" said {Name}, \"but then I just said hello, and it wasn't so hard after all.\" {friend} gave {him} a hug. \"I'm proud of you,\" {fhe} said."
             ]
             // V4.06: the shy greeting beats are extinct (Muse takeover): the "say hello to {helper}" wobble and both brave hellos always landed after the helper had already arrived and spoken, so the greeting was out of order in every story that used them.
@@ -3444,10 +3446,12 @@ const KIT_LITTLE = {
             emoji: "😣",
             intro: "Sometimes, {Name} got cross very quickly. When things went wrong, {he} would stamp {his} feet and go red in the face, like a little kettle about to boil.",
             wobble: [
-                "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {pal} said, \"Let's take a big breath together.\" In... and out. And the crossness began to fizzle away."
+                "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But {pal} said, \"Let's take a big breath together.\" In... and out. And the crossness began to fizzle away.",
+                "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But then {he} remembered all by {him}self: one big breath in... and out. And the crossness began to fizzle away."   // V4.15: a variant with no pal speech, for friends who do not talk (Step 6 loop 2)
             ],
             overcome: [
-                "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. \"Good idea,\" said {friend}, and gave {him} a hug."
+                "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. \"Good idea,\" said {friend}, and gave {him} a hug.",
+                "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. {friend} gave {him} a big hug, and the last of the crossness fizzled away."   // V4.15: a variant with no friend speech, for friends who do not talk (Step 6 loop 2)
             ]
         },
         waiting: {
@@ -3460,7 +3464,8 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "\"I waited patiently today,\" said {Name}, as they got ready to go home, \"and good things happened.\" \"You did,\" said {friend}. \"I'm proud of you.\" {Name} smiled. Some of the best things are worth waiting for.",
-                "\"I waited patiently today,\" said {Name}, \"and I noticed all sorts of lovely things.\" {friend} gave {him} a hug. \"Well done,\" {fhe} said."
+                "\"I waited patiently today,\" said {Name}, \"and I noticed all sorts of lovely things.\" {friend} gave {him} a hug. \"Well done,\" {fhe} said.",
+                "\"I waited patiently today,\" said {Name}, \"and good things happened.\" {friend} snuggled up close, very proud of {him}. {Name} smiled. Some of the best things are worth waiting for."   // V4.15: a variant with no friend speech, for friends who do not talk (Step 6 loop 2)
             ]
         },
         giveup: {
@@ -3549,7 +3554,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off for home, {Name} thought about the day. \"Do you know,\" {he} said, \"having enough feels just as nice as having more.\"",
-                "{Name} had learned something lovely: when you already have plenty, the best thing to do with the rest is to share it."
+                "Before they set off for home, {Name} patted {his} tummy and smiled. \"Enough,\" {he} said. \"Enough is a lovely feeling.\""   // V4.15: the greedy arc enacts "enough", not sharing - the old variant taught a lesson the story never showed (Step 6 loop 3)
             ]
         },
         screens: {
@@ -4035,7 +4040,7 @@ const KIT_LITTLE = {
             start: [
                 "{cA} and {cB} both wanted to be the leader. \"It's my turn to go first!\" \"No, it's mine!\" They said some cross words, and carried on in a grumpy silence, not looking at each other.",
                 "{cA} built a little tower out of the things lying around, and {cB} accidentally knocked it over. \"You did that on purpose!\" said {cA}. \"I didn't!\" said {cB}. And they both turned away, feeling cross and sad.",
-                "{cA} and {cB} both wanted the same job. \"I saw it first!\" said {cA}. \"But I want a go!\" said {cB}. They said some cross words, and carried on in a grumpy silence, not looking at each other."
+                "{cA} and {cB} both wanted the best place, right at the front where they could see everything. \"I was here first!\" said {cA}. \"But I want a turn!\" said {cB}. They said some cross words, and carried on in a grumpy silence, not looking at each other."   // V4.15: the "same job" variant presupposed a job no story had introduced (Step 6 loop 1)
             ],
             mend: [
                 "After a while, {cA} whispered, \"I'm sorry I was cross.\" \"I'm sorry too,\" said {cB}. They had a big hug, and felt much better. Friends always feel better after making up.",
@@ -4068,14 +4073,14 @@ const KIT_LITTLE = {
             emoji: "🎉",
             festive: true,
             scene: "Then it was time for a party! There were paper lanterns, tiny sandwiches, and a cake with pink icing. {helper} was there, of course. {naughtyJoin} They laughed and played games until the moon was high.",
-            more: "And the party went on long into the evening, with music, games, and more cake than anyone could eat. Everyone agreed it was the best party ever. {naughtyJoin}"
+            more: "And then there was a little party, with music, games, and more cake than anyone could eat, until everyone was yawning. {naughtyJoin}"   // V4.16: the continuation now begins the party itself, gently - the old text presupposed a party the story may never have shown (Step 7 loop 1)
         },
         dance: {
             label: "A dance",
             emoji: "💃",
             festive: true,
             scene: "Then the music began: a gentle, swaying tune. {Name} danced round and round, and {helper} danced too, a little bit wobbly but very happy. {naughtyJoin} They danced until their feet were tired and their hearts were full.",
-            more: "And the dancing went on, slower and slower, until everyone was yawning. {naughtyJoin}"
+            more: "And then, very slowly, they all danced, round and round, slower and slower, until everyone was yawning. {naughtyJoin}"   // V4.16: the continuation now begins the dancing itself - the old text presupposed dancing the story may never have shown (Step 7 loop 1)
         },
         gifts: {
             label: "Exchanging gifts",
@@ -6510,6 +6515,7 @@ const KIT_LITTLE = {
             [/from every corner of the garden the children and the animals came hurrying home/g, "from every corner of the garden the birds and the bees and the hedgehogs came hurrying home"],
             [/the children and the animals/g, "the birds and the bees and the hedgehogs"],
             [/went slowly home(?: to [^,]+)?, under a sky full of sleepy stars/g, "went back indoors, under a sky full of sleepy stars"],
+            [/set off for [^,]+, yawning big, big yawns/g, "went back indoors, yawning big, big yawns"],   // V4.16: the garden party is already home (Step 7 loop 1)
             [/the grown-ups, who had not heard a single note, followed the children/g, "the slowest snails, who had not heard a single note, followed the others"],
             [/The littlest ones fetched little bits and pieces, the others fetched/g, "The sparrows fetched little bits and pieces, the squirrels fetched"],
             [/there was a worried crowd in the garden at the foot of the great staircase/g, "there was a worried little crowd of birds in the garden at the foot of the great staircase"]
@@ -6940,7 +6946,7 @@ const KIT_LITTLE = {
             moment: [
                 "When {pal} tripped and bumped {palHis} knee, {Name} was there in a flash, and stayed close until {pal} felt better. That's what good friends do.",
                 "{pal} was watching from the side, all alone, feeling left out. {Name} noticed straight away. \"Come and join in,\" {he} said, and made room. And from that moment on, nobody was left out at all.",
-                "{pal} had something to say, but {palHis} voice was small, and the moment was busy and noisy, and the words kept getting lost. {Name} noticed, and sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} what {palHe} had noticed: a little clue, right under their noses, that nobody had spotted. It helped, and {pal} felt much better for being heard."
+                "{pal} had something to say, but {palHis} voice was small, and the moment was busy and noisy, and the words kept getting lost. {Name} noticed, and sat down beside {palHim}. \"I'm listening,\" {he} said. And {pal} told {him} what was on {palHis} mind, all of it, bit by bit, and felt much better for being heard."
             ],
             end: "Being a good friend, {Name} thought, is the best thing of all."
         },
