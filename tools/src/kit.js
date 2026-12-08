@@ -1909,6 +1909,18 @@ const KIT_LITTLE = {
                 [/a lost teddy bear/g, "a lost toy elephant"],
                 [/Have you seen him\?/g, "Have you seen her?"],
                 [/help you find him/g, "help you find her"],
+                [/sung to sleep with him/g, "sung to sleep with her"],   // V4.75: the one deduction phrase the V4.72 sixteen missed - the generic helper's second variant, owned by no pair, so Ellie was sung to sleep with a "him" in half her generic stories (the V4.74 dense draw's flag; closed under Laurence's concurrence rule, a wrong pronoun being a CLEAN-gate fault). The audit behind this build drew 440 Ellie stories across the three tellings and read every masculine form in them; the pairs below are the rest of what it found, each a phrase about the lost one that no pair owned
+                [/doing his job/g, "doing her job"],   // V4.75: the same paragraph's other half - "Then Ellie is doing his job"
+                [/He was a soft brown bear, with one button eye/g, "She was a soft grey elephant, with one floppy ear"],   // V4.75: plot 2's own start sentence - the pairs owned plot 1's comma form and the {leadPoss} form, never this one, so she arrived as a he and a bear in half the generic draws
+                [/puffed himself slowly back up/g, "puffed herself slowly back up"],   // V4.75: the solve's last beat, shared by all three tellings
+                [/very pleased with himself/g, "very pleased with herself"],   // V4.75: the same beat's tail
+                [/I shall keep him quite safe/g, "I shall keep her quite safe"],   // V4.75: the museum keeper's pronoun for the lost one - flagged at V4.72 and left standing there for the flagship's sake; closed now under the same ruling, because in an Ellie story the keeper keeps a she
+                [/He was locked safely away/g, "She was locked safely away"],   // V4.75: the museum start's narration, the hero speaking of the lost one
+                [/He can't be gone/g, "She can't be gone"],   // V4.75: its next sentence
+                [/But he was\./g, "But she was."],   // V4.75: its last
+                [/safe place to hide him/g, "safe place to hide her"],   // V4.75: the river keeper's twin of Walter's line (class 83's placement guard admits both forms now)
+                [/listening might find him/g, "listening might find her"],   // V4.75: the river setback's hope names the lost one
+                [/our teddy bear/g, "our toy elephant"],   // V4.75: the river claim names what she is, as the wonNaughty pair already did for "a lost teddy bear"
                 [/He is called Mr Buttons and he only has one eye/g, "She is called Ellie and she has one floppy ear"],
                 [/Mr Buttons/g, "Ellie"],
                 [/\bLost Teddy\b/g, "Lost Toy"],
