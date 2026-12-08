@@ -783,7 +783,7 @@ const KIT_LITTLE = {
             snug: "a cosy little tea house with paper walls",
             sound: "Somewhere, a little bell tinkled: ting, ting.",
             storm: "Rain began to fall, pitter-patter on the paper umbrellas. And the cherry blossom petals swirled about like pink snow.",
-            high: "the top of the tall red pagoda",
+            high: "the top of the tallest cherry tree",
             groundIn: "into a little pot in the temple garden",
             bridge: "the little red bridge over the koi pond",
             arrive: [
@@ -803,7 +803,7 @@ const KIT_LITTLE = {
             heavy: "a great big boulder",
             snugPrep: "in",
             snugShort: "the tea house",
-            highShort: "the top of the pagoda"
+            highShort: "the top of the cherry tree"
         },
         usa: {
             label: "The USA",
@@ -1445,7 +1445,7 @@ const KIT_LITTLE = {
             ],
             "helperLate": true,
             "setback": [
-                "Then the trail of letters stopped, dead, by {spot2}. The sack had been mended for a stretch of the way. There were no letters, no dots, no clues at all. There was just a long, empty stretch. The box had been carried along it, and put down where the trail stopped. Nothing had fallen out.",
+                "Then the trail of letters stopped, dead, by {spot2}. The sack had been mended for a stretch of the way. Along that stretch, hardly a letter had fallen. There were no dots, no clues at all. There was just a long, empty stretch. The box had been carried along it. But where it had been put down, nobody could tell.",
                 "A loose letter lifted in a little wind. It fluttered ahead of {Name}, always one corner away. It led {him} in a wide, silly circle. The circle ended where {he} had started. That was the place where the old postbox usually stood. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.",
                 "Then the light began to thin. The fire stood unlit. The cushions were laid out in a sad, empty circle. If the warning was not posted before moonrise, this morning would stay exactly as it was. The sore foot would be sore for ever. It would stay sore in the past. Nobody there could rub it better."
             ],
@@ -1548,7 +1548,7 @@ const KIT_LITTLE = {
             "search": [
                 "{Name} searched {inPlace} by watching the ground, which is where shadows live. {He} searched by {spot1}, behind {spot2}, and near {spot3}. {He} found a great many shadows. But every single one of them had somebody standing at the top of it.",
                 "Then, by {spot3}, {Name} stopped. There was {step}, waving one long arm, with nobody at the top of it at all. {He} looked all round, twice. Nobody. Just the shadow, doing a small, lonely dance.",
-                "Then {Name} did a sensible, scientific thing, and lined the shadows up. The lamp-lighter's shadow stretched towards {spot1}. {Name} stood in the light to check, and every shadow there stretched towards {spot1} too. Every shadow in the place stretched the same way, except one. \"Shadows point away from their light,\" said {Name} slowly. \"So whose light is that one pointing away from?\""
+                "Then {Name} did a sensible, scientific thing, and lined the shadows up. One of the shadows stretched towards {spot1}. {Name} stood in the light to check, and every shadow there stretched towards {spot1} too. Every shadow in the place stretched the same way, except one. \"Shadows point away from their light,\" said {Name} slowly. \"So whose light is that one pointing away from?\""
             ],
             "setback": [
                 "Every time {Name} crept close to the runaway shadow, it melted quietly away. A moment later, it was somewhere else entirely. It waved in little stops and starts, quick, then slow. Nobody could feel a breath of wind. It was always exactly as far away as it had been before.",
@@ -1716,7 +1716,7 @@ const KIT_LITTLE = {
             "helperFound": "{helper} looked from the little stone arrow to the map and back again. \"The arrow points that way, plain as plain,\" said {helper}. \"But the path drawn on your map points this way. One of them is upside down, and a stone cannot turn itself.\" \"Then the map has to turn!\" said {Name}. \"Once the drawn path points where the arrow points, everything turns the right way up. At last!\" \"The map was right all along,\" said {helper}. \"It was only being held wrong. The stone knew. Stones generally do.\"",
             "at": {"witchland": {"search": ["{Name} searched {inPlace} the sensible way first, map or no map. {Name} searched by {spot1}, and behind {spot2}. {Name} searched near {spot3}, listening for the smallest tinkle. Inside the cauldron, the bubbles rose and popped, plip, plip, plippety-plip. It was like a tiny orchestra tuning up under the lid. There were plenty of small sounds, but not one of them was a bell.", "Then {Name} followed the map exactly, step by step. Across {bridge}, past {spot2}, and straight to the X by {spot1}. {He} looked, and peered, and patted all around. There was nothing there at all. There was only {step}, pointing back the way {tThey} had come.", "Then {Name} sat down and compared the map with the real place, thing by thing. On the map, {spot3} stood where {spot1} ought to be, and {bridge} crossed in quite the wrong direction. For a moment, {Name} pictured the whole place upside down. It was like tipping a teapot up, to read the writing underneath. {Name} giggled at how silly it looked. \"It is all backwards,\" said {Name}. \"Every single thing.\""]}},
             "solve": [
-                "{Name} turned the map upside down, and everything clicked into place, like a key turning. The bridge was on the right side, and the spots stood in the right order. The X sat squarely on {snug}. And the second line stood up straight at last. It said: IF YOU CAN READ THIS, RING TWICE. {Name} ran there and peeped in, and there was the little golden bell, bright as a polished penny. As {he} lifted it out, the little bell could not wait one second longer: ting! it went, all by itself. Then {Name} rang it twice, ting-a-ling, ting-a-ling. {Name} rang it just as the map had asked. From every corner of {place} came a great, sleepy sigh. Bedtime, at last. \"If nothing is where it should be, turn the map, not the world,\" said {Name}.",
+                "{Name} turned the map upside down, and everything clicked into place, like a key turning. The spots stood in the right order, and {bridge} crossed the right way. The X sat squarely on {snug}. And the second line stood up straight at last. It said: IF YOU CAN READ THIS, RING TWICE. {Name} ran there and peeped in, and there was the little golden bell, bright as a polished penny. As {he} lifted it out, the little bell could not wait one second longer: ting! it went, all by itself. Then {Name} rang it twice, ting-a-ling, ting-a-ling. {Name} rang it just as the map had asked. From every corner of {place} came a great, sleepy sigh. Bedtime, at last. \"If nothing is where it should be, turn the map, not the world,\" said {Name}.",
                 "{Name} laid the map flat. {Name} walked round to the other side of it. {Name} read it from there, and laughed out loud. From that side, everything was the right way up. And the second line stood up straight at last. It said: IF YOU CAN READ THIS, RING TWICE. The X pointed up, up, up to {high}. {He} climbed up to {high}. There was the little golden bell, waiting as patiently as a bell can wait. But the moment {he} reached for it, it could not wait one second longer: ting! it went, all by itself. Then {Name} rang it twice, ting-a-ling, ting-a-ling. {Name} rang it just as the map had asked. Then {Name} rang it all the way down. Everybody below could hear bedtime coming. \"If nothing is where it should be, turn the map, not the world,\" said {Name}."
             ],
             "strong": "The last marker stone on the mapmaker's path had tipped over. It lay face down, far too heavy to budge. {Name} lifted it with {his} super strength, and set it upright with a grunt of satisfaction. It was back where it belonged.",
@@ -2894,15 +2894,15 @@ const KIT_LITTLE = {
                 "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
             ],
             helper: [
-                "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look: the first star is out, and your ship just blinked at it. Faint as you like, it was trying to answer.\" And {hshe} went off and came back with a jar, for wishes. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"All these years I have made wishes at that star, and never once thought of catching it.\"",
-                "{helper} came by, carrying a jar. \"First star is out,\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
+                "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look: a star is shining, and your ship just blinked at it. Faint as you like, it was trying to answer.\" And {hshe} went off and came back with a jar, for wishes. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"All these years I have made wishes at that star, and never once thought of catching it.\"",
+                "{helper} came by, carrying a jar. \"There's a star!\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
             ],
             solve: [
-                "So they held up the jar. The first star of the evening dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! Then they gently bent the wing back. They bent it until it was nice and straight. They pressed the red button back into place: click! \"Thank you!\" said Pling, waving both antennae. And with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. From very far away came one last blink, blink. Then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\""
+                "So they held up the jar. The star dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! Then they gently bent the wing back. They bent it until it was nice and straight. They pressed the red button back into place: click! \"Thank you!\" said Pling, waving both antennae. And with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. From very far away came one last blink, blink. Then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\""
             ],
-            step: "the first star of the evening, twinkling just above {spot3}",
+            step: "a bright star, twinkling just above {spot3}",
             steps: [
-                "the first star of the evening, twinkling just above {spot3}",
+                "a bright star, twinkling just above {spot3}",
                 "a tiny sparkle of starlight, shining in the sky"
             ],
             powerStep: "the little spaceship's light, blinking on and off",
@@ -3784,7 +3784,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off home, {Name} turned to {pal}. \"I'm sorry I said an unkind thing,\" {he} said. \"Kind words are much better.\" And {pal} gave {him} the biggest hug.",
-                "{Name} turned to {pal}. \"I'm sorry I said that,\" {he} said. \"Kind words are like sunshine, and unkind words are like rain. I'm going to be sunshine.\" And {pal} smiled the biggest smile."
+                "{Name} turned to {pal}. \"I'm sorry I said that,\" {he} said. \"Kind words are like sunshine, and unkind words are like rain. I'm going to be sunshine.\" And {pal} grinned from ear to ear."
             ]
         },
         turns: {
@@ -3900,7 +3900,7 @@ const KIT_LITTLE = {
             magic: "",
             setoff: "{Name} unrolled the magic carpet. The carpet had swirly patterns of red and gold. {Name} sat down in the middle, with {friend} close by. \"Up, please,\" said {Name}, and the carpet rose gently into the air.",
             journey: "The carpet swooped over hills and rivers, rooftops and treetops. It rippled softly in the wind. And it was so comfortable that it felt like flying in a bed.{magic} Then it floated gently down, and landed {inPlace}.",
-            home: "Then {tThey} sat on the magic carpet again. It carried {tThem} home, slowly and smoothly. It carried them under a sky full of stars.",
+            home: "Then {tThey} sat on the magic carpet again. It carried {tThem} home, slowly and smoothly. It carried {tThem} under a sky full of stars.",
             onway: [
                 "Halfway there, the carpet gave a great big wobble, and began to sink, lower and lower. Then {Name} spotted the trouble: one corner had curled right up, like a sleepy cat's tail. {He} smoothed it flat, very gently, and up the carpet soared again, as proud as anything.",
                 "Then a flock of geese came honking straight towards {tThem}! \"Left, please!\" called {Name}, and the carpet swerved just in time. The geese honked a cheery hello, and flew on by. \"Thank you, carpet,\" said {Name}, and the carpet rippled happily."
@@ -6383,9 +6383,9 @@ const KIT_LITTLE = {
     ],
     // V3.35: the grown-up is introduced properly: who they are and why they're there (Muse, Laurence)
     papaCame: "{papa}, the grown-up who always came along on adventures, was coming too. {papa} was a bit fat, but {papaHe} was always a hero.",
-    papaThere: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved them too. {papa} was a bit fat, but {papaHe} was always a hero.",
+    papaThere: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. {papa} was a bit fat, but {papaHe} was always a hero.",
     papaCameNoJoke: "{papa}, the grown-up who always came along on adventures, was coming too. Adventures were always better with {papa}.",
-    papaThereNoJoke: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved them too. Adventures were always better with {papa}.",
+    papaThereNoJoke: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. Adventures were always better with {papa}.",
     quirks: {
         stubborn: {
             label: "Stubborn",
