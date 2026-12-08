@@ -1296,7 +1296,7 @@ const KIT_LITTLE = {
             ],
             "helperFound": "{helper} stopped on the stairs and looked down. \"Mind this one,\" said {helper}. \"The moths settle on every step of these stairs to warm themselves. Every step but that one. Nothing with wings will land on it, and nothing ever has.\" \"The moths know!\" said {Name}. \"Nothing lands on it because it only looks like a step. And its shadow is too big for a painting. The real step is hiding there, folded flat and painted over!\" \"A staircase that counts wrong,\" said {helper}, \"and beaten by a child who understood the moths. Up you go, carefully.\"",
             "solve": [
-                "{Name} climbed to the silent step, and stepped onto it, just where its shadow lay darkest. And it held. It was a real step all along. It lay folded flat against the staircase under its coat of paint, solid as stone. Up {he} went, one last step, to the very top. {He} lit the night lamp. The light went out over {place}, like a yawn of gold. Everybody below looked up. Everybody started for home. \"Every staircase has one shy step,\" said {Name}.",
+                "{Name} climbed to the silent step, and stepped onto it, just where its shadow lay darkest. And it held. It was a real step all along. It lay folded flat against the staircase under its coat of paint, solid as stone. Up {he} went, one last step, to the very top. {He} lit the night lamp. The light went out over {place}, like a yawn of gold. Everybody below looked up. \"Every staircase has one shy step,\" said {Name}.",
                 "{Name} climbed to the silent step and pressed it, gently, the way you press a secret. The painted step folded down, click, into a real one. It was solid and true. It had been a real step all along. It had been hinged, and hidden under its own painting. Up went {Name}, one last step, to the very top. {Name} lit the night lamp. From below came a great cheer. It was the sound of a whole place setting off for home. The whole place set off at once. \"Every staircase has one shy step,\" said {Name}."
             ],
             "strong": "The lamp-lighter's spare lamp oil was stored in a great barrel. The barrel stood at {bridge}. The barrel had rolled across the path. It had wedged itself fast. It was far too heavy to shift. {Name} lifted it with {his} super strength and stood it upright. Then {he} rolled it kindly to the side of the path.",
@@ -1534,7 +1534,7 @@ const KIT_LITTLE = {
             "waitFor": "the runaway shadow to be found",
             "hard": "The runaway shadow was growing paler, moonrise was coming, and nobody could catch a shadow in a blanket.",
             "step": "a shadow standing all alone",
-            "powerStep": "something dancing at the edge of the light",
+            "powerStep": "the runaway shadow, leaning over as if it were pointing",
             "steps": [
                 "a shadow standing all alone",
                 "a long shadow standing all alone"
@@ -1545,16 +1545,16 @@ const KIT_LITTLE = {
                 "\"Shadow, shadow, never alone!\" sang {Name}. \"Safe with your somebody, all the way home!\""
             ],
             "start": [
-                "Just after tea, there was whispered and worrying news {inPlace}: the lamp-lighter's shadow had run away. It had been seen dancing by {spot1}. Nobody was anywhere near it. It danced in little stops and starts, quick, then slow. It danced like a flag in a gusty wind. But the evening was perfectly still. If {Name} could not coax it back before moonrise, it would fade away to nothing. The lamp-lighter would be shadowless, and lopsided, for ever."
+                "There was whispered and worrying news {inPlace}: the lamp-lighter's shadow had run away. It had been seen dancing by {spot1}. Nobody was anywhere near it. It danced in little stops and starts, quick, then slow. It danced like a flag in a gusty wind. But the evening was perfectly still. If {Name} could not coax it back before moonrise, it would fade away to nothing. The lamp-lighter would be shadowless, and lopsided, for ever."
             ],
             "search": [
                 "{Name} searched {inPlace} by watching the ground, which is where shadows live. {He} searched by {spot1}, behind {spot2}, and near {spot3}. {He} found a great many shadows. But every single one of them had somebody standing at the top of it.",
                 "Then, by {spot3}, {Name} stopped. There was {step}, waving one long arm, with nobody at the top of it at all. {He} looked all round, twice. Nobody. Just the shadow, doing a small, lonely dance.",
-                "Then {Name} did a sensible, scientific thing, and lined the shadows up. One of the shadows stretched towards {spot1}. {Name} stood in the light to check, and every shadow there stretched towards {spot1} too. Every shadow in the place stretched the same way, except one. \"Shadows point away from their light,\" said {Name} slowly. \"So whose light is that one pointing away from?\""
+                "Then {Name} did a sensible, scientific thing, and lined the shadows up. {Name} stood in the light, and checked them one by one. This one stretched towards {spot1}. That one stretched towards {spot1} too. But one stretched quite the other way. \"Shadows point away from their light,\" said {Name} slowly. \"So whose light is that one pointing away from?\""
             ],
             "setback": [
                 "Every time {Name} crept close to the runaway shadow, it melted quietly away. A moment later, it was somewhere else entirely. It waved in little stops and starts, quick, then slow. Nobody could feel a breath of wind. It was always exactly as far away as it had been before.",
-                "{Name} flung a big blanket over the shadow, to catch it like a net. But when {he} lifted the blanket, the shadow was on top of it, waving. You cannot catch a shadow. You can only cover it for a moment.",
+                "{Name} went off and came back with a big blanket. {He} flung it over the shadow, to catch it like a net. But when {he} lifted the blanket, the shadow was on top of it, waving. You cannot catch a shadow. You can only cover it for a moment.",
                 "Then the light began to thin, and the runaway shadow grew paler and paler at the edges. If moonrise came and it was still lost, there would be nothing left of it but a smudge."
             ],
             "setbackAfter": [1, 2],
@@ -1853,7 +1853,7 @@ const KIT_LITTLE = {
                 "{Name} looked all round {spot1}, high and low. No sign of Mr Buttons. {He} peeped round {spot2}. No sign there either. {He} even checked near {spot3}, just in case. \"Mr Buttons!\" {he} called softly. \"Where are you?\" {sound}"
             ],
             helper: [
-                "{helper} had been searching too, up and down, and now {hshe} came back from {snug}. \"I glimpsed something there,\" {hshe} said. \"Something small and brown, tucked away where I could not quite see it.\" \"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\"",
+                ["{helper} had been searching too, up and down, and now {hshe} came back from {snug}. \"I glimpsed something there,\" {hshe} said. \"Something small and brown, tucked away where I could not quite see it.\"", "\"Small and brown,\" said {Name}, \"and tucked away in the cosy place. That is Mr Buttons, waiting to be found!\""],   // V4.68: the hero's deduction stands in its own paragraph, not run onto the end of the helper's speech (V4.67 comparison, L1)
             ],
             solve: [
                 "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}.",
@@ -5219,7 +5219,7 @@ const KIT_LITTLE = {
                 many: "little lion cubs",
                 one: "a lion cub",
                 look: "with fluffy manes and big, soft paws, who could roar the tiniest roars",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. The roar was the loudest of all. It always ended in a giggle, though."
+                papa: "{PapaHe} was still a bit fat, and {papaHis} roar was the loudest of all. It always ended in a giggle, though."
             },
             back: "they went back through the big wooden gate{keeperBye}, and out by the little door behind the penguin pool"
         },
@@ -6101,7 +6101,7 @@ const KIT_LITTLE = {
                 "{friend} snuggled up close, warm and soft, and for a little while, everyone just listened to the quiet."
             ],
             mid: [
-                "They stopped for a cup of warm cocoa. A marshmallow floated on top. They sipped it slowly, slowly. They blew on it first.",
+                "They stopped for a cup of warm cocoa. A marshmallow floated on top. They blew on it first, and sipped it slowly, slowly.",
                 "Everything grew soft and still, and the whole place seemed to sway gently, like a lullaby."
             ],
             late: [
