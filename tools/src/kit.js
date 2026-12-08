@@ -1310,7 +1310,8 @@ const KIT_LITTLE = {
                 "junior",
                 "older"
             ],
-            "keep": "step"
+            "keep": "step",
+            "stepSense": "smell"
         },
         compass: {
             "label": "The Compass That Points to Jam",
@@ -1353,7 +1354,7 @@ const KIT_LITTLE = {
                 "{Name} followed the jammy paw prints and the leaning needle. They led all the way to {snug}. There was the hamper. There was a little bear, too. The cloth was spread neatly, and the sandwiches were in a row. The bear was eating one jam sandwich very slowly, to make it last. \"I found it,\" said the bear. \"And then nobody came, so I thought the picnic was just for me.\" \"It is for everyone,\" said {Name}, \"and especially for you.\" In {Name}'s hand, the needle leaned at the hamper, hard and steady. It leaned as it had leaned at the very start of the evening. \"It was never sticky,\" said {Name}. \"It leaned like that when you were still close enough to touch. I tapped the glass, and I told it off. It was telling the truth from the first minute. I was only learning to read it.\" And the Picnic Under the Stars had a bear at the head of the cloth. It was where a bear should be. \"Jam tastes better with company,\" said {Name}.",
                 "{Name} followed the jammy paw prints up, and up, to {high}. There, at the very top, was the hamper. A little bear sat beside it. The cloth was spread out like a table. The bear looked out over {place}. The bear was watching for somebody to share it with. \"You are late,\" said the bear, with enormous relief. \"The jam was getting lonely.\" In {Name}'s hand, the needle leaned at the hamper, hard and steady. It leaned as it had leaned at the very start of the evening. \"It was never sticky,\" said {Name}. \"It leaned like that when you were still close enough to touch. I tapped the glass, and I told it off. It was telling the truth from the first minute. I was only learning to read it.\" So they all sat down together at the top of the world. The picnic began under the stars, exactly on time. \"Jam tastes better with company,\" said {Name}."
             ],
-            "strong": "An enormous jar of pickles had rolled off the cart. The jar was for the picnic. It settled squarely in the middle of the path at {bridge}. It was far too heavy to roll away. It was too big to climb over. {Name} lifted it with {his} super strength. {Name} carried it to the side. {Name} set it down the right way up. All the pickles were still swimming inside.",
+            "strong": "An enormous jar of pickles had rolled off the picnic hamper. The jar was for the picnic. It settled squarely in the middle of the path at {bridge}. It was far too heavy to roll away. It was too big to climb over. {Name} lifted it with {his} super strength. {Name} carried it to the side. {Name} set it down the right way up. All the pickles were still swimming inside.",
             "fly": "{Name} flew up high and looked down over {place}. The jammy paw prints shone in the low light. They made a sticky dotted line. The line curled away across the ground. It stopped and started, where the carrier had stopped and tasted. \"It is a map you could read with your tongue,\" {he} said, and floated gently back down.",
             "flyEarly": "{Name} flew up high with the compass. Up there, the needle could smell jam in every direction. It could smell jam all at once. The needle spun like a top. \"It is a walking compass,\" {he} said. \"It only works with your feet on the ground.\" And {he} floated gently back down.",
             "papa": "{papa} held the compass very carefully. The needle swung round and pointed at {papa}, dead on, and would not budge. \"I have jam on my chin,\" said {papa}, with dignity. \"From tea. The compass is quite right.\"",
@@ -1361,7 +1362,8 @@ const KIT_LITTLE = {
                 "junior",
                 "older"
             ],
-            "keep": "hamper"
+            "keep": "hamper",
+            "stepSense": "smell"
         },
         bell: {
             "label": "The Bell Nobody Can Hear",
@@ -1494,13 +1496,13 @@ const KIT_LITTLE = {
             "search": [
                 "{Name} searched {inPlace} the way trackers do: by {spot1}, behind {spot2}, and near {spot3}. {He} was looking for the giant's footprints. {He} looked for a print as long as a boat. {He} looked for a bent sapling, and a flattened bush. The ground at the start of the trail told nothing clearly. The party had scuffed it all.",
                 "Then {Name} found {step}, marching away in a great, confident line, each print as long as a boat. And a smell of warm cake drifted past, but that was probably somebody's tea. {He} followed the prints happily for ten whole steps, and then stopped, and stared. The prints were getting smaller.",
-                "So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The footprints were shrinking, steadily and seriously, like a bar of soap. And the smell of warm cake drifted past again, stronger now, but {Name} was busy measuring."
+                "So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The prints were getting shorter, steadily and seriously. The heel marks were fading as they went, lighter and lighter. And the smell of warm cake drifted past again, stronger now, but {Name} was busy measuring."
             ],
             "helperLate": true,
             "setbackAfter": [1],
             "papaAfter": ["are not a shrinking giant's prints|not a shrinking giant|whole giant's, creeping"],
             "flyAfter": "marching away in a great, confident line",
-            "at": {"park": {"search": ["{Name} searched {inPlace} the way trackers do: by {spot1}, behind {spot2}, and near {spot3}. {He} was looking for the giant's footprints. From the bandstand, the band was practising for the party. The band played the same tune twice. Then came a wrong note, and a laugh. Then came the tune again. {He} looked for a print as long as a boat. {He} looked for a bent sapling, and a flattened bush. The ground at the start of the trail told nothing clearly. The party had scuffed it all.", "Then {Name} found {step}, marching away in a great, confident line, each print as long as a boat. And a smell of warm cake drifted past, but that was probably somebody's tea. {He} followed the prints happily for ten whole steps, and then stopped, and stared. The prints were getting smaller.", "So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The footprints were shrinking, steadily and seriously, like a bar of soap. And the smell of warm cake drifted past again, stronger now, but {Name} was busy measuring."]}},
+            "at": {"park": {"search": ["{Name} searched {inPlace} the way trackers do: by {spot1}, behind {spot2}, and near {spot3}. {He} was looking for the giant's footprints. From the bandstand, the band was practising for the party. The band played the same tune twice. Then came a wrong note, and a laugh. Then came the tune again. {He} looked for a print as long as a boat. {He} looked for a bent sapling, and a flattened bush. The ground at the start of the trail told nothing clearly. The party had scuffed it all.", "Then {Name} found {step}, marching away in a great, confident line, each print as long as a boat. And a smell of warm cake drifted past, but that was probably somebody's tea. {He} followed the prints happily for ten whole steps, and then stopped, and stared. The prints were getting smaller.", "So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The prints were getting shorter, steadily and seriously. The heel marks were fading as they went, lighter and lighter. And the smell of warm cake drifted past again, stronger now, but {Name} was busy measuring."]}},
             "setback": [
                 "Then the prints changed their shape as well as their size. The heels vanished. Then the middles vanished. Until all that was left was a line of round toe prints. The prints were no bigger than dinner plates. They tiptoed along, as if the ground were asleep. The ground must not be woken.",
                 "{Name} searched all the small places. The giant might have shrunk to the size of a mouse. {Name} searched by {spot2} again, and in every nook and cranny. Once, {Name} searched inside a teapot, very politely. There was no giant anywhere, of any size at all.",
@@ -1565,7 +1567,7 @@ const KIT_LITTLE = {
                 "{Name} stood the lamp-lighter in the lamplight. \"There,\" said {Name}. \"Two lights, two shadows. It was never running away. It was only standing where the second light put it.\" The second light was a lantern in {snug}. It had been forgotten since teatime. Its flame flickered and wobbled. It flickered quick, then slow, then quick again. \"The waving!\" said {Name}. \"It was the lantern all along, flickering to be noticed!\" {Name} set it beside the great lamp, safe and sheltered. Its flame stood steady, the shadow lay still, and the lamp-lighter was whole again. The lamp-lighter patted his shadow, the way you pat a dog that has come home. \"Stay,\" he said. And it did. \"Follow a shadow home, and you will find a light,\" said {Name}.",
                 "{Name} followed the runaway shadow backwards, all the way to {high}. There was the second light. It was a little lantern, left burning and forgotten. Its flame flickered and wobbled up there. It flickered quick, then slow, then quick again. \"The waving!\" said {Name}. \"It was the lantern all along, flickering to be noticed!\" {He} carried it down and set it beside the great lamp, safe and sheltered. Its flame stood steady. The shadow slid home across the ground. It settled into its proper place at his feet. It settled neat as a puzzle piece, and lay still. The lamp-lighter danced a small dance, and the shadow danced it too, exactly underneath, where a shadow belongs. Then the lamp-lighter patted his shadow, the way you pat a dog that has come home. \"Stay,\" he said. And it did. \"Follow a shadow home, and you will find a light,\" said {Name}."
             ],
-            "strong": "The great lamp at {bridge} had toppled over and lay dark and heavy across the path. {Name} lifted it with {his} super strength. {Name} set it upright and steady. {Name} stood back, while the lamp-lighter lit it. The light spread out over everything, like a yawn.",
+            "strong": "The great lamp at {bridge} had toppled over and lay dark and heavy across the path. {Name} lifted it with {his} super strength. {Name} set it upright and steady. Just then, the lamp-lighter came hurrying up. He had seen his lamp going up. {Name} stood back, while the lamp-lighter lit it. The light spread out over everything, like a yawn.",
             "fly": "{Name} flew up high and looked down over {place}. Every shadow down there was short and neat. One shadow was not. The runaway shadow was stretched out, long and thin. It was stretched the way a shadow stretches. It had wandered a long way from the lamp-lighter who owned it. \"It has wandered a long way from him,\" {he} said, and floated gently back down.",
             "papa": "{papa} stood under the lamp. {PapaHe} turned round slowly, three times. {Name} watched the shadow swing round. It swung like the hand of a clock. \"One light, one shadow, and it follows me everywhere,\" said {papa}. \"That is how shadows behave.\"",
             "ages": [
@@ -1593,8 +1595,8 @@ const KIT_LITTLE = {
                 "\"Turned the page, turned the page, and {weI} took a look!\" sang {Name}. \"Secret, secret, out of the book!\""
             ],
             "start": [
-                "Just after tea, there was a delicious smell and a dreadful muddle {inPlace}. Tonight was the Night of the Big Bake. The sleepy cake could not be finished. The first Cook's recipe ended with the words ADD THE SECRET INGREDIENT. Nobody alive knew what it was. Right at the back of the book was a page. The page had nothing on it at all. It had only one brownish mark, like an old watermark. If the cake was not baked before moonrise, there would be no sleepy cake. Nobody would dream a single dream, all night.",
-                "{Name} had been chosen to help with the Big Bake {inPlace}. The bowls were ready, and the spoons were ready. The first Cook's recipe book lay open at one page. The page said ADD THE SECRET INGREDIENT, in enormous letters. Underneath was a great empty space, and nothing else at all. \"A space is not an ingredient,\" said {Name}. Right at the back of the book was a page. The page had nothing on it at all. It had only one brownish mark, like an old watermark. If the cake was not baked before moonrise, there would be no sleepy cake. Nobody would dream a single dream, all night."
+                "Just after tea, there was a delicious smell and a dreadful muddle {inPlace}. Tonight was the Night of the Big Bake. The sleepy cake could not be finished. The first Cook's recipe ended with the words ADD THE SECRET INGREDIENT. Nobody alive knew what it was. Right at the back of the book was a page. The page had nothing on it at all. It had only one brownish mark, like an old watermark. If the cake was not baked before moonrise, there would be no sleepy cake. Nobody would dream a single dream, all night. Everyone knew that {snug} was the cosiest place {inPlace}.",
+                "{Name} had been chosen to help with the Big Bake {inPlace}. The bowls were ready, and the spoons were ready. The first Cook's recipe book lay open at one page. The page said ADD THE SECRET INGREDIENT, in enormous letters. Underneath was a great empty space, and nothing else at all. \"A space is not an ingredient,\" said {Name}. Everyone knew that {snug} was the cosiest place {inPlace}. Right at the back of the book was a page. The page had nothing on it at all. It had only one brownish mark, like an old watermark. If the cake was not baked before moonrise, there would be no sleepy cake. Nobody would dream a single dream, all night."
             ],
             "search": [
                 "{Name} searched {inPlace} the way cooks and detectives do. {Name} searched by {spot1}, and behind {spot2}. {Name} searched near {spot3}. {Name} opened jar after jar, tin after tin, pot after pot. There were jams, and beans, and a very surprising number of buttons, but no secret ingredient.",
@@ -1622,7 +1624,8 @@ const KIT_LITTLE = {
                 "junior",
                 "older"
             ],
-            "keep": "ingredient"
+            "keep": "ingredient",
+            "stepSense": "smell"
         },
         echo: {
             "label": "The Echo",
@@ -1664,7 +1667,7 @@ const KIT_LITTLE = {
             ],
             "helperFound": "{helper} called out once, softly, where {step} sounded strangest, and the answer came back twice. \"Twice,\" {hshe} said, puzzled. \"Your voice comes back twice just here, and nowhere else.\" \"Once is a wall,\" said {Name} slowly. \"So twice means something hollow, bouncing it again! A hollow, just the size of a hiding place!\" \"A place that talks back twice,\" said {helper}. \"I have heard it all my life, and never once asked why.\"",
             "solve": [
-                "{Name} went back to the place where the echo doubled, and called out once, clearly: \"Key!\" \"Key... key!\" came the answer, and the second, smaller answer lived in {snug}. {Name} peeped in, and there, tucked deep, was the little silver key, shining dully. {He} lifted it out, ran to the night door, and turned it in the lock: click. Locked, safe, and bedtime could begin. \"An echo that answers twice is a place, telling you where it lives,\" said {Name}.",
+                "{Name} went back to the place where the echo doubled, and called out once, clearly: \"Key!\" \"Key... key!\" came the answer. The second, smaller answer came from a hollow, just the size of a hiding place. {Name} peeped into the hollow, and there, tucked deep inside it, was the little silver key, shining dully. {He} lifted it out, ran to the night door, and turned it in the lock: click. Locked, safe, and bedtime could begin. \"An echo that answers twice is a place, telling you where it lives,\" said {Name}.",
                 "{Name} climbed up to {high}, where the echoes were clearest, and called down: \"Bedtime!\" \"Bedtime... bedtime!\" sang the dark. The second voice, the small one, was coming from a hollow. The hollow was just below, at the perfect height for hiding. {He} climbed down to it, reached in, and there was the little silver key. One turn in the night door's lock, click, and the wandering dark could wander no more. \"An echo that answers twice is a place, telling you where it lives,\" said {Name}."
             ],
             "strong": "A heavy fallen beam had blocked the old listening hollow at {bridge}. Every echo came out muffled and muddled. {Name} lifted it with {his} super strength, and set it down softly. The very next call came back clear and true.",
@@ -1773,7 +1776,7 @@ const KIT_LITTLE = {
             ],
             "strong": "A heavy fallen beam blocked the way at {bridge}. {Name} lifted it with {his} super strength. {Name} held it steady, while a faint ticking went on somewhere beyond. Then {Name} set it down softly, well out of the way.",
             "fly": "{Name} flew up high and looked down at the tracks below. The tracks ran loop upon loop upon loop. They crossed and re-crossed. They looked like the scribbles of a very determined spider. \"It is not running away in lines at all,\" {he} said, and floated gently back down.",
-            "papa": "{papa} brought a cushion and a flask of hot chocolate. {PapaHe} sat down a little way off, where {papaHe} could see the meeting-place. From there, {papaHe} kept it watched. {PapaHe} never once called out. {PapaHe} understood about waiting quietly, for small clockwork things.",
+            "papa": "{papa} brought a cushion and a flask of hot chocolate. {PapaHe} sat down a little way off, where {papaHe} could see the crossing-places. From there, {papaHe} kept watch. {PapaHe} never once called out. {PapaHe} understood about waiting quietly, for small clockwork things.",
             "ages": [
                 "junior",
                 "older"
@@ -2477,7 +2480,7 @@ const KIT_LITTLE = {
                 "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
             ],
             helper: [
-                "{helper} came along, and listened too. \"I passed her a while ago,\" {hshe} said. \"She is calling and calling, and turning in circles.\""   // V4.11: the peep-mechanism clause is extinct (Muse takeover, Step 3 loop 3): the helper report handed the children the whole deduction; she now brings the observation only, and the moving-on inference is the children's own idea in the solve
+                "{helper} came along, and listened too. \"That calling!\" {hshe} said. \"It is the very sound I heard as I came to join you. A mother duck, calling and calling. She is searching too, and she cannot be far away.\""   // V4.11: the peep-mechanism clause is extinct (Muse takeover, Step 3 loop 3): the helper report handed the children the whole deduction; she now brings the observation only, and the moving-on inference is the children's own idea in the solve
             ],
             solve: [
                 "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\" Then it came nearer, and nearer. In came Mummy Duck. She came in flapping hard, slower and slower, and landed in a soft, feathery flurry. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
@@ -2511,8 +2514,8 @@ const KIT_LITTLE = {
                 "{Name} lined the three notes up in a row, La, loo and lee, and counted them, very carefully. \"One, two, three,\" said {Name}. \"But a lullaby needs four. There is one more note to find!\""
             ],
             helper: [
-                "{helper} came along, and smiled. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy. It will only settle in the cosiest place of all. And the cosiest place in {place} is {snug}.\" \"Then it has gone to {snug}!\" said {Name}. \"Of course!\" said {helper}. \"I never thought to look where it would choose to be.\"",
-                "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. It will only settle where everything sleeps. And everything sleeps deepest at {snug}, the cosiest place in {place}.\" \"Then it has gone to {snug}!\" said {Name}. \"The cosiest place!\" said {helper}. \"And I never once thought to ask where it would choose.\""
+                "{helper} came along, and smiled. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy. It will only settle in the cosiest place of all. And the cosiest place {inPlace} is {snug}.\" \"Then it has gone to {snug}!\" said {Name}. \"Of course!\" said {helper}.\"",
+                "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. It will only settle where everything sleeps. And everything sleeps deepest at {snug}, the cosiest place {inPlace}.\" \"Then it has gone to {snug}!\" said {Name}. \"The cosiest place!\" said {helper}.\""
             ],
             solve: [
                 "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". {Name} carried it back. {Name} gave all the notes to the Lullaby Bird. The bird fluffed her feathers, and sang: \"La, loo, lee, hmmm...\" It was the softest, sweetest song in the world. It was so soft that the Lullaby Bird's own eyes began to close. She sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
@@ -2926,7 +2929,22 @@ const KIT_LITTLE = {
             hard: "The wing was bent, the button was missing, and Pling was getting very sad.",
             part: "Helping Pling get home?",
             waitFor: "the spaceship to be mended",
-            fly: "{Name} flew all the way round the little spaceship, looking at it from every side. \"The wing is the only bend,\" {he} called down. \"And I can see just where the button goes!\""
+            fly: "{Name} flew all the way round the little spaceship, looking at it from every side. \"The wing is the only bend,\" {he} called down. \"And I can see just where the button goes!\"",
+            // V4.67: BX - Witch Land is stormy until its own settle paragraph stops the rain, so at Witch Land the star is seen through a gap in the clouds, in the helper pieces, the solve and the step
+            "at": {"witchland": {
+                "helper": [
+                    "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look! The clouds have opened, just a crack. A star is shining through, and your ship just blinked at it. Faint as you like, it was trying to answer.\" And {hshe} went off and came back with a jar, for wishes. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"All these years I have made wishes at that star, and never once thought of catching it.\"",
+                    "{helper} came by, carrying a jar. \"There's a star, through a gap in the clouds!\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
+                ],
+                "solve": [
+                    "So they held up the jar. Through the gap in the clouds, the star dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! Then they gently bent the wing back. They bent it until it was nice and straight. They pressed the red button back into place: click! \"Thank you!\" said Pling, waving both antennae. And with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. From very far away came one last blink, blink. Then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\""
+                ],
+                "step": "a bright star, twinkling through a gap in the clouds",
+                "steps": [
+                    "a bright star, twinkling through a gap in the clouds",
+                    "a tiny sparkle of starlight, shining through the clouds"
+                ]
+            }}
         },
         crown: {
             label: "The Lost Crown",
@@ -3624,7 +3642,7 @@ const KIT_LITTLE = {
             emoji: "🧩",
             intro: "When something was tricky, {Name} sometimes wanted to give up straight away. \"I can't do it,\" {he} would say, before {he} had even really tried.",
             wobble: [
-                "\"I can't do it,\" said {Name}, and {he} sat down with a bump. {friend} sat down too. \"Let's try one more time,\" {fhe} said. \"Together.\" So {Name} got up and tried again.",
+                "{Name} had tried and tried, but it would not come right. \"I can't do it,\" said {Name}, and {he} sat down with a bump. {friend} sat down too. \"Let's try one more time,\" {fhe} said. \"Together.\" So {Name} got up and tried again.",
                 "It was tricky, and {Name} wanted to stop. But then {he} remembered: everyone finds things hard at first. \"I'll keep trying,\" {he} said, and {he} did."
             ],
             overcome: [
@@ -6096,7 +6114,7 @@ const KIT_LITTLE = {
             emoji: "👻",
             early: [
                 "It was getting dark, and the shadows grew long and wiggly. \"What's that?\" whispered {Name}. A big, dark shape was moving close by... but it was only {friend}'s shadow, doing a little dance. Phew!",
-                "\"Whoooo!\" went a strange noise. Everyone held hands. \"Whoooo!\" But it was only a sleepy old creature, snoring away in a little hole nearby."
+                "\"Whoooo!\" went a strange noise. Everyone huddled close together. \"Whoooo!\" But it was only a sleepy old creature, snoring away in a little hole nearby."
             ],
             mid: [
                 "Creak... creak... Something was coming closer! Everybody held their breath. And out popped... a tiny mouse in a nightcap, carrying a candle. \"Sorry,\" it squeaked. \"Did I make you jump?\"",
