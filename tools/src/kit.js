@@ -3582,7 +3582,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off for home, {Name} broke {his} last biscuit in half. And {he} gave a piece to {friend}. \"Sharing makes it taste even better,\" {he} said, surprised. \"That was really kind,\" said {friend}. {Name} felt proud and happy, right down to {his} toes.",
-                "Before they set off for home, {Name} broke {his} biscuit in two after all. {He} gave {friend} the bigger piece. \"I shared tonight,\" said {Name} proudly, \"and it felt lovely.\" And {Name} decided that sharing was something {he} would do again and again."
+                "Before they set off for home, {Name} broke {his} biscuit in two after all. {He} gave {friend} the bigger piece. \"I shared tonight,\" said {Name} proudly, \"and it felt lovely.\" And {Name} smiled. {He} could hardly wait to share something again."   // V4.59: the narrated decision tail restated the sharing the beat had just shown (campaign J2); re-expressed positively, as felt eagerness (Laurence's ruling, 2026-12-08)
             ]
         },
         cross: {
@@ -3594,8 +3594,8 @@ const KIT_LITTLE = {
                 "{pal} bumped {Name}'s elbow by accident, and {Name} felt the crossness bubbling up inside, like a kettle. {He} wanted to stamp {his} feet. But then {he} remembered all by {him}self: one big breath in... and out. And the crossness began to fizzle away."   // V4.15: a variant with no pal speech, for friends who do not talk (Step 6 loop 2)
             ],
             overcome: [
-                "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. \"Good idea,\" said {friend}, and gave {him} a hug.",
-                "{Name} smiled. Being calm had helped much more than being cross. \"I'll remember that next time,\" {he} said. {friend} gave {him} a big hug, and the last of the crossness fizzled away."   // V4.15: a variant with no friend speech, for friends who do not talk (Step 6 loop 2)
+                "{Name} smiled. {His} shoulders felt loose, and {his} whole body felt calm and easy. \"I'll remember that next time,\" {he} said. \"Good idea,\" said {friend}, and gave {him} a hug.",
+                "{Name} smiled. {His} shoulders felt loose, and {his} whole body felt calm and easy. \"I'll remember that next time,\" {he} said. {friend} gave {him} a big hug, and the last of the crossness fizzled away."   // V4.15: a variant with no friend speech, for friends who do not talk (Step 6 loop 2)
             ]
         },
         waiting: {
@@ -3607,9 +3607,9 @@ const KIT_LITTLE = {
                 "{Name} wanted to hurry, but this was a job for slow and careful. {He} took a deep breath, and waited, and watched, even though {his} toes were wriggling to be off."   // V4.44: P3 - the same double lesson as the dark beat: "not so bad after all" concluded here what the overcome concludes again at the close; now the beat only notices the waiting
             ],
             overcome: [
-                "\"I waited patiently today,\" said {Name}, as they got ready to go home, \"and good things happened.\" \"You did,\" said {friend}. \"I'm proud of you.\" {Name} smiled. Some of the best things are worth waiting for.",
+                "\"I waited patiently today,\" said {Name}, as they got ready to go home, \"and good things happened.\" \"You did,\" said {friend}. \"I'm proud of you.\" And {Name} smiled all the way home.",
                 "\"I waited patiently today,\" said {Name}, \"and I noticed all sorts of lovely things.\" {friend} gave {him} a hug. \"Well done,\" {fhe} said.",
-                "\"I waited patiently today,\" said {Name}, \"and good things happened.\" {friend} snuggled up close, very proud of {him}. {Name} smiled. Some of the best things are worth waiting for."   // V4.15: a variant with no friend speech, for friends who do not talk (Step 6 loop 2)
+                "\"I waited patiently today,\" said {Name}, \"and good things happened.\" {friend} snuggled up close, very proud of {him}. And {Name} smiled all the way home."   // V4.15: a variant with no friend speech, for friends who do not talk (Step 6 loop 2)
             ]
         },
         giveup: {
@@ -3622,7 +3622,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "\"I nearly gave up,\" said {Name}, as they got ready to go home. \"But I kept going, and it really helped!\" \"You did,\" said {friend}. \"You never gave up.\" {Name} felt as proud as a lion.",
-                "{Name} smiled a big smile. {He} had tried, and tried again, and all that trying had really helped. \"Keep going,\" {he} whispered. \"That's the secret.\""
+                "{Name} smiled a big smile. {He} had tried, and tried again, and now it was done. \"I did it,\" {he} whispered. \"I really did it!\""
             ]
         },
         worries: {
@@ -3647,7 +3647,7 @@ const KIT_LITTLE = {
                 "{pal} held out a strange-looking fruit for {Name} to try. {He} wrinkled {his} nose. But then {he} thought, \"I'll just try one little bite.\" And do you know, it tasted like sunshine."
             ],
             overcome: [
-                "\"I tried something new today,\" said {Name} proudly, \"and I liked it!\" \"That was brave,\" said {friend}. {Name} decided that tomorrow, {he} might try something new again.",
+                "\"I tried something new today,\" said {Name} proudly, \"and I liked it!\" \"That was brave,\" said {friend}. {Name} licked {his} lips. \"I wonder what I will taste tomorrow,\" {he} said.",
                 "Before they set off for home, {Name} was still thinking about that yummy new food. \"Trying new things can be fun,\" {he} said. {friend} smiled. \"I'm proud of you.\""
             ]
         },
@@ -3660,7 +3660,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off for home, {Name} smiled. \"I was a bit stubborn today,\" {he} said, \"but listening to other ideas made everything better.\" \"It did,\" said {friend}, giving {him} a hug. {Name} felt very proud of {him}self.",
-                "{Name} had learned something important. Sometimes it's good to stick to your ideas, and sometimes it's good to listen. And the cleverest people of all know when to do which."
+                "{Name} was still smiling. Trying somebody else's idea had made the whole day go better. And the way home felt easy and happy."
             ]
         },
         bedtime: {
@@ -3686,7 +3686,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off for home, {Name} thought about the game. Losing wasn't so bad after all, as long as everyone was having fun.",
-                "{Name} had learned something important: the fun is in the playing, not the winning. And {he} felt very grown-up for knowing it."
+                "\"Again tomorrow?\" asked {Name}. \"I want another go!\" And {he} grinned from ear to ear."
             ]
         },
         greedy: {
@@ -3711,7 +3711,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "That evening, {Name} didn't ask for the television at all. \"Can we play a game instead?\" {he} asked. \"A real one?\"",
-                "{Name} had found out something wonderful: the very best adventures don't happen on a screen. They happen when you go out and play."
+                "{Name} practised the telling, all the way home. \"We had a real adventure,\" {he} said proudly. \"A real one!\""
             ]
         },
         forgetful: {
@@ -3738,7 +3738,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "That evening, {Name} put all the toys back on the shelf, and the socks in the drawer. \"Now I'll always know where everything is,\" {he} said.",
-                "That evening, {Name} put a few toys back on the shelf before bed. \"When everything has a home, it's easy to find,\" {he} said. And a tidy room is much nicer to sleep in, too."
+                "That evening, {Name} put a few toys back on the shelf before bed. \"When everything has a home, it's easy to find,\" {he} said. And the room looked cosy and just right, all ready for sleep."
             ]
         },
         jealous: {
@@ -3751,7 +3751,7 @@ const KIT_LITTLE = {
             ],
             overcome: [
                 "Before they set off for home, {Name} said. \"I felt jealous today, but then I was happy for my friends instead. And the prickly feeling went away.\" \"That's very grown-up,\" said {friend}.",
-                "\"Do you know,\" said {Name} sleepily, \"being happy for other people feels much nicer than being jealous.\" And {he} was right."
+                "\"Do you know,\" said {Name} sleepily, \"being happy for other people feels much nicer than being jealous.\" And {he} smiled a big, sleepy smile."
             ]
         },
         fibs: {
@@ -3763,7 +3763,7 @@ const KIT_LITTLE = {
                 "There was only one treat left, and then, suddenly, there wasn't. \"Did you take the last one?\" asked {pal}. \"No,\" came the answer, quick as a flash. But straight away, a funny, wriggly feeling started up inside {Name}, because it wasn't true."
             ],
             overcome: [
-                "Before they set off home, {Name} took a deep breath. \"I told a little fib earlier,\" {he} said to {pal}. \"I'm sorry. I'll tell the truth from now on.\" And {pal} smiled, because telling the truth is the bravest thing of all.",
+                "Before they set off home, {Name} took a deep breath. \"I told a little fib earlier,\" {he} said to {pal}. \"I'm sorry. I'll tell the truth from now on.\" And {pal} smiled, and the wriggly feeling inside {Name} melted right away.",
                 "\"I told a little fib today,\" said {Name} quietly, \"but then I told the truth, even though it was hard. And the wriggly feeling went away.\""
             ]
         },
@@ -3802,7 +3802,7 @@ const KIT_LITTLE = {
                 "\"I can do it better than anybody,\" said {Name}, puffing out {his} chest. Then {he} heard how loud {he} sounded, all on {his} own. And it didn't feel very nice at all."
             ],
             overcome: [
-                "Before they set off for home, {Name} thought about {pal}. \"You were really good today,\" {he} said, and {pal} beamed. Cheering for someone else, {Name} decided, felt even better than showing off.",
+                "Before they set off for home, {Name} thought about {pal}. \"You were really good today,\" {he} said, and {pal} beamed. And {Name} felt warm and happy all over.",
                 "\"I didn't need to show off,\" said {Name} sleepily. \"It's nicer when we all do well together.\""
             ]
         },
@@ -4187,7 +4187,7 @@ const KIT_LITTLE = {
                 "{cA} and {cB} both wanted the best place, right at the front where they could see everything. \"I was here first!\" said {cA}. \"But I want a turn!\" said {cB}. They said some cross words, and carried on in a grumpy silence, not looking at each other."   // V4.15: the "same job" variant presupposed a job no story had introduced (Step 6 loop 1)
             ],
             mend: [
-                "After a while, {cA} whispered, \"I'm sorry I was cross.\" \"I'm sorry too,\" said {cB}. They had a big hug, and felt much better. Friends always feel better after making up.",
+                "After a while, {cA} whispered, \"I'm sorry I was cross.\" \"I'm sorry too,\" said {cB}. They had a big hug, and felt much better. Soon they were laughing together again, as if the cross words had never been.",
             ]
         },
         struggle: {
@@ -4199,7 +4199,7 @@ const KIT_LITTLE = {
             ],
             mend: [
                 "But {Name} took a deep breath. \"Little steps,\" {he} said. And bit by bit, it got easier. \"We can do this,\" everyone said, and they kept going, together.",
-                "\"Let's keep going,\" said {keepGoer}. \"Little steps.\" So they kept going, slowly but surely, and bit by bit, the hardest part got easier. Hard things feel much better when you do them together."
+                "\"Let's keep going,\" said {keepGoer}. \"Little steps.\" So they kept going, slowly but surely, and bit by bit, the hardest part got easier. And when the hardest part was behind them, they all cheered."
             ]
         }
     },
@@ -6586,7 +6586,7 @@ const KIT_LITTLE = {
             [/\b([A-Z][\w ]*?(?:(?:, | and )[A-Z][\w ]*?)*)'s bedroom was very, very untidy\. There were toys on the floor, socks on the chair, and books under the bed\./g, "$1 {was} very, very untidy. Favourite things were never where {he} expected to find them. And everything seemed to have wandered off and hidden."],
             [/put all the toys back on the shelf, and the socks in the drawer\./g, "put everything back where it belonged."],
             [/put a few toys back on the shelf before bed\./g, "put a few favourite things back where they belonged before bed."],
-            [/And a tidy room is much nicer to sleep in, too\./g, "And a tidy home is much nicer to sleep in, too."],
+            [/And the room looked cosy and just right, all ready for sleep\./g, "And the home looked cosy and just right, all ready for sleep."],   // V4.59: follows the tidy closer's re-expression (the animal swap keeps its room-to-home shape on the new sentence)
             [/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, "$1 forgot where $4 had put things. $1 forgot which way $4 was going. Sometimes, $1 even forgot what $4 had set out to do."],
             [/\b(He|She) put on (his|her) softest pyjamas and climbed into\b/g, "$1 curled up in"],
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
