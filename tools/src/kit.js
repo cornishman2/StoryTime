@@ -214,6 +214,7 @@ const KIT_LITTLE = {
             ],
             bridge: "a little wooden bridge over a stream",
             inPlace: "in the forest",
+            trainStop: "at the forest railway station",   // V4.76: a train stops at a station, not "at the forest" (Laurence's lullaby reader pass); the shared train journey climbs out of the train at {trainStop}, which falls back to inPlace at every other place
             there: [
                 "The forest was tall and green, with soft moss underfoot. The fireflies were just switching on their little lights, one by one.",
                 "In the forest, the bluebells nodded, and the leaves made a rustly green roof overhead."
@@ -2581,12 +2582,12 @@ const KIT_LITTLE = {
                 "Every night, the Lullaby Bird sang a song that sent all of {place} to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. \"My notes have blown away,\" she said."
             ],
             search: [
-                "So {Name} went looking for the lost notes. The first was hiding near {spot1}. It sounded like \"La\". The second was hiding by {spot2}. It sounded like \"Loo\". And the third was floating by {spot3}. It sounded like \"Lee\".",
+                "So {Name} went looking for the lost notes. The first was hiding near {spot1}. It sounded like \"La\". The second was hiding by {spot2}. It sounded like \"Loo\". And the third was hiding by {spot3}. It sounded like \"Lee\".",
                 "{Name} lined the three notes up in a row, La, loo and lee, and counted them, very carefully. \"One, two, three,\" said {Name}. \"But a lullaby needs four. There is one more note to find!\""
             ],
             helper: [
-                "{helper} came along, and smiled. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy. It will only settle in the cosiest place of all. And the cosiest place {inPlace} is {snug}.\" \"Then it has gone to {snug}!\" said {Name}. \"Of course!\" said {helper}.\"",
-                "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. It will only settle where everything sleeps. And everything sleeps deepest at {snug}, the cosiest place {inPlace}.\" \"Then it has gone to {snug}!\" said {Name}. \"The cosiest place!\" said {helper}.\""
+                "{helper} came along, and smiled. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy. It will only settle in the cosiest place of all. And the cosiest place {inPlace} is {snug}.\" \"Then it has gone to {snug}!\" said {Name}. \"Of course!\" said {helper}.",
+                "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. It will only settle where everything sleeps. And everything sleeps deepest at {snug}, the cosiest place {inPlace}.\" \"Then it has gone to {snug}!\" said {Name}. \"The cosiest place!\" said {helper}."
             ],
             solve: [
                 "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". {Name} carried it back. {Name} gave all the notes to the Lullaby Bird. The bird fluffed her feathers, and sang: \"La, loo, lee, hmmm...\" It was the softest, sweetest song in the world. It was so soft that the Lullaby Bird's own eyes began to close. She sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
@@ -2601,8 +2602,10 @@ const KIT_LITTLE = {
             ],
             setback: [   // V4.11: the drop-and-catch setback is extinct (Muse takeover, Step 3 loop 3): it restaged the adventure's own loss (notes lost, then caught again) as a mid-story beat
                 "{Name} hummed the notes together, to see how they sounded. \"Lee, la, loo.\" That wasn't right. \"Loo, lee, la.\" That wasn't right either. \"It still doesn't sound like a lullaby,\" said {Name}, puzzled.",
-                "But {tEvery} was so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."
+                "But {tThey} {tWere} so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."   // V4.76: the muddle's cause is the party's own sleepiness - the line's subject was {tEvery}, which the place-folk swap rewrote into an unintroduced crowd ("the forest animals were so sleepy...") and spent as a cause (Laurence's lullaby reader pass: a crowd cannot be spent before it has been brought on)
             ],
+            refrainIntro: "{Name} hummed the three notes together, the way the Lullaby Bird sang them every night.",   // V4.76: the refrain's own introduction, at its occasion (Laurence's lullaby reader pass, the museum's refrain-timing principle): the generic journey-song introduction ("knew a little song for a journey like this") named a journey that had not begun. The engine seats this and the first appearance just after the count, when the three notes are found and the fourth is known missing
+            feelSwap: [["What if we can't do it?", "What if we can't find it?"]],   // V4.76: the worry names its object (the museum's V4.50 shape, carried to this adventure): at the worry's place in the story the party holds three notes and knows the fourth is missing, so what they fear is not finding it - "can't do it" feared nothing in particular, and the thread of the search was lost there (Laurence stopped reading at this beat)
             refrain: [
                 "{Name} hummed softly to {him}self, \"La, loo and lee, where can the lost notes be?\"",
                 "\"La, loo and lee,\" sang {Name}, a little bit sadly. \"Where can the lost notes be?\"",
@@ -4123,7 +4126,7 @@ const KIT_LITTLE = {
             ],
             magic: " Then something magical happened. The track curled up into the sky. The little train chugged along it. It chugged up through the clouds, and in among the stars.",
             setoff: "{Name} walked to the station and climbed aboard a shiny green steam train, with {friend} close behind. The whistle went toot, toot, and with a puff of white steam, off {tThey} chugged.",   // V4.47: the journey begins at home - they walked to the station first (Laurence's second reader pass; train only - the other vehicles honestly start at home already)
-            journey: "Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack, clickety-clack on the track. Clickety-clack, clickety-clack, clickety-clack on the track!{magic} After a little while, the train slowed down, slower and slower, and puffed to a stop. Then {tThey} climbed out {inPlace}.",   // V4.47: the clickety-clack gains "on the track" and comes twice, a little refrain of its own; the arrival sentence is split in two   // V4.48: both soundings now come BEFORE {magic} - the place's near line is inserted at {magic}, so the museum was sighted between the two soundings and the second read as the journey restarting (the V4.47 Improve comparison's blind grader faulted the raw for exactly that); the refrain is intact, twice, ending "on the track", and the split arrival stands
+            journey: "Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack, clickety-clack on the track. Clickety-clack, clickety-clack, clickety-clack on the track!{magic} After a little while, the train slowed down, slower and slower, and puffed to a stop. Then {tThey} climbed out of the train {trainStop}.",   // V4.47: the clickety-clack gains "on the track" and comes twice, a little refrain of its own; the arrival sentence is split in two   // V4.48: both soundings now come BEFORE {magic} - the place's near line is inserted at {magic}, so the museum was sighted between the two soundings and the second read as the journey restarting (the V4.47 Improve comparison's blind grader faulted the raw for exactly that); the refrain is intact, twice, ending "on the track", and the split arrival stands
             home: "Then {tThey} climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.",
             onway: [
                 "Then, with a long squeal, the train stopped. A cow was standing right in the middle of the line. It was chewing slowly. It looked at the train, as if it had never seen one before. \"Toot, toot!\" went the whistle. The cow didn't move. So {Name} climbed down and offered it a handful of hay. The cow followed {him} happily off the track.",
@@ -6333,7 +6336,7 @@ const KIT_LITTLE = {
         },
         "kenya": {
                 "air": "Below, the grassland rolled away golden to the hills. It was dotted with flat topped trees and the tiny shapes of animals.",
-                "ground": "The grass grew taller and more golden, and flat topped trees spread their shade. The air smelled of dust and sunshine."
+                "ground": "The grass seemed taller and more golden, and flat topped trees spread their shade. The air smelled of dust and sunshine."
         },
         "japan": {
                 "air": "Below lay islands in a blue sea, green hills and little harbours. One great mountain wore a cap of snow.",
@@ -6419,7 +6422,7 @@ const KIT_LITTLE = {
         },
         "forest": {
                 "air": "Below, the forest spread out like a deep green sea. Its tallest trees rocked gently. A river shone through the middle.",
-                "ground": "The trees grew taller and closer together, and the light turned green. The forest smelled of earth and leaves and rain."
+                "ground": "The trees seemed taller and taller, and closer together, and the light turned green. The forest smelled of earth and leaves and rain."
         },
         "river": {
                 "air": "Below, the river wound away like a ribbon of light. It curved round fields, and under bridges. It wound on and on, to the sea.",
