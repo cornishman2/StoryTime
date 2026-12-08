@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.69';
+const APP_VERSION = '4.70';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1863,6 +1863,25 @@ function reportToMuse() {
         location.href = long ? short : url;
     }, 'Type your PIN to report this story to Muse.');
 }
+/** V4.70: Customise by email (Laurence's design, customise-protocol.md). The family sets the feel, then taps "Send it to the Story Fairy": the wishes, the story and the same rebuild footer as a report go to the support address, and the customised story is emailed back. Behind the PIN, like reporting: it leaves the phone. No other AI is involved. */
+const customiseWishes = () => {
+    const d = (imp && imp.dials) || {}, w = FEELS.filter(f => d[f[0]]).map(f => (d[f[0]] > 0 ? 'More ' : 'Less ') + f[1].toLowerCase()), x = ((imp && imp.extra) || '').trim();
+    const lines = ['Our wishes for this story: ' + (w.length ? w.join(', ') + '.' : 'none in particular: the story just as it is, made even better.')];
+    if (x) lines.push('Anything else: ' + x);
+    return lines.join('\n');
+};
+const customiseDetails = s => { const d = (imp && imp.dials) || {}, flags = {}; FEELS.forEach(f => flags[f[0]] = d[f[0]] || 0); const x = ((imp && imp.extra) || '').trim(); return storyDetails(s) + '\nFeel flags: ' + JSON.stringify(flags) + (x ? '\nAnything else: ' + x : ''); };
+const customiseText = s => customiseWishes() + '\n\n' + storyText(s) + '\n\n— — —\n' + customiseDetails(s) + '\n';
+const customiseUrl = s => { const subj = 'Story Fairy customise: ' + s.title, body = customiseText(s); return { url: 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body), short: 'mailto:' + REPORT_TO + '?subject=' + encodeURIComponent(subj) }; };
+function sendToStoryFairy() {
+    if (!cur) return;
+    const s = cur, back = screen, { url, short } = customiseUrl(s), long = url.length >= 18000;   // the same limit as reporting: past this, a link may not carry the words, so they are copied instead
+    requirePin(() => {
+        if (screen !== back) { screen = back; render(); }   // back to the Customise screen first, as reportToMuse does
+        copyText(customiseText(s), long ? 'Copied: the story is too long for the email to carry itself, so paste it into the email' : 'Copied too: if the email opens empty, paste it in');
+        location.href = long ? short : url;
+    }, 'Type your PIN to send the story to the Story Fairy.');
+}
 function aiWaiting() { return saved.filter(s => s.aiAt && Date.now() - s.aiAt < 3 * 86400000).sort((a, b) => b.aiAt - a.aiAt)[0] || null; }
 function aiWaitingBanner(s) {
     const w = s || aiWaiting(); if (!w) return '';
@@ -2152,13 +2171,10 @@ function improveHtml() {
       <input class="inp" maxlength="140" placeholder="Anything else? (optional)" value="${esc(imp.extra || '')}" oninput="imp.extra=this.value;imp.copied=false">
       ${step(2, 'Your story')}
       <div class="impbox">${esc(storyText(cur))}</div>
-      ${step(3, 'Send it to an AI')}
-      <p class="hint" style="margin-top:0">The story goes with instructions for the AI. <b>Claude is best for the words.</b> WhatsApp lets you choose a chat.</p>
-      <p class="hint">If the story is not already in the box, press and hold in the box and tap <b>Paste</b>. It is copied, ready. When the reply comes, copy <b>the whole reply</b>.</p>
-      <p class="hint">Another AI will rewrite the story with your changes. It usually does a lovely job, but it can make mistakes, so have a quick read before bedtime.</p>
-      ${aiButtons('impSend')}
-      <button class="small" style="margin:10px 0 0" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Just copy it'}</button>
-      <p class="hint">Claude can't draw pictures. For a picture, see step 5.</p>
+      ${step(3, 'Send it to the Story Fairy')}
+      <p class="hint" style="margin-top:0">The Story Fairy will email your customised story back, usually within the hour. The story in the app is always there for tonight.</p>
+      <p class="hint">Do have a quick read before bedtime.</p>
+      <button class="btn wide" onclick="sendToStoryFairy()">📮 Send it to the Story Fairy</button>
       ${step(4, 'Paste the customised story')}
       <p class="hint" style="margin-top:0">⚠️ The AI rewrites the story. Please read it ${storyIsAdult(cur) ? 'before sharing it' : 'before reading it aloud'}.</p>
       <button class="btn wide" onclick="impPasteStory()">📥 Paste the AI's reply here</button>
@@ -4000,7 +4016,7 @@ const TOURS_LIST = [
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
     { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'Tap Improve, at the top, to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one, if you like: choose the feel, such as funny or exciting. Step two: tap Copy the story for the AI.' },
-    { target: () => $q('.grid.g2 .btn'), say: 'Step three: choose where to send it: Claude, ChatGPT, Gemini, or a WhatsApp chat. Send it there. Claude is best for the words: it keeps the story the right length, and keeps your family traditions. If the story is to be told in rhyme, it turns it into verse. Then copy its reply.' },
+    { target: () => $q('button[onclick="sendToStoryFairy()"]'), say: 'Step three: tap Send it to the Story Fairy. Your own email app opens, with the story and your wishes ready to send. The Story Fairy emails your customised story back, usually within the hour. Then copy it from the email.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step four: come back here and tap Paste the reply here. A green line tells you it looks good.' },
     { target: () => $q('.impframe'), say: 'Step five: add a picture. ChatGPT is best for pictures. Copy the picture request, paste it into ChatGPT, and then paste the picture here, or choose it from your phone. A story can have several pictures. They come up as the story is read.' },
     { target: () => $q('#imp-save'), say: 'Step six: save. If the story has your recording, you are told which parts need recording again.' },
