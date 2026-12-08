@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.68';
+const APP_VERSION = '4.69';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1647,7 +1647,7 @@ function buildHtml() {
         () => whoRowHtml(),
         () => `<h2 class="lab">Where?</h2>${placeTilesHtml(kit)}${choice.problem === 'shrinkgiant' && choice.place !== 'fairyland' ? rowNote('The Shrinking Giant lives in Fairy Land, so this story goes there.') : ''}${seasonTop() ? seasonRowHtml() : ''}`,
         () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && fitsPlace(k, choice.place)); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3') : ''; }).join('')}`,
-        () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Improve, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
+        () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Customise, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
         () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport === 'none' && choice.place && !NEAR_PLACES.includes(choice.place) ? rowNote('A faraway place needs a journey, so one is picked for you.') : ''}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
@@ -1794,7 +1794,8 @@ const feelText = (s, i) => {
     const lines = FEELS.filter(f => d[f[0]]).map(f => '- ' + T[f[0]][d[f[0]] > 0 ? 1 : 0]);
     if (ex) lines.push('- The person asking also says: ' + ex);
     if (!lines.length) return '';
-    return 'The person asking would like these changes:\n' + lines.join('\n') + '\n' + (storyIsAdult(s) ? '- Whatever they ask, keep it affectionate, never cruel, and nothing rude or crude: it must be safe to show anyone.\n' : '- Whatever they ask, it is still a bedtime story for a young child: never frightening, never unkind, and the ending stays calm and sleepy.\n') + '\n';
+    // V4.69 (the Customise rebrand): a chosen feel or a written wish is the AI's FIRST job. It outranks the polish-only defaults (polish only, invent nothing, keep the length) where they conflict; the polish rules still govern everything the wish does not touch, and the bedtime rails below stay absolute whatever is asked. With no wish, feelText is '' as before, so the assembled prompt is unchanged.
+    return 'FIRST, THE CHANGES ASKED FOR. The person asking has chosen the changes below on purpose, and they come before the polish-only instruction above: where a change conflicts with "polish only, invent nothing, keep it about the same length", follow the change instead - making the story different in the ways asked for IS the job. Three rails hold, whatever is asked: the closing lines stay exactly as they stand and the final goodnight stays the very last line; the story stays recognisably the story that was made, with the same heroes, the same adventure and the facts in the fact sheet kept; and nothing frightening or grown-up comes in unless the person asking has asked for it.\n' + 'The person asking would like these changes:\n' + lines.join('\n') + '\n' + (storyIsAdult(s) ? '- Whatever they ask, keep it affectionate, never cruel, and nothing rude or crude: it must be safe to show anyone.\n' : '- Whatever they ask, it is still a bedtime story for a young child: never frightening, never unkind, and the ending stays calm and sleepy.\n') + '\n';
 };
 const ADULT_INTRO = 'Please improve this story for grown-ups to enjoy. It is a light-hearted, affectionate story about a real adult friend, made with a children\'s story app, so rewrite it for an adult reader: witty and warm, gently teasing their real traits, and good to read aloud.';
 const forAdult = (s, t) => !storyIsAdult(s) ? t : t.replace('Please improve this bedtime story for young children, so that it is a better story and flows smoothly when read aloud.', ADULT_INTRO)
@@ -1866,7 +1867,7 @@ function aiWaiting() { return saved.filter(s => s.aiAt && Date.now() - s.aiAt < 
 function aiWaitingBanner(s) {
     const w = s || aiWaiting(); if (!w) return '';
     return `<div class="aiwait"><div><b>Back from the AI?</b><span>"${esc(w.title)}"</span></div>
-      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="aiPasteBack('${w.id}')">📥 Paste the improved story</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture('${w.id}')">🖼️ Add the picture</button></div></div>`;
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="flex:1;margin:0" onclick="aiPasteBack('${w.id}')">📥 Paste the customised story</button><button class="btn" style="flex:1;margin:0" onclick="choosePicture('${w.id}')">🖼️ Add the picture</button></div></div>`;
 }
 function aiSendCur(to) { const s = saved.find(x => x.id === (cur && cur.id)); if (!s) return; sheetClose(); aiGate(() => sendToAI(to, aiFor(s) + aiFacts(s.plan ? s : cur) + storyText(s))); }
 function improveWithAI() {
@@ -1875,11 +1876,11 @@ function improveWithAI() {
     if (!s) s = keepStory(cur, { plan: cur.plan, segs: cur.segs, choice: cur.choice });   // keep it, so it's easy to find again
     s.aiAt = Date.now(); LS.set('saved', saved); cur = Object.assign({}, s, { fromSaved: true });
     copyText(aiFor(s) + storyText(s), 'Story copied');
-    document.getElementById('sheet-in').innerHTML = `<h3>✨ Improve with AI</h3>
+    document.getElementById('sheet-in').innerHTML = `<h3>✨ Customise with AI</h3>
       <p>The story is copied, with instructions for the AI. It's also kept in My Stories.</p>
       <ol class="steps"><li>Choose where to send it below (<b>Claude</b> is best for the words). If the message box is empty, <b>press and hold</b> in it and tap <b>Paste</b>. Send it.</li>
         <li>When the new story appears, <b>copy the whole reply</b> (the copy button under it).</li>
-        <li>Come back here and tap <b>📥 Paste the improved story</b>.</li>
+        <li>Come back here and tap <b>📥 Paste the customised story</b>.</li>
         <li>For a picture too: tap <b>🎨 Copy picture request</b> under the story, paste it into <b>ChatGPT</b> (Claude can't draw), then save the picture and tap <b>🖼️ Add the picture</b>.</li></ol>
       <div style="margin:12px 0">${aiButtons('aiSendCur')}</div>
       <div class="acts"><button onclick="sheetClose();render()">OK</button></div>`;
@@ -1897,10 +1898,10 @@ async function aiPasteBack(id) {
             if (tooChoppy({ paras: r.paras })) r.paras = joinParts(r.paras, Math.max(s.paras.length, Math.ceil(r.paras.join(' ').split(/\s+/).length / 90)));
             editDraft.title = r.title; editDraft.paras = r.paras; editDraft.changes = r.changes || '';
             await editSave(true);
-            if (r.changes) sheet('Improved version saved', `<b>What the AI changed:</b> ${esc(r.changes)}<br><br>To check or change it, tap 📋 and then Edit.`, 'Read it now', () => readFrom(0));
-            else toast('Improved version saved');
+            if (r.changes) sheet('Customised version saved', `<b>What the AI changed:</b> ${esc(r.changes)}<br><br>To check or change it, tap 📋 and then Edit.`, 'Read it now', () => readFrom(0));
+            else toast('Customised version saved');
         } else { go('edit'); toast(t ? "That doesn't look like a story: paste it below" : 'Press and hold in the box, then tap Paste'); }
-    }, 'Type your PIN to add the improved version');
+    }, 'Type your PIN to add the customised version');
 }
 /** How someone looks, for pictures: what a grown-up wrote, or a built-in description. */
 function lookOf(name, friendObj) {
@@ -2124,7 +2125,7 @@ const impHasStory = () => { if (!imp.text.trim()) return false; const st = impSt
 const impHasPic = () => !!imp.pic;
 function impSaveBtn(b) {
     const s = impHasStory(), p = impHasPic();
-    b.disabled = !(s || p); b.textContent = s && p ? 'Save the story and picture' : s ? 'Save the improved story' : p ? 'Save the picture' : 'Save';
+    b.disabled = !(s || p); b.textContent = s && p ? 'Save the story and picture' : s ? 'Save the customised story' : p ? 'Save the picture' : 'Save';
 }
 function impMyself() { imp.text = storyText(cur); imp.changes = ''; render(); setTimeout(() => { const b = document.getElementById('imp-text'); if (b) b.focus(); }, 50); }
 async function impSetPic(blob) {
@@ -2143,10 +2144,10 @@ function improveHtml() {
     if (!cur || !imp) return homeHtml();
     const showOld = false, nPics = (cur.pic ? 1 : 0) + (cur.morePics || []).length;
     const step = (n, t) => `<h2 class="step"><span>${n}</span>${t}</h2>`;
-    return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Improve the story</h1></div>
+    return `<div class="top"><button class="back" onclick="impCancel()" aria-label="Back">←</button><h1>Customise the story</h1></div>
       ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 This story is to be told in rhyme: the AI will turn it into verse.</div>` : ''}
       ${step(1, 'Choose the feel (optional)')}
-      <p class="hint" style="margin-top:0">Leave these alone for the usual improvements. ${storyIsAdult(cur) ? 'This story is about a grown-up, so the AI writes it for adults.' : 'Even on More, it stays a gentle bedtime story.'}</p>
+      <p class="hint" style="margin-top:0">Leave these alone and you get the story just as it was made. ${storyIsAdult(cur) ? 'This story is about a grown-up, so the AI writes it for adults.' : 'Even on More, it stays a gentle bedtime story.'}</p>
       ${FEELS.map(([k, l, e]) => `<div class="feel"><span>${e} ${l}</span>${seg([[-1, 'Less'], [0, 'As it is'], [1, 'More']], (imp.dials || {})[k] || 0, `impDial.bind(null,'${k}')`)}</div>`).join('')}
       <input class="inp" maxlength="140" placeholder="Anything else? (optional)" value="${esc(imp.extra || '')}" oninput="imp.extra=this.value;imp.copied=false">
       ${step(2, 'Your story')}
@@ -2154,13 +2155,14 @@ function improveHtml() {
       ${step(3, 'Send it to an AI')}
       <p class="hint" style="margin-top:0">The story goes with instructions for the AI. <b>Claude is best for the words.</b> WhatsApp lets you choose a chat.</p>
       <p class="hint">If the story is not already in the box, press and hold in the box and tap <b>Paste</b>. It is copied, ready. When the reply comes, copy <b>the whole reply</b>.</p>
+      <p class="hint">Another AI will rewrite the story with your changes. It usually does a lovely job, but it can make mistakes, so have a quick read before bedtime.</p>
       ${aiButtons('impSend')}
       <button class="small" style="margin:10px 0 0" onclick="copyForAI()">${imp.copied ? '✓ Copied. Copy again' : '📋 Just copy it'}</button>
       <p class="hint">Claude can't draw pictures. For a picture, see step 5.</p>
-      ${step(4, 'Paste the improved story')}
+      ${step(4, 'Paste the customised story')}
       <p class="hint" style="margin-top:0">⚠️ The AI rewrites the story. Please read it ${storyIsAdult(cur) ? 'before sharing it' : 'before reading it aloud'}.</p>
       <button class="btn wide" onclick="impPasteStory()">📥 Paste the AI's reply here</button>
-      <textarea class="inp" id="imp-text" rows="10" placeholder="The improved story will appear here." oninput="impTyped(this.value)">${esc(imp.text)}</textarea>
+      <textarea class="inp" id="imp-text" rows="10" placeholder="The customised story will appear here." oninput="impTyped(this.value)">${esc(imp.text)}</textarea>
       <p class="hint" id="imp-status">${impStatus()}</p>
       <button class="small" style="margin-top:2px" onclick="impMyself()">✏️ Or edit the story myself</button>
       ${step(5, 'Add the picture')}
@@ -2201,9 +2203,9 @@ function storyTools() {
     document.getElementById('sheet-in').innerHTML = `<h3>More for this story</h3>
       <div class="tsize"><span>Text size</span><button onclick="fontStep(-2)" aria-label="Smaller text">A−</button><button onclick="fontStep(2)" aria-label="Bigger text">A+</button></div>
       <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('edit')"><span class="e">✏️</span><span><b>Edit the story</b><span>Change any words. Needs your PIN.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste an improved version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();editStory('paste')"><span class="e">📥</span><span><b>Paste a customised version</b><span>For example, the AI's reply. Needs your PIN.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur),'Story copied')"><span class="e">📋</span><span><b>Copy the story</b><span>The words, ready to paste anywhere.</span></span></button>
-      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to improve it')"><span class="e">🤖</span><span><b>Copy for an AI: improve the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
+      <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(aiImprove(cur)+storyText(cur),'Copied, asking the AI to customise it')"><span class="e">🤖</span><span><b>Copy for an AI: customise the story</b><span>The AI may cut or rework parts that feel pointless, but keeps the heroes, the adventure and your family traditions. Paste its reply back in here.</span></span></button>
       <button class="row" style="display:none" onclick=""><span class="e">🪶</span><span><b>Copy for an AI: smooth the wording</b><span>Lighter: the same story and events, just better wording.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();copyText(storyText(cur)+'\\n\\n---\\n'+storyDetails(cur),'Copied, with the details')"><span class="e">🧩</span><span><b>Copy with details</b><span>Adds the choices and story pieces, so a rough patch can be fixed in the app itself.</span></span></button>
       <button class="row" style="margin:8px 0" onclick="sheetClose();pictureHelp()"><span class="e">🎨</span><span><b>Copy picture request</b><span>For ChatGPT (best for pictures): describes everyone, so pictures stay the same.</span></span></button>
@@ -2223,7 +2225,7 @@ function editHtml() {
     const head = `<div class="top"><button class="back" onclick="editCancel()" aria-label="Back">←</button><h1>${d.mode === 'paste' ? 'Paste a new version' : 'Edit the story'}</h1></div>`;
     const voiceNote = v ? `<p class="hint">🎙️ This story has ${esc(v.by)}'s voice. Parts you change will need recording again; the rest keep the voice.</p>` : '';
     if (d.mode === 'paste') return head + voiceNote + `
-      <p class="hint">Paste the improved story below: the title on the first line, then the paragraphs with a blank line between them.</p>
+      <p class="hint">Paste the customised story below: the title on the first line, then the paragraphs with a blank line between them.</p>
       <button class="btn" onclick="pasteFromClipboard()">📋 Paste from the clipboard</button>
       <textarea class="inp edit" id="paste-box" rows="14" placeholder="Paste the story here" oninput="editDraft.paste=this.value">${esc(d.paste)}</textarea>
       <button class="go" onclick="pasteUse()">Use this version</button>
@@ -2322,14 +2324,14 @@ function storyHtml() {
 </div>
       <div class="sbar4">
         <button class="sb${isSaved ? ' on' : ''}" onclick="${isSaved ? 'savedInfo()' : 'toggleSave()'}"><span class="e">${isSaved ? '✅' : '❤️'}</span><span>${isSaved ? 'Saved ▾' : 'Save'}</span></button>
-        <button class="sb${needsImprove(cur) ? ' glow' : ''}" onclick="openImprove()"><span class="e">✨</span><span>${cur.edited ? 'Improve again' : 'Improve'}</span></button>
+        <button class="sb${needsImprove(cur) ? ' glow' : ''}" onclick="openImprove()"><span class="e">✨</span><span>${cur.edited ? 'Customise again' : 'Customise'}</span></button>
         <button class="sb" onclick="startRecord()"><span class="e">🎙️</span><span>${cur.voice && cur.voice.parts.length >= cur.paras.length + 1 ? 'Record again' : cur.voice ? 'Finish recording' : 'Record'}</span></button>
         <button class="sb" onclick="sendFromStory()"><span class="e">📤</span><span>Send</span></button>
         <button class="sb play" id="readbtn" onclick="paused ? resumeReading() : reading ? 0 : readFrom(0)" aria-label="${cur.voice ? 'Play ' + esc(cur.voice.by) + "'s reading" : 'Read to me'}"><span class="e">▶</span><span>Play</span></button>
       </div>
-      ${needsImprove(cur) ? `<p class="shint">✨ Stories are even better after <b>Improve</b>.</p>` : ''}
-      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Improved · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
-        ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Improve</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
+      ${needsImprove(cur) ? `<p class="shint">✨ Want it funnier, spookier, gentler? Tap <b>Customise</b>.</p>` : ''}
+      <div class="story" id="story">${cur.pic ? `<img class="spic" data-pic="${cur.id}" alt="">` : ''}<h1 class="t">${esc(cur.title)}</h1><div class="meta">${cur.from ? esc(cur.from) + ' · ' : ''}${cur.edited ? '✏️ Customised · ' : ''}${v ? '🎙️ Read by ' + esc(v.by) + ' · ' : ''}about ${storyMins(cur.paras)} minute${storyMins(cur.paras) > 1 ? 's' : ''}${saved.some(s => s.id === cur.id) ? ' · ' + whenText((saved.find(s => s.id === cur.id) || {}).changed || cur.time) : ''}</div>
+        ${cur.plan && cur.plan.tell === 'rhyme' && !cur.edited ? `<div class="remake">🎵 To hear it in rhyme, tap <b>✨ Customise</b> below: the AI turns it into verse, and you paste it back in. Or just read it as it is.</div>` : ''}
         ${whoLine(cur)}
         ${(() => { const more = cur.morePics || [], n = cur.paras.length, at = {};
             more.forEach((pk, j) => { let i = Math.round((j + 1) * n / (more.length + 1)); i = Math.max(1, Math.min(n - 1, i)); while (at[i] && i < n - 1) i++; at[i] = pk; });
@@ -2720,7 +2722,7 @@ function stillIn(s, name) {
 function whoLine(s) {
     const who = whoList(s); if (!who.length) return '';
     const inIt = s.edited ? who.filter(n => stillIn(s, n)) : who, out = who.filter(n => !inIt.includes(n));
-    return `<div class="wholine">👥 ${esc(andList(inIt))}${out.length ? `<br><span class="leftout">The AI left out ${esc(andList(out))}. If the children want them, improve it again.</span>` : ''}</div>`;
+    return `<div class="wholine">👥 ${esc(andList(inIt))}${out.length ? `<br><span class="leftout">The AI left out ${esc(andList(out))}. If the children want them, customise it again.</span>` : ''}</div>`;
 }
 /** A story Story Fairy made that hasn't been through an AI yet (classic tales and stories people send are already finished). */
 const needsImprove = s => !!s && s.kind !== 'classic' && !s.edited && !s.from && !s.reviewing && !!s.plan;
@@ -2729,9 +2731,9 @@ function improveFirst(s, go) {
     let seen = false; try { seen = localStorage.getItem('sf_improveTip') === '1'; localStorage.setItem('sf_improveTip', '1'); } catch (e) { }
     if (seen || !needsImprove(s)) return go();
     document.getElementById('sheet-in').innerHTML = `<h3>A little tip</h3>
-      <p>You can improve a story with an AI first if you like. ${s.voice ? 'You would need to record it again afterwards.' : 'If you do, it is best before you record or send it.'} This tip won't show again.</p>
+      <p>You can customise a story with an AI first if you like. ${s.voice ? 'You would need to record it again afterwards.' : 'If you do, it is best before you record or send it.'} This tip won't show again.</p>
       <button class="go" onclick="sheetClose();improveGo()">Carry on</button>
-      <div class="acts"><button onclick="sheetClose();openImprove()">✨ Improve first</button></div>`;
+      <div class="acts"><button onclick="sheetClose();openImprove()">✨ Customise first</button></div>`;
     window.improveGo = go;
     document.getElementById('sheet').classList.add('show');
 }
@@ -2891,7 +2893,7 @@ function expandHtml(s) {
       <label class="lab2">Title</label><input class="inp" maxlength="100" value="${esc(s.title)}" onchange="setTitle('${s.id}',this.value)">
       <label class="lab2">How it was made</label>
       <div class="chtable">${choicesFull(s).map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
-      ${s.edited ? `<p class="hint">✏️ The words were changed after it was made (improved or edited).</p>` : ''}
+      ${s.edited ? `<p class="hint">✏️ The words were changed after it was made (customised or edited).</p>` : ''}
       ${canRemake ? `<button class="btn wide" onclick="startRemake('${s.id}')">✏️ Change the choices</button>` : ''}
       <label class="lab2">Pictures${pics.length ? ` (${pics.length})` : ''}</label>
       <div class="picstrip">${pics.map(p => `<button onclick="picMenu('${s.id}','${p.k}')">${p.cover ? '<i>Cover</i>' : ''}<img data-pk="${p.k}" data-v="${p.t}" alt=""></button>`).join('')}
@@ -2931,7 +2933,7 @@ function startRemake(id) {
 function remakeCancel() { const id = remakeFrom; remakeFrom = null; libFolder = (saved.find(s => s.id === id) || {}).folder || null; libOpen = id; go('saved'); }
 function remakeAsk() {   // always ask: keep the old one, or replace it
     const old = saved.find(s => s.id === remakeFrom); if (!old) return remakeNew();
-    const warn = [old.voice ? `${esc(old.voice.by)}'s recording will be deleted` : '', old.edited ? 'the improvements and edits will be lost' : '', old.pic ? 'the pictures are kept' : ''].filter(Boolean);
+    const warn = [old.voice ? `${esc(old.voice.by)}'s recording will be deleted` : '', old.edited ? 'the customised words and edits will be lost' : '', old.pic ? 'the pictures are kept' : ''].filter(Boolean);
     document.getElementById('sheet-in').innerHTML = `<h3>✨ New choices for "${esc(old.title)}"</h3><p>What would you like to do with the old story?</p>
       <button class="row" style="margin:6px 0" onclick="sheetClose();remakeNew()"><span class="e">📚</span><span><b>Keep it, and make a new version</b><span>Both stories will be in "${esc((folders.find(f => f.id === old.folder) || {}).name || 'My Stories')}"</span></span></button>
       <button class="row" style="margin:6px 0" onclick="sheetClose();remakeReplace()"><span class="e">🔁</span><span><b>Replace the old story</b><span>The old words are gone for good${warn.length ? ': ' + warn.join(', ') : ''}</span></span></button>
@@ -2949,7 +2951,7 @@ function remakeNew() {
 function remakeReplace() {
     const old = saved.find(s => s.id === remakeFrom); if (!old) return;
     const warn = [old.voice ? `<b>${esc(old.voice.by)}'s recording will be deleted</b>, because the words will be different.` : '',
-        old.edited ? '<b>The improvements and edits will be lost.</b>' : '', old.pic ? 'The pictures are kept, but they may not match the new story.' : ''].filter(Boolean).join('<br>');
+        old.edited ? '<b>The customised words and edits will be lost.</b>' : '', old.pic ? 'The pictures are kept, but they may not match the new story.' : ''].filter(Boolean).join('<br>');
     sheet(`Replace "${esc(old.title)}"?`, `The story will be written again with the new choices. The old words can't be got back.${warn ? '<br><br>' + warn : ''}<br><br>To keep the old one, choose "Make a new version" instead.`, 'Replace it', async () => {
         const st = buildStoryChecked(choice); countStory();
         if (old.voice) { for (const k of old.voice.parts) await audioDel(old.id + '|' + k); delete old.voice; }
@@ -2978,9 +2980,9 @@ function historyRows(s) {
     else if (h.made && savedAt && Math.abs(savedAt - h.made) > 5 * 60000) rows.push(['Created', niceWhen(h.made)]);
     if (savedAt && !s.pending) rows.push(['Saved', niceWhen(savedAt)]);
     if (h.remade) rows.push(['Choices changed', niceWhen(h.remade)]);
-    if (h.improved) rows.push(['Improved', niceWhen(h.improved)]);
+    if (h.improved) rows.push(['Customised', niceWhen(h.improved)]);
     if (h.edited) rows.push(['Edited', niceWhen(h.edited)]);
-    if (s.edited && !h.improved && !h.edited) rows.push(['Improved or edited', 'Yes (before dates were kept)']);
+    if (s.edited && !h.improved && !h.edited) rows.push(['Customised or edited', 'Yes (before dates were kept)']);
     if (s.voice) rows.push(['Recorded', 'by ' + s.voice.by + (h.recorded ? ', ' + niceWhenIn(h.recorded) : '')]);
     if (h.read) rows.push(['Read', `${timesText(h.read.n)}, last ${niceWhenIn(h.read.at)}${h.read.how ? ' (' + h.read.how + ')' : ''}`]);
     if (h.sent) rows.push(['Sent', `${h.sent.how}, ${niceWhenIn(h.sent.at)}${h.sent.n > 1 ? ' (' + timesText(h.sent.n) + ')' : ''}`]);
@@ -3473,7 +3475,7 @@ function audioNotReady(id) {
     const total = s.paras.length + 1, have = s.voice ? s.voice.parts.length : 0, missing = total - have, none = !have;
     document.getElementById('sheet-in').innerHTML = `<h3>🎧 First, record ${none ? 'the story' : 'the missing parts'}</h3>
       <p>"Send the recording" sends one sound file of <b>your voice</b> reading the story. The phone's own reading voice can't be saved as a sound file, so every part needs recording first.</p>
-      <p>${none ? `Nothing is recorded yet: the story has ${total} parts, including the title.` : `${have} of ${total} parts are recorded. ${missing === 1 ? '1 part still needs' : missing + ' parts still need'} your voice${s.edited ? ' (probably because the story was improved after recording)' : ''}.`}</p>
+      <p>${none ? `Nothing is recorded yet: the story has ${total} parts, including the title.` : `${have} of ${total} parts are recorded. ${missing === 1 ? '1 part still needs' : missing + ' parts still need'} your voice${s.edited ? ' (probably because the story was customised after recording)' : ''}.`}</p>
       <button class="go" style="margin-top:6px" onclick="sheetClose();recordRest('${id}')">🎙️ Record ${none ? 'the story' : missing === 1 ? 'the missing part' : 'the missing parts'} now</button>
       <div class="acts"><button onclick="sendStory('${id}')">Back</button><button onclick="sheetClose()">Not now</button></div>`;
 }
@@ -3654,7 +3656,7 @@ function kidCardHtml(c) {
       <p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
       <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
       <p>This person is:</p>${seg([['', 'A child'], ['adult', 'A grown-up']], c.adult ? 'adult' : '', `kidAdult.bind(null,'${c.id}')`)}
-      <p class="hint" style="margin-top:4px">For a grown-up, Improve with AI rewrites the story for adults to enjoy.</p>
+      <p class="hint" style="margin-top:4px">For a grown-up, Customise with AI rewrites the story for adults to enjoy.</p>
       <p>A pet or favourite toy, to be the Friend in stories (optional)</p><input class="inp" maxlength="16" placeholder="Its name" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
       <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
       <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}
@@ -3801,7 +3803,7 @@ function personCardHtml(c) {
       ${personPart(c.id, 'about', '👤 About', `<p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
         <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
         <p>Age group:</p>${seg(AGES.map(k => [k, AGE_LABEL[k]]), ageOf(c), `kidAgeSet.bind(null,'${c.id}')`)}
-        <p class="hint" style="margin-top:4px">Stories and Improve with AI are pitched at the youngest hero. Some adventures are only for older children.</p>
+        <p class="hint" style="margin-top:4px">Stories and Customise with AI are pitched at the youngest hero. Some adventures are only for older children.</p>
         <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
         ${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}`)}
       ${c.adult ? personPart(c.id, 'along', `🧚 In the children's stories${c.along ? ': comes along' : ''}`, `<p class="hint" style="margin-top:0">A grown-up who can come along on the children's adventures whenever you choose them in Make. One grown-up at a time.</p>
