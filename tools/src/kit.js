@@ -2578,19 +2578,26 @@ const KIT_LITTLE = {
             label: "Lost Lullaby",
             emoji: "🎵",
             title: "{Name} and the Lost Lullaby",
+            tripLead: ["Today {tThey} had planned a trip to {dest} to see another friend, {helperName}. And now it was time to leave."],   // V4.77: the visit is the trip's purpose, in Laurence's own line (his second lullaby reader pass: "Today they had planned a trip to the forest to see another friend Old Owl") - the helper is expecting them, which her seed then shows
+            softHome: { train: "Then {tThey} climbed back aboard the steam train, and chugged home through the night. The magic had softened the clickety-clack into a little lullaby. Slicky-slack, slicky-slack, we're coming back." },   // V4.77: at the story's edge the homeward sound soothes rather than clatters (Laurence's sketch: "Slicky Slack we're coming back"); the first sentence stands verbatim from the stock home, so the farewell and favourite-part passes still find the home paragraph by its head
+            wonNaughty: [[
+                "\"Hello, {naughty},\" said {Name}. \"We are sorry to hurry past. We are looking for a lost note. It is the last note of the lullaby, and the softest of all. Have you heard it?\"",
+                "And the grumpy troll smiled the biggest, happiest smile you've ever seen. \"I would love to help you find it,\" {nhe} said. \"I would hate for {place} to lose its lullaby.\""
+            ]],   // V4.77: the river pattern, written for this errand (Laurence's second lullaby reader pass, under his concurrence rule): greet him, explain the lost note, ask; he agrees from his own feeling - he would hate for the place to lose its lullaby. Not the teddy's line: the lost thing here is a note
+            at: { forest: { seed: ["Nearby lived {helper}. {HShe} was sitting high in the old oak tree, watching for {tThem}. {HShe} knew {tThey} {tWere} coming to see {hher}. Then {hshe} came along with {tThem}."] } },   // V4.77: Old Owl is expecting them and watching for them (Laurence's line); the seed keeps the class 38/51/56 shape - met in her place, joins with "came along with", promises no help
             start: [
                 "Every night, the Lullaby Bird sang a song that sent all of {place} to sleep. But tonight, there was no song at all. The Lullaby Bird sat on her branch, looking puzzled. \"My notes have blown away,\" she said."
             ],
             search: [
                 "So {Name} went looking for the lost notes. The first was hiding near {spot1}. It sounded like \"La\". The second was hiding by {spot2}. It sounded like \"Loo\". And the third was hiding by {spot3}. It sounded like \"Lee\".",
-                "{Name} lined the three notes up in a row, La, loo and lee, and counted them, very carefully. \"One, two, three,\" said {Name}. \"But a lullaby needs four. There is one more note to find!\""
+                "{Name} lined the three notes up in a row, La, Loo and Lee, and counted them, very carefully. \"One, two, three,\" said {Name}. \"But a lullaby needs four. There is one more note to find!\""
             ],
             helper: [
                 "{helper} came along, and smiled. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy. It will only settle in the cosiest place of all. And the cosiest place {inPlace} is {snug}.\" \"Then it has gone to {snug}!\" said {Name}. \"Of course!\" said {helper}.",
                 "{helper} came along, and smiled. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. It will only settle where everything sleeps. And everything sleeps deepest at {snug}, the cosiest place {inPlace}.\" \"Then it has gone to {snug}!\" said {Name}. \"The cosiest place!\" said {helper}."
             ],
             solve: [
-                "There it was, curled up by {snug}, fast asleep. It sounded like \"Hmmm\". {Name} carried it back. {Name} gave all the notes to the Lullaby Bird. The bird fluffed her feathers, and sang: \"La, loo, lee, hmmm...\" It was the softest, sweetest song in the world. It was so soft that the Lullaby Bird's own eyes began to close. She sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
+                "After a short walk, {tThey} found {snug}. Curled up there, fast asleep, was the last lost note. It sounded like \"Hmmm\". {Name} carried it back. {Name} gave all the notes to the Lullaby Bird. The bird fluffed her feathers, and sang: \"La, Loo, Lee, Hmmm...\" It was the softest, sweetest song in the world. It was so soft that the Lullaby Bird's own eyes began to close. She sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
             ],
             solveTags: [
                 ["singsong", "party", "dance", "fireworks"]
@@ -2601,15 +2608,15 @@ const KIT_LITTLE = {
                 "a tiny humming sound: the last lost note, drifting away, too quick and too quiet to follow"
             ],
             setback: [   // V4.11: the drop-and-catch setback is extinct (Muse takeover, Step 3 loop 3): it restaged the adventure's own loss (notes lost, then caught again) as a mid-story beat
-                "{Name} hummed the notes together, to see how they sounded. \"Lee, la, loo.\" That wasn't right. \"Loo, lee, la.\" That wasn't right either. \"It still doesn't sound like a lullaby,\" said {Name}, puzzled.",
-                "But {tThey} {tWere} so sleepy that the notes kept getting all muddled up. Was it La, loo, lee? Or lee, loo, la? {Name} gave a great big yawn, and a sleepy little stretch."   // V4.76: the muddle's cause is the party's own sleepiness - the line's subject was {tEvery}, which the place-folk swap rewrote into an unintroduced crowd ("the forest animals were so sleepy...") and spent as a cause (Laurence's lullaby reader pass: a crowd cannot be spent before it has been brought on)
+                "{Name} hummed the notes together, to see how they sounded. \"Lee, La, Loo.\" That wasn't right. \"Loo, Lee, La.\" That wasn't right either. \"It still doesn't sound like a lullaby,\" said {Name}, puzzled.",
+                "But {tThey} {tWere} so sleepy that the notes kept getting all muddled up. Was it La, Loo, Lee? Or Lee, Loo, La? {Name} gave a great big yawn, and a sleepy little stretch."   // V4.76: the muddle's cause is the party's own sleepiness - the line's subject was {tEvery}, which the place-folk swap rewrote into an unintroduced crowd ("the forest animals were so sleepy...") and spent as a cause (Laurence's lullaby reader pass: a crowd cannot be spent before it has been brought on)
             ],
             refrainIntro: "{Name} hummed the three notes together, the way the Lullaby Bird sang them every night.",   // V4.76: the refrain's own introduction, at its occasion (Laurence's lullaby reader pass, the museum's refrain-timing principle): the generic journey-song introduction ("knew a little song for a journey like this") named a journey that had not begun. The engine seats this and the first appearance just after the count, when the three notes are found and the fourth is known missing
             feelSwap: [["What if we can't do it?", "What if we can't find it?"]],   // V4.76: the worry names its object (the museum's V4.50 shape, carried to this adventure): at the worry's place in the story the party holds three notes and knows the fourth is missing, so what they fear is not finding it - "can't do it" feared nothing in particular, and the thread of the search was lost there (Laurence stopped reading at this beat)
             refrain: [
-                "{Name} hummed softly to {him}self, \"La, loo and lee, where can the lost notes be?\"",
-                "\"La, loo and lee,\" sang {Name}, a little bit sadly. \"Where can the lost notes be?\"",
-                "\"La, loo and lee,\" sang everyone, softly, softly. \"Now we know where the notes should be.\""
+                "{Name} sang softly to {him}self, \"La, Loo and Lee, where can the lost notes be?\"",   // V4.77: the line carries words, so it is sung - humming is for bare notes; and the notes' names are names, capitalised at every appearance (Laurence's second lullaby reader pass)
+                "\"La, Loo and Lee,\" sang {Name}, a little bit sadly. \"Where can the lost notes be?\"",
+                "\"La, Loo and Lee,\" sang everyone, softly, softly. \"Now we know where the notes should be.\""
             ],
             hard: "The last note had slipped away, and nobody knew where it had gone.",
             part: "Finding the lost notes?",
@@ -3248,10 +3255,10 @@ const KIT_LITTLE = {
         }
     },
     openings: [
-        "Once upon a time, far, far away, there lived {a_hero} called {Name}. {He} lived in {home}. And every day was full of little adventures.",   // V4.47: split for the 18-word rule of thumb (Laurence's second reader pass)
-        "In a quiet corner of the world, where the stars come out early, there lived {a_hero} named {Name}. {He} lived in {home}.",   // V4.47: split, same pass
+        "Once upon a time, far, far away, there lived {a_hero} called {Name}. {He} lived in {homeFirst}. And every day was full of little adventures.",   // V4.47: split for the 18-word rule of thumb (Laurence's second reader pass)
+        "In a quiet corner of the world, where the stars come out early, there lived {a_hero} named {Name}. {He} lived in {homeFirst}.",   // V4.47: split, same pass
         "Not so very long ago, the evening sky was turning pink. And {a_hero} called {Name} was getting ready for an adventure.",   // V4.47: split, same pass
-        "Once upon a time, in a land of soft green hills, there lived {a_hero} called {Name}. {He} lived in {home}."
+        "Once upon a time, in a land of soft green hills, there lived {a_hero} called {Name}. {He} lived in {homeFirst}."
     ],
     rest: [
         "After a while, {Name} sat down for a little rest. {He} had brought a snack in {his} pocket: a crunchy apple and two oat biscuits. {He} munched them slowly, and listened. {sound}",
@@ -3932,6 +3939,7 @@ const KIT_LITTLE = {
     },
     person: {
         home: "the cosy house with the red front door",
+        homeA: "a cosy house, with a red front door",   // V4.77: the first mention takes "a" - the house has not been introduced yet, so "the" presupposes it (Laurence's second lullaby reader pass). Later references keep "the", earned
         bed: "{his} own comfy bed, with its soft, squashy pillow",
         bedMany: "their comfy beds, each with a soft, squashy pillow",   // V4.50: comfy beds, not snug beds (Laurence's third reader pass) - the person bed line only; {snug}, the find's cosy corner, is a different word for a different thing and stays
         traits: [
