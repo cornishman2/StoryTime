@@ -343,7 +343,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.50';
+const APP_VERSION = '4.56';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -784,7 +784,7 @@ function buildStory(o) {
     const inStory = new Set(names.concat(F.name || [], N ? (N.spell ? N.spell.name : N.name) : []).map(s => String(s).toLowerCase()));
     const residents = charsAll().filter(c => !c.spell && c.place === placeK && !inStory.has(c.name.trim().toLowerCase()));
     if (residents.length) { const c = rnd(residents), CT = ctype(c), nm = c.name.toLowerCase().includes(CT.noun) ? c.name : c.name + ' the ' + cap(CT.noun);
-        P = Object.assign({}, P, { helper: ((hs) => hs.length <= 45 ? `${nm}, who lived in ${hs} ${P.inPlace}` : `${nm}, who lived ${P.inPlace}`)(String(c.house || '').trim() || CT.house), helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }
+        P = Object.assign({}, P, { helper: ((hs) => { if (hs.length <= 45) return `${nm}, who lived in ${hs} ${P.inPlace}`; const cut = hs.search(/,| that | and /), head = cut > 10 ? hs.slice(0, cut) : ''; return head ? `${nm}, who lived in ${head} ${P.inPlace}` : `${nm}, who lived in ${hs}`; })(String(c.house || '').trim() || CT.house), helperShort: c.name, hshe: c.pron === 'he' ? 'he' : 'she' }); }   // V4.56: global pass J1 - a long house is trimmed at its first clause joint or carried whole; the seed may not fall back to the bare place (class 72)
     else if (P.helperAlt && inStory.has(P.helperShort.toLowerCase())) P = Object.assign({}, P, { helper: P.helperAlt, helperShort: P.helperAltShort, hshe: P.hsheAlt });
     const themes = (o.themes || []).filter(k => kit.themes && kit.themes[k]).slice(0, 2);
     const pron = sh.fiction ? H.pron : group ? 'they' : (ppl[0].pron === 'he' ? 'he' : 'she');
