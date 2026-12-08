@@ -2629,9 +2629,9 @@ const KIT_LITTLE = {
             refrainIntro: "{Name} hummed the three notes together, the way the Lullaby Bird sang them every night.",   // V4.76: the refrain's own introduction, at its occasion (Laurence's lullaby reader pass, the museum's refrain-timing principle): the generic journey-song introduction ("knew a little song for a journey like this") named a journey that had not begun. The engine seats this and the first appearance just after the count, when the three notes are found and the fourth is known missing
             feelSwap: [["What if we can't do it?", "What if we can't find it?"]],   // V4.76: the worry names its object (the museum's V4.50 shape, carried to this adventure): at the worry's place in the story the party holds three notes and knows the fourth is missing, so what they fear is not finding it - "can't do it" feared nothing in particular, and the thread of the search was lost there (Laurence stopped reading at this beat)
             refrain: [
-                "{Name} sang softly to {him}self, \"La, Loo and Lee, where can the lost notes be?\"",   // V4.77: the line carries words, so it is sung - humming is for bare notes; and the notes' names are names, capitalised at every appearance (Laurence's second lullaby reader pass)
-                "\"La, Loo and Lee,\" sang {Name}, a little bit sadly. \"Where can the lost notes be?\"",
-                "\"La, Loo and Lee,\" sang everyone, softly, softly. \"Now we know where the notes should be.\""
+                "{Name} sang softly, \"La, Loo and Lee.\" And {answerers} answered, \"Where can the lost notes be?\"",   // V4.82: the refrain stands in TWO VOICES in the kit itself - the heroes and companion sing the first line, the rest of the party present (named by the {answerers} token the engine sets from the drawn party) answer with the second. The one-voice appearances that stood here to V4.81 are KILLED: the matrix sweep found the fallback that used them never fired in 572 draws, and the composition that could fire it (a hero entirely alone, no seeded helper) is one this adventure cannot produce. Class 97 guards both sides
+                "\"La, Loo and Lee,\" sang {Name}, a little bit sadly. And {answerers} answered, \"Where can the lost notes be?\"",
+                "\"La, Loo and Lee,\" sang {Name}, softly, softly. And {answerers} answered, \"Now we know where the notes should be.\""
             ],
             hard: "The last note had slipped away, and nobody knew where it had gone.",
             part: "Finding the lost notes?",
