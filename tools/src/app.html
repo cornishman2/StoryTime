@@ -343,7 +343,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.56';
+const APP_VERSION = '4.57';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1083,7 +1083,7 @@ function buildStory(o) {
         put(pick(kit.tripLead, 'tlead').text.replace('{dest}', P.dest || P.place) + ' ' + (papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + setoffFor(soloTr(T.setoff)) + teddyBoard, 'tset.' + transK);   // V4.45: the boarding paragraph opens with the planned trip - it arrived abruptly before (Laurence's reader redesign)   // V4.49: the destText ending is gone - the lead-in already names the destination, and the old glue (which predates the lead-in) named it again at the end of the same paragraph: "{TThey} {tWere} off to {dest}!", or asked and answered it: "And where were they going? All the way to the museum!" (Laurence, reading V4.48: "End of the paragraph, remove the last two lines. We know where they are going.")
         if (false && T.onway && T.onway.length && (n === 3 || Math.random() < .5)) {   /* V3.85: no journey detours (Muse: minor) */   /* V3.14: half the time, now every story is medium */ sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
         const NL = (kit.nearLines || {})[placeK] || {}, AIRT = ['carpet', 'broom', 'balloon', 'rocket', 'plane'];   // V3.15: the place coming near
-        const nearL = transK === 'submarine' ? NL.water : AIRT.includes(transK) || tok.magic ? (NL.air || NL.ground) : (NL.ground || NL.air);
+        const nearL = transK === 'submarine' ? NL.water : AIRT.includes(transK) || tok.magic ? (NL.air || NL.ground) : (NL['ground' + cap(transK)] || NL.ground || NL.air);   // V4.57: a place may carry a ground line fitted to one vehicle ("groundTrain", the river's) - it wins over the shared ground line for that vehicle only, and every other vehicle keeps the shared line
         if (n >= 2 || tok.magic) put(soloTr(nearL ? T.journey.replace(/^([^.!?]*[.!?])[^{]*\{magic\}/, (m, first) => ['plane', 'rocket'].includes(transK) ? first + '{magic}' : m).replace('{magic}', '{magic} ' + nearL) : T.journey), 'tjour.' + transK);   // the plane's and the rocket's second sentence is a view too, so it gives way   // V0.71: the ride itself (V3.14: medium stories too)
         else { const jp = String(soloTr(T.journey) || '').split('{magic}'), land = jp[1], ride = tiny ? '' : ((jp[0].match(/^.*?[.!?](?=\s|$)/) || [''])[0]).trim();   // V3.14: a short story keeps the ride's first sentence
                if (land && land.trim()) glue((ride ? ride + ' ' : '') + land.trim().replace(/^(Then|Before long),? /, 'Before long, ').replace(/^Before long, (\w)/, (m, c) => 'Before long, ' + c.toLowerCase()), 'tarrive.' + transK); }   // V1.19: every journey ends with an arrival   // V4.45: never "At last" - it implies a long journey (Laurence's reader redesign)

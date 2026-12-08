@@ -6327,7 +6327,8 @@ const KIT_LITTLE = {
         },
         "river": {
                 "air": "Below, the river wound away like a ribbon of light. It curved round fields, and under bridges. It wound on and on, to the sea.",
-                "ground": "The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green."
+                "ground": "The sound of running water came nearer and nearer, over stones and under branches, and the air smelled cool and green.",
+                "groundTrain": "The train was noisy. But soon {tThey} heard the river, tumbling over the rocks and stones. The sound came nearer and nearer. The air near the river felt cool and fresh. {TThey} knew {tTheir} journey would soon end."   // V4.57: the river approach by train, in Laurence's agreed words (his draft of 2026-12-07, tightened, with his own air sentence verbatim) - the hearing does the work: a noisy train, ears that catch the water anyway, and the conclusion drawn, the journey ending. The ground line above still serves every other vehicle that comes to the river by land or water (car, bike, pony, tractor, hovercraft and the boat), none of which is a noisy train; the engine prefers a "ground<Transport>" line where a place carries one (class 73)
         },
         "beach": {
                 "air": "Below, the sand lay in a long pale curve. The sea sparkled all the way to the sky. Tiny waves broke white.",
