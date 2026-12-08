@@ -1337,7 +1337,7 @@ const KIT_LITTLE = {
             "search": [
                 "{Name} searched {inPlace} the way jam-hunters do. {Name} searched by {spot1}, and behind {spot2}. {Name} searched near {spot3}. {Name} held the compass flat, and followed its needle. It pointed to an empty jam jar by {spot1}. It pointed to a jam tart behind {spot2}. It pointed to one jammy thumbprint near {spot3}. All jam, all small, all somebody else's. Once, {Name} turned back towards where the hamper had been left. The needle leaned, hard. It leaned harder than it had leaned for anything. It leaned at the empty place itself. It would not tremble, and would not twitch. {Name} looked. Nothing there but the empty place, and a warm smell of jam in the air. So {he} tapped the glass, the way you do, and the needle wobbled, and behaved. \"Sticky,\" said {Name}. \"It does that.\"",
                 "Then the needle did something new. It tipped, and pointed down at the ground. It pointed at {Name}'s feet, as if the jam were underneath. There, pressed into the path, was {step}. It went away in a dotted, sticky line. Each print was fresh and shining. Each print smelled of strawberries.",
-                "{Name} tried the leaning test, the scientific way to read a jam compass. Walk slowly, and watch the needle. For a smear, it trembled. For a tart, it twitched. But every few steps it leaned, hard, in one particular direction. It leaned the way a dog leans towards a walk. \"That lean,\" said {Name}, \"is a jar.\" Then {he} stopped. \"It did that at the start,\" said {Name} slowly. \"By the empty place. I tapped the glass and called it sticky. The jar was close then. It isn't now.\""
+                "{Name} tried the leaning test, the scientific way to read a jam compass. Walk slowly, and watch the needle. For a smear, it trembled. For a tart, it twitched. But every few steps it leaned, hard, in one particular direction. It leaned the way a dog leans towards a walk. \"That lean,\" said {Name}, \"is a hamper.\" Then {he} stopped. \"It did that at the start,\" said {Name} slowly. \"By the empty place. I tapped the glass and called it sticky. The hamper was close then. It isn't now.\""
             ],
             "setback": [
                 "Then {Name} passed the place where the picnic things were kept. The needle gave up entirely. It spun in happy circles. There was jam in jars all around. It was in every direction at once. A compass can only point one way at a time.",
@@ -1400,7 +1400,7 @@ const KIT_LITTLE = {
                 "{helper} listened, and heard nothing at all, and was not a bit surprised. \"My ears are too old for the top of hearing,\" {hshe} said. \"Young ears reach higher, the way young legs reach further. I will follow your face, and you follow the sound, and between us we shall manage.\"",
                 "{helper} stopped, and looked up, surprised. \"The birds,\" {hshe} said. \"A moment ago, every bird in {place} turned its head the same way. All the birds turned at once. Birds do that at a whistle. Only I heard no whistle. Grown-up ears are no use at all, suddenly.\" \"The birds heard it,\" said {Name}. \"So it is ringing. It is only too high for grown-up ears. Mine are younger. I shall listen the way the birds listened.\""
             ],
-            "helperFound": "{helper} stood very still, listening. \"Nothing reaches my ears,\" said {helper}. \"Not a whisper. But I felt it all over, just then, and I was quiet back there. And the feeling is stronger here. Something is ringing that I cannot hear, and it is nearer here than there.\" \"Too high for grown-up ears, but not for grown-up skin!\" said {Name}. \"Then it has a where, and the where can be followed. It is louder in one ear. The feeling is stronger, the nearer we come!\" \"Two young ears, and one old skin,\" said {helper}. \"That is how we found it. The bell was only waiting for the right listener.\"",
+            "helperFound": "{helper} stood very still, listening. \"Nothing reaches my ears,\" said {helper}. \"Not a whisper. But I felt it all over, just then, and I was quiet back there. And the feeling is stronger here. Something is ringing that I cannot hear, and it is nearer here than there.\" \"Too high for grown-up ears, but not for grown-up skin!\" said {Name}. \"Then it has a where, and the where can be followed. It is louder in one ear. The feeling is stronger, the nearer we come!\" \"Two young ears, and one old skin,\" said {helper}. \"That is how we shall find it. The bell was only waiting for the right listener.\"",
             "solve": [
                 "{Name} followed the ringing, thread to ribbon to rope. It led all the way to {snug}. There hung the little home bell, polished and shining. It still swung in the draught. It still rang its high, thin note. {Name} rang it out, clear and strong. From every corner of {place}, the children and the animals came hurrying home. The animals came fastest of all. \"The dog heard it all along!\" said {Name}. \"It was never silent. It was only unheard.\" And the grown-ups, who had not heard a single note, followed the children. Then everybody was in before dark. \"Some things can only be heard by the young, and home is one of them,\" said {Name}.",
                 "{Name} followed the ringing up, and up, to {high}. There hung the little home bell. The polisher had left it there. It swung gently. It rang at the very top of hearing. {Name} rang it out from the top, clear and high. Below, {inPlace}, the children and the animals turned for home. They all turned at once. The animals turned first of all. \"The dog heard it all along!\" said {Name}. \"It was never silent. It was only unheard.\" And the grown-ups turned with them, not knowing why, only that home felt suddenly and exactly right. \"Some things can only be heard by the young, and home is one of them,\" said {Name}."
@@ -1445,7 +1445,7 @@ const KIT_LITTLE = {
             ],
             "helperLate": true,
             "setback": [
-                "Then the trail of letters stopped, dead, by {spot2}. The sack had been mended for a stretch of the way. There were no letters, no dots, no clues at all. There was just a long, empty stretch. The box had been carried along it. Nothing had fallen out.",
+                "Then the trail of letters stopped, dead, by {spot2}. The sack had been mended for a stretch of the way. There were no letters, no dots, no clues at all. There was just a long, empty stretch. The box had been carried along it, and put down where the trail stopped. Nothing had fallen out.",
                 "A loose letter lifted in a little wind. It fluttered ahead of {Name}, always one corner away. It led {him} in a wide, silly circle. The circle ended where {he} had started. That was the place where the old postbox usually stood. The letter settled down, very pleased with itself. It was addressed to {Name}, from {Name}, and it said: KEEP GOING.",
                 "Then the light began to thin. The fire stood unlit. The cushions were laid out in a sad, empty circle. If the warning was not posted before moonrise, this morning would stay exactly as it was. The sore foot would be sore for ever. It would stay sore in the past. Nobody there could rub it better."
             ],
@@ -1513,7 +1513,7 @@ const KIT_LITTLE = {
             "helperFound": "{helper} bent down for a closer look at the footprints. \"Queer,\" said {helper}. \"The toes dig deep, and the heels barely touch at all. And the steps between them get shorter, though the feet stay the same size.\" \"Toes down, heels up,\" said {Name}. \"That's tiptoeing! The footprints only look smaller because he is creeping. He isn't shrinking at all. He is keeping a secret, and giants only creep when the secret is a happy one!\" \"Creeping, at his size, and nobody guessed,\" said {helper}. \"Whatever waits at the end of this trail, he thinks it is worth being quiet for.\"",
             "solve": [
                 "{Name} followed the toe prints, on tiptoe to match. They led all the way to {snug}. There was the giant, silver beard and all. The giant was up on tiptoe. The giant was peeking over it at the party. The giant was trying not to be seen spoiling it. And there, quite close now, was the smell of warm cake. \"You could smell it!\" said {Name}. \"That is what you were tiptoeing towards!\" \"Is it, is it for me?\" said the giant. \"SURPRISE!\" shouted {Name}. The band struck up. The giant cried two enormous happy tears, one from each eye. The giant was the biggest guest of honour there has ever been. \"You cannot measure a giant by his footprints,\" said {Name}.",
-                "{Name} followed the toe prints on, and on. They led all the way to the edge of the party clearing. There was the giant, silver beard and all. The giant stood on tiptoe. The giant craned to see the party lights. And there, quite close now, was the smell of warm cake. \"There you are!\" said {Name}. \"We followed your tiptoe prints, all the way!\" \"I heard music,\" said the giant, a little shyly. \"I hoped it might be for me.\" {Name} led the giant in, step by careful step, and the moment they arrived, everybody shouted SURPRISE! And the giant laughed a laugh as big as a thunderstorm clearing. \"You cannot measure a giant by his footprints,\" said {Name}."
+                "{Name} followed the toe prints on, and on. They led all the way to the edge of the party clearing. There was the giant, silver beard and all. The giant stood on tiptoe. The giant craned to see the party lights. And there, quite close now, was the smell of warm cake. \"There you are!\" said {Name}. \"We followed your prints, all the way!\" \"I heard music,\" said the giant, a little shyly. \"I hoped it might be for me.\" {Name} led the giant in, step by careful step, and the moment they arrived, everybody shouted SURPRISE! And the giant laughed a laugh as big as a thunderstorm clearing. \"You cannot measure a giant by his footprints,\" said {Name}."
             ],
             "strong": "An enormous picnic basket had been left at {bridge}. It lay right across the path. The basket was for the party. It was full, and heavy as a small hill. {Name} lifted it with {his} super strength. {He} carried it to one side, and set it down without squashing a single sandwich.",
             "fly": "{Name} flew up high and looked down over {place}. The footprints made a trail. The trail curled across the ground. First it was enormous, then smaller, then smallest. It curled like the shell of a snail. Every size of footprint was heading the same way. \"Shrinking, but going somewhere on purpose,\" {he} said, and floated gently back down.",
@@ -1800,7 +1800,7 @@ const KIT_LITTLE = {
             ],
             "start": [
                 "Just after tea, alarming news arrived. The little comet pulls the first starlight across the sky. It had slipped its silver harness and shot past {bridge}. It had hidden somewhere {inPlace}. If {Name} could not find it before moonrise, the sky would manage without its brightest beginner.",
-                "{Name} heard three tiny sneezes overhead. Then came a shower of silver sparks. Then came a very embarrassed silence, from behind {spot1}. The little comet had come down far too fast. It had lost its nerve. It had hidden {inPlace}. Its tail was tucked under itself, like a frightened cat."
+                "{Name} heard three tiny sneezes overhead. Then came a shower of silver sparks. Then came a very embarrassed silence. The little comet had come down far too fast. It had lost its nerve. It had hidden {inPlace}. Its tail was tucked under itself, like a frightened cat."
             ],
             "search": [
                 "{Name} searched {inPlace} properly, the way detectives do. The search went by {spot1}, and behind {spot2}. It went inside every shadow that looked even slightly comet-shaped. But every sparkle turned out to be something else. One was a shiny pebble. One was a lamp. One was an extremely pleased beetle.",
@@ -1843,7 +1843,7 @@ const KIT_LITTLE = {
                 "older"
             ],
             start: [
-                "{Name} had brought Mr Buttons along, a soft brown bear with one button eye. But when {he} turned round, Mr Buttons was gone! \"Oh dear,\" said {Name}. \"Don't worry, Mr Buttons. We're coming to find you.\"",   // V4.49: no joint bringing - the old line had the party bring "their favourite teddy along", but the boarding paragraph names one carrier (Mr Buttons, the lead hero's teddy, under the lead hero's arm); a party does not jointly own or carry him, and at the museum this start no longer appears at all (the museum always tells its own telling now)
+                "{Name} had brought Mr Buttons along. But when {he} turned round, Mr Buttons was gone! \"Oh dear,\" said {Name}. \"Don't worry, Mr Buttons. We're coming to find you.\"",   // V4.49: no joint bringing - the old line had the party bring "their favourite teddy along", but the boarding paragraph names one carrier (Mr Buttons, the lead hero's teddy, under the lead hero's arm); a party does not jointly own or carry him, and at the museum this start no longer appears at all (the museum always tells its own telling now)
                 "{Name} sat down to rest, with Mr Buttons, {his} soft old teddy with one button eye, beside {him}. {He} closed {his} eyes, just for a moment. Then {he} reached out to give Mr Buttons a little squeeze. But the teddy wasn't there. \"He must be somewhere close by,\" said {Name} bravely. \"I'll find him before bedtime.\""
             ],
             search: [
@@ -3779,7 +3779,7 @@ const KIT_LITTLE = {
             emoji: "💬",
             intro: "{Name} was lovely and kind, but when {he} felt grumpy, unkind words sometimes came out, like little prickles.",   // V3.34: Muse: true for Wolfy and the other storybook heroes too
             wobble: [
-                "{pal} was trying to help, and got something a little bit wrong. \"That's silly!\" said {Name}, before {he} could stop {him}self. {palPoss} face fell, and {Name} wished {he} could catch the words and put them back.",
+                "{pal} was trying to help, and got something a little bit wrong. {pal} looked in the very same place three times, very carefully. \"That's silly!\" said {Name}, before {he} could stop {him}self. {palPoss} face fell, and {Name} wished {he} could catch the words and put them back.",
                 "{pal} was carrying a bowl of water, full to the brim, very slowly and carefully. \"You're doing it all wrong!\" said {Name}, a bit crossly. Then {he} saw {palPoss} sad little face, and {his} own tummy felt sad too."
             ],
             overcome: [
@@ -5007,7 +5007,7 @@ const KIT_LITTLE = {
             },
             start: "There is a secret way to Witch Land, and only a few people know it. It starts behind the old church, where a twisty path climbs up into the dark mountains.",
             go: "{Name} set off up the path, with {friend} close behind{papaWith}.",
-            passage: "Up they went, through the pouring rain and the rumbling thunder, holding hands so that nobody got lost.",
+            passage: "Up they went, through the pouring rain and the rumbling thunder, close together so that nobody got lost.",
             obstacle: "At the top was a creaky iron gate. \"Everybody push!\" said {Name}. They pushed and pushed, and with a long, spooky creak, the gate swung open.",
             view: "There before them was Witch Land, with its crooked cottages glowing green and purple through the rain.",
             trip: "a slippery wet stone",
@@ -7118,7 +7118,7 @@ const KIT_LITTLE = {
             intro: "{Name} loved giving things, just to see people smile.",
             moment: [
                 "{pal} looked hungry. Without even stopping to think, {Name} shared {his} very last biscuit, and gave {pal} the bigger half. And {palPoss} smile was the biggest smile of the day.",
-                "{pal} had nothing to play with. So {Name} gave {palHim} one of {his} own favourite things to play with. \"You have it first,\" said {Name}. And {palPoss} smile was the biggest smile of the day."
+                "{pal} had nothing to play with. So {Name} gave {palHim} one of {his} own favourite things to play with: a smooth, shiny pebble. \"You have it first,\" said {Name}. And {palPoss} smile was the biggest smile of the day."
             ],
             end: "{Name} had found that when you give things away, they come back to you as smiles."
         },
@@ -7158,9 +7158,9 @@ const KIT_LITTLE = {
             intro: "You could always count on {Name}. If {Name} made a promise, it was kept.",
             moment: [
                 "\"Will you look after my lucky button for me, just for a moment?\" asked {pal}. \"I promise,\" said {Name}. And {he} held it carefully the whole time, and gave it back safe and sound. Everyone knew they could count on {Name}.",
-                "{Name} had promised to help, and {he} kept on helping. {He} helped even when it got tricky. {He} helped even when everybody else wanted to stop. \"I promised,\" said {Name}. \"So I'll keep going.\""
+                "{Name} kept on helping. {He} helped even when it got tricky. {He} helped even when everybody else wanted to stop. \"I'll keep going,\" said {Name}. \"You can count on me.\""
             ],
-            end: "A promise kept, {Name} thought, is one of the best things in the world."
+            end: "Being someone others can count on, {Name} thought, is one of the best things in the world."
         }
     },
     feelings: {
