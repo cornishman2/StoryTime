@@ -343,7 +343,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.84';
+const APP_VERSION = '4.85';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1043,21 +1043,22 @@ function buildStory(o) {
     };
 
     // --- Beginning ---
+    const openList = placeK === 'beach' ? kit.openings.filter(t => !/evening sky was turning pink/.test(t)) : kit.openings;   // V4.85: the beach opens in the today register (Laurence's ruling, 2026-12-09: "Make it today every time for the beach") - the pink-sky evening opening is not drawn there; every other place keeps it, and class 104 guards the beach
     if (!sh.fiction && chs.length) {   // children and characters together: the opening is about the children, then the characters join in
         const opening = ppl.length ? members.filter(m => !m.char) : [members[0]];
-        setCast(opening); add(kit.openings, 'open');
+        setCast(opening); add(openList, 'open');
         members.filter(m => !opening.includes(m)).forEach(m => {
             put(`This story is about ${m.name} too: ${m.a_hero} who lived in ${m.home}, and who always joined in the fun.` + (m.tr && m.tr.chosenLooks.length ? ' ' + looksLine(m.name, m.tr.chosenLooks) : ''), 'join');
             if (m.quirkLine) glue(m.quirkLine.replace(/\{Name\}/g, m.name), 'quirk');
         });
         setCast(members);
-    } else add(kit.openings, 'open');
+    } else add(openList, 'open');
     if (SE) add(SE.intro, 'sintro.' + seasonK);   // Christmas Eve, a snowy day...
     if (n >= 2 || !sh.fiction) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');   // V1.65: short stories describe the child too
         const anyExtra = chosenN >= 1 || powerPlan.length > 0;   // V3.69: with any extra, the profile line is the stack (Muse): a child gets only the love of adventures, a storybook hero none
         if (!anyExtra) pickN(tr, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(tr[i], key + '#' + i)); else if (!sh.fiction) glue(tr[0], key + '#0'); }
     const magicTonight = !!(animal || gateOn || powerPlan.length || OB || (N && N.spell) || tok.changeLine || (T && tok.magic));   // V4.47: magic really is coming tonight - a talking friend, the Secret Way, a power, a magic object, a spell, a transformation, or a magical ride (Laurence's second reader pass)
-    if (!SE && !magicTonight && !/adventure/i.test(parts[parts.length - 1] || '')) glue(rnd(['And tonight, {he} had a feeling that an adventure was waiting.', 'And tonight was going to be a very special night.', 'And tonight, something exciting was about to happen.']), 'openbridge');   // V1.65: a reason to set off   // V4.47: the openbridge steps aside when the magic promise below is coming - two promises in one paragraph is one too many
+    if (!SE && !magicTonight && !/adventure/i.test(parts[parts.length - 1] || '')) glue(rnd(placeK === 'beach' ? ['And today, {he} had a feeling that an adventure was waiting.', 'And today was going to be a very special day.', 'And today, something exciting was about to happen.'] : ['And tonight, {he} had a feeling that an adventure was waiting.', 'And tonight was going to be a very special night.', 'And tonight, something exciting was about to happen.']), 'openbridge');   // V1.65: a reason to set off   // V4.47: the openbridge steps aside when the magic promise below is coming - two promises in one paragraph is one too many   // V4.85: at the beach the bridge is today's (Laurence's ruling)
     if (H.quirkLine) glue(H.quirkLine, 'quirk');
     const heroTr = sh.fiction ? (H.tr || traitsFor('hero', sh.fiction)) : null;
     const friendTr = F.pal || F.none ? null : (F.tr || traitsFor('friend', F.petKind || friendK));
@@ -1065,8 +1066,8 @@ function buildStory(o) {
     const lateP = !!(powerPlan.length && (worryPlan || quirkPlan || strengthPlan));   // V3.66: one trait in the opening; a power is introduced when it is first used (the extinct rule)
     if (heroTr && !tiny) { const ln = [n >= 2 && MO[heroTr.mood] && !busy && !(powerPlan.length && !lateP) ?   /* V3.67: a power in the opening is the one trait (Muse) */ charLine(MO[heroTr.mood].intro, H.name, H.pron) : '',   // V3.51: no stack of traits (Muse)
         looksLine(H.name, heroTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'htraits'); }
-    if (magicTonight) glue('Tonight, magic would happen.', 'openmagic');   // V4.47: the heroes' introduction closes with the promise, when magic is truly coming (Laurence's second reader pass); the friend intro then opens "This evening," - no back-to-back "Tonight"
-    if (F.none) { /* nobody along as a friend */ } else if (F.pal) add(F.intros, 'pintro'); else add(animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros, 'fintro');
+    if (magicTonight) glue(placeK === 'beach' ? 'Today, magic would happen.' : 'Tonight, magic would happen.', 'openmagic');   // V4.47: the heroes' introduction closes with the promise, when magic is truly coming (Laurence's second reader pass); the friend intro then opens "This evening," - no back-to-back "Tonight"   // V4.85: at the beach the promise is today's (Laurence's ruling: the V4.83 demonstration promised tonight's magic over a trip its own boarding paragraph called today's)
+    if (F.none) { /* nobody along as a friend */ } else if (F.pal) add(F.intros, 'pintro'); else add(placeK === 'beach' ? (animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros).filter(t => !/^This evening,/.test(t)) : (animal ? kit.friendIntros.slice(0, 2) : kit.friendIntros), 'fintro');   // V4.85: at the beach the "This evening" friend introduction is not drawn - it framed the trip as an evening trip against the boarding paragraph's "Today they had planned a trip to the beach" (Laurence's clash)
     if (F.about && !F.petKind && !F.pal && !F.charType) glue(F.about, 'fabout.' + friendK);   // who the friend is: what they look like
     if (F.quirkLine) glue(F.quirkLine, 'fquirk');
     if (friendTr && !tiny) { const ln = [looksLine(F.name, friendTr.chosenLooks)].filter(Boolean).join(' '); if (ln) glue(ln, 'ftraits'); }
@@ -1090,7 +1091,7 @@ function buildStory(o) {
         const thing = fwRead.item === 'paper' ? 'a piece of paper' : 'a little book called Spell Book', thingBack = fwRead.item === 'paper' ? 'the paper' : 'the book', into = fwRead.spot === 'bag' ? '{papaHis} bag' : fwRead.spot === 'jacket pocket' ? 'the pocket of {papaHis} jacket' : '{papaHis} pocket';
         const slow = T && !T.gate && VW[transK] ? VW[transK] + ' began to slow down. ' : '';
         return '{papa} took out ' + thing + ', and read it with a smile. ' + slow + '"Already?" said {papa}, surprised. "The time has gone so quickly!" And {papaHe} stuffed ' + thingBack + ' back into ' + into + ', quickly and not very carefully.'; };   // V4.83: the reading beat itself (Laurence's skeleton, safe for the model): he reads, smiling; as the vehicle slows he is surprised how quickly the time went; and he stuffs what he was reading carelessly away - which is how it comes to fall out on arrival. Nobody explains why he had the words, ever
-    if (papa && !T) { put(kit.papaThere, 'papathere'); if (fwRead) put(fwBeat(), 'fwread'); }   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)   // V4.83: with no journey, the reading stands with the grown-up's own paragraph, before they set off
+    if (papa && !T) { put(placeK === 'beach' ? kit.papaThere.replace('spend the evening', 'spend the day') : kit.papaThere, 'papathere'); if (fwRead) put(fwBeat(), 'fwread'); }   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)   // V4.83: with no journey, the reading stands with the grown-up's own paragraph, before they set off   // V4.85: at the beach the grown-up had come to spend the day (Laurence's ruling)
     const teddyPoss = tok.leadPoss;   // V4.40: the teddy is carried under ONE hero's arm - the lead hero's (the first-named member, the engine's oneName) - so the word is baked in here, not left to the {his} token: that token is the whole party's and read "their" for a party, and the home boarding is filled after the cast may have narrowed, so the two boardings could even disagree (Laurence, from a screenshot of Papa, Amanda and Rumble: "Should be his or her arm")   // V4.41: the word itself lived in the {leadHis} token, so the boardings, the find and the globe took the carrier's word from the one source   // V4.42: the word is now the lead hero's NAME in the possessive ({leadPoss}: "under Papa's arm"), because his/her still left "Whose arm?" when two heroes shared a gender (Laurence)
     const teddyName = Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? 'Ellie' : 'Mr Buttons', teddyDesc = teddyName === 'Ellie' ? 'soft old toy elephant with one floppy ear' : 'soft old teddy with one button eye';   // V4.47: the description is the teddy data's own (the notTeddy swaps carry the same words), not a new invention
     const teddyBoard = probK === 'teddy' ? ' ' + teddyName + ', ' + teddyPoss + ' ' + teddyDesc + ', was tucked under ' + teddyPoss + ' arm.' : '';   // V4.47: the outward boarding is his first mention in a journey story, so it introduces him - the carrier's teddy, soft, old and much-loved (Laurence's second reader pass)
@@ -1481,6 +1482,7 @@ function buildStory(o) {
       const homeAt = parts.findIndex((t, i) => i > 2 && /set off for home|time to go home|Home at last|all the way home|went home|back home|carried (her|him|them) home/.test(t));   // V1.69: home is always home, so the swaps stop here
       ((kit.placeSwap || {})[placeK] || []).filter(([a]) => !(Q0.keep && new RegExp('\\b' + Q0.keep + '\\b', 'i').test(String(a)))).forEach(([a, b]) => parts.forEach((t, i) => { if (homeAt >= 0 && i >= homeAt && /tiptoe|flew|fly|flying|swoop|float|climb/i.test(String(a))) return; if (probK === 'shrinkgiant' && /tiptoe/i.test(String(a))) return;   /* V2.63: the Giant keeps the whole tiptoe family, even under the sea */ parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
     if (probK === 'crown' && /crown of flowers/.test(parts.join(' '))) parts.forEach((p, i) => { parts[i] = p.replace('"With a feather on top, and the right way round!"', '"A cosy nest tonight, upside down!"'); });   // V1.68: the twist matches the ending
+    if (placeK === 'beach') parts.forEach((p, i) => { parts[i] = p.replace('over the rooftops and into the evening sky', 'over the rooftops and into the sky').replace("didn't play a single trick for the rest of the evening", "didn't play a single trick for the rest of the day").replace('"I shared tonight,"', '"I shared today,"'); if (/being kind and fair to/.test(parts[i])) parts[i] = parts[i].replace(/, all evening\./, ', all day.'); });   // V4.85: the beach fit for the mid-story evening phrases (Laurence's ruling: today, every time, at the beach) - the broom sets off into a daytime sky, the won-over fox minds his tricks for the rest of the day, the goblin is kind and fair all day, and the sharing closer shares today. The pieces themselves are shared with every other place and keep their evening there; class 104 guards these shapes at the beach
     parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the (very )?top of /g, 'the foot of '); });
     if (transK === 'bike' && tok.theBikes === 'the bikes') parts.forEach((p, i) => { parts[i] = p.replace('Then the chain came off with a clatter and a clank, and the bike wobbled to a stop.', 'Then one of the chains came off with a clatter and a clank, and that bike wobbled to a stop.').replace(/but the bike went slower, and slower, until it stopped\. So (.+?) got off and pushed it, step by step/, 'but the bikes went slower, and slower, until they stopped. So $1 got off and pushed them, step by step'); });   // V1.73: two bikes
     if (!group && noF && papa) parts.forEach((p, i) => { parts[i] = p.replace(/\beverybody helped (\S+) back up\b/g, tok.Name + ' helped $1 back up').replace(/\bwhile everybody else fixed them in place\b/g, 'while ' + tok.Name + ' fixed them in place'); });
