@@ -67,7 +67,8 @@ const CASES={
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'];
 const F={},EX={};const add=(k,x)=>{F[k]=(F[k]||0)+1;if(!EX[k])EX[k]=x};let n=0;
 Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
- if(gp){gp.name=c._grown||'Grandad';gp.pron=c._grown?'she':'he';gp.joke=!c._grown;}S.papaJoke=!c._grown;const o=Object.assign(CHOICE0(),c);delete o._grown;let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
+ // V4.84: the joke switch is retired - the _grown cases now only vary the grown-up's name and pronoun
+ if(gp){gp.name=c._grown||'Grandad';gp.pron=c._grown?'she':'he';}const o=Object.assign(CHOICE0(),c);delete o._grown;let s;try{s=buildStory(o)}catch(e){add('page error',id+': '+e.message);continue}
  n++;const P=s.paras,T=P.join(' '),pl=s.plan||{},PL=pl.place||o.place,one=o.heroes.length===1,h=o.heroes[0];
  const party=o.heroes.length+(o.papa?1:0)+(o.friend&&o.friend!=='none'?1:0);
  const ex=re=>id+': '+((T.match(re)||[''])[0]).slice(0,110);
@@ -104,7 +105,7 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(o.quirk&&o.strength&&P.some(p=>{const n=(p.match(/\b(was a chatterbox|was always the very best of friends|was always cheerful|was a bit of a slowcoach|was very nosy|could be a little bit bossy|was a little bit clumsy|was a daydreamer)\b/g)||[]).length;return n>=3}))add('trait stack',id);
  {const k=P.findIndex(p=>/waved goodbye too/.test(p));if(k>=0&&/went slowly home[^.]*\.[^"]*waved goodbye too/.test(P[k]))add('goodbye after going home',id);}
  // V3.54: Laurence's corner batch (Muse: 0 of 24 clean)
- if(c._grown&&/a bit fat/.test(T))add('joke on a grown-up without it',id);
+ if(/a bit fat/.test(T))add('the retired bit fat joke stands in a story (V4.84)',id);   // V4.84: the joke is extinct for every grown-up, not only for one without the switch
  if(/"Goodnight,"[A-Z]/.test(T))add('goodnight splice',ex(/"Goodnight,"[A-Z][^.]*/));
  if(party>1&&/\b(home to|set off for) a cosy kennel/.test(T))add('everyone goes home to the kennel',id);
  if(o.papa&&new RegExp((c._grown||'Grandad')+' arrived with').test(T))add('grown-up arrives though already there',id);
@@ -118,7 +119,8 @@ Object.entries(CASES).forEach(([id,c])=>{for(let r=0;r<25;r++){
  if(s.heroKind&&/cupboard under the stairs/.test(T))add('object home not the hero\'s',id);
  if((pl.quirk==='chatterbox'||pl.quirk==='loud')&&(pl.worry||{}).key==='shy'||pl.quirk==='slowcoach'&&(pl.powers||[]).some(q=>q.key==='fast')){if(/chatterbox|slowcoach|loudest voice/.test(T))add('contradicting traits',id);}
  // V3.59: the helper is named only after being met
- {const pk=kit.places[PL]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&PL!=='fairyland'&&!(pl.heroes||[]).some(x=>x.includes(sh)||sh.includes(x))&&!T.slice(0,T.indexOf(sh)).match(/\bcalled$/)){const TQ=T.replace(/"[^"]*"/g,m=>' '.repeat(m.length)),a=TQ.indexOf(sh),b=TQ.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
+ // V4.77: the lullaby's planned trip names the helper as another friend by design (Laurence's second reader pass) - not a naming before introduction; her seed still introduces her, and the engine's own V3.68 pass blanks the same sentence
+ {const pk=kit.places[PL]||{},full=pk.helper,sh=pk.helperShort;if(full&&sh&&PL!=='fairyland'&&!(pl.heroes||[]).some(x=>x.includes(sh)||sh.includes(x))&&!T.slice(0,T.indexOf(sh)).match(/\bcalled$/)){const TQ=T.replace(/"[^"]*"/g,m=>' '.repeat(m.length)).replace(/had planned a trip to [^.\n]*\./g,m=>' '.repeat(m.length)),a=TQ.indexOf(sh),b=TQ.indexOf(full);if(a>=0&&b>a)add('helper before introduction',id+': '+T.slice(Math.max(0,a-60),a+40));}}
  // V3.60: form state and place (typical batch)
  {const a=P.findIndex(p=>/\bturned into\b/.test(p));if(a>=0){let b=P.findIndex((p,i)=>i>a&&/turned back into|back into themselves/.test(p));if(b<0)b=P.length;const W=P.slice(a+1,b).join(' ').replace(/"[^"]*"/g,''),form=(P[a].match(/turned into ([^,.]+)/)||['',''])[1];
   if(/merm|merfolk/.test(form)&&/\b(his|her|their|my|your) (feet|legs|toes)\b/.test(W))add('form body (merfolk)',ex(/[^.]*\b(his|her|their|my|your) (feet|legs|toes)\b[^.]*/));

@@ -7,9 +7,7 @@ const HEROES=[['kid:k1'],['kid:k1','kid:k2'],['wolfy'],['bunny'],['hedgehog'],['
 const ANIMAL=['wolfy','bunny','hedgehog','dragon'],FRIENDS=[null,'none','pal:rachel','puppy','kitten','unicorn'];
 const W=Object.keys(kit.worries),PL=Object.keys(kit.places),PR=Object.keys(kit.problems),SE=Object.keys(kit.seasons),TR=[null,'none','secret',...Object.keys(kit.transport)];
 const NA=Object.keys(kit.naughty),CO=Object.keys(kit.conflicts),INDOOR=kit.indoorPlaces||[];
-const papaP=S.children.find(c=>c.along);
-function run(batch,o,joke){
-  if(papaP){papaP.joke=joke!==false;}S.papaJoke=joke!==false;
+function run(batch,o){
   let s;try{s=buildStory(Object.assign(CHOICE0(),o))}catch(e){add('0 page error',batch+': '+e.message);return}
   n++;B[batch]=(B[batch]||0)+1;const P=s.paras,T=P.join(' '),sg=s.segs||[],pl=s.plan||{};
   const tag=k=>batch+' '+JSON.stringify(o).slice(0,150)+' :: '+k;
@@ -60,8 +58,8 @@ function run(batch,o,joke){
 const N=6;
 // A: hero kind x worry
 HEROES.forEach(h=>W.forEach(w=>{for(let r=0;r<N;r++)run('A kind x worry',{heroes:h,worry:w,friend:R(FRIENDS)})}));
-// B: the grown-up, joke on and off, with every way of travelling
-[true,false].forEach(j=>TR.forEach(t=>{for(let r=0;r<N*2;r++)run('B grown-up x joke x travel',{heroes:R(HEROES),papa:true,transport:t},j)}));
+// B: the grown-up, with every way of travelling (V4.84: the batch's joke on/off dimension is retired with the joke itself; the draws per journey are doubled, so the batch keeps its size)
+TR.forEach(t=>{for(let r=0;r<N*4;r++)run('B grown-up x travel',{heroes:R(HEROES),papa:true,transport:t})});
 // C: the garden x hero kind x friend x travel
 HEROES.forEach(h=>FRIENDS.forEach(f=>{for(let r=0;r<N;r++)run('C garden x kind x friend',{heroes:h,friend:f,place:'garden',transport:R(TR),papa:Math.random()<.4})}));
 // D: season x adventure (the helper)

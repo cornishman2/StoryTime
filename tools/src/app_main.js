@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.83';
+const APP_VERSION = '4.84';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -23,6 +23,7 @@ const LS = {
 };
 const DEFAULTS = { mode: 'little', children: [], useName: true, voice: '', rate: 0.85, fontSize: 21, reader: '', papa: { name: '', pron: 'he' } };
 let S = Object.assign({}, DEFAULTS, LS.get('settings', {}));
+delete S.papaJoke; (S.children || []).forEach(c => delete c.joke);   // V4.84: the bit fat joke is retired everywhere (Laurence's ruling, 2026-12-09) - a family's saved joke switch is dropped on load and never read again; their World is otherwise untouched
 const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 // Settings from V0.1 to V0.3 had one child: turn that into the first child.
 if (S.childName != null) {
@@ -31,21 +32,20 @@ if (S.childName != null) {
 }
 function saveSettings() { syncPapa(); LS.set('settings', S); }
 /** V3.25: the grown-up who comes along on the children's adventures is one of the People (a grown-up, ticked "comes along").
-    S.papa is that person (the same object), so the story engine reads them as before; S.papaJoke follows their joke switch. */
+    S.papa is that person (the same object), so the story engine reads them as before. */
 const kidsList = () => S.children.filter(c => !(c.along && c.adult));   // the people who can listen and be heroes: everyone except the grown-up who comes along
 const papaPerson = () => S.children.find(c => c.along && c.adult && String(c.name || '').trim()) || null;
-function syncPapa() { if (!S.papaMerged) return; const g = papaPerson(); S.papa = g || { name: '', pron: 'he' }; if (g) S.papaJoke = g.joke !== false; }
+function syncPapa() { if (!S.papaMerged) return; const g = papaPerson(); S.papa = g || { name: '', pron: 'he' }; }
 function newGrownUp(name, pron) { return { id: newId('k'), name, pron: pron || 'he', age: 'adult', adult: true, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; }
-/** V3.25: once, the old separate grown-up (S.papa, from the More card) becomes a person in World. Nothing is lost: name, he/she, looks, traits and the joke all move. */
+/** V3.25: once, the old separate grown-up (S.papa, from the More card) becomes a person in World. Nothing is lost: name, he/she, looks and traits all move. */
 function migratePapa() {
     if (S.papaMerged) return;
     const P = S.papa || {}, nm = String(P.name || '').trim();
     if (nm) {
         let g = S.children.find(c => c.adult && String(c.name || '').trim().toLowerCase() === nm.toLowerCase());
         if (!g) { g = newGrownUp(cap(nm), P.pron); S.children.push(g); }
-        Object.keys(P).forEach(k => { if (!['name', 'id'].includes(k) && P[k] != null && P[k] !== '' && !(Array.isArray(P[k]) && !P[k].length)) g[k] = P[k]; });   // the More card's settings win
+        Object.keys(P).forEach(k => { if (!['name', 'id', 'joke'].includes(k) && P[k] != null && P[k] !== '' && !(Array.isArray(P[k]) && !P[k].length)) g[k] = P[k]; });   // the More card's settings win
         S.children.forEach(c => { c.along = c === g; });
-        g.joke = S.papaJoke !== false;
     }
     S.papaMerged = true;
 }
@@ -551,7 +551,7 @@ function buildStory(o) {
             const rest = kd.toLowerCase().includes(w) ? kd.replace(new RegExp('^an? [^,]*?\\b' + w + 's?\\b', 'i'), '').replace(/^[ ,]+/, '') : kd; return rest ? ', ' + (/^(an?|the|who|with|in|on|from|and|as|so|one|two|three|four|five|six|seven|eight|nine|ten|hundreds?)\b/i.test(rest) ? rest : (/^[aeiou]/i.test(rest) ? 'an ' : 'a ') + rest) : ''; })() : '',
         papa: papa ? cap(String(papa.name).trim()) : '', papaHis: papa && papa.pron === 'she' ? 'her' : 'his',
         gnPals: (() => { const who = []; if (papa) who.push(cap(String(papa.name).trim())); if (!F.none && !F.pal && F.bed && !/(waved|said|whispered) goodnight/.test(F.bed)) who.push(F.name); return who.length ? '"' + who.map(n => 'Goodnight, ' + n).join('. ') + '," said ' + andList(names) + '. ' : ''; })(),   // V4.44: P2 (the polish study) - the heroes' spoken goodnight to whoever came home with them, for the end pieces that carry it: the grown-up who came along, and the friend when she beds down with them ({friendBed} is in those same pieces, so she is in the room). A pal is left out - her bed line is already a whispered goodnight between the two of them - and so is a friend whose own bed line already waves or says her goodnight, so nobody is goodnighted twice (the V3.52 lint counts them)
-        papaWith: papa && T && T.gate ? (F.none ? kit.papaIntro.replace(/^, and /, ', with ') : kit.papaIntro) : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', papaHim: papa && papa.pron === 'she' ? 'her' : 'him', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He',
+        papaWith: papa && T && T.gate ? (F.none ? kit.papaIntro.replace(/^, and /, ', with ') : kit.papaIntro) : '', papaHe: papa && papa.pron === 'she' ? 'she' : 'he', papaHim: papa && papa.pron === 'she' ? 'her' : 'him', PapaHe: papa && papa.pron === 'she' ? 'She' : 'He', PapaHis: papa && papa.pron === 'she' ? 'Her' : 'His',   // V4.84: the capitalised possessive stands with PapaHe - the rewritten transformation pieces open on it ("{PapaHis} roar was the loudest of all"), and without the token it stood unfilled in the story
         keeperBye: keeper && !keeperIn ? ', waving goodbye to {keeper}' : '', gateBack: G ? G.back : '',
         changeWhen: T && T.gate ? (G && G.when || 'as they went') : (allNames.length > 1 || !F.none || papa) ? 'as they arrived' : 'as ' + he + ' arrived',   // V0.79: the change happens when they get there changeMany: '', changeOne: '', changeLook: '', changePapa: '', changeCan: '', changeGo: '',
         changeLine: '', changeBack: '', changePeople: '', changeAnimal: '', changeAnimalHe: '', join: joinLine, step: Q.step || 'the way', stepNo: 0, feel: group ? 'feel' : 'feels'
@@ -746,7 +746,7 @@ function buildStory(o) {
         const thing = fwRead.item === 'paper' ? 'a piece of paper' : 'a little book called Spell Book', thingBack = fwRead.item === 'paper' ? 'the paper' : 'the book', into = fwRead.spot === 'bag' ? '{papaHis} bag' : fwRead.spot === 'jacket pocket' ? 'the pocket of {papaHis} jacket' : '{papaHis} pocket';
         const slow = T && !T.gate && VW[transK] ? VW[transK] + ' began to slow down. ' : '';
         return '{papa} took out ' + thing + ', and read it with a smile. ' + slow + '"Already?" said {papa}, surprised. "The time has gone so quickly!" And {papaHe} stuffed ' + thingBack + ' back into ' + into + ', quickly and not very carefully.'; };   // V4.83: the reading beat itself (Laurence's skeleton, safe for the model): he reads, smiling; as the vehicle slows he is surprised how quickly the time went; and he stuffs what he was reading carelessly away - which is how it comes to fall out on arrival. Nobody explains why he had the words, ever
-    if (papa && !T) { put(S.papaJoke === false && kit.papaThereNoJoke ? kit.papaThereNoJoke : kit.papaThere, 'papathere'); if (fwRead) put(fwBeat(), 'fwread'); }   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)   // V4.83: with no journey, the reading stands with the grown-up's own paragraph, before they set off
+    if (papa && !T) { put(kit.papaThere, 'papathere'); if (fwRead) put(fwBeat(), 'fwread'); }   // no journey: the grown-up is there from the start (V3.35: their own paragraph, properly introduced)   // V4.83: with no journey, the reading stands with the grown-up's own paragraph, before they set off
     const teddyPoss = tok.leadPoss;   // V4.40: the teddy is carried under ONE hero's arm - the lead hero's (the first-named member, the engine's oneName) - so the word is baked in here, not left to the {his} token: that token is the whole party's and read "their" for a party, and the home boarding is filled after the cast may have narrowed, so the two boardings could even disagree (Laurence, from a screenshot of Papa, Amanda and Rumble: "Should be his or her arm")   // V4.41: the word itself lived in the {leadHis} token, so the boardings, the find and the globe took the carrier's word from the one source   // V4.42: the word is now the lead hero's NAME in the possessive ({leadPoss}: "under Papa's arm"), because his/her still left "Whose arm?" when two heroes shared a gender (Laurence)
     const teddyName = Q0.notTeddy && !noF && /teddy/i.test(String(friendK) + ' ' + String((friends[friendK] || {}).kind || '')) ? 'Ellie' : 'Mr Buttons', teddyDesc = teddyName === 'Ellie' ? 'soft old toy elephant with one floppy ear' : 'soft old teddy with one button eye';   // V4.47: the description is the teddy data's own (the notTeddy swaps carry the same words), not a new invention
     const teddyBoard = probK === 'teddy' ? ' ' + teddyName + ', ' + teddyPoss + ' ' + teddyDesc + ', was tucked under ' + teddyPoss + ' arm.' : '';   // V4.47: the outward boarding is his first mention in a journey story, so it introduces him - the carrier's teddy, soft, old and much-loved (Laurence's second reader pass)
@@ -766,7 +766,7 @@ function buildStory(o) {
         if (P.make) add(P.there, 'there.' + placeK);   // a Faraway Land still needs naming
         if (P.helperShort && !(gateOn && keeper && P.helperShort === keeper.name) && (Q.helper || Q.helperFound || (Q.plot2 && Q.plot2.helper))) put(seedLine(), 'there.seed');   // V4.43: the seed names the party she joins ('came along with them'), the one seed edit every improver in the polish study made; no promise of help is added - class 38 stands   // V4.14: the gatekeeper is already with them - no second introduction as the helper (Step 5 loop 1)   // V3.90: the helper is seeded on arrival; no place catalogue (Muse)
     } else if (T) {
-        put(pick(Q.tripLead || kit.tripLead, 'tlead').text.replace('{dest}', P.dest || P.place) + ' ' + (papa ? (S.papaJoke === false && kit.papaCameNoJoke ? kit.papaCameNoJoke : kit.papaCame) + ' ' : '') + (papa && Q.papaTicket && transK === 'train' ? Q.papaTicket + ' ' : '') + setoffFor(soloTr(T.setoff)) + teddyBoard, 'tset.' + transK);
+        put(pick(Q.tripLead || kit.tripLead, 'tlead').text.replace('{dest}', P.dest || P.place) + ' ' + (papa ? kit.papaCame + ' ' : '') + (papa && Q.papaTicket && transK === 'train' ? Q.papaTicket + ' ' : '') + setoffFor(soloTr(T.setoff)) + teddyBoard, 'tset.' + transK);
         if (fwRead) put(fwBeat(), 'fwread');   // V4.83: the pocket route's reading beat rides on the journey out - planted on the boarding paragraph, so he reads as they travel and stuffs the words away as the vehicle slows, before the arrival where they fall out (Laurence's design)   // V4.78: a telling may give the grown-up the ticket-buying (the lullaby: Papa had bought the tickets at the station) - it stands in the boarding paragraph after his introduction and before the setoff, and only where he came along and the ride is the train   // V4.45: the boarding paragraph opens with the planned trip - it arrived abruptly before (Laurence's reader redesign)   // V4.49: the destText ending is gone - the lead-in already names the destination, and the old glue (which predates the lead-in) named it again at the end of the same paragraph: "{TThey} {tWere} off to {dest}!", or asked and answered it: "And where were they going? All the way to the museum!" (Laurence, reading V4.48: "End of the paragraph, remove the last two lines. We know where they are going.")
         if (false && T.onway && T.onway.length && (n === 3 || Math.random() < .5)) {   /* V3.85: no journey detours (Muse: minor) */   /* V3.14: half the time, now every story is medium */ sec = 'onway'; add(T.onway.map(soloTr), 'onway.' + transK);   /* V1.71: one child on her own, on the way too */ sec = 'journey'; }   // V0.73: something happens on the way
         const NL = (kit.nearLines || {})[placeK] || {}, AIRT = ['carpet', 'broom', 'balloon', 'rocket', 'plane'];   // V3.15: the place coming near
@@ -977,7 +977,7 @@ function buildStory(o) {
 
     usedSegs = segs.concat(usedSegs.filter(s => !segs.includes(s))).slice(0, 80); LS.set('used', usedSegs);
     const cast = allNames.map(nm => ({ name: nm, look: lookOf(nm) })).concat(F.none ? [] : [{ name: F.name, look: lookOf(F.name, F) }]);
-    if (papa) cast.push({ name: tok.papa, look: [(S.papa.look || '').trim() || (S.papaJoke === false ? 'a kind grown-up' : 'a kind grandad, a bit fat'), looksPhrase(S.papa.looks)].filter(Boolean).join(', ') });
+    if (papa) cast.push({ name: tok.papa, look: [(S.papa.look || '').trim() || 'a kind grown-up', looksPhrase(S.papa.looks)].filter(Boolean).join(', ') });
     if (gateOn && keeper && !keeperIn) cast.push({ name: keeper.name, look: lookOf(keeper.name) || keeper.kind });
     const changed = gateOn && G.change && (ppl.length || papa) ? { who: andList(ppl.map(x => x.name).concat(F.pal ? [F.name] : [], papa ? [tok.papa] : [])), many: G.change.many, look: G.change.look } : null;
     const title = fill(allNames.length > 1 ? Q.title.replace('{Name} and the', allNames.join(', ') + ' and the') : Q.title);
@@ -1136,7 +1136,6 @@ function buildStory(o) {
       parts.forEach((t, i) => { parts[i] = t.replace(/\b(landed|stopped|came gently down|came down) in the (toyshop|castle|palace|museum|bakery|library)\b/g, '$1 outside the $2').replace(/\bclimbed out in the\b/g, 'climbed out at the'); });   // V1.16
       const homeAt = parts.findIndex((t, i) => i > 2 && /set off for home|time to go home|Home at last|all the way home|went home|back home|carried (her|him|them) home/.test(t));   // V1.69: home is always home, so the swaps stop here
       ((kit.placeSwap || {})[placeK] || []).filter(([a]) => !(Q0.keep && new RegExp('\\b' + Q0.keep + '\\b', 'i').test(String(a)))).forEach(([a, b]) => parts.forEach((t, i) => { if (homeAt >= 0 && i >= homeAt && /tiptoe|flew|fly|flying|swoop|float|climb/i.test(String(a))) return; if (probK === 'shrinkgiant' && /tiptoe/i.test(String(a))) return;   /* V2.63: the Giant keeps the whole tiptoe family, even under the sea */ parts[i] = t.replace(a, b.replace(/\{(\w+)\}/g, (m, x) => tok[x] != null ? tok[x] : m)); })); }
-    if (S.papaJoke === false) parts.forEach((p, i) => { parts[i] = unFat(p); });
     if (probK === 'crown' && /crown of flowers/.test(parts.join(' '))) parts.forEach((p, i) => { parts[i] = p.replace('"With a feather on top, and the right way round!"', '"A cosy nest tonight, upside down!"'); });   // V1.68: the twist matches the ending
     parts.forEach((p, i) => { parts[i] = p.replace(/\bthe (bottom|foot) of the (very )?top of /g, 'the foot of '); });
     if (transK === 'bike' && tok.theBikes === 'the bikes') parts.forEach((p, i) => { parts[i] = p.replace('Then the chain came off with a clatter and a clank, and the bike wobbled to a stop.', 'Then one of the chains came off with a clatter and a clank, and that bike wobbled to a stop.').replace(/but the bike went slower, and slower, until it stopped\. So (.+?) got off and pushed it, step by step/, 'but the bikes went slower, and slower, until they stopped. So $1 got off and pushed them, step by step'); });   // V1.73: two bikes
@@ -1448,10 +1447,10 @@ function wzSkip() { LS.set('welcomed', true); wz = null; go('home'); }
 /** V1.65: save the setup (again, if they came back to change it) without leaving the All set screen. */
 function wzSave() {
     const name = cap(wz.name.trim());
-    S.reader = name; S.papaMerged = true; S.papaJoke = false;
+    S.reader = name; S.papaMerged = true;
     { let g = wz.papaId && childById(wz.papaId);   // V3.25: the grown-up is a person in World, ticked to come along
-      if (wz.inStory) { if (!g) { g = newGrownUp(name, wz.pron); S.children.push(g); wz.papaId = g.id; } g.name = name; g.pron = wz.pron; g.joke = false; S.children.forEach(c => { c.along = c === g; }); }
-      else if (g) { S.children = S.children.filter(c => c !== g); wz.papaId = null; } } S.devTools = false; S.carnMarth = false;   // V1.52: new families start without the family joke and the testing tools
+      if (wz.inStory) { if (!g) { g = newGrownUp(name, wz.pron); S.children.push(g); wz.papaId = g.id; } g.name = name; g.pron = wz.pron; S.children.forEach(c => { c.along = c === g; }); }
+      else if (g) { S.children = S.children.filter(c => c !== g); wz.papaId = null; } } S.devTools = false; S.carnMarth = false;   // V1.52: new families start without the testing tools
     LS.set('pin', hashPin(wz.pin)); pinFreshUntil = 0;
     if (wz.savedIds) S.children = S.children.filter(c => !wz.savedIds.includes(c.id));
     const ids = wz.kids.map(k => { const id = newId('k'); S.children.push({ id, name: k.name, pron: k.pron, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [] }); return id; });
@@ -1852,7 +1851,7 @@ const aiImprove0 = s => `Please improve this bedtime story for young children, s
 - You may cut or rework any parts that feel pointless, repetitive, or don't lead anywhere, and tighten the plot so that each part leads to the next.
 - Keep the heroes, the friend, the place, the main adventure and a calm, sleepy ending.${whoList(s).length ? ' Everyone in this story must still be in it: ' + andList(whoList(s)) + '.' : ''} Don't add new main characters, and don't change where anyone lives.
 - If the story has them, always keep these family traditions: the Secret Way and its gatekeeper's chant (word for word), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
-${S.papaJoke === false ? '- Don\'t describe anyone as fat.\n' : '- Papa is always "a bit fat": use those exact words, not softer ones.\n'}- Only the people (the children, their friends and the grown-up) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters usually stay themselves. But if the story shrinks or changes anyone, keep that size or form all the way through until the story changes them back. If the whole party shrinks or changes, everyone stays that way together: never shrink only some of them, and never leave the hero at their usual size for convenience. Don't put anyone back to their usual size or form just because it seems more normal.
+- Don't describe anyone as fat.\n- Only the people (the children, their friends and the grown-up) change into fairies, Martians and so on, and they change back on the way home. Giants, animals and other characters usually stay themselves. But if the story shrinks or changes anyone, keep that size or form all the way through until the story changes them back. If the whole party shrinks or changes, everyone stays that way together: never shrink only some of them, and never leave the hero at their usual size for convenience. Don't put anyone back to their usual size or form just because it seems more normal.
 - Keep every character's species, home and friendships as the story sets them. Don't give an animal or storybook character a child's bedroom, clothes, school or bedtime routine unless the story already has them.
 - When a character first appears, make clear who they are to the heroes and why they are there, using only what the story tells you. Don't leave a named person as a bare name. If the relationship isn't stated, use a plain description such as "the grown-up who had come along", rather than inventing one. Add a linking sentence when the scene changes.
 - If the story seems to contradict itself, follow the fact sheet if there is one; otherwise keep the version the story establishes first and builds on, and mend the later slip to match it. Never resolve a contradiction by reversing an established fact — above all a fact of size, form or scale — and don't invent new magic, places, objects or side-plots to explain it away.
@@ -1870,7 +1869,7 @@ ${aiRules(s)}
 const aiRhyme = s => `Please retell this bedtime story for young children in gentle rhyming verse, like a classic picture book that is lovely to read aloud.
 - Use rhyming couplets with a steady, bouncy rhythm. Keep the words simple, and the rhymes natural, never forced.
 - Keep everything that happens, in the same order, with the same names: the heroes, the friend, the helper, the place and the calm, sleepy ending.
-- If the story has them, keep these family traditions: the Secret Way and its gatekeeper's chant (word for word: it already rhymes), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk. Papa is always "a bit fat": use those exact words.
+- If the story has them, keep these family traditions: the Secret Way and its gatekeeper's chant (word for word: it already rhymes), the big door that everyone pushes, Papa tripping over and being a hero, and animals learning to talk.
 - Keep any special words that everyone says together (the join-in line) word for word, each time they come.
 - If the story has a short rhyming refrain, keep it word for word at all three of its appearances (it already rhymes): don't reword it, shorten it or drop an appearance, and keep each appearance in its own paragraph where the story has it so.
 - Keep any paragraph starting with 🤔 (a question for the listener) exactly as it is, as its own paragraph.
@@ -2690,7 +2689,7 @@ SUGGESTED FIXES: the 10 changes to the pieces or the engine that would help most
 
 Things that are deliberate, and should stay:
 - The stories are for children aged 3 to 6, read aloud at bedtime by a phone's speech engine or a grown-up. No sentence may end with the word "to", and "Shhh" is never used.
-- Family traditions: the Secret Way and its gatekeeper's chant, the big door that everyone pushes, Papa tripping over and being a hero, Papa being "a bit fat" (those exact words), animals and toys learning to talk, and people changing into fairies, elves, Martians and so on, then back again on the way home.
+- Family traditions: the Secret Way and its gatekeeper's chant, the big door that everyone pushes, Papa tripping over and being a hero, animals and toys learning to talk, and people changing into fairies, elves, Martians and so on, then back again on the way home.
 - Each adventure has a short rhyming refrain that comes three times (at the start, at the hardest moment, and with a happy twist at the end), so children can join in. Please judge whether it sounds good, but don't count it as repetition.
 - The goodnight is always the very last line. When the ending is "Happily ever after", that line comes just before the goodnight, on purpose.
 - Paragraphs starting with 🤔 are questions for the listener: the reading pauses for an answer.
@@ -3789,23 +3788,8 @@ function charCardHtml(c) {
       <div style="margin-top:12px"><button class="btn" onclick="editChar=null;render()">Done</button><button class="btn red" onclick="charRemove('${c.id}')">Remove</button></div></div>`;
 }
 const charById = id => (S.chars || []).find(c => c.id === id);
-/** V1.52: the family's running joke (the grown-up is "a bit fat"), taken out for families who haven't switched it on. */
-function unFat(t) {
-    return String(t).replace(/\b([A-Z][\w' -]{0,20}?) was (coming too|there too)\. \1 was a bit fat, but (he|she) was always a hero/g, '$1 was $2, because adventures are always better with $1')
-        .replace(/\b([A-Z][\w' -]{0,20}?) was a bit fat, but (he|she) was always a hero/g, '$1 was always a hero')
-        .replace(/\b(He|She) was still a bit fat, and (his|her) [^,.]+ was a little bit tight around the middle, (but|and) /g, 'And ')
-        .replace(/\b(He|She) was still a bit fat, like a big, round spinning top, and /g, 'And ')
-        .replace(/\b(He|She) was still a bit fat, but a little bit slimmer than before, and /g, 'And ')
-        .replace(/\b(He|She) was still a bit fat, but that made /g, 'And that made ')
-        .replace(/\b(He|She) was still a bit fat, (but|and) /g, 'And ')
-        .replace(/, a bit fat\b/g, '')
-        .replace(/, just a little bit, if (he|she) flapped very hard/g, '').replace(/, if it was a big one/g, '').replace(/, as long as it was a strong one/g, '')
-        .replace(/like a big, happy cork/g, 'like a happy cork').replace(/the biggest, friendliest dinosaur/g, 'the friendliest dinosaur').replace(/like a big, fluffy cloud/g, 'like a fluffy cloud')
-        .replace(/\bAnd that made (his|her) bounce the biggest of all, and /g, 'And ');   // V1.66: no size jokes left behind
-}
 function noCarnMarth(t) { return String(t).replace(/Carn Marth in Cornwall, behind a mossy old rock, where a long tunnel goes deep into the hill/g, 'the bottom of the garden, behind a mossy old rock, where a long tunnel goes deep, deep underground').replace(/from Carn Marth in Cornwall/g, 'from the bottom of the garden').replace(/Carn Marth in Cornwall/g, 'the bottom of the garden').replace(/Carn Marth/g, 'the bottom of the garden'); }
 function grownEmoji() { const n = String((S.papa && S.papa.name) || S.reader || '').toLowerCase(), she = S.papa && S.papa.pron === 'she'; return she ? (/nan|gran|oma|nonna|nain|mamgu|grandma/.test(n) ? '👵' : '👩') : '🧔'; }   // V1.51: the grown-up's picture follows she/he
-function papaJokeSet(v) { S.papaJoke = v === 'on'; saveSettings(); render(); }
 function devToolsTap() { devTaps = (devTaps || 0) + 1; if (devTaps >= 5) { devTaps = 0; S.devTools = S.devTools === false; saveSettings(); render(); toast(S.devTools ? 'Testing tools are on' : 'Testing tools are off'); } }
 let devTaps = 0;
 function papaPron(v) { S.papa = Object.assign({ name: '' }, S.papa, { pron: v }); saveSettings(); render(); }
@@ -3872,8 +3856,7 @@ function personCardHtml(c) {
         ${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}`)}
       ${c.adult ? personPart(c.id, 'along', `🧚 In the children's stories${c.along ? ': comes along' : ''}`, `<p class="hint" style="margin-top:0">A grown-up who can come along on the children's adventures whenever you choose them in Make. One grown-up at a time.</p>
         ${seg([['yes', 'Comes along'], ['no', 'No']], c.along ? 'yes' : 'no', `personAlong.bind(null,'${c.id}')`)}
-        ${c.along ? `<p style="margin-top:10px">A running joke: ${nm} is "a bit fat" (but always a hero)</p>${seg([['on', 'Yes, keep the joke'], ['off', 'No thanks']], c.joke === false ? 'off' : 'on', `personJoke.bind(null,'${c.id}')`)}
-        <p class="hint">${nm}'s looks are under 📷 Pictures, and appearance under 🎭 Character.</p>` : ''}`) : ''}
+        <p class="hint">${nm}'s looks are under 📷 Pictures, and appearance under 🎭 Character.</p>`) : ''}
       ${personPart(c.id, 'pics', `📷 Pictures${(c.pics || []).length ? ' (' + c.pics.length + ')' : ''}`, `<p class="hint" style="margin-top:0">Pictures stay on this phone. The main one is ${nm}'s badge. To make a story picture look like ${nm}, attach one when you ask ChatGPT.</p>
         <div class="pthumbs">${pics || '<span style="color:var(--soft)">No pictures yet</span>'}</div>
         <button class="btn" onclick="personPicAdd('${c.id}')">📷 Add pictures</button>
@@ -3908,8 +3891,7 @@ function peopleHtml() {
 }
 function personOpen(id) { openPerson = openPerson === id ? null : id; openPart = 'about'; editKid = openPerson; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
 function personClose() { const c = childById(openPerson); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openPerson = null; editKid = null; saveSettings(); render(); toast('Saved'); }
-function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); const g = childById(id); if (g && g.along && g.joke == null) g.joke = false; /* V3.54: a new grown-up starts without the running joke (Muse) */ activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
-function personJoke(id, v) { const g = childById(id); if (g) { g.joke = v === 'on'; saveSettings(); render(); } }
+function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
 function personAdd(adult) { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; if (adult) { c.adult = true; c.age = 'adult'; } S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
 function personPicAdd(id) {
     const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;

@@ -4891,10 +4891,10 @@ const KIT_LITTLE = {
     defaultChant: "Down in the dark where the glow-worms gleam, follow the tunnel and follow the dream. Push the big door, and what will you see? Fairyland, Fairyland, waiting for me!",
     papaTrip: "Everyone ran out through the door and down the mountainside, laughing. And, just like always, {papa} tripped over a stone, and fell down with a bump! \"Ow,\" said {papa}, rubbing {papaHis} knee. But in Fairyland, hurts and cuts heal very quickly. And in a twinkling, the sore knee was better again.",
     noPapaRun: "Everyone ran out through the door and down the mountainside, laughing.",
-    papaIntro: ", and {papa}, the grown-up who always came along on adventures, bringing up the rear. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}",   // V4.83: Laurence's lines replace the fat/hero introduction (his beach Treasure Hunt reader pass, 2026-12-09): "Some people thought that Papa used to be a Wizard. Papa would not say, but magic seemed to follow him." - the fat/hero line is retired from story text wherever this introduction is drawn (here, papaCame and papaThere); the gates' change text ("still a bit fat, but a little bit slimmer") is a different beat, the transformation, and stands
+    papaIntro: ", and {papa}, the grown-up who always came along on adventures, bringing up the rear. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}",   // V4.83: Laurence's lines replace the fat/hero introduction (his beach Treasure Hunt reader pass, 2026-12-09): "Some people thought that Papa used to be a Wizard. Papa would not say, but magic seemed to follow him." - the fat/hero line is retired from story text wherever this introduction is drawn (here, papaCame and papaThere); the gates' change text carried the joke until V4.84, when Laurence's ruling ("get rid of the bit fat joke everywhere") retired it there too - class 103 guards the shapes
     change: {
         people: "And as they ran down the mountainside, something magical began to happen. Slowly, {changePeople} turned into fairies, with shimmering wings on their backs.",
-        papa: "Even {papa} turned into a fairy. {PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could fly, just a little bit. {PapaHe} only had to flap very hard.",
+        papa: "Even {papa} turned into a fairy. {PapaHe} could fly, just a little bit. {PapaHe} only had to flap very hard.",
         animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Because in Fairyland, all the animals can.",
         back: "As {tThey} went, the fairy wings faded away, and {tEvery} turned back into {tSelf} again.",
         backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time."
@@ -4922,7 +4922,7 @@ const KIT_LITTLE = {
                 many: "fairies",
                 one: "a fairy",
                 look: "with shimmering wings on their backs",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could fly, just a little bit. {PapaHe} only had to flap very hard.",
+                papa: "{PapaHe} could fly, just a little bit. {PapaHe} only had to flap very hard.",
                 can: "fairies can fly",
                 go: "flew"
             },
@@ -4945,7 +4945,7 @@ const KIT_LITTLE = {
                 many: "woodland elves",
                 one: "a woodland elf",
                 look: "with pointy ears and little green hats",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHe} could climb trees like a squirrel."
+                papa: "{PapaHe} could climb trees like a squirrel."
             },
             back: "they went back through the little round door{keeperBye}, and along the tunnel under the roots"
         },
@@ -4966,7 +4966,7 @@ const KIT_LITTLE = {
                 many: "moon-folk",
                 one: "one of the moon-folk",
                 look: "with silvery skin that glowed softly in the dark, and feet that bounced like balloons",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHe} could bounce higher than a house.",
+                papa: "{PapaHe} could bounce higher than a house.",
                 can: "moon-folk can bounce as high as balloons",
                 go: "bounced"
             },
@@ -4989,7 +4989,7 @@ const KIT_LITTLE = {
                 many: "sea-sprites",
                 one: "a sea-sprite",
                 look: "with seaweed in their hair, who could swim like fish",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHe} could swim like a dolphin."
+                papa: "{PapaHe} could swim like a dolphin."
             },
             back: "they went back through the clam-shell door and along the sea cave{keeperBye}"
         },
@@ -5011,7 +5011,7 @@ const KIT_LITTLE = {
                 one: "a knight",
                 oneShe: "a princess",
                 look: "dressed in velvet and sparkles",
-                papa: "{PapaHe} was still a bit fat. The armour was a little bit tight around the middle. But {papaHe} looked very brave indeed.",
+                papa: "{PapaHe} looked very brave indeed.",
                 manyShe: "little princesses"
             },
             back: "they went back through the great wooden gate{keeperBye}, and over the drawbridge"
@@ -5033,7 +5033,7 @@ const KIT_LITTLE = {
                 many: "sand-sprites",
                 one: "a sand-sprite",
                 look: "with golden sparkles in their hair, who never, ever felt too hot",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could slide down the dunes faster than anyone."
+                papa: "{PapaHe} could slide down the dunes faster than anyone."
             },
             back: "they went back through the stone door and along the cool tunnel{keeperBye}"
         },
@@ -5054,7 +5054,7 @@ const KIT_LITTLE = {
                 many: "Martians",
                 one: "a Martian",
                 look: "with green skin, wiggly antennae and three twinkly eyes each",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHis} antennae wobbled whenever {papaHe} laughed."
+                papa: "{PapaHis} antennae wobbled whenever {papaHe} laughed."
             },
             back: "they went back through the round hatch{keeperBye}, and whizzed home along the swirly wormhole"
         },
@@ -5075,7 +5075,7 @@ const KIT_LITTLE = {
                 many: "snow-elves",
                 one: "a snow-elf",
                 look: "with pointy ears and warm, fluffy hats with bobbles on top",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHe} never, ever felt the cold."
+                papa: "{PapaHe} never, ever felt the cold."
             },
             back: "they went back through the icy door and along the glittering cave{keeperBye}. Then out through the back of the wardrobe they went."
         },
@@ -5096,7 +5096,7 @@ const KIT_LITTLE = {
                 many: "mountain sprites",
                 one: "a mountain sprite",
                 look: "who could leap from rock to rock like mountain goats",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could jump almost as high as a mountain goat.",
+                papa: "{PapaHe} could jump almost as high as a mountain goat.",
                 can: "mountain sprites can leap like mountain goats",
                 go: "leapt"
             },
@@ -5120,7 +5120,7 @@ const KIT_LITTLE = {
                 one: "a gingerbread man",
                 oneShe: "a gingerbread lady",
                 look: "with icing smiles and chocolate buttons down their fronts",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHe} smelled deliciously of ginger."
+                papa: "{PapaHe} smelled deliciously of ginger."
             },
             back: "they went back through the chocolate door{keeperBye}, under the custard waterfall and along the biscuit tunnel"
         },
@@ -5141,7 +5141,7 @@ const KIT_LITTLE = {
                 many: "pixies",   // V3.57: a change of form, not of size (only Fairy Land changes size)
                 one: "a pixie",
                 look: "with pointy ears and twinkly wings, who could hide behind a giant's teacup",
-                papa: "{PapaHe} was still a bit fat, but {papaHe} could hide behind a giant's teapot.",
+                papa: "{PapaHe} could hide behind a giant's teapot.",
                 can: "pixies can ride on the wind",
                 go: "floated"
             },
@@ -5166,7 +5166,7 @@ const KIT_LITTLE = {
                 one: "a wizard",
                 oneShe: "a witch",
                 look: "with pointy hats and their own little broomsticks",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. The pointy hat kept slipping down over {papaHis} eyes.",
+                papa: "The pointy hat kept slipping down over {papaHis} eyes.",
                 can: "witches have broomsticks",
                 go: "flew"
             },
@@ -5189,7 +5189,7 @@ const KIT_LITTLE = {
                 many: "garden gnomes",
                 one: "a garden gnome",
                 look: "with red pointy hats and rosy cheeks, who could hear the flowers whisper",
-                papa: "{PapaHe} was still a bit fat, but a little bit jollier than before. {PapaHe} had the reddest, pointiest hat of all.",
+                papa: "{PapaHe} had the reddest, pointiest hat of all.",
                 can: "garden gnomes can hear the flowers whisper",
                 go: "went, hopping along the stepping stones"
             },
@@ -5212,7 +5212,7 @@ const KIT_LITTLE = {
                 many: "little scarecrows",
                 one: "a scarecrow",
                 look: "with straw hair, patchy coats and the friendliest smiles",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And the birds kept landing on {papaHis} hat."
+                papa: "The birds kept landing on {papaHis} hat."
             },
             back: "they went back through the big farm gate{keeperBye}, and along the path between the hedges"
         },
@@ -5233,7 +5233,7 @@ const KIT_LITTLE = {
                 many: "little monkeys",
                 one: "a monkey",
                 look: "with long, curly tails, who could swing from tree to tree",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could swing on a vine, as long as it was a strong one.",
+                papa: "{PapaHe} could swing on a vine.",
                 can: "monkeys can climb anything",
                 go: "climbed"
             },
@@ -5258,7 +5258,7 @@ const KIT_LITTLE = {
                 one: "a merman",
                 oneShe: "a mermaid",
                 look: "with shimmering tails, who could breathe underwater",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. The tail was a splendid shade of green.",
+                papa: "The tail was a splendid shade of green.",
                 can: "merfolk can swim right up high",
                 go: "swam"
             },
@@ -5281,7 +5281,7 @@ const KIT_LITTLE = {
                 many: "little otters",
                 one: "an otter",
                 look: "with sleek brown fur and whiskery noses, who could swim like the wind",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could float on {papaHis} back, like a big, happy cork.",
+                papa: "{PapaHe} could float on {papaHis} back, like a happy cork.",
                 can: "otters are wonderful climbers",
                 go: "climbed"
             },
@@ -5304,7 +5304,7 @@ const KIT_LITTLE = {
                 many: "little squirrels",
                 one: "a squirrel",
                 look: "with big bushy tails, who could scamper up trees and leap from branch to branch",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHis} tail was the bushiest of all.",
+                papa: "{PapaHis} tail was the bushiest of all.",
                 can: "squirrels can scamper up anything",
                 go: "scampered"
             },
@@ -5327,7 +5327,7 @@ const KIT_LITTLE = {
                 many: "little mice",
                 one: "a mouse",
                 look: "with soft grey fur and long whiskers, who could slip through the tiniest crack",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. And {papaHis} whiskers were the longest of all.",
+                papa: "{PapaHis} whiskers were the longest of all.",
                 can: "mice can slip through any crack",
                 go: "scurried"
             },
@@ -5350,7 +5350,7 @@ const KIT_LITTLE = {
                 many: "little lion cubs",
                 one: "a lion cub",
                 look: "with fluffy manes and big, soft paws, who could roar the tiniest roars",
-                papa: "{PapaHe} was still a bit fat, and {papaHis} roar was the loudest of all. It always ended in a giggle, though."
+                papa: "{PapaHis} roar was the loudest of all. It always ended in a giggle, though."
             },
             back: "they went back through the big wooden gate{keeperBye}, and out by the little door behind the penguin pool"
         },
@@ -5371,7 +5371,7 @@ const KIT_LITTLE = {
                 many: "royal guards",
                 one: "a royal guard",
                 look: "in smart red coats and tall, furry black hats",
-                papa: "{PapaHe} was still a bit fat. The red coat was a little bit tight around the middle. The tall furry hat kept slipping down over {papaHis} eyes."
+                papa: "The tall furry hat kept slipping down over {papaHis} eyes."
             },
             back: "they went back through the great golden doors{keeperBye}, and out through the rose garden"
         },
@@ -5392,7 +5392,7 @@ const KIT_LITTLE = {
                 many: "Wobblers",
                 one: "a Wobbler",
                 look: "with jelly-bouncy bodies and wiggly antennae, who could bounce as high as a house",
-                papa: "{PapaHe} was still a bit fat. That made {papaHis} bounce the biggest of all. {PapaHe} went boing, boing, right up to the pink moon.",
+                papa: "{PapaHe} went boing, boing, right up to the pink moon.",
                 can: "Wobblers can bounce as high as a house",
                 go: "bounced"
             },
@@ -5415,7 +5415,7 @@ const KIT_LITTLE = {
                 many: "little dinosaurs",
                 one: "a little dinosaur",
                 look: "with scaly green skin, spiky backs and swishy tails, who could stomp and roar",
-                papa: "{PapaHe} was still a bit fat. And {papaHe} was the biggest, friendliest dinosaur of all, with a very waggly tail."
+                papa: "{PapaHe} was the friendliest dinosaur of all, with a very waggly tail."
             },
             back: "they went back past the great tree trunk{keeperBye}, along the path through the ferns, and out of the footprint on the hill"
         },
@@ -5436,7 +5436,7 @@ const KIT_LITTLE = {
                 many: "wind-up toys",
                 one: "a wind-up toy",
                 look: "with little silver keys in their backs, who whirred and clicked with every step",
-                papa: "{PapaHe} was still a bit fat, like a big, round spinning top. And when {papaHe} spun, {papaHe} hummed a happy tune."
+                papa: "When {papaHe} spun, {papaHe} hummed a happy tune."
             },
             back: "they went back through the little wooden door{keeperBye}. The corridor of shelves led them out of the toy cupboard at home"
         },
@@ -5457,7 +5457,7 @@ const KIT_LITTLE = {
                 many: "little chefs",
                 one: "a little chef",
                 look: "in tall white hats, who could bake anything at all",
-                papa: "{PapaHe} was still a bit fat, but {papaHis} chef's hat was the tallest of all.",
+                papa: "{PapaHis} chef's hat was the tallest of all.",
                 can: "",
                 go: ""
             },
@@ -5481,7 +5481,7 @@ const KIT_LITTLE = {
                 many: "little kangaroos",
                 one: "a little kangaroo",
                 look: "who could bounce higher than a house",
-                papa: "{PapaHe} was still a bit fat, but {papaHe} could bounce the highest of all.",
+                papa: "{PapaHe} could bounce the highest of all.",
                 can: "kangaroos can bounce right up high",
                 go: "bounced"
             },
@@ -5505,7 +5505,7 @@ const KIT_LITTLE = {
                 many: "little zebras",
                 one: "a little zebra",
                 look: "with black and white stripes, who could run like the wind",
-                papa: "{PapaHe} was still a bit fat, but {papaHis} stripes were the stripiest of all.",
+                papa: "{PapaHis} stripes were the stripiest of all.",
                 can: "zebras can run like the wind",
                 go: "galloped"
             },
@@ -5529,7 +5529,7 @@ const KIT_LITTLE = {
                 many: "little ninjas",
                 one: "a little ninja",
                 look: "who could tiptoe without making a single sound",
-                papa: "{PapaHe} was still a bit fat, but {papaHe} was the quietest ninja of all.",
+                papa: "{PapaHe} was the quietest ninja of all.",
                 can: "ninjas can climb anything",
                 go: "climbed"
             },
@@ -5554,7 +5554,7 @@ const KIT_LITTLE = {
                 one: "a little cowboy",
                 oneShe: "a little cowgirl",
                 look: "with big hats and shiny boots",
-                papa: "{PapaHe} was still a bit fat, but {papaHis} cowboy hat was the biggest of all.",
+                papa: "{PapaHis} cowboy hat was the biggest of all.",
                 can: "cowboys and cowgirls can lasso anything",
                 go: "galloped"
             },
@@ -5578,7 +5578,7 @@ const KIT_LITTLE = {
                 many: "cloud-folk",
                 one: "one of the cloud-folk",
                 look: "as soft and light as cotton wool, who could float on the breeze",
-                papa: "{PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} floated along like a big, fluffy cloud.",
+                papa: "{PapaHe} floated along like a fluffy cloud.",
                 can: "cloud-folk can float on the breeze",
                 go: "floated"
             },
@@ -6534,8 +6534,6 @@ const KIT_LITTLE = {
     // V3.35: the grown-up is introduced properly: who they are and why they're there (Muse, Laurence)
     papaCame: "{papa}, the grown-up who always came along on adventures, was coming too. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}.",   // V4.83: the Wizard introduction (Laurence's reader pass) replaces the fat/hero line
     papaThere: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}.",   // V4.83: the Wizard introduction (Laurence's reader pass) replaces the fat/hero line
-    papaCameNoJoke: "{papa}, the grown-up who always came along on adventures, was coming too. Adventures were always better with {papa}.",
-    papaThereNoJoke: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. Adventures were always better with {papa}.",
     quirks: {
         stubborn: {
             label: "Stubborn",
