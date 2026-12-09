@@ -125,10 +125,10 @@ with sync_playwright() as p:
         if (/On the way home, |said [A-Z][a-z]+ on the way home/.test(t.slice(0, t.search(/turned back into (themselves|herself|himself)/)>0?t.indexOf('turned back into themselves'):0))) {}
         { const wo=s.segs.findIndex(x=>x.startsWith('wover.')), hm=s.segs.findIndex(x=>x.startsWith('thome.')||x==='home'); if (wo>=0 && hm>=0 && wo>hm) B('growing-through after going home'); }
         if (/folding their arms|digging their heels/.test(t)) B('one stubborn line for two');
-        if (o.object && P.object!==o.object && extrasOf(o)<=MAX_EXTRAS && !((kit.objects[o.object].clash||[]).includes(P.problem))) B('object not used');   // V3.62: beyond two extras it is set aside on purpose   // V3.37: set aside, and Make says so
-        if (P.object && !seg.includes('ohave.'+P.object)) B('object not introduced');
-        /* V3.77: objects are no longer put away (Muse: pillow beat) */
-        if (P.object && !seg.some(x=>x.startsWith('ouse.'+P.object)||x.startsWith('orace.'))) B('object never used');
+        if (o.object && P.problem==='treasure' && P.object!==o.object && extrasOf(o)<=MAX_EXTRAS && !((kit.objects[o.object].clash||[]).includes(P.problem))) B('object not used');   // V3.62: beyond two extras it is set aside on purpose   // V3.37: set aside, and Make says so   // V4.88: the object is the Treasure Hunt's alone (Laurence) - outside it, an object choice is set aside by rule, and this assertion follows the rule
+        if (P.object && P.problem!=='treasure') B('object outside the treasure hunt');
+        if (P.object && !seg.includes('ofind.'+P.object)) B('object not found in the story');   // V4.88: in the Treasure Hunt the object is found with the treasure - never brought (no ohave), never used (no ouse)
+        if (P.object && seg.some(x=>x.startsWith('ouse.'+P.object)||x.startsWith('orace.')||x.startsWith('ohave.'))) B('object brought or used');
         if (P.object==='beans' && P.problem==='bean' && o.problem!=='bean') B('beans twice');
         if (/\{|\}/.test(t)) B('token left: '+t.match(/.{20}[{}].{20}/)[0]);
         if (/\bhim best hat\b|\bhe hat\b/.test(t)) B('hat pronoun: '+t.match(/.{40}(\bhim best hat\b|\bhe hat\b).{20}/)[0]);

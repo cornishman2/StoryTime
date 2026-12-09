@@ -2358,8 +2358,8 @@ const KIT_LITTLE = {
                 "\"Is this where we dig?\" asked {Name}. {helper} came along with a little spade. \"Treasure is always buried just a little bit deep,\" {hshe} said with a wink. \"Let's dig together.\"",
             ],
             solve: [
-                "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin each, and listened to the music box.",
-                "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin each, and listened to the music box."
+                "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {party} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin each, and listened to the music box.",
+                "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {party} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin each, and listened to the music box."
             ],
             solveTags: [
                 ["gifts"],
@@ -2375,13 +2375,16 @@ const KIT_LITTLE = {
             ],
             sbBefore: true,
             refrain: [
-                "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" As the words had a rhyme, {Name} decided to sing them.",   // V4.83: the song is placed and discovered (Laurence's beach reader pass) - the words stand at the top of the map (the adventure's found object, route (a) of the found-words pattern), they are READ OUT, and then they are SUNG; before V4.83 they were only read aloud and nobody sang   // V4.86: the singing is motivated by the rhyme (Laurence's second pass: "As the words had a rhyme, Flora decided to sing them") - the reader of the words is the one who decides
-                "\"X marks the spot,\" sang {Name}. \"X marks the spot, whatever is there, we'll find the lot!\"",
+                "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, you'll find the lot!\" As the words had a rhyme, {Name} decided to sing them.",   // V4.83: the song is placed and discovered (Laurence's beach reader pass) - the words stand at the top of the map (the adventure's found object, route (a) of the found-words pattern), they are READ OUT, and then they are SUNG; before V4.83 they were only read aloud and nobody sang   // V4.86: the singing is motivated by the rhyme (Laurence's second pass: "As the words had a rhyme, Flora decided to sing them") - the reader of the words is the one who decides   // V4.88: the map's words say YOU'LL (Laurence's third pass) - the map speaks to the finders, and every singing quotes them unchanged; only the ending's reply changes them, into the party's own report ("And we found the lot!")
+                "\"X marks the spot,\" sang {Name}. \"X marks the spot, whatever is there, you'll find the lot!\"",
                 "{oneName} smiled and cried, \"X marks the spot!\" And everybody shouted, \"And we found the lot!\" in reply."   // V4.86: the cheer is call and reply (Laurence's second pass) - the lead hero cries the first line, smiling, and everybody shouts the second back; before, "everybody cheered" spent both lines at once
             ],
             songFor: "a treasure hunt",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
             foundObject: true,   // V4.83: route (a) of the found-words pattern - the map itself carries the song's words, so no pocket or rubbish discovery is built for this adventure
-            papaRefrain: "{papa} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" As the words had a rhyme, {papaHe} smiled. \"Shall we sing it?\" {papaHe} said. And everybody sang it, all the way through.",   // V4.83: at the beach, with Papa along, Papa reads the map's words out and the friends sing (Laurence's staging); spent by the engine's papaRefrain hook where the telling carries one and Papa came along - the hero-reads refrain above is the no-Papa form   // V4.86: the rhyme grounds Papa's proposal too, as it grounds the hero's decision in refrain[0]
+            mapOut: "{Name} gently removed the map from the bottle.",   // V4.88: the map is taken OUT before its words are read (Laurence's third Treasure Hunt pass) - spent by the engine between the start and the first refrain appearance, only where the drawn start found the map inside the bottle (mapOutIf); the beach telling carries its own, spent on every draw
+            mapOutPapa: "{papa} gently removed the map from the bottle.",   // V4.88: Laurence's own beat, fitted to the grown-up who reads the words where he came along
+            mapOutIf: [1],   // V4.88: only the bottle start (start[1]) keeps the map inside a bottle; the rolled-up map of start[0] is already out
+            papaRefrain: "{papa} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, you'll find the lot!\" As the words had a rhyme, {papaHe} smiled. \"Shall we sing it?\" {papaHe} said. And everybody sang it, all the way through.",   // V4.83: at the beach, with Papa along, Papa reads the map's words out and the friends sing (Laurence's staging); spent by the engine's papaRefrain hook where the telling carries one and Papa came along - the hero-reads refrain above is the no-Papa form   // V4.86: the rhyme grounds Papa's proposal too, as it grounds the hero's decision in refrain[0]   // V4.88: Papa quotes the map's words unchanged too - "you'll find the lot"
             strong: "{Name} moved {heavy} out of the way, as easily as a feather. Now everyone could follow the dotted line again.",
             arriveLast: true,
             softHome: { train: "With tired steps, {tThey} climbed into the steam train, and chugged home through the evening. The magic had softened the clickety-clack into a little lullaby. Slicky-slack, slicky-slack, we're coming back." },   // V4.83: the homeward softening comes to the Treasure Hunt too (Laurence's last note of the beach reader pass: "We just need the slicky-slack changes to the noise") - the lullaby's own text, with its hour fitted to this story's day (the lullaby travels home through the night; the beach party travels home through the evening)
@@ -2392,23 +2395,27 @@ const KIT_LITTLE = {
                     start: [[
                         "\"Welcome to the beach!\" said {helperName}, clicking {hhis} claws. \"Let me show you round.\" {HShe} showed them the high cliffs, and the rock pools. {HShe} showed them the smelly seaweed, and the shops to buy ice-cream. And {hshe} showed them the sand castles, which looked just like palaces.",
                         "As they went, {tThey} picked up the rubbish that people had left behind. There were crisp packets, and an old sock, and a little bottle. The bottle looked unusual. It was green and cloudy, and it had a cork in the top.",
-                        "{Name} picked up the bottle, to look at it more closely. It was certainly an unusual bottle. {He} turned it round in {his} hands. And inside it, {he} saw... a map!"
+                        "{Name} looked at the bottle more closely. It was certainly an unusual bottle. {He} turned it round in {his} hands. And inside it, {he} saw... a map!"   // V4.88: the bottle is picked up ONCE (Laurence's third pass) - it was gathered with the rubbish in the paragraph before, so the closer look continues from hands already holding it; the second picking-up is cut
                     ]],
                     search: [
-                        "\"Let's follow the map,\" said {Name}. The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. After ten steps, there was a pile of seaweed and a big pebble. {helperName} lifted the big pebble with {hhis} claws. And underneath it was the second clue! It said: Now look for somewhere cosy and quiet.",   // V4.86: the place is shown before anything is used from it (Laurence's second pass) - first the pile of seaweed and the big pebble are SEEN, then Clem lifts the pebble; before, the pebble was lifted from beside an unseen {spot2}
-                        "And the magic, or whatever it was, seemed to work at once. Step by step, {tThey} followed the dotted line, past {spot3}. The line led to the caves on one side of the beach. Two caves, and both were empty. Then {tThey} crossed to the other side of the beach. And there was a cave with an entrance shaped like an X! Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X."
+                        "\"Let's follow the map,\" said {Name}. The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. After ten steps, there was a pile of seaweed and a big pebble. {helperName} lifted the big pebble with {hhis} claws. And underneath it was the second clue! It said: Now look for somewhere cool and quiet.",   // V4.86: the place is shown before anything is used from it (Laurence's second pass) - first the pile of seaweed and the big pebble are SEEN, then Clem lifts the pebble; before, the pebble was lifted from beside an unseen {spot2}   // V4.88: cool, not cosy, in this telling (Laurence's third pass)
+                        "And the magic, or whatever it was, seemed to work at once. Step by step, {tThey} followed the dotted line, past {spot3}. The line led to the caves on one side of the beach. Two caves, and both were empty. Then {tThey} crossed to the other side of the beach. And there was a cave with an entrance shaped like an X! Inside the cave, cool and quiet, stood an old rowing boat. And right beside it was a big red X."
                     ],
                     setback: [
-                        "\"Somewhere cosy and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" cried {Name}, pointing along the beach. \"Look! There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. Then {friend} remembered the map. \"What did the words on the map say?\" {fhe} asked. \"X marks the spot,\" {Name} told {fhim}. \"Let's sing it altogether. It might help.\""   // V4.86: the chain runs as dialogue (Laurence's second pass) - the pointing belongs to the child who cried "Look!" (singular, folded into the cry); the kicked sand and the spoiled day are KILLED (a good day has not earned a feel beat at a puzzle); Sparkle remembers the map and ASKS, the one who read the words answers with the first line and proposes the singing, and the refrain that follows is the singing. The answer carries {fhim} so that, with no friend along, it falls with the question and the proposal stands alone
+                        "\"Somewhere cool and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" cried {Name}, pointing along the beach. \"Look! There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. Then {friend} remembered the map. \"What did the words on the map say?\" {fhe} asked. \"X marks the spot,\" {Name} told {fhim}. \"Let's sing it altogether. It might help.\""   // V4.86: the chain runs as dialogue (Laurence's second pass) - the pointing belongs to the child who cried "Look!" (singular, folded into the cry); the kicked sand and the spoiled day are KILLED (a good day has not earned a feel beat at a puzzle); Sparkle remembers the map and ASKS, the one who read the words answers with the first line and proposes the singing, and the refrain that follows is the singing. The answer carries {fhim} so that, with no friend along, it falls with the question and the proposal stands alone   // V4.88: cool, not cosy (Laurence's third pass)
                     ],
-                    setbackPapa: "\"Somewhere cosy and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" cried {Name}, pointing along the beach. \"Look! There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. Then {friend} remembered the map. \"What did the words on the map say?\" {fhe} asked. \"X marks the spot,\" {papa} told {fhim}. \"Let's sing it altogether. It might help.\"",   // V4.86: with Papa along, Papa read the words (the papaRefrain), so Papa answers Sparkle's question - spent by the engine's setbackPapa hook at the setback pick, the twin of the papaRefrain hook
-                    rideFlight: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back. We shall search the whole beach, and take a close look at those caves.\" {oneName} picked {helperName} up, and held {hher} safely. Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X.",   // V4.86: the idea states its errand (Laurence's second pass: search the whole beach AND take a close look at those caves), and Clem flies too - the lead hero picks him up and holds him safely, so nobody in the party is left behind on the beach
-                    rideFlightPapa: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back. We shall search the whole beach, and take a close look at those caves.\" {papa} picked {helperName} up, and climbed on too, holding {hher} safely. Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X.",   // V4.86: with Papa along, Papa picks Clem up and carries him (Laurence's second pass: "Papa can pick him up?") - spent by the engine's rideFlight hook where the telling carries one and Papa came along
+                    setbackPapa: "\"Somewhere cool and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" cried {Name}, pointing along the beach. \"Look! There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. Then {friend} remembered the map. \"What did the words on the map say?\" {fhe} asked. \"X marks the spot,\" {papa} told {fhim}. \"Let's sing it altogether. It might help.\"",   // V4.86: with Papa along, Papa read the words (the papaRefrain), so Papa answers Sparkle's question - spent by the engine's setbackPapa hook at the setback pick, the twin of the papaRefrain hook   // V4.88: cool, not cosy (Laurence's third pass)
+                    rideFlight: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back. We shall search the whole beach, and take a closer look at those caves.\" {oneName} picked {helperName} up, and held {hher} safely. Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, cool and quiet, stood an old rowing boat. And right beside it was a big red X.",   // V4.86: the idea states its errand (Laurence's second pass: search the whole beach AND take a close look at those caves), and Clem flies too - the lead hero picks him up and holds him safely, so nobody in the party is left behind on the beach   // V4.88: a CLOSER look (Laurence's third pass), and the cave is cool and quiet, not cosy
+                    rideFlightPapa: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back. We shall search the whole beach, and take a closer look at those caves.\" {papa} picked {helperName} up, and climbed on too, holding {hher} safely. Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, cool and quiet, stood an old rowing boat. And right beside it was a big red X.",   // V4.86: with Papa along, Papa picks Clem up and carries him (Laurence's second pass: "Papa can pick him up?") - spent by the engine's rideFlight hook where the telling carries one and Papa came along   // V4.88: a closer look, and cool and quiet, as in the flight's other form
                     searchAlt: [
                         null,
-                        "\"X marks the spot!\" said {Name}. \"Just like the song!\" {TThey} looked at the boat, and at the X beside it. This was the place, cosy and quiet at last."
+                        "\"X marks the spot!\" said {Name}. \"Just like the song!\" {TThey} looked at the boat, and at the X beside it. This was the place, cool and quiet at last."
                     ],
                     searchAltIf: "shaped like an X",
+                    mapOut: "{Name} gently removed the map from the bottle.",   // V4.88: the map comes out of the bottle before its words are read (Laurence's third pass) - the beach telling's own form, spent on every draw of this telling (its only start finds the map inside the bottle)
+                    mapOutPapa: "{papa} gently removed the map from the bottle.",   // V4.88: Laurence's beat in his words, for the draws where Papa reads the words
+                    mapOutIf: null,   // V4.88: this telling has the one start, and it always finds the map in the bottle
+                    // V4.88: the boulder paragraph stood here in the pass notes - it was the strong power's use, and the chosen power is now killed whole (Laurence, later the same day), so no strength beat of any kind stands in this telling, or in any other
                     noFeel: true,   // V4.86: no feelings beat fires after this telling's setback (Laurence's second pass killed the caves frustration outright: a good day has not earned a feel beat at a puzzle) - this closes the beat slot here entirely, superseding V4.83's feelAvoid, which only filtered the frustrated wording out of the pool and left a disappointed or worried beat possible
                     noTags: true   // V4.83: no presence reminder tags in this telling (Laurence's ruling, extended from the Lost Lullaby's at V4.82) - Clem is placed by his tour, his waiting and his claw-work, never by a "Clem was still with them"
                 }
@@ -3494,7 +3501,7 @@ const KIT_LITTLE = {
     ],
     naughty: {
         magpie: {
-            notIn: ["sea", "moon", "space", "planet"],   // V3.37: a magpie needs air to fly in (Muse)
+            onlyIn: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "museum", "mountain", "castle", "palace", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "toyshop", "fairyland", "giantland", "witchland", "pudding"],   // V4.88: a baddy only where such a creature is native (Laurence's ruling) - Maggie's list is her V3.37 rule restated positively: everywhere but the sea, the Moon, space and another planet, where a magpie cannot fly. Before V4.88 this stood as notIn; the shape is now onlyIn for every baddy, one rule for all
             label: "Cheeky Magpie",
             emoji: "🐦",
             name: "Maggie",
@@ -3515,6 +3522,7 @@ const KIT_LITTLE = {
             ]
         },
         troll: {
+            onlyIn: ["river", "forest"],   // V4.88: Grizzle is a bridge troll, and his bespoke machinery lives at the river (his own bridge) and in the forest (the lullaby's bridge) - those are his native places
             label: "Grumpy Troll",
             emoji: "🌉",
             name: "Grizzle",
@@ -3534,6 +3542,7 @@ const KIT_LITTLE = {
             ]
         },
         fox: {
+            onlyIn: ["forest", "farm", "park", "garden"],   // V4.88: a fox's native places - woods, fields and the green places at the edge of home
             label: "Sneaky Fox",
             emoji: "🦊",
             name: "Rusty",
@@ -3554,6 +3563,7 @@ const KIT_LITTLE = {
             ]
         },
         giant: {
+            onlyIn: ["giantland", "mountain", "forest", "jungle"],   // V4.88: an ogre's native places - Giant Land first, and the big wild places
             label: "Noisy Ogre",
             emoji: "👹",
             name: "Bodger",
@@ -3574,6 +3584,7 @@ const KIT_LITTLE = {
             ]
         },
         goblin: {
+            onlyIn: ["museum"],   // V4.88: Gobbo's native place is the museum, where his bespoke telling makes him its cleaner
             label: "Bossy Goblin",
             emoji: "😤",
             name: "Gobbo",
@@ -3599,7 +3610,8 @@ const KIT_LITTLE = {
             spellType: "witch",
             spellName: "Willow",
             pron: "she",
-            place: "witchland"
+            place: "witchland",
+            onlyIn: ["witchland", "fairyland"]   // V4.88: the witch's native places - her own Witch Land, and Fairy Land where witches are at home in the stories
         }
     },
     sibling: {
@@ -5074,6 +5086,12 @@ const KIT_LITTLE = {
                 pron: "he",
                 chant: "Zoom past the Moon and zip past a star, through the space-gate, it isn't far! Wobble and bobble and float in the air, welcome to space, we're nearly there!"
             },
+            keeper2: {   // V4.88: a second keeper who genuinely fits this place (Laurence's own example for the keeper pool: "Space → robot and alien") - Sprocket keeps Planet Wobble's gate too, and a robot belongs in space as surely as an alien does. His record is his own, the same words as at his other gate. Everywhere else in the lands, one keeper fits and he is automatic.
+                name: "Sprocket",
+                kind: "a little silver robot with a flashing light on his head",
+                pron: "he",
+                chant: "Beep, boop, through the stars, past the Moon and over Mars! Bounce up high and wiggle down low, welcome to Planet Wobble, off we go!"
+            },
             start: "There is a secret way to space, and only a few people know it. It starts in the garden shed, behind the flowerpots, where a little round space-gate hums and glows.",
             go: "{Name} stepped through, with {friend} close behind{papaWith}.",
             passage: "Whoosh! They whizzed along a swirly, sparkly wormhole, all the colours of the rainbow, faster than a shooting star.",
@@ -5653,16 +5671,12 @@ const KIT_LITTLE = {
     problemGroups: [
         ["For older children", ["staircase", "compass", "bell", "postbox", "shrinkgiant", "shadow", "recipe", "echo", "upsidedown", "clockwork", "comet"]],
         [
-            "Finding",
-            ["teddy", "duckling", "lullaby", "treasure", "crown"]
+            "Finding and helping",   // V4.88: Finding and Helping are one group now (Laurence: the distinction means nothing to a child - the lost-and-found adventures and Little Lost Alien all live here); Trying and learning stays its own group
+            ["teddy", "duckling", "lullaby", "treasure", "crown", "storm", "birthday", "star", "poorly", "alien"]
         ],
         [
             "Magic",
             ["door", "bean", "wishes", "rainbow", "elves", "egg"]
-        ],
-        [
-            "Helping",
-            ["storm", "birthday", "star", "poorly", "alien"]
         ],
         [
             "Trying and learning",
@@ -6190,6 +6204,7 @@ const KIT_LITTLE = {
         boots: {
             label: "Seven-league boots",
             emoji: "👢",
+            found: "And there, with the treasure, was something else very special: a pair of magic seven-league boots.",   // V4.88: in the Treasure Hunt the object is FOUND in the story (Laurence) - this line is spent at the find, and the object is never brought and never used
             have: "On this adventure, {Name} had something very special. It was a pair of magic seven-league boots. The boots were small and red, and a little bit scuffed. With one step in seven-league boots, you can go very, very far.",
             use: [   // V3.62: a magic object always helps toward the goal (Muse)
                 "\"Boots, please!\" said {Name}. One step, two steps, whoosh! In a twinkling, {tThey} {tWere} right across {place}, by {spot3}, and there, right in front of {tThem}, was {step}!"
@@ -6200,6 +6215,7 @@ const KIT_LITTLE = {
         stone: {
             label: "Wishing stone",
             emoji: "🪨",
+            found: "And there, with the treasure, was something else very special: a smooth, grey wishing stone.",   // V4.88: found with the treasure, as with the boots
             have: "In {his} pocket, {Name} had a wishing stone. It was smooth and grey, with a white stripe all the way round. Hold it tight and make a wish, and sometimes, just sometimes, the wish comes true.",
             use: [   // V3.62: a magic object always helps toward the goal (Muse)
                 "{Name} held the wishing stone tight and closed {his} eyes. \"I wish for a little bit of help,\" whispered {Name}. The stone grew warm, and glowed, and a trail of tiny sparkles appeared, leading the way to {step}.",
@@ -6210,6 +6226,7 @@ const KIT_LITTLE = {
         cloak: {
             label: "Invisible cloak",
             emoji: "🧥",
+            found: "And there, with the treasure, was something else very special: a soft, silvery invisible cloak.",   // V4.88: found with the treasure
             have: "{Name} had brought something very special along. It was an invisible cloak. The cloak was soft and silvery, and as light as a cobweb. It was just big enough for everyone. Put it on, and nobody can see you at all.",
             use: [   // V3.62: a magic object always helps toward the goal (Muse)
                 "\"Quick, under the cloak!\" whispered {Name}. Under it, {tThey} tiptoed right past {spot2}, completely invisible, and there, right in front of {tThem}, was {step}."
@@ -6230,6 +6247,7 @@ const KIT_LITTLE = {
             label: "Magic beans",
             clash: ["rainbow"],   // V3.74: no beanstalk to the rainbow (Muse)
             emoji: "🫘",
+            found: "And there, with the treasure, was something else very special: three magic beans.",   // V4.88: found with the treasure
             have: "In {his} pocket, {Name} had a little bag with three magic beans inside. \"Only use them when you really need them,\" the old lady had said. The old lady was at the market. She said it with a twinkle in her eye.",
             use: [   // V3.62: a magic object always helps toward the goal (Muse)
                 "{Name} planted one of the magic beans {groundIn}. Up it shot, twisting and twirling. It became a beanstalk, so tall. From the top of it, {tThey} could see right across {place}. There, far off, was {step}."
