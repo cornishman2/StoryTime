@@ -1841,6 +1841,7 @@ const KIT_LITTLE = {
             label: "Lost Teddy",
             emoji: "🧸",
             title: "{Name} and the Lost Teddy",
+            songFor: "a search",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
             "ages": [
                 "little",
                 "junior",
@@ -2346,12 +2347,42 @@ const KIT_LITTLE = {
             ],
             sbBefore: true,
             refrain: [
-                "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\"",
+                "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" And then {he} sang them, all the way through.",   // V4.83: the song is placed and discovered (Laurence's beach reader pass) - the words stand at the top of the map (the adventure's found object, route (a) of the found-words pattern), they are READ OUT, and then they are SUNG; before V4.83 they were only read aloud and nobody sang
                 "\"X marks the spot,\" sang {Name}. \"X marks the spot, whatever is there, we'll find the lot!\"",
                 "\"X marked the spot!\" everybody cheered. \"And we found the lot!\""
             ],
+            songFor: "a treasure hunt",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
+            foundObject: true,   // V4.83: route (a) of the found-words pattern - the map itself carries the song's words, so no pocket or rubbish discovery is built for this adventure
+            papaRefrain: "{papa} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" Then {papaHe} smiled. \"Shall we sing it?\" {papaHe} said. And everybody sang it, all the way through.",   // V4.83: at the beach, with Papa along, Papa reads the map's words out and the friends sing (Laurence's staging); spent by the engine's papaRefrain hook where the telling carries one and Papa came along - the hero-reads refrain above is the no-Papa form
             strong: "{Name} moved {heavy} out of the way, as easily as a feather. Now everyone could follow the dotted line again.",
             arriveLast: true,
+            softHome: { train: "With tired steps, {tThey} climbed into the steam train, and chugged home through the evening. The magic had softened the clickety-clack into a little lullaby. Slicky-slack, slicky-slack, we're coming back." },   // V4.83: the homeward softening comes to the Treasure Hunt too (Laurence's last note of the beach reader pass: "We just need the slicky-slack changes to the noise") - the lullaby's own text, with its hour fitted to this story's day (the lullaby travels home through the night; the beach party travels home through the evening)
+            at: {
+                beach: {   // V4.83: the beach telling, rebuilt on Laurence's reader pass (2026-12-09) - the trip is planned to see Clem, Clem waits and gives the tour, the bottle is found on the tour and opened in stages, Clem finds the second clue with his claws, and the cave chain runs as Laurence designed it
+                    tripLead: ["Today {tThey} had planned a trip to {dest} to see another friend, {helperName}."],   // the lullaby's shape, one sentence (V4.77's ground): the planned trip names the friend by design, and the seed - not a second tripLead sentence - is where he is introduced and found waiting; a second sentence naming him here would make the first-mention pass swap the seed's full introduction into it and leave the seed bare (class 51)
+                    seed: ["Nearby lived {helper}. {HShe} was waiting in a rock pool, watching for {tThem}."],
+                    start: [[
+                        "\"Welcome to the beach!\" said {helperName}, clicking {hhis} claws. \"Let me show you round.\" {HShe} showed them the high cliffs, and the rock pools. {HShe} showed them the smelly seaweed, and the shops to buy ice-cream. And {hshe} showed them the sand castles, which looked just like palaces.",
+                        "As they went, {tThey} picked up the rubbish that people had left behind. There were crisp packets, and an old sock, and a little bottle. The bottle looked unusual. It was green and cloudy, and it had a cork in the top.",
+                        "{Name} picked up the bottle, to look at it more closely. It was certainly an unusual bottle. {He} turned it round in {his} hands. And inside it, {he} saw... a map!"
+                    ]],
+                    search: [
+                        "\"Let's follow the map,\" said {Name}. The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. There, by {spot2}, {helperName} lifted a big pebble with {hhis} claws. And underneath it was the second clue! It said: Now look for somewhere cosy and quiet.",
+                        "And the magic, or whatever it was, seemed to work at once. Step by step, {tThey} followed the dotted line, past {spot3}. The line led to the caves on one side of the beach. Two caves, and both were empty. Then {tThey} crossed to the other side of the beach. And there was a cave with an entrance shaped like an X! Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X."
+                    ],
+                    setback: [
+                        "\"Somewhere cosy and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" said {Name}. \"Look!\" {He} pointed along the beach. \"There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. {Name} kicked at the sand. The day was not going the way {he} had hoped. {friend} looked at {Name}. {FHe} hoped {he} was still enjoying the day. Then {Name} remembered the map, and the words at the top of it. \"Let's sing the song!\" {he} said. \"It might help.\""
+                    ],
+                    rideFlight: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back, and we shall search the whole beach.\" Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X.",
+                    searchAlt: [
+                        null,
+                        "\"X marks the spot!\" said {Name}. \"Just like the song!\" {TThey} looked at the boat, and at the X beside it. This was the place, cosy and quiet at last."
+                    ],
+                    searchAltIf: "shaped like an X",
+                    feelAvoid: "frustrated",
+                    noTags: true   // V4.83: no presence reminder tags in this telling (Laurence's ruling, extended from the Lost Lullaby's at V4.82) - Clem is placed by his tour, his waiting and his claw-work, never by a "Clem was still with them"
+                }
+            },
             hard: "The clues got harder and harder, and nobody could work out the next one.",
             part: "Finding the treasure?",
             waitFor: "to find the treasure",
@@ -2543,6 +2574,7 @@ const KIT_LITTLE = {
             label: "Lost Duckling",
             emoji: "🐣",
             title: "{Name} and the Lost Duckling",
+            songFor: "a search",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
             start: [
                 "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling, all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
                 "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"Mummy took me out for a walk. I stopped to look at a butterfly. Now I can't find her,\" it said. {Name} gave it a gentle stroke. \"We'll help you find her,\" {he} said."
@@ -2804,6 +2836,7 @@ const KIT_LITTLE = {
             label: "Making a Den",
             emoji: "🏕️",
             title: "{Name} and the Best Den Ever",
+            songFor: "making a den",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
             start: [
                 "\"Let's build a den!\" said {Name}. \"The best den ever, right here by {spot1}.\" {friend} thought that was a wonderful idea, and nodded and nodded.",
                 "{Name} had a wonderful idea: a den! A secret, cosy den {inPlace}, big enough for everyone."
@@ -2984,6 +3017,7 @@ const KIT_LITTLE = {
             label: "Little Lost Alien",
             emoji: "👽",
             title: "{Name} and the Little Lost Alien",
+            songFor: "a mystery",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
             start: [
                 "Bump! Something small and round and shiny landed by {spot1}, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling. Pling had three eyes and two wiggly antennae. \"Oh dear,\" said Pling, in a voice like a squeaky toy. \"My spaceship has broken, and I don't know how to get home. And my mummy will be waiting for me.\"",
                 "By {spot1}, {Name} found a little round spaceship, no bigger than a wheelbarrow. One of its wings was bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae. Pling looked very sad. \"My spaceship won't go,\" sniffed Pling. \"And my mummy will be waiting for me.\""
@@ -3270,10 +3304,10 @@ const KIT_LITTLE = {
         }
     },
     openings: [
-        "Once upon a time, far, far away, there lived {a_hero} called {Name}. {He} lived in {homeFirst}. And every day was full of little adventures.",   // V4.47: split for the 18-word rule of thumb (Laurence's second reader pass)
-        "In a quiet corner of the world, where the stars come out early, there lived {a_hero} named {Name}. {He} lived in {homeFirst}.",   // V4.47: split, same pass
-        "Not so very long ago, the evening sky was turning pink. And {a_hero} called {Name} was getting ready for an adventure.",   // V4.47: split, same pass
-        "Once upon a time, in a land of soft green hills, there lived {a_hero} called {Name}. {He} lived in {homeFirst}."
+        "Once upon a time, far, far away, there lived {a_heroNamed}. {He} lived in {homeFirst}. And every day was full of little adventures.",   // V4.47: split for the 18-word rule of thumb (Laurence's second reader pass)   // V4.83: the named cast phrase - each descriptor group carries its own "called" (Laurence's reader pass), so the single trailing "called {Name}" no longer serves two kinds of people at once
+        "In a quiet corner of the world, where the stars come out early, there lived {a_heroNamed}. {He} lived in {homeFirst}.",   // V4.47: split, same pass   // V4.83: the named cast phrase, as above (this opening's "named" gives way to the group's own "called")
+        "Not so very long ago, the evening sky was turning pink. And {a_heroNamed} {a_heroNamedWas} getting ready for an adventure.",   // V4.47: split, same pass   // V4.83: the named cast phrase, as above   // V4.83: the verb takes the named cast's own agreement token - the template pass that once rewrote "{Name} was" for a group cannot see a verb standing after the named phrase, so the phrase carries its agreement with it (coverage I13)
+        "Once upon a time, in a land of soft green hills, there lived {a_heroNamed}. {He} lived in {homeFirst}."   // V4.83: the named cast phrase, as above
     ],
     rest: [
         "After a while, {Name} sat down for a little rest. {He} had brought a snack in {his} pocket: a crunchy apple and two oat biscuits. {He} munched them slowly, and listened. {sound}",
@@ -4857,7 +4891,7 @@ const KIT_LITTLE = {
     defaultChant: "Down in the dark where the glow-worms gleam, follow the tunnel and follow the dream. Push the big door, and what will you see? Fairyland, Fairyland, waiting for me!",
     papaTrip: "Everyone ran out through the door and down the mountainside, laughing. And, just like always, {papa} tripped over a stone, and fell down with a bump! \"Ow,\" said {papa}, rubbing {papaHis} knee. But in Fairyland, hurts and cuts heal very quickly. And in a twinkling, the sore knee was better again.",
     noPapaRun: "Everyone ran out through the door and down the mountainside, laughing.",
-    papaIntro: ", and {papa}, the grown-up who always came along on adventures, bringing up the rear. {papa} was a bit fat, but {papaHe} was always a hero",   // V3.36: who they are
+    papaIntro: ", and {papa}, the grown-up who always came along on adventures, bringing up the rear. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}",   // V4.83: Laurence's lines replace the fat/hero introduction (his beach Treasure Hunt reader pass, 2026-12-09): "Some people thought that Papa used to be a Wizard. Papa would not say, but magic seemed to follow him." - the fat/hero line is retired from story text wherever this introduction is drawn (here, papaCame and papaThere); the gates' change text ("still a bit fat, but a little bit slimmer") is a different beat, the transformation, and stands
     change: {
         people: "And as they ran down the mountainside, something magical began to happen. Slowly, {changePeople} turned into fairies, with shimmering wings on their backs.",
         papa: "Even {papa} turned into a fairy. {PapaHe} was still a bit fat, but a little bit slimmer than before. {PapaHe} could fly, just a little bit. {PapaHe} only had to flap very hard.",
@@ -5561,7 +5595,7 @@ const KIT_LITTLE = {
         people: "And {changeWhen}, something magical began to happen. Slowly, {changePeople} turned into {changeMany}, {changeLook}.",
         papa: "Even {papa} turned into {changeOne}. {changePapa}",
         papaOnly: "And {changeWhen}, something magical began to happen. Slowly, {papa} turned into {changeOne}, {changeLook}. {changePapa}",
-        animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" The magic had done it. Tonight the magic was everywhere. And when the magic is about, animals and toys can talk too.",   // V4.47: the last sentence ran to 22 words; split for the 18-word rule of thumb
+        animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Wherever it had come from, the magic had happened. And when the magic is about, animals and toys can talk too.",   // V4.47: the last sentence ran to 22 words; split for the 18-word rule of thumb   // V4.83: the magic's time and source (Laurence's beach Treasure Hunt reader pass) - "The magic had done it. Tonight the magic was everywhere" claimed both a source and an hour the story had not fixed (the beach story was a day trip); the line now follows Laurence's direction, "wherever it had come from, the magic had happened" - hour-free and source-free, true under every opening
         home: "When it was time to go home, {gateBack}. {changeBack}",
         back: "On the way, the magic gently faded, and {tEvery} turned back into {tSelf} again.",
         backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time."
@@ -6454,7 +6488,8 @@ const KIT_LITTLE = {
         },
         "beach": {
                 "air": "Below, the sand lay in a long pale curve. The sea sparkled all the way to the sky. Tiny waves broke white.",
-                "ground": "The sand grew nearer, pale and smooth. The waves broke in a long white line. The whole shore smelled of salt."
+                "ground": "The sand grew nearer, pale and smooth. The waves broke in a long white line. The whole shore smelled of salt.",
+                "groundTrain": "The train ran along the coast, with the high cliffs on one side. On the other side lay the sand and the sea. The waves broke in a long white line. The whole shore smelled of salt."   // V4.83: the beach approach by train runs along the coastline first (Laurence's reader pass) - sand, waves and salt smell belong to the coastal stretch, before the stop and the climbing out on the beach; the engine prefers a "ground<Transport>" line where a place carries one, as the river's has stood since V4.57 (class 73's shape)
         },
         "farm": {
                 "air": "Below lay the farm, its fields in squares of green and gold. The farmhouse roof showed red among the trees.",
@@ -6497,8 +6532,8 @@ const KIT_LITTLE = {
         "{naughty} wanted to make up for the trouble. \"I'm sorry I made things harder,\" {nhe} said. \"But please don't give up. I believe in you.\" And somehow, hearing that made the hard part feel a little bit smaller."
     ],
     // V3.35: the grown-up is introduced properly: who they are and why they're there (Muse, Laurence)
-    papaCame: "{papa}, the grown-up who always came along on adventures, was coming too. {papa} was a bit fat, but {papaHe} was always a hero.",
-    papaThere: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. {papa} was a bit fat, but {papaHe} was always a hero.",
+    papaCame: "{papa}, the grown-up who always came along on adventures, was coming too. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}.",   // V4.83: the Wizard introduction (Laurence's reader pass) replaces the fat/hero line
+    papaThere: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. Some people thought that {papa} used to be a Wizard. {papa} would not say, but magic seemed to follow {papaHim}.",   // V4.83: the Wizard introduction (Laurence's reader pass) replaces the fat/hero line
     papaCameNoJoke: "{papa}, the grown-up who always came along on adventures, was coming too. Adventures were always better with {papa}.",
     papaThereNoJoke: "{papa} had come to spend the evening with {Name}. {PapaHe} was the grown-up who always came along on adventures. {PapaHe} came partly to keep an eye on things. {PapaHe} came partly because {papaHe} loved {heroThem} too. Adventures were always better with {papa}.",
     quirks: {

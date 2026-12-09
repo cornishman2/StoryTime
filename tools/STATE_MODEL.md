@@ -2,6 +2,9 @@
 
 Agreed with Muse. Used when annotating an adventure and when deciding what the checks look for.
 
+## The telling rule (V4.83, Laurence's words, 2026-12-09)
+**"Introduce, explain, give examples rather than announce."** Laurence's standing rule for how anything enters a story — a presence, an arrival, a feeling, a piece of help, a song. A story may not simply announce that someone is there, that something has happened, or that someone feels something: it introduces the thing, explains it, and gives the example — the act, the cause, the sight — that lets the listener see it. Named here, in his words, so the checks can cite it: a beat that only announces is a fault of this rule, however correct its facts. It is the rule behind the cast ledger's "nobody is furniture" (a companion proves presence by doing the grown-up's real work, never by a reminder tag), behind feelings shown at their cause, and behind the found-words pattern (the song's words are introduced as a thing in the world — read on the journey, fallen from a pocket, printed on a map — never announced as known).
+
 ## Inner journeys
 Every adventure is a journey through more than one state space. Place is only the most visible one.
 - **Belief journey** (juniors especially): ignorance, then data, then deduction. A belief may not arrive before the data that earns it. State check class 9 (HERO markers) guards this.
