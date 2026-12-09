@@ -32,7 +32,7 @@ function run(batch,o){
   {const cm=sg.findIndex(x=>x==='cmend.struggle'||/^cmend\.struggle/.test(x)),so=sg.findIndex(x=>/^solve\./.test(x));if(cm>=0&&so>=0&&cm>so)add('I5 encouragement after the answer',tag(''));}
   // I6 the grown-up's introduction has its own paragraph and says who they are
   {const pi=P.findIndex(t=>/had come to spend the evening with/.test(t));if(pi>=0&&!P[pi].startsWith(pl.papa))add('I6 grown-up introduction glued on',tag(P[pi].slice(0,90)));
-   if(o.papa&&pl.papa&&T.includes(pl.papa)&&!/grown-up who always came along|was coming too|came too|was there too/.test(T))add('I6 grown-up never introduced',tag(''));}
+   if(o.papa&&pl.papa&&T.includes(pl.papa)&&!/grown-up who lived with|came along on all|grown-up who always came along|was coming too|came too|was there too/.test(T))add('I6 grown-up never introduced',tag(''));}   // V4.89: the introduction's shapes are Laurence's fourth-pass ones now - the grown-up who lived with the children, who came along on all their adventures; the older wordings stay in the pattern for any telling that still carries them
   // I8 no outdoor leftovers indoors
   if(INDOOR.includes(pl.place)){const m=T.match(/[^.!?]*\b(steep hill|under a pebble|sleepy snail|on her branch|a fallen log)\b[^.!?]*[.!?]/);if(m)add('I8 outdoors, indoors',tag(m[0].trim().slice(0,110)));}
   // I13 a group of heroes takes 'were', not 'was'
