@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.86';
+const APP_VERSION = '4.87';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -111,6 +111,59 @@ function limitReached() { return listeners().some(c => c.limit > 0 && toldTonigh
 // are heroes on their own.
 // =====================================================================
 const MAX_HEROES = 4;
+/* V4.87 — Laurence's cast rules, one source of truth for the picker, Surprise and the engine:
+   at most THREE people in a story (children + real friends + the grown-up);
+   ONE companion (a magical friend, or one storybook character who comes along) and the grown-up trade off —
+   if a companion comes, the grown-up stays home; ONE helper (the guide who lives in the place, chosen by the
+   engine, never by the family); ONE baddy, and only where the place allows one. Characters that cannot be
+   chosen are greyed out in Make with the reason in plain words — never silently removed. */
+const MAX_PEOPLE = 3;
+function charKindOf(id) {   // the kind of a storybook-character hero id (kit hero, char:, or a family's own character)
+    const k = MODES[S.mode].kit;
+    if (k.heroKind && k.heroKind[id]) return k.heroKind[id];
+    const H = heroesAll()[id]; if (H && H.heroKind) return H.heroKind;
+    if (id.startsWith('char:')) { const c = charsAll().find(x => 'char:' + x.id === id); if (c) return (ctype(c) || {}).heroKind || ''; }
+    return '';
+}
+function castInfo(c) {   // what a choice's cast actually is, under the story rules (mirrors storyHeroes/friendList)
+    const fl = friendList(), pl = peopleList(), HA = heroesAll();
+    const heroes = (c.heroes || []).filter(id => pl[id] || HA[id]);   // people live in peopleList, storybook heroes in heroesAll
+    const people = heroes.filter(id => pl[id]);
+    const chars = heroes.filter(id => !pl[id]);
+    const friend = (c.friend && fl[c.friend]) ? c.friend : null;
+    const travelling = friend && !friend.startsWith('char:') ? friend : null;   // V3.98: a char: friend does not travel
+    const palFriend = travelling && travelling.startsWith('pal:') ? travelling : null;   // a real friend is a person
+    const magicFriend = travelling && !palFriend ? travelling : null;
+    const hasPeople = people.length > 0;
+    const joining = hasPeople ? chars.filter(id => charKindOf(id) !== 'animal') : [];   // V3.97: animal characters never join a child
+    const companion = magicFriend || (joining.length ? joining[0] : null);
+    const humans = people.length + (palFriend ? 1 : 0) + (c.papa ? 1 : 0);
+    return { heroes, people, chars, friend, palFriend, magicFriend, joining, companion, humans };
+}
+function legalCast(c) {   // the nearest legal version of a choice: what Make shows, and all the engine will build
+    const out = Object.assign({}, c);
+    const info = castInfo(out);
+    out.heroes = info.heroes.slice();
+    if (info.friend !== out.friend) out.friend = info.friend;
+    if (info.magicFriend && info.joining.length) out.heroes = out.heroes.filter(id => !info.chars.includes(id));   // one companion only: the friend wins
+    else if (info.joining.length > 1) { const keep = info.joining[0]; out.heroes = out.heroes.filter(id => !info.chars.includes(id) || id === keep); }
+    if (castInfo(out).companion) out.papa = false;   // a companion comes: the grown-up stays home
+    let ci = castInfo(out);
+    while (ci.humans > MAX_PEOPLE && out.papa) { out.papa = false; ci = castInfo(out); }   // the grown-up steps back first
+    while (ci.humans > MAX_PEOPLE && ci.people.length) { const drop = ci.people[ci.people.length - 1]; out.heroes = out.heroes.filter(id => id !== drop); ci = castInfo(out); }
+    if (out.place && out.naughty && out.naughty !== 'none') { const nn = naughtyAll()[out.naughty]; if (nn && (nn.notIn || []).includes(out.place)) out.naughty = 'none'; }   // a baddy only where the place allows one
+    if (out.place && out.transport && !vehicleFits(out.transport, out.place)) out.transport = null;   // a vehicle only where it can go
+    return out;
+}
+const GROUND_VEHICLES = ['car', 'bike', 'train', 'horse', 'tractor', 'boat', 'hovercraft', 'submarine'];
+function vehicleFits(k, place) {   // mirrors the engine: would this vehicle be kept for this place?
+    if (!place || !k) return true;
+    const T = MODES[S.mode].kit.transport[k]; if (!T) return true;
+    if (T.gate) return !!keeperFor(place);
+    if (k === 'rocket') return (T.natural || []).includes(place);
+    if (GROUND_VEHICLES.includes(k)) return place === 'sea' || (T.natural || []).includes(place);
+    return true;
+}
 // ---------------------------------------------------------------------
 // V0.12: your own characters (set in Grown-ups). Kind ones can be heroes, friends, and the helper where they live.
 // Spellbound ones are the Naughty one, until kindness breaks the spell.
@@ -240,7 +293,14 @@ function chooseHero(id) {
     const kit = MODES[S.mode].kit; let h = (choice.heroes || []).slice();
     // V0.74: nobody starts ticked; tap who you want, and that's exactly who is in it
     if (h.includes(id)) h = h.filter(x => x !== id);   // children, friends and characters can share a story
-    else { if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; } h.push(id); }
+    else {
+        if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; }
+        const before = castInfo(choice), isPerson = !!peopleList()[id];   // V4.87: the cast rules, in the picker too
+        if (isPerson && before.humans >= MAX_PEOPLE) { toast('Three people is the most for one story. Take someone off to choose another.'); return; }
+        if (!isPerson && charKindOf(id) !== 'animal' && before.people.length && before.companion) { toast('One companion is the most. Take the companion off to choose another.'); return; }
+        h.push(id);
+        if (!isPerson && charKindOf(id) !== 'animal' && before.people.length && choice.papa) { choice.papa = false; setTimeout(() => toast('A companion is coming, so the grown-up stays home.'), 60); }   // V4.87: the trade-off, said out loud
+    }
     choice.heroes = h; choice.power = null; choice.worry = null;   // V0.74: once you've tapped, what's ticked is exactly who's in
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;   // the friend can't also be a hero
     render();
@@ -358,6 +418,7 @@ const probOk = (k, aud) => { if (PROBLEMS_OFF.includes(k)) return false; const a
 function buildStory(o) {
     if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
     { let n = 0; o = Object.assign({}, o); EXTRA_KEYS.forEach(k => { if (k === 'themes') { o.themes = (o.themes || []).filter(() => n < MAX_EXTRAS ? (n++, true) : false); return; } if (o[k] && o[k] !== 'none' && o[k] !== 'own') { if (n < MAX_EXTRAS) n++; else o[k] = k === 'naughty' || k === 'conflict' ? 'none' : null; } }); }   // V3.62: two extras at most, in Make's order
+    o = legalCast(o);   // V4.87: Laurence's cast rules hold for every route into the engine
     const kit = MODES[S.mode].kit, friends = friendList();
     const sh = storyHeroes(o), ppl = sh.people, chs = sh.chars || [];
     const chosenN = ['worry', 'quirk', 'strength', 'power', 'object', 'season'].filter(k => o[k] && o[k] !== 'none').length + (o.themes || []).length + (o.conflict && o.conflict !== 'none' ? 1 : 0) + (o.naughty && o.naughty !== 'none' ? 1 : 0), busyChosen = chosenN >= 2;   // V3.59: two (Muse)   // V3.53: the grown-up's choices count, and the engine adds nothing of its own on top (Muse)
@@ -1511,7 +1572,7 @@ function choose(g, k) {
     if (g === 'themes') { let t = (choice.themes || []).slice(); if (t.includes(k)) t = t.filter(x => x !== k); else { if (t.length >= 2) { toast('Up to two themes at once'); return; } if (extrasOf(choice) >= MAX_EXTRAS) { toast('Two extras is the most for one story. Take one away first.'); return; } t.push(k); } choice.themes = t; render(); return; }
     const noneRows = { naughty: 'none', conflict: 'none' }, TR = MODES[S.mode].kit.transport;
     if (k === 'auto' || k === 'own') { choice[g] = null; render(); return; }   // V1.64: picked for you, or their own
-    if (g === 'papa') { choice.papa = !choice.papa; render(); return; }
+    if (g === 'papa') { if (!choice.papa) { const ci = castInfo(choice); if (ci.companion) { toast('A companion is coming, so the grown-up stays home. Take the companion off first.'); return; } if (ci.humans >= MAX_PEOPLE) { toast('Three people is the most for one story. Take someone off first.'); return; } } choice.papa = !choice.papa; render(); return; }   // V4.87: the trade-off and the three-people rule
     if (g === 'gate') { choice.transport = choice.transport === 'secret' ? null : 'secret'; render(); return; }   // the gatekeeper and the Secret Way go together
     if (g === 'place' && choice.transport === 'secret' && !keeperFor(k)) { choice.transport = null; toast('No gatekeeper there, so they\'ll travel another way'); }
 
@@ -1519,39 +1580,64 @@ function choose(g, k) {
     choice[g] = choice[g] === k && g !== 'length' ? (noneRows[g] || null) : k;
     if (EXTRA_KEYS.includes(g) && extrasOf(choice) > MAX_EXTRAS) { choice[g] = before; toast('Two extras is the most for one story. Take one away first.'); return; }   // V3.62
     if (g === 'place' && choice.problem && !fitsPlace(choice.problem, choice[g])) { choice.problem = null; toast('That adventure doesn\'t happen there, so it is picked for you now'); }   // V3.62
+    if (g === 'place' && choice.naughty && choice.naughty !== 'none') { const nn = naughtyAll()[choice.naughty]; if (nn && (nn.notIn || []).includes(choice.place)) { choice.naughty = 'none'; setTimeout(() => toast(`${nn.label || 'That baddy'} can't be ${(MODES[S.mode].kit.places[choice.place] || {}).inPlace || 'there'}, so that choice is taken off`), 60); } }   // V4.87: the baddy belongs to the place — changing the place re-fits the Baddy section
+    if (g === 'place' && choice.transport && choice.transport !== 'secret' && !vehicleFits(choice.transport, choice.place)) { const tl = (TR[choice.transport] || {}).label || 'That way of travelling'; choice.transport = null; setTimeout(() => toast(`${tl} can't go there, so the journey is picked for you now`), 60); }   // V4.87: the journey belongs to the place too
     if (g === 'problem' && choice.place && !fitsPlace(choice[g], choice.place)) { choice.place = null; toast('That adventure doesn\'t happen there, so the place is picked for you now'); }
     render();
 }
 const rowNote = t => `<p style="color:var(--soft);font-size:15px;margin:8px 2px 0">${t}</p>`;
 function whoRowHtml() {
-    const kit = MODES[S.mode].kit, p = peopleList(), chosen = choice.heroes || [], shown = uiHeroIds();
-    const tile = (id, label, inner, on) => `<button class="tile ${on ? 'on' : ''}" onclick="choose('heroes','${id}')">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
-    const personTile = id => { const x = p[id];
-        const inner = x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
-        return tile(id, x.name, inner, chosen.includes(id)); };
-    const adultId = id => { const c = (S.children || []).find(k => 'kid:' + k.id === id); return !!(c && c.adult); }, kidsT = Object.keys(p).filter(id => id.startsWith('kid:') && !adultId(id)).map(personTile).join(''), adultT = Object.keys(p).filter(id => id.startsWith('kid:') && adultId(id)).map(personTile).join(''),   /* V2.98: grouped by age, as the headings say */ palsT = Object.keys(p).filter(id => id.startsWith('pal:')).map(personTile).join('');
-    const sub = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
-    const HA = heroesAll(), sbk = MODES[S.mode].kit.heroes;
-    const chars = Object.keys(HA).filter(k => !sbk[k]).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
-    const book = Object.keys(sbk).map(k => tile(k, HA[k].label, HA[k].emoji, chosen.includes(k))).join('');
-    const names = andList(uiHeroIds().map(id => p[id] ? p[id].name : HA[id] ? HA[id].name : '').filter(Boolean));
-    const note = chosen.length ? (chosen.length > 1 ? `${esc(names)} share the story equally.` : '')
-        : Object.keys(p).length ? (names ? `Leave it, and the story is about ${esc(names)}. Select up to four to share a story: children, friends or characters.` : 'Select up to four to share a story.')
-        : 'Add your children (and their friends) in 🌍 World, under People, and they can be the heroes.';
-    // V0.66: everyone who comes along is chosen here, at the top. Nobody else joins in, apart from the people who live in the place.
-    const fl = friendList(), one = (k, label, inner) => `<button class="tile ${choice.friend === k ? 'on' : ''}" onclick="choose('friend','${k}')">${choice.friend === k ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
-    const petsT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => castTile(k, fl[k].label, fl[k].emoji)).join('');
-    const bookC = castList().map(c => castTile(c.id, c.label, c.emoji)).join('');
+    const kit = MODES[S.mode].kit, p = peopleList(), chosen = choice.heroes || [], HA = heroesAll(), fl = friendList(), FR = allFriends();
+    const info = castInfo(choice), DIS = 'disabled style="opacity:.45"', full = info.humans >= MAX_PEOPLE;
+    const rule = t => `<p style="color:var(--soft);font-size:15px;margin:2px 2px 6px">${t}</p>`;
+    const sec = (t, r, inner, extra) => `<p class="subhead">${t}</p>${rule(r)}${inner ? `<div class="grid g4">${inner}</div>` : ''}${extra || ''}`;
+    const tile = (label, inner, on, grey, onclick) => `<button class="tile ${on ? 'on' : ''}" ${grey ? DIS : ''} onclick="${onclick}">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
+    const personInner = x => x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
+    const personTile = id => { const x = p[id]; return tile(x.name, personInner(x), chosen.includes(id), !chosen.includes(id) && full, `chooseHero('${id}')`); };
+    const adultId = id => { const c = (S.children || []).find(k => 'kid:' + k.id === id); return !!(c && c.adult); };
+    // V4.87 (Laurence): the place is decided first — the guide, the baddy and the journey all belong to it.
+    const placeSec = sec('Where are they going?', 'The place comes first. The guide, the baddy and the journey all belong to the place.', '', placeTilesHtml(kit));
+    const kidsT = Object.keys(p).filter(id => id.startsWith('kid:') && !adultId(id)).map(personTile).join('') + Object.keys(p).filter(id => id.startsWith('pal:')).map(personTile).join('');
+    const childSec = sec('Children', 'The heroes of the story. Three people is the most in one story altogether.', kidsT,
+        (!Object.keys(p).length ? rowNote('Add your children (and their friends) in 🌍 World, under People, and they can be the heroes.') : '')
+        + (full && kidsT ? rowNote('Three people are in the story already, so nobody else can come. Take someone off to choose another.') : ''));
     const pn = S.papa && String(S.papa.name || '').trim() ? cap(String(S.papa.name).trim()) : '';
-    const grownT = pn ? `<button class="tile ${choice.papa ? 'on' : ''}" onclick="choose('papa')">${choice.papa ? '<span class="tick small">✓</span>' : ''}<span class="e">${grownEmoji()}</span><span>${esc(pn)}</span></button>` : '';
+    const grownT = Object.keys(p).filter(id => id.startsWith('kid:') && adultId(id)).map(personTile).join('')
+        + (pn ? tile(pn, grownEmoji(), !!choice.papa, !choice.papa && (!!info.companion || full), `choose('papa')`) : '');
+    const grownSec = sec('The Grown-up', 'One grown-up can come along.', grownT,
+        (pn ? '' : rowNote('Add a grown-up, like Papa, in 🌍 World, under People, and tick Comes along. Then they can come too.'))
+        + (!choice.papa && info.companion ? rowNote('A companion is coming, so the grown-up stays home.') : '')
+        + (!choice.papa && !info.companion && full ? rowNote('Three people are in the story already.') : ''));
+    const compTile = c => {
+        const id = c.id, on = castOn(id), friendRoute = !id.startsWith('char:') && (!!FR[id] || id.startsWith('pet:'));
+        let grey = false;
+        if (!on) {
+            if (info.companion && (friendRoute || (info.people.length && charKindOf(id) !== 'animal'))) grey = true;
+            else if (choice.papa && (friendRoute || (info.people.length && charKindOf(id) !== 'animal'))) grey = true;
+        }
+        return tile(c.label, c.emoji, on, grey, `companionTap('${id}')`);
+    };
+    const compT = Object.keys(fl).filter(k => k.startsWith('pet:')).map(k => compTile({ id: k, label: fl[k].label, emoji: fl[k].emoji })).join('') + castList().map(compTile).join('');
+    const compSec = sec('Companion', 'One magical friend can come.', compT,
+        (info.companion ? rowNote('One companion is the most. Take the companion off to choose another.') : '')
+        + (!info.companion && choice.papa ? rowNote('The grown-up is coming, so no companion can come. Take the grown-up off to choose one.') : ''));
+    const residents = choice.place ? charsAll().filter(c => !c.spell && c.place === choice.place) : [];
+    const hShort = choice.place ? (kit.places[choice.place] || {}).helperShort : '';
+    let helperT = '', helperNote = '';
+    if (!choice.place) helperNote = rowNote('Choose the place at the top of this page, and the guide who lives there will be here.');
+    else if (residents.length) { helperT = tile(residents[0].name, '🧭', true, true, ''); helperNote = rowNote(residents.length > 1 ? `${esc(andList(residents.map(r => r.name)))} live here. One of them will guide the story.` : `${esc(residents[0].name)} lives here and will guide them. Nobody chooses the guide: they are already there.`); }
+    else if (hShort) { helperT = tile(hShort, '🧭', true, true, ''); helperNote = rowNote(`${esc(hShort)} knows this place and will guide them. Nobody chooses the guide: they are already there.`); }
+    else helperNote = rowNote('This is a new land every time, and its guide is made up with it.');
+    const helperSec = sec('Helper', 'One guide who knows the place.', helperT, helperNote);
     const kp = keeperFor(choice.place), gateOk = !choice.place || kp;
-    const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : 'disabled style="opacity:.45"'} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
-    const sub3 = (t, inner) => inner ? `<p class="subhead">${t}</p><div class="grid g4">${inner}</div>` : '';
+    const gateT = `<button class="tile ${choice.transport === 'secret' ? 'on' : ''}" ${gateOk ? '' : DIS} onclick="choose('gate')">${choice.transport === 'secret' ? '<span class="tick small">✓</span>' : ''}<span class="e">🗝️</span><span>${kp ? esc(kp) : 'The Gatekeeper'}</span></button>`;
+    const gateSec = sec('The Gatekeeper', 'One gatekeeper, who readies the journey.', gateT, rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.'));
+    const NL = naughtyList(), NA = naughtyAll(), inPlace = choice.place ? (kit.places[choice.place] || {}).inPlace || 'there' : '';
+    const badT = Object.keys(NL).map(k => { const cant = k !== 'none' && !!choice.place && ((NA[k] || {}).notIn || []).includes(choice.place); return tile(NL[k].label, NL[k].emoji, (choice.naughty || 'none') === k && !cant, cant, `choose('naughty','${k}')`); }).join('');
+    const badNote = Object.keys(NL).filter(k => k !== 'none' && choice.place && ((NA[k] || {}).notIn || []).includes(choice.place)).map(k => rowNote(`${NL[k].label} can't be ${inPlace}, so this choice is set aside.`)).join('');
+    const badSec = sec('Baddy', 'One baddy, if this adventure has one.', badT, badNote);
     const who = whoNames() || '';
-    return `<h2 class="lab">Who's in this story?</h2>${sub3('Children', kidsT)}${sub3('Grown-ups', adultT + grownT)}${pn ? '' : rowNote('Add a grown-up, like Papa, in 🌍 World, under People, and tick Comes along. Then they can come too.')}
-      ${sub3('Friends', palsT)}${sub3('Pets', petsT)}${sub3('Storybook characters', bookC)}${rowNote('Select as many as you like. Story Fairy decides who comes along as the friend, and who joins in as a hero.')}
-      ${sub3('The Gatekeeper', gateT)}${rowNote(!gateOk ? 'There\'s no gatekeeper here. Choose another place to meet one.' : choice.transport === 'secret' ? `They go by the Secret Way, and ${kp ? esc(kp) + ' meets them' : 'the gatekeeper of the place meets them'}.` : 'Select the Gatekeeper for a special story that goes by the Secret Way.')}
-      <p class="subhead">Naughty one</p>${tiles('naughty', naughtyList(), 'g4')}${(() => { const nn = naughtyAll()[choice.naughty]; return nn && choice.place && (nn.notIn || []).includes(choice.place) ? rowNote(`${nn.label || 'This naughty one'} can't be ${(kit.places[choice.place] || {}).inPlace || 'there'}, so this choice is set aside.`) : ''; })()}
+    return `<h2 class="lab">Who's in this story?</h2>${placeSec}${childSec}${grownSec}${compSec}${helperSec}${gateSec}${badSec}
       <div class="whosum">${(choice.heroes || []).length ? '' : `<b>Nobody chosen yet</b>, so the story will be about ${esc(andList(uiHeroIds().map(id => (peopleList()[id] || {}).name).filter(Boolean)) || 'the children')}. Select the ones you want.<br>`}In this story: <b>${esc(who)}</b>. Nobody else comes along, apart from the people who live there.</div>`;
 }
 /** V0.75: storybook characters in one row: everyone who can be a hero or a friend, once each. */
@@ -1572,25 +1658,28 @@ function allFriends() {
     return out;
 }
 const castOn = id => (choice.heroes || []).includes(id) || choice.friend === id;
-function castTile(id, label, inner) {
-    const on = castOn(id);
-    return `<button class="tile ${on ? 'on' : ''}" onclick="castTap('${id}')">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
-}
-/** Tap a pet or a storybook character: in, or out. Story Fairy decides the role:
- *  the first who can be a friend comes along as the friend; the others are heroes. */
-function castTap(id) {
-    const HA = heroesAll(), FR = allFriends(), canHero = !!HA[id], canFriend = !!FR[id] || id.startsWith('pet:');
-    let hs = (choice.heroes || []).slice();
-    if (castOn(id)) { hs = hs.filter(x => x !== id); if (choice.friend === id) choice.friend = null; choice.heroes = hs; render(); return; }
-    const full = () => { toast(`Up to ${MAX_HEROES} heroes at once`); };
-    if (canFriend && !choice.friend) choice.friend = id;
-    else if (canHero) { if (hs.length >= MAX_HEROES) return full(); hs.push(id); }
-    else {   // only one friend can come along: if the one we have can be a hero instead, move them over; otherwise swap
-        const old = choice.friend;
-        if (old && HA[old] && hs.length < MAX_HEROES && !hs.includes(old)) { hs.push(old); choice.friend = id; }
-        else { const nm = (FR[old] || friendList()[old] || {}).label || 'The other friend'; choice.friend = id; toast(`Only one pet or friend like this can come along, so ${nm} stays at home this time`); }
+/** V4.87: tap a companion — a magical friend, a pet, or a storybook character who comes along.
+ *  One companion only, and if a companion comes, the grown-up stays home. */
+function companionTap(id) {
+    const HA = heroesAll(), FR = allFriends();
+    if (castOn(id)) { choice.heroes = (choice.heroes || []).filter(x => x !== id); if (choice.friend === id) choice.friend = null; choice.power = null; choice.worry = null; render(); return; }
+    const before = castInfo(choice), friendRoute = !id.startsWith('char:') && (!!FR[id] || id.startsWith('pet:'));
+    if (friendRoute && !choice.friend) {
+        if (choice.papa) { toast('The grown-up is coming, so no companion can come. Take the grown-up off first.'); return; }
+        choice.friend = id;
+    } else if (HA[id]) {
+        if ((choice.heroes || []).length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; }
+        if (before.people.length && charKindOf(id) !== 'animal') {
+            if (before.companion) { toast('One companion is the most. Take the companion off to choose another.'); return; }
+            if (choice.papa) { choice.papa = false; setTimeout(() => toast('A companion is coming, so the grown-up stays home.'), 60); }
+        }
+        choice.heroes = (choice.heroes || []).concat(id);
+    } else if (friendRoute) {   // a companion is already coming, and this one cannot be a hero instead: swap
+        if (choice.papa) { toast('The grown-up is coming, so no companion can come. Take the grown-up off first.'); return; }
+        const nm = (FR[choice.friend] || friendList()[choice.friend] || {}).label || 'The other companion';
+        choice.friend = id; setTimeout(() => toast(`Only one companion can come, so ${nm} stays at home this time`), 60);
     }
-    choice.heroes = hs; choice.power = null; choice.worry = null; render();
+    choice.power = null; choice.worry = null; render();
 }
 /** Who's coming, as the children will hear it: "Frankie, Flora, Papa and Biscuit". */
 function whoNames() {
@@ -1682,8 +1771,13 @@ function applyParts() {
 function partFor(el) { const sec = el && el.closest && el.closest('#mkpage > [data-part]'); if (sec && sec.style.display === 'none') { makePart = +sec.dataset.part; applyParts(); } }
 function buildHtml() {
     const kit = MODES[S.mode].kit;
+    choice = legalCast(choice);   // V4.87: saved choices that break the cast rules open on the nearest legal cast — what was dropped stays visible, greyed, never vanished
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
     const trans = Object.assign(!choice.place || NEAR_PLACES.includes(choice.place) ? { none: { label: 'None', emoji: '🚫' } } : {}, kit.transport);
+    const transList = Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans);   // V4.87: vehicles that can't go to the chosen place are greyed, with the reason
+    const transTiles = Object.keys(transList).map(k => { const x = transList[k], cant = k !== 'auto' && k !== 'none' && !vehicleFits(k, choice.place); return `<button class="tile ${k === 'auto' ? (!choice.transport ? 'on' : '') : (choice.transport === k && !cant ? 'on' : '')}" ${cant ? 'disabled style="opacity:.45"' : ''} onclick="choose('transport','${k}')"><span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`; }).join('');
+    const transGrey = Object.keys(trans).filter(k => k !== 'none' && !vehicleFits(k, choice.place)).map(k => trans[k].label);
+    const transNote = choice.place && transGrey.length ? rowNote(`${esc(andList(transGrey))} can't go ${(kit.places[choice.place] || {}).inPlace || 'there'}, so ${transGrey.length > 1 ? 'they are' : 'it is'} greyed out.`) : '';
     const conf = Object.assign({ none: { label: 'None', emoji: '😊' } }, kit.conflicts);
     const rs = remakeFrom && saved.find(s => s.id === remakeFrom);
     if (remakeFrom && !rs) remakeFrom = null;
@@ -1696,7 +1790,7 @@ function buildHtml() {
         () => `<h2 class="lab">Way of telling</h2>${tiles('tell', Object.assign({ auto: { label: 'The usual way', emoji: '📖' } }, kit.tellings || {}), 'g4')}${rowNote(!choice.tell ? 'Leave it for the usual way.' : choice.tell === 'rhyme' ? 'The story is made as usual. Then tap ✨ Customise, and the AI turns it into verse.' : choice.tell === 'spooky' ? 'Only gently spooky: every shadow turns out to be something friendly.' : '')}
       ${joinRowHtml()}
       <h2 class="lab">Questions for the listener</h2><div class="grid g3"><button class="tile ${choice.asks ? '' : 'on'}" onclick="choice.asks=false;LS.set('asks',false);render()"><span class="e">🚫</span><span>No questions</span></button><button class="tile ${choice.asks ? 'on' : ''}" onclick="choice.asks=!choice.asks;LS.set('asks',choice.asks);render()"><span class="e">🤔</span><span>Ask questions</span></button></div>${rowNote(choice.asks ? 'A few questions in the story, like "What do you think will happen next?" When it\'s read aloud, there\'s a pause after each one, for an answer. Stays on until you turn it off.' : 'Off. Select it to add a few questions, with a pause for an answer.')}`,
-        () => `<h2 class="lab">Getting there</h2>${tiles('transport', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans), 'g3')}${choice.transport === 'none' && choice.place && !NEAR_PLACES.includes(choice.place) ? rowNote('A faraway place needs a journey, so one is picked for you.') : ''}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
+        () => `<h2 class="lab">Getting there</h2><div class="grid g3">${transTiles}</div>${transNote}${choice.transport === 'none' && choice.place && !NEAR_PLACES.includes(choice.place) ? rowNote('A faraway place needs a journey, so one is picked for you.') : ''}${choice.transport ? (choice.transport === 'none' ? rowNote('No journey: the story starts there.') : choice.transport === 'secret' ? rowNote('The Secret Way: the gatekeeper meets them.') : '') : rowNote('Leave it, and they travel a way that suits the place.')}
       ${seasonTop() ? '' : seasonRowHtml()}
       <h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote(`The ${(kit.problems[choice.problem] || {}).label || 'adventure'} has a map of its own, so this choice is set aside.`) : choice.object ? '' : rowNote('Leave it for no magic object.')}
       ${powerRowHtml()}`,
@@ -1763,6 +1857,7 @@ function surprise() {
     const fk = Object.keys(friendList()).filter(k => !k.startsWith('pal:'));   // a surprise: who comes is picked too, and shown under the title
     choice = { heroes: [], themes: [], friend: Math.random() < .65 ? rnd(fk) : null, papa: Math.random() < .4, place: null, transport: Math.random() < .4 ? 'secret' : null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
                problem: null, power: null, worry: null, ending: null, season: null, object: null, tell: null, asks: choice.asks, join: null, joinOwn: choice.joinOwn, length: choice.length };
+    choice = legalCast(choice);   // V4.87: even a surprise keeps the cast rules (a companion still sends the grown-up home)
     { // V3.36: an extras budget for Surprise (Muse): what the listening children already bring (a power, a worry), plus the random naughty one and falling-out, at most four. The falling-out goes first.
       const own = listeners().reduce((n, c) => n + ((c.powers || []).length ? 1 : 0) + (c.worry ? 1 : 0), 0), EXTRAS = 2;   // V3.62: two
       if (own + (choice.naughty !== 'none' ? 1 : 0) + (choice.conflict !== 'none' ? 1 : 0) > EXTRAS) choice.conflict = 'none';

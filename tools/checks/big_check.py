@@ -28,6 +28,7 @@ with sync_playwright() as p:
         choice=Object.assign({},choice,o);
         const s=buildStory(o); n++; const t=s.paras.join(' '), seg=s.segs, P=s.plan, group=P.heroes.length>1;
         const idx=k=>seg.findIndex(x=>x.startsWith(k)); const B=m=>bad.push(m+' | '+JSON.stringify({h:P.heroes,pl:P.place,pr:P.problem,tr:P.transport,c:P.conflict,e:P.ending}));
+        const papaOK=o.papa&&!castInfo(o).companion&&castInfo(o).humans<=3;   // V4.87: Laurence's cast rules - a chosen grown-up legally stays home when a companion comes or three people are already in, so the Papa assertions below apply only where he could have come (castInfo is the app's own rule, so the check and the picker can never disagree)
         if (/[^.]\.\.(?!\.)|\.\.\.\./.test(t)) B('double stop: '+t.match(/.{20}[^.]\.\.(?!\.).{5}/)); if (/,,|, *\./.test(t)) B('punctuation: '+t.match(/.{30}(,,|, *\.).{10}/)[0]); if (/[{}]/.test(t)) B('token: '+t.match(/.{20}[{}].{20}/)[0]);
         let m=t.replace(/: [a-z]+! it went/g,'').match(/.{15}(?<!\.)[.!?] [a-z].{10}/); if (m) B('lower: '+m[0]);
         m=t.match(/.{25}\bto[.!?"]/); if (m) B('ends with to: '+m[0]);
@@ -41,10 +42,10 @@ with sync_playwright() as p:
         if (/§/.test(t)) B('friend left behind: '+t.match(/.{40}§.{10}/)[0]);
         if (s.paras.some(x=>!x.trim())) B('empty paragraph');
         if (!o.papa && /\bPapa\b/.test(t)) B('Papa came without being chosen');
-        if (o.papa && !/\bPapa\b/.test(t)) B('Papa chosen but missing');
+        if (papaOK && !/\bPapa\b/.test(t)) B('Papa chosen but missing');
         if (P.keeper && P.transport!=='secret') B('gatekeeper without the Secret Way');
         if (o.transport!=='secret' && P.transport==='secret') B('Secret Way not chosen');
-        if (o.papa && P.transport && P.transport!=='secret' && !/Papa (came too|was coming too)|Papa, the grown-up who always came along on adventures, was coming too/.test(t)) B('Papa not introduced');   // V3.35: the new introduction
+        if (papaOK && P.transport && P.transport!=='secret' && !/Papa (came too|was coming too)|Papa, the grown-up who always came along on adventures, was coming too/.test(t)) B('Papa not introduced');   // V3.35: the new introduction
         if (!o.friend && /\b(Sparkle|Biscuit|Pip|Bramble|Grumble)\b/.test(t) && !P.heroes.join().match(/Sparkle|Biscuit|Pip|Bramble|Grumble/) && P.helper!=='Bramble' && P.helper!=='Grumble') B('storybook friend named: '+t.match(/.{30}\b(Sparkle|Biscuit|Pip|Bramble|Grumble)\b.{10}/)[0]);
         if (!o.friend && P.heroes.length===1 && /\b(each other|together they|hand in hand)\b/.test(t)) samples.alone.push(t.match(/.{60}\b(each other|together they|hand in hand)\b.{20}/)[0]);
         const last=s.paras[s.paras.length-1], prev=s.paras[s.paras.length-2]||'';
@@ -71,7 +72,7 @@ with sync_playwright() as p:
         if (P.transport==='secret') {
           if (!/secret way/.test(t)) B('no secret way'); if (!t.includes('Everybody push!')) B('no push');
           const kp=(charsAll().find(c=>c.gate&&c.place===P.place)||G.keeper).name; if (!t.includes(kp)) B('no keeper '+kp);
-          if (!/chanted/.test(t)) B('no chant'); if (o.papa && !/Papa tripped over/.test(t) && !/tripped (over|and)\b(?! things)/.test(t) && !(P.quirk && P.quirk.key==='clumsy') && o.quirk!=='clumsy') B('Papa did not trip'); if (o.papa && !/used to be a Wizard/.test(t)) B('Papa not introduced');   // V4.83: the gate introduction is Laurence's Wizard lines now - "always a hero" is retired from story text (class 99 guards the retirement), so this rule asserts the new introduction in its place
+          if (!/chanted/.test(t)) B('no chant'); if (papaOK && !/Papa tripped over/.test(t) && !/tripped (over|and)\b(?! things)/.test(t) && !(P.quirk && P.quirk.key==='clumsy') && o.quirk!=='clumsy') B('Papa did not trip'); if (papaOK && !/used to be a Wizard/.test(t)) B('Papa not introduced');   // V4.83: the gate introduction is Laurence's Wizard lines now - "always a hero" is retired from story text (class 99 guards the retirement), so this rule asserts the new introduction in its place
           const changes = G.change && ((o.heroes.length? o.heroes : ['kid:k1']).some(id=>/^(kid|pal):/.test(id)) || o.papa); if (changes && !/something magical began/.test(t)) B('no change'); if (changes && !/turned back into (themselves|herself|himself)/.test(t)) B('no change back');
           if (P.place==='fairyland' && (t.match(/Carn Marth/g)||[]).length<2) B('Carn Marth not there and back');
           if (P.place==='space' && ((o.heroes.length?o.heroes:['kid:k1']).some(id=>/^(kid|pal):/.test(id))||o.papa) && !/Martian/.test(t)) B('no Martians');
