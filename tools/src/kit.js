@@ -116,6 +116,7 @@ const KIT_LITTLE = {
             place: "the garden",
             Place: "The garden",
             inPlace: "in the garden",
+            trainStop: "at the little station by the garden gate",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the lily pond",
             helper: "Mr Robin, in his bright red waistcoat",
             helperShort: "Mr Robin",
@@ -154,6 +155,7 @@ const KIT_LITTLE = {
             place: "the park",
             Place: "The park",
             inPlace: "in the park",
+            trainStop: "at the park station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the duck pond",
             helper: "Mr Parkin the park keeper, with a jingly bunch of keys",
             helperShort: "Mr Parkin",
@@ -230,6 +232,7 @@ const KIT_LITTLE = {
             place: "the river",
             Place: "The river",
             inPlace: "by the river",
+            trainStop: "at the little station by the river",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the river",
             helper: "Grandpa Vole, who had lived by the river all his life",
             helperShort: "Grandpa Vole",
@@ -289,6 +292,7 @@ const KIT_LITTLE = {
             ],
             bridge: "a bridge of stepping stones across a stream",
             inPlace: "on the beach",
+            trainStop: "onto the beach station platform",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             there: [
                 "The sand was warm. The sky was pink and orange. The waves came in, swish, and went out, swash. It was as if the sea was breathing slowly.",
                 "The beach was full of treasures. There was a white shell, a pink shell, and a stripy one shaped like a fan. The lighthouse was just starting to shine."
@@ -307,6 +311,7 @@ const KIT_LITTLE = {
             place: "the farm",
             Place: "The farm",
             inPlace: "on the farm",
+            trainStop: "at the farm station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the duck pond",
             helper: "Farmer Meg, who had the kindest smile in the county",
             helperShort: "Farmer Meg",
@@ -344,6 +349,7 @@ const KIT_LITTLE = {
             place: "the zoo",
             Place: "The zoo",
             inPlace: "at the zoo",
+            trainStop: "at the zoo station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the penguin pool",
             helper: "Zara the zookeeper, who knew every animal by name",
             helperShort: "Zara",
@@ -382,6 +388,7 @@ const KIT_LITTLE = {
             place: "the mountain",
             Place: "The mountain",
             inPlace: "on the mountain",
+            trainStop: "at the mountain station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Mo the marmot, who knew every rock on the mountain",
             helperShort: "Mo",
             seed: [
@@ -441,6 +448,7 @@ const KIT_LITTLE = {
             ],
             bridge: "the old stone bridge by the castle gate",
             inPlace: "in the castle",
+            trainStop: "at the castle station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             there: [
                 "The castle stood on a hill, with tall towers and flags that fluttered in the breeze. Inside, candles flickered in the long, quiet halls.",
                 "A smiling guard opened the great wooden doors of the castle. Inside, it was warm and golden. There was a crackling fire, and soft rugs."
@@ -458,6 +466,7 @@ const KIT_LITTLE = {
             place: "the palace",
             Place: "The palace",
             inPlace: "at the palace",
+            trainStop: "at the palace station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the palace fountain",
             helper: "the Queen, who was very kind and loved a good cup of tea",
             helperShort: "the Queen",
@@ -498,6 +507,7 @@ const KIT_LITTLE = {
             place: "the desert",
             Place: "The desert",
             inPlace: "in the desert",
+            trainStop: "at the little station in the desert",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Cleo the camel",
             helperShort: "Cleo",
             seed: [
@@ -537,6 +547,7 @@ const KIT_LITTLE = {
             place: "the jungle",
             Place: "The jungle",
             inPlace: "in the jungle",
+            trainStop: "at the jungle station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the wide, green river",
             helper: "Old Mother Elephant, who remembered everything",
             helperShort: "Mother Elephant",
@@ -575,6 +586,7 @@ const KIT_LITTLE = {
             place: "the sea",
             Place: "The sea",
             inPlace: "under the sea",
+            trainStop: "at the little station by the sea",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the deep blue water",
             helper: "Grandma Turtle, who was a hundred and one years old",
             helperShort: "Grandma Turtle",
@@ -616,6 +628,7 @@ const KIT_LITTLE = {
             place: "the North Pole",
             Place: "The North Pole",
             inPlace: "at the North Pole",
+            trainStop: "at the North Pole station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Pola the polar bear",
             helperShort: "Pola",
             seed: [
@@ -656,6 +669,7 @@ const KIT_LITTLE = {
             place: "France",
             Place: "France",
             inPlace: "in France",
+            trainStop: "at the little station in France",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the river Seine",
             helper: "Madame Colette, who ran the little bakery by the river",
             helperShort: "Madame Colette",
@@ -695,6 +709,7 @@ const KIT_LITTLE = {
             place: "Australia",
             Place: "Australia",
             inPlace: "in Australia",
+            trainStop: "at the little station in Australia",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the warm blue sea",
             helper: "Mrs Koala, who was very sleepy but very wise",
             helperShort: "Mrs Koala",
@@ -734,6 +749,7 @@ const KIT_LITTLE = {
             place: "Kenya",
             Place: "Kenya",
             inPlace: "in Kenya",
+            trainStop: "at the little station in Kenya",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the watering hole",
             helper: "Mama Tembo, the wise old elephant",
             helperShort: "Mama Tembo",
@@ -773,6 +789,7 @@ const KIT_LITTLE = {
             place: "Japan",
             Place: "Japan",
             inPlace: "in Japan",
+            trainStop: "at the little station in Japan",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the koi pond",
             helper: "Grandma Hana, who made the best rice balls in the whole of Japan",
             helperShort: "Grandma Hana",
@@ -812,6 +829,7 @@ const KIT_LITTLE = {
             place: "America",
             Place: "America",
             inPlace: "in America",
+            trainStop: "at the little station in America",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the wide river",
             helper: "Grandpa Bison, big and shaggy and very kind",
             helperShort: "Grandpa Bison",
@@ -873,6 +891,7 @@ const KIT_LITTLE = {
             ],
             bridge: "a silver bridge over a deep crater",
             inPlace: "on the Moon",
+            trainStop: "at the Moon station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             there: [
                 "The Moon was silver and quiet. When {Name} jumped, {he} floated, as light as a feather, and landed with a soft puff of moon-dust.",
                 "Everything on the Moon was silver and still. Far away, the Earth hung in the sky. It hung like a beautiful blue and green marble."
@@ -890,6 +909,7 @@ const KIT_LITTLE = {
             place: "space",
             Place: "Space",
             inPlace: "on a tiny planet, far out in space",
+            trainStop: "at the little space station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Nova the friendly alien",
             helperShort: "Nova",
             seed: [
@@ -929,6 +949,7 @@ const KIT_LITTLE = {
             place: "Planet Wobble",
             Place: "Planet Wobble",
             inPlace: "on Planet Wobble",
+            trainStop: "at the station on Planet Wobble",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the bubbling pink pond",
             helper: "Blip, a friendly Wobbler with one big eye and a jelly-wobbly body",
             helperShort: "Blip",
@@ -969,7 +990,7 @@ const KIT_LITTLE = {
             make() {
         const FA = KIT_LITTLE.faraway, r = a => a[Math.floor(Math.random() * a.length)], sc = FA.scenes.slice().sort(() => Math.random() - .5).slice(0, 3);
         const name = 'the Land of ' + r(FA.names), Name = 'The Land of ' + name.slice(12), cr = r(FA.creatures), wet = sc.find(s => s.water);
-        return Object.assign({ place: name, Place: Name, inPlace: 'in ' + name, water: wet ? wet.water : 'the giggling stream',
+        return Object.assign({ place: name, Place: Name, inPlace: 'in ' + name, trainStop: 'at the little station in ' + name, water: wet ? wet.water : 'the giggling stream',   // V4.86: even an invented land's train arrives at its station
             spots: sc.map(s => s.spot), high: sc[0].high, snug: sc[1].snug, groundIn: 'into the soft, sparkly ground', bridge: 'a little bridge over the giggling stream',
             sound: 'Somewhere, a sleepy creature hummed a tune nobody had ever heard before.', storm: 'The sky turned a strange shade of green, and big, soft raindrops came floating down, as slowly as feathers.',
             arrive: [`One evening, {Name} found a door at the bottom of the garden that had never been there before. On it, in curly golden letters, it said: ${Name}. {He} opened it, and stepped through.`,
@@ -986,6 +1007,7 @@ const KIT_LITTLE = {
             place: "Dinosaur Valley",
             Place: "Dinosaur Valley",
             inPlace: "in Dinosaur Valley",
+            trainStop: "at the little station in Dinosaur Valley",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the warm, steamy lake",
             helper: "Grandma Diplodocus, the tallest and gentlest dinosaur of all",
             helperShort: "Grandma Diplodocus",
@@ -1024,6 +1046,7 @@ const KIT_LITTLE = {
             place: "the toyshop",
             Place: "The toyshop",
             inPlace: "in the toyshop",
+            trainStop: "at the toyshop station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Patch, a rag doll with button eyes and a kind, stitched smile",
             helperShort: "Patch",
             seed: [
@@ -1063,6 +1086,7 @@ const KIT_LITTLE = {
             place: "the museum",
             Place: "The museum",
             inPlace: "at the museum",
+            trainStop: "at the museum station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Walter the curator, who knew every room in the museum",
             helperShort: "Walter",
             seed: [
@@ -1102,6 +1126,7 @@ const KIT_LITTLE = {
             place: "Fairyland",
             Place: "Fairyland",
             inPlace: "in Fairyland",
+            trainStop: "at the Fairyland station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Buttercup the fairy, who lived in a toadstool house",
             helperShort: "Buttercup",
             seed: [
@@ -1144,6 +1169,7 @@ const KIT_LITTLE = {
             place: "Giant Land",
             Place: "Giant Land",
             inPlace: "in Giant Land",
+            trainStop: "at the Giant Land station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Granny Giant, who was the gentlest giant of all",
             helperShort: "Granny Giant",
             seed: [
@@ -1183,6 +1209,7 @@ const KIT_LITTLE = {
             place: "Witch Land",
             Place: "Witch Land",
             inPlace: "in Witch Land",
+            trainStop: "at the Witch Land station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Old Mother Moss, a kind old witch",
             helperShort: "Mother Moss",
             seed: [
@@ -1223,6 +1250,7 @@ const KIT_LITTLE = {
             place: "Pudding Land",
             Place: "Pudding Land",
             inPlace: "in Pudding Land",
+            trainStop: "at the Pudding Land station",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             helper: "Mr Crumble the gingerbread man",
             helperShort: "Mr Crumble",
             seed: [
@@ -2330,8 +2358,8 @@ const KIT_LITTLE = {
                 "\"Is this where we dig?\" asked {Name}. {helper} came along with a little spade. \"Treasure is always buried just a little bit deep,\" {hshe} said with a wink. \"Let's dig together.\"",
             ],
             solve: [
-                "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin, and listened to the music box, all together.",
-                "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin, and listened to the music box, all together."
+                "They dug and dug, right where the X was, until... clonk! A little wooden chest. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin each, and listened to the music box.",
+                "They looked behind everything, and underneath everything, and in every cosy corner, and then, clonk! There it was: a little wooden chest, tucked away where the X had promised. Inside the chest was a golden key, a bag of chocolate coins, and a tiny music box. The key was the music box's own key! {Name} wound it up, and it played a sleepy tune. And tucked in the lid was a note that said: The best treasure is the treasure you share. So everyone had a chocolate coin each, and listened to the music box."
             ],
             solveTags: [
                 ["gifts"],
@@ -2347,39 +2375,41 @@ const KIT_LITTLE = {
             ],
             sbBefore: true,
             refrain: [
-                "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" And then {he} sang them, all the way through.",   // V4.83: the song is placed and discovered (Laurence's beach reader pass) - the words stand at the top of the map (the adventure's found object, route (a) of the found-words pattern), they are READ OUT, and then they are SUNG; before V4.83 they were only read aloud and nobody sang
+                "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" As the words had a rhyme, {Name} decided to sing them.",   // V4.83: the song is placed and discovered (Laurence's beach reader pass) - the words stand at the top of the map (the adventure's found object, route (a) of the found-words pattern), they are READ OUT, and then they are SUNG; before V4.83 they were only read aloud and nobody sang   // V4.86: the singing is motivated by the rhyme (Laurence's second pass: "As the words had a rhyme, Flora decided to sing them") - the reader of the words is the one who decides
                 "\"X marks the spot,\" sang {Name}. \"X marks the spot, whatever is there, we'll find the lot!\"",
-                "\"X marked the spot!\" everybody cheered. \"And we found the lot!\""
+                "{oneName} smiled and cried, \"X marks the spot!\" And everybody shouted, \"And we found the lot!\" in reply."   // V4.86: the cheer is call and reply (Laurence's second pass) - the lead hero cries the first line, smiling, and everybody shouts the second back; before, "everybody cheered" spent both lines at once
             ],
             songFor: "a treasure hunt",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
             foundObject: true,   // V4.83: route (a) of the found-words pattern - the map itself carries the song's words, so no pocket or rubbish discovery is built for this adventure
-            papaRefrain: "{papa} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" Then {papaHe} smiled. \"Shall we sing it?\" {papaHe} said. And everybody sang it, all the way through.",   // V4.83: at the beach, with Papa along, Papa reads the map's words out and the friends sing (Laurence's staging); spent by the engine's papaRefrain hook where the telling carries one and Papa came along - the hero-reads refrain above is the no-Papa form
+            papaRefrain: "{papa} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, we'll find the lot!\" As the words had a rhyme, {papaHe} smiled. \"Shall we sing it?\" {papaHe} said. And everybody sang it, all the way through.",   // V4.83: at the beach, with Papa along, Papa reads the map's words out and the friends sing (Laurence's staging); spent by the engine's papaRefrain hook where the telling carries one and Papa came along - the hero-reads refrain above is the no-Papa form   // V4.86: the rhyme grounds Papa's proposal too, as it grounds the hero's decision in refrain[0]
             strong: "{Name} moved {heavy} out of the way, as easily as a feather. Now everyone could follow the dotted line again.",
             arriveLast: true,
             softHome: { train: "With tired steps, {tThey} climbed into the steam train, and chugged home through the evening. The magic had softened the clickety-clack into a little lullaby. Slicky-slack, slicky-slack, we're coming back." },   // V4.83: the homeward softening comes to the Treasure Hunt too (Laurence's last note of the beach reader pass: "We just need the slicky-slack changes to the noise") - the lullaby's own text, with its hour fitted to this story's day (the lullaby travels home through the night; the beach party travels home through the evening)
             at: {
                 beach: {   // V4.83: the beach telling, rebuilt on Laurence's reader pass (2026-12-09) - the trip is planned to see Clem, Clem waits and gives the tour, the bottle is found on the tour and opened in stages, Clem finds the second clue with his claws, and the cave chain runs as Laurence designed it
                     tripLead: ["Today {tThey} had planned a trip to {dest} to see another friend, {helperName}."],   // the lullaby's shape, one sentence (V4.77's ground): the planned trip names the friend by design, and the seed - not a second tripLead sentence - is where he is introduced and found waiting; a second sentence naming him here would make the first-mention pass swap the seed's full introduction into it and leave the seed bare (class 51)
-                    seed: ["Nearby lived {helper}. {HShe} was waiting in a rock pool, watching for {tThem}."],
+                    seed: ["On the beach, close to the station, {helper} was waiting in a rock pool, watching for {tThem}."],   // V4.86: Clem is PLACED, not "Nearby" (Laurence's second pass) - on the beach, close to the station the train has just brought them to, waiting in his rock pool and watching for the party, as arranged
                     start: [[
                         "\"Welcome to the beach!\" said {helperName}, clicking {hhis} claws. \"Let me show you round.\" {HShe} showed them the high cliffs, and the rock pools. {HShe} showed them the smelly seaweed, and the shops to buy ice-cream. And {hshe} showed them the sand castles, which looked just like palaces.",
                         "As they went, {tThey} picked up the rubbish that people had left behind. There were crisp packets, and an old sock, and a little bottle. The bottle looked unusual. It was green and cloudy, and it had a cork in the top.",
                         "{Name} picked up the bottle, to look at it more closely. It was certainly an unusual bottle. {He} turned it round in {his} hands. And inside it, {he} saw... a map!"
                     ]],
                     search: [
-                        "\"Let's follow the map,\" said {Name}. The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. There, by {spot2}, {helperName} lifted a big pebble with {hhis} claws. And underneath it was the second clue! It said: Now look for somewhere cosy and quiet.",
+                        "\"Let's follow the map,\" said {Name}. The first clue said: Count ten steps, then look down. One, two, three... all the way to ten. After ten steps, there was a pile of seaweed and a big pebble. {helperName} lifted the big pebble with {hhis} claws. And underneath it was the second clue! It said: Now look for somewhere cosy and quiet.",   // V4.86: the place is shown before anything is used from it (Laurence's second pass) - first the pile of seaweed and the big pebble are SEEN, then Clem lifts the pebble; before, the pebble was lifted from beside an unseen {spot2}
                         "And the magic, or whatever it was, seemed to work at once. Step by step, {tThey} followed the dotted line, past {spot3}. The line led to the caves on one side of the beach. Two caves, and both were empty. Then {tThey} crossed to the other side of the beach. And there was a cave with an entrance shaped like an X! Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X."
                     ],
                     setback: [
-                        "\"Somewhere cosy and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" said {Name}. \"Look!\" {He} pointed along the beach. \"There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. {Name} kicked at the sand. The day was not going the way {he} had hoped. {friend} looked at {Name}. {FHe} hoped {he} was still enjoying the day. Then {Name} remembered the map, and the words at the top of it. \"Let's sing the song!\" {he} said. \"It might help.\""
+                        "\"Somewhere cosy and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" cried {Name}, pointing along the beach. \"Look! There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. Then {friend} remembered the map. \"What did the words on the map say?\" {fhe} asked. \"X marks the spot,\" {Name} told {fhim}. \"Let's sing it altogether. It might help.\""   // V4.86: the chain runs as dialogue (Laurence's second pass) - the pointing belongs to the child who cried "Look!" (singular, folded into the cry); the kicked sand and the spoiled day are KILLED (a good day has not earned a feel beat at a puzzle); Sparkle remembers the map and ASKS, the one who read the words answers with the first line and proposes the singing, and the refrain that follows is the singing. The answer carries {fhim} so that, with no friend along, it falls with the question and the proposal stands alone
                     ],
-                    rideFlight: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back, and we shall search the whole beach.\" Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X.",
+                    setbackPapa: "\"Somewhere cosy and quiet,\" said {Name}. \"Where could that be?\" \"The caves in the cliffs are always quiet,\" said {helperName}. \"Caves!\" cried {Name}, pointing along the beach. \"Look! There are four caves. Two on this side of the beach, and two on the other.\" But which way should they go? Nobody knew. Then {friend} remembered the map. \"What did the words on the map say?\" {fhe} asked. \"X marks the spot,\" {papa} told {fhim}. \"Let's sing it altogether. It might help.\"",   // V4.86: with Papa along, Papa read the words (the papaRefrain), so Papa answers Sparkle's question - spent by the engine's setbackPapa hook at the setback pick, the twin of the papaRefrain hook
+                    rideFlight: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back. We shall search the whole beach, and take a close look at those caves.\" {oneName} picked {helperName} up, and held {hher} safely. Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X.",   // V4.86: the idea states its errand (Laurence's second pass: search the whole beach AND take a close look at those caves), and Clem flies too - the lead hero picks him up and holds him safely, so nobody in the party is left behind on the beach
+                    rideFlightPapa: "And the magic, or whatever it was, seemed to work at once. \"I have an idea!\" said {friend}. \"Climb on my back. We shall search the whole beach, and take a close look at those caves.\" {papa} picked {helperName} up, and climbed on too, holding {hher} safely. Up they flew, over the sand and the rock pools. And there, on one side of the beach, was a cave with an entrance shaped like an X! \"Just like the map!\" cried {Name}. {friend} landed softly on the sand. {Name} slid down from {friend}'s back. Inside the cave, quiet and cosy, stood an old rowing boat. And right beside it was a big red X.",   // V4.86: with Papa along, Papa picks Clem up and carries him (Laurence's second pass: "Papa can pick him up?") - spent by the engine's rideFlight hook where the telling carries one and Papa came along
                     searchAlt: [
                         null,
                         "\"X marks the spot!\" said {Name}. \"Just like the song!\" {TThey} looked at the boat, and at the X beside it. This was the place, cosy and quiet at last."
                     ],
                     searchAltIf: "shaped like an X",
-                    feelAvoid: "frustrated",
+                    noFeel: true,   // V4.86: no feelings beat fires after this telling's setback (Laurence's second pass killed the caves frustration outright: a good day has not earned a feel beat at a puzzle) - this closes the beat slot here entirely, superseding V4.83's feelAvoid, which only filtered the frustrated wording out of the pool and left a disappointed or worried beat possible
                     noTags: true   // V4.83: no presence reminder tags in this telling (Laurence's ruling, extended from the Lost Lullaby's at V4.82) - Clem is placed by his tour, his waiting and his claw-work, never by a "Clem was still with them"
                 }
             },
@@ -3351,7 +3381,7 @@ const KIT_LITTLE = {
             skill: [
                 "\"Climb on my back,\" said {friend}. {Name} held on to {fhis} soft mane, and {friend} trotted along so smoothly that it felt like floating. Clip, clop, clip, clop."
             ],
-            bed: "{friend} curled up at the foot of the bed, {fhis} rainbow mane glowing softly, like a night-light.",
+            bed: "{friend} curled up at the foot of the bed, {fhis} silver horn glowing softly, like a night-light.",   // V4.86: the glow stays with the horn her introduction gave her - the mane never glowed (Laurence's second Treasure Hunt pass: the introduction is the fact, closes follow it)
             about: "{friend} had a mane of every colour of the rainbow. {FHe} had a silver horn that glowed softly in the dark. And wherever {fhe} trotted, tiny rainbows sprang up behind {fhim}."   // V4.47: the mane lives here now, in short sentences (see 'full' above)
         },
         puppy: {
@@ -3458,7 +3488,7 @@ const KIT_LITTLE = {
         }
     },
     friendIntros: [
-        "{Name} never went on an adventure alone. {His} best friend, {friendFull}, always came with {heroThem}. \"Ready?\" asked {Name}. {friend} {friendHello}, which meant \"Ready!\"",
+        "{readyFrame}{Name} never went on an adventure alone. {His} best friend, {friendFull}, always came with {heroThem}. \"Ready?\" asked {Name}. {friend} {friendHello}, which meant \"Ready!\"",   // V4.86: the Ready exchange is preceded by the getting-ready frame (Laurence's second Treasure Hunt pass: "The family was getting ready for today's adventure.")
         "This evening, {Name} was off on an adventure. {His} very best friend, {friendFull}, was coming too. They did everything together. They played together, laughed together, and they always, always looked after each other.",   // V4.47: no back-to-back "Tonight" after the magic promise, and the one long sentence is now two short ones (Laurence's second reader pass)
         "{Name}'s best friend in the whole world was {friendFull}, and of course {fhe} was coming too. "
     ],
@@ -3577,7 +3607,7 @@ const KIT_LITTLE = {
         full: "{his} {sib}, {friendName}",
         hello: "took {Name} by the hand and smiled",
         intros: [
-            "{Name} never went on an adventure without {his} {sib}, {friendName}. \"Ready?\" asked {Name}. \"Ready!\" said {friend}, and off they went, hand in hand.",
+            "{readyFrame}{Name} never went on an adventure without {his} {sib}, {friendName}. \"Ready?\" asked {Name}. \"Ready!\" said {friend}, and off they went, hand in hand.",   // V4.86: the sibling's Ready exchange carries the getting-ready frame too - the rule is the exchange's, wherever it is drawn
             "Today, {Name} was going on an adventure with {his} {sib}, {friendName}. They did everything together. They played together, laughed together, and they always, always looked after each other.",
             "\"Wait for me!\" called a voice. It was {Name}'s {sib}, {friendName}, running to catch up. \"Let's go on an adventure together,\" said {Name}, and {friend} grinned a great big grin."
         ],
@@ -4897,7 +4927,7 @@ const KIT_LITTLE = {
         papa: "Even {papa} turned into a fairy. {PapaHe} could fly, just a little bit. {PapaHe} only had to flap very hard.",
         animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Because in Fairyland, all the animals can.",
         back: "As {tThey} went, the fairy wings faded away, and {tEvery} turned back into {tSelf} again.",
-        backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time."
+        backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next adventure."   // V4.86: quiet until the next adventure (Laurence's second Treasure Hunt pass)
     },
     papaHero: [
         "{papa} held {Name}'s hand through the trickiest part, puffing a bit. \"Steady now,\" {papaHe} said. \"I've got you.\" {papa} was a hero, as always."
@@ -5598,7 +5628,7 @@ const KIT_LITTLE = {
         animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Wherever it had come from, the magic had happened. And when the magic is about, animals and toys can talk too.",   // V4.47: the last sentence ran to 22 words; split for the 18-word rule of thumb   // V4.83: the magic's time and source (Laurence's beach Treasure Hunt reader pass) - "The magic had done it. Tonight the magic was everywhere" claimed both a source and an hour the story had not fixed (the beach story was a day trip); the line now follows Laurence's direction, "wherever it had come from, the magic had happened" - hour-free and source-free, true under every opening
         home: "When it was time to go home, {gateBack}. {changeBack}",
         back: "On the way, the magic gently faded, and {tEvery} turned back into {tSelf} again.",
-        backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next time."
+        backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next adventure."   // V4.86: quiet until the next adventure (Laurence's second Treasure Hunt pass)
     },
     looks: {
         dragon: "a small, friendly green dragon with soft scales, a curly tail and little wings",
