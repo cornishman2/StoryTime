@@ -2625,33 +2625,43 @@ const KIT_LITTLE = {
             emoji: "🐣",
             title: "{Name} and the Lost Duckling",
             songFor: "a search",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
+            premise: "{Name} had planned to spend the day {inPlace}. Their friend {helper} had said {hshe} would be watching for {tThem}.",   // V4.102 lessons-applied pass: the premise stands before the journey (the den/lullaby/teddy frame) - a planned day, and the helper promised and watching, never invited out of nowhere before a problem exists
+            premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would look after {Name} by the water.",   // V4.102: the grown-up's real work in this adventure, stated in the premise and shown on the path (papaTour) - nobody is furniture
+            papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely back from the water's edge.",   // V4.102: the premise's promise shown - the grown-up leads and keeps the party safe by the water
+            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. And {hshe} came along with {tThem}."],   // V4.102: the helper is met as the premise arranged - watching for them, as he said he would (the forest Owl / river Vole model); no bare invitation, no promise of help before the problem
+            noHelperTag: true,   // V4.102: no presence tag in a finished telling - the guide is introduced, shown working, and leads them back; "was still with them" states the obvious (the lullaby/den precedent)
+            leadBack: {   // V4.102: the guide leads them back (Laurence's den ruling applied) - to the way out, goodbye said there in person, before the journey home; never signs left behind, never a wave at the spot
+                garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
+                park: { secret: "back along the park path to the big iron gates", other: "back along the park path to the park gate" },
+                river: { secret: "back along the towpath to the little wooden jetty", other: "back along the towpath to the little wooden jetty" },
+                farm: { secret: "back along the farm lane to the farm gate", other: "back along the farm lane to the farm gate" }
+            },
             start: [
-                "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling, all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
+                "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling. It was all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
                 "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"Mummy took me out for a walk. I stopped to look at a butterfly. Now I can't find her,\" it said. {Name} gave it a gentle stroke. \"We'll help you find her,\" {he} said."
             ],
             search: [
-                "So off they went together, the duckling following close behind {Name}. \"Let's listen as we go,\" said {Name}.",
-                "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound: \"Quack! Quack! Quack!\" The duckling flapped its little wings. \"That's my mummy!\""
+                "So off they went together. The duckling waddled close behind. \"Let's listen as we go,\" said {Name}.",
+                "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound. \"Quack! Quack! Quack!\" The duckling lifted its head. It listened hard. \"That soft quack,\" it peeped. \"That's my mummy!\""   // V4.102: wonder before concluding - the duckling listens first, names the soft quack, and only then knows; short sentences hurry at the discovery
             ],
             helper: [
-                "{helper} came along, and listened too. \"That calling!\" {hshe} said. \"It is the very sound I heard as I came to join you. A mother duck, calling and calling. She is searching too, and she cannot be far away.\""   // V4.11: the peep-mechanism clause is extinct (Muse takeover, Step 3 loop 3): the helper report handed the children the whole deduction; she now brings the observation only, and the moving-on inference is the children's own idea in the solve
+                "{helper} listened too. \"That calling!\" {hshe} said. \"A mother duck is calling and calling. She is searching too. She cannot be far away.\""   // V4.102: the helper brings data and confirms; the false timeline ("the sound I heard as I came to join you" - he never came, he was watching) and the repeated coming-along are gone; the idea stays the children's
             ],
             solve: [
-                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\" Then it came nearer, and nearer. In came Mummy Duck. She came in flapping hard, slower and slower, and landed in a soft, feathery flurry. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
-                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss! Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\", and nearer, and nearer, and in came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
-            ],
-            // V4.06: no step (Muse takeover): the webbed footprints were found by find beats and never used — the solve is listening, not tracking — so the unused find class is extinct for this adventure.
+                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss!\" said {Name}. \"Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\" Then it came nearer. And nearer. In came Mummy Duck. She came in flapping hard, slower and slower, and landed in a soft, feathery flurry. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
+                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss!\" said {Name}. \"Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\" Nearer. Nearer still. In came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
+            ],   // V4.102: the child's deduction carries its said tag (no floating speech); short sentences hurry as Mummy Duck comes in
             setback: [
                 "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid in the grass, trembling. \"Mummy's quack is softer than that,\" it peeped. \"Much softer.\"",
                 "The duckling was getting tired, and moving slower and slower. \"I can't keep up any more,\" it peeped, and stopped still. So they all sat down for a little rest, until the duckling was ready to waddle on.",
-                "The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So everyone stopped for a cuddle. The duckling felt a little bit braver. Then they went on their way again."
+                "The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So they all stopped for a cuddle. The duckling lifted its head. \"Peep!\" it said, louder this time. Then they went on their way again."   // V4.102: feelings shown, not announced - no "felt a little bit braver"; the louder peep shows it
             ],
             refrain: [
                 "\"Waddle, waddle, quack, quack, quack,\" sang {Name}. \"We'll find your mummy and bring you back!\"",
-                "The duckling gave a sad little peep, so {Name} said it again: \"Waddle, waddle, quack, quack, quack, we'll find your mummy and bring you back!\"",
+                "\"Waddle, waddle, quack, quack, quack,\" sang {Name} again. \"We'll find your mummy and bring you back!\"",   // V4.102: the second appearance stands in its own paragraph and is sung, not said (performance verb matches what is performed)
                 "\"Waddle, waddle, quack, quack, quack,\" laughed {Name}. \"You found your mummy!\""
             ],
-            hard: "The duckling was tired and sad, and Mummy Duck was nowhere to be seen.",
+            hard: "The duckling's peeps were getting smaller. And Mummy Duck was nowhere to be seen.",
             part: "Finding Mummy Duck?",
             waitFor: "to find Mummy Duck",
             fly: "{Name} flew up high, where it was quieter, and listened very hard. \"I can hear the calling,\" {he} called down, \"but I cannot tell where it is coming from. We shall have to listen from down here.\""
