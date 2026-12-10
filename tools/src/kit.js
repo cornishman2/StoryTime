@@ -5036,7 +5036,8 @@ const KIT_LITTLE = {
                 can: "fairies can fly",
                 go: "flew"
             },
-            back: "they climbed back up the mountainside, and went back through the big, heavy door and along the glow-worm tunnel{keeperBye}, all the way back to Carn Marth"
+            back: "{TThey} climbed back up the mountainside. Then {tThey} went back through the big, heavy door. Then {tThey} went along the glow-worm tunnel.",
+            arrive: "Then {tThey} came out behind the mossy old rock at Carn Marth.",
         },
         forest: {
             keeper: {
@@ -5057,7 +5058,8 @@ const KIT_LITTLE = {
                 look: "with pointy ears and pointy hats",
                 papa: "In the darkness, {papaHis} eyes had a faint glow."   // V4.94: "climb trees like a squirrel" is dropped (Laurence's den reader note), in the forest change data itself so no forest story carries it; the elf thing the grown-up can do is the faint glow of his eyes in the darkness, just enough light to see by - the den's tunnel walk spends it in full (gateGlowPapa)
             },
-            back: "they went back through the little round door{keeperBye}, and along the tunnel under the roots"
+            back: "{TThey} went back through the little round door. Then {tThey} went along the tunnel under the roots.",
+            arrive: "Then {tThey} crawled out of the hollow log into the garden.",
         },
         moon: {
             keeper: {
@@ -5080,7 +5082,8 @@ const KIT_LITTLE = {
                 can: "moon-folk can bounce as high as balloons",
                 go: "bounced"
             },
-            back: "they climbed back down the silver moonbeam ladder{keeperBye}"
+            back: "{TThey} climbed back down the silver moonbeam ladder.",
+            arrive: "Then {tTheir} feet touched the garden grass again.",
         },
         beach: {
             keeper: {
@@ -5101,7 +5104,8 @@ const KIT_LITTLE = {
                 look: "with seaweed in their hair, who could swim like fish",
                 papa: "{PapaHe} could swim like a dolphin."
             },
-            back: "they went back through the clam-shell door and along the sea cave{keeperBye}"
+            back: "{TThey} went back through the clam-shell door. Then {tThey} went along the sea cave.",
+            arrive: "Then {tThey} came out at the bottom of the cliff.",
         },
         castle: {
             keeper: {
@@ -5124,7 +5128,8 @@ const KIT_LITTLE = {
                 papa: "{PapaHe} looked very brave indeed.",
                 manyShe: "little princesses"
             },
-            back: "they went back through the great wooden gate{keeperBye}, and over the drawbridge"
+            back: "{TThey} went back through the great wooden gate. Then {tThey} went over the drawbridge.",
+            arrive: "Then {tThey} came back to the bottom of the hill.",
         },
         desert: {
             keeper: {
@@ -5145,7 +5150,8 @@ const KIT_LITTLE = {
                 look: "with golden sparkles in their hair, who never, ever felt too hot",
                 papa: "{PapaHe} could slide down the dunes faster than anyone."
             },
-            back: "they went back through the stone door and along the cool tunnel{keeperBye}"
+            back: "{TThey} went back through the stone door. Then {tThey} went along the cool tunnel.",
+            arrive: "Then {tThey} came out under the biggest sand dune.",
         },
         space: {
             keeper: {
@@ -5172,7 +5178,8 @@ const KIT_LITTLE = {
                 look: "with green skin, wiggly antennae and three twinkly eyes each",
                 papa: "{PapaHis} antennae wobbled whenever {papaHe} laughed."
             },
-            back: "they went back through the round hatch{keeperBye}, and whizzed home along the swirly wormhole"
+            back: "{TThey} went back through the round hatch. Then {tThey} whizzed home along the swirly wormhole.",
+            arrive: "Then {tThey} tumbled out in the garden shed.",
         },
         northpole: {
             keeper: {
@@ -5193,7 +5200,8 @@ const KIT_LITTLE = {
                 look: "with pointy ears and warm, fluffy hats with bobbles on top",
                 papa: "{PapaHe} never, ever felt the cold."
             },
-            back: "they went back through the icy door and along the glittering cave{keeperBye}. Then out through the back of the wardrobe they went."
+            back: "{TThey} went back through the icy door. Then {tThey} went along the glittering cave.",
+            arrive: "Then {tThey} came out through the back of the wardrobe.",
         },
         mountain: {
             keeper: {
@@ -5216,7 +5224,8 @@ const KIT_LITTLE = {
                 can: "mountain sprites can leap like mountain goats",
                 go: "leapt"
             },
-            back: "they went back past the big boulder{keeperBye}, and over the wibbly-wobbly bridge"
+            back: "{TThey} went back past the big boulder. Then {tThey} went over the wibbly-wobbly bridge.",
+            arrive: "Then {tThey} stepped off the bridge at the edge of the valley.",
         },
         pudding: {
             keeper: {
@@ -5238,7 +5247,8 @@ const KIT_LITTLE = {
                 look: "with icing smiles and chocolate buttons down their fronts",
                 papa: "{PapaHe} smelled deliciously of ginger."
             },
-            back: "they went back through the chocolate door{keeperBye}, under the custard waterfall and along the biscuit tunnel"
+            back: "{TThey} went back through the chocolate door. Then {tThey} went under the custard waterfall. Then {tThey} went along the biscuit tunnel.",
+            arrive: "Then {tThey} squeezed out at the back of the kitchen cupboard.",
         },
         giantland: {
             keeper: {
@@ -5261,7 +5271,8 @@ const KIT_LITTLE = {
                 can: "pixies can ride on the wind",
                 go: "floated"
             },
-            back: "they went back through the giant gate{keeperBye}, and climbed all the way down the beanstalk"
+            back: "{TThey} went back through the giant gate. Then {tThey} climbed all the way down the beanstalk.",
+            arrive: "Then {tThey} reached the bottom of the beanstalk in the garden.",
         },
         witchland: {
             keeper: {
@@ -5286,7 +5297,8 @@ const KIT_LITTLE = {
                 can: "witches have broomsticks",
                 go: "flew"
             },
-            back: "they went back through the creaky iron gate{keeperBye}, and down the twisty mountain path"
+            back: "{TThey} went back through the creaky iron gate. Then {tThey} went down the twisty mountain path.",
+            arrive: "Then {tThey} came back behind the old church.",
         },
         garden: {
             keeper: {
@@ -5309,7 +5321,8 @@ const KIT_LITTLE = {
                 can: "garden gnomes can hear the flowers whisper",
                 go: "went, hopping along the stepping stones"
             },
-            back: "they went back through the leaf door{keeperBye}, and along the tunnel under the flower bed"
+            back: "{TThey} went back through the leaf door. Then {tThey} went along the tunnel under the flower bed.",
+            arrive: "Then {tThey} crept out under the biggest rhubarb leaf.",
         },
         farm: {
             keeper: {
@@ -5330,7 +5343,8 @@ const KIT_LITTLE = {
                 look: "with straw hair, patchy coats and the friendliest smiles",
                 papa: "The birds kept landing on {papaHis} hat."
             },
-            back: "they went back through the big farm gate{keeperBye}, and along the path between the hedges"
+            back: "{TThey} went back through the big farm gate. Then {tThey} went along the path between the hedges.",
+            arrive: "Then {tThey} came out behind the old hay barn.",
         },
         jungle: {
             keeper: {
@@ -5353,7 +5367,8 @@ const KIT_LITTLE = {
                 can: "monkeys can climb anything",
                 go: "climbed"
             },
-            back: "they went back through the curtain of vines{keeperBye}, along the jungle path, and out of the greenhouse"
+            back: "{TThey} went back through the curtain of vines. Then {tThey} went along the jungle path.",
+            arrive: "Then {tThey} pushed back into the greenhouse.",
         },
         sea: {
             keeper: {
@@ -5378,7 +5393,8 @@ const KIT_LITTLE = {
                 can: "merfolk can swim right up high",
                 go: "swam"
             },
-            back: "they swam back through the shell door{keeperBye}, along the rocky tunnel, and up out of the rock pool"
+            back: "{TThey} swam back through the shell door. Then {tThey} swam along the rocky tunnel.",
+            arrive: "Then {tThey} climbed up out of the rock pool.",
         },
         river: {
             keeper: {
@@ -5401,7 +5417,8 @@ const KIT_LITTLE = {
                 can: "otters are wonderful climbers",
                 go: "climbed"
             },
-            back: "they made their way back through the lock gate{keeperBye}, and along the little stream under the hedge"   // V4.14: the boat is not taken through the gate, so they do not row back (Step 5 loop 1)
+            back: "{TThey} made their way back through the lock gate. Then {tThey} went along the little stream under the hedge.",
+            arrive: "Then the boat bumped gently against the bank in the garden.",   // V4.14: the boat is not taken through the gate, so they do not row back (Step 5 loop 1)
         },
         park: {
             keeper: {
@@ -5424,7 +5441,8 @@ const KIT_LITTLE = {
                 can: "squirrels can scamper up anything",
                 go: "scampered"
             },
-            back: "they went back through the big iron gates{keeperBye}, and all the way back up Willow Lane"
+            back: "{TThey} went back through the big iron gates. Then {tThey} went all the way back up Willow Lane.",
+            arrive: "Then {tThey} squeezed back through the little gate in the hedge.",
         },
         museum: {   // V3.23: Muse
             keeper: {
@@ -5447,7 +5465,8 @@ const KIT_LITTLE = {
                 can: "mice can slip through any crack",
                 go: "scurried"
             },
-            back: "they scurried back through the little brass door{keeperBye}, along the dusty passage, and out under the back steps"
+            back: "{TThey} scurried back through the little brass door. Then {tThey} went along the dusty passage.",
+            arrive: "Then {tThey} wriggled out under the back steps.",
         },
         zoo: {
             keeper: {
@@ -5468,7 +5487,8 @@ const KIT_LITTLE = {
                 look: "with fluffy manes and big, soft paws, who could roar the tiniest roars",
                 papa: "{PapaHis} roar was the loudest of all. It always ended in a giggle, though."
             },
-            back: "they went back through the big wooden gate{keeperBye}, and out by the little door behind the penguin pool"
+            back: "{TThey} went back through the big wooden gate.",
+            arrive: "Then {tThey} tiptoed out by the little door behind the penguin pool.",
         },
         palace: {
             keeper: {
@@ -5489,7 +5509,8 @@ const KIT_LITTLE = {
                 look: "in smart red coats and tall, furry black hats",
                 papa: "The tall furry hat kept slipping down over {papaHis} eyes."
             },
-            back: "they went back through the great golden doors{keeperBye}, and out through the rose garden"
+            back: "{TThey} went back through the great golden doors. Then {tThey} went out through the rose garden.",
+            arrive: "Then {tThey} slipped out through the little door in the palace garden wall.",
         },
         planet: {
             keeper: {
@@ -5512,7 +5533,8 @@ const KIT_LITTLE = {
                 can: "Wobblers can bounce as high as a house",
                 go: "bounced"
             },
-            back: "they went back through the round silver door{keeperBye}. The tunnel of stars led them all the way back to the attic"
+            back: "{TThey} went back through the round silver door. The tunnel of stars led {tThem} back towards the attic.",
+            arrive: "Then {tThey} tumbled out into the attic.",
         },
         dino: {
             keeper: {
@@ -5533,7 +5555,8 @@ const KIT_LITTLE = {
                 look: "with scaly green skin, spiky backs and swishy tails, who could stomp and roar",
                 papa: "{PapaHe} was the friendliest dinosaur of all, with a very waggly tail."
             },
-            back: "they went back past the great tree trunk{keeperBye}, along the path through the ferns, and out of the footprint on the hill"
+            back: "{TThey} went back past the great tree trunk. Then {tThey} went along the path through the ferns.",
+            arrive: "Then {tThey} stepped out of the footprint on the hill.",
         },
         toyshop: {
             keeper: {
@@ -5554,7 +5577,8 @@ const KIT_LITTLE = {
                 look: "with little silver keys in their backs, who whirred and clicked with every step",
                 papa: "When {papaHe} spun, {papaHe} hummed a happy tune."
             },
-            back: "they went back through the little wooden door{keeperBye}. The corridor of shelves led them out of the toy cupboard at home"
+            back: "{TThey} went back through the little wooden door. The corridor of shelves led {tThem} back towards the toy cupboard.",
+            arrive: "Then {tThey} crawled out of the toy cupboard at home.",
         },
         france: {
             keeper: {
@@ -5577,7 +5601,8 @@ const KIT_LITTLE = {
                 can: "",
                 go: ""
             },
-            back: "they went back through the big blue door of a little bakery{keeperBye}, and whoosh! Back through the globe they flew, all the way home to the study",
+            back: "{TThey} went back through the big blue door of a little bakery. Then whoosh! Back through the globe {tThey} flew.",
+            arrive: "Then {tThey} landed back in the study.",
             onlyGate: true
         },
         australia: {
@@ -5601,7 +5626,8 @@ const KIT_LITTLE = {
                 can: "kangaroos can bounce right up high",
                 go: "bounced"
             },
-            back: "they went back through a big wooden gate at the edge of the bush{keeperBye}, and whoosh! Back through the globe they flew, all the way home to the study",
+            back: "{TThey} went back through a big wooden gate at the edge of the bush. Then whoosh! Back through the globe {tThey} flew.",
+            arrive: "Then {tThey} landed back in the study.",
             onlyGate: true
         },
         kenya: {
@@ -5625,7 +5651,8 @@ const KIT_LITTLE = {
                 can: "zebras can run like the wind",
                 go: "galloped"
             },
-            back: "they went back through the tall wooden gate of the safari park{keeperBye}, and whoosh! Back through the globe they flew, all the way home to the study",
+            back: "{TThey} went back through the tall wooden gate of the safari park. Then whoosh! Back through the globe {tThey} flew.",
+            arrive: "Then {tThey} landed back in the study.",
             onlyGate: true
         },
         japan: {
@@ -5649,7 +5676,8 @@ const KIT_LITTLE = {
                 can: "ninjas can climb anything",
                 go: "climbed"
             },
-            back: "they went back through the sliding wooden door of a little tea house{keeperBye}, and whoosh! Back through the globe they flew, all the way home to the study",
+            back: "{TThey} went back through the sliding wooden door of a little tea house. Then whoosh! Back through the globe {tThey} flew.",
+            arrive: "Then {tThey} landed back in the study.",
             onlyGate: true
         },
         usa: {
@@ -5674,7 +5702,8 @@ const KIT_LITTLE = {
                 can: "cowboys and cowgirls can lasso anything",
                 go: "galloped"
             },
-            back: "they went back through the big glass doors at the bottom of a tall skyscraper{keeperBye}, and whoosh! Back through the globe they flew, all the way home to the study",
+            back: "{TThey} went back through the big glass doors at the bottom of a tall skyscraper. Then whoosh! Back through the globe {tThey} flew.",
+            arrive: "Then {tThey} landed back in the study.",
             onlyGate: true
         },
         faraway: {
@@ -5698,7 +5727,8 @@ const KIT_LITTLE = {
                 can: "cloud-folk can float on the breeze",
                 go: "floated"
             },
-            back: "they went back through the round door painted with stars{keeperBye}. The path of lanterns led them out from under the bed"
+            back: "{TThey} went back through the round door painted with stars. The path of lanterns led {tThem} back through the dark.",
+            arrive: "Then {tThey} crawled out from under the bed.",
         }
     },
     gateText: {
@@ -5712,7 +5742,7 @@ const KIT_LITTLE = {
         papa: "Even {papa} turned into {changeOne}. {changePapa}",
         papaOnly: "And {changeWhen}, slowly, {papa} turned into {changeOne}, {changeLook}. {changePapa}",   // V4.93: the same death in the grown-up-only form - his gesture stands before the line, and slowly he turns
         animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Wherever it had come from, the magic had happened. And when the magic is about, animals and toys can talk too.",   // V4.47: the last sentence ran to 22 words; split for the 18-word rule of thumb   // V4.83: the magic's time and source (Laurence's beach Treasure Hunt reader pass) - "The magic had done it. Tonight the magic was everywhere" claimed both a source and an hour the story had not fixed (the beach story was a day trip); the line now follows Laurence's direction, "wherever it had come from, the magic had happened" - hour-free and source-free, true under every opening
-        home: "When it was time to go home, {gateBack}. {changeBack}",
+        home: "When it was time to go home, {tThey} set off.{teddyHome} {gateBack} {changeBack} {gateArrive} {keeperHomeBye}",   // V4.100: one shared gate-home form for every adventure, the den included - setting off, the return legs in short pieces (each gate's back, one idea to a sentence), the magic fading on the way, the party seen arriving on the home side (each gate's arrive), and only then the keeper's goodbye, said in person where he waits. The old form waved goodbye to the keeper mid-return, before the tunnel, though he waits at the entrance (the V4.99 comparison's finding; Laurence: proceed)
         back: "On the way, the magic gently faded, and {tEvery} turned back into {tSelf} again.",
         backAnimal: "{changeAnimal} said one last goodnight in words, and then {changeAnimalHe} went quiet again, until the next adventure."   // V4.86: quiet until the next adventure (Laurence's second Treasure Hunt pass)
     },
