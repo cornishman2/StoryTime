@@ -121,7 +121,7 @@ const KIT_LITTLE = {
             helper: "Mr Robin, in his bright red waistcoat",
             helperShort: "Mr Robin",
             seed: [
-                "Nearby lived {helper}. {HShe} was by the apple tree, watching over the garden, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was by the apple tree, watching over the garden. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the apple tree", "the old shed", "the vegetable patch"],
@@ -160,7 +160,7 @@ const KIT_LITTLE = {
             helper: "Mr Parkin the park keeper, with a jingly bunch of keys",
             helperShort: "Mr Parkin",
             seed: [
-                "Nearby lived {helper}. {HShe} was doing {hhis} last round of the paths, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was doing {hhis} last round of the paths. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the swings", "the big slide", "the bandstand"],
@@ -196,7 +196,7 @@ const KIT_LITTLE = {
             helper: "Old Owl",
             helperShort: "Old Owl",
             seed: [
-                "Nearby lived {helper}. {HShe} was sitting high in the old oak tree, watching the paths below. Then {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was sitting high in the old oak tree, watching the paths below. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",   // V4.92: Old Owl is male, everywhere and in every telling (Laurence's ruling, 2026-12-10: "he is better for a building project") - the forest helper's pronouns ride on this one field, so the bespoke forest lullaby and every other forest telling take he/him from here
             spots: ["a mossy log", "a pile of crunchy leaves", "the roots of a big oak tree"],
@@ -237,7 +237,7 @@ const KIT_LITTLE = {
             helper: "Grandpa Vole, who had lived by the river all his life",
             helperShort: "Grandpa Vole",
             seed: [
-                "Nearby lived {helper}. {HShe} was sitting on the little wooden jetty, dangling {hhis} feet over the water. And {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was sitting on the little wooden jetty, dangling {hhis} feet over the water. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the old willow tree", "the little wooden jetty", "the tall reeds by the bank"],
@@ -272,7 +272,7 @@ const KIT_LITTLE = {
             helper: "Clem the crab",
             helperShort: "Clem",
             seed: [
-                "Nearby lived {helper}. {HShe} was by the rock pools, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was by the rock pools. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a rock pool", "a big sandcastle", "a heap of seaweed"],
@@ -316,7 +316,7 @@ const KIT_LITTLE = {
             helper: "Farmer Meg, who had the kindest smile in the county",
             helperShort: "Farmer Meg",
             seed: [
-                "Nearby lived {helper}. {HShe} was feeding the ducks at the muddy duck pond, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was feeding the ducks at the muddy duck pond. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the big red barn", "the hay bales", "the muddy duck pond"],
@@ -354,7 +354,7 @@ const KIT_LITTLE = {
             helper: "Zara the zookeeper, who knew every animal by name",
             helperShort: "Zara",
             seed: [
-                "Nearby lived {helper}. {HShe} was at the penguin pool, watching the penguins waddle, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was at the penguin pool, watching the penguins waddle. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the penguin pool", "the elephant house", "the monkey trees"],
@@ -392,7 +392,7 @@ const KIT_LITTLE = {
             helper: "Mo the marmot, who knew every rock on the mountain",
             helperShort: "Mo",
             seed: [
-                "Nearby lived {helper}. {HShe} was sitting on a mossy boulder, looking out over the valley, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was sitting on a mossy boulder, looking out over the valley. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a mossy boulder", "a little mountain stream", "a patch of purple heather"],
@@ -428,7 +428,7 @@ const KIT_LITTLE = {
             helper: "Sir Whiskers, the castle cat",
             helperShort: "Sir Whiskers",
             seed: [
-                "Nearby lived {helper}. {HShe} was curled on the big squashy armchair by the fire, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was curled on the big squashy armchair by the fire. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a velvet curtain", "a shiny suit of armour", "the long dining table"],
@@ -471,7 +471,7 @@ const KIT_LITTLE = {
             helper: "the Queen, who was very kind and loved a good cup of tea",
             helperShort: "the Queen",
             seed: [
-                "Nearby lived {helper}. {HShe} was coming down the grand staircase, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was coming down the grand staircase. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the grand staircase", "the throne room", "the royal rose garden"],
@@ -511,7 +511,7 @@ const KIT_LITTLE = {
             helper: "Cleo the camel",
             helperShort: "Cleo",
             seed: [
-                "Nearby lived {helper}. {HShe} was resting in the shade of a tall cactus, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was resting in the shade of a tall cactus. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a tall cactus", "a golden sand dune", "a smooth red rock"],
@@ -552,7 +552,7 @@ const KIT_LITTLE = {
             helper: "Old Mother Elephant, who remembered everything",
             helperShort: "Mother Elephant",
             seed: [
-                "Nearby lived {helper}. {HShe} was standing in the shade of a giant leaf, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was standing in the shade of a giant leaf. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a giant leaf", "a twisty vine", "a big hollow log"],
@@ -591,7 +591,7 @@ const KIT_LITTLE = {
             helper: "Grandma Turtle, who was a hundred and one years old",
             helperShort: "Grandma Turtle",
             seed: [
-                "Nearby lived {helper}. {HShe} was swimming slowly over the big pink coral, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was swimming slowly over the big pink coral. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big pink coral", "a sunken treasure chest", "a forest of waving seaweed"],
@@ -632,7 +632,7 @@ const KIT_LITTLE = {
             helper: "Pola the polar bear",
             helperShort: "Pola",
             seed: [
-                "Nearby lived {helper}. {HShe} was walking across the big snowdrifts, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was walking across the big snowdrifts. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big snowdrift", "a sparkly ice cave", "a frozen pond"],
@@ -674,7 +674,7 @@ const KIT_LITTLE = {
             helper: "Madame Colette, who ran the little bakery by the river",
             helperShort: "Madame Colette",
             seed: [
-                "Nearby lived {helper}. {HShe} was in the little bakery, where the warm smell of bread filled the air. And {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was in the little bakery, where the warm smell of bread filled the air. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the Eiffel Tower", "the little bakery", "the old carousel by the river"],
@@ -714,7 +714,7 @@ const KIT_LITTLE = {
             helper: "Mrs Koala, who was very sleepy but very wise",
             helperShort: "Mrs Koala",
             seed: [
-                "Nearby lived {helper}. {HShe} was resting under the big gum tree, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was resting under the big gum tree. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big gum tree", "the golden beach", "the edge of the bush"],
@@ -754,7 +754,7 @@ const KIT_LITTLE = {
             helper: "Mama Tembo, the wise old elephant",
             helperShort: "Mama Tembo",
             seed: [
-                "Nearby lived {helper}. {HShe} was standing in the shade of the big acacia tree, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was standing in the shade of the big acacia tree. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a big acacia tree", "the watering hole", "the tall golden grass"],
@@ -794,7 +794,7 @@ const KIT_LITTLE = {
             helper: "Grandma Hana, who made the best rice balls in the whole of Japan",
             helperShort: "Grandma Hana",
             seed: [
-                "Nearby lived {helper}. {HShe} was by the koi pond, scattering crumbs for the fish, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was by the koi pond, scattering crumbs for the fish. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the cherry blossom trees", "the little red bridge", "the koi pond"],
@@ -834,7 +834,7 @@ const KIT_LITTLE = {
             helper: "Grandpa Bison, big and shaggy and very kind",
             helperShort: "Grandpa Bison",
             seed: [
-                "Nearby lived {helper}. {HShe} was standing by the big yellow taxi, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was standing by the big yellow taxi. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["the Statue of Liberty", "a big yellow taxi", "a diner with shiny red seats"],
@@ -871,7 +871,7 @@ const KIT_LITTLE = {
             helper: "Luna the moon-rabbit",
             helperShort: "Luna",
             seed: [
-                "Nearby lived {helper}. {HShe} was hopping between the silver craters, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was hopping between the silver craters. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a silver crater", "a sparkly moon-rock", "a little dusty hill"],
@@ -913,7 +913,7 @@ const KIT_LITTLE = {
             helper: "Nova the friendly alien",
             helperShort: "Nova",
             seed: [
-                "Nearby lived {helper}. {HShe} was floating among the shining space dust, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was floating among the shining space dust. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a ring of shining space dust", "a twinkly comet tail", "a bumpy purple space rock"],
@@ -954,7 +954,7 @@ const KIT_LITTLE = {
             helper: "Blip, a friendly Wobbler with one big eye and a jelly-wobbly body",
             helperShort: "Blip",
             seed: [
-                "Nearby lived {helper}. {HShe} was wobbling by the bubbling pink pond, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was wobbling by the bubbling pink pond. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the giant purple jelly-tree", "the bubbling pink pond", "the crater full of glowing pebbles"],
@@ -1012,7 +1012,7 @@ const KIT_LITTLE = {
             helper: "Grandma Diplodocus, the tallest and gentlest dinosaur of all",
             helperShort: "Grandma Diplodocus",
             seed: [
-                "Nearby lived {helper}. {HShe} was among the giant ferns, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was among the giant ferns. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the giant ferns", "the warm springs", "a big nest of speckled eggs"],
@@ -1050,7 +1050,7 @@ const KIT_LITTLE = {
             helper: "Patch, a rag doll with button eyes and a kind, stitched smile",
             helperShort: "Patch",
             seed: [
-                "Nearby lived {helper}. {HShe} was among the shelves of teddy bears, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was among the shelves of teddy bears. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["the dolls' house", "the toy train set", "the shelf of teddy bears"],
@@ -1090,7 +1090,7 @@ const KIT_LITTLE = {
             helper: "Walter the curator, who knew every room in the museum",
             helperShort: "Walter",
             seed: [
-                "Nearby lived {helper}. {HShe} was walking through the quiet halls, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was walking through the quiet halls. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)   // V4.45: Walter is the museum's curator, its boss, not a watchman (Laurence's reader redesign of the museum Lost Teddy)
             hshe: "he",
             spots: ["the dinosaur hall", "the rocket gallery", "the room of old toys"],
@@ -1130,7 +1130,7 @@ const KIT_LITTLE = {
             helper: "Buttercup the fairy, who lived in a toadstool house",
             helperShort: "Buttercup",
             seed: [
-                "Nearby lived {helper}. {HShe} was dancing round the ring of toadstools, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was dancing round the ring of toadstools. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             helperAlt: "the Fairy Queen, with her silver crown",
@@ -1173,7 +1173,7 @@ const KIT_LITTLE = {
             helper: "Granny Giant, who was the gentlest giant of all",
             helperShort: "Granny Giant",
             seed: [
-                "Nearby lived {helper}. {HShe} was sitting in {hhis} huge, cosy armchair by the fire, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was sitting in {hhis} huge, cosy armchair by the fire. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a daisy as tall as a tree", "a giant's welly boot", "a pebble as big as a house"],
@@ -1213,7 +1213,7 @@ const KIT_LITTLE = {
             helper: "Old Mother Moss, a kind old witch",
             helperShort: "Mother Moss",
             seed: [
-                "Nearby lived {helper}. {HShe} was by the bubbling cauldron, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was by the bubbling cauldron. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "she",
             spots: ["a bubbling cauldron", "a crooked chimney", "a pumpkin patch"],
@@ -1254,7 +1254,7 @@ const KIT_LITTLE = {
             helper: "Mr Crumble the gingerbread man",
             helperShort: "Mr Crumble",
             seed: [
-                "Nearby lived {helper}. {HShe} was wobbling down from the jelly hill, and {hshe} came along with {tThem}."
+                "Nearby lived {helper}. {HShe} was wobbling down from the jelly hill. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a wobbly jelly hill", "the warm custard river", "a heap of fluffy marshmallows"],
@@ -1303,7 +1303,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Step by step, and count with care,\" said {Name}. \"One step's missing, one step's not there!\"",
                 "\"Step by step, and count with care,\" said {Name}, very quietly. \"One step's hiding, one step's not there!\"",
-                "\"Step by step, and count with care!\" sang {Name}. \"We found the step that wasn't there!\""
+                "\"Step by step, and count with care!\" sang {NameAll}. \"We found the step that wasn't there!\""
             ],
             "start": [
                 "Just after tea, there was a worried crowd {inPlace}. The crowd stood at the foot of the great staircase. The staircase climbs and climbs. It climbs to the night lamp at the top. The lamp-lighter had climbed it three times. The lamp-lighter had counted it three times. Every time, the staircase came up one step short. The lamp stayed out of reach, and unlit. The lamp had to be lit before moonrise. Or nobody in the place would find their way home in the dark. \"Steps do not just vanish,\" said {Name}. \"Not whole ones.\"",
@@ -1358,7 +1358,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Needle, needle, point the way,\" said {Name}. \"Point to jam, and save the day!\"",
                 "\"Needle, needle, point the way,\" said {Name}, very quietly. \"Point to jam, and don't go astray!\"",
-                "\"Needle, needle, point the way!\" sang {Name}. \"You pointed to jam, and you saved the day!\""
+                "\"Needle, needle, point the way!\" sang {NameAll}. \"You pointed to jam, and you saved the day!\""
             ],
             "start": [
                 "Just after tea, there was a dreadful discovery {inPlace}. The great picnic hamper had vanished from where it was left. It was packed for tonight's Picnic Under the Stars. Hamper, cloth, sandwiches and all had gone. In its place was one jammy paw print. If the hamper was not found before moonrise, there would be no picnic. Somebody, somewhere, would be eating it all alone. There was one hope of tracking it. It was the old compass, whose needle had never in its life pointed north. It pointed to jam.",
@@ -1410,7 +1410,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Ring, ring, ring, too high to hear,\" said {Name}. \"Only the youngest ears are near!\"",
                 "\"Ring, ring, ring, too high to hear,\" said {Name}, very quietly. \"Follow the sound, for home is near!\"",
-                "\"Ring, ring, ring, too high to hear!\" sang {Name}. \"We found the bell, and home is near!\""
+                "\"Ring, ring, ring, too high to hear!\" sang {NameAll}. \"We found the bell, and home is near!\""
             ],
             "start": [
                 "Just after tea, there was a most peculiar muddle {inPlace}. The little home bell was rung every evening, to call everyone in before dark. It had been taken down to be polished. When they shook it, the grown-ups heard no sound at all. The polisher's little dog had sat up at the shaking. Her ears were high, and she was staring. Dogs stare that way at nothing. Nobody took any notice of a dog. The grown-ups said it did not matter. Now nobody could find where it had been put. But {Name} could hear it: a thin, high ringing, somewhere far away, still swinging, still calling. If the bell was not found and rung before moonrise, nobody would be called home. The whole place would be out in the dark, past bedtime.",
@@ -1463,7 +1463,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Post it, post it, back a day,\" said {Name}. \"Send the warning on its way!\"",
                 "\"Post it, post it, back a day,\" said {Name}, very quietly. \"Yesterday is slipping away!\"",
-                "\"Post it, post it, back a day!\" sang {Name}. \"And the warning is on its way!\""
+                "\"Post it, post it, back a day!\" sang {NameAll}. \"And the warning is on its way!\""
             ],
             "start": [
                 "Just after tea, {Name} heard the story of the morning {inPlace}. It was not a happy one. The storyteller was on the way to practise by the fire. By the gate, a loose stone tripped the storyteller up. The storyteller's foot was sore, so the storyteller went home. Tonight there would be no story. There was one hope: the old postbox, the one that delivers every letter one day early. A warning posted tonight would arrive this morning, before the stone. But nobody had seen the postbox for weeks. It had been taken away to be mended. Nobody knew where it had been put.",
@@ -1516,7 +1516,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Stomp, stomp, stomp, the prints are small,\" said {Name}. \"But the giant is the biggest of all!\"",
                 "\"Stomp, stomp, stomp, the prints are small,\" said {Name}, very quietly. \"Is the giant shrinking, toes and all?\"",
-                "\"Stomp, stomp, stomp, the prints are small!\" sang {Name}. \"But the giant is the biggest of all!\""
+                "\"Stomp, stomp, stomp, the prints are small!\" sang {NameAll}. \"But the giant is the biggest of all!\""
             ],
             "start": [
                 "Just after tea, there was a rumble of worrying news {inPlace}. Tonight there was to be a surprise party. The party was for the giant with the long silver beard. There would be cake, and banners, and a band. But the giant had gone out for an evening walk. The giant had not come back. If {Name} could not find the giant before moonrise, the party would have no guest of honour. The giant would think nobody had remembered at all.",
@@ -1571,7 +1571,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Shadow, shadow, all alone,\" said {Name}. \"Come back, come back, follow me home!\"",
                 "\"Shadow, shadow, all alone,\" said {Name}, very quietly. \"Moonrise is coming, oh, follow me home!\"",
-                "\"Shadow, shadow, never alone!\" sang {Name}. \"Safe with your somebody, all the way home!\""
+                "\"Shadow, shadow, never alone!\" sang {NameAll}. \"Safe with your somebody, all the way home!\""
             ],
             "start": [
                 "There was whispered and worrying news {inPlace}: the lamp-lighter's shadow had run away. It had been seen dancing by {spot1}. Nobody was anywhere near it. It danced in little stops and starts, quick, then slow. It danced like a flag in a gusty wind. But the evening was perfectly still. If {Name} could not coax it back before moonrise, it would fade away to nothing. The lamp-lighter would be shadowless, and lopsided, for ever."
@@ -1621,7 +1621,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Turn the page, turn the page, let {meUs} take a look,\" said {Name}. \"Secret, secret, hiding in the book!\"",
                 "\"Turn the page, turn the page, let {meUs} take a look,\" said {Name}, very quietly. \"Secret, secret, still hiding in the book!\"",
-                "\"Turned the page, turned the page, and {weI} took a look!\" sang {Name}. \"Secret, secret, out of the book!\""
+                "\"Turned the page, turned the page, and {weI} took a look!\" sang {NameAll}. \"Secret, secret, out of the book!\""
             ],
             "start": [
                 "Just after tea, there was a delicious smell and a dreadful muddle {inPlace}. Tonight was the Night of the Big Bake. The sleepy cake could not be finished. The first Cook's recipe ended with the words ADD THE SECRET INGREDIENT. Nobody alive knew what it was. Right at the back of the book was a page. The page had nothing on it at all. It had only one brownish mark, like an old watermark. If the cake was not baked before moonrise, there would be no sleepy cake. Nobody would dream a single dream, all night. Everyone knew that {snug} was the cosiest place {inPlace}.",
@@ -1672,7 +1672,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Call, call, who can it be?\" said {Name}. \"Voice in the dark, answer me!\"",
                 "\"Call, call, who can it be?\" said {Name}, very quietly. \"Voice in the dark, answer me!\"",
-                "\"Call, call, now I can see!\" sang {Name}. \"The voice in the dark was an echo of me!\""
+                "\"Call, call, now I can see!\" sang {NameAll}. \"The voice in the dark was an echo of me!\""
             ],
             "start": [
                 "Just after tea, there was hushed and worrying news {inPlace}. The little silver key of the night door was lost. If {Name} could not find it before moonrise, the night door could not be locked. The dark would keep wandering in and out all night. It would put its cold feet on everything.",
@@ -1725,7 +1725,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Show {meUs} the way, show {meUs} the way,\" said {Name}. \"Little lost bell, {weI} will find you today!\"",
                 "\"Show {meUs} the way, show {meUs} the way,\" said {Name}, very quietly. \"Bedtime is coming, at the end of the day!\"",
-                "\"{We} found the way, {weI} found the way!\" sang {Name}. \"Little gold bell, you are ringing today!\""
+                "\"{We} found the way, {weI} found the way!\" sang {NameAll}. \"Little gold bell, you are ringing today!\""
             ],
             "start": [
                 "Just after tea, a very old map was delivered {inPlace}, smelling of dust and secrets. It showed the whole place, with an X by {spot1}, and underneath, in wobbly letters: THE BEDTIME BELL. And under that, a second line, wobblier still. {Name} could not read it at all, however hard {he} squinted. Long ago, the first Keeper had hidden the little golden bell. If {Name} could not find it before moonrise, nobody would hear the bedtime bell. Nobody would know when bedtime was.",
@@ -1775,7 +1775,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Tick, tock, tick, can you hear the sound?\" said {Name}. \"Little mouse, little mouse, where are you bound?\"",
                 "\"Tick, tock, tick, it is a fainter sound,\" said {Name}, very quietly. \"Little mouse, little mouse, where are you bound?\"",
-                "\"Tick, tock, tick, you are safe and sound!\" sang {Name}. \"Little mouse, little mouse, homeward bound!\""
+                "\"Tick, tock, tick, you are safe and sound!\" sang {NameAll}. \"Little mouse, little mouse, homeward bound!\""
             ],
             "start": [
                 "Just after supper, there was worrying news {inPlace}. The little clockwork mouse carries the bedtime goodnight notes. The mouse had a tiny scarf, knotted on one side. Now the mouse could only turn left. If {Name} could not find it before its key ran down, it would stop. It would stop wherever it stopped. It would be all alone in the dark.",
@@ -1828,7 +1828,7 @@ const KIT_LITTLE = {
             "refrain": [
                 "\"Trail of silver, spark and gleam,\" said {Name}. \"Find the comet, chase the dream!\"",
                 "\"Trail of silver, spark and gleam,\" said {Name}, very quietly. \"Find the comet, chase the dream.\"",
-                "\"Trail of silver, spark and gleam,\" sang {Name}. \"Found the comet, bright as a dream!\""
+                "\"Trail of silver, spark and gleam,\" sang {NameAll}. \"Found the comet, bright as a dream!\""
             ],
             "start": [
                 "Just after tea, alarming news arrived. The little comet pulls the first starlight across the sky. It had slipped its silver harness and shot past {bridge}. It had hidden somewhere {inPlace}. If {Name} could not find it before moonrise, the sky would manage without its brightest beginner.",
@@ -1887,7 +1887,7 @@ const KIT_LITTLE = {
             ],
             solve: [
                 "And there he was! Mr Buttons was sitting by {snug}, as if he had been waiting all along. {Name} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}.",
-                "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {Name}. {He} hugged him tight, and tucked Mr Buttons under {leadPoss} arm, right where he belonged."
+                "There, all snuggled up by {snug}, was Mr Buttons! He looked very comfy indeed. \"You found a cosy spot, didn't you?\" laughed {NameAll}. {He} hugged him tight, and tucked Mr Buttons under {leadPoss} arm, right where he belonged."
             ],
             powerStep: "a little trail of brown fluff, leading towards {snug}",   // V4.19: friend and power beats point at this, never at the plotted step - plot 2's step is a footprint trail the story itself ends, and a beat that "found" more footprints after the trail stopped contradicted it and dangled (Phase 3, random round 3)   // V4.37: the trail leads towards the snug, where the helper's glimpse and the find both are, so a pointing beat pays off instead of dangling on an unidentified "something small" (Laurence's third Report to Muse)
             step: "a little button, shining on the ground, just like Mr Buttons's eye",
@@ -2092,7 +2092,7 @@ const KIT_LITTLE = {
             solveByStep: [
                 [
                     "a little button, shining on the ground, just like Mr Buttons's eye",
-                    "And there he was! Mr Buttons was sitting by {snug}. It was as if he had been waiting all along. But one of his button eyes was missing! \"So that's where it went,\" laughed {Name}. And {he} pressed the little button back into place, click, just where it belonged. Then {he} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}."
+                    "And there he was! Mr Buttons was sitting by {snug}. It was as if he had been waiting all along. But one of his button eyes was missing! \"So that's where it went,\" laughed {NameAll}. And {he} pressed the little button back into place, click, just where it belonged. Then {he} scooped him up and gave him the biggest, squeeziest hug. \"We're all together again!\" said {Name}."
                 ]
             ]
         },
@@ -2376,7 +2376,7 @@ const KIT_LITTLE = {
             sbBefore: true,
             refrain: [
                 "{Name} read out the words at the top of the map: \"X marks the spot, X marks the spot, whatever is there, you'll find the lot!\" As the words had a rhyme, {Name} decided to sing them.",   // V4.83: the song is placed and discovered (Laurence's beach reader pass) - the words stand at the top of the map (the adventure's found object, route (a) of the found-words pattern), they are READ OUT, and then they are SUNG; before V4.83 they were only read aloud and nobody sang   // V4.86: the singing is motivated by the rhyme (Laurence's second pass: "As the words had a rhyme, Flora decided to sing them") - the reader of the words is the one who decides   // V4.88: the map's words say YOU'LL (Laurence's third pass) - the map speaks to the finders, and every singing quotes them unchanged; only the ending's reply changes them, into the party's own report ("And we found the lot!")
-                "\"X marks the spot,\" sang {Name}. \"X marks the spot, whatever is there, you'll find the lot!\"",
+                "\"X marks the spot,\" sang {NameAll}. \"X marks the spot, whatever is there, you'll find the lot!\"",
                 "{oneName} smiled and cried, \"X marks the spot!\" And everybody shouted, \"And we found the lot!\" in reply."   // V4.86: the cheer is call and reply (Laurence's second pass) - the lead hero cries the first line, smiling, and everybody shouts the second back; before, "everybody cheered" spent both lines at once
             ],
             songFor: "a treasure hunt",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
@@ -2543,7 +2543,7 @@ const KIT_LITTLE = {
             refrain: [
                 "{Name} put a finger to {his} lips. \"Hush, hush, not a peep,\" {he} whispered. \"The party is a secret we must keep!\"",
                 "And {Name} whispered it again, very softly. \"Hush, hush, not a peep, the party is a secret we must keep!\"",
-                "\"Happy birthday!\" laughed {Name}. \"No more hush and no more peep, that was the secret we had to keep!\""
+                "\"Happy birthday!\" laughed {NameAll}. \"No more hush and no more peep, that was the secret we had to keep!\""
             ],
             part: "The surprise party?",
             hard: "There was so much still to do, and the party was nearly here.",
@@ -2573,8 +2573,8 @@ const KIT_LITTLE = {
                 "{helper} was walking the rainbow path too, looking up, and down, and all around. \"The end never comes,\" {hshe} said, \"and yet the colours are all around me. Whatever can it mean?\""
             ],
             solve: [
-                "Then {Name} stopped. \"The colours are all over {tUs},\" {he} said slowly. \"The end isn't running away. The end is where the rainbow comes down, and it has come down here.\" \"That's it exactly!\" said {helper}, beaming. \"Beaten by you, and glad of it!\" There, right in front of {tThem}, was a pot. The pot was full not of gold, but of colours. The colours were bright and swirly. Each one turned slowly into the next. {Name} painted a picture of everyone {he} loved, and it shone like a rainbow. And the drips painted {helper} rainbow-striped, head to foot, and {hshe} wore them proudly.",
-                "Then {Name} stopped. \"The colours are all over {tUs},\" {he} said slowly. \"The end isn't running away. The end is where the rainbow comes down, and it has come down here.\" \"That's it exactly!\" said {helper}, beaming. \"Beaten by you, and glad of it!\" There, right in front of {tThem}, was a little pot of rainbow drops. Each drop was a different colour. Inside every drop, its colour turned slowly into the next. The colours turned like the sky at bedtime. {Name} chose the softest, sleepiest colours of all. {Name} kept them under {his} pillow, for rainbow dreams. One drop splashed {helper} rainbow-striped, head to foot. And {hshe} wore the stripes proudly."
+                "Then {Name} stopped. \"The colours are all over {tUs},\" {he} said slowly. \"The end isn't running away. The end is where the rainbow comes down, and it has come down here.\" \"{helper} beamed. \"You worked it out,\" {hshe} said. There, right in front of {tThem}, was a pot. The pot was full not of gold, but of colours. The colours were bright and swirly. Each one turned slowly into the next. {Name} painted a picture of everyone {he} loved, and it shone like a rainbow. And the drips painted {helper} rainbow-striped, head to foot, and {hshe} wore them proudly.",
+                "Then {Name} stopped. \"The colours are all over {tUs},\" {he} said slowly. \"The end isn't running away. The end is where the rainbow comes down, and it has come down here.\" \"{helper} beamed. \"You worked it out,\" {hshe} said. There, right in front of {tThem}, was a little pot of rainbow drops. Each drop was a different colour. Inside every drop, its colour turned slowly into the next. The colours turned like the sky at bedtime. {Name} chose the softest, sleepiest colours of all. {Name} kept them under {his} pillow, for rainbow dreams. One drop splashed {helper} rainbow-striped, head to foot. And {hshe} wore the stripes proudly."
             ],
             at: {
                 sea: {
@@ -2628,7 +2628,7 @@ const KIT_LITTLE = {
             premise: "{Name} had planned to spend the day {inPlace}. Their friend {helper} had said {hshe} would be watching for {tThem}.",   // V4.102 lessons-applied pass: the premise stands before the journey (the den/lullaby/teddy frame) - a planned day, and the helper promised and watching, never invited out of nowhere before a problem exists
             premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would look after {Name} by the water.",   // V4.102: the grown-up's real work in this adventure, stated in the premise and shown on the path (papaTour) - nobody is furniture
             papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely back from the water's edge.",   // V4.102: the premise's promise shown - the grown-up leads and keeps the party safe by the water
-            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. And {hshe} came along with {tThem}."],   // V4.102: the helper is met as the premise arranged - watching for them, as he said he would (the forest Owl / river Vole model); no bare invitation, no promise of help before the problem
+            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}."],   // V4.103: the helper is met as the premise arranged, after the grown-up has led the way in (Laurence's reader note: a paragraph later, in sequence), and the join states its purpose - the keeper's tour follows; no bare "came along with them" (V4.102: watching, as promised) - watching for them, as he said he would (the forest Owl / river Vole model); no bare invitation, no promise of help before the problem
             noHelperTag: true,   // V4.102: no presence tag in a finished telling - the guide is introduced, shown working, and leads them back; "was still with them" states the obvious (the lullaby/den precedent)
             leadBack: {   // V4.102: the guide leads them back (Laurence's den ruling applied) - to the way out, goodbye said there in person, before the journey home; never signs left behind, never a wave at the spot
                 garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
@@ -2636,30 +2636,50 @@ const KIT_LITTLE = {
                 river: { secret: "back along the towpath to the little wooden jetty", other: "back along the towpath to the little wooden jetty" },
                 farm: { secret: "back along the farm lane to the farm gate", other: "back along the farm lane to the farm gate" }
             },
+            seedAfterPapaTour: true,   // V4.103: sequence (Laurence's reader note) - the grown-up leads the party in first, and only then is the keeper met, watching as promised
+            tourByPlace: {   // V4.103: the keeper's tour (Laurence's reader note: "Grandpa Vole has to show them around"), fitted to the place, carrying wonder and the ground the search will cross - the jetty, bridge, reeds and willow are shown before the peep is heard among them
+                river: "{helperName} showed {tThem} around the river. First came the little wooden jetty. Little boats bobbed beside it. Then came the humpbacked bridge. It curved over the water. Then came the tall reeds. They whispered in the breeze. Last came the old willow tree. Its leaves trailed in the river. Dragonflies zipped over the water.",
+                garden: "{helperName} showed {tThem} around the garden. First came the apple tree. Its branches spread wide overhead. Then came the lily pond. Round leaves floated on the water. Then came the vegetable patch. Green rows marched away in lines. Last came the old shed. A blackbird sang somewhere nearby.",
+                park: "{helperName} showed {tThem} around the park. First came the swings. They creaked gently in the breeze. Then came the big slide. It shone in the light. Then came the bandstand. Its roof was painted red. Last came the duck pond. Ducks paddled round and round.",
+                farm: "{helperName} showed {tThem} around the farm. First came the big red barn. Its doors stood wide open. Then came the hay bales. They smelled sweet and dry. Then came the muddy duck pond. Last came the farm gate. Hens scratched in the yard."
+            },
+            hideByPlace: {   // V4.103: where the peep comes from (Laurence's reader note: a rabbit hole, or the place's equivalent) - the sound is heard before the duckling is seen
+                river: "a rabbit hole under the willow roots",
+                garden: "a rabbit hole under the garden hedge",
+                park: "the tall reeds at the edge of the duck pond",
+                farm: "the soft hay in a corner of the barn"
+            },
+            lookByPlace: {
+                river: "{oneName} knelt down and peeped in.",
+                garden: "{oneName} knelt down and peeped in.",
+                park: "{oneName} parted the reeds very gently.",
+                farm: "{oneName} lifted a little of the hay."
+            },
+            worryPapa: "\"What if we can't find her mummy?\" whispered {oneName}. {papa} put a kind hand on {oneNameHis} shoulder. \"Then we shall keep looking together,\" {papaHe} said. \"And we shall listen all the way home.\"",   // V4.103: the worry names the feared thing (Laurence's reader note), fitted to the lead child, and the grown-up reassures her in kind - looking, and listening home; no generic "can't do it", no therapeutic announcement
+            worryHelper: "\"What if we can't find her mummy?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep looking together,\" {hshe} said. \"And we shall listen all the way home.\"",
             start: [
-                "\"Peep, peep,\" said a tiny voice. There, by {spot1}, was a fluffy yellow duckling. It was all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {Name} gently. \"We'll help you find her.\"",
-                "{Name} heard a small \"peep\". Sitting by {spot2} was a little lost duckling. \"Mummy took me out for a walk. I stopped to look at a butterfly. Now I can't find her,\" it said. {Name} gave it a gentle stroke. \"We'll help you find her,\" {he} said."
-            ],
+                "\"Peep, peep!\" came a tiny voice. It came from {duckHide}. {TThey} stopped. {TThey} listened. \"Peep, peep!\" {duckLook} There was a fluffy yellow duckling. It was all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {oneName} gently. \"We'll help you find her.\"",
+                "\"Peep,\" said a tiny voice. It came from {duckHide}. {Name} stayed very still. \"Peep, peep!\" {duckLook} A little lost duckling was hiding there. \"Mummy took me out for a walk. I stopped to look at a butterfly. Now I can't find her,\" it said. {oneName} gave it a gentle stroke. \"We'll help you find her,\" {oneName} said."
+            ],   // V4.103: discovery staged (Laurence's reader note) - the peep is heard first, from the rabbit hole or its equivalent; short sentences hurry; only then is the duckling seen, and it speaks after it is found
             search: [
-                "So off they went together. The duckling waddled close behind. \"Let's listen as we go,\" said {Name}.",
-                "\"Listen,\" said {Name}. Everyone stayed very still. And far away, they heard a sound. \"Quack! Quack! Quack!\" The duckling lifted its head. It listened hard. \"That soft quack,\" it peeped. \"That's my mummy!\""   // V4.102: wonder before concluding - the duckling listens first, names the soft quack, and only then knows; short sentences hurry at the discovery
+                "So off {tThey} went together. The duckling waddled close behind {Name}. \"Let's listen as we go,\" said {oneName2}.",
+                "\"Listen,\" said {oneName2}. Everyone stayed very still. And far away, they heard a sound. \"Quack! Quack! Quack!\" The duckling lifted its head. It listened hard. \"That soft quack,\" it peeped. \"That's my mummy!\""   // V4.102: wonder before concluding - the duckling listens first, names the soft quack, and only then knows; short sentences hurry at the discovery
             ],
             helper: [
                 "{helper} listened too. \"That calling!\" {hshe} said. \"A mother duck is calling and calling. She is searching too. She cannot be far away.\""   // V4.102: the helper brings data and confirms; the false timeline ("the sound I heard as I came to join you" - he never came, he was watching) and the repeated coming-along are gone; the idea stays the children's
             ],
             solve: [
-                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss!\" said {Name}. \"Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\" Then it came nearer. And nearer. In came Mummy Duck. She came in flapping hard, slower and slower, and landed in a soft, feathery flurry. \"That's it exactly!\" said {helper}. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\"",
-                "{Name} had an idea. \"We keep moving, and she keeps moving, and we miss!\" said {Name}. \"Stand still. Let the peeping do the walking.\" The duckling peeped, and {Name} sang. Far away came \"Quack!\" Nearer. Nearer still. In came Mummy Duck. Mummy Duck gathered her baby under her wing. \"A peep is small,\" said {Name}, \"but it travels home.\""
-            ],   // V4.102: the child's deduction carries its said tag (no floating speech); short sentences hurry as Mummy Duck comes in
+                "{oneName2} had an idea. \"We keep moving,\" {oneName2he} said. \"She keeps moving too. We might miss her.\" {oneName2} looked at the duckling. \"Let's stand still and listen.\" They all stood still. Nobody spoke. The duckling peeped. {Name} sang very softly. Far away came \"Quack!\" Then it came nearer. And nearer still. In flew Mummy Duck. She landed in a soft, feathery flurry. \"That's Mummy Duck!\" cried the duckling. Mummy Duck gathered her baby under her wing. \"Standing still and listening worked,\" said {oneName2}. \"A peep is small,\" said {oneName}, \"but it travels home.\""
+            ],   // V4.103: one proven solve (Laurence's reader notes) - in flew Mummy Duck, never in came; no helper confirmation ("That's it exactly" is extinct); the duckling knows her, and the children's method is credited in words
             setback: [
                 "Then they heard a loud quack. \"Mummy?\" peeped the duckling hopefully. But it wasn't Mummy Duck at all. It was a big, grumpy duck, who flapped and snapped. \"Not MY duckling!\" it quacked, and hurried away. The little duckling hid in the grass, trembling. \"Mummy's quack is softer than that,\" it peeped. \"Much softer.\"",
                 "The duckling was getting tired, and moving slower and slower. \"I can't keep up any more,\" it peeped, and stopped still. So they all sat down for a little rest, until the duckling was ready to waddle on.",
                 "The little duckling began to peep, sadly, sadly, because it missed its mummy so much. So they all stopped for a cuddle. The duckling lifted its head. \"Peep!\" it said, louder this time. Then they went on their way again."   // V4.102: feelings shown, not announced - no "felt a little bit braver"; the louder peep shows it
             ],
             refrain: [
-                "\"Waddle, waddle, quack, quack, quack,\" sang {Name}. \"We'll find your mummy and bring you back!\"",
-                "\"Waddle, waddle, quack, quack, quack,\" sang {Name} again. \"We'll find your mummy and bring you back!\"",   // V4.102: the second appearance stands in its own paragraph and is sung, not said (performance verb matches what is performed)
-                "\"Waddle, waddle, quack, quack, quack,\" laughed {Name}. \"You found your mummy!\""
+                "\"Waddle, waddle, quack, quack, quack,\" sang {NameAll}. \"We'll find your mummy and bring you back!\"",
+                "\"Waddle, waddle, quack, quack, quack,\" sang {NameAll} again. \"We'll find your mummy and bring you back!\"",   // V4.102: the second appearance stands in its own paragraph and is sung, not said (performance verb matches what is performed)
+                "\"Waddle, waddle, quack, quack, quack,\" laughed {NameAll}. \"You found your mummy!\""
             ],
             hard: "The duckling's peeps were getting smaller. And Mummy Duck was nowhere to be seen.",
             part: "Finding Mummy Duck?",
@@ -2683,7 +2703,7 @@ const KIT_LITTLE = {
             wonNaughty: [[
                 "\"Hello, {naughty},\" said {Name}. \"We are sorry to hurry past. We are looking for a lost note. It is the last note of the lullaby, and the softest of all. Have you heard it?\"",
                 "\"Come with us, {naughty},\" said {Name}. \"Come and join the search!\"",
-                "And the grumpy troll smiled the biggest, happiest smile you've ever seen. \"I will!\" {nhe} said. \"I would love to help you find it. I would hate for {place} to lose its lullaby.\" And {nhe} climbed down off {nhis} bridge, and came along with the friends."
+                "And the grumpy troll smiled the biggest, happiest smile you've ever seen. \"I will!\" {nhe} said. \"I would love to help you find it. I would hate for {place} to lose its lullaby.\" And {nhe} climbed down off {nhis} bridge, to help them look for it."
             ]],   // V4.77: the river pattern, written for this errand (Laurence's second lullaby reader pass, under his concurrence rule): greet him, explain the lost note, ask; he agrees from his own feeling - he would hate for the place to lose its lullaby. Not the teddy's line: the lost thing here is a note   // V4.78: and he is INVITED (Laurence's third lullaby reader pass: he can't just barge in) - the party asks him to join the search and he accepts, before he contributes anything; only then does he climb down off his bridge and come along   // V4.79: the invitation stands BEFORE his volunteering (Laurence's fourth lullaby reader pass) - greeting, apology, the errand, the question, then the invitation, and only then his pleased acceptance; at V4.78 he offered his help in the smiling paragraph before anyone had asked him, and the invitation trailed after as a formality
             at: { forest: { seed: ["Nearby lived {helper}. {HShe} was sitting high in the old oak tree, watching for {tThem}."],   // V4.77: Old Owl is expecting them and watching for them (Laurence's line); the seed keeps the class 38/51/56 shape - met in her place, joins with "came along with", promises no help   // V4.78: the seed's last two sentences are cut (Laurence's third lullaby reader pass: "the last two sentences are rubbish") - the watching stands alone, and she joins the party without announcement; this seed is the third meeting-seed exception to class 56, guarded by class 89 as classes 68/83 guard the museum's and the river's
                 rideFlight: "\"I have an idea!\" said {friend}. \"From my back, we can search the whole forest. Climb on my back!\" And {Name} climbed on and held on tight. {helper} flew on ahead, leading the way through the forest. And they searched and searched, looking for the last lost note. Then {friend} swooped down and landed softly, and {Name} slid down from {friend}'s back.",   // V4.78: the ride is the friend's IDEA for the search (Laurence's third lullaby reader pass) - not a bare lift: from her back they can search the WHOLE forest, and Old Owl leads the search from the air, flying on ahead through the forest she knows - which is what earns her knowing, at the solve, where the shyest note settles. The bridge is reached on this search, as the meeting that follows it shows   // V4.79: the flight LANDS before the solve walks (Paper Laurence's concurrence item at the V4.78 delivery) - she swoops down and lands softly, and the hero slides down from her back, so the short walk that finds the hollow starts on the ground   // V4.80: the idea leads and the climb follows (Laurence's V4.79 read, carried by Paper Laurence) - the offer opened with the command and gave its reason after; now she thinks first ("I have an idea!"), says what the flight is for (the whole-forest search), and only then calls them up ("Climb on my back!")
@@ -2830,7 +2850,7 @@ const KIT_LITTLE = {
             refrain: [
                 "\"One try, two tries, don't be shy,\" said {Name}. \"Third time lucky: try, try, try!\"",
                 "\"One try, two tries, don't be shy,\" said {Name}. \"Don't give up! Try, try, try!\"",
-                "\"One try, two tries, way up high,\" laughed {Name}. \"Third time lucky, oh my, my!\""
+                "\"One try, two tries, way up high,\" laughed {NameAll}. \"Third time lucky, oh my, my!\""
             ],
             hard: "The ball was so high, and two tries had already gone wrong.",
             part: "The third try?",
@@ -2900,7 +2920,7 @@ const KIT_LITTLE = {
             premise: "{Name} had had an idea. {TThey} wanted to build a wooden den {inPlace}. {tTheir} wise friend {helperName} had said {hshe} would show {tThem} how to do it.",   // V4.92: the den's premise, stated before the journey in Laurence's sentences (2026-12-10) - the children's idea, and the place's guide as the promised teacher; the forest telling's own premise below says "deep in the forest"
             premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would lift anything that was heavy.",   // V4.92: the grown-up's half of the premise - his work in this adventure is the heavy lifting, and the tour and the building show it (Laurence's design)
             refrainIntro: "{helper} had a little song for making a den, and {hshe} taught it to {tThem}. {HShe} sang it first, all the way through, so {tThey} could learn the words.",   // V4.92: the Spell Book is DUMPED for this adventure (Laurence's design) - no found-words beat stands in a den story; the guide teaches the building song instead, the way Grandpa Vole taught the tiptoe song (Laurence's ruling, 2026-12-10, agreeing Paper Laurence: the song cannot fall from a pocket in this adventure, so the promised teacher teaches it; the verdict is closed). Setting refrainIntro also retires the found-words plan for the adventure (buildStory)
-            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. And {hshe} came along with {tThem}."],   // V4.92: the den's guide is met as the premise arranged - watching for them, as he said he would; the seed keeps the class 38/51/56 shape (met in his place, joins with "came along with", promises no help)
+            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} how to build a den."],   // V4.92: the den's guide is met as the premise arranged - watching for them, as he said he would; the seed keeps the class 38/51/56 shape (met in his place, joins with "came along with", promises no help)
             leadBack: {   // V4.101: the guide leads the party back to the way out (Laurence's reader note on the V4.100 demonstration: better if Old Owl leads them back himself than signs left behind; Paper Laurence agreed, and Laurence agreed them all) - the route is fitted to the place and to the way home: by the Secret Way the guide leads them to the gate's far-side door or gate and is said goodbye to there, before the return through it and the keeper's goodbye on the home side; by any other way, to that place's way out, and the journey home follows. The set-off is told in short pieces, one idea to a sentence (buildStory spends the paragraph)
                 garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
                 park: { secret: "back along the park path to the big iron gates", other: "back along the park path to the park gate" },
@@ -3021,8 +3041,8 @@ const KIT_LITTLE = {
                 "{helper} had once tried to put a star back. \"I threw it,\" {hshe} said. \"It fell, and I caught it, and I threw it again, all the way down. Throwing doesn't work. Whatever does work, I never found it.\""
             ],
             solve: [
-                "At last {tThey} reached {high}. \"Wait,\" said {Name}. \"Stars don't jump. They float, when they're shining. Sing it bright!\" So {tThey} sang, and the little star glowed brighter and brighter. Up it floated, slow as a bubble, but sideways. \"That's it exactly!\" said {helper}, beaming. \"A star was never a stone, to be thrown. It had to be sung home.\" \"Sing it straight!\" laughed {Name}, and {tThey} sang it round the corner and home. \"A song is a ladder that only stars can climb,\" said {Name}.",
-                "At {high}, {Name} smiled. \"Stars don't jump,\" {he} said. \"They float, when they're shining. Sing it bright!\" And {tThey} sang, and the star glowed brighter, and up it floated, slow as a bubble, but sideways. \"That's it exactly!\" said {helper}, beaming. \"A star was never a stone, to be thrown. It had to be sung home.\" \"Sing it straight!\" laughed {Name}, and {tThey} sang it round the corner and home. \"I'll always shine for you,\" it tinkled. \"A song is a ladder that only stars can climb,\" said {Name}. And every night after that, {Name} could see it, twinkling hello."
+                "At last {tThey} reached {high}. \"Wait,\" said {Name}. \"Stars don't jump. They float, when they're shining. Sing it bright!\" So {tThey} sang, and the little star glowed brighter and brighter. Up it floated, slow as a bubble, but sideways. \"{helper} beamed. \"You sang it home,\" {hshe} said. \"Sing it straight!\" laughed {Name}, and {tThey} sang it round the corner and home. \"A song is a ladder that only stars can climb,\" said {Name}.",
+                "At {high}, {Name} smiled. \"Stars don't jump,\" {he} said. \"They float, when they're shining. Sing it bright!\" And {tThey} sang, and the star glowed brighter, and up it floated, slow as a bubble, but sideways. \"{helper} beamed. \"You sang it home,\" {hshe} said. \"Sing it straight!\" laughed {Name}, and {tThey} sang it round the corner and home. \"I'll always shine for you,\" it tinkled. \"A song is a ladder that only stars can climb,\" said {Name}. And every night after that, {Name} could see it, twinkling hello."
             ],
             step: "a little silvery trail of stardust, leading up and up",
             steps: [
@@ -3285,8 +3305,8 @@ const KIT_LITTLE = {
             avoid: "crown wobbled|fork in the path|which way",
             refrain: [
                 "\"Shiny, shiny, golden crown,\" said {Name}. \"Where are you? Are you upside down?\"",
-                "\"Shiny, shiny, golden crown,\" sang {Name}. \"Where are you? Are you upside down?\"",
-                "\"Shiny, shiny, golden crown,\" laughed {Name}. \"With a feather on top, and the right way round!\""
+                "\"Shiny, shiny, golden crown,\" sang {NameAll}. \"Where are you? Are you upside down?\"",
+                "\"Shiny, shiny, golden crown,\" laughed {NameAll}. \"With a feather on top, and the right way round!\""
             ],
             hard: "The party was nearly starting, and still there was no crown.",
             part: "Finding the crown?",
@@ -3372,7 +3392,7 @@ const KIT_LITTLE = {
                 ["a red ribbon from the sleigh, the very one that had held the bell", "So {tEvery} sang a happy Christmas song, and clapped along. Jingle, jingle, jingle! The sound came from {snug}, and there was the little silver bell, ringing all by itself. {Name} tied it back onto the sleigh with the red ribbon. The bow was big and beautiful, just where it belonged. Father Christmas counted: one, two, three, all the way to twelve! All twelve bells jingled together, and the reindeer leapt into the sky. \"Merry Christmas!\" called Father Christmas, waving, as the sleigh flew high over {place}. \"And thank you!\" \"Sing first,\" said {Name}, \"and lost things sing back.\""]
             ],
             refrain: [
-                "\"Jingle, jingle, where can you be?\" sang {Name}. \"Little silver bell, come back to me!\"",
+                "\"Jingle, jingle, where can you be?\" sang {NameAll}. \"Little silver bell, come back to me!\"",
                 "\"Jingle, jingle, where can you be?\" sang {Name}, a little bit louder. \"Little silver bell, come back to me!\"",
                 "\"Jingle, jingle, now we can see,\" sang {Name}, \"twelve silver bells, as happy as can be!\""
             ],
@@ -4344,7 +4364,7 @@ const KIT_LITTLE = {
             home: "Then Chestnut carried {tThem} slowly home under the moon, clip, clop, clip, clop. It was as gentle as a rocking chair.",
             onway: [
                 "Then Chestnut stopped, and wouldn't go any further. In front of her was a big, splashy puddle, and Chestnut did not like puddles at all. \"It's only water,\" said {Name}, stroking her nose. Then {he} showed her the way round the side. Chestnut stepped round it very carefully, with a happy snort.",
-                "Then Chestnut spotted a tree full of juicy apples, and trotted straight over for a snack. \"Chestnut, this isn't the way!\" laughed {Name}. So {Name} let Chestnut have just one apple, crunch. Then Chestnut trotted back onto the path, very pleased with herself."
+                "Then Chestnut spotted a tree full of juicy apples, and trotted straight over for a snack. \"Chestnut, this isn't the way!\" laughed {NameAll}. So {Name} let Chestnut have just one apple, crunch. Then Chestnut trotted back onto the path, very pleased with herself."
             ]
         },
         tractor: {
@@ -4410,7 +4430,7 @@ const KIT_LITTLE = {
             home: "Then the hovercraft carried {tThem} home, skimming softly through the night, with the stars twinkling all around {tThem}.",
             onway: [
                 "Then, pffft! The big puffy skirt began to go flat, and the hovercraft sank down with a sigh. \"There's a little hole,\" said {Name}. {He} found a sticky patch and pressed it on, very firmly. Whoosh! Up puffed the skirt again, and away {tThey} zoomed.",
-                "Then the hovercraft skimmed straight into a great cloud of bubbles, and nobody could see a thing. \"Slow down!\" laughed {Name}. And {tThey} drifted along very gently, until the bubbles popped, one by one, and the way was clear."
+                "Then the hovercraft skimmed straight into a great cloud of bubbles, and nobody could see a thing. \"Slow down!\" laughed {NameAll}. And {tThey} drifted along very gently, until the bubbles popped, one by one, and the way was clear."
             ]
         },
         submarine: {
@@ -6651,7 +6671,7 @@ const KIT_LITTLE = {
         },
         "river": {
                 "air": "Below, the river wound away like a ribbon of light. It curved round fields, and under bridges. It wound on and on, to the sea.",
-                "ground": "The sound of running water came nearer and nearer, over stones and under branches. The air smelled cool and green.",
+                "ground": "The sound of running water came nearer and nearer, over stones and under branches. The air near the river felt cool and fresh.",
                 "groundTrain": "The train was noisy. But soon {tThey} heard the river, tumbling over the rocks and stones. The sound came nearer and nearer. The air near the river felt cool and fresh. {TThey} knew {tTheir} journey would soon end."   // V4.57: the river approach by train, in Laurence's agreed words (his draft of 2026-12-07, tightened, with his own air sentence verbatim) - the hearing does the work: a noisy train, ears that catch the water anyway, and the conclusion drawn, the journey ending. The ground line above still serves every other vehicle that comes to the river by land or water (car, bike, pony, tractor, hovercraft and the boat), none of which is a noisy train; the engine prefers a "ground<Transport>" line where a place carries one (class 73)
         },
         "beach": {
