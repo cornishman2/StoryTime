@@ -2935,7 +2935,7 @@ const KIT_LITTLE = {
                 premise: "{Name} had had an idea. {TThey} wanted to build a wooden den, deep in the forest. {tTheir} wise friend {helperName} had said {hshe} would show {tThem} how to do it.",
                 gatePassage: "It smelled of moss and rain.",   // the log has not turned yet - the telling's own change below carries the turning, so the stock passage (which spends the turning in one line) stands down
                 gateChange: [
-                    "As {tThey} crawled through the hollow log, something magical began to happen. The hollow log turned into a long, winding tunnel.",
+                    "As {tThey} crawled through the hollow log, it turned into a long, winding tunnel.",   // V4.93: the announcement is dead here too (Laurence's ruling) - the log turning IS the magic's first effect; where the grown-up came along, buildStory stands his gesture immediately before this paragraph (he clicks his fingers, and the log turns), and nothing says the one caused the other
                     "Slowly, {changePeople} turned into {changeMany}, {changeLook}.",   // the place's own look, count-fitted by the engine (a lone changer takes the singular, class 96) - the elves' hats are the forest look's own, and the letters stand on them in the beat that follows
                     "And as {tThey} got smaller, {tThey} could stand up and walk. No need to crawl any more."
                 ],
@@ -4220,7 +4220,7 @@ const KIT_LITTLE = {
                 "toyshop",
                 "museum"
             ],
-            magic: " When the road came to an end, something magical happened. A shimmering rainbow road appeared. {TThey} carried on along it, up and up, all the way.",
+            magic: " When the road came to an end, a shimmering rainbow road appeared. {TThey} carried on along it, up and up, all the way.",   // V4.93: the announcement ("something magical happened") is dead in the journey magic too (Laurence's ruling) - the rainbow road appearing is the effect itself; where a grown-up rides along, his gesture is stood before it in the {magic} token (buildStory), once, at this first magical moment of the ride
             setoff: "{Name} climbed into the little red car, with {friend} in the seat alongside. Beep, beep! Off {tThey} drove, waving goodbye, with the windows down and the breeze in {tTheir} hair.",
             journey: "{TThey} drove along winding lanes, past fields of sleepy sheep and cottages with smoke curling from their chimneys.{magic} After a little while, the car slowed down, and {tThey} arrived {inPlace}.",
             home: "Then {tThey} climbed back into the little red car. {TThey} drove slowly home, through the quiet, starry night. The headlights made a path of gold.",
@@ -4274,7 +4274,7 @@ const KIT_LITTLE = {
                 "toyshop", "museum",
                 "france"
             ],
-            magic: " Then something magical happened. The track curled up into the sky. The little train chugged along it. It chugged up through the clouds, and in among the stars.",
+            magic: " Then the track curled up into the sky. The little train chugged along it. It chugged up through the clouds, and in among the stars.",   // V4.93: the announcement is dead (Laurence's ruling) - the track curling into the sky is the effect, and a grown-up riding along does his gesture just before it (the {magic} token in buildStory)
             setoff: "{Name} walked to the station and climbed aboard a shiny green steam train, with {friend} close behind. The whistle went toot, toot, and with a puff of white steam, off {tThey} chugged.",   // V4.47: the journey begins at home - they walked to the station first (Laurence's second reader pass; train only - the other vehicles honestly start at home already)
             journey: "Chuff, chuff, chuff went the train, past fields and villages and over bridges. The wheels went clickety-clack, clickety-clack, clickety-clack on the track. Clickety-clack, clickety-clack, clickety-clack on the track!{magic} After a little while, the train slowed down, slower and slower, and puffed to a stop. Then {tThey} climbed out of the train {trainStop}.",   // V4.47: the clickety-clack gains "on the track" and comes twice, a little refrain of its own; the arrival sentence is split in two   // V4.48: both soundings now come BEFORE {magic} - the place's near line is inserted at {magic}, so the museum was sighted between the two soundings and the second read as the journey restarting (the V4.47 Improve comparison's blind grader faulted the raw for exactly that); the refrain is intact, twice, ending "on the track", and the split arrival stands
             home: "Then {tThey} climbed back aboard the steam train, and chugged home through the night. Clickety-clack, clickety-clack went the wheels, as gentle as a lullaby.",
@@ -4312,7 +4312,7 @@ const KIT_LITTLE = {
             label: "Tractor",
             emoji: "🚜",
             natural: ["forest", "beach", "castle", "desert", "northpole", "mountain", "pudding", "farm"],
-            magic: " When the road came to an end, something magical happened. A shimmering rainbow road appeared. {TThey} carried on along it, up and up, all the way.",
+            magic: " When the road came to an end, a shimmering rainbow road appeared. {TThey} carried on along it, up and up, all the way.",   // V4.93: the announcement is dead, as in the car's (Laurence's ruling) - the rainbow road is the effect, and a grown-up's gesture stands before it in the {magic} token where he rides along
             setoff: "{Name} climbed up into the cab of a big green tractor, with {friend} squeezed in alongside. Brrrm, brrrm went the engine, and off {tThey} rumbled down the farm track.",
             journey: "The tractor rumbled along muddy lanes, past cows and sheep and a field of tall sunflowers. The big wheels went bump, bump over the puddles, splash!{magic} After a little while, the tractor slowed down, and chugged to a stop, and {tThey} climbed down {inPlace}.",
             home: "Then the big green tractor carried {tThem} home. It rumbled softly down the lanes. Its lamps glowed like two friendly eyes in the dark.",
@@ -5691,9 +5691,9 @@ const KIT_LITTLE = {
         greet: "Waiting to welcome them, as always, was {keeperFull}, who looked after {place}. {keeper} chanted a welcome, just as {khe} always did: \"{chant}\"",
         run: "Everyone hurried through, laughing.",
         trip: "And, just like always, {papa} tripped over {tripOver}, and fell down with a bump! \"Ow,\" said {papa}, rubbing {papaHis} knee. But {inPlace}, hurts and cuts heal very quickly, and in a twinkling, the sore knee was better again.",
-        people: "And {changeWhen}, something magical began to happen. Slowly, {changePeople} turned into {changeMany}, {changeLook}.",
+        people: "And {changeWhen}, slowly, {changePeople} turned into {changeMany}, {changeLook}.",   // V4.93: the announcement is dead (Laurence's ruling, 2026-12-10: "something magical began to happen" announces the magic instead of showing it, and could stand anywhere) - the change itself is the beat, tied to the arrival or the way in by {changeWhen}; where a grown-up came along, his gesture stands immediately before this line (the changeLine assembly in buildStory), and the story never says the gesture caused it
         papa: "Even {papa} turned into {changeOne}. {changePapa}",
-        papaOnly: "And {changeWhen}, something magical began to happen. Slowly, {papa} turned into {changeOne}, {changeLook}. {changePapa}",
+        papaOnly: "And {changeWhen}, slowly, {papa} turned into {changeOne}, {changeLook}. {changePapa}",   // V4.93: the same death in the grown-up-only form - his gesture stands before the line, and slowly he turns
         animal: "And {changeAnimal} began to talk! Slowly at first. \"Hel... hello,\" {changeAnimalHe} said, very surprised. \"I can TALK!\" Wherever it had come from, the magic had happened. And when the magic is about, animals and toys can talk too.",   // V4.47: the last sentence ran to 22 words; split for the 18-word rule of thumb   // V4.83: the magic's time and source (Laurence's beach Treasure Hunt reader pass) - "The magic had done it. Tonight the magic was everywhere" claimed both a source and an hour the story had not fixed (the beach story was a day trip); the line now follows Laurence's direction, "wherever it had come from, the magic had happened" - hour-free and source-free, true under every opening
         home: "When it was time to go home, {gateBack}. {changeBack}",
         back: "On the way, the magic gently faded, and {tEvery} turned back into {tSelf} again.",
