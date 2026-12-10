@@ -198,7 +198,7 @@ const KIT_LITTLE = {
             seed: [
                 "Nearby lived {helper}. {HShe} was sitting high in the old oak tree, watching the paths below. Then {hshe} came along with {tThem}."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
-            hshe: "she",
+            hshe: "he",   // V4.92: Old Owl is male, everywhere and in every telling (Laurence's ruling, 2026-12-10: "he is better for a building project") - the forest helper's pronouns ride on this one field, so the bespoke forest lullaby and every other forest telling take he/him from here
             spots: ["a mossy log", "a pile of crunchy leaves", "the roots of a big oak tree"],
             snug: "a cosy hollow in an old oak tree",
             sound: "The leaves whispered in the breeze.",
@@ -2887,12 +2887,16 @@ const KIT_LITTLE = {
             emoji: "🏕️",
             title: "{Name} and the Best Den Ever",
             songFor: "making a den",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
+            premise: "{Name} had had an idea. {TThey} wanted to build a wooden den {inPlace}. {tTheir} wise friend {helperName} had said {hshe} would show {tThem} how to do it.",   // V4.92: the den's premise, stated before the journey in Laurence's sentences (2026-12-10) - the children's idea, and the place's guide as the promised teacher; the forest telling's own premise below says "deep in the forest"
+            premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would lift anything that was heavy.",   // V4.92: the grown-up's half of the premise - his work in this adventure is the heavy lifting, and the tour and the building show it (Laurence's design)
+            refrainIntro: "{helper} had a little song for making a den, and {hshe} taught it to {tThem}. {HShe} sang it first, all the way through, so {tThey} could learn the words.",   // V4.92: the Spell Book is DUMPED for this adventure (Laurence's design) - no found-words beat stands in a den story; the guide teaches the building song instead, the way Grandpa Vole taught the tiptoe song (the teacher is Muse's proposal, flagged in the V4.92 report for Laurence's verdict). Setting refrainIntro also retires the found-words plan for the adventure (buildStory)
+            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. And {hshe} came along with {tThem}."],   // V4.92: the den's guide is met as the premise arranged - watching for them, as he said he would; the seed keeps the class 38/51/56 shape (met in his place, joins with "came along with", promises no help)
             start: [
                 "\"Let's build a den!\" said {Name}. \"The best den ever, right here by {spot1}.\" {friend} thought that was a wonderful idea, and nodded and nodded.",
-                "{Name} had a wonderful idea: a den! A secret, cosy den {inPlace}, big enough for everyone."
+                "{Name} looked all around {inPlace}. \"What a place for a den,\" {he} said."   // V4.92: the idea itself is the premise's now (stated before the journey); the start only chooses the spot
             ],
             search: [
-                "So they gathered whatever they could find. They gathered {sticks} for the walls. They gathered {leafy} for the roof. They gathered an old blanket for the floor. {Name} carried the big things, and {friend} carried the little things. And bit by bit, the den began to grow.",
+                "So they gathered whatever they could find. They gathered {sticks} for the walls. They gathered {leafy} for the roof. And {tThey} had brought an old blanket from home, for the floor. {Name} carried the big things, and {friend} carried the little things. And bit by bit, the den began to grow.",
                 "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
             ],
             helper: [
@@ -2906,7 +2910,7 @@ const KIT_LITTLE = {
             setback: [],   // V4.11: both den setbacks are extinct (Muse takeover, Step 3 loop 3): each seeded a second building problem (the sliding roof branches; sticks too short, to be tied end to end) that the solve never dramatised, so the finished den was asserted, not earned. The den's one problem is now the falling-down den itself, solved on the page by leaning the sticks together.
             alone: {
                 search: [
-                    "So they gathered whatever they could find. They gathered {sticks} for the walls. They gathered {leafy} for the roof. They gathered an old blanket for the floor. {Name} carried the big things and the little things, and bit by bit, the den began to grow.",
+                    "So they gathered whatever they could find. They gathered {sticks} for the walls. They gathered {leafy} for the roof. And {tThey} had brought an old blanket from home, for the floor. {Name} carried the big things and the little things, and bit by bit, the den began to grow.",
                     "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
                 ],
                 solve: [
@@ -2926,7 +2930,41 @@ const KIT_LITTLE = {
             solveByStep: [
                 ["the best sticks for the den", "At last, the den was finished. The best sticks leaned together all round, for its walls. The sticks held each other up. The den had a good strong roof. It had a doorway, just the right size. It had a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner. It was the cosiest den for miles around. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."],
                 ["a big, soft blanket to hang up as a door", "They worked together, passing and holding and fixing. At last, the den was finished. It was strong and cosy. The big, soft blanket hung in the doorway, for a door. It was a door anyone could push aside and duck under. Everyone squeezed inside. And {helper}, ducking under very carefully, came through wearing the blanket, like a very surprised ghost. \"We made it together,\" said {Name}. \"That's why it's the best.\""]
-            ]
+            ],
+            at: { forest: {   // V4.92: the forest telling of the den, on Laurence's design (2026-12-10) - the premise deep in the forest, the log that turns into a tunnel, the elves' hats and their letters, Old Owl waiting, and his tour, where the building things are gathered with their uses explained and the rocks are the grown-up's work
+                premise: "{Name} had had an idea. {TThey} wanted to build a wooden den, deep in the forest. {tTheir} wise friend {helperName} had said {hshe} would show {tThem} how to do it.",
+                gatePassage: "It smelled of moss and rain.",   // the log has not turned yet - the telling's own change below carries the turning, so the stock passage (which spends the turning in one line) stands down
+                gateChange: [
+                    "As {tThey} crawled through the hollow log, something magical began to happen. The hollow log turned into a long, winding tunnel.",
+                    "Slowly, {changePeople} turned into {changeMany}, {changeLook}.",   // the place's own look, count-fitted by the engine (a lone changer takes the singular, class 96) - the elves' hats are the forest look's own, and the letters stand on them in the beat that follows
+                    "And as {tThey} got smaller, {tThey} could stand up and walk. No need to crawl any more."
+                ],
+                gateChangePapa: "Even {papa} turned into {changeOne} too, with a pointy hat. {changePapa}",
+                hats: true,   // the hats carry letters in this telling - the children's own initials, the grown-up's the frame letter; buildStory spends the noticing in the tunnel and the asking at the meeting
+                noHelperTag: true,   // in this telling the guide is met at the door and is on stage from the meeting to the farewell, so he never needs a presence reminder - and the keeper's clock, which starts at the gatekeeper's own paragraph ("looked after the Secret Way"), would otherwise tag him as still with the party while they are still in the tunnel, before he is met
+                hatConfirm: "\"What does the {hatLetter} stand for?\" asked {oneName}. {helper} looked at {papa}. \"{hatLetter} can stand for many things,\" {hshe} said.",
+                search: [
+                    "{helper} took {tThem} on a tour of the forest, to find everything a den needs. First, {hshe} stopped by a pile of big rocks. \"Rocks first,\" {hshe} said. \"They will hold the bottom of the den to the forest floor.\" {rockPick} Then {hshe} showed {tThem} the long, straight sticks. \"Sticks for the walls,\" {hshe} said. {tThey} gathered as many as {tThey} could carry. Then, under the tallest trees, {hshe} showed {tThem} the big leafy branches. \"Branches for the roof,\" {hshe} said. {tThey} gathered those too, and carried everything back. And bit by bit, the den began to grow.",
+                    "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
+                ],
+                solve: [
+                    "At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It had a good strong roof, and a doorway just the right size. Its floor was the old blanket, the one {tThey} had brought from home. Everyone squeezed inside, and {helper} got the warmest corner. It was the cosiest den for miles around. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."
+                ],
+                solveByStep: [
+                    ["the best sticks for the den", "At last, the den was finished. The best sticks leaned together all round, for its walls. The sticks held each other up. The big rocks held the bottom of the den fast to the forest floor. The den had a good strong roof. It had a doorway, just the right size. Its floor was the old blanket, the one {tThey} had brought from home. Everyone squeezed inside, and {helper} got the warmest corner. It was the cosiest den for miles around. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."],
+                    ["a big, soft blanket to hang up as a door", "They worked together, passing and holding and fixing. At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It was strong and cosy. The big, soft blanket hung in the doorway, for a door. It was the blanket {tThey} had brought from home. It was a door anyone could push aside and duck under. Everyone squeezed inside. And {helper}, ducking under very carefully, came through wearing the blanket, like a very surprised ghost. \"We made it together,\" said {Name}. \"That's why it's the best.\""]
+                ],
+                papa: "{papa} carried the big rocks, one under each arm, puffing a bit. {PapaHe} set them in a ring on the forest floor, to hold the bottom of the den. Then {papaHe} held the long sticks steady, while everybody else fixed them in place. \"Teamwork!\" said {papa}. {papa} was a hero, as always.",
+                alone: {
+                    search: [
+                        "{helper} took {tThem} on a tour of the forest, to find everything a den needs. First, {hshe} stopped by a pile of big rocks. \"Rocks first,\" {hshe} said. \"They will hold the bottom of the den to the forest floor.\" {rockPick} Then {hshe} showed {tThem} the long, straight sticks. \"Sticks for the walls,\" {hshe} said. {tThey} gathered as many as {tThey} could carry. Then, under the tallest trees, {hshe} showed {tThem} the big leafy branches. \"Branches for the roof,\" {hshe} said. {tThey} gathered those too, and carried everything back. And bit by bit, the den began to grow.",
+                        "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
+                    ],
+                    solve: [
+                        "At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It had a good strong roof, and a doorway just the right size. Its floor was the old blanket, the one {tThey} had brought from home. Everyone squeezed inside, and {helper} got the warmest corner. It was the cosiest den for miles around. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."
+                    ]
+                }
+            } }
         },
         star: {
             label: "Star Rescue",
