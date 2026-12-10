@@ -2931,20 +2931,30 @@ const KIT_LITTLE = {
                 ["the best sticks for the den", "At last, the den was finished. The best sticks leaned together all round, for its walls. The sticks held each other up. The den had a good strong roof. It had a doorway, just the right size. It had a soft blanket floor. Everyone squeezed inside, and {helper} got the warmest corner. It was the cosiest den for miles around. \"The best den ever,\" said {Name}, and it was. \"A den is only sticks until somebody snuggles inside,\" said {Name}."],
                 ["a big, soft blanket to hang up as a door", "They worked together, passing and holding and fixing. At last, the den was finished. It was strong and cosy. The big, soft blanket hung in the doorway, for a door. It was a door anyone could push aside and duck under. Everyone squeezed inside. And {helper}, ducking under very carefully, came through wearing the blanket, like a very surprised ghost. \"We made it together,\" said {Name}. \"That's why it's the best.\""]
             ],
-            at: { forest: {   // V4.92: the forest telling of the den, on Laurence's design (2026-12-10) - the premise deep in the forest, the log that turns into a tunnel, the elves' hats and their letters, Old Owl waiting, and his tour, where the building things are gathered with their uses explained and the rocks are the grown-up's work
+            at: { forest: {   // V4.92: the forest telling of the den, on Laurence's design (2026-12-10) - the premise deep in the forest, the log that turns into a tunnel, the elves' hats and their letters, Old Owl waiting, and his tour, where the building things are gathered with their uses explained and the rocks are the grown-up's work. V4.94: his reader notes on the V4.93 demonstration are built in full - the click heard in the hollow LOG (the log becomes the tunnel only when the magic changes it, and the click comes first), the transformation in his sequence, the grown-up's faintly glowing eyes in the darkness (the squirrel line is dropped), the bare came-along join replaced by the tour's purpose, and the tour itself in his writing (the ancient paths, the waterfall, the oldest oak shown from outside, the signpost, the sunny glade), the materials gathered along the walk
                 premise: "{Name} had had an idea. {TThey} wanted to build a wooden den, deep in the forest. {tTheir} wise friend {helperName} had said {hshe} would show {tThem} how to do it.",
+                seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would."],   // V4.94: the seed ends at the meeting (Laurence's reader note) - the bare join "And he came along with them" is replaced by the tour's purpose, stated where the tour starts; the watching-for shape is the forest lullaby's own (class 56 admits it here, as there)
                 gatePassage: "It smelled of moss and rain.",   // the log has not turned yet - the telling's own change below carries the turning, so the stock passage (which spends the turning in one line) stands down
                 gateChange: [
-                    "As {tThey} crawled through the hollow log, it turned into a long, winding tunnel.",   // V4.93: the announcement is dead here too (Laurence's ruling) - the log turning IS the magic's first effect; where the grown-up came along, buildStory stands his gesture immediately before this paragraph (he clicks his fingers, and the log turns), and nothing says the one caused the other
-                    "Slowly, {changePeople} turned into {changeMany}, {changeLook}.",   // the place's own look, count-fitted by the engine (a lone changer takes the singular, class 96) - the elves' hats are the forest look's own, and the letters stand on them in the beat that follows
-                    "And as {tThey} got smaller, {tThey} could stand up and walk. No need to crawl any more."
+                    "As {tThey} crawled through the hollow log, it magically turned into a long, winding tunnel.",   // V4.94: Laurence's sentence - the click has already been heard in the log (buildStory's interior beat), and the log becomes the tunnel only now, when the magic changes it
+                    "Then {changePeople} turned into {changeMany}, {changeLook}.",   // the children turn into elves with pointy hats (the forest look, count-fitted by the engine - a lone changer takes the singular, class 96); the letters stand on the hats in the beat that follows the glow
+                    "Elves are small. And as {tThey} got smaller, {tThey} {tWere} able to stand up and walk through the tunnel. No need to crawl any more."   // Laurence's sequence: the smallness is stated, then spent - smaller, stand, walk, no need to crawl any more
                 ],
-                gateChangePapa: "Even {papa} turned into {changeOne} too, with a pointy hat. {changePapa}",
+                gateChangePapa: "The magic was everywhere. Even {papa} turned into an elf, with a pointy hat.",   // V4.94: Laurence's sentences, fitted to the grown-up's name - spent by buildStory between the children's change and "Elves are small", so the sequence runs log, tunnel, elves, magic everywhere, small, stand and walk. With no grown-up along, the magic-everywhere line stands alone in the same seat
+                gateGlowPapa: "In the darkness, {papa}'s eyes had a faint glow. It was just enough light to see by. {TThey} walked carefully through the tunnel. {TThey} ducked under the roots growing down from the tunnel roof.",   // V4.94: the elf thing the grown-up can do (Laurence's reader note) - "climb trees like a squirrel" is dropped, in the forest change data as here; the glow is just enough light to see by, and it licenses seeing the hat letters in the tunnel
+                gateGlow: "In the darkness, tiny glow-worms shone along the tunnel roof. Their light was just enough to see by. {TThey} walked carefully through the tunnel. {TThey} ducked under the roots growing down from the tunnel roof.",   // the same walk with no grown-up along: the tunnel's own glow-worms carry the light the grown-up's eyes carry in his form
+                start: [[
+                    "Then {helperName} started {hhis} tour of the forest. {HShe} wanted to show {tThem} all the wonderful things that nature had created. {HShe} followed the ancient paths through the forest. Little feet had made those paths, walking there for generations.",   // V4.94: the tour's purpose stated in Laurence's sentences, in place of the bare came-along join; the ancient paths made by little feet are his writing, one idea per sentence
+                    "The path led {tThem} to the river, with its big waterfall. By the river lay a pile of big rocks. \"Rocks first,\" said {helperName}. \"They will hold the bottom of the den to the forest floor.\" {rockPick}",   // the waterfall is the tour's first wonder, and the rocks are gathered there with their use explained; where the grown-up came along, carrying them is his work (the premise's heavy lifting)
+                    "Then the path showed {tThem} the huge old oak. It was the oldest tree in the forest. {denOak} Under the oak lay long, straight sticks. \"Sticks for the walls,\" said {helperName}. {TThey} gathered as many as {tThey} could carry.",   // the huge old oak, the oldest tree in the forest - by the Secret Way it is the same oak whose door they came through, now shown properly from outside ({denOak} carries that sentence only where the door was really come through); the sticks are gathered under it, their use explained
+                    "Further on, the path split in two. A signpost stood at the junction. One arm said, \"Fairy Land — this way.\" The other arm said, \"Ancient Forest.\" {helperName} took the Ancient Forest path. {oneName} made a note to come back this way another day. Along the path lay big leafy branches. \"Branches for the roof,\" said {helperName}. {TThey} gathered those too.",   // Laurence's signpost, in his form, fitted to the cast: one way Fairy Land, the other Ancient Forest; the guide takes the Ancient Forest path, and the lead child makes a note to come back another day. The branches are gathered along that path, their use explained
+                    "After a few minutes' walk, {tThey} came upon a beautiful sunny glade. \"What a lovely place for a den,\" said {oneName}."   // the glade is the building site, and the tour ends there - Frankie's line, fitted to the lead child
+                ]],
                 hats: true,   // the hats carry letters in this telling - the children's own initials, the grown-up's the frame letter; buildStory spends the noticing in the tunnel and the asking at the meeting
                 noHelperTag: true,   // in this telling the guide is met at the door and is on stage from the meeting to the farewell, so he never needs a presence reminder - and the keeper's clock, which starts at the gatekeeper's own paragraph ("looked after the Secret Way"), would otherwise tag him as still with the party while they are still in the tunnel, before he is met
                 hatConfirm: "\"What does the {hatLetter} stand for?\" asked {oneName}. {helper} looked at {papa}. \"{hatLetter} can stand for many things,\" {hshe} said.",
                 search: [
-                    "{helper} took {tThem} on a tour of the forest, to find everything a den needs. First, {hshe} stopped by a pile of big rocks. \"Rocks first,\" {hshe} said. \"They will hold the bottom of the den to the forest floor.\" {rockPick} Then {hshe} showed {tThem} the long, straight sticks. \"Sticks for the walls,\" {hshe} said. {tThey} gathered as many as {tThey} could carry. Then, under the tallest trees, {hshe} showed {tThem} the big leafy branches. \"Branches for the roof,\" {hshe} said. {tThey} gathered those too, and carried everything back. And bit by bit, the den began to grow.",
+                    "{TThey} put everything down in the sunny glade. The rocks would hold the bottom fast. The sticks would make the walls. The branches would make the roof. And {tThey} had brought an old blanket from home, for the floor. Bit by bit, the den began to grow.",   // V4.94: the tour has already gathered everything along the walk (the start above); the building begins at the glade with each thing's use restated once, and the blanket from home named where it is laid
                     "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
                 ],
                 solve: [
@@ -2957,7 +2967,7 @@ const KIT_LITTLE = {
                 papa: "{papa} carried the big rocks, one under each arm, puffing a bit. {PapaHe} set them in a ring on the forest floor, to hold the bottom of the den. Then {papaHe} held the long sticks steady, while everybody else fixed them in place. \"Teamwork!\" said {papa}. {papa} was a hero, as always.",
                 alone: {
                     search: [
-                        "{helper} took {tThem} on a tour of the forest, to find everything a den needs. First, {hshe} stopped by a pile of big rocks. \"Rocks first,\" {hshe} said. \"They will hold the bottom of the den to the forest floor.\" {rockPick} Then {hshe} showed {tThem} the long, straight sticks. \"Sticks for the walls,\" {hshe} said. {tThey} gathered as many as {tThey} could carry. Then, under the tallest trees, {hshe} showed {tThem} the big leafy branches. \"Branches for the roof,\" {hshe} said. {tThey} gathered those too, and carried everything back. And bit by bit, the den began to grow.",
+                        "{TThey} put everything down in the sunny glade. The rocks would hold the bottom fast. The sticks would make the walls. The branches would make the roof. And {tThey} had brought an old blanket from home, for the floor. Bit by bit, the den began to grow.",   // V4.94: the tour has already gathered everything along the walk (the start above); the building begins at the glade with each thing's use restated once, and the blanket from home named where it is laid
                         "But then, uh-oh! {Name} leaned on the wrong stick, and the den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {Name}. Then everyone took a deep breath. \"Never mind,\" said {Name}. \"We'll build it again, even better.\""
                     ],
                     solve: [
@@ -5037,8 +5047,8 @@ const KIT_LITTLE = {
             change: {
                 many: "woodland elves",
                 one: "a woodland elf",
-                look: "with pointy ears and little green hats",
-                papa: "{PapaHe} could climb trees like a squirrel."
+                look: "with pointy ears and pointy hats",
+                papa: "In the darkness, {papaHis} eyes had a faint glow."   // V4.94: "climb trees like a squirrel" is dropped (Laurence's den reader note), in the forest change data itself so no forest story carries it; the elf thing the grown-up can do is the faint glow of his eyes in the darkness, just enough light to see by - the den's tunnel walk spends it in full (gateGlowPapa)
             },
             back: "they went back through the little round door{keeperBye}, and along the tunnel under the roots"
         },
@@ -6825,6 +6835,39 @@ const KIT_LITTLE = {
         egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.75: no nest indoors (Muse)
         christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"]
+    },
+    // V4.94: the signpost in every adventure (Laurence's ruling, 2026-12-10) - one light-touch moment in every story: a junction fitted to the place, a signpost with named arms fitted to that world, tonight's way taken and the other left standing as a promise. The arms are fitted per story within the rules (buildStory spends them): tonight's way, the road not taken, Home, and the grown-up's name, in the combination the moment needs - where someone is lost, the safe arms stand (Home, and the grown-up's name beside it where a grown-up came along: "It costs nothing and it opens opportunities"); where the story turns homeward late, the Home arm is the way taken. The signpost is never explained, and an arm's text is simply its name. The den's forest signpost is Laurence's own text, inside his tour (problems.den.at.forest), and stands outside this table.
+    signposts: {
+        garden: { junction: "garden path", tonight: "Apple Tree", promise: "Lily Pond" },
+        park: { junction: "park path", tonight: "Bandstand", promise: "Duck Pond" },
+        forest: { junction: "forest path", tonight: "Ancient Forest", promise: "Fairy Land" },
+        river: { junction: "towpath", tonight: "Reeds", promise: "Waterfall" },
+        beach: { junction: "sandy path", tonight: "Rock Pools", promise: "Lighthouse" },
+        farm: { junction: "farm lane", tonight: "Big Red Barn", promise: "Duck Pond" },
+        zoo: { junction: "zoo path", tonight: "Elephant House", promise: "Penguin Pool" },
+        mountain: { junction: "mountain path", tonight: "Summit", promise: "Waterfall" },
+        castle: { junction: "castle corridor", tonight: "Great Hall", promise: "Towers" },
+        palace: { junction: "palace corridor", tonight: "Ballroom", promise: "Rose Garden" },
+        desert: { junction: "desert track", tonight: "Oasis", promise: "Dunes" },
+        jungle: { junction: "jungle path", tonight: "Waterfall", promise: "Tall Trees" },
+        sea: { junction: "sandy path", tonight: "Coral Reef", promise: "Shipwreck" },
+        northpole: { junction: "snowy path", tonight: "Igloo Village", promise: "Northern Lights" },
+        france: { junction: "little lane", tonight: "Little Bakery", promise: "Eiffel Tower" },
+        australia: { junction: "dusty track", tonight: "Golden Beach", promise: "Bush" },
+        kenya: { junction: "grassland path", tonight: "Watering Hole", promise: "Acacia Tree" },
+        japan: { junction: "garden path", tonight: "Little Red Bridge", promise: "Cherry Blossom Trees" },
+        usa: { junction: "pavement", tonight: "Diner", promise: "Statue of Liberty" },
+        moon: { junction: "dusty path", tonight: "Silver Crater", promise: "Moon-Rock Hill" },
+        space: { junction: "path of space dust", tonight: "Comet Tail", promise: "Purple Space Rock" },
+        planet: { junction: "wobbly path", tonight: "Jelly-Tree", promise: "Pink Pond" },
+        faraway: { junction: "sparkly path", tonight: "Giggling Stream", promise: "Sparkly Hill" },
+        dino: { junction: "valley path", tonight: "Warm Springs", promise: "Giant Ferns" },
+        toyshop: { junction: "toyshop aisle", tonight: "Dolls' House", promise: "Toy Train Set" },
+        museum: { junction: "museum corridor", tonight: "Dinosaur Hall", promise: "Rocket Gallery" },
+        fairyland: { junction: "fairy path", tonight: "Toadstool Ring", promise: "Chocolate Stream" },
+        giantland: { junction: "giant path", tonight: "Giant's Welly Boot", promise: "Pebble House" },
+        witchland: { junction: "crooked path", tonight: "Pumpkin Patch", promise: "Crooked Chimney" },
+        pudding: { junction: "pudding path", tonight: "Custard River", promise: "Jelly Hill" }
     },
     soloSwap: [   // V3.47: one hero alone, with nobody along (Muse)
         [/Everyone squeezed underneath, giggling very quietly,/g, "{Name} slipped underneath, trying very hard not to giggle,"],
