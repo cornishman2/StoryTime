@@ -4212,7 +4212,7 @@ const KIT_LITTLE = {
             magic: " Then {theBikes} gave a little wobble. The wheels lifted off the ground. {TThey} pedalled up into the sky, past the moon-bright clouds.",
             setoff: "{Name} hopped onto a bike with a shiny bell, with {friend} riding alongside. Ring, ring went the bell, and off {tThey} pedalled, wheels whirring.",
             journey: "{TThey} pedalled along the lanes, past hedges and fields. {magic} After a little while, {tThey} slowed down, and got off {tOffBikes} {inPlace}.",
-            home: "Then {tThey} climbed back on {tOffBikes}. {TThey} pedalled slowly home, along the quiet lanes. The owls hooted softly in the trees.",
+            home: "Then {tThey} climbed back on {tOffBikes}. {TThey} pedalled slowly home, along the quiet lanes.",   // V4.91 (class D): the owls are gone - a bike journey is a day trip (its boarding lead says "That day"), and owls hooting on the ride home smeared the story's clock into night; the party pedals home at the day's end and is in bed for the night beats that follow
             onway: [
                 "Then the chain came off with a clatter and a clank, and the bike wobbled to a stop. \"Oh no,\" said {Name}. {He} looked at the chain, and thought hard, then hooked it back on, one link at a time. {His} fingers were all oily, but the bike was ready, and off {tThey} pedalled again.",
                 "Then {tThey} came to a very steep hill. {TThey} pedalled and puffed, but the bike went slower, and slower, until it stopped. So {Name} got off and pushed it, step by step, all the way to the top. Then {he} hopped back on, and whizzed down the other side. Wheee!"
