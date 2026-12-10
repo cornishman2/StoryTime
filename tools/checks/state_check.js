@@ -494,7 +494,8 @@ const seed152=P.findIndex(t=>/Nearby lived/.test(t)&&/watching for/.test(t)),gam
 if(!(seed152>=0&&game152>seed152&&tour152>game152))add('152 the name game does not stand between the greeting and the tour',k);
 if(!/cannot pick out a peep/.test(T152)||!/You will have to do the listening/.test(T152))add('152 the deafness does no story work in the datum',k);
 if(/That calling!/.test(T152))add('152 the hearing datum stands for a deaf guide',k)}
-else if(/a bit deaf|cannot pick out a peep|please tell [A-Z][a-z]+ here to speak more clearly/.test(T152))add('152 deafness stands where the guide keeps his hearing',k)}
+else if((s.plan||{}).wax){if(!/had a build-up of wax in (his|her) ears/.test(T152))add('152 the wax is not stated plainly in the premise',k);if(/I am a bit deaf/.test(T152))add('152 both deaf at once - the guide is deaf beside the wax',k);if(P.filter(t=>/It is the wax/.test(t)).length<2)add('152 the wax game and datum do not both stand',k);if(!/cannot pick out a peep/.test(T152)||!/You will have to do the listening/.test(T152))add('152 the wax does no story work in the datum',k)}
+else if(/a bit deaf|build-up of wax|cannot pick out a peep|please tell [A-Z][a-z]+ here to speak more clearly/.test(T152))add('152 deafness stands where the guide keeps his hearing and no wax was drawn',k)}   // V4.107: where the guide keeps his hearing the grown-up may carry the gag instead, with the wax - never both deaf at once
 // 153: V4.105 - Laurence's second duckling read. Mounted first, then the grown-up's place (bikes and horse, out and home); the shout line carries the misheard names in play; the joke keeps running - the deaf guide addresses the children by their wrong names in the tour and the datum until his goodbye, and gets every tour place wrong, the children correcting him at each stop.
 {const pl153=s.plan||{},T153=P.join(' ');
 if(pl153.papa&&pl153.transport==='bike'){const so153=P.find(t=>/rode in front/.test(t))||'';if(!/hopped onto[^.]*\. [^.]*rode in front/.test(so153))add('153 the grown-up rides in front before the party is on their bikes',k+': '+so153.slice(0,120));
@@ -514,9 +515,25 @@ if(pl153.transport!=='bike'&&/your Mike/.test(T153))add('153 the Mike beat stand
 
 
 // 154: V4.106 - the final gag (Laurence, 2026-12-10) and Mr Parkin settled deaf ("This is too good to lose"). Where the deaf guide's mishearings have run through the duckling (Grandpa Vole at the river, Mr Parkin in the park) and a grown-up came along, the frame's whispered answer bends with the joke: "Perhaps it came from a lizard" (the Wizard form) or "a dairy" (the Fairy form). Where no deaf joke ran - hearing guides, every other adventure - the whisper stands straight (wizard or fairy), and no lizard or dairy whisper stands anywhere else. The children do not hear the answer; the goodnight remains last (classes 129/130).
-{const pl154=s.plan||{},T154=P.join(' '),deaf154=bk==='duckling'&&['Grandpa Vole','Mr Parkin'].includes(pl154.helper);
+{const pl154=s.plan||{},T154=P.join(' '),deaf154=bk==='duckling'&&(['Grandpa Vole','Mr Parkin'].includes(pl154.helper)||!!pl154.wax);   // V4.107: the whisper bends where the gag ran, whoever carried it - the deaf guide, or the grown-up with the wax
 if(pl154.papa&&deaf154){if(!/Perhaps it came from a (lizard|dairy)/.test(T154))add('154 the bent whisper does not stand where the deaf joke ran',k);if(/Perhaps it came from a (wizard|fairy)/.test(T154))add('154 the straight whisper stands beside the gag',k)}
 else{if(/Perhaps it came from a (lizard|dairy)/.test(T154))add('154 the bent whisper stands where no deaf joke ran',k);if(pl154.papa&&!/Perhaps it came from a (wizard|fairy)/.test(T154))add('154 the straight whisper does not stand outside the gag',k)}}
+// 155: V4.107 - the grown-up's wax (Laurence's variant, 2026-12-10: "From time to time, Papa gets a buildup of wax in his ears. (Which is true.) Same gag, different character."). In one grown-up duckling story in four where the guide keeps his hearing (the garden, the farm), the grown-up carries the mishearing gag: the wax stated plainly in the premise, the name game at the meeting, the tour places wrong with the children correcting him, the summary wrong again, the Mike where they came by bike, the wrong names in his speech until the end, and the bent whisper. Never both deaf at once; no wax anywhere else.
+{const pl155=s.plan||{},T155=P.join(' ');
+if(pl155.wax){if(bk!=='duckling'||!pl155.papa||['Grandpa Vole','Mr Parkin'].includes(pl155.helper))add('155 the wax stands outside its seat (duckling, grown-up along, hearing guide)',k);
+if(!/That day, [A-Z][^ ]* had a build-up of wax in (his|her) ears\. From time to time it happened\./.test(T155))add('155 the wax is not stated plainly when it starts',k);
+const seed155=P.findIndex(t=>/Nearby lived/.test(t)&&/watching for/.test(t)),game155=P.findIndex(t=>/speak more clearly|COME ALONG!/.test(t)),tour155=P.findIndex(t=>/showed (them|him|her) around/.test(t));
+if(!(seed155>=0&&game155>seed155&&tour155>game155))add('155 the wax game does not stand between the greeting and the tour',k);
+if(pl155.place==='garden'&&!/snapple tree/.test(T155))add('155 Papa does not get the garden places wrong',k);
+if(pl155.place==='farm'&&!/big red yarn/.test(T155))add('155 Papa does not get the farm places wrong',k);
+if(!/shouted [A-Z]/.test(T155))add('155 the children do not correct Papa on the tour',k);
+if(!/here we are back at the beginning/.test(T155))add('155 Papa does not summarise the tour wrong again',k);
+if(pl155.transport==='bike'&&!/Where is your Mike\?/.test(T155))add('155 the Mike beat is missing where they came by bike',k);
+if(pl155.transport!=='bike'&&/your Mike/.test(T155))add('155 the Mike beat stands where they did not come by bike',k);
+if(!/head for home, [A-Z]/.test(T155))add('155 the signpost rule is not spoken to the wrong names',k);
+if(!/, yours are just right/.test(T155))add('155 the wax datum does not address the children by their wrong names',k);
+if(/I am a bit deaf/.test(T155))add('155 both deaf at once',k)}
+else if(/build-up of wax|It is the wax/.test(T155))add('155 the wax stands where it was not drawn',k)}
 
 { // 139: V4.93 - the magic's start is never announced, and a grown-up's gesture marks it (Laurence's ruling, 2026-12-10, revised the same day: "something magical began to happen" is a weak announcement that could stand anywhere; the grown-up does something small - he clicks his fingers, she clicks hers, the click for EVERY magic starting and both genders; the nose touch was not taken up, Laurence keeping the nose rub and the blink free for other uses - at the exact moment the magic starts, and the story never says the gesture caused it). No announcement form may stand in any story; the rejected nose touch may not stand either; and the gesture stands EXACTLY ONCE in every story with a grown-up along (at the transformation by the Secret Way, on a magical ride, at a friend's first talking, or on the arrival where the story's magic has no earlier start), and never in a story with no grown-up along.
 P.forEach((t,j)=>{if(/something magical (began to happen|started to happen|was happening|happened)\b/.test(t))add('139 a magic-start announcement stands',at(j));if(/touched her nose/.test(t))add('139 the rejected nose touch stands',at(j))});

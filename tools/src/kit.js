@@ -2666,6 +2666,9 @@ const KIT_LITTLE = {
             helperDeaf: [   // V4.104: the deafness does story work - his ears cannot pick out the faint peep, which is why the children must stand still and listen themselves; he hears the big quack, brings that datum, and is glad of their ears, undiminished. V4.105: he speaks to them by their wrong names, as he has since the meeting ({duckYours}: "Hankie and Dora, yours"), while the narration smiles at {Name}, the right names
                 "{helperName} cupped {duckEar} round one ear. \"That big quack I can hear,\" {hshe} said. \"A mother duck is calling and calling. She is searching too.\" {HShe} shook {hhis} head. \"But I cannot pick out a peep. My ears are too old for peeps.\" {HShe} smiled at {Name}. \"{duckYours} are just right. You will have to do the listening.\""
             ],
+            helperWax: [   // V4.107: the grown-up's wax does the same story work the deaf guide's ears did (Laurence's variant, 2026-12-10: "From time to time, Papa gets a buildup of wax in his ears. (Which is true.) Same gag, different character.") - the guide, who hears perfectly well, brings the datum of the big quack; it is Papa who cannot pick out the faint peep, and the children must stand still and listen themselves. Kind, temporary, undiminished: wax, not age, and he is glad of their voices. Never both deaf at once: this stands only where the guide keeps his hearing
+                "{helperName} listened too. \"That calling!\" {hshe} said. \"A mother duck is calling and calling. She is searching too.\" {papa} cupped a hand round one ear. \"But I cannot pick out a peep,\" {papaHe} said. \"It is the wax.\" {PapaHe} smiled at {Name}. \"{duckYours} are just right. You will have to do the listening.\""
+            ],
             leadBack: {   // V4.102: the guide leads them back (Laurence's den ruling applied) - to the way out, goodbye said there in person, before the journey home; never signs left behind, never a wave at the spot
                 garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
                 park: { secret: "back along the park path to the big iron gates", other: "back along the park path to the park gate" },
@@ -2691,6 +2694,18 @@ const KIT_LITTLE = {
                     ["the big glide", "Slide", "It shone in the light.", "The big glide is to my left"],
                     ["the handstand", "Bandstand", "Its roof was painted red.", "The handstand is behind me"],
                     ["the cluck pond", "Duck pond", "Ducks paddled round and round.", "the cluck pond is just here"]
+                ] },
+                garden: { around: "the garden", tail: "", stops: [   // V4.107: the garden and farm tours' misnamings stand ready for the grown-up's wax (Laurence's variant, 2026-12-10) - Mr Robin and Farmer Meg keep their hearing, so here it is Papa joining the tour who gets every place wrong, and the children who correct him
+                    ["the snapple tree", "Apple tree", "Its branches spread wide overhead.", "The snapple tree is there"],
+                    ["the silly pond", "Lily pond", "Round leaves floated on the water.", "The silly pond is to my left"],
+                    ["the vegetable hatch", "Vegetable patch", "Green rows marched away in lines.", "The vegetable hatch is behind me"],
+                    ["the old bed", "Old shed", "A blackbird sang somewhere nearby.", "the old bed is just here"]
+                ] },
+                farm: { around: "the farm", tail: "", stops: [
+                    ["the big red yarn", "Big red barn", "Its doors stood wide open.", "The big red yarn is there"],
+                    ["the hay snails", "Hay bales", "They smelled sweet and dry.", "The hay snails are to my left"],
+                    ["the muddy cluck pond", "Muddy duck pond", "Ducks paddled round and round.", "The muddy cluck pond is behind me"],
+                    ["the farm plate", "Farm gate", "Hens scratched in the yard.", "the farm plate is just here"]
                 ] }
             },
             hideByPlace: {   // V4.103: where the peep comes from (Laurence's reader note: a rabbit hole, or the place's equivalent) - the sound is heard before the duckling is seen
