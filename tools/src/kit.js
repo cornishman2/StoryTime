@@ -1286,6 +1286,38 @@ const KIT_LITTLE = {
             highShort: "the top of the ice-cream cone"
         }
     },
+    mishearNames: {   // V4.104: a kindly deaf guide mishears a child's name (Laurence's toy game, 2026-12-10: Flora becomes Dora, Frankie becomes Hanky, and Hanky is asked to tell Dora to speak more clearly). Every mishearing is near, funny and kind; a name with no good mishearing is simply not here, and the beat then rests on the other child, on the grown-up, or on a shouted hello - never a strained rhyme, never unkind
+        frankie: "Hanky", flora: "Dora", poppy: "Puppy", sam: "Jam", evie: "Kiwi", noah: "Boa",
+        abigail: "A big tail", adam: "Madam", alex: "All eggs", alfie: "Selfie", alice: "Palace",
+        amelia: "Camellia", anna: "Banana", aria: "Area", ava: "Lava", bella: "Umbrella",
+        ben: "Hen", beth: "Breath", betty: "Spaghetti", billy: "Lily", bonnie: "Bunny",
+        callum: "Column", cameron: "Camera", charlie: "Barley", charlotte: "Shallot", chloe: "Snowy",
+        clara: "Tiara", daniel: "Spaniel", dylan: "Chilling", edward: "Headboard", ella: "Umbrella",
+        ellie: "Jelly", emily: "Family", emma: "Grandma", erin: "Herring", esme: "Excuse me",
+        felix: "Sea legs", finley: "Finally", finn: "Chin", freddie: "Teddy", george: "Porridge",
+        georgia: "Gorgeous", grace: "Place", hannah: "Banana", harriet: "Carrot", harry: "Berry",
+        henry: "Pantry", holly: "Lolly", hugo: "Pogo", imogen: "Imagine", iris: "Pirate",
+        isla: "Island", jack: "Quack", jake: "Cake", james: "Games", jayden: "Play den",
+        joe: "Toe", jude: "Food", julia: "Jeweller", katie: "Cake tea", kayla: "Sailor",
+        lara: "Llama", laura: "Flora", layla: "Sailor", leo: "Cleo", leon: "Lion",
+        lily: "Chilly", logan: "Slogan", lola: "Cola", louie: "Chewy", louis: "Chewy",
+        louisa: "Squeezer", lucy: "Juicy", luke: "Duke", luna: "Tuna", madeline: "Magazine",
+        madeleine: "Magazine", maisie: "Daisy", margaret: "Marmalade", martha: "Arthur",
+        mary: "Fairy", mason: "Bacon", matthew: "Achoo", maya: "Fire", melissa: "My sister",
+        mia: "Deer", michael: "Bicycle", millie: "Lily", milo: "Pillow", molly: "Lolly",
+        nathan: "Bacon", nicole: "Pickle", nina: "Cleaner", olivia: "Olive, yeah", oscar: "Hot car",
+        owen: "Going", patrick: "Hat trick", penny: "Many", phoebe: "Freebie", rachel: "Bagel",
+        reggie: "Veggie", reuben: "Ribbon", richard: "Orchard", robert: "Rabbit", rory: "Story",
+        rosa: "Toaster", rose: "Toes", rosie: "Cosy", rowan: "Rowing", ryan: "Lion",
+        sadie: "Lady", sally: "Alley", sarah: "Sahara", scarlett: "Carrot", simon: "Diamond",
+        sophia: "Sofa", sofia: "Sofa", sophie: "Trophy", stanley: "Family", stella: "Umbrella",
+        stephen: "Even", steven: "Even", summer: "Drummer", teddy: "Ready", theo: "Leo",
+        thomas: "Pyjamas", tilly: "Lily", timothy: "Sympathy", toby: "Wobbly",
+        tom: "Pom-pom", tommy: "Tummy", tyler: "Smiler", victoria: "A story, ah", violet: "Pilot",
+        willow: "Pillow", zack: "Quack", zach: "Quack", zara: "Tiara", zoe: "Snowy",
+        papa: "Paper", mama: "Llama", mummy: "Tummy", daddy: "Paddy", mum: "Plum", dad: "Lad",
+        grandad: "Grand hat", grandpa: "Grandma", granny: "Cranny", nanna: "Banana"
+    },
     problems: {
         staircase: {
             "label": "The Staircase That Counts Wrong",
@@ -2630,6 +2662,10 @@ const KIT_LITTLE = {
             papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely back from the water's edge.",   // V4.102: the premise's promise shown - the grown-up leads and keeps the party safe by the water
             seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}."],   // V4.103: the helper is met as the premise arranged, after the grown-up has led the way in (Laurence's reader note: a paragraph later, in sequence), and the join states its purpose - the keeper's tour follows; no bare "came along with them" (V4.102: watching, as promised) - watching for them, as he said he would (the forest Owl / river Vole model); no bare invitation, no promise of help before the problem
             noHelperTag: true,   // V4.102: no presence tag in a finished telling - the guide is introduced, shown working, and leads them back; "was still with them" states the obvious (the lullaby/den precedent)
+            deafGuides: { "Grandpa Vole": "a paw", "Mr Parkin": "a hand" },   // V4.104: the guides whose deafness suits them (Laurence's design) - Grandpa Vole at the river and Mr Parkin in the park are a bit deaf, kindly, and mishear the children's names at the meeting; Mr Robin and Farmer Meg keep their hearing, and the laugh rests with the river and the park tellings
+            helperDeaf: [   // V4.104: the deafness does story work - his ears cannot pick out the faint peep, which is why the children must stand still and listen themselves; he hears the big quack, brings that datum, and is glad of their ears, undiminished
+                "{helperName} cupped {duckEar} round one ear. \"That big quack I can hear,\" {hshe} said. \"A mother duck is calling and calling. She is searching too.\" {HShe} shook {hhis} head. \"But I cannot pick out a peep. My ears are too old for peeps.\" {HShe} smiled at {Name}. \"Yours are just right. You will have to do the listening.\""
+            ],
             leadBack: {   // V4.102: the guide leads them back (Laurence's den ruling applied) - to the way out, goodbye said there in person, before the journey home; never signs left behind, never a wave at the spot
                 garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
                 park: { secret: "back along the park path to the big iron gates", other: "back along the park path to the park gate" },
