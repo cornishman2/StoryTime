@@ -1286,8 +1286,8 @@ const KIT_LITTLE = {
             highShort: "the top of the ice-cream cone"
         }
     },
-    mishearNames: {   // V4.104: a kindly deaf guide mishears a child's name (Laurence's toy game, 2026-12-10: Flora becomes Dora, Frankie becomes Hanky, and Hanky is asked to tell Dora to speak more clearly). Every mishearing is near, funny and kind; a name with no good mishearing is simply not here, and the beat then rests on the other child, on the grown-up, or on a shouted hello - never a strained rhyme, never unkind
-        frankie: "Hanky", flora: "Dora", poppy: "Puppy", sam: "Jam", evie: "Kiwi", noah: "Boa",
+    mishearNames: {   // V4.104: a kindly deaf guide mishears a child's name (Laurence's toy game, 2026-12-10: Flora becomes Dora, Frankie becomes Hankie - his spelling, V4.105 - and Hankie is asked to tell Dora to speak more clearly). Every mishearing is near, funny and kind; a name with no good mishearing is simply not here, and the beat then rests on the other child, on the grown-up, or on a shouted hello - never a strained rhyme, never unkind. V4.105: the joke keeps running - from the meeting until the guide's goodbye he calls the children by these names every time he speaks to them, while the narration keeps their right names, so the listener holds both and enjoys knowing better
+        frankie: "Hankie", flora: "Dora", poppy: "Puppy", sam: "Jam", evie: "Kiwi", noah: "Boa",
         abigail: "A big tail", adam: "Madam", alex: "All eggs", alfie: "Selfie", alice: "Palace",
         amelia: "Camellia", anna: "Banana", aria: "Area", ava: "Lava", bella: "Umbrella",
         ben: "Hen", beth: "Breath", betty: "Spaghetti", billy: "Lily", bonnie: "Bunny",
@@ -2663,8 +2663,8 @@ const KIT_LITTLE = {
             seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}."],   // V4.103: the helper is met as the premise arranged, after the grown-up has led the way in (Laurence's reader note: a paragraph later, in sequence), and the join states its purpose - the keeper's tour follows; no bare "came along with them" (V4.102: watching, as promised) - watching for them, as he said he would (the forest Owl / river Vole model); no bare invitation, no promise of help before the problem
             noHelperTag: true,   // V4.102: no presence tag in a finished telling - the guide is introduced, shown working, and leads them back; "was still with them" states the obvious (the lullaby/den precedent)
             deafGuides: { "Grandpa Vole": "a paw", "Mr Parkin": "a hand" },   // V4.104: the guides whose deafness suits them (Laurence's design) - Grandpa Vole at the river and Mr Parkin in the park are a bit deaf, kindly, and mishear the children's names at the meeting; Mr Robin and Farmer Meg keep their hearing, and the laugh rests with the river and the park tellings
-            helperDeaf: [   // V4.104: the deafness does story work - his ears cannot pick out the faint peep, which is why the children must stand still and listen themselves; he hears the big quack, brings that datum, and is glad of their ears, undiminished
-                "{helperName} cupped {duckEar} round one ear. \"That big quack I can hear,\" {hshe} said. \"A mother duck is calling and calling. She is searching too.\" {HShe} shook {hhis} head. \"But I cannot pick out a peep. My ears are too old for peeps.\" {HShe} smiled at {Name}. \"Yours are just right. You will have to do the listening.\""
+            helperDeaf: [   // V4.104: the deafness does story work - his ears cannot pick out the faint peep, which is why the children must stand still and listen themselves; he hears the big quack, brings that datum, and is glad of their ears, undiminished. V4.105: he speaks to them by their wrong names, as he has since the meeting ({duckYours}: "Hankie and Dora, yours"), while the narration smiles at {Name}, the right names
+                "{helperName} cupped {duckEar} round one ear. \"That big quack I can hear,\" {hshe} said. \"A mother duck is calling and calling. She is searching too.\" {HShe} shook {hhis} head. \"But I cannot pick out a peep. My ears are too old for peeps.\" {HShe} smiled at {Name}. \"{duckYours} are just right. You will have to do the listening.\""
             ],
             leadBack: {   // V4.102: the guide leads them back (Laurence's den ruling applied) - to the way out, goodbye said there in person, before the journey home; never signs left behind, never a wave at the spot
                 garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
@@ -2679,6 +2679,20 @@ const KIT_LITTLE = {
                 park: "{helperName} showed {tThem} around the park. First came the swings. They creaked gently in the breeze. Then came the big slide. It shone in the light. Then came the bandstand. Its roof was painted red. Last came the duck pond. Ducks paddled round and round.",
                 farm: "{helperName} showed {tThem} around the farm. First came the big red barn. Its doors stood wide open. Then came the hay bales. They smelled sweet and dry. Then came the muddy duck pond. Last came the farm gate. Hens scratched in the yard."
             },
+            deafTour: {   // V4.105: on the tour the deaf guide gets every place wrong (Laurence's second duckling read: "wooden Betty" for the wooden jetty, "Humpbacked Fridge" for the Humpbacked Bridge, and so on) - he learnt the place's names by ear, long ago, and names each stop wrong with complete confidence; the children correct him at every stop, a join-in the listening child shouts with them, and each stop still carries its picture. [wrong name as he says it, the correction the children shout, the stop's picture, his summary clause]. At the tour's end he summarises everything they have seen and gets it all wrong again (Laurence's shaping, same read), and where they came by bike he mishears the bike too - "Where is your Mike?" - for the pantomime line the children shout back. Every misnaming is near, funny and kind, fitted to the stop; the garden and farm guides keep their hearing, so their tours stand as narration above
+                river: { around: "the river", tail: "Dragonflies zipped over the water.", stops: [
+                    ["the little wooden Betty", "Jetty", "Little boats bobbed beside it.", "The Wooden Betty is there"],
+                    ["the Humpbacked Fridge", "Bridge", "It curved over the water.", "The Humpbacked Fridge is to my left"],
+                    ["the tall beads", "Reeds", "They whispered in the breeze.", "The tall beads are behind me"],
+                    ["the old pillow tree", "Willow", "Its leaves trailed in the river.", "the old pillow tree is just here"]
+                ] },
+                park: { around: "the park", tail: "", stops: [
+                    ["the wings", "Swings", "They creaked gently in the breeze.", "The wings are there"],
+                    ["the big glide", "Slide", "It shone in the light.", "The big glide is to my left"],
+                    ["the handstand", "Bandstand", "Its roof was painted red.", "The handstand is behind me"],
+                    ["the cluck pond", "Duck pond", "Ducks paddled round and round.", "the cluck pond is just here"]
+                ] }
+            },
             hideByPlace: {   // V4.103: where the peep comes from (Laurence's reader note: a rabbit hole, or the place's equivalent) - the sound is heard before the duckling is seen
                 river: "a rabbit hole under the willow roots",
                 garden: "a rabbit hole under the garden hedge",
@@ -2692,7 +2706,7 @@ const KIT_LITTLE = {
                 farm: "{oneName} lifted a little of the hay."
             },
             worryPapa: "\"What if we can't find her mummy?\" whispered {oneName}. {papa} put a kind hand on {oneNameHis} shoulder. \"Then we shall keep looking together,\" {papaHe} said. \"And we shall listen all the way home.\"",   // V4.103: the worry names the feared thing (Laurence's reader note), fitted to the lead child, and the grown-up reassures her in kind - looking, and listening home; no generic "can't do it", no therapeutic announcement
-            worryHelper: "\"What if we can't find her mummy?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep looking together,\" {hshe} said. \"And we shall listen all the way home.\"",
+            worryHelper: "\"What if we can't find her mummy?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep looking together,\" {hshe} said. \"{duckListen}\"",   // V4.105: where the guide is deaf, the reassurance is spoken to Hankie and Dora by their wrong names ({duckListen}); where he keeps his hearing it stands as it did ("And we shall listen all the way home.")
             start: [
                 "\"Peep, peep!\" came a tiny voice. It came from {duckHide}. {TThey} stopped. {TThey} listened. \"Peep, peep!\" {duckLook} There was a fluffy yellow duckling. It was all on its own. \"I've lost my mummy,\" it peeped. \"Don't worry,\" said {oneName} gently. \"We'll help you find her.\"",
                 "\"Peep,\" said a tiny voice. It came from {duckHide}. {Name} stayed very still. \"Peep, peep!\" {duckLook} A little lost duckling was hiding there. \"Mummy took me out for a walk. I stopped to look at a butterfly. Now I can't find her,\" it said. {oneName} gave it a gentle stroke. \"We'll help you find her,\" {oneName} said."
