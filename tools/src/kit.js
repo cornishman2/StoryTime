@@ -2820,62 +2820,132 @@ const KIT_LITTLE = {
             label: "Clever Trick",
             emoji: "💡",
             title: "{Name} and the Boastful Toad",
+            premise: "{Name} had planned a trip {inPlace}. Their friend {helperName} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. Then {hshe} would take {tThem} to the {signDest}.",   // V4.111 lessons-applied pass: the premise stands before the journey - a planned day, the guide promised and watching, a tour promised, and a destination beyond the bridge that makes getting past matter. The signpost's tonight arm is that destination, so premise, signpost and arrival name one place
+            premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would look after {Name} on the path.",   // V4.111: the grown-up's real work, stated in the premise and shown on the path and at the bridge - nobody is furniture, and the child still thinks of the trick
+            papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely together.",   // V4.111: the premise's promise shown before the guide is met, in sequence
+            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}. Then {hshe} would lead {tThem} to the {signDest}."],   // V4.111: the guide is met as the premise arranged - watching, with the tour and the destination as the stated purpose; no invitation before a problem exists, and no bare join
+            seedAfterPapaTour: true,
+            noHelperTag: true,
+            noFeel: true,   // V4.111: no generic feelings beat at the puzzle - the day is going well, and Bertram's NO is the obstacle, not a frustration to announce
+            noWander: true,   // V4.111: the guide's tour carries the wonder; a stock wander line would say the sights twice and can smear the clock
+            tourByPlace: {   // V4.111: the keeper's tour at every trick place, fitted to the place, wonder only, each stop carrying a picture; it ends by naming the way on, so the bridge is reached, not jumped to. The destination itself is not toured early - it waits beyond Bertram
+                garden: "{helperName} showed {tThem} around the garden. First came the old shed. Its door stood open. Then came the vegetable patch. Green rows marched away in lines. Last came the lily pond. Round leaves floated on the water. The way to the Apple Tree lay across {bridge}.",
+                park: "{helperName} showed {tThem} around the park. First came the swings. They creaked gently in the breeze. Then came the big slide. It shone in the light. Last came the duck pond. Ducks paddled round and round. The way to the Bandstand lay across {bridge}.",
+                forest: "{helperName} showed {tThem} around the forest. First came a mossy log. Tiny mushrooms grew along it. Then came a pile of crunchy leaves. They rustled underfoot. Last came the roots of a big oak tree. They curled like sleeping snakes. The way to the Ancient Forest lay across {bridge}.",
+                river: "{helperName} showed {tThem} around the river. First came the little wooden jetty. Little boats bobbed beside it. Then came the old willow tree. Its leaves trailed in the river. Last came the old lock gate. It creaked as the water pushed it. The way to the Reeds lay across {bridge}.",
+                beach: "{helperName} showed {tThem} around the beach. First came a big sandcastle. Its towers stood up bravely. Then came a heap of seaweed. It smelled of the sea. Last came a little stream. It chuckled over the stones. The way to the Rock Pools lay across {bridge}.",
+                farm: "{helperName} showed {tThem} around the farm. First came the hay bales. They smelled sweet and dry. Then came the muddy duck pond. Ducks paddled round and round. Last came the farm gate. Hens scratched in the yard. The way to the Big Red Barn lay across {bridge}.",
+                zoo: "{helperName} showed {tThem} around the zoo. First came the penguin pool. Penguins slid in, one by one. Then came the monkey trees. Tails curled round the branches. Last came the flamingo pond. Pink birds stood on one leg. The way to the Elephant House lay across {bridge}.",
+                mountain: "{helperName} showed {tThem} around the mountain. First came a mossy boulder. It was soft as a cushion. Then came a patch of purple heather. Bees hummed over it. Last came a little mountain stream. It sparkled over the stones. The way to the Summit lay across {bridge}.",
+                desert: "{helperName} showed {tThem} around the desert. First came a tall cactus. It wore a pink flower. Then came a golden sand dune. Its top curved like a wave. Last came a smooth red rock. It was warm from the sun. The way to the Oasis lay across {bridge}.",
+                jungle: "{helperName} showed {tThem} around the jungle. First came a giant leaf. It was big as an umbrella. Then came a twisty vine. It curled round and round. Last came a big hollow log. Something rustled inside it. The way to the Waterfall lay across {bridge}.",
+                northpole: "{helperName} showed {tThem} around the North Pole. First came a big snowdrift. It sparkled in the light. Then came a sparkly ice cave. Its walls shone blue. Last came a frozen pond. It was smooth as glass. The way to the Igloo Village lay across {bridge}.",
+                france: "{helperName} showed {tThem} around the little town. First came the Eiffel Tower. It stood tall over the roofs. Then came the old carousel by the river. Its horses went round and round. Last came the river bank. Boats bobbed on the water. The way to the Little Bakery lay across {bridge}.",
+                australia: "{helperName} showed {tThem} around the bush. First came a big gum tree. Its bark peeled in ribbons. Then came the edge of the bush. Birds called from the leaves. Last came a creek. It chuckled over the stones. The way to the Golden Beach lay across {bridge}.",
+                kenya: "{helperName} showed {tThem} around the grassland. First came a big acacia tree. Its shade spread wide. Then came the tall golden grass. It whispered in the wind. Last came the river bank. Footprints marked the mud. The way to the Watering Hole lay across {bridge}.",
+                japan: "{helperName} showed {tThem} around the garden. First came the cherry blossom trees. Petals drifted down like snow. Then came the koi pond. Orange fish glided underneath. Last came the garden path. Smooth stones marked the way. The Little Red Bridge stood just ahead.",
+                usa: "{helperName} showed {tThem} around the town. First came a big yellow taxi. It beeped in the traffic. Then came the Statue of Liberty. She held her torch high. Last came the wide pavement. People hurried this way and that. The way to the Diner lay across {bridge}.",
+                faraway: "{helperName} showed {tThem} around {place}. First came {spot1}. Then came {spot2}. Last came {spot3}. The way to the Giggling Stream lay across {bridge}.",
+                dino: "{helperName} showed {tThem} around the valley. First came the giant ferns. They waved over their heads. Then came a big nest of speckled eggs. It was warm and still. Last came the steamy stream. It bubbled round the stones. The way to the Warm Springs lay across {bridge}.",
+                fairyland: "{helperName} showed {tThem} around Fairy Land. First came a little chocolate stream. It smelled sweet and warm. Then came a bush covered in sweets. They glittered in the light. Last came the babbling brook. It sang over the stones. The way to the Toadstool Ring lay across {bridge}.",
+                witchland: "{helperName} showed {tThem} around Witch Land. First came a bubbling cauldron. Purple bubbles popped on top. Then came a crooked chimney. It leaned a little sideways. Last came the bubbling purple stream. It sparkled as it ran. The way to the Pumpkin Patch lay across {bridge}.",
+                pudding: "{helperName} showed {tThem} around Pudding Land. First came a wobbly jelly hill. It trembled when they laughed. Then came a heap of fluffy marshmallows. They were soft as pillows. Last came a path of chocolate fingers. It smelled sweet and warm. The way to the Custard River lay across {bridge}."
+            },
+            destByPlace: {   // V4.111: the destination is REACHED after the solve, with its own wonder, so getting past Bertram matters; the guide shows the best place to stand, and the children look
+                garden: "At last they reached the Apple Tree. {helperName} showed {tThem} the best branch. Apples hung there, red and round. {Name} looked and looked.",
+                park: "At last they reached the Bandstand. {helperName} showed {tThem} the steps up. The roof was painted red. {Name} looked and looked.",
+                forest: "At last they reached the Ancient Forest. {helperName} showed {tThem} the oldest trees. Their trunks were wide as houses. {Name} looked and looked.",
+                river: "At last they reached the Reeds. {helperName} showed {tThem} the best place to stand. Dragonflies zipped over the water. {Name} looked and looked.",
+                beach: "At last they reached the Rock Pools. {helperName} showed {tThem} the clearest pool. Tiny fish darted in it. {Name} looked and looked.",
+                farm: "At last they reached the Big Red Barn. {helperName} showed {tThem} the open doors. Hay smelled sweet inside. {Name} looked and looked.",
+                zoo: "At last they reached the Elephant House. {helperName} showed {tThem} the best place to stand. An elephant flapped its great ears. {Name} looked and looked.",
+                mountain: "At last they reached the Summit. {helperName} showed {tThem} the highest stone. The whole world spread out below. {Name} looked and looked.",
+                desert: "At last they reached the Oasis. {helperName} showed {tThem} the cool water. Palm leaves rustled overhead. {Name} looked and looked.",
+                jungle: "At last they reached the Waterfall. {helperName} showed {tThem} the best place to stand. Mist sparkled in the air. {Name} looked and looked.",
+                northpole: "At last they reached the Igloo Village. {helperName} showed {tThem} the roundest igloo. Its doorway glowed warmly. {Name} looked and looked.",
+                france: "At last they reached the Little Bakery. {helperName} showed {tThem} the window. Warm rolls steamed inside. {Name} looked and looked.",
+                australia: "At last they reached the Golden Beach. {helperName} showed {tThem} the softest sand. Waves curled in, one by one. {Name} looked and looked.",
+                kenya: "At last they reached the Watering Hole. {helperName} showed {tThem} the best place to stand. Animals drank at the edge. {Name} looked and looked.",
+                japan: "At last they stood on the Little Red Bridge. {helperName} showed {tThem} the koi below. Orange fish glided underneath. {Name} looked and looked.",
+                usa: "At last they reached the Diner. {helperName} showed {tThem} the shiny red seats. Milkshakes stood tall and pink. {Name} looked and looked.",
+                faraway: "At last they reached the Giggling Stream. {helperName} showed {tThem} the best place to stand. The water giggled over the stones. {Name} looked and looked.",
+                dino: "At last they reached the Warm Springs. {helperName} showed {tThem} the steamiest pool. Bubbles rose, one by one. {Name} looked and looked.",
+                fairyland: "At last they reached the Toadstool Ring. {helperName} showed {tThem} the middle of the ring. Tiny lights danced there. {Name} looked and looked.",
+                witchland: "At last they reached the Pumpkin Patch. {helperName} showed {tThem} the biggest pumpkin. It was round as a house. {Name} looked and looked.",
+                pudding: "At last they reached the Custard River. {helperName} showed {tThem} the best place to stand. Custard rippled, warm and golden. {Name} looked and looked."
+            },
+            leadBack: {   // V4.111: the guide leads the party back across the bridge to the way out, and the goodbye is said there in person; Bertram is thanked at his bridge on the way back in the solve's own words, and nobody is waved at from a distance
+                garden: { secret: "back over {bridge}, past {trickName} waving them through, and along the garden path to the leaf door", other: "back over {bridge}, past {trickName} waving them through, and along the garden path to the back door" },
+                park: { secret: "back over {bridge}, past {trickName} waving them through, and along the park path to the big iron gates", other: "back over {bridge}, past {trickName} waving them through, and along the park path to the park gate" },
+                forest: { secret: "back over {bridge}, past {trickName} waving them through, and along the forest path to the little round door", other: "back over {bridge}, past {trickName} waving them through, and along the forest path to the edge of the forest" },
+                river: { secret: "back over {bridge}, past {trickName} waving them through, and along the towpath to the little wooden jetty", other: "back over {bridge}, past {trickName} waving them through, and along the towpath to the little wooden jetty" },
+                beach: { secret: "back over {bridge}, past {trickName} waving them through, and along the sandy path to the clam-shell door", other: "back over {bridge}, past {trickName} waving them through, and along the sandy path to the cliff path" },
+                farm: { secret: "back over {bridge}, past {trickName} waving them through, and along the farm lane to the farm gate", other: "back over {bridge}, past {trickName} waving them through, and along the farm lane to the farm gate" },
+                zoo: { secret: "back over {bridge}, past {trickName} waving them through, and along the zoo path to the big wooden gate", other: "back over {bridge}, past {trickName} waving them through, and along the zoo path to the zoo gate" },
+                mountain: { secret: "back over {bridge}, past {trickName} waving them through, and along the mountain path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the mountain path to the way out" },
+                desert: { secret: "back over {bridge}, past {trickName} waving them through, and along the desert track to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the desert track to the way out" },
+                jungle: { secret: "back over {bridge}, past {trickName} waving them through, and along the jungle path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the jungle path to the way out" },
+                northpole: { secret: "back over {bridge}, past {trickName} waving them through, and along the snowy path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the snowy path to the way out" },
+                france: { secret: "back over {bridge}, past {trickName} waving them through, and along the little lane to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the little lane to the way out" },
+                australia: { secret: "back over {bridge}, past {trickName} waving them through, and along the dusty track to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the dusty track to the way out" },
+                kenya: { secret: "back over {bridge}, past {trickName} waving them through, and along the grassland path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the grassland path to the way out" },
+                japan: { secret: "back over {bridge}, past {trickName} waving them through, and along the garden path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the garden path to the way out" },
+                usa: { secret: "back over {bridge}, past {trickName} waving them through, and along the pavement to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the pavement to the way out" },
+                faraway: { secret: "back over {bridge}, past {trickName} waving them through, and along the sparkly path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the sparkly path to the way out" },
+                dino: { secret: "back over {bridge}, past {trickName} waving them through, and along the valley path to the way out", other: "back over {bridge}, past {trickName} waving them through, and along the valley path to the way out" },
+                fairyland: { secret: "back over {bridge}, past {trickName} waving them through, and along the fairy path to the big, heavy door", other: "back over {bridge}, past {trickName} waving them through, and along the fairy path to the edge of Fairyland" },
+                witchland: { secret: "back over {bridge}, past {trickName} waving them through, and along the crooked path to the creaky iron gate", other: "back over {bridge}, past {trickName} waving them through, and along the crooked path to the edge of Witch Land" },
+                pudding: { secret: "back over {bridge}, past {trickName} waving them through, and along the pudding path to the chocolate door", other: "back over {bridge}, past {trickName} waving them through, and along the pudding path to the edge of Pudding Land" }
+            },
+            refrainIntro: "Bertram puffed out his great big chest. He grew rounder and rounder. His shadow stretched right across the bridge. Then he sang his boastful little song.",   // V4.111: the boast is introduced by visible magic - the impossible puffing and the shadow across the bridge - so the grown-up's click, where no earlier magic claimed it, stands beside something happening, never bare; the name and pronouns follow the blocker, so a chosen baddy is never called Bertram here
             start: [
-                "Sitting right in the middle of the path, by {spot1}, was an enormous toad. The toad was called Bertram. He was as big as an armchair, and twice as lumpy. \"Ahem!\" he croaked. \"I'm the biggest, best and cleverest toad in the whole of {place}!\"",
-                "Before long, {tThey} came to {bridge}. Sitting right in the middle of it was an enormous toad. The toad was called Bertram. He was as big as an armchair, and twice as lumpy. \"This is MY bridge!\" he croaked."
-            ],
+                "Then {helperName} led {tThem} to {bridge}. Sitting right in the middle of it was {trickBlocker}. {trickBlockerSize} \"This is MY bridge!\" he croaked. \"I am the biggest, best and cleverest toad in {place}!\""
+            ],   // V4.111: one proven start - the bridge on the way to the destination; the path start, which blocked nothing in particular, is killed
             search: [
-                "{Name} tried asking nicely. \"Please will you let {meUs} past?\" \"NO,\" croaked Bertram. So {Name} tried {his} biggest, friendliest smile. \"NO!\" croaked Bertram, even louder. \"We'll have to be clever,\" whispered {Name}. \"Very clever indeed.\"",
-                "{Name} thought, and thought, and thought. Then {he} noticed something. Bertram kept puffing out his chest. Bertram kept turning this way and that, so that everybody could admire him properly. \"He loves showing off,\" whispered {Name}."   // V4.11: the "I've got an idea" announcement is extinct in trick (Muse takeover, Step 3 loop 3): the rotating {Speaker} tag could give the announcement to one child and the trick itself to another; the idea is now shown by the solve, never announced
-            ],
+                "{oneName} stepped forward. \"Hello, Bertram,\" {oneName} said. \"Please will you let {meUs} past?\" \"NO,\" croaked Bertram. {oneName2} gave him {oneName2his} friendliest smile. \"Please?\" {oneName2he} said. \"NO!\" croaked Bertram, even louder. His chest grew bigger. He turned to see who had heard. \"We'll have to be clever,\" whispered {oneName}.",
+                "{oneName2} watched Bertram carefully. Every NO was louder than the last. His chest grew bigger every time. He kept turning this way and that. He looked round for an audience."
+            ],   // V4.111: the children are cast by role - one asks, the other smiles and watches; the observation is shown, and the conclusion waits for the guide's datum and the child's idea in the solve
             helper: [
-                "Just then, {helper} came by. \"You should have seen him at teatime,\" {hshe} said. \"He puffed himself up for all the world to see. He puffed bigger and bigger. He would not stop, until every eye was on him.\""
-            ],
+                "{helperName} nodded. \"You should have seen him at teatime,\" {hshe} said. \"He puffed himself up for all the world to see. He puffed bigger and bigger. He would not stop, until every eye was on him. Then he bowed. His nose touched the bridge.\""
+            ],   // V4.111: the guide brings data, not a sudden arrival and not a confirmation; the bow plants the laugh, and the child works out what to do with it
             solve: [
-                "\"Bertram,\" said {Name}, \"I bet even you can't puff yourself up as big as a balloon.\" \"Of course I can!\" croaked Bertram. He puffed, and puffed, and PUFFED. Soon he was as round as a balloon. He floated gently up into the air. And while he was busy floating, everyone walked right past underneath. When Bertram drifted down again, he saw how clever they had been. He laughed so much. He laughed until he forgot to show off at all. \"You can come past any time you like,\" he chuckled. \"There's always a clever way past,\" said {Name}.",
-                "\"Bertram,\" said {Name}, \"I bet you can't count all the way to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. \"Clever, very clever,\" he said. \"There's always a clever way past,\" said {Name}."
-            ],
+                ["{oneName2} watched Bertram turn this way and that. \"He wants everyone to look,\" {oneName2he} whispered. {oneName} smiled. \"Bertram,\" {oneName} said. \"I bet you cannot puff as big as a balloon.\" \"Of course I can!\" croaked Bertram. He puffed. He puffed again. He PUFFED. Soon he was round as a balloon. His feet left the bridge. Up he floated. He bobbed over their heads. {trickClap} {trickCross}",
+                 "Bertram drifted down beside the bridge. He looked at the empty middle. Then he laughed and laughed. Then he bowed. His nose touched the bridge. \"You looked,\" he said. \"You all looked!\" {oneName2} clapped once more. \"You can come past any time,\" said Bertram. \"Thank you, Bertram,\" said {oneName}. {trickDest} \"There's always a clever way past,\" said {oneName2}."]
+            ],   // V4.111: one proven solve - the trait does the work, the laugh is the boast itself turned upside down, the change takes more than one line, the destination is reached, and the keeper line belongs to the child who saw what Bertram wanted. The counting solve stands only where a chosen baddy's counting is the trait, and the stone solve is killed as an inferior duplicate
             step: "a clever way past Bertram",
-            steps: ["a clever way past Bertram", "the perfect trick for a toad who loves to show off"],
-            powerStep: "Bertram's enormous shadow, stretching right across the path",
             setback: [
-                "Then {Name} tried tiptoeing round the side. But Bertram stuck out one big, lumpy foot. \"I SAW that!\" he croaked.",
-                "Then {Name} tried waiting. They waited, and waited, and waited, very politely. But Bertram just sat there, humming happily to himself, as if he had all day. Because he did."
+                "Then {oneName} tried tiptoeing round the side. But Bertram stuck out one big, lumpy foot. \"I SAW that!\" he croaked.",
+                "Then {Name} waited, very politely. Bertram just sat there, humming happily to himself. He hummed as if he had all day. Because he did."
             ],
             refrain: [
                 "\"Croak, croak, nobody gets past me!\" sang Bertram. \"Not you, not you, and not even a flea!\"",
                 "\"Croak, croak, nobody gets past me!\" sang Bertram again, grinning. \"Not you, not you, and not even a flea!\"",
-                "\"Croak, croak,\" sang Bertram. \"You got past me, and so did the flea!\""
+                "\"Croak, croak,\" sang Bertram from the bridge. \"You got past me, and so did the flea!\""
             ],
-            fly: "{Name} tried flying over the top. But Bertram puffed out a great big breath, and blew {him} gently back down again. \"We'll have to be clever instead,\" said {Name}.",
+            fly: "{oneName} tried flying over the top. But Bertram puffed out a great big breath. He blew {oneName} gently back down again. \"We'll have to be clever instead,\" said {oneName}.",
             withNaughty: {
                 title: "{Name} and the Clever Trick",
+                refrainIntro: "Bertram sat up very straight. He counted the party, one by one. Then he sang his boastful little song.",
                 search: [
-                    "{Name} tried asking nicely. \"Please will you let {meUs} past?\" \"NO,\" croaked Bertram. So {Name} tried {his} biggest, friendliest smile. \"NO!\" croaked Bertram, even louder. \"We'll have to be clever,\" whispered {Name}. \"Very clever indeed.\"",
-                    "{Name} thought, and thought, and thought. Then {he} noticed something: Bertram couldn't stop counting things. He counted the stones, he counted the clouds, and he even counted his own toes. \"Bertram loves counting,\" whispered {Name}."   // V4.11: announcement extinct, as above
+                    "{oneName} stepped forward. \"Hello, Bertram,\" {oneName} said. \"Please will you let {meUs} past?\" \"NO,\" croaked Bertram. {oneName2} gave him {oneName2his} friendliest smile. \"Please?\" {oneName2he} said. \"NO!\" croaked Bertram, even louder. He counted the party again, one by one. \"We'll have to be clever,\" whispered {oneName}.",
+                    "{oneName2} watched Bertram carefully. He counted the stones on the bridge. He counted the clouds over the bridge. He even counted his own toes."
                 ],
                 helper: [
-                    "Just then, {helper} came by. \"He counted the fence posts all the way home once,\" {hshe} said. \"He missed his tea entirely. The count had not finished. Once Bertram starts counting, he has to get to the end.\""
+                    "{helperName} nodded. \"He counted every step home once,\" {hshe} said. \"He missed his tea entirely. The count had not finished. Once Bertram starts counting, he has to get to the end.\""
                 ],
                 solve: [
-                    "\"Bertram,\" said {Name}, \"I bet you can't count all the way to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" And by the time he got to a hundred, everyone was safely past, waving. Bertram opened his eyes, blinked, and began to chuckle. \"Clever, very clever,\" he said. \"There's always a clever way past,\" said {Name}."
+                    ["{oneName2} watched Bertram count his toes again. \"He has to finish,\" {oneName2he} whispered. {oneName} smiled. \"Bertram,\" {oneName} said. \"I bet you cannot count to a hundred with your eyes shut.\" \"Of course I can!\" croaked Bertram. He shut his eyes tight. \"One... two... three...\" {trickCountFriend} {trickCross}",
+                     "Bertram opened his eyes. He blinked at the empty bridge. Then he chuckled. \"Clever, very clever,\" he said. \"You can come past any time.\" \"Thank you, Bertram,\" said {oneName}. {trickDest} \"There's always a clever way past,\" said {oneName2}."]
                 ],
                 solveTags: [
                     []
                 ]
             },
-            avoid: "fork in the path|wanted to hurry|tCleverLook|So that's where it is|I can see the way from up here",
-            cleverUse: "{Name} thought very hard. {He} looked this way, and that way. And then {he} noticed something. Every time Bertram said NO, he said it a little louder. He said it louder than the time before. He sat up a little straighter. He looked round quickly, to see who had heard.",
+            avoid: "fork in the path|wanted to hurry|tCleverLook|So that's where it is|I can see the way from up here|enormous shadow",
             hard: "Nothing they tried would get them past: not asking, not tiptoeing, nothing.",
             part: "The clever trick?",
             sbBefore: true,
-            waitFor: "to get past",
-            solveByStep: [
-                [
-                    "the perfect trick for a toad who loves to show off",
-                    "{Name} had found the perfect trick for a toad who loves to show off. \"Bertram,\" said {Name}, \"you are much too splendid for the middle of a path. Nobody can see you properly there. Hop up onto that stone, and let everyone admire you!\" Bertram puffed out his chest. \"Quite right!\" he croaked, and he hopped up onto the stone. He posed, and preened, while everyone walked past along the path. When Bertram hopped down again, he saw how clever they had been. He laughed so much. He laughed until he forgot to show off at all. \"You can come past any time you like,\" he chuckled. \"There's always a clever way past,\" said {Name}."
-                ]
-            ]
+            waitFor: "to get past"
         },
         tries: {
             label: "Three Tries",
