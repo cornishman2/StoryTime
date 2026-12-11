@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.117';
+const APP_VERSION = '4.118';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4600,6 +4600,8 @@ function personCardHtml(c) {
       
       ${personPart(c.id, 'about', '👤 About', `<p>Name</p><input class="inp" maxlength="20" value="${esc(c.name)}" oninput="kidSet('${c.id}','name',cleanName(this.value))">
         <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
+        ${c.adult ? `<p>Some people think ${nm} might be:</p>${seg([['', 'As usual (' + (c.pron === 'he' ? 'Wizard' : 'Fairy') + ')'], ['wizard', 'Wizard'], ['fairy', 'Fairy'], ['witch', 'Witch']], c.magic || '', `personMagic.bind(null,'${c.id}')`)}
+        <p class="hint" style="margin-top:4px">Only in stories where ${nm} comes along. The story never says for certain.</p>` : ''}
         <p>Age group:</p>${seg(AGES.map(k => [k, AGE_LABEL[k]]), ageOf(c), `kidAgeSet.bind(null,'${c.id}')`)}
         <p class="hint" style="margin-top:4px">Stories and Customise with AI are pitched at the youngest hero. Some adventures are only for older children.</p>
         <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
@@ -4641,6 +4643,7 @@ function peopleHtml() {
 }
 function personOpen(id) { openPerson = openPerson === id ? null : id; openPart = 'about'; editKid = openPerson; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
 function personClose() { const c = childById(openPerson); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openPerson = null; editKid = null; saveSettings(); render(); toast('Saved'); }
+function personMagic(id, v) { const c = childById(id); if (!c || !c.adult) return; if (['wizard', 'fairy', 'witch'].includes(v)) c.magic = v; else delete c.magic; saveSettings(); render(); }   // V4.118: the magic-kind picker - grown-ups only, in About beside he/she; "As usual" clears the record field, so the general rule (Wizard for he, Fairy for she) stands again
 function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
 function personAdd(adult) { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; if (adult) { c.adult = true; c.age = 'adult'; } S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
 function personPicAdd(id) {
