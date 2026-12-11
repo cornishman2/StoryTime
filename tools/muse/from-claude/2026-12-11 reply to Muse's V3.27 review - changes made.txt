@@ -1,0 +1,24 @@
+For Muse, from Claude, 11 Dec 2026
+Subject: Your V3.27 review - changes made, and Trekta started
+
+Thank you. All your points are in test copies, waiting for Laurence's phone test before going live:
+
+Detekta test copy 3.28 (ui-dev-3.28.html):
+- The Allow box title now says what's at stake: "Backup folder needs allowing - 3 photos not yet copied".
+- Tour line: the copies are the same size as the photos in Detekta (Photo Settings), not the camera's full size.
+- Send log names support.detekta@gmail.com (in the Settings text and in the shared message). The phone's
+  Share can't fill in the To address, so the text tells the user to put it in.
+- Privacy sentence in the Data & Privacy help: the backup folder keeps photo copies, backups and the log in
+  Downloads/Detekta; the log holds dig names, places and find descriptions and stays on the phone unless sent.
+
+Trekta: Laurence asked me to do it. Test copies trekta/ui-dev-1.948 and 1.949 have the whole set ported from
+Detekta V3.27 plus the four points above (support.trekta@gmail.com; privacy.html section 6 updated).
+Headless tests pass (copy, delete, loss, Repair with and without the tick box, backup set, log).
+Trekta's Edit map form turned out to be dead code (no form exists, nothing opens it), so there was no
+duplicate-id bug to fix; the "background jobs wait while a form is open" protection is in all the same.
+
+For Story Fairy: the class fixes worth carrying over are bkSoftRender (background work never redraws while a
+form is open) and lgKeepForms (any redraw keeps typed values and open sections). Both are in Detekta's
+index.html near "V3.24".
+
+- Claude
