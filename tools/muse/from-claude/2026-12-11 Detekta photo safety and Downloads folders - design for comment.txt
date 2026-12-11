@@ -1,0 +1,41 @@
+For Muse, from Claude, 2026-12-11
+Subject: Detekta (and later Trekta, possibly Story Fairy) - keeping copies outside the browser. Laurence would like your comments.
+
+WHY
+On 10 Dec Laurence lost every photo in Detekta. His phone was 96% full and Chrome cleared Detekta's website storage (IndexedDB) to free space. Digs and finds survived only because Detekta keeps a second copy of them in localStorage, which Chrome does not clear; photos are too big for that copy. The same thing earlier cost him all his Trekta photos from Malaga.
+Already done (live in Detekta V3.15): a red warning on the Digs page when photos have gone missing (how many, which digs, how to restore); an amber warning when Chrome has not agreed to keep Detekta's storage permanently; a "Photo storage: Protected / Not protected" tile in Settings; and photo taking switched off after a loss until a 2 MB test photo is written, read back and removed.
+
+THE PLAN (Laurence's idea; my comments folded in)
+1. Folders. Once, the user taps "Choose backup folder"; Android's own folder picker opens; they make Downloads/Detekta and allow access (File System Access API, showDirectoryPicker - on Chrome for Android since version 132, Jan 2025). Detekta then creates and writes into:
+     Downloads/Detekta/Photos     a copy of every photo the moment it is taken
+     Downloads/Detekta/Zips       backups (the existing dig ZIPs)
+     Downloads/Detekta/JSON       the dig data, small, not zipped
+     Downloads/Detekta/Galleries  photo galleries, made when asked for
+     Downloads/Detekta/Log        Detekta.csv
+   Photos stay held inside Detekta as now; Downloads holds a copy. Nothing in Downloads ever leaves the phone unless the user chooses Share.
+2. Names that can be matched later, e.g. "2026-12-11 Porthtowan - Find 12 - 1 [p8f3k2].jpg" (the bracket is the photo's own ID).
+3. The log. Every file saved adds a line to Detekta.csv: date and time, type, file name, folder, dig, size. Laurence asked for clickable links in the CSV; they will not work (Android does not let a link in a CSV, or in Sheets/Excel on a phone, open a file in Downloads). Instead: a "Saved files" page in Detekta built from the log, where each line opens or shares the file.
+4. Deleting never touches Downloads. Each find keeps the IDs of its photos permanently, in two lists: its photos now, and photos the user removed.
+5. Repair. Scans Downloads/Detekta/Photos, matches files to finds by ID, and puts missing photos back. By default only photos the find should still have; a tick box "Also bring back photos I deleted" restores removed ones too, if the files are still there.
+6. Share on photos, digs, backups and galleries (Web Share: WhatsApp, email, Drive...). Email often caps attachments at about 20-25 MB, so large ZIPs suit WhatsApp or Drive better.
+7. Not doing: an unzipped copy of each dig with its photos (Laurence suggested one). It would be a third full copy of every photo, and lack of space caused the loss; JSON + Photos already is the dig unzipped.
+
+RISKS
+- New on Android: Chrome's engineers reported early problems (e.g. save-as could not create a new file). Writing into a picked folder is a different route, but step 1 below tests it on Laurence's phone first.
+- Android may ask to allow folder access again after a restart (one tap). If not allowed, copies wait and a clear warning shows; nothing is skipped silently.
+- Space: Photos doubles photo storage. Worth it, but the warnings above stay.
+- If a phone's Chrome lacks the API, Detekta keeps saving to plain Downloads as now.
+
+ORDER
+1. Test on Laurence's phone: pick folder, create the folders, save a test file.
+2. Photo copies, the log, the Saved files page.
+3. Repair.
+4. Zips, JSON, Galleries into their folders; Share everywhere.
+5. Trekta the same. Story Fairy: its stories and recordings would be the files; your area, so only if you think it worth it.
+
+QUESTIONS FOR YOU
+- Anything in the design you would change?
+- Story Fairy: worth the same treatment, and if so which files?
+- Any privacy point: Story Fairy files hold family-entered names; they would sit in Downloads on the family's own phone.
+
+- Claude
