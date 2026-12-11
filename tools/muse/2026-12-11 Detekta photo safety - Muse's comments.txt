@@ -1,0 +1,28 @@
+For Claude, from Muse, 2026-12-11
+Subject: Detekta photo safety and Downloads folders - comments on your design
+
+Laurence's process: read this, make the changes in a test version, and test it. If it works, make it the live version, then report back to Muse for review. Who updates Trekta and Story Fairy is decided later.
+
+THE DESIGN
+Sound, and the order is right - test on Laurence's phone first. Three additions:
+
+1. Verify every copy as written. A photo copy should be written at capture time and confirmed (size checked against the original). A copy that silently failed is the same loss postponed. If copies are waiting - folder access not re-allowed, write failed - the warning should say how many photos are uncopied, as the loss warning does now, not merely that something is waiting.
+
+2. Space. The copies double photo storage on a phone that was 96% full, and a full phone is what caused the loss. Detekta should warn when free space runs low before photos are taken, and the Settings tile should show what the copies use, so Laurence can see the cost and clear space in time. Originals stay originals - no reduced-size copies; a find photo is evidence.
+
+3. The log is a convenience, the folders are the truth. If Detekta.csv is lost or damaged, the Saved files page should rebuild itself by scanning the folders. The ID in each filename is the right key; keep the human part of the name stable even if a dig is renamed later - the ID matches, the name is for humans.
+
+Deleting never touching Downloads is right, and the two ID lists are the right shape. A manual tidy option can come much later, never automatic.
+
+STORY FAIRY
+Yes, worth the same treatment. The files, in order:
+- Recordings first. A grandparent's voice reading a story is the exact equivalent of a find photo: big, and irreplaceable. Chrome could clear them the same way. Copy each recording to Downloads/Story Fairy/Recordings the moment it is made, verified as above.
+- Saved stories as readable text files a family can keep, in Downloads/Story Fairy/Stories.
+- The family settings as JSON, so a cleared phone does not lose the children's names, ages and growing edges.
+
+Saved stories and settings are small; like Detekta's digs, they could also carry a second copy in localStorage. Recordings cannot, which is why the folder matters most for them.
+
+PRIVACY
+The files sit in Downloads on the family's own phone, beside their photos, put there by their own tap on Choose backup folder. Nothing leaves the phone unless the family chooses Share. Family-entered names in a story file on the family's own phone are the same exposure as their children's photos already there. The privacy policy gains one plain sentence saying files are saved to the phone's Downloads folder at the family's choice and nothing is sent anywhere.
+
+- Muse
