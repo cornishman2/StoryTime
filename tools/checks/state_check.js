@@ -571,6 +571,15 @@ if(!/waved (them|her|him) through/.test(T159))add('159 the blocker does not wave
 P.forEach((t,j)=>{if(/was still with (them|him|her)|kept close beside (them|him|her)/.test(t))add('159 a presence tag stands in the trick telling',at(j));if(/^Before going home,/.test(t))add('159 the generic farewell stands in the trick telling',at(j));if(/I feel (disappointed|frustrated|a bit worried)/.test(t))add('159 a feelings beat fires at the trick puzzle',at(j))});
 if(pl159.naughty&&/\bBertram\b|enormous toad/.test(T159))add('159 Bertram the toad survives a chosen baddy rename',k);
 if(pl159.papa&&!/look after [^.]* on the path/.test(T159))add('159 the grown-up\'s work is not stated in the trick premise',k)}}
+{ // 160: V4.112 - Bertram stays where it is wet (Laurence's ruling, 2026-12-11: streams, rivers and lakes, anywhere wet). A trick story with no chosen baddy stands only at a wet place (kit.bertramPlaces) with Bertram in it; a trick story at a dry place stands only with a chosen baddy as blocker, in their own name, with no Bertram and no toad anywhere. The kit side: the wet list is a subset of the trick places, holds the river and the custard river, and keeps the forest, the desert, the North Pole and the USA dry.
+const wet160=kit.bertramPlaces||[],trick160=(kit.adventurePlaces||{}).trick||[];
+if(!wet160.length||wet160.some(x=>!trick160.includes(x)))add('160 the wet list is empty or strays outside the trick places','kit');
+['river','pudding','garden','park','beach','japan'].forEach(x=>{if(!wet160.includes(x))add('160 a wet place is missing from Bertram\'s list',x)});
+['forest','desert','northpole','usa'].forEach(x=>{if(wet160.includes(x))add('160 a dry place stands in Bertram\'s wet list',x)});
+if(bk==='trick'){const pl160=s.plan||{},T160=P.join(' ');
+if(!pl160.naughty&&!wet160.includes(pl160.place))add('160 Bertram stands at a dry place',k+': '+pl160.place);
+if(!pl160.naughty&&!/\bBertram\b/.test(T160))add('160 a wet trick story has lost Bertram',k+': '+pl160.place);
+if(pl160.naughty&&/\bBertram\b|enormous toad|boastful toad/i.test(T160))add('160 Bertram the toad survives a chosen baddy (wet rule separation)',k+': '+pl160.place)}}
 if((s.plan||{}).conflict)add('120 a free conflict stands in a story plan',k);if(sg.some(x=>/^(cstart|cmend)\./.test(x)))add('120 a free-floating conflict beat stands in a story',k)}
 if((s.plan||{}).powers&&(s.plan||{}).powers.length)add('119 a chosen power stands in the story plan',k);if(sg.some(x=>/^(phave|puse)\./.test(x)))add('119 a chosen-power beat stands in a story',k)}
 const po118=(s.plan||{}).object;if(po118){if(bk!=='treasure')add('118 a magic object is drawn outside the Treasure Hunt',k);if(!sg.some(x=>/^ofind\./.test(x)))add('118 the object is not found in the treasure story',k);if(sg.some(x=>/^ouse\./.test(x)))add('118 the object leads to the find in a treasure story',k);if(sg.some(x=>/^ohave\./.test(x)))add('118 the object is brought along, not found',k)}}
