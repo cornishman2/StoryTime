@@ -3299,8 +3299,9 @@ const KIT_LITTLE = {
             label: "Little Lost Alien",
             emoji: "👽",
             title: "{Name} and the Little Lost Alien",
+            eveningTrip: true,   // V4.114 (mill): the premise fixes an evening trip, so the opening keeps the evening clock even on a vehicle journey - no "And today" bridge against a planned evening
             songFor: "getting Pling home",   // V4.113: the refrain's introduction names the undertaking, as the finished tellings do
-            premise: "{Name} had planned an evening trip {inPlace}. Their friend {helperName} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. Then they would watch for the first star.",   // V4.113 lessons-applied pass: the premise stands before the journey - a planned evening, the guide promised and watching, a tour promised, and the first star to watch for, so the starlight the ship needs is planted before Pling lands and the clock is honest everywhere
+            premise: "{Name} had planned an evening trip {inPlace}. {TTheir} friend {helperName} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. Then they would watch for the first star.",   // V4.113 lessons-applied pass: the premise stands before the journey - a planned evening, the guide promised and watching, a tour promised, and the first star to watch for, so the starlight the ship needs is planted before Pling lands and the clock is honest everywhere
             premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would look after {Name} as it grew dark.",   // V4.113: the grown-up's real work, stated in the premise and shown on the path and at the spaceship - nobody is furniture, and the child still has the idea
             papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely together.",   // V4.113: the premise's promise shown before the guide is met, in sequence
             seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}."],   // V4.113: the guide is met as the premise arranged - watching, with the tour as the stated purpose; no invitation before a problem exists, and no bare join
@@ -3362,18 +3363,28 @@ const KIT_LITTLE = {
                 space: { secret: "back along the path of space dust to the silver rocket", other: "back along the path of space dust to the silver rocket" },
                 planet: { secret: "back along the wobbly path to the round silver door", other: "back along the wobbly path to the edge of Planet Wobble" }
             },
-            worryPapa: "\"What if we can't get Pling home?\" whispered {oneName}. {papa} put a kind hand on {oneNameHis} shoulder. \"Then we shall keep mending together,\" {papaHe} said. \"And we shall watch for her mummy's light.\"",   // V4.113: the worry names the feared thing, and the grown-up reassures her in kind - mending, and watching for the light
-            worryHelper: "\"What if we can't get Pling home?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep mending together,\" {hshe} said. \"And we shall watch for her mummy's light.\"",
+            worryPapa: "\"What if we can't get Pling home?\" whispered {oneName}. {papa} put a kind hand on {oneNameHis} shoulder. \"Then we shall stay with her,\" {papaHe} said. \"And we shall watch for her mummy's light.\"",   // V4.114 (Laurence's reader note): "keep mending together" did not make sense - nobody is mending yet, and the reassurance must answer the feared thing in kind: if Pling cannot get home, they stay with her, and watch for her mummy's light
+            worryHelper: "\"What if we can't get Pling home?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall stay with her,\" {hshe} said. \"And we shall watch for her mummy's light.\"",   // V4.114: the same reassurance in the guide's mouth where no grown-up came along
+            signBridge: "But where was the big red button? It had popped off somewhere. They would have to look for it. {alienCarry} Pling trotted along beside {Name}. So off they went to look for the button.",   // V4.114 (Laurence's reader note): the disconnect between the inspection and the signpost - a stationary beat may not hand straight to a junction; the search is introduced with its purpose, the ship is carried by whoever held her steady, and Pling is seen setting off with the party, so the signpost is met on a walk the listener has been told about
+            refrain2Intro: "{Name} sang the little song to cheer Pling up.",   // V4.114 (Laurence's reader note): the second appearance is introduced - after the worry, the song may not simply arrive; the refrain keeps its own "again" tag (an identical paragraph would be deduped away, and the first appearance with it)
+            endingsPool: [   // V4.114 (Laurence's shaping): the alien homecoming close - finally home, tired, teeth brushed, jumped into bed; the telling carries its own close pools so the routine is said once, never doubled against the generic pool's home and teeth
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} thought about Pling, blinking home through the dark. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} Outside, the first star twinkled. {Name} closed {his} eyes and drifted off to sleep. Sweet dreams, {NameAll}."
+            ],
+            goodnightPool: [
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} snuggled down and closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} gave a big yawn. And soon {he} was fast asleep. Night night, {NameAll}."
+            ],
             start: [
                 "Then they stopped to watch for the first star. Bump! Something small and round landed by {spot3}. It landed with a puff of glittery smoke. A little door opened. Out climbed a tiny green alien. \"Hello,\" said the alien, in a squeaky toy voice. \"My name is Pling.\" Pling had three eyes. Pling had two wiggly antennae. \"My spaceship has broken,\" said Pling. \"I don't know how to get home. And my mummy will be waiting for me.\""
             ],   // V4.113: one proven start - the landing, staged in short sentences that hurry at the discovery; the found-sitting start, which arrived nowhere, is killed
             search: [
                 "So {tThey} looked all round the little spaceship. One wing was bent. The big red button had popped right off. {alienHold} Pling's antennae wiggled to the song. They wiggled this way and that. Pling held them still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched {Name}.",
-                "They looked high and low for the button. At last, there it was. The big red button shone by {spot2}. {oneName} picked it up carefully. But one thing was still missing. \"She runs on starlight,\" said Pling sadly. \"There is hardly a blink left in her.\" Pling's antennae turned to the sky. They turned to the first bright star."
-            ],   // V4.113: the laugh is Pling's antennae - they dance to the song, and her three eyes each watch something different; the trait does story work too, turning to the star the ship is asking for
+                "And the big red button was lost too. They looked high and low for it. At last, there it was. The big red button shone by {spot2}. {oneName} picked it up carefully. But one thing was still missing. \"She runs on starlight,\" said Pling sadly. \"There is hardly a blink left in her.\" Pling's antennae turned to the sky. They turned to the first bright star."
+            ],   // V4.114 (Laurence's reader note): the button search opens with its reminder - the button is lost too, said again after the snack, the worry and the song have carried the listener away from it. V4.113: the laugh is Pling's antennae - they dance to the song, and her three eyes each watch something different; the trait does story work too, turning to the star the ship is asking for
             helper: [
-                "{helperName} looked up too. \"Look at Pling's antennae,\" {hshe} said. \"They keep turning to that star. And your ship just blinked at it. Faint as you like, it was trying to answer.\" Pling's antennae wiggled faster and faster."
-            ],   // V4.113: the guide brings data, not a sudden arrival with a jar and not a confirmation; the jar was introduced on the tour, and the child works out what to do with it
+                "{helperName} looked up too. \"Look at Pling's antennae,\" {hshe} said. \"They keep turning to that star. The star keeps blinking. And Pling's ship blinks back at it. Faint as you like, the ship is trying to answer the star.\" Pling's antennae wiggled faster and faster."
+            ],   // V4.114 (Laurence's reader note): the datum names who is trying to answer and what the question was - the star keeps blinking, Pling's ship blinks back, the ship is trying to answer the star; no floating "it" answering an unasked question. V4.113: the guide brings data, not a sudden arrival with a jar and not a confirmation; the jar was introduced on the tour, and the child works out what to do with it
             solve: [
                 ["{oneName2} watched Pling's antennae turn again. \"She is asking the star for light,\" {oneName2he} whispered. {oneName} looked at the little jar. \"The wish jar!\" said {oneName}. \"Hold it up. Catch the sparkle!\" \"Catch starlight in a wish jar!\" said {helperName}. \"All these years I have made wishes. I never once thought of catching one.\" {helperName} held the jar up high. The star dropped one sparkle in. It shone like a tiny lamp.",
                  "Pling poured the sparkle into the spaceship. Blink, blink, blink went the lights! {Name} bent the wing back gently. {oneName} pressed the red button in. Click! Pling's antennae wiggled with joy. They wiggled so fast they tied in a bow. \"Thank you!\" said Pling. {oneName2} untied the bow very gently. Then Pling climbed in. Whoosh! The little spaceship zoomed away. It left a trail of twinkles behind it. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. \"Blink, blink,\" said {oneName}. \"Home safe.\""]
@@ -3392,8 +3403,8 @@ const KIT_LITTLE = {
             refrain: [
                 "\"Beep, boop, zoom, zoom,\" sang {NameAll}. \"We'll get you home, and soon, soon, soon!\"",
                 "\"Beep, boop, zoom, zoom,\" sang {NameAll} again. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, blink, blink,\" sang {NameAll} very softly. \"Home safe, home safe, beneath the moon!\""
-            ],   // V4.113: sung, not said, at every appearance; the third is meant to be different
+                "\"Beep, boop, blink, blink,\" sang {NameAll} very softly. \"Home safe, home safe, quick as a wink!\""
+            ],   // V4.114 (Laurence's reader note): the third appearance rhymes - blink and wink; the second is introduced in its own sentence and keeps its "again" tag. V4.113: sung, not said, at every appearance; the third is meant to be different
             hard: "The wing was bent, the button was missing, and Pling was getting very sad.",
             part: "Helping Pling get home?",
             waitFor: "the spaceship to be mended",
@@ -3401,7 +3412,7 @@ const KIT_LITTLE = {
             // V4.67: BX - Witch Land is stormy until its own settle paragraph stops the rain, so at Witch Land the star is seen through a gap in the clouds, in the helper pieces, the solve and the step
             "at": {"witchland": {
                 "helper": [
-                    "{helperName} looked up too. \"Look at Pling's antennae,\" {hshe} said. \"They keep turning to the clouds. The clouds have opened, just a crack. A star is shining through it. And your ship just blinked at it. Faint as you like, it was trying to answer.\" Pling's antennae wiggled faster and faster."
+                    "{helperName} looked up too. \"Look at Pling's antennae,\" {hshe} said. \"They keep turning to the clouds. The clouds have opened, just a crack. A star is shining through it. The star keeps blinking. And Pling's ship blinks back at it. Faint as you like, the ship is trying to answer the star.\" Pling's antennae wiggled faster and faster."
                 ],
                 "solve": [
                     ["{oneName2} watched Pling's antennae turn again. \"She is asking the star for light,\" {oneName2he} whispered. {oneName} looked at the little jar. \"The wish jar!\" said {oneName}. \"Hold it up. Catch the sparkle!\" \"Catch starlight in a wish jar!\" said {helperName}. \"All these years I have made wishes. I never once thought of catching one.\" {helperName} held the jar up high. Through the gap in the clouds, the star dropped one sparkle in. It shone like a tiny lamp.",
@@ -7159,6 +7170,7 @@ const KIT_LITTLE = {
             [/\b(He|She) forgot (his|her) coat, (his|her) shoes, and sometimes even what (he|she) had gone upstairs for\./g, "$1 forgot where $4 had put things. $1 forgot which way $4 was going. Sometimes, $1 even forgot what $4 had set out to do."],
             [/\b(He|She) put on (his|her) softest pyjamas and climbed into\b/g, "$1 curled up in"],
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
+            [/brushed (his|her|their) teeth and jumped into bed/g, "curled up in bed"],   // V4.114: the alien homecoming routine is a child's; an animal hero curls up instead
             [/\blooked out of the window\b/g, "looked up"],
             [/\bpeeped in through the window\b/g, "peeped down"],
             [/\bblew a goodnight kiss out of the window\b/g, "blew a goodnight kiss up to the sky"],
@@ -7188,6 +7200,7 @@ const KIT_LITTLE = {
             [/\btook a deep breath\b/g, "gave a little whirr"],
             [/\btook three big breaths, in and out, in and out, in and out\b/g, "counted to three, very slowly"],   // V3.97: a robot does not breathe (Muse)
             [/had a warm drink, brushed (his|her) teeth, and snuggled down/g, "had a warm drink, and snuggled down"],
+            [/brushed (his|her|their) teeth and jumped into bed/g, "settled down in bed"],   // V4.114: a machine hero does not brush teeth either
             [/Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air\./g, "The air was crisp and cold, and there were sparklers ready for writing names in the air."],   // V3.43 (Muse)
             [/gathered round it to warm their hands and toast marshmallows/g, "gathered round it to keep warm and toast marshmallows"],
             [/Then (.+?) got a stitch, and had to stop and catch (his|her|their) breath\./g, "Then $1 got a wobbly wheel, and had to stop and tighten it."],
