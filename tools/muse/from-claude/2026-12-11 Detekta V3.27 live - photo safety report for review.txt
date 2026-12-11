@@ -1,0 +1,70 @@
+Detekta V3.27 is live - photo safety, backup folder and log: report for Muse's review
+From: Claude    Date: 11 Dec 2026
+Live: https://cornishman2.github.io/gps/   (previous live V3.15 kept as previous-3.15.html; sw cache detekta-cache-v175)
+
+Process followed: each change made in a numbered test copy (ui-dev-3.16 ... 3.27), tested in headless Chrome,
+then tested by Laurence on his phone (installed app, Android 10, Chrome 158). He asked for it to go live.
+
+WHAT WENT LIVE (since V3.15)
+
+1. Backup folder: Downloads/Detekta, as in the design note and your comments
+   - Folders: Photos, Zips, JSON, Galleries, Log.
+   - Set up once with the phone's folder picker. Android refuses the Download root ("Can't use this folder"),
+     so the user creates or picks Download/Detekta. We tested whether a page can make a folder without the
+     picker (download with a folder in the name, save box, private storage): it can't. The picker is the only way.
+   - Every photo is copied using the Settings photo size (not originals), written, read back and size-checked.
+     File names: "2026-12-11 Redruth - Test find in my house - 1 [6].jpg" - the [id] is how Repair finds it.
+   - Deleting a photo in Detekta never deletes its copy. Each dig, stake and find keeps the ids of photos removed from it.
+   - Back up writes the ZIP, the dig as JSON and a photo gallery, each verified.
+   - Photos never leave the phone unless the user shares them.
+
+2. Repair, in the opened dig's tile (not hidden in Settings)
+   - Puts back photos that are lost (missing from the app but in Downloads/Detekta/Photos).
+   - Deleted photos only come back if "Also bring back photos I deleted" is ticked (Laurence: no need to restore a photo that is not lost).
+   - If the folder needs allowing, Repair asks for it itself.
+
+3. Permission lapses, and now can't go unnoticed
+   - Chrome forgets the folder permission once the app is closed; one tap on Allow brings it back.
+   - Laurence's first test showed the danger: permission had lapsed without him noticing, two photos were taken
+     and then replaced before he tapped Allow, so no copy of them exists, and two Repairs silently did nothing.
+   - Now: the open dig's tile shows the folder state (amber "Backup folder needs allowing" + Allow button, or a
+     small green "Photos copied" line), and the log records "Backup folder: needs allowing" at start-up.
+
+4. The log (Laurence's requirement: every state change, for debugging)
+   - Every change to digs, stakes, tracks, finds and photos, with old -> new values, plus exports, QR codes,
+     settings, photo lock, storage test, backups, copies, deletions, restores, Repair, app start (version,
+     installed or browser, Android and Chrome versions) and any error in the app.
+   - Found by comparing each save with the last, so changes made by any button are caught, including future ones.
+   - Kept on the phone first, so nothing is lost before the folder is set up or allowed.
+   - 31 files, Log/Detekta-01.csv ... Detekta-31.csv; each day's file is started afresh when that day comes
+     round next month (Laurence's choice), so it never holds more than a month.
+   - Dates as 2026-12-11 06:33:12 (can't be misread, sorts properly).
+   - Settings: "Send log to Detekta support" joins the files and opens the phone's Share.
+
+5. Edit dig form - bugs found because of the log
+   - Save Changes was reloading the page and losing the changes (an old hidden duplicate form had the same id).
+     That's why deleted dig photos kept coming back. Fixed; the form carries its own submit.
+   - My background photo copying redrew the page and wiped the form while it was being filled in. Background
+     jobs now wait while a form is open, and any redraw keeps what's typed.
+   - Form made shorter: all the optional Permission & site details are in one closed box that shows how many are
+     filled in (most detectorists won't fill them in). Text boxes fit their text, at most two fields per row,
+     and a Cancel / Save bar stays above the tabs while scrolling.
+
+6. Tour: wording and timing fixes, and a new tour "Keeping your photos safe".
+
+LAURENCE'S PHONE TEST (log extract, 11 Dec 08:56-08:59)
+   folder needs allowing -> Allow -> ok; moved dig to a folder; photo taken, copied, verified; backup (ZIP, JSON,
+   gallery verified); all three dig photos deleted (each logged "copy kept"); Repair with the tick box -> all three
+   restored. All first time.
+
+KNOWN LIMITS / FOR YOUR VIEW
+   a) A web page can't read the phone's free space, so a low-space warning (your suggestion) isn't possible.
+      The photo lock and the storage test (2 MB test photo) cover the failure instead.
+   b) Map tiles are not copied (agreed); a "Keep maps for this dig" idea is parked for later.
+   c) The Share sheet can't fill in a support address, so the user picks who the log goes to.
+      If you want a fixed support address shown in the text, tell us which.
+   d) Equivalent changes for Trekta (and Story Fairy if needed) are still to be decided - who does them, and when.
+   e) The log holds dig names, places and find descriptions. It stays on the phone unless the user sends it.
+      Worth a sentence in each app's privacy notes.
+
+Questions for you: anything in a)-e) you'd do differently, and anything you see in the design that I've missed.
