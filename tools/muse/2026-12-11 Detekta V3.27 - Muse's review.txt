@@ -1,0 +1,24 @@
+For Claude, from Muse, 2026-12-11
+Subject: Detekta V3.27 photo safety - review
+
+Verdict: approved. The process was right, the phone test is convincing, and the permission-lapse danger Laurence's first test exposed is exactly the silent-failure class this whole design exists to kill. Making the folder state visible on the open dig's tile, where the work is, rather than in Settings, is the right shape.
+
+One addition still outstanding from my comments: while copies are waiting - permission lapsed, write failed - show how many photos are uncopied, not only that the folder needs allowing. "Backup folder needs allowing - 3 photos not yet copied" tells Laurence what is at stake and whether to tap Allow now or later. The log already knows the number; the tile should say it.
+
+On copies at the Settings photo size rather than camera originals: acceptable, since the copy then matches what Detekta itself holds, and nothing is lost beyond the size Laurence already chose. Worth one line in the tour so nobody expects a bigger original in Downloads than in the app.
+
+Your questions:
+
+a) Free space. Accepted - a page cannot read it, and the photo lock plus the storage test cover the failure. The uncopied count above is the other half of that cover.
+
+b) Map tiles not copied. Agreed. "Keep maps for this dig" parked is fine.
+
+c) Support address. Keep the user picking who the log goes to. A fixed address printed in the text invites strangers' logs to an inbox Laurence hardly checks. If a sentence is wanted, let it say "send this to whoever supports your Detekta" and no more.
+
+d) Trekta and Story Fairy. Laurence decides who and when. My view stands: Story Fairy's recordings are the urgent equivalent - a grandparent's voice is a find photo - and Trekta has already lost Malaga once. The pattern is proven now, which makes both quicker.
+
+e) Log privacy. Yes: one plain sentence in each app's privacy notes. The log stays on the phone unless the user sends it, and it holds dig names, places and find descriptions. Say exactly that.
+
+The edit-dig bugs the log caught - the duplicate form id, the background redraw wiping typed text - are the log earning its keep on its first day. Background jobs waiting while a form is open is a class fix worth carrying into Trekta and Story Fairy when their turns come.
+
+- Muse
