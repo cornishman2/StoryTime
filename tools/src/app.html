@@ -348,7 +348,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.109';
+const APP_VERSION = '4.110';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -2100,9 +2100,10 @@ async function bkChooseFolder() {
     } catch (e) { bkLastError = String(e && e.message || e); bkLog('Failed', '', '', 'choose backup folder', '', bkLastError); toast("Couldn't set up the backup folder: " + bkLastError); }
     render();
 }
-function bkAllowAsk() { requirePin(() => bkAllow(), 'Type your PIN to allow the backup folder'); }
+// V4.110: Allow and Repair carry no PIN (Laurence's ruling, 2026-12-11: "Everything saved should have been approved by an adult. Does it need a pin?"). The PIN's job is stopping a child sending things off the phone - Report, Customise, sending the log - and choosing the folder the first time, which writes family data into Downloads. Allow only lets waiting copies through, and Repair only puts things back; friction there protects nothing, and friction on Allow is what loses copies. With no folder chosen yet there is nothing to allow, so that path still goes through the PIN'd first choice.
+function bkAllowAsk() { if (!bkDir) return bkChooseAsk(); bkAllow(); }
 async function bkAllow() {
-    if (!bkDir) return bkChooseFolder();
+    if (!bkDir) return bkChooseAsk();
     try {
         if ((await bkDir.requestPermission({ mode: 'readwrite' })) === 'granted') {
             bkState = 'ok'; bkLastError = ''; bkLog('Backup folder', '', '', '', '', 'allowed again');
@@ -2283,15 +2284,13 @@ async function bkCopyPending(announce) {
 }
 
 // ---- Repair: scan the folder, match by the ID in brackets ----
-function bkRepairAsk() {
-    requirePin(() => {
-        document.getElementById('sheet-in').innerHTML = `<h3>🛠️ Repair from the backup folder</h3>
-          <p>This looks in <b>Downloads, in Story Fairy</b>, and puts back anything that has been lost from the app: recordings, stories, pictures and settings.</p>
-          <p>Things you deleted on purpose stay deleted, unless you tick this box:</p>
-          <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="checkbox" id="bk-del" style="width:24px;height:24px"> Also bring back stories and recordings I deleted</label>
-          <div class="acts"><button onclick="sheetClose()">Not now</button><button class="ok" onclick="bkRepairGo()">Repair</button></div>`;
-        document.getElementById('sheet').classList.add('show');
-    }, 'Type your PIN to repair from the backup folder');
+function bkRepairAsk() {   // V4.110: no PIN - Repair only puts things back (see bkAllowAsk)
+    document.getElementById('sheet-in').innerHTML = `<h3>🛠️ Repair from the backup folder</h3>
+      <p>This looks in <b>Downloads, in Story Fairy</b>, and puts back anything that has been lost from the app: recordings, stories, pictures and settings.</p>
+      <p>Things you deleted on purpose stay deleted, unless you tick this box:</p>
+      <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="checkbox" id="bk-del" style="width:24px;height:24px"> Also bring back stories and recordings I deleted</label>
+      <div class="acts"><button onclick="sheetClose()">Not now</button><button class="ok" onclick="bkRepairGo()">Repair</button></div>`;
+    document.getElementById('sheet').classList.add('show');
 }
 async function bkScanFolder() {
     const found = {};

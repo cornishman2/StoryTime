@@ -770,5 +770,9 @@ if(!/\{duckListen\}/.test(String(D153.worryHelper||'')))add('153 the reassurance
 {const rh=String(recordHtml);const bi=rh.indexOf('recbig'),si=rh.indexOf('recstop'),ri=rh.indexOf('recrow');
  if(!(bi>=0&&si>bi&&ri>si))add('157 stop-for-now not beside the record button','recordHtml');
  if(!/recstop fin/.test(rh)||!/Stop for now/.test(rh))add('157 record pair words changed','recordHtml')}
+// 158: V4.110 PIN seats (Laurence's ruling, 2026-12-11) - the PIN stops a child sending things off the phone, so choosing the backup folder and sending the log keep it, while Allow (waiting copies through) and Repair (only puts things back) carry none. Allow with no folder yet must route to the PIN'd first choice, never straight to the picker.
+{if(/requirePin/.test(String(bkAllowAsk))||/requirePin/.test(String(bkRepairAsk)))add('158 Allow or Repair asks for the PIN again','bk');
+ if(!/requirePin/.test(String(bkChooseAsk))||!/requirePin/.test(String(bkSendLogAsk)))add('158 choose-folder or send-log lost its PIN','bk');
+ if(/bkChooseFolder/.test(String(bkAllowAsk))||/bkChooseFolder/.test(String(bkAllow)))add('158 Allow reaches the folder picker without the PIN','bk')}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
