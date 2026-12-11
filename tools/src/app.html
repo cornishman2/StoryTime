@@ -142,8 +142,13 @@ button.chip{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .recprog i.c{outline:3px solid var(--gold);outline-offset:2px}
 .rectext{background:#161b45;border:2px solid var(--line);border-radius:20px;padding:18px;font-family:Georgia,serif;font-size:22px;line-height:1.5;min-height:160px}
 .recstep{font-family:inherit;font-size:14px;color:var(--gold);margin-bottom:8px;font-weight:700;letter-spacing:.3px}
-.recbtns{display:flex;justify-content:center;margin:18px 0 10px}
-.recbig{width:132px;height:132px;border-radius:50%;background:#c2416b;color:#fff;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(194,65,107,.45)}
+.recbtns{display:flex;justify-content:center;align-items:stretch;gap:14px;margin:18px 0 10px}
+.recstop{flex:1;max-width:210px;min-height:132px;border-radius:28px;background:var(--card);font-size:21px;font-weight:800;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.recstop small{font-size:15px;font-weight:600;color:var(--soft)}
+.recstop.fin{color:#2a1d00;background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 6px 22px rgba(255,184,77,.35)}
+.recstop.fin small{color:#5a4300}
+.recstop:disabled{opacity:.5}
+.recbig{flex:none;width:132px;height:132px;border-radius:50%;background:#c2416b;color:#fff;font-size:18px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(194,65,107,.45)}
 .recbig span{font-size:40px;line-height:1}
 .recbig.on{background:#e8475c;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
@@ -343,7 +348,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.108';
+const APP_VERSION = '4.109';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4495,6 +4500,8 @@ function recordHtml() {
       <div class="rectext"><div class="recstep">${i === -1 ? 'First, read the title' : 'Part ' + (i + 1) + ' of ' + n}</div>${esc(recText(i))}</div>
       <div class="recbtns">
         <button class="recbig ${rec.on ? 'on' : ''}" onclick="${rec.on ? 'recStop()' : 'recStart()'}"><span>${rec.on ? '■' : '●'}</span>${rec.on ? 'Stop' : rec.have[i] ? 'Read again' : 'Record'}</button>
+        ${done >= n + 1 && !rec.on ? `<button class="recstop fin" onclick="recFinish()">✓ Finished<small>keep this story</small></button>`
+          : `<button class="recstop" ${done && !rec.on ? '' : 'disabled'} onclick="recFinish()">Stop for now<small>and finish later</small></button>`}
       </div>
       <div class="recrow">
         <button class="btn" ${i === -1 ? 'disabled' : ''} onclick="recGoto(${i - 1})">◀ Previous</button>
@@ -4502,8 +4509,6 @@ function recordHtml() {
         <button class="btn" ${i >= n - 1 || rec.on ? 'disabled' : ''} onclick="recGoto(${i + 1})">Next ▶</button>
       </div>
       <p class="recdone">${done >= n + 1 ? '🎉 Every part is recorded' : `${done} of ${n + 1} parts recorded`}</p>
-      ${done >= n + 1 && !rec.on ? `<button class="go" onclick="recFinish()">✓ Finished: keep this story</button>`
-        : `<button class="alt" ${done && !rec.on ? '' : 'disabled style="opacity:.5"'} onclick="recFinish()">Stop for now, and finish later</button>`}
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:12px">Tap Record, read the words, then tap Stop. It moves on by itself. Any part you haven't recorded yet is read by the phone's voice.</p>`;
 }
 async function recStart() {

@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.108';
+const APP_VERSION = '4.109';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -4151,6 +4151,8 @@ function recordHtml() {
       <div class="rectext"><div class="recstep">${i === -1 ? 'First, read the title' : 'Part ' + (i + 1) + ' of ' + n}</div>${esc(recText(i))}</div>
       <div class="recbtns">
         <button class="recbig ${rec.on ? 'on' : ''}" onclick="${rec.on ? 'recStop()' : 'recStart()'}"><span>${rec.on ? '■' : '●'}</span>${rec.on ? 'Stop' : rec.have[i] ? 'Read again' : 'Record'}</button>
+        ${done >= n + 1 && !rec.on ? `<button class="recstop fin" onclick="recFinish()">✓ Finished<small>keep this story</small></button>`
+          : `<button class="recstop" ${done && !rec.on ? '' : 'disabled'} onclick="recFinish()">Stop for now<small>and finish later</small></button>`}
       </div>
       <div class="recrow">
         <button class="btn" ${i === -1 ? 'disabled' : ''} onclick="recGoto(${i - 1})">◀ Previous</button>
@@ -4158,8 +4160,6 @@ function recordHtml() {
         <button class="btn" ${i >= n - 1 || rec.on ? 'disabled' : ''} onclick="recGoto(${i + 1})">Next ▶</button>
       </div>
       <p class="recdone">${done >= n + 1 ? '🎉 Every part is recorded' : `${done} of ${n + 1} parts recorded`}</p>
-      ${done >= n + 1 && !rec.on ? `<button class="go" onclick="recFinish()">✓ Finished: keep this story</button>`
-        : `<button class="alt" ${done && !rec.on ? '' : 'disabled style="opacity:.5"'} onclick="recFinish()">Stop for now, and finish later</button>`}
       <p style="text-align:center;color:var(--soft);font-size:15px;margin-top:12px">Tap Record, read the words, then tap Stop. It moves on by itself. Any part you haven't recorded yet is read by the phone's voice.</p>`;
 }
 async function recStart() {

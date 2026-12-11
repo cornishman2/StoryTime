@@ -766,5 +766,9 @@ if(!/\{duckListen\}/.test(String(D153.worryHelper||'')))add('153 the reassurance
 {if(typeof bkChooseFolder!=='function'||typeof bkCopyPending!=='function'||typeof bkRepairGo!=='function'||typeof bkBannerHtml!=='function'||typeof bkSoftRender!=='function'||typeof lgKeepForms!=='function')add('156 backup-folder machinery missing','bk');
  if(typeof BK_SUBS==='undefined'||BK_SUBS.join(',')!=='Recordings,Stories,Settings,Log')add('156 backup subfolders changed','BK_SUBS');
  if(typeof BK_SUPPORT==='undefined'||BK_SUPPORT!=='support.fairystory@gmail.com')add('156 log support address changed','BK_SUPPORT')}
+// 157: V4.109 record pair - "Stop for now" stands beside the Record button in the same row (Laurence missed it below, 2026-12-11), and the finished form takes the same seat.
+{const rh=String(recordHtml);const bi=rh.indexOf('recbig'),si=rh.indexOf('recstop'),ri=rh.indexOf('recrow');
+ if(!(bi>=0&&si>bi&&ri>si))add('157 stop-for-now not beside the record button','recordHtml');
+ if(!/recstop fin/.test(rh)||!/Stop for now/.test(rh))add('157 record pair words changed','recordHtml')}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
