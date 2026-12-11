@@ -3299,57 +3299,113 @@ const KIT_LITTLE = {
             label: "Little Lost Alien",
             emoji: "👽",
             title: "{Name} and the Little Lost Alien",
-            songFor: "a mystery",   // V4.83: the refrain's introduction names the undertaking (Laurence's reader pass), never the blanket "journey"
+            songFor: "getting Pling home",   // V4.113: the refrain's introduction names the undertaking, as the finished tellings do
+            premise: "{Name} had planned an evening trip {inPlace}. Their friend {helperName} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. Then they would watch for the first star.",   // V4.113 lessons-applied pass: the premise stands before the journey - a planned evening, the guide promised and watching, a tour promised, and the first star to watch for, so the starlight the ship needs is planted before Pling lands and the clock is honest everywhere
+            premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would look after {Name} as it grew dark.",   // V4.113: the grown-up's real work, stated in the premise and shown on the path and at the spaceship - nobody is furniture, and the child still has the idea
+            papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely together.",   // V4.113: the premise's promise shown before the guide is met, in sequence
+            seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}."],   // V4.113: the guide is met as the premise arranged - watching, with the tour as the stated purpose; no invitation before a problem exists, and no bare join
+            seedAfterPapaTour: true,
+            noHelperTag: true,
+            noFeel: true,   // V4.113: no generic feelings beat at the puzzle - the worry names its feared thing instead (worryPapa below)
+            noWander: true,   // V4.113: the guide's tour carries the wonder; a stock wander line would say the sights twice
+            tourByPlace: {   // V4.113: the keeper's tour at every alien place, fitted to the place, wonder only, one picture per place (Laurence's ruling, 2026-12-11: keep complexity low until the adventures are finished); it ends at the star-watching, and the guide's wish jar is introduced here, before it is needed
+                garden: "{helperName} showed {tThem} around the garden. First came the apple tree. Its branches spread wide overhead. Then came the old shed. Its door stood open. Last came the vegetable patch. Green rows marched away in lines. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                park: "{helperName} showed {tThem} around the park. First came the swings. They creaked gently in the breeze. Then came the big slide. It shone in the light. Last came the bandstand. Its roof was painted red. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                forest: "{helperName} showed {tThem} around the forest. First came a mossy log. Tiny mushrooms grew along it. Then came a pile of crunchy leaves. They rustled underfoot. Last came the roots of a big oak tree. They curled like sleeping snakes. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                river: "{helperName} showed {tThem} around the river. First came the little wooden jetty. Little boats bobbed beside it. Then came the old willow tree. Its leaves trailed in the river. Last came the tall reeds. They whispered in the breeze. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                beach: "{helperName} showed {tThem} around the beach. First came a rock pool. Tiny fish darted in it. Then came a big sandcastle. Its towers stood up bravely. Last came a heap of seaweed. It smelled of the sea. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                farm: "{helperName} showed {tThem} around the farm. First came the big red barn. Its doors stood wide open. Then came the hay bales. They smelled sweet and dry. Last came the muddy duck pond. Ducks paddled round and round. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                zoo: "{helperName} showed {tThem} around the zoo. First came the penguin pool. Penguins slid in, one by one. Then came the elephant house. An elephant flapped its great ears. Last came the monkey trees. Tails curled round the branches. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                mountain: "{helperName} showed {tThem} around the mountain. First came a mossy boulder. It was soft as a cushion. Then came a little mountain stream. It sparkled over the stones. Last came a patch of purple heather. Bees hummed over it. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                desert: "{helperName} showed {tThem} around the desert. First came a tall cactus. It wore a pink flower. Then came a golden sand dune. Its top curved like a wave. Last came a smooth red rock. It was warm from the sun. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                jungle: "{helperName} showed {tThem} around the jungle. First came a giant leaf. It was big as an umbrella. Then came a twisty vine. It curled round and round. Last came a big hollow log. Something rustled inside it. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                northpole: "{helperName} showed {tThem} around the North Pole. First came a big snowdrift. It sparkled in the light. Then came a sparkly ice cave. Its walls shone blue. Last came a frozen pond. It was smooth as glass. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                france: "{helperName} showed {tThem} around the little town. First came the Eiffel Tower. It stood tall over the roofs. Then came the little bakery. Warm rolls steamed inside. Last came the old carousel by the river. Its horses went round and round. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                australia: "{helperName} showed {tThem} around the bush. First came a big gum tree. Its bark peeled in ribbons. Then came the golden beach. Waves curled in, one by one. Last came the edge of the bush. Birds called from the leaves. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                kenya: "{helperName} showed {tThem} around the grassland. First came a big acacia tree. Its shade spread wide. Then came the watering hole. Animals drank at the edge. Last came the tall golden grass. It whispered in the wind. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                japan: "{helperName} showed {tThem} around the garden. First came the cherry blossom trees. Petals drifted down like snow. Then came the little red bridge. It curved over the water. Last came the koi pond. Orange fish glided underneath. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                usa: "{helperName} showed {tThem} around the town. First came the Statue of Liberty. She held her torch high. Then came a big yellow taxi. It beeped in the traffic. Last came a diner with shiny red seats. Milkshakes stood tall and pink. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                faraway: "{helperName} showed {tThem} around {place}. First came {spot1}. Then came {spot2}. Last came {spot3}. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                dino: "{helperName} showed {tThem} around the valley. First came the giant ferns. They waved over their heads. Then came the warm springs. Bubbles rose, one by one. Last came a big nest of speckled eggs. It was warm and still. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                fairyland: "{helperName} showed {tThem} around Fairy Land. First came a ring of toadstools. Tiny lights danced there. Then came a little chocolate stream. It smelled sweet and warm. Last came a bush covered in sweets. They glittered in the light. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                giantland: "{helperName} showed {tThem} around Giant Land. First came a daisy as tall as a tree. Its petals shone white. Then came a giant's welly boot. It stood taller than a house. Last came a pebble as big as a house. It was smooth and round. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                witchland: "{helperName} showed {tThem} around Witch Land. First came a bubbling cauldron. Purple bubbles popped on top. Then came a crooked chimney. It leaned a little sideways. Last came a pumpkin patch. Pumpkins glowed orange in rows. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                pudding: "{helperName} showed {tThem} around Pudding Land. First came a wobbly jelly hill. It trembled when they laughed. Then came the warm custard river. Custard rippled, warm and golden. Last came a heap of fluffy marshmallows. They were soft as pillows. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                moon: "{helperName} showed {tThem} around the Moon. First came a silver crater. Its edge shone pale. Then came a sparkly moon-rock. It glittered in the dust. Last came a little dusty hill. Footprints marked the way up. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                space: "{helperName} showed {tThem} around the tiny planet. First came a ring of shining space dust. It sparkled all around. Then came a twinkly comet tail. It streamed past slowly. Last came a bumpy purple space rock. It was smooth to touch. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\"",
+                planet: "{helperName} showed {tThem} around Planet Wobble. First came the giant purple jelly-tree. It wobbled in the breeze. Then came the bubbling pink pond. Bubbles popped, one by one. Last came a crater full of glowing pebbles. They shone like little lamps. {helperName} carried a little glass jar. \"For wishes,\" {hshe} said. \"You never know.\""
+            },
+            leadBack: {   // V4.113: the guide leads the party back to the way out, and the goodbye is said there in person; never signs left behind, never a wave at the spot
+                garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
+                park: { secret: "back along the park path to the big iron gates", other: "back along the park path to the park gate" },
+                forest: { secret: "back along the forest path to the little round door", other: "back along the forest path to the edge of the forest" },
+                river: { secret: "back along the towpath to the little wooden jetty", other: "back along the towpath to the little wooden jetty" },
+                beach: { secret: "back along the sandy path to the clam-shell door", other: "back along the sandy path to the cliff path" },
+                farm: { secret: "back along the farm lane to the farm gate", other: "back along the farm lane to the farm gate" },
+                zoo: { secret: "back along the zoo path to the big wooden gate", other: "back along the zoo path to the zoo gate" },
+                mountain: { secret: "back along the mountain path to the way out", other: "back along the mountain path to the way out" },
+                desert: { secret: "back along the desert track to the way out", other: "back along the desert track to the way out" },
+                jungle: { secret: "back along the jungle path to the way out", other: "back along the jungle path to the way out" },
+                northpole: { secret: "back along the snowy path to the way out", other: "back along the snowy path to the way out" },
+                france: { secret: "back along the little lane to the way out", other: "back along the little lane to the way out" },
+                australia: { secret: "back along the dusty track to the way out", other: "back along the dusty track to the way out" },
+                kenya: { secret: "back along the grassland path to the way out", other: "back along the grassland path to the way out" },
+                japan: { secret: "back along the garden path to the way out", other: "back along the garden path to the way out" },
+                usa: { secret: "back along the pavement to the way out", other: "back along the pavement to the way out" },
+                faraway: { secret: "back along the sparkly path to the way out", other: "back along the sparkly path to the way out" },
+                dino: { secret: "back along the valley path to the way out", other: "back along the valley path to the way out" },
+                fairyland: { secret: "back along the fairy path to the big, heavy door", other: "back along the fairy path to the edge of Fairyland" },
+                giantland: { secret: "back along the giant path to the way out", other: "back along the giant path to the way out" },
+                witchland: { secret: "back along the crooked path to the creaky iron gate", other: "back along the crooked path to the edge of Witch Land" },
+                pudding: { secret: "back along the pudding path to the chocolate door", other: "back along the pudding path to the edge of Pudding Land" },
+                moon: { secret: "back across the dusty path to the silver rocket", other: "back across the dusty path to the silver rocket" },
+                space: { secret: "back along the path of space dust to the silver rocket", other: "back along the path of space dust to the silver rocket" },
+                planet: { secret: "back along the wobbly path to the round silver door", other: "back along the wobbly path to the edge of Planet Wobble" }
+            },
+            worryPapa: "\"What if we can't get Pling home?\" whispered {oneName}. {papa} put a kind hand on {oneNameHis} shoulder. \"Then we shall keep mending together,\" {papaHe} said. \"And we shall watch for her mummy's light.\"",   // V4.113: the worry names the feared thing, and the grown-up reassures her in kind - mending, and watching for the light
+            worryHelper: "\"What if we can't get Pling home?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep mending together,\" {hshe} said. \"And we shall watch for her mummy's light.\"",
             start: [
-                "Bump! Something small and round and shiny landed by {spot1}, with a puff of glittery smoke. A little door opened, and out climbed a tiny green alien called Pling. Pling had three eyes and two wiggly antennae. \"Oh dear,\" said Pling, in a voice like a squeaky toy. \"My spaceship has broken, and I don't know how to get home. And my mummy will be waiting for me.\"",
-                "By {spot1}, {Name} found a little round spaceship, no bigger than a wheelbarrow. One of its wings was bent. Sitting on top was a tiny alien called Pling, with three eyes and two wiggly antennae. Pling looked very sad. \"My spaceship won't go,\" sniffed Pling. \"And my mummy will be waiting for me.\""
-            ],
+                "Then they stopped to watch for the first star. Bump! Something small and round landed by {spot3}. It landed with a puff of glittery smoke. A little door opened. Out climbed a tiny green alien. \"Hello,\" said the alien, in a squeaky toy voice. \"My name is Pling.\" Pling had three eyes. Pling had two wiggly antennae. \"My spaceship has broken,\" said Pling. \"I don't know how to get home. And my mummy will be waiting for me.\""
+            ],   // V4.113: one proven start - the landing, staged in short sentences that hurry at the discovery; the found-sitting start, which arrived nowhere, is killed
             search: [
-                "So {tThey} looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
-                "They looked high and low, and at last, there it was: the big red button, shining by {spot2}! But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
-            ],
+                "So {tThey} looked all round the little spaceship. One wing was bent. The big red button had popped right off. {alienHold} Pling's antennae wiggled to the song. They wiggled this way and that. Pling held them still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched {Name}.",
+                "They looked high and low for the button. At last, there it was. The big red button shone by {spot2}. {oneName} picked it up carefully. But one thing was still missing. \"She runs on starlight,\" said Pling sadly. \"There is hardly a blink left in her.\" Pling's antennae turned to the sky. They turned to the first bright star."
+            ],   // V4.113: the laugh is Pling's antennae - they dance to the song, and her three eyes each watch something different; the trait does story work too, turning to the star the ship is asking for
             helper: [
-                "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look: a star is shining, and your ship just blinked at it. Faint as you like, it was trying to answer.\" And {hshe} went off and came back with a jar, for wishes. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"All these years I have made wishes at that star, and never once thought of catching it.\"",
-                "{helper} came by, carrying a jar. \"There's a star!\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
-            ],
+                "{helperName} looked up too. \"Look at Pling's antennae,\" {hshe} said. \"They keep turning to that star. And your ship just blinked at it. Faint as you like, it was trying to answer.\" Pling's antennae wiggled faster and faster."
+            ],   // V4.113: the guide brings data, not a sudden arrival with a jar and not a confirmation; the jar was introduced on the tour, and the child works out what to do with it
             solve: [
-                "So they held up the jar. The star dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! Then they gently bent the wing back. They bent it until it was nice and straight. They pressed the red button back into place: click! \"Thank you!\" said Pling, waving both antennae. And with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. From very far away came one last blink, blink. Then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\""
-            ],
+                ["{oneName2} watched Pling's antennae turn again. \"She is asking the star for light,\" {oneName2he} whispered. {oneName} looked at the little jar. \"The wish jar!\" said {oneName}. \"Hold it up. Catch the sparkle!\" \"Catch starlight in a wish jar!\" said {helperName}. \"All these years I have made wishes. I never once thought of catching one.\" {helperName} held the jar up high. The star dropped one sparkle in. It shone like a tiny lamp.",
+                 "Pling poured the sparkle into the spaceship. Blink, blink, blink went the lights! {Name} bent the wing back gently. {oneName} pressed the red button in. Click! Pling's antennae wiggled with joy. They wiggled so fast they tied in a bow. \"Thank you!\" said Pling. {oneName2} untied the bow very gently. Then Pling climbed in. Whoosh! The little spaceship zoomed away. It left a trail of twinkles behind it. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. \"Blink, blink,\" said {oneName}. \"Home safe.\""]
+            ],   // V4.113: one proven solve in two paragraphs - observation, datum, child's idea; the wish jar pays off, the antennae's dance pays off in the bow, and the keeper line is the child's
             step: "a bright star, twinkling just above {spot3}",
             steps: [
                 "a bright star, twinkling just above {spot3}",
                 "a tiny sparkle of starlight, shining in the sky"
             ],
             powerStep: "the little spaceship's light, blinking on and off",
-            // V4.11: the engine-try bang setback is extinct (Muse takeover, Step 3 loop 3): Pling tried the engine after the inspection had found the button popped off and before any mending - a try staged out of order.
             setback: [
-                "Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry, and my dinner is all the way at home.\" So {Name} dug deep into {his} {pocket}. {Name} found a little snack. The snack was saved for just such an emergency. Pling nibbled it gratefully. The rumbling stopped. Pling felt much better."
+                "Then Pling's tummy rumbled, very loudly. \"Oh dear,\" said Pling. \"I am so hungry. My dinner is all the way at home.\" {oneName} dug deep into {oneNameHis} pocket. There was a little snack inside. It was saved for just such an emergency. Pling nibbled it gratefully. The rumbling stopped. Pling's antennae wiggled happily."
             ],
-            alone: {
-                search: [
-                    "So {tThey} looked all round the little spaceship. One of the wings was bent, and the big red button had popped right off.",
-                    "They looked high and low, and at last {Name} spotted the big red button, shining by {spot2}. But one thing was still missing. \"She runs on starlight,\" said Pling sadly, \"and there is hardly a blink of it left in her.\""
-                ]
-            },
             stay: true,
-            strong: "{Name} pushed the bent wing with {his} super strength, gently, gently, and it moved, just a tiny bit. \"It's loosening!\" said Pling, and all three of its eyes shone. \"But it isn't straight yet.\"",
+            strong: "{Name} pushed the bent wing with {his} super strength. {He} pushed gently, gently. The wing moved, just a tiny bit. \"It's loosening!\" said Pling. All three of her eyes shone. \"But it isn't straight yet.\"",
             refrain: [
-                "\"Beep, boop, zoom, zoom,\" said {Name}. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, zoom, zoom,\" said {Name}, patting the little spaceship. \"We'll get you home, and soon, soon, soon!\"",
-                "\"Beep, boop, blink, blink,\" whispered {Name}, watching the little spaceship blink away. \"Home safe, home safe, beneath the moon!\""
-            ],
+                "\"Beep, boop, zoom, zoom,\" sang {NameAll}. \"We'll get you home, and soon, soon, soon!\"",
+                "\"Beep, boop, zoom, zoom,\" sang {NameAll} again. \"We'll get you home, and soon, soon, soon!\"",
+                "\"Beep, boop, blink, blink,\" sang {NameAll} very softly. \"Home safe, home safe, beneath the moon!\""
+            ],   // V4.113: sung, not said, at every appearance; the third is meant to be different
             hard: "The wing was bent, the button was missing, and Pling was getting very sad.",
             part: "Helping Pling get home?",
             waitFor: "the spaceship to be mended",
-            fly: "{Name} flew all the way round the little spaceship, looking at it from every side. \"The wing is the only bend,\" {he} called down. \"And I can see just where the button goes!\"",
+            fly: "{Name} flew all the way round the little spaceship. {He} looked at it from every side. \"The wing is the only bend,\" {he} called down. \"And I can see just where the button goes!\"",
             // V4.67: BX - Witch Land is stormy until its own settle paragraph stops the rain, so at Witch Land the star is seen through a gap in the clouds, in the helper pieces, the solve and the step
             "at": {"witchland": {
                 "helper": [
-                    "{helper} came to see what the fuss was about. \"A spaceship!\" {hshe} said. \"I can't mend spaceships. But look! The clouds have opened, just a crack. A star is shining through, and your ship just blinked at it. Faint as you like, it was trying to answer.\" And {hshe} went off and came back with a jar, for wishes. \"It's asking for starlight!\" said {Name}. \"The jar! Hold it up to the star, and catch the sparkle!\" \"Catch starlight in a jar!\" said {helper}. \"All these years I have made wishes at that star, and never once thought of catching it.\"",
-                    "{helper} came by, carrying a jar. \"There's a star, through a gap in the clouds!\" {hshe} said, looking up. \"Make a wish!\" \"I don't need a wish,\" said {Name} suddenly. \"I need its light! She runs on starlight, and she is nearly out of it. The jar, quick: hold it up to the star, and catch the sparkle!\" \"Catch it in a jar,\" said {helper}, holding it up, amazed. \"All these years I have made wishes at that star, and never once thought of catching it.\""
+                    "{helperName} looked up too. \"Look at Pling's antennae,\" {hshe} said. \"They keep turning to the clouds. The clouds have opened, just a crack. A star is shining through it. And your ship just blinked at it. Faint as you like, it was trying to answer.\" Pling's antennae wiggled faster and faster."
                 ],
                 "solve": [
-                    "So they held up the jar. Through the gap in the clouds, the star dropped a sparkle of starlight right into it. Pling poured it into the spaceship, and the lights went blink, blink, blink! Then they gently bent the wing back. They bent it until it was nice and straight. They pressed the red button back into place: click! \"Thank you!\" said Pling, waving both antennae. And with a whoosh, the little spaceship zoomed away, leaving a trail of twinkles behind it. From very far away came one last blink, blink. Then, further still, a bigger light blinked back: Pling's mummy, awake and watching. \"Blink, blink,\" said {Name}. \"Home safe.\""
+                    ["{oneName2} watched Pling's antennae turn again. \"She is asking the star for light,\" {oneName2he} whispered. {oneName} looked at the little jar. \"The wish jar!\" said {oneName}. \"Hold it up. Catch the sparkle!\" \"Catch starlight in a wish jar!\" said {helperName}. \"All these years I have made wishes. I never once thought of catching one.\" {helperName} held the jar up high. Through the gap in the clouds, the star dropped one sparkle in. It shone like a tiny lamp.",
+                     "Pling poured the sparkle into the spaceship. Blink, blink, blink went the lights! {Name} bent the wing back gently. {oneName} pressed the red button in. Click! Pling's antennae wiggled with joy. They wiggled so fast they tied in a bow. \"Thank you!\" said Pling. {oneName2} untied the bow very gently. Then Pling climbed in. Whoosh! The little spaceship zoomed away. It left a trail of twinkles behind it. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. \"Blink, blink,\" said {oneName}. \"Home safe.\""]
                 ],
                 "step": "a bright star, twinkling through a gap in the clouds",
                 "steps": [
