@@ -762,5 +762,9 @@ if((kit.mishearNames||{}).frankie!=='Hankie')add('153 Frankie does not mishear a
 if(!/\{duckYours\}/.test(String((D153.helperDeaf||[])[0]||'')))add('153 the deaf datum carries no wrong-name address','kit.problems.duckling.helperDeaf');
 if(!/\{duckListen\}/.test(String(D153.worryHelper||'')))add('153 the reassurance carries no wrong-name address','kit.problems.duckling.worryHelper')}
 {const J151=JSON.stringify(kit);if(/smelled cool and green/.test(J151))add('151 the smell of green is back in the pieces','kit');if(/came along with \{tThem\}/.test(J151))add('151 a bare seed join is back in the pieces','kit');if(/That's it exactly/.test(J151))add('151 the helper exact-confirmation is back in the pieces','kit');const D151=kit.problems.duckling||{};if(!D151.tourByPlace||!D151.hideByPlace||!D151.worryPapa)add('151 the duckling tour/hiding/worry pieces are missing','kit.problems.duckling')}
+// 156: V4.108 backup folder - the machinery stands: folder choice, verified copies, repair by bracket ID, lapse banner, and the V3.24 class fixes (soft render, keep typed text). Story text itself is untouched by this build; the other classes prove it.
+{if(typeof bkChooseFolder!=='function'||typeof bkCopyPending!=='function'||typeof bkRepairGo!=='function'||typeof bkBannerHtml!=='function'||typeof bkSoftRender!=='function'||typeof lgKeepForms!=='function')add('156 backup-folder machinery missing','bk');
+ if(typeof BK_SUBS==='undefined'||BK_SUBS.join(',')!=='Recordings,Stories,Settings,Log')add('156 backup subfolders changed','BK_SUBS');
+ if(typeof BK_SUPPORT==='undefined'||BK_SUPPORT!=='support.fairystory@gmail.com')add('156 log support address changed','BK_SUPPORT')}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

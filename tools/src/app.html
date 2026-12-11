@@ -343,7 +343,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.107';
+const APP_VERSION = '4.108';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -363,8 +363,11 @@ const CHILD_COLOURS = ['#ff9db3', '#8ee0c1', '#9fc2ff', '#ffd27a', '#d3a6ff', '#
 // ---------------------------------------------------------------------
 const LS = {
     get(k, d) { try { const v = localStorage.getItem('st_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('st_' + k, JSON.stringify(v)); } catch (e) { toast('The phone is out of space'); } }
+    set(k, v) { try { localStorage.setItem('st_' + k, JSON.stringify(v)); if (['saved', 'settings', 'folders', 'tonight'].includes(k)) localStorage.setItem('st_mirror_' + k, JSON.stringify(v)); } catch (e) { toast('The phone is out of space'); } }
 };
+// V4.108: small data carries a second copy in localStorage (as Detekta's digs do). If the
+// first copy is ever cleared or damaged, the mirror puts the family back before anything reads it.
+try { ['settings', 'saved', 'folders', 'tonight'].forEach(k => { let ok = false; try { ok = localStorage.getItem('st_' + k) != null && JSON.parse(localStorage.getItem('st_' + k)) != null; } catch (e) {} if (!ok && localStorage.getItem('st_mirror_' + k) != null) localStorage.setItem('st_' + k, localStorage.getItem('st_mirror_' + k)); }); } catch (e) {}
 const DEFAULTS = { mode: 'little', children: [], useName: true, voice: '', rate: 0.85, fontSize: 21, reader: '', papa: { name: '', pron: 'he' } };
 let S = Object.assign({}, DEFAULTS, LS.get('settings', {}));
 delete S.papaJoke; (S.children || []).forEach(c => delete c.joke);   // V4.84: the bit fat joke is retired everywhere (Laurence's ruling, 2026-12-09) - a family's saved joke switch is dropped on load and never read again; their World is otherwise untouched
@@ -374,7 +377,7 @@ if (S.childName != null) {
     if (S.childName.trim()) S.children = [{ id: newId('k'), name: S.childName.trim(), pron: S.childPron || 'she', pet: S.pet || { name: '', kind: 'puppy', pron: 'he' }, limit: S.limit || 0 }];
     delete S.childName; delete S.childPron; delete S.pet; delete S.limit;
 }
-function saveSettings() { syncPapa(); LS.set('settings', S); }
+let _setHash = ''; function saveSettings() { syncPapa(); LS.set('settings', S); try { const h = bkHash(JSON.stringify(S)); if (_setHash && h !== _setHash) { bkLog('Settings', '', '', (S.children || []).length + ' people', '', 'changed'); bkCopySoon(); } _setHash = h; } catch (e) {} }
 /** V3.25: the grown-up who comes along on the children's adventures is one of the People (a grown-up, ticked "comes along").
     S.papa is that person (the same object), so the story engine reads them as before. */
 const kidsList = () => S.children.filter(c => !(c.along && c.adult));   // the people who can listen and be heroes: everyone except the grown-up who comes along
@@ -1843,7 +1846,7 @@ function storyMins(paras) { const w = paras.join(' ').split(/\s+/).length; retur
 // Screens
 // ---------------------------------------------------------------------
 let screen = 'home', cur = null, choice = Object.assign({ heroes: [], themes: [], length: 'short' }, LS.get('choice', {})), pinOk = false, pinNext = null;
-function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); }
+function go(s) { paused = false; stopReading(); nightOffQuiet(); if (screen === 'record' && s !== 'record') recClose(); screen = s; render(); window.scrollTo(0, 0); if (s === 'saved' || s === 'home' || s === 'grown') bkCopySoon(); }
 const TAB_SCREENS = ['home', 'saved', 'build', 'classics', 'grown', 'who', 'story', 'allset', 'people', 'world'];
 function tabsHtml() {
     const on = { story: ['story'], build: ['build'], saved: ['saved', 'home', 'classics'], grown: ['grown', 'who'], people: ['people'], world: ['world'] };
@@ -1932,7 +1935,7 @@ function backupNote() {
 async function backupNow() {
     toast('Making the backup...');
     try {
-        const ls = {}; Object.keys(localStorage).filter(k => k.startsWith('st_') && k !== 'st_lastBackup').forEach(k => { ls[k] = localStorage.getItem(k); });
+        const ls = {}; Object.keys(localStorage).filter(k => k.startsWith('st_') && k !== 'st_lastBackup' && !k.startsWith('st_mirror_')).forEach(k => { ls[k] = localStorage.getItem(k); });
         const files = await allFiles(), parts = [`{"app":"StoryTime","backup":1,"version":${JSON.stringify(APP_VERSION)},"made":${Date.now()},"ls":${JSON.stringify(ls)},"files":[`];
         let size = 0;
         for (let i = 0; i < files.length; i++) { const [k, b] = files[i]; size += b.size || 0;
@@ -1942,7 +1945,7 @@ async function backupNow() {
         const file = new File(parts, `Story Fairy backup ${day}.json`, { type: 'application/json' });
         const recs = saved.filter(s => s.voice).length, pics = saved.filter(s => s.pic).length;
         await shareFile(file, 'Story Fairy backup', `Story Fairy backup, ${day}: ${saved.length} stories, ${recs} with recordings, ${pics} with pictures.`);
-        LS.set('lastBackup', Date.now()); render();
+        LS.set('lastBackup', Date.now()); bkLog('Backup', '', file.name, saved.length + ' stories', file.size, 'one-file backup made'); render();
         toast(`Backup made (${(file.size / 1048576).toFixed(1)} MB). Keep it somewhere safe, like Google Drive.`);
     } catch (e) { toast("Couldn't make the backup: " + (e && e.message ? e.message : 'unknown problem')); }
 }
@@ -1964,20 +1967,486 @@ async function restoreFrom(f) {
             const d = await db();
             await new Promise(res => { const t = d.transaction('audio', 'readwrite'); t.objectStore('audio').clear(); t.oncomplete = res; t.onerror = res; });
             for (const x of pack.files) { if (x && typeof x.k === 'string' && typeof x.d === 'string') await audioPut(x.k, b64ToBlob(x.d, x.t || '')); }
-            localStorage.setItem('st_lastBackup', JSON.stringify(pack.made || Date.now()));
+            ['st_bkcopied', 'st_bkknown', 'st_bkremoved'].forEach(k => localStorage.removeItem(k)); localStorage.setItem('st_lastBackup', JSON.stringify(pack.made || Date.now()));
             toast('Restored'); setTimeout(() => location.reload(), 600);
         } catch (e) { toast("Couldn't restore: " + (e && e.message ? e.message : 'unknown problem')); }
     }, true);
 }
 function resetAsk() {
-    sheet('Wipe Story Fairy and start again?', 'Everything in Story Fairy on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone.', 'Wipe and start again', async () => {
+    sheet('Wipe Story Fairy and start again?', 'Everything in Story Fairy on this phone will be deleted: the children, settings, saved stories, <b>your recordings</b> and pictures. This can’t be undone.<br><br>Copies in the backup folder in Downloads are <b>not</b> deleted. Choose that folder again afterwards and Repair can bring things back.', 'Wipe and start again', async () => {
         stopReading();
         Object.keys(localStorage).filter(k => k.startsWith('st_')).forEach(k => localStorage.removeItem(k));
         try { if (_db) { _db.close(); _db = null; } } catch (e) {}
         try { await new Promise(res => { const r = indexedDB.deleteDatabase('storytime'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (e) {}
+        try { await new Promise(res => { const r = indexedDB.deleteDatabase('story-fairy-backup-folder'); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (e) {}
         location.reload();
     }, true);
 }
+
+// =====================================================================
+// V4.108: the backup folder (Laurence, 2026-12-11, after Detekta lost
+// every photo when Chrome cleared website storage on a nearly full
+// phone; Claude's Detekta V3.27 pattern, proved on Laurence's phone).
+// One tap chooses Downloads/Story Fairy; recordings, story text files,
+// pictures and family settings are copied there, each copy read back
+// and size-checked. A log is kept on the phone first and written to
+// the folder when it can be. Deleting in the app never touches the
+// folder; Repair puts back what is lost, and deleted things only with
+// an explicit tick. No folder API: the app behaves exactly as before.
+// =====================================================================
+const BK_SUBS = ['Recordings', 'Stories', 'Settings', 'Log'];
+const BK_SUPPORT = 'support.fairystory@gmail.com';
+let bkDir = null, bkState = 'unknown', bkBusy = false, bkLastError = '', bkPending = null, bkLost = 0, bkPersisted = null, bkStarted = false;
+const bkSupported = () => typeof window !== 'undefined' && typeof window.showDirectoryPicker === 'function';
+const bkSafe = s => String(s == null ? '' : s).replace(/[\\/:*?"<>|[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Story';
+const bkDay = t => { const d = new Date(t || Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const bkStamp = t => { const d = new Date(t || Date.now()); return bkDay(d) + ' ' + [d.getHours(), d.getMinutes(), d.getSeconds()].map(x => String(x).padStart(2, '0')).join(':'); };
+function bkHash(s) { let h = 5381; s = String(s); for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + ':' + s.length; }
+async function bkBlobHash(b) { try { const u = new Uint8Array(await b.arrayBuffer()); let h = 5381; const step = Math.max(1, Math.floor(u.length / 4096)); for (let i = 0; i < u.length; i += step) h = ((h * 33) ^ u[i]) >>> 0; return h.toString(36) + ':' + b.size; } catch (e) { return 'size:' + (b && b.size || 0); } }
+const bkCopied = () => LS.get('bkcopied', {});
+const bkRemoved = () => LS.get('bkremoved', { stories: {}, keys: {} });
+const bkExt = b => /png/.test((b && b.type) || '') ? '.png' : /wav/.test((b && b.type) || '') ? '.wav' : '.jpg';
+
+// ---- the log: kept on the phone first, written to Log/ when allowed ----
+function bkLog(type, folder, file, what, size, note) {
+    try {
+        const lines = LS.get('bklog', []);
+        lines.push([bkStamp(), type, folder || '', file || '', what || '', size == null ? '' : size, note || ''].map(v => { v = String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','));
+        while (lines.length > 3000) lines.shift();
+        LS.set('bklog', lines); LS.set('bklogunsent', (LS.get('bklogunsent', 0) || 0) + 1);
+        bkFlushLog();
+    } catch (e) {}
+}
+let bkLogChain = Promise.resolve();
+function bkFlushLog() {
+    bkLogChain = bkLogChain.then(async () => {
+        if (bkState !== 'ok' || !bkDir) return;
+        const unsent = LS.get('bklogunsent', 0) || 0; if (!unsent) return;
+        const lines = LS.get('bklog', []), fresh = lines.slice(-unsent);
+        const byDay = {}; fresh.forEach(l => { const d = l.slice(0, 10); (byDay[d] = byDay[d] || []).push(l); });
+        try {
+            const logDir = await bkDir.getDirectoryHandle('Log', { create: true });
+            for (const day of Object.keys(byDay)) {
+                const name = 'Story Fairy-' + day.slice(8, 10) + '.csv';
+                const fh = await logDir.getFileHandle(name, { create: true });
+                const old = await fh.getFile(); let head = '';
+                if (old.size) head = (await old.slice(0, 400).text()).split('\n')[1] || '';
+                const w = await fh.createWritable({ keepExistingData: true });
+                if (!old.size || head.slice(0, 10) !== day) { await w.truncate(0); await w.write('Date,Type,Folder,File,What,Size (bytes),Note\n'); }
+                else await w.seek(old.size);
+                await w.write(byDay[day].join('\n') + '\n'); await w.close();
+            }
+            LS.set('bklogunsent', Math.max(0, (LS.get('bklogunsent', 0) || 0) - unsent));
+        } catch (e) { if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) bkState = 'prompt'; }
+    }).catch(() => {});
+    return bkLogChain;
+}
+let bkErrors = 0;
+function bkError(msg) { if (++bkErrors > 30) return; bkLog('Error', '', '', '', '', String(msg || '').slice(0, 300)); }
+function bkSendLogAsk() {
+    requirePin(async () => {
+        bkLog('Log sent', '', '', '', '', 'to ' + BK_SUPPORT);
+        const csv = 'Date,Type,Folder,File,What,Size (bytes),Note\n' + LS.get('bklog', []).join('\n') + '\n';
+        const file = new File([csv], 'Story Fairy log ' + bkDay() + '.csv', { type: 'text/csv' });
+        await shareFile(file, 'Story Fairy log', 'Story Fairy log. Please send this to ' + BK_SUPPORT + ' so the problem can be looked at.');
+    }, 'Type your PIN to send the log');
+}
+
+// ---- the folder handle lives in its own tiny database (it cannot go in localStorage) ----
+function bkHandleDb() { return new Promise((res, rej) => { const r = indexedDB.open('story-fairy-backup-folder', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function bkLoadHandle() {
+    if (bkDir) return bkDir;
+    try { const d = await bkHandleDb(); bkDir = await new Promise(res => { const r = d.transaction('h').objectStore('h').get('dir'); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); }); } catch (e) { bkDir = null; }
+    return bkDir;
+}
+async function bkSaveHandle(dir) { try { const d = await bkHandleDb(); await new Promise(res => { const t = d.transaction('h', 'readwrite'); t.objectStore('h').put(dir, 'dir'); t.oncomplete = res; t.onerror = res; }); } catch (e) {} }
+async function bkRefreshState() {
+    if (!bkSupported()) { bkState = 'unsupported'; return bkState; }
+    await bkLoadHandle();
+    if (!bkDir) { bkState = 'none'; return bkState; }
+    try { bkState = (await bkDir.queryPermission({ mode: 'readwrite' })) === 'granted' ? 'ok' : 'prompt'; }
+    catch (e) { bkState = 'prompt'; }
+    if (bkState === 'ok') bkFlushLog();
+    return bkState;
+}
+async function bkWriteVerified(sub, name, blob) {
+    const dir = await bkDir.getDirectoryHandle(sub, { create: true });
+    const fh = await dir.getFileHandle(name, { create: true });
+    const w = await fh.createWritable(); await w.write(blob); await w.close();
+    const back = await fh.getFile();
+    return { ok: back.size === blob.size, size: back.size };
+}
+function bkChooseAsk() { requirePin(() => bkChooseFolder(), 'Type your PIN to choose the backup folder'); }
+async function bkChooseFolder() {
+    if (!bkSupported()) { toast('This browser cannot use a backup folder. The backup file still works.'); return; }
+    let picked;
+    try { picked = await window.showDirectoryPicker({ id: 'story-fairy-backup', mode: 'readwrite', startIn: 'downloads' }); }
+    catch (e) { if (e && e.name !== 'AbortError') toast("Couldn't open the folder picker: " + (e.message || e.name)); return; }
+    try {
+        bkDir = picked.name === 'Story Fairy' ? picked : await picked.getDirectoryHandle('Story Fairy', { create: true });
+        for (const sub of BK_SUBS) await bkDir.getDirectoryHandle(sub, { create: true });
+        await bkSaveHandle(bkDir); bkState = 'ok'; bkLastError = '';
+        try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+        const test = new Blob(['Story Fairy backup folder test\n'], { type: 'text/plain' });
+        const v = await bkWriteVerified('Log', 'folder-test.txt', test);
+        bkLog('Backup folder', 'Log', 'folder-test.txt', '', v.size, v.ok ? 'chosen and tested' : 'chosen, test size did not match');
+        toast(v.ok ? 'Backup folder ready. Copies will be kept in Downloads, in Story Fairy.' : 'Folder chosen, but the test copy did not check out.');
+        bkCopyPending(true);
+    } catch (e) { bkLastError = String(e && e.message || e); bkLog('Failed', '', '', 'choose backup folder', '', bkLastError); toast("Couldn't set up the backup folder: " + bkLastError); }
+    render();
+}
+function bkAllowAsk() { requirePin(() => bkAllow(), 'Type your PIN to allow the backup folder'); }
+async function bkAllow() {
+    if (!bkDir) return bkChooseFolder();
+    try {
+        if ((await bkDir.requestPermission({ mode: 'readwrite' })) === 'granted') {
+            bkState = 'ok'; bkLastError = ''; bkLog('Backup folder', '', '', '', '', 'allowed again');
+            toast('Thank you. Copies can be made again.'); bkCopyPending(true);
+        } else { bkState = 'prompt'; bkLog('Backup folder', '', '', '', '', 'allow refused'); toast('The folder was not allowed, so nothing can be copied yet.'); }
+    } catch (e) { bkLog('Failed', '', '', 'allow backup folder', '', String(e && e.message || e)); toast('Tap Allow again, or choose the folder in More, then Backup.'); }
+    render();
+}
+
+// ---- what there is to copy, and what is still waiting ----
+async function bkAudioKeys() {
+    try { const d = await db(); return await new Promise(res => { const r = d.transaction('audio').objectStore('audio').getAllKeys(); r.onsuccess = () => res(r.result || []); r.onerror = () => res([]); }); }
+    catch (e) { return []; }
+}
+function bkSnapshot() {
+    const ls = {};
+    ['settings', 'saved', 'folders', 'tonight', 'hidden', 'choice', 'who', 'welcomed'].forEach(k => { const v = localStorage.getItem('st_' + k); if (v != null) ls['st_' + k] = v; });
+    return { app: 'StoryTime', settingsSnapshot: 1, version: APP_VERSION, ls };
+}
+function bkStoryText(s) {
+    return s.title + '\n' + (s.voice && s.voice.by ? 'Read by ' + s.voice.by + '\n' : '') + '\n' + (s.paras || []).join('\n\n') + '\n';
+}
+async function bkItems() {
+    const keys = new Set(await bkAudioKeys()), items = []; bkLost = 0;
+    const dayOf = s => bkDay((s.hist && (s.hist.recorded || s.hist.saved || s.hist.made)) || s.time);
+    for (const s of saved) {
+        const text = bkStoryText(s);
+        const details = JSON.stringify(s);
+        items.push({ key: 'story:' + s.id, kind: 'story', folder: 'Stories', name: dayOf(s) + ' ' + bkSafe(s.title) + ' [story~' + s.id + '].txt', hash: bkHash(text + details), size: new Blob([text]).size, blob: () => new Blob([text], { type: 'text/plain' }), what: s.title,
+            extra: { folder: 'Stories', name: dayOf(s) + ' ' + bkSafe(s.title) + ' - details [details~' + s.id + '].json', blob: () => new Blob([details], { type: 'application/json' }) } });
+        if (s.voice && Array.isArray(s.voice.parts)) {
+            const by = bkSafe(s.voice.by || 'Grown-up');
+            for (const p of s.voice.parts) {
+                const k = s.id + '|' + p;
+                if (!keys.has(k)) { bkLost++; continue; }
+                const b = await audioGet(k); if (!b) { bkLost++; continue; }
+                items.push({ key: 'rec:' + k, kind: 'recording', folder: 'Recordings', name: dayOf(s) + ' ' + bkSafe(s.title) + ' - ' + by + ' - ' + (p === -1 ? 'title' : 'part ' + (p + 1)) + ' [rec~' + s.id + '~' + p + '].wav', hash: await bkBlobHash(b), size: b.size, blob: () => b, what: s.title });
+            }
+            const need = [-1].concat((s.paras || []).map((_, i) => i));
+            if (need.every(p => s.voice.parts.includes(p) && keys.has(s.id + '|' + p))) {
+                const partHashes = items.filter(x => x.key.startsWith('rec:' + s.id + '|')).map(x => x.hash).join(',');
+                items.push({ key: 'whole:' + s.id, kind: 'recording', folder: 'Recordings', name: dayOf(s) + ' ' + bkSafe(s.title) + ' - read by ' + by + ' [rec~' + s.id + '~whole].wav', hash: bkHash(partHashes), size: 0, whole: s, what: s.title });
+            }
+        }
+        const pics = [];
+        if (s.pic) pics.push([s.id + '|pic', 'picture']);
+        (s.morePics || []).forEach((p, i) => pics.push([p.k, 'picture ' + (i + 2)]));
+        for (const [k, label] of pics) {
+            if (!keys.has(k)) { bkLost++; continue; }
+            const b = await audioGet(k); if (!b) { bkLost++; continue; }
+            items.push({ key: 'pic:' + k, kind: 'picture', folder: 'Stories', name: dayOf(s) + ' ' + bkSafe(s.title) + ' - ' + label + ' [pic~' + k.replace(/\|/g, '~') + ']' + bkExt(b), hash: await bkBlobHash(b), size: b.size, blob: () => b, what: s.title });
+        }
+    }
+    const holders = [].concat(S.children || [], S.chars || [], Object.values(S.placePics || {}));
+    for (const h of holders) for (const p of (h.pics || [])) {
+        if (!keys.has(p.k)) { bkLost++; continue; }
+        const b = await audioGet(p.k); if (!b) { bkLost++; continue; }
+        items.push({ key: 'pic:' + p.k, kind: 'picture', folder: 'Stories', name: bkDay(p.t) + ' ' + bkSafe(h.name || 'Picture') + ' - picture [pic~' + p.k.replace(/\|/g, '~') + ']' + bkExt(b), hash: await bkBlobHash(b), size: b.size, blob: () => b, what: h.name || 'Picture' });
+    }
+    const snap = JSON.stringify(bkSnapshot());
+    items.push({ key: 'settings', kind: 'settings', folder: 'Settings', name: 'Story Fairy settings.json', hash: bkHash(snap), size: new Blob([snap]).size, blob: () => new Blob([JSON.stringify(Object.assign({ made: Date.now() }, bkSnapshot()), null, 1)], { type: 'application/json' }), what: 'Family settings' });
+    return items;
+}
+async function bkJoinedWav(s) {   // the whole recording in one file, for listening; the parts are the repair copies
+    const parts = [-1].concat((s.paras || []).map((_, i) => i)), pcm = [];
+    for (const p of parts) {
+        const b = await audioGet(s.id + '|' + p); if (!b) return null;
+        const buf = await b.arrayBuffer(), dv = new DataView(buf);
+        let off = 12, data = null;
+        while (off + 8 <= buf.byteLength) { const id = String.fromCharCode(dv.getUint8(off), dv.getUint8(off + 1), dv.getUint8(off + 2), dv.getUint8(off + 3)), n = dv.getUint32(off + 4, true); if (id === 'data') { data = new Int16Array(buf, off + 8, Math.floor(Math.min(n, buf.byteLength - off - 8) / 2)); break; } off += 8 + n + (n % 2); }
+        if (!data) return null;
+        pcm.push(data, new Int16Array(8000));   // half a second of quiet between parts
+    }
+    const total = pcm.reduce((a, x) => a + x.length, 0), buf = new ArrayBuffer(44 + total * 2), d = new DataView(buf);
+    const w = (p, t) => { for (let k = 0; k < t.length; k++) d.setUint8(p + k, t.charCodeAt(k)); };
+    w(0, 'RIFF'); d.setUint32(4, 36 + total * 2, true); w(8, 'WAVE'); w(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, 16000, true); d.setUint32(28, 32000, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, total * 2, true);
+    const out = new Int16Array(buf, 44); let o = 0; pcm.forEach(x => { out.set(x, o); o += x.length; });
+    return new Blob([buf], { type: 'audio/wav' });
+}
+function bkTrackRemovals() {   // deleting in the app never touches Downloads; remember what went, so Repair knows deleted from lost
+    try {
+        const storyIds = saved.map(s => s.id), keys = [];
+        saved.forEach(s => { if (s.voice) (s.voice.parts || []).forEach(p => keys.push(s.id + '|' + p)); if (s.pic) keys.push(s.id + '|pic'); (s.morePics || []).forEach(p => keys.push(p.k)); });
+        [].concat(S.children || [], S.chars || [], Object.values(S.placePics || {})).forEach(h => (h.pics || []).forEach(p => keys.push(p.k)));
+        const known = LS.get('bkknown', null), removed = bkRemoved();
+        if (known) {
+            (known.stories || []).forEach(id => { if (!storyIds.includes(id) && !removed.stories[id]) { removed.stories[id] = { at: Date.now() }; bkLog('Deleted', '', '', 'story ' + id, '', bkState === 'ok' ? 'copy kept in Downloads' : 'deleted in the app'); } });
+            (known.keys || []).forEach(k => { if (!keys.includes(k) && !removed.keys[k]) removed.keys[k] = Date.now(); });
+        }
+        storyIds.forEach(id => delete removed.stories[id]);
+        keys.forEach(k => delete removed.keys[k]);
+        LS.set('bkremoved', removed); LS.set('bkknown', { stories: storyIds, keys });
+    } catch (e) {}
+}
+async function bkPendingItems() {
+    bkTrackRemovals();
+    const items = await bkItems(), copied = bkCopied();
+    const pending = items.filter(x => !copied[x.key] || copied[x.key].h !== x.hash);
+    const count = k => pending.filter(x => x.kind === k).length;
+    bkPending = { total: pending.length, recordings: count('recording'), stories: count('story'), pictures: count('picture'), settings: count('settings') };
+    return { items, pending };
+}
+const bkWaitingWords = () => {
+    if (!bkPending || !bkPending.total) return '';
+    const bits = [];
+    if (bkPending.recordings) bits.push(bkPending.recordings + ' recording' + (bkPending.recordings === 1 ? '' : 's'));
+    if (bkPending.stories) bits.push(bkPending.stories + ' stor' + (bkPending.stories === 1 ? 'y' : 'ies'));
+    if (bkPending.pictures) bits.push(bkPending.pictures + ' picture' + (bkPending.pictures === 1 ? '' : 's'));
+    if (bkPending.settings) bits.push('the family settings');
+    return andList(bits) + ' not yet copied';
+};
+/** V3.24 class fix, carried over: background work never redraws while somebody is typing, recording, or a sheet is open. */
+function bkSoftRender() {
+    try {
+        if (screen !== 'saved' && screen !== 'home' && screen !== 'grown') return;
+        if (document.querySelector('#sheet.show')) return;
+        const ae = document.activeElement;
+        if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+        if (typeof rec !== 'undefined' && rec && rec.on) return;
+        render();
+    } catch (e) {}
+}
+/** V3.24 class fix, carried over: any redraw keeps typed values, ticked boxes and open sections (same screen only). */
+function lgKeepForms() {
+    const orig = window.render; if (typeof orig !== 'function' || orig._kf) return;
+    const w = function (...args) {
+        const scr = screen, vals = {}, open = [];
+        try {
+            document.querySelectorAll('#app input[id], #app textarea[id], #app select[id], #sheet input[id], #sheet textarea[id]').forEach(el => { if (el.type !== 'file') vals[el.id] = (el.type === 'checkbox' || el.type === 'radio') ? el.checked : el.value; });
+            document.querySelectorAll('#app details').forEach(d => open.push(d.open));
+        } catch (e) {}
+        const ae = document.activeElement, actId = ae && ae.id, sel = ae && ae.selectionStart;
+        const r = orig.apply(this, args);
+        if (screen !== scr) return r;
+        try {
+            for (const [id, v] of Object.entries(vals)) { const el = document.getElementById(id); if (!el || el.type === 'file') continue; if (el.type === 'checkbox' || el.type === 'radio') el.checked = v; else if (el.value !== v) el.value = v; }
+            document.querySelectorAll('#app details').forEach((d, i) => { if (i < open.length) d.open = open[i]; });
+            if (actId && document.getElementById(actId)) { const el = document.getElementById(actId); el.focus({ preventScroll: true }); try { el.setSelectionRange(sel, sel); } catch (e) {} }
+        } catch (e) {}
+        return r;
+    };
+    w._kf = true; window.render = w;
+}
+let bkSoonTimer = null;
+function bkCopySoon() { clearTimeout(bkSoonTimer); bkSoonTimer = setTimeout(() => bkCopyPending(), 600); }
+async function bkCopyPending(announce) {
+    if (bkBusy) { bkCopySoon(); return; }
+    bkBusy = true;
+    try {
+        const { pending } = await bkPendingItems();
+        await bkRefreshState();
+        if (bkState !== 'ok') { bkSoftRender(); return; }
+        let done = 0;
+        for (const item of pending) {
+            try {
+                const blob = item.whole ? await bkJoinedWav(item.whole) : item.blob();
+                if (!blob) { bkLog('Failed', item.folder, item.name, item.what, '', 'could not be read in the app'); continue; }
+                const v = await bkWriteVerified(item.folder, item.name, blob);
+                if (!v.ok) { bkLastError = 'A copy did not check out (' + item.name + ')'; bkLog('Failed', item.folder, item.name, item.what, v.size, 'size did not match'); continue; }
+                if (item.extra) { const v2 = await bkWriteVerified(item.extra.folder, item.extra.name, item.extra.blob());
+                    if (!v2.ok) { bkLastError = 'A copy did not check out (' + item.extra.name + ')'; bkLog('Failed', item.extra.folder, item.extra.name, item.what, v2.size, 'size did not match'); continue; } }
+                const copied = bkCopied(); copied[item.key] = { h: item.hash, s: v.size, n: item.name, f: item.folder }; LS.set('bkcopied', copied);
+                bkLog('Copied', item.folder, item.name, item.what, v.size, 'written and checked');
+                done++;
+            } catch (e) {
+                bkLastError = String(e && e.message || e);
+                bkLog('Failed', item.folder, item.name, item.what, '', bkLastError);
+                if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) { bkState = 'prompt'; break; }
+            }
+        }
+        if (done) bkLastError = bkPending && bkPending.total - done > 0 ? bkLastError : '';
+        await bkPendingItems();
+        if (announce && done) toast(done + ' cop' + (done === 1 ? 'y' : 'ies') + ' made in Downloads, in Story Fairy.');
+        bkFlushLog(); bkSoftRender();
+    } catch (e) { bkError(e && e.message || e); }
+    finally { bkBusy = false; }
+}
+
+// ---- Repair: scan the folder, match by the ID in brackets ----
+function bkRepairAsk() {
+    requirePin(() => {
+        document.getElementById('sheet-in').innerHTML = `<h3>🛠️ Repair from the backup folder</h3>
+          <p>This looks in <b>Downloads, in Story Fairy</b>, and puts back anything that has been lost from the app: recordings, stories, pictures and settings.</p>
+          <p>Things you deleted on purpose stay deleted, unless you tick this box:</p>
+          <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="checkbox" id="bk-del" style="width:24px;height:24px"> Also bring back stories and recordings I deleted</label>
+          <div class="acts"><button onclick="sheetClose()">Not now</button><button class="ok" onclick="bkRepairGo()">Repair</button></div>`;
+        document.getElementById('sheet').classList.add('show');
+    }, 'Type your PIN to repair from the backup folder');
+}
+async function bkScanFolder() {
+    const found = {};
+    for (const sub of BK_SUBS) {
+        let dir; try { dir = await bkDir.getDirectoryHandle(sub); } catch (e) { continue; }
+        for await (const entry of dir.values()) {
+            if (entry.kind !== 'file') continue;
+            const m = entry.name.match(/\[([^\]]+)\]\.[^.]+$/);
+            if (m) found[m[1]] = { sub, name: entry.name, handle: entry };
+            else if (sub === 'Settings' && entry.name === 'Story Fairy settings.json') found.settings = { sub, name: entry.name, handle: entry };
+        }
+    }
+    return found;
+}
+async function bkRepairGo() {
+    const withDeleted = !!(document.getElementById('bk-del') || {}).checked;
+    sheetClose();
+    await bkRefreshState();
+    if (bkState === 'prompt') { await bkAllow(); if (bkState !== 'ok') return; }
+    if (bkState !== 'ok') { toast('Choose the backup folder first, in More, then Backup.'); bkLog('Repair', '', '', '', '', 'stopped: no folder allowed'); return; }
+    toast('Looking in the backup folder...');
+    let storiesBack = 0, recsBack = 0, picsBack = 0, settingsBack = false, notFound = 0;
+    try {
+        const found = await bkScanFolder(), removed = bkRemoved(), keys = new Set(await bkAudioKeys());
+        let snap = null;
+        if (found.settings) { try { snap = JSON.parse(await (await found.settings.handle.getFile()).text()); } catch (e) {} }
+        const snapSaved = snap && snap.ls ? (() => { try { return JSON.parse(snap.ls.st_saved || '[]'); } catch (e) { return []; } })() : [];
+        const have = new Set(saved.map(s => s.id));
+        for (const s of snapSaved) {
+            if (!s || !s.id || have.has(s.id)) continue;
+            if (removed.stories[s.id] && !withDeleted) continue;
+            saved.push(s); have.add(s.id); storiesBack++; delete removed.stories[s.id];
+            bkLog('Repair', 'Settings', 'Story Fairy settings.json', s.title || s.id, '', 'story put back');
+        }
+        for (const tag of Object.keys(found)) {   // each story's details file carries the whole story, deleted or not
+            if (!tag.startsWith('details~')) continue;
+            const id = tag.slice(8);
+            if (have.has(id) || (removed.stories[id] && !withDeleted)) continue;
+            try {
+                const s = JSON.parse(await (await found[tag].handle.getFile()).text());
+                if (!s || s.id !== id || !Array.isArray(s.paras)) continue;
+                saved.push(s); have.add(id); storiesBack++; delete removed.stories[id];
+                bkLog('Repair', 'Stories', found[tag].name, s.title || id, '', 'story put back from its details file');
+            } catch (e) {}
+        }
+        for (const tag of Object.keys(found)) {   // no settings snapshot: the readable text files still carry the story
+            if (!tag.startsWith('story~')) continue;
+            const id = tag.slice(6);
+            if (have.has(id) || (removed.stories[id] && !withDeleted)) continue;
+            try {
+                const text = await (await found[tag].handle.getFile()).text(), lines = text.split('\n');
+                const title = (lines[0] || 'A story').trim(), by = /^Read by /.test(lines[1] || '') ? lines[1].slice(8).trim() : '';
+                const paras = text.slice(text.indexOf('\n\n') + 2).trim().split(/\n\n+/).filter(Boolean);
+                if (!paras.length) continue;
+                const parts = Object.keys(found).filter(t => t.startsWith('rec~' + id + '~') && t !== 'rec~' + id + '~whole').map(t => Number(t.split('~')[2])).filter(n => !isNaN(n)).sort((a, b) => a - b);
+                saved.push({ id, title, emoji: '📖', paras, kind: 'made', child: null, time: Date.now(), folder: 'f_main', hist: { made: Date.now(), saved: Date.now() }, voice: parts.length ? { by: by || 'Grown-up', parts } : undefined, pic: found['pic~' + id + '~pic'] ? Date.now() : undefined });
+                have.add(id); storiesBack++; delete removed.stories[id];
+                bkLog('Repair', 'Stories', found[tag].name, title, '', 'story put back from its text file');
+            } catch (e) {}
+        }
+        for (const s of saved) {
+            if (s.voice && Array.isArray(s.voice.parts)) for (const p of s.voice.parts) {
+                const k = s.id + '|' + p;
+                if (keys.has(k)) continue;
+                if (removed.keys[k] && !withDeleted) continue;
+                const f = found['rec~' + s.id + '~' + p];
+                if (!f) { notFound++; continue; }
+                await audioPut(k, await f.handle.getFile()); keys.add(k); recsBack++; delete removed.keys[k];
+                bkLog('Repair', 'Recordings', f.name, s.title, '', 'recording put back');
+            }
+            const picKeys = [].concat(s.pic ? [s.id + '|pic'] : [], (s.morePics || []).map(p => p.k));
+            for (const k of picKeys) {
+                if (keys.has(k)) continue;
+                if (removed.keys[k] && !withDeleted) continue;
+                const f = found['pic~' + k.replace(/\|/g, '~')];
+                if (!f) { notFound++; continue; }
+                await audioPut(k, await f.handle.getFile()); keys.add(k); picsBack++; delete removed.keys[k];
+                bkLog('Repair', 'Stories', f.name, s.title, '', 'picture put back');
+            }
+        }
+        if (withDeleted) for (const k of Object.keys(removed.keys)) {   // deleted recordings of stories still here
+            const id = k.split('|')[0], part = k.split('|')[1];
+            const s = saved.find(x => x.id === id);
+            if (!s || keys.has(k) || isNaN(Number(part))) continue;
+            const f = found['rec~' + id + '~' + part];
+            if (!f) continue;
+            await audioPut(k, await f.handle.getFile()); keys.add(k); recsBack++;
+            if (s.voice && !s.voice.parts.includes(Number(part))) s.voice.parts.push(Number(part));
+            delete removed.keys[k];
+            bkLog('Repair', 'Recordings', f.name, s.title, '', 'deleted recording brought back');
+        }
+        if (snap && snap.ls && !(S.children || []).length) {
+            const st = (() => { try { return JSON.parse(snap.ls.st_settings || '{}'); } catch (e) { return {}; } })();
+            if ((st.children || []).length) {
+                ['settings', 'folders', 'tonight', 'hidden', 'choice', 'who', 'welcomed'].forEach(k => { if (snap.ls['st_' + k] != null) localStorage.setItem('st_' + k, snap.ls['st_' + k]); });
+                S = Object.assign({}, DEFAULTS, LS.get('settings', {})); settingsBack = true;
+                bkLog('Repair', 'Settings', 'Story Fairy settings.json', '', '', 'family settings put back');
+            }
+        }
+        LS.set('saved', saved); LS.set('bkremoved', removed);
+        folderSetup(); bkTrackRemovals();
+        const bits = [];
+        if (storiesBack) bits.push(storiesBack + ' stor' + (storiesBack === 1 ? 'y' : 'ies'));
+        if (recsBack) bits.push(recsBack + ' recording' + (recsBack === 1 ? '' : 's'));
+        if (picsBack) bits.push(picsBack + ' picture' + (picsBack === 1 ? '' : 's'));
+        if (settingsBack) bits.push('the family settings');
+        bkLog('Repair', '', '', '', '', (bits.length ? 'put back ' + andList(bits) : 'nothing was missing') + (notFound ? ' · ' + notFound + ' not found in the folder' : '') + (withDeleted ? ' · deleted things included' : ''));
+        toast(bits.length ? 'Put back: ' + andList(bits) + '.' : 'Nothing was missing. Everything in the app is already here.');
+        if (notFound) setTimeout(() => toast(notFound + ' thing' + (notFound === 1 ? ' was' : 's were') + ' not found in the backup folder.'), 2600);
+        bkCopyPending();
+    } catch (e) { bkLog('Failed', '', '', 'repair', '', String(e && e.message || e)); toast("Couldn't repair: " + (e && e.message || e)); }
+    render();
+}
+
+// ---- what the family sees ----
+function bkBannerHtml() {
+    if (!bkSupported() || bkState === 'unsupported' || bkState === 'unknown') return '';
+    const waiting = bkWaitingWords();
+    if (bkState === 'prompt') return `<div class="card" style="border:2px solid #ffc46b"><p style="margin:0 0 8px"><b>⚠ Grown-ups: the backup folder needs allowing.</b><br>${waiting ? cap(waiting) + ', so they are only in the app for now.' : 'Copies cannot be made until it is allowed.'} The phone asks again after the app has been closed.</p><button class="btn" onclick="bkAllowAsk()">Allow the backup folder</button></div>`;
+    if (bkState === 'none' && waiting) return `<div class="card" style="border:2px solid #ffc46b"><p style="margin:0 0 8px"><b>⚠ Grown-ups: ${esc(waiting)}.</b><br>They are only in the app. A backup folder keeps copies safe in Downloads, even if the phone clears the app.</p><button class="btn" onclick="bkChooseAsk()">Choose backup folder</button></div>`;
+    if (bkState === 'ok' && bkLastError && waiting) return `<div class="card" style="border:2px solid #ffc46b"><p style="margin:0 0 8px"><b>⚠ Grown-ups: copying to the backup folder hit a problem.</b><br>${esc(cap(waiting))}. ${esc(bkLastError)}</p><button class="btn" onclick="bkCopyPending(true)">Try copying again</button></div>`;
+    if (bkState === 'ok' && bkLost) return `<div class="card" style="border:2px solid #ffc46b"><p style="margin:0 0 8px"><b>⚠ Grown-ups: ${bkLost} recording${bkLost === 1 ? ' or picture is' : 's or pictures are'} missing from the app.</b><br>Repair can put ${bkLost === 1 ? 'it' : 'them'} back from the backup folder.</p><button class="btn" onclick="bkRepairAsk()">Repair from the backup folder</button></div>`;
+    return '';
+}
+function bkCardHtml() {
+    if (!bkSupported()) return `<p>This browser cannot use a backup folder, so Story Fairy keeps everything in the app, as before. The backup file below still keeps everything safe.</p>`;
+    const waiting = bkWaitingWords(), copied = Object.values(bkCopied());
+    const mb = copied.reduce((a, c) => a + (c.s || 0), 0) / 1048576;
+    let status = '';
+    if (bkState === 'ok') status = waiting ? `<p class="warn">⚠ Copying to <b>Downloads, in Story Fairy</b>. ${esc(cap(waiting))}.</p>` : `<p class="okay">✓ Copies are kept in <b>Downloads, in Story Fairy</b>: ${copied.length} file${copied.length === 1 ? '' : 's'} (${mb < 0.1 ? 'under 0.1' : mb.toFixed(1)} MB), each one checked after it is written.</p>`;
+    else if (bkState === 'prompt') status = `<p class="warn">⚠ The backup folder needs allowing before copies can be made.${waiting ? ' ' + esc(cap(waiting)) + '.' : ''} The phone asks again after the app has been closed.</p>`;
+    else if (bkState === 'none') status = `<p>Choose a backup folder once, and Story Fairy will keep copies of every recording, story and picture in <b>Downloads</b>, where the phone cannot clear them. Nothing leaves the phone.</p>${waiting ? `<p class="warn">⚠ ${esc(cap(waiting))}.</p>` : ''}`;
+    else status = `<p>Checking the backup folder...</p>`;
+    if (bkLost) status += `<p class="warn">⚠ ${bkLost} recording${bkLost === 1 ? ' or picture is' : 's or pictures are'} missing from the app. Repair can put ${bkLost === 1 ? 'it' : 'them'} back from the folder.</p>`;
+    if (bkPersisted === false) status += `<p class="warn">⚠ The phone has not promised to protect Story Fairy's own storage. Installing Story Fairy as an app, keeping some space free, and using the backup folder all help.</p>`;
+    const steps = bkState === 'none' ? `<details><summary style="font-weight:700">How choosing the folder goes</summary>
+        <p>1. Tap <b>Choose backup folder</b>.<br>2. Tap <b>Download</b>. The phone will say <b>"Can't use this folder"</b> - that is expected.<br>3. Tap <b>Create new folder</b> and call it <b>Story Fairy</b> (or tap the Story Fairy folder if it is already there).<br>4. Inside it, tap <b>Use this folder</b>, then <b>Allow</b>.</p>
+        <p>Story Fairy makes four folders inside: Recordings, Stories, Settings and Log. The phone may ask you to Allow again next time the app opens.</p></details>` : '';
+    return status + steps + `<div style="display:flex;flex-wrap:wrap;gap:8px">
+        ${bkState === 'prompt' ? `<button class="btn" onclick="bkAllowAsk()">Allow the backup folder</button>` : ''}
+        <button class="btn" onclick="bkChooseAsk()">${bkState === 'none' ? 'Choose backup folder' : 'Choose a different folder'}</button>
+        ${bkState === 'ok' || bkState === 'prompt' ? `<button class="btn" onclick="bkRepairAsk()">🛠️ Repair from the backup folder</button>` : ''}
+        <button class="btn" onclick="bkSendLogAsk()">Send log to Story Fairy support</button></div>
+        <p style="font-size:14px">Deleting a story or recording in the app never deletes its copy in Downloads. The log says what was copied, changed and deleted; it stays on the phone unless you send it to ${BK_SUPPORT}.</p>`;
+}
+function bkInit() {
+    if (bkStarted) return; bkStarted = true;
+    try { lgKeepForms(); } catch (e) {}
+    window.addEventListener('error', e => bkError((e.message || 'error') + (e.filename ? ' @' + String(e.filename).split('/').pop() + ':' + e.lineno : '')));
+    window.addEventListener('unhandledrejection', e => bkError('Unhandled: ' + (e.reason && (e.reason.message || e.reason.name) || e.reason)));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) bkCopySoon(); });
+    let st = 'browser'; try { if (matchMedia('(display-mode: standalone)').matches) st = 'installed app'; } catch (e) {}
+    bkLog('App started', '', 'V' + APP_VERSION, saved.length + ' stories', '', st + ' · ' + (navigator.userAgent.match(/Android [\d.]+|iPhone OS [\d_]+|Windows NT [\d.]+|Mac OS X [\d_]+/) || [''])[0] + ' · ' + (navigator.userAgent.match(/Chrome\/\d+/) || [''])[0]);
+    try { if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { bkPersisted = p; if (!p) bkLog('Storage', '', '', '', '', 'NOT protected - the phone could clear it'); }); } catch (e) {}
+    bkRefreshState().then(state => {
+        bkLog('Backup folder', '', '', '', '', state === 'ok' ? 'allowed' : state === 'prompt' ? 'needs allowing' : state === 'none' ? 'not set up' : 'not supported by this browser');
+        setTimeout(() => bkCopyPending(), 2500);
+    }).catch(() => {});
+}
+
 function wzRefresh() { const m = document.getElementById('wz-pinmsg'); if (m) m.textContent = wz.pin2.length === 4 ? (wz.pin !== wz.pin2 ? "The two PINs don't match" : '✓ The PINs match. Remember it!') : ''; }
 function wzPron(v) { wz.pron = v; render(); }
 function wzIn(v) { wz.inStory = v === 'yes'; render(); }
@@ -3435,7 +3904,7 @@ function keepStory(st, extra) {
     const was = saved.find(x => x.id === st.id), h = Object.assign({}, st.hist, was && was.hist);   // V1.22: the history carries on
     if (!h.made) h.made = st.time || Date.now(); if (!h.saved) h.saved = was && was.time || Date.now();
     const s = Object.assign({ hist: h,  id: st.id, title: st.title, emoji: st.emoji, paras: st.paras, kind: st.kind, from: st.from || '', cid: st.cid || null, child: st.child !== undefined ? st.child : (child() ? child().id : null), time: Date.now(), folder: (saved.find(x => x.id === st.id) || {}).folder || 'f_main', plan: st.plan || (was && was.plan), stepText: st.stepText || (was && was.stepText) }, extra || {});   // V3.40: the plan and goal travel with the story, for the fact sheet
-    saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); return s;
+    saved = [s].concat(saved.filter(x => x.id !== s.id)); LS.set('saved', saved); bkLog('Story saved', '', '', s.title, '', s.voice ? 'with ' + s.voice.by + "'s recording" : ''); bkCopySoon(); return s;
 }
 /** Save the open story: choose which folder it goes in. */
 function saveInto() {
@@ -3723,7 +4192,7 @@ function savedHtml() {
     }
     window.list2ids = () => (libFolder === 'recent' ? [] : inFolder(libFolder).map(s => s.id));
     const tile = (id, icon, name, n) => `<button class="folder" onclick="libFolder='${id}';render();window.scrollTo(0,0)"><span class="e">${icon}</span><span><b>${esc(name)}</b><span>${n} stor${n === 1 ? 'y' : 'ies'}</span></span></button>`;
-    return `<div class="top"><h1>Stories</h1></div>${tonightHtml}
+    return `<div class="top"><h1>Stories</h1></div>${bkBannerHtml()}${tonightHtml}
       <button class="big" style="margin-bottom:14px" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Fairy tales, fables and Beatrix Potter, retold for bedtime</span></span></button>
       ${saved.some(s => !s.pending) ? `<div class="libsearch"><input class="inp" id="lib-q" type="search" autocomplete="off" placeholder="🔍 Search your stories" value="${esc(libQuery)}" oninput="libSearch(this.value)">
         ${libQuery ? `<button class="small" onclick="libQuery='';render()">Clear</button>` : ''}</div>
@@ -3746,7 +4215,7 @@ function moveMany(ids) {
 function moveManyTo(fid) { (libSel || []).forEach(id => { const s = saved.find(x => x.id === id); if (s) s.folder = fid; }); LS.set('saved', saved); const n = (libSel || []).length; libSel = null; sheetClose(); render(); toast(`Moved ${n} to ${(folders.find(f => f.id === fid) || {}).name}`); }
 function deleteMany(ids) {
     const list = saved.filter(s => ids.includes(s.id)), rec = list.filter(s => s.voice);
-    sheet(`Delete ${list.length} stor${list.length === 1 ? 'y' : 'ies'}?`, rec.length ? `<b>${rec.length === 1 ? 'One of them has a recording' : rec.length + ' of them have recordings'}, which will be deleted too.</b> They can't be got back unless you've made a backup (More, then Backup).` : 'They will be taken out of their folders.', 'Delete', () => {
+    sheet(`Delete ${list.length} stor${list.length === 1 ? 'y' : 'ies'}?`, rec.length ? `<b>${rec.length === 1 ? 'One of them has a recording' : rec.length + ' of them have recordings'}, which will be deleted too.</b> They can't be got back unless you've made a backup (More, then Backup). Copies in the backup folder are never deleted, and Repair can bring them back.` : 'They will be taken out of their folders.', 'Delete', () => {
         list.forEach(s => audioDeleteStory(s.id)); saved = saved.filter(s => !ids.includes(s.id)); LS.set('saved', saved);
         Object.keys(tonight).forEach(k => { if (ids.includes(tonight[k])) delete tonight[k]; }); LS.set('tonight', tonight);
         if (cur && ids.includes(cur.id)) { cur = null; LS.set('open', null); }
@@ -3874,7 +4343,7 @@ function openSaved(id, fromTonight) {
 }
 function askRemoveSaved(id) {
     const s = saved.find(x => x.id === id); if (!s) return;
-    sheet(`Delete "${esc(s.title)}"?`, s.voice ? `<b>This also deletes ${esc(s.voice.by)}'s recording.</b> It can't be got back unless you've made a backup (More, then Backup).` : 'It will be taken out of its folder.', 'Delete', () => {
+    sheet(`Delete "${esc(s.title)}"?`, s.voice ? `<b>This also deletes ${esc(s.voice.by)}'s recording.</b> It can't be got back unless you've made a backup (More, then Backup). Copies in the backup folder are never deleted, and Repair can bring it back.` : 'It will be taken out of its folder.', 'Delete', () => {
         saved = saved.filter(x => x.id !== id); LS.set('saved', saved); audioDeleteStory(id);
         if (cur && cur.id === id) { cur = null; LS.set('open', null); }
         Object.keys(tonight).forEach(k => { if (tonight[k] === id) delete tonight[k]; }); LS.set('tonight', tonight);
@@ -4057,7 +4526,7 @@ async function recStop() {
     rec.on = false; const rate = rec.ctx.sampleRate, chunks = rec.chunks, i = rec.i;
     try { rec.node.disconnect(); rec.ctx.close(); } catch (e) {}
     const blob = toWav(chunks, rate, 16000);
-    if (blob.size > 2000) { await audioPut(rec.story.id + '|' + i, blob); rec.have[i] = true; }
+    if (blob.size > 2000) { await audioPut(rec.story.id + '|' + i, blob); rec.have[i] = true; bkLog('Recording saved', '', '', rec.story.title, blob.size, i === -1 ? 'title part' : 'part ' + (i + 1)); bkCopySoon(); }
     if (screen !== 'record') return;
     if (i < rec.story.paras.length - 1) rec.i = i + 1;
     render();
@@ -4100,7 +4569,9 @@ function recFinish() {
     kids.forEach(k => { tonight[k.id] = story.id; }); LS.set('tonight', tonight);
     screen = 'story'; render();
     toast(kids.length ? `Ready for ${names} tonight 🌙` : 'Kept in My Stories ❤️');
-    setTimeout(() => sheet('💾 Back up your recording?', 'Your voice is only on this phone. A backup keeps it safe if the phone is lost or changed. It takes a moment.', 'Back up now', () => backupNow().then(() => setTimeout(ask, 1200))), 900);
+    bkCopySoon();
+    if (bkState === 'ok') setTimeout(ask, 900);
+    else setTimeout(() => sheet('💾 Back up your recording?', 'Your voice is only in the app. A backup folder keeps a copy in Downloads, where the phone cannot clear it. It takes a moment to choose, once.', 'Choose backup folder', () => bkChooseAsk()), 900);
 }
 
 // ---------------------------------------------------------------------
@@ -4724,8 +5195,8 @@ function settingsAll() {
         <div style="display:flex;flex-wrap:wrap;gap:8px">${kidsList().map(c => `<button class="whochip ${activeIds.includes(c.id) ? 'on' : ''}" onclick="toggleListener('${c.id}')">${badge(c, 26)} ${esc(c.name)}</button>`).join('')}</div></div>` : ''}
       <div class="card" id="help-card"><h3>❓ Help: how Story Fairy works</h3><p>Short spoken tours. Each one lights up the buttons as it explains them.</p>
         ${TOURS_LIST.map(t => `<button class="row" style="margin:6px 0" onclick="tourStart('${t.id}')"><span class="e">${t.emoji}</span><span><b>${esc(t.title)}</b><span>${esc(t.sub)}</span></span></button>`).join('')}</div>
-      <div class="card" id="backup-card"><h3>💾 Backup</h3>${backupNote()}
-        <p>One file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
+      <div class="card" id="backup-card"><h3>💾 Backup</h3>${bkCardHtml()}${backupNote()}
+        <p>Or one file with everything: stories, folders, characters, settings, pictures and <b>your recordings</b>. Save it somewhere safe, like Google Drive.</p>
         <button class="btn" onclick="backupNow()">💾 Back up Story Fairy</button><button class="btn" onclick="restoreAsk()">📂 Restore from a backup</button></div>
       <h2 class="lab moresec">The children and the stories</h2>
       <div class="card"><h3>👥 People</h3><p>The children and grown-ups the stories are about now live in their own tab.</p>
@@ -4753,7 +5224,7 @@ function settingsAll() {
         <button class="btn" onclick="hidden={segs:[],classics:[]};LS.set('hidden',hidden);render();toast('Everything can be used again')">Allow everything again</button></div>` : ''}
       ${S.devTools === false ? '' : `<div class="card"><h3>Help improve Story Fairy</h3><p>If a story had a rough patch, copy it with the details and send it to Claude, so the wording can be fixed in the app.</p><button class="btn" onclick="copyDetailsForClaude()">🧩 Copy the last story, with details</button></div>`}
       <div class="card"><h3>PIN</h3><button class="btn" onclick="pinOk=false;pinStage='new';pinEntry='';render()">Change the PIN</button></div>
-      <div class="card"><h3>Privacy</h3><p>Story Fairy keeps everything on this phone: no accounts, no adverts and no tracking. A story only leaves the phone if you send it yourself.</p><a class="btn" href="./privacy.html">Read the privacy policy</a></div>
+      <div class="card"><h3>Privacy</h3><p>Story Fairy keeps everything on this phone: no accounts, no adverts and no tracking. If you choose a backup folder, copies are saved to Downloads at your choice. A story only leaves the phone if you send it yourself.</p><a class="btn" href="./privacy.html">Read the privacy policy</a></div>
       <div class="card"><h3>More from the makers of Story Fairy</h3>
         <p style="margin-bottom:6px"><b>🧭 Going on a trip?</b> Trekta maps your travels: the places you visit, the routes you take and your photos, all kept on your phone.</p>
         <a class="btn" style="display:inline-block;text-decoration:none" href="https://cornishman2.github.io/trekta/" target="_blank" rel="noopener">Have a look at Trekta</a>
@@ -4811,6 +5282,7 @@ screen = cur ? 'story' : 'saved';
 if (!S.children.length && !LS.get('welcomed', false) && !LS.get('pin', null)) welcomeStart();   // first time: the welcome
 else if (S.children.length) LS.set('welcomed', true);
 render();
+try { bkInit(); } catch (e) {}
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
 </body>
