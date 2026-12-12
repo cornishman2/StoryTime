@@ -991,7 +991,7 @@ const KIT_LITTLE = {
         const FA = KIT_LITTLE.faraway, r = a => a[Math.floor(Math.random() * a.length)], sc = FA.scenes.slice().sort(() => Math.random() - .5).slice(0, 3);
         const name = 'the Land of ' + r(FA.names), Name = 'The Land of ' + name.slice(12), cr = r(FA.creatures), wet = sc.find(s => s.water);
         return Object.assign({ place: name, Place: Name, inPlace: 'in ' + name, trainStop: 'at the little station in ' + name, water: wet ? wet.water : 'the giggling stream',   // V4.86: even an invented land's train arrives at its station
-            spots: sc.map(s => s.spot), high: sc[0].high, snug: sc[1].snug, groundIn: 'into the soft, sparkly ground', bridge: 'a little bridge over the giggling stream',
+            spots: sc.map(s => s.spot), high: sc[0].high, snug: sc[1].snug, snugShort: sc[1].snugShort, groundIn: 'into the soft, sparkly ground', bridge: 'a little bridge over the giggling stream',
             sound: 'Somewhere, a sleepy creature hummed a tune nobody had ever heard before.', storm: 'The sky turned a strange shade of green, and big, soft raindrops came floating down, as slowly as feathers.',
             arrive: [`One evening, {Name} found a door at the bottom of the garden that had never been there before. On it, in curly golden letters, it said: ${Name}. {He} opened it, and stepped through.`,
                      `{Name} closed {his} eyes and made a wish, and when {he} opened them again, {he} was somewhere new: ${name}, a land nobody had ever visited before.`],
@@ -1318,6 +1318,134 @@ const KIT_LITTLE = {
         papa: "Paper", mama: "Llama", mummy: "Tummy", daddy: "Paddy", mum: "Plum", dad: "Lad",
         grandad: "Grand hat", grandpa: "Grandma", granny: "Cranny", nanna: "Banana"
     },
+    lifeStock: {   // V4.127: LIFE STOCK (Laurence's direction, 2026-12-12, all true) - small dangers on the way, lost things travelling into the future, Friday-swimming ears, and the Magic Diary. Drawn occasionally, never every telling; fitted honestly to place, transport and cast, or the beat rests. The grown-up along earns the looking-after: catching, plastering, mending, lifting out of the way, getting between the children and the danger. Nothing here steals the guide's tour or the child's solve: dangers live on the way, lost things live at the rushed leaving. {A} and {B} are the first and second child, fitted by the engine with their pronouns; every other token is the story's own.
+        dangers: [
+            { key: 'snake', places: ['forest', 'jungle', 'park', 'garden', 'farm', 'river', 'mountain', 'faraway', 'dino', 'kenya', 'australia', 'france', 'japan', 'usa'], text: "The path went through dry leaves. Something in the leaves went hiss. {papa} stopped at once. {PapaHe} put {papaHis} arms out. \"Stop,\" {papaHe} said, very quietly. In the leaves, a snake lifted its head. It hissed once. {papa} stepped between {Name} and the snake. \"We shall go the long way round,\" {papaHe} said. They walked quickly past, on the other side. The snake slid away into the leaves. It had not bitten anybody. It had only said hiss." },
+            { key: 'ditch', places: ['park', 'forest', 'river', 'farm', 'mountain', 'garden', 'jungle', 'france', 'kenya'], text: "The path ran beside a ditch. {A} stepped back to look at a bird. {Ahe} slipped on the wet grass. Down {Ahe} went, into the ditch. {papa} caught {Ahis} hand. {PapaHe} pulled {A} out again, muddy and surprised. \"Are you hurt?\" {papaHe} asked. {A} shook {Ahis} head. Only {Ahis} boots were muddy. {papa} wiped the mud off with a hanky. \"Mind the edge,\" {papaHe} said. And on they went." },
+            { key: 'puddle', places: ['park', 'forest', 'farm', 'river', 'garden', 'zoo', 'mountain'], noSnow: true, text: "A big puddle lay right across the path. {A} tried to jump it. {Ahe} landed in the middle, splash! {papa} lifted {A} out by both hands. Water ran out of {Ahis} boots. \"That puddle was deeper than it looked,\" said {papa}. {A} laughed, with wet socks. {papa} had dry socks in {papaHis} bag. Of course {papaHe} did. They walked round the next puddle." },
+            { key: 'dog', places: ['park', 'beach', 'farm', 'forest', 'river', 'garden', 'mountain'], text: "A big dog came running down the path. It barked and barked. {papa} stepped in front of {Name}. \"Stand still,\" {papaHe} said. The dog stopped. It wagged its tail, hard. It had only wanted to say hello. {papa} let it sniff {papaHis} hand first. Then {A} stroked its ears. Off it trotted, very pleased with itself." },
+            { key: 'cows', places: ['farm', 'park', 'forest', 'river', 'mountain', 'kenya'], text: "Some cows stood in the field by the path. Then they all came running. Their hooves went thump, thump, thump. {papa} stood between {Name} and the fence. \"They only want to look,\" {papaHe} said. The cows stopped at the fence. They stared with big, kind eyes. {A} waved. One cow mooed, very loudly. Everybody jumped. Then everybody laughed." },
+            { key: 'car', places: ['park', 'forest', 'river', 'beach', 'farm', 'zoo', 'mountain'], text: "A car came round the bend. It was going too fast. It passed too close, whoosh! {papa} pulled {Name} right into the hedge. Leaves tickled {A}'s ears. \"Cars should slow down for people,\" said {papa}. {A}'s heart went thump, thump. {papa} held {Ahis} hand until the lane was quiet again. Then they went on, on the grassy side." },
+            { key: 'brakes', places: ['park', 'forest', 'river', 'beach', 'farm', 'zoo', 'mountain', 'castle', 'palace', 'museum', 'toyshop', 'desert'], bikeOnly: true, text: "The path went down a little hill. {A} squeezed {Ahis} brakes. The bike did not slow down much. \"{papa}!\" called {A}. {papa} stopped and stepped off. {PapaHe} caught {A}'s handlebar as {Ahe} rolled past. The bike stopped, wobbling. \"Rubbish brakes,\" said {papa}. {PapaHe} took out a little spanner. {PapaHe} mended the brakes by the hedge. {A} squeezed them. This time, the bike stopped at once." },
+            { key: 'tree', places: ['forest', 'park', 'garden', 'farm', 'jungle', 'mountain'], text: "{A} climbed onto a low branch. {Ahe} sat there, swinging {Ahis} legs. Then {Ahis} boot slipped. \"{papa}!\" called {A}. {papa} was already underneath. {PapaHe} caught {A} in both arms. \"Got you,\" {papaHe} said. {A}'s heart went thump, thump. {papa} set {Ahim} down, safe on the grass. \"Low branches only,\" said {papa}. \"And I stand underneath.\"" },
+            { key: 'cutknee', places: ['park', 'forest', 'river', 'farm', 'beach', 'garden', 'mountain', 'zoo', 'jungle', 'desert', 'faraway', 'dino', 'kenya', 'australia', 'france', 'japan', 'usa'], cutKnee: true }
+        ],
+        cutKnee: {   // a small cut, easily fixed, retold with pride; antiseptic cream, then a plaster; plaster envy; the shop errand buys TWO boxes, not one (Laurence, 2026-12-12)
+            fall: "{A} tripped on a stone. Down {Ahe} went, bump. {Ahis} knee had a small cut. It stung. {papa} sat {Ahim} down on a rock.",
+            shop: "{papa} opened {papaHis} little tin. There were no plasters left. \"To the shop,\" {papaHe} said. The little shop was just up the lane. {papa} bought two boxes of plasters, not one. \"One for my bag,\" {papaHe} said. \"And one for home.\"",
+            mend: "{papa} cleaned the cut, very gently. Then {papaHe} put on antiseptic cream. Then {papaHe} put on a plaster. \"There,\" {papaHe} said. \"All mended.\" {A} bent {Ahis} knee, to try it. It worked.",
+            envy: "{B} looked at the plaster. \"I want one too,\" {Bhe} said. \"But you have not got a cut,\" said {papa}. {B} held out {Bhis} knee anyway. {papa} put a plaster on it too. Now both knees had plasters.",
+            pride: "{A} told the whole story again at once. \"I fell down. It stung. Look at my plaster!\" And on they went, very proud."
+        },
+        lost: [   // things lost are not lost: they are travelling into the future (Laurence's saying, 2026-12-12). Discovered at the rushed leaving, found somewhere silly. Where Papa is along, the thing is named an Easy - easy come, easy go, never said, always meant. A cause may stand beside the return - Papa's finger click, or a baddy's spell practised far away - never stated as the cause; the listener holds it.
+            { key: 'keys', text: "And now it was time to leave. {papa} patted {papaHis} pockets. \"Keys,\" {papaHe} said. \"Where are my keys?\" They looked on the kitchen table. No keys. They looked under the coats. No keys. They looked on the table again. Still no keys. \"We shall be late,\" said {A}. \"Keys do that,\" said {papa}. \"They are not lost. They are travelling into the future.\" {pointer} pointed at the table. \"{papa}!\" {pointerHe} said. There were the keys. They were on the table, where everybody had looked twice. \"See?\" said {papa}. \"Back from the future.\"{cause}{easy} And off they went." },
+            { key: 'wallet', text: "And now it was time to leave. {papa} patted {papaHis} pockets. \"My {walletWord},\" {papaHe} said. \"Where is my {walletWord}?\" They looked by the door. No {walletWord}. They looked on the stairs. No {walletWord}. \"Did you leave it behind,\" asked {A}, \"or have you forgotten it?\" \"Both,\" said {papa}. They retraced their steps to the kitchen. {pointer} opened the fruit bowl. There was the {walletWord}, under an apple.{cause} \"It has been travelling,\" said {papa}. \"Into the future and back.\"{easy} And off they went." },
+            { key: 'toy', twoKids: true, text: "And now it was time to leave. But {A} and {B} both wanted the little red bus. \"Mine!\" said {A}. \"I had it first!\" said {B}. Then the bus was gone. Nobody had seen it go. They looked under the sofa. No bus. They looked behind the cushions. No bus. \"It is travelling into the future,\" said {papa}. Coats on. Shoes on. {B} looked out of the window at a bird. {A} forgot all about the bus. Then {A} sat down to do up {Ahis} shoes. The little red bus was on the bottom stair. It had come back, all by itself.{cause}{easy} And off they went." },
+            { key: 'map', text: "And now it was time to leave. {papa} patted {papaHis} pockets. \"The map,\" {papaHe} said. \"I had the map just now.\" They looked in the hall. No map. They looked in the kitchen. No map. \"Have we left it behind,\" asked {A}, \"or forgotten it?\" \"We shall retrace our steps,\" said {papa}. They retraced their steps to the hall. {pointer} pointed at {papa}'s hat. The map was tucked inside it.{cause} \"Travelling,\" said {papa}. \"Into the future, and back under my hat.\"{easy} And off they went." },
+            { key: 'shoe', text: "And now it was time to leave. {A} had one shoe on. The other shoe was gone. \"We shall be late,\" said {papa}. They looked under the bed. No shoe. They looked in the bathroom. No shoe. They retraced their steps, room by room. {pointer} opened the toy box. There was the shoe. The teddy was wearing it.{cause} \"It has been travelling,\" said {papa}. \"Into the future and back.\"{easy} Shoe on. And off they went." },
+            { key: 'wand', wandOnly: true, text: "And now it was time to leave. {papa} patted {papaHis} pocket. Then {papaHe} patted the other pocket. \"My wand,\" {papaHe} said. \"I have mislaid my wand.\" They looked in the kitchen. No wand. They looked by the door. No wand. {A} opened the umbrella stand. There was the wand, among the umbrellas. It gave a tiny sparkle. \"There you are,\" said {papa}. \"You have been travelling.\" {PapaHe} tucked it into {papaHis} pocket. And off they went." },
+            { key: 'bike', bikeOnly: true, rare: true, text: "And now it was time to leave. {papa}'s bike was not by the gate. \"Where is my bike?\" said {papa}. They looked round the side of the house. No bike. They looked behind the hedge. No bike. {pointer} pointed at the shed. There was the bike, in the shed. {papa} had put it there {papaHimself}.{cause} \"It has been travelling,\" said {papa}. \"Into the future and back into the shed.\"{easy} And off they went." },
+            { key: 'car', carOnly: true, rare: true, text: "And now it was time to leave. The car was not outside the house. \"Where is the car?\" said {papa}. They looked up the lane. No car. They looked down the lane. No car. {pointer} pointed round the corner. There was the car, round the corner. {papa} had parked it there {papaHimself}.{cause} \"It has been travelling,\" said {papa}. \"Into the future and back round the corner.\"{easy} And off they went." }
+        ],
+        rhymeFamilies: {   // V4.127: rhyme families built as stock, like the mishearing names (Laurence, 2026-12-12) - the Friday-swimming ears shout them between floors, the real word shouted back, panto fashion, until the ear pops. The keys family is Laurence's own: fleas, knees, breeze.
+            keys: ['keys', 'fleas', 'knees', 'breeze', 'trees', 'cheese'],
+            coat: ['coat', 'boat', 'goat'],
+            shoes: ['shoes', 'news'],
+            hat: ['hat', 'cat', 'mat'],
+            bag: ['bag', 'flag']
+        },
+        swim: [   // the girls swim on Fridays; water in the ears; a bit deaf next day (Laurence, 2026-12-12, all true)
+            { key: 'keys', text: "{A} and {B} swam every Friday. Yesterday had been Friday. {B} still had water in {Bhis} ears. {Bhe} was a bit deaf today. {papa} was downstairs in the kitchen. {A} and {B} were upstairs, getting ready. \"{kidsWord}, get your coats,\" called {papa}. \"There is quite a breeze.\" \"I can't,\" called {B}. \"I am still looking for the keys!\" \"Coats!\" shouted {A}. \"{PapaHe} said coats!\" \"Goats?\" called {B}. \"Where are the goats?\" \"Who has found the fleas?\" called {papa}. \"Nobody has found any fleas!\" shouted {A}. \"Fleas?\" called {B}. \"I have not got fleas!\" {B} shook {Bhis} head. Pop! The water came out of {Bhis} ear. \"Coats,\" said {B}. \"I can hear coats now.\" Everybody laughed. Coats on. Shoes on. And off they went." },
+            { key: 'coat', text: "{A} and {B} swam every Friday. Yesterday had been Friday. {B} still had water in {Bhis} ears. {Bhe} was a bit deaf today. {papa} was downstairs in the kitchen. {A} and {B} were upstairs, getting ready. \"Put your coat on, {B},\" called {papa}. \"Boat?\" called {B}. \"I have not got a boat!\" \"Coat!\" shouted {A}. \"COAT!\" \"Goat?\" called {B}. \"Where is the goat?\" \"Who said goat?\" called {papa}. {B} shook {Bhis} head. Pop! The water came out of {Bhis} ear. \"Coat,\" said {B}. \"I can hear coat now.\" Everybody laughed. Coats on. Shoes on. And off they went." },
+            { key: 'shoes', text: "{A} and {B} swam every Friday. Yesterday had been Friday. {B} still had water in {Bhis} ears. {Bhe} was a bit deaf today. {papa} was downstairs in the kitchen. {A} and {B} were upstairs, getting ready. \"Shoes on, please,\" called {papa}. \"News?\" called {B}. \"What news?\" \"SHOES!\" shouted {A}. \"Whose?\" called {B}. \"Whose shoes?\" \"Your shoes!\" shouted {A}. {B} shook {Bhis} head. Pop! The water came out of {Bhis} ear. \"Shoes,\" said {B}. \"I can hear shoes now.\" Everybody laughed. Shoes on. Coats on. And off they went." },
+            { key: 'hat', text: "{A} and {B} swam every Friday. Yesterday had been Friday. {B} still had water in {Bhis} ears. {Bhe} was a bit deaf today. {papa} was downstairs in the kitchen. {A} and {B} were upstairs, getting ready. \"Do not forget your hat, {B},\" called {papa}. \"Cat?\" called {B}. \"We have not got a cat!\" \"Hat!\" shouted {A}. \"HAT!\" \"That cat?\" called {B}. \"Which cat?\" \"There is no cat!\" shouted {A}. {B} shook {Bhis} head. Pop! The water came out of {Bhis} ear. \"Hat,\" said {B}. \"I can hear hat now.\" Everybody laughed. Hat on. Coats on. And off they went." }
+        ],
+        worries128: [   // V4.128: CHILDREN'S WORRIES (Laurence's direction, 2026-12-12) - shown at their cause, handled kindly, ages 4-5. Drawn occasionally, one at most, fitted to cast, place and transport or resting; never in the guide's tour or the child's solve. The grown-up along handles each one without fuss or shame.
+            { key: 'toilet', seat: 'way', transports: ['bike', 'none'], places: ['park', 'forest', 'river', 'beach', 'farm', 'garden', 'zoo', 'mountain', 'jungle', 'castle', 'france', 'kenya', 'australia', 'japan', 'usa', 'faraway', 'dino'], text: "{A} stopped. \"{papa},\" {Ahe} said, very quietly. \"I need a wee.\" {Ahe} looked at the ground. {papa} did not make a fuss. \"Then we shall stop,\" {papaHe} said. \"Everybody needs a wee sometimes.\" {PapaHe} found a big tree, away from the path. {A} went behind the tree. {B} waited with {papa}, looking at the sky. Soon {A} came back, smiling. \"Better?\" asked {papa}. \"Much better,\" said {A}. And on they went.", soloText: "{A} stopped. \"{papa},\" {Ahe} said, very quietly. \"I need a wee.\" {Ahe} looked at the ground. {papa} did not make a fuss. \"Then we shall stop,\" {papaHe} said. \"Everybody needs a wee sometimes.\" {PapaHe} found a big tree, away from the path. {A} went behind the tree. {papa} waited, looking at the sky. Soon {A} came back, smiling. \"Better?\" asked {papa}. \"Much better,\" said {A}. And on they went." },
+            { key: 'toilet-train', seat: 'way', transports: ['train'], text: "The train went clickety-clack. {A} wriggled in {Ahis} seat. \"{papa},\" {Ahe} whispered. \"I need a wee.\" {Ahe} looked at the floor. {papa} did not make a fuss. \"Then we shall find the toilet,\" {papaHe} said. They walked along the train, hand in hand. The toilet was at the end. {papa} waited outside the door. Soon {A} came out, smiling. \"Better?\" asked {papa}. \"Much better,\" said {A}. Back they went to their seats." },
+            { key: 'toilet-car', seat: 'way', transports: ['car'], text: "The car went along the lane. {A} wriggled in {Ahis} seat. \"{papa},\" {Ahe} whispered. \"I need a wee.\" {Ahe} looked at the floor. {papa} did not make a fuss. \"Then we shall stop,\" {papaHe} said. {PapaHe} stopped the car in a quiet layby. {A} went behind a big hedge. {papa} waited by the car. Soon {A} came back, smiling. \"Better?\" asked {papa}. \"Much better,\" said {A}. And off they went again." },
+            { key: 'performing', seat: 'leaving', twoKids: true, text: "{A} loved singing where people could hear. {Ahe} sang to the gate. {Ahe} sang to the sky. {B} did not love it. Singing in front of people made {Bhis} tummy wobble. \"What if everybody looks at me?\" {Bhe} whispered. {papa} knelt down beside {Bhim}. \"Then sing very quietly,\" {papaHe} said. \"Or only hum. Nobody will make you.\" {B} tried a tiny, quiet song. It came out small, but it came out. \"There,\" said {papa}. \"That one was just for us.\"" },
+            { key: 'boasted', seat: 'leaving', text: "At the gate, {papa} met a neighbour. \"{A} can read whole books now,\" {papaHe} said. \"And {Ahe} never gets a word wrong.\" {A}'s ears went hot. {Ahe} pulled at {papaHis} sleeve. {papa} looked down. {PapaHe} saw {A}'s red face. \"Sorry,\" {papaHe} said at once. \"I was showing off. That was not fair.\" The neighbour smiled kindly. \"Reading is a fine thing,\" she said. {A} nodded, and {Ahis} ears cooled down." },
+            { key: 'food', seat: 'leaving', notPlaces: ['garden'], text: "{papa} had made egg sandwiches for later. {A} looked at {Ahis} sandwich. {Ahe} pulled a face. \"I hate egg,\" {Ahe} said. {Ahe} said it very quietly. {papa} did not say, \"Eat it up.\" \"You do not have to like everything,\" {papaHe} said. {PapaHe} swapped the sandwiches round. {A} had the cheese one. {papa} ate the egg one {papaHimself}. \"Better?\" asked {papa}. \"Much better,\" said {A}, with {Ahis} mouth full." },
+            { key: 'bestfriend', seat: 'leaving', payoff: true, notProblems: ['duckling', 'alien'], text: "{A} was quiet at the gate. \"{papa},\" {Ahe} said. \"I wish I had a best friend.\" {papa} did not promise one. \"Best friends are not handed out,\" {papaHe} said. \"They choose each other. That is what makes them best.\" {A} thought about that. \"Choose each other,\" {Ahe} said. And off they went.", payoffText: "{helperName} came close beside {A}. \"You listened when it mattered,\" {hshe} said. \"Will you be my friend?\" {A} smiled all the way to {Ahis} ears. \"Yes,\" {Ahe} said. \"And will you be mine?\" \"I will,\" said {helperName}. They had chosen each other." }
+        ],
+        parents128: [   // V4.128: PARENTS ARE PEOPLE (Laurence's standing principle, 2026-12-12) - not infallible, limited time, money and patience; they make mistakes and mend them; sacrifice is shown small, never announced; plans do not always work out and the day still ends kindly. Drawn occasionally, one at most, fitted honestly or resting.
+            { key: 'mistake-bike', seat: 'way', transports: ['bike'], text: "{papa} rode in front, leading the way. Then {papaHe} stopped. {PapaHe} looked left. {PapaHe} looked right. \"Oh,\" {papaHe} said. \"I have taken us the wrong way.\" {A} stared. \"You?\" {Ahe} said. \"Me,\" said {papa}. \"Sorry. Grown-ups get lost too.\" They turned the bikes round together. {B} spotted the right path first. \"There!\" {Bhe} shouted. \"Well spotted,\" said {papa}. And off they pedalled, the right way.", soloText: "{papa} rode in front, leading the way. Then {papaHe} stopped. {PapaHe} looked left. {PapaHe} looked right. \"Oh,\" {papaHe} said. \"I have taken us the wrong way.\" {A} stared. \"You?\" {Ahe} said. \"Me,\" said {papa}. \"Sorry. Grown-ups get lost too.\" They turned the bikes round together. {A} spotted the right path first. \"There!\" {Ahe} shouted. \"Well spotted,\" said {papa}. And off they pedalled, the right way." },
+            { key: 'mistake-foot', seat: 'way', transports: ['none'], places: ['park', 'forest', 'river', 'beach', 'farm', 'zoo', 'mountain', 'jungle', 'castle', 'palace', 'museum', 'toyshop', 'france', 'kenya', 'australia', 'japan', 'usa', 'faraway', 'dino', 'fairyland', 'witchland', 'pudding', 'giantland'], text: "{papa} led the way along the path. Then {papaHe} stopped. {PapaHe} looked left. {PapaHe} looked right. \"Oh,\" {papaHe} said. \"I have taken us the wrong way.\" {A} stared. \"You?\" {Ahe} said. \"Me,\" said {papa}. \"Sorry. Grown-ups get lost too.\" They turned round together. {B} spotted the right path first. \"There!\" {Bhe} shouted. \"Well spotted,\" said {papa}. And on they went, the right way.", soloText: "{papa} led the way along the path. Then {papaHe} stopped. {PapaHe} looked left. {PapaHe} looked right. \"Oh,\" {papaHe} said. \"I have taken us the wrong way.\" {A} stared. \"You?\" {Ahe} said. \"Me,\" said {papa}. \"Sorry. Grown-ups get lost too.\" They turned round together. {A} spotted the right path first. \"There!\" {Ahe} shouted. \"Well spotted,\" said {papa}. And on they went, the right way." },
+            { key: 'sacrifice', seat: 'leaving', twoKids: true, text: "There was one biscuit left in the tin. {papa} broke it into two halves. {PapaHe} gave one half to {A}. {PapaHe} gave one half to {B}. \"What about you?\" asked {A}. \"I had a big breakfast,\" said {papa}. {PapaHe} ate the crumbs from the tin. They were very small crumbs. {A} broke {Ahis} half in two. {Ahe} gave a piece back to {papa}. \"Now we all have some,\" {Ahe} said." },
+            { key: 'sacrifice-solo', seat: 'leaving', soloOnly: true, text: "There was one biscuit left in the tin. {papa} gave it to {A}. \"What about you?\" asked {A}. \"I had a big breakfast,\" said {papa}. {PapaHe} ate the crumbs from the tin. They were very small crumbs. {A} broke the biscuit in two. {Ahe} gave half back to {papa}. \"Now we both have some,\" {Ahe} said." },
+            { key: 'planfail', seat: 'way', transports: ['bike', 'none'], places: ['park', 'beach', 'farm', 'zoo', 'river', 'forest', 'mountain'], text: "{papa} had planned a stop at the little cafe. {PapaHe} had promised hot chocolate. But the cafe was shut. A sign said, \"Closed today.\" {A}'s face fell. \"Oh,\" {Ahe} said. {papa} looked at the shut door. Then {papaHe} looked at the bench. \"Bench hot chocolate, then,\" {papaHe} said. {PapaHe} took a flask from {papaHis} bag. {PapaHe} poured drinks into little cups. They sat on the bench together. The drinks were warm. The day was still a good day." },
+            { key: 'money', seat: 'leaving', twoKids: true, text: "At the little shop, {A} chose a postcard. {B} chose a sticker. {papa} counted {papaHis} coins. {PapaHe} counted them again. Then {papaHe} put {papaHis} own postcard back. \"One each is plenty,\" {papaHe} said. Nobody minded. Their treasures went safe in {papaHis} pocket." }
+        ],
+        notes128: {   // V4.128: the parent note (Laurence, 2026-12-12) - a brief note for the grown-up above the story, fitted to the adventure. It is computed at render from the plan and is never part of the story: not in the paragraphs, not read by the phone's voice, not in the recording script, not saved with the story text.
+            trick: "Read Bertram like pantomime. Give every NO a bigger voice. Pause, and let them shout, \"It's behind you!\"",
+            duckling: "Say the wrong names with great confidence. Pause after each one. Let them shout the right names back.",
+            lullaby: "Hum the notes very softly. Pause before the last note. Let them hum along with you.",
+            den: "Sing the building song together each time. Let them join in with the words they know.",
+            alien: "Make the beep, boop sounds together. Pause, and let them answer the star with you.",
+            teddy: "Read the searching words slowly. Pause, and let them call out with you.",
+            treasure: "Read the clue words slowly. Pause before each clue is solved. Let them guess first.",
+            generic: "Read the repeated words slowly. Pause, and let them join in where they can.",
+            join: "Pause at the special words. Let them say those words with you, every time.",
+            asks: "Pause at each question. Give them time to answer before you read on.",
+            whisper: "Whisper the last question really quietly. The goodnight comes last."
+        },
+        proverbs130: [   // V4.130: WRONG PROVERBS (Laurence's direction, 2026-12-12) - stock built in advance like the mishearing names. The deaf guide says them wrong in earnest; Papa says them wrong on purpose and waits; a grown-up starts one, leaves it unsaid, and a child finishes it wrong with confidence; the listening children shout the real one. Laurence's three stand first. Full stories contrived round a saying are a later pass; the sayings are planted where they fit now.
+            { key: 'bird', real: 'A bird in the hand is worth two in the bush.', wrong: 'A bird in the band is worth two in the mush.', start: 'A bird in the hand is worth...', finishWrong: 'Two in the mush!' },
+            { key: 'penny', real: 'In for a penny, in for a pound.', wrong: 'In for a penny, into a pond.', start: 'In for a penny...', finishWrong: 'Into a pond!' },
+            { key: 'hans', real: 'Many hands make light work.', wrong: 'Many Hans makes the fight work.', start: 'Many hands make...', finishWrong: 'The fight work!' },
+            { key: 'earlybird', real: 'The early bird catches the worm.', wrong: 'The early bird catches the bus.', start: 'The early bird catches...', finishWrong: 'The bus!' },
+            { key: 'practice', real: 'Practice makes perfect.', wrong: 'Practice makes pancakes.', start: 'Practice makes...', finishWrong: 'Pancakes!' },
+            { key: 'look', real: 'Look before you leap.', wrong: 'Look before you sleep.', start: 'Look before you...', finishWrong: 'Sleep!' },
+            { key: 'heads', real: 'Two heads are better than one.', wrong: 'Two heads are better than a hat.', start: 'Two heads are better than...', finishWrong: 'A hat!' },
+            { key: 'stitch', real: 'A stitch in time saves nine.', wrong: 'A stitch in time saves the washing line.', start: 'A stitch in time saves...', finishWrong: 'The washing line!' }
+        ],
+        jokes130: [   // V4.130: DAD JOKES (Laurence, 2026-12-12) - really bad Christmas-cracker jokes, stock built in advance. The children cringe; the more they cringe, the more the grown-up cannot resist another. Escalation by groan, drawn where a journey or a wait needs filling, grown-up along.
+            { key: 'snowman', q: 'What do you get when a snowman bites you?', a: 'Frostbite!' },
+            { key: 'fish', q: 'What do you call a fish with no eyes?', a: 'A fsh!' },
+            { key: 'teddy', q: 'Why is the teddy never hungry?', a: 'Because he is stuffed!' },
+            { key: 'bee', q: 'What does a bee use to brush its hair?', a: 'A honeycomb!' },
+            { key: 'skeleton', q: 'Why did the skeleton have no friends?', a: 'Because he had no body!' },
+            { key: 'penguin', q: 'Where does a penguin keep its money?', a: 'In a snow bank!' },
+            { key: 'cat', q: 'What do you call a cat at the seaside?', a: 'Santa Claws!' },
+            { key: 'dog', q: 'What does a dog say to a tree?', a: 'Bark!' },
+            { key: 'frog', q: 'What happens when a frog breaks down?', a: 'It gets toad away!' },
+            { key: 'duck', q: 'What time does a duck wake up?', a: 'At the quack of dawn!' }
+        ],
+        nursery130: [   // V4.130: CORRUPTED NURSERY GAMES (Laurence, 2026-12-12, real play) - the little piggy who never quite gets reached, round and round the tummy button, blow blow blow the boat. Drawn where a wait needs filling; the children never know if the last little piggy will be reached.
+            { key: 'piggy', text: "Shoes were not on yet. {A} sat on the bottom stair. {papa} took {Ahis} foot, very gently. \"This little piggy went to market,\" {papaHe} said. \"This little piggy stayed at home. This little piggy... ah, I am bored now. Let's go to the tickle bit!\" {A} squealed and pulled {Ahis} foot away. \"You never reach the last piggy!\" {Ahe} laughed. \"The one who wants to go home!\" {papa} grinned. \"One day,\" {papaHe} said. \"Maybe.\"" },
+            { key: 'tummy', text: "{A} lay on the sofa, waiting. {papa} drew a circle round {Ahis} tummy button. \"Round and round the tummy button,\" {papaHe} sang. {A} was ticklish from the very start. {Ahe} wriggled and giggled. \"Round and round...\" {papa} sang again. {A} grabbed {papaHis} hand, laughing. \"No more!\" {Ahe} said. \"My tummy button is dizzy!\"" },
+            { key: 'boat', text: "{A} sat in the big chair, waiting. {papa} held {Ahis} hands. \"Blow, blow, blow the boat,\" {papaHe} sang. They rocked forwards. They rocked backwards. \"Gently down the stream,\" sang {B}. \"Blow, blow, blow the boat!\" sang {papa}. {A} laughed so much {Ahe} nearly fell off. {papa} caught {Ahim}, of course.", soloText: "{A} sat in the big chair, waiting. {papa} held {Ahis} hands. \"Blow, blow, blow the boat,\" {papaHe} sang. They rocked forwards. They rocked backwards. \"Gently down the stream,\" sang {A}. \"Blow, blow, blow the boat!\" sang {papa}. {A} laughed so much {Ahe} nearly fell off. {papa} caught {Ahim}, of course." }
+        ],
+        tickle130: {   // V4.130: THE FAKE PUNISHMENT TICKLE (Laurence, 2026-12-12) - the tickle that will not stop immediately. Same scene family as the Dad Jokes: groan turning to giggles.
+            text: "{A} groaned about the shoes. {B} groaned about the coats. {papa} put on {papaHis} crossest face. \"Right,\" {papaHe} said. \"That is quite enough groaning.\" {PapaHe} wiggled {papaHis} fingers. \"They laugh, or I make them laugh!\" The tickling would not stop at once. It went on and on. Groans turned into giggles. Giggles turned into squeals. \"Stop!\" laughed {A}. \"We are laughing!\" {papa} stopped at last, grinning.",
+            soloText: "{A} groaned about the shoes. {Ahe} groaned about the coat too. {papa} put on {papaHis} crossest face. \"Right,\" {papaHe} said. \"That is quite enough groaning.\" {PapaHe} wiggled {papaHis} fingers. \"They laugh, or I make them laugh!\" The tickling would not stop at once. It went on and on. Groans turned into giggles. Giggles turned into squeals. \"Stop!\" laughed {A}. \"I am laughing!\" {papa} stopped at last, grinning."
+        },
+        insist130: [   // V4.130: CHILD INSISTENCES (Laurence, 2026-12-12) - minor things, a minor explosion, and the grown-up mends it as families do. Never mocking: the insistence is part of who the child is, like the stubborn-but truth. The red cup is Helen's, true: about three, any drink in a red cup with a top, filled to the very top, and the family still reminds her thirty years later.
+            { key: 'redcup', seat: 'leaving', text: "{papa} poured {A} a drink. It was in a blue cup. {A} looked at it. \"No!\" {Ahe} said. \"Cup with a top, filled up to the top!!\" {papa} did not argue. {PapaHe} found the red cup with a top. {PapaHe} filled it right up to the top. {A} drank happily through the top. \"There,\" said {papa}. \"Red cup. Top on. Filled to the top.\" {A} nodded. That was exactly right." },
+            { key: 'laceups', seat: 'leaving', text: "{papa} put out {A}'s shoes. They had sticky straps. {A} shook {Ahis} head. \"Lace-up shoes,\" {Ahe} said. \"Only lace-up shoes.\" {papa} found the lace-up shoes. {PapaHe} did the laces up, twice. {A} stamped once, to try them. \"Good,\" {Ahe} said. \"These ones know the way.\"" },
+            { key: 'pinkcoat', seat: 'leaving', text: "{papa} held out a smart new coat. {A} shook {Ahis} head. {Ahe} wanted the baggy pink coat. It was years old. The sleeves came over {Ahis} hands. \"That one,\" {Ahe} said. \"Only that one.\" {papa} helped {Ahim} into the pink coat. The sleeves flapped like little wings. {A} smiled inside it. \"Now I am ready,\" {Ahe} said." },
+            { key: 'lefthand', seat: 'way', transports: ['none'], text: "On the path, {papa} held out {papaHis} hand. {A} took it with {Ahis} right hand. Then {Ahe} stopped. \"No,\" {Ahe} said. \"Left hand only.\" {Ahe} swapped hands at once. {papa} swapped too, without a fuss. \"Left hand it is,\" {papaHe} said. And on they went, hand in left hand." },
+            { key: 'ketchup', seat: 'way', transports: ['bike', 'none'], places: ['park', 'beach', 'farm', 'zoo', 'garden', 'forest', 'river'], text: "They stopped for chips on the way. {A}'s chips had no ketchup. {A} looked at them. \"No ketchup?\" {Ahe} said. \"Chips must have ketchup!\" {papa} found the ketchup bottle. {PapaHe} squeezed a big red splodge on. {A} ate a chip, very seriously. \"Now they are chips,\" {Ahe} said." }
+        ],
+        journey130: {   // V4.130: THE JOURNEY, NOT THE DESTINATION (Laurence, 2026-12-12) - sometimes the place is a bit rubbish, or the transport is old, noisy and slow. The rubbishness and the rattling are shown first, the complaint is earned, and the grown-up's line is the keeper. Occasionally, never every telling.
+            vehicles: { train: ['The train', 'train', 'Rattle, creak, rattle'], car: ['The car', 'car', 'Rattle, bump, rattle'], boat: ['The boat', 'boat', 'Creak, splash, creak'], bike: ["{papa}'s bike", 'bike', 'Squeak, rattle, squeak'], tractor: ['The tractor', 'tractor', 'Chug, rattle, chug'], rocket: ['The rocket', 'rocket', 'Rattle, hum, rattle'], hovercraft: ['The hovercraft', 'hovercraft', 'Whirr, rattle, whirr'], submarine: ['The submarine', 'submarine', 'Clank, hum, clank'], balloon: ['The balloon', 'balloon', 'Creak, sigh, creak'], horse: ['Chestnut', 'horse', 'Clip, clop, clip'] },
+            places: ['park', 'forest', 'farm', 'zoo', 'garden', 'river', 'mountain', 'castle', 'palace', 'museum', 'toyshop'],
+            destination: "The gate was muddy. The path was puddly. A sign hung crooked. \"Is this it?\" asked {A}. \"It looks a bit rubbish,\" said {B}. {papa} smiled. \"It's the journey, not the destination,\" {papaHe} said. {A} looked at the muddy gate again. Then {Ahe} heard something interesting ahead.",
+            destinationSolo: "The gate was muddy. The path was puddly. A sign hung crooked. \"Is this it?\" asked {A}. \"It looks a bit rubbish.\" {papa} smiled. \"It's the journey, not the destination,\" {papaHe} said. {A} looked at the muddy gate again. Then {Ahe} heard something interesting ahead."
+        },
+        clothes130: {   // V4.130: THE CLOTHES TWINS (Laurence, 2026-12-12) - party clothes insisted on, then a muddy puddle to watch; or scruffy clothes insisted on, a party discovered late, and someone lending. Never both in one telling. Nobody mocking: watching is the feeling at its cause, and lending is the heart beat.
+            party: { leaving: "{A} wanted to wear {Ahis} party clothes. The smart shoes. The best top. \"Party clothes,\" {Ahe} said. \"Please, {papa}.\" {papa} looked at the sky. {PapaHe} looked at the puddles by the gate. \"Party clothes it is,\" {papaHe} said.",
+                payoff: "A great muddy puddle lay across the path. {B} jumped in, splash! {papa} jumped in too, splash, splash! {A} stood on the dry grass. {Ahe} looked at {Ahis} party shoes. {Ahe} could only watch. {B} made the biggest splash of all. \"Ten out of ten!\" called {A}. {Ahe} was the splash judge. The judge stayed dry. The judge was very fair.",
+                payoffSolo: "A great muddy puddle lay across the path. {papa} jumped in, splash, splash! {A} stood on the dry grass. {Ahe} looked at {Ahis} party shoes. {Ahe} could only watch. {papa} made the biggest splash of all. \"Ten out of ten!\" called {A}. {Ahe} was the splash judge. The judge stayed dry. The judge was very fair." },
+            scruffy: { leaving: "{A} wanted the old scruffy clothes. The jumper with the hole. The trousers with the patch. \"These ones,\" {Ahe} said. \"Only these ones.\" {papa} smiled. \"Scruffy it is,\" {papaHe} said.",
+                payoff: "Then {A} looked down at {Ahis} scruffy jumper. \"I cannot go to a party like this,\" {Ahe} said. {helperName} smiled. \"Wait here,\" {hshe} said. {HShe} brought a party costume, just {A}'s size. It sparkled in the light. \"For you,\" {hshe} said. \"You can borrow it.\" {A} put it on over the scruffy jumper. Now {Ahe} sparkled too. \"Thank you,\" {Ahe} said." }
+        },
+        mirror130: {   // V4.130: MIRROR FUN AND MIRROR DRESSING (Laurence, 2026-12-12) - the child tests the mirror, or only the listening child notices; and the grown-up who dresses behind a locked door at impossible speed, left-handed in pyjamas and right-handed dressed. Shown, never explained. The nose-blowing answer is always given, even to sleeping girls. The two mirror scenes never crowd one telling.
+            notice: "In the bathroom, {A} brushed {Ahis} hair. In the mirror, {A}'s reflection scratched its nose. {A} stopped brushing. The reflection stopped too. {A} brushed {Ahis} teeth instead. The reflection brushed its hair. \"{papa}!\" called {A}. \"My mirror is doing it wrong!\" {A} waved one hand. The reflection waved the other hand. {A} stuck out {Ahis} tongue. The reflection smiled a big smile. Nobody could explain it at all.",
+            miss: "In the bathroom, {A} brushed {Ahis} hair. In the mirror, {A}'s reflection scratched its nose. {A} did not notice. {Ahe} brushed {Ahis} teeth instead. The reflection brushed its hair. {A} rinsed and spat, humming. The reflection hummed a different tune. {A} went out, quite happy. The reflection stayed a moment longer. Then it hurried after {Ahim}."
+        }
+    },
     problems: {
         staircase: {
             "label": "The Staircase That Counts Wrong",
@@ -1566,7 +1694,7 @@ const KIT_LITTLE = {
             "at": {"park": {"search": ["{Name} searched {inPlace} the way trackers do: by {spot1}, behind {spot2}, and near {spot3}. {He} was looking for the giant's footprints. From the bandstand, the band was practising for the party. The band played the same tune twice. Then came a wrong note, and a laugh. Then came the tune again. {He} looked for a print as long as a boat. {He} looked for a bent sapling, and a flattened bush. The ground at the start of the trail told nothing clearly. The party had scuffed it all.", "Then {Name} found {step}, marching away in a great, confident line, each print as long as a boat. And a smell of warm cake drifted past, but that was probably somebody's tea. {He} followed the prints happily for ten whole steps, and then stopped, and stared. The prints were getting smaller.", "So {Name} measured the prints, the scientific way, with a stick. Boat-long, at the start. Bed-long, a little further on. Bath-long, further still. The prints were getting shorter, steadily and seriously. The heel marks were fading as they went, lighter and lighter. And the smell of warm cake drifted past again, stronger now, but {Name} was busy measuring."]}},
             "setback": [
                 "Then the prints changed their shape as well as their size. The heels vanished. Then the middles vanished. Until all that was left was a line of round toe prints. The prints were no bigger than dinner plates. They tiptoed along, as if the ground were asleep. The ground must not be woken.",
-                "{Name} searched all the small places. The giant might have shrunk to the size of a mouse. {Name} searched by {spot2} again, and in every nook and cranny. Once, {Name} searched inside a teapot, very politely. There was no giant anywhere, of any size at all.",
+                "{Name} searched all the small places. The giant might have shrunk to the size of a mouse. {Name} searched by {spot2The} again, and in every nook and cranny. Once, {Name} searched inside a teapot, very politely. There was no giant anywhere, of any size at all.",
                 "Then the light began to thin. The party stood ready. The band warmed up its instruments, and put them down again. If the giant was not found by moonrise, the surprise would melt like ice cream. The giant would go to bed, thinking the whole place had forgotten."
             ],
             "helper": [
@@ -2093,9 +2221,9 @@ const KIT_LITTLE = {
                 step: "some more tiny footprints",
                 steps: ["some more tiny footprints", "the humming, sounding a tiny bit closer"],
                 refrain: [
-                    "\"Tiptoe, tiptoe, quiet as a mouse,\" whispered {Name}. \"Who's got Mr Buttons in their house?\"",
-                    "{TThey} continued searching, very softly: \"Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?\"",   // V4.47: a searching frame for the refrain's second appearance, not the vague "so on they went" (Laurence's second reader pass; the refrain's words are untouched),
-                    "And as they tiptoed away, {Name} whispered. \"Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house.\""
+                    "\"Tiptoe, tiptoe, quiet as a mouse,\" sang {Name} softly. \"Who's got Mr Buttons in their house?\"",
+                    "{TThey} sang on, searching softly: \"Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?\"",   // V4.123: a taught song is sung at every appearance, softly where the search needs softness (Laurence, 2026-12-12)   // V4.47: a searching frame for the refrain's second appearance, not the vague "so on they went" (Laurence's second reader pass; the refrain's words are untouched),
+                    "And as they tiptoed away, {Name} sang, very softly. \"Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house.\""
                 ],
                 hard: "The humming had stopped, and the footprints had run out.",
                 part: "Finding who borrowed Mr Buttons?",
@@ -2150,9 +2278,9 @@ const KIT_LITTLE = {
                         ],
                         refrainIntro: "{helperS} knew a little song for searching, a tiptoe song. \"Sing it very softly as you go,\" {hshe} said, \"so you can still hear the river.\"",   // V4.72: the refrain is introduced properly, taught by the Vole in one short paragraph (Laurence: "Either introduce it properly or cut it") - it earns its place: the tiptoe singing is how the search stays quiet enough to hear the humming
                         refrain: [
-                            "\"Tiptoe, tiptoe, quiet as a mouse,\" whispered {Name}. \"Who's got Mr Buttons in their house?\"",
-                            "{TThey} continued searching, very softly: \"Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?\"",
-                            "And as {tThey} walked back to the jetty, {Name} whispered. \"Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house.\""   // V4.72: the words are the plot's own and the third appearance keeps its difference; only the frame changes - nobody tiptoes away from a found friend (Laurence's note 18): they walk back to the jetty, where the goodbyes are said
+                            "\"Tiptoe, tiptoe, quiet as a mouse,\" sang {Name} softly. \"Who's got Mr Buttons in their house?\"",
+                            "{TThey} sang on, searching softly: \"Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?\"",
+                            "And as {tThey} walked back to the jetty, {Name} sang, very softly. \"Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house.\""   // V4.72: the words are the plot's own and the third appearance keeps its difference; only the frame changes - nobody tiptoes away from a found friend (Laurence's note 18): they walk back to the jetty, where the goodbyes are said
                         ],
                         search: [
                             "{helperName} led the way. {Name} followed the tiny footprints, past {spot2} and round {spot3}. Between the footprints ran the smooth line, all the way. {helperName} listened too. Then {he} heard something: a tiny voice, singing a lullaby, very softly, somewhere close by. \"Listen,\" whispered {Name}. \"Somebody is singing. Let's ask them if they have seen Mr Buttons.\"",   // V4.72: the deduction is staged (Laurence's note 7) - somebody is singing; the plan is to ask them, not to announce what the singing is for
@@ -2887,18 +3015,138 @@ const KIT_LITTLE = {
             label: "Lost Lullaby",
             emoji: "🎵",
             title: "{Name} and the Lost Lullaby",
-            tripLead: ["Today {tThey} had planned a trip to {dest} to see another friend, {helperName}. And now it was time to leave."],   // V4.77: the visit is the trip's purpose, in Laurence's own line (his second lullaby reader pass: "Today they had planned a trip to the forest to see another friend Old Owl") - the helper is expecting them, which her seed then shows
+            tripLead: ["Today {tThey} had planned a trip to {dest} to see {helperName}. And now it was time to leave."],   // V4.77: the visit is the trip's purpose, in Laurence's own line (his second lullaby reader pass: "Today they had planned a trip to the forest to see another friend Old Owl") - the helper is expecting them, which her seed then shows
             askEarly: true, keeperStays: true, noFeel: true, noHelperTag: true, clickAtStart: true, tourFromPlace: true, seedAfterPapaTour: true, seedOwnPara: true, eveningTrip: true,
-            premise: "Today {tThey} had planned a trip to {dest} to see another friend, {helperName}. {HShe} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around.",
+            premise: "Today {tThey} had planned a trip to {dest} to see {helperName}. {HShe} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. And when evening came, {tThey} would hear the Lullaby Bird sing {place} to sleep.",   // V4.126: the premise promises the song as well as the tour (Laurence, 2026-12-12: "The lost lullaby, it loses the plot, it builds up towards building a den. Then suddenly it is about the lullaby bird") - the Bird and her song are the trip's point from the first planning line, so the silence lands as the promised story, not a new one
             premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would lead the way along the path.",
             papaTour: "{papa} led the way along the path. {PapaHe} kept {Name} safely together.",
             seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} had come to show {tThem} around {place}."],
-            perchByPlace: { garden: "a branch of the apple tree", park: "the bandstand roof", forest: "her branch in the old oak tree", river: "a branch of the old willow tree", beach: "a wooden post by the rock pools", farm: "the big red barn roof", zoo: "a branch of the monkey trees", mountain: "a branch of a tall pine tree", desert: "the arm of a tall cactus", jungle: "a giant leaf", northpole: "her snowy ledge", france: "the old carousel roof", australia: "a branch of the big gum tree", kenya: "a branch of the big acacia tree", japan: "a branch of the cherry blossom trees", usa: "the top of a lamp post", faraway: "a sparkly branch", dino: "a giant fern", fairyland: "a big toadstool", giantland: "the top of a giant's welly boot", witchland: "a crooked chimney", pudding: "a wobbly jelly hill" },
+            perchByPlace: { garden: "a branch of the apple tree", park: "the bandstand roof", forest: "her branch in the hollow tree", river: "a branch of the old willow tree", beach: "a wooden post by the rock pools", farm: "the big red barn roof", zoo: "a branch of the monkey trees", mountain: "a branch of a tall pine tree", desert: "the arm of a tall cactus", jungle: "a branch of the giant tree", northpole: "her snowy ledge", france: "the old carousel roof", australia: "her branch in the old gum tree", kenya: "a branch of the big acacia tree", japan: "a branch of the cherry blossom trees", usa: "the top of a lamp post", faraway: "her branch in the whispering tree", dino: "a giant fern", fairyland: "a big toadstool", giantland: "the top of a giant's welly boot", witchland: "a crooked chimney", pudding: "a wobbly jelly hill" },
+            tourWonderBySpot: {
+                "the apple tree": "Its branches spread wide over the grass. Apples hung among the leaves, red and round.",
+                "the old shed": "Its door creaked when {helperName} opened it. Inside smelled of wood and old flowerpots.",
+                "the vegetable patch": "Green rows marched away in lines. Carrot tops waved like tiny green flags.",
+                "the swings": "They creaked gently as they swung. Empty swings were practising, {helperName} said.",
+                "the big slide": "It shone all the way down. A leaf slid down first, to show the way.",
+                "the bandstand": "Music lived under its round roof. When a band played, the whole park listened.",
+                "a mossy log": "It was soft as a green cushion. Tiny mushrooms grew along its side like steps.",
+                "a pile of crunchy leaves": "Every step went crunch, crunch, crunch. The leaves were the forest's noisy carpet.",
+                "the roots of a big oak tree": "They curled over the ground like sleepy snakes. Between them were dark, secret gaps.",
+                "the old willow tree": "Its branches trailed down to the water. They brushed the river as it went past.",
+                "the little wooden jetty": "Its planks thumped softly underfoot. Little boats bobbed beside it, nodding.",
+                "the tall reeds by the bank": "They whispered when the river breeze passed. A moorhen slipped between them, quiet as a shadow.",
+                "a rock pool": "Tiny crabs hid under its stones. The water held a whole small sea.",
+                "a big sandcastle": "It had towers, a moat and a shell door. The sea had not knocked it down yet.",
+                "a heap of seaweed": "It smelled salty and strong. Tiny sandhoppers jumped in it, pop, pop, pop.",
+                "the big red barn": "Its big doors stood open. Inside smelled warm, of hay and animals.",
+                "the hay bales": "They were round and golden and scratchy. A cat slept on top of one.",
+                "the muddy duck pond": "Ducks paddled round and round on it. Their feet made little ripples behind them.",
+                "the penguin pool": "Penguins dived in with happy splashes. They shot through the water like little torpedoes.",
+                "the elephant house": "It was big enough for giants. Straw rustled softly inside it.",
+                "the monkey trees": "Monkeys swung from branch to branch. One hung upside down and grinned.",
+                "a mossy boulder": "Green moss grew on its shady side. It felt cool and soft to touch.",
+                "a little mountain stream": "It splashed over stones, cold and clear. Every splash sounded like a tiny bell.",
+                "a patch of purple heather": "Purple flowers covered it like a blanket. Bees hummed slowly over the flowers.",
+                "a tall cactus": "It stood tall with its arms up. A tiny bird had made a nest in it.",
+                "a golden sand dune": "Wind had smoothed it into a golden wave. Footprints stayed in it, one by one.",
+                "a smooth red rock": "It was warm from the day. Its shadow was cool and blue.",
+                "a giant leaf": "It was bigger than an umbrella. Rain would run off it like a roof.",
+                "a twisty vine": "It curled up and up into the trees. Monkeys used it as a climbing rope.",
+                "a big hollow log": "Something small had made a home inside. Two bright eyes peeped out, then hid.",
+                "a big snowdrift": "It sparkled where the light touched it. It was soft, but very, very cold.",
+                "a sparkly ice cave": "Its walls shone blue and green. Every drip inside went plink, plink.",
+                "a frozen pond": "Its ice was smooth as glass. Bubbles were trapped under it, perfectly still.",
+                "the Eiffel Tower": "It rose up and up into the sky. Its top seemed to tickle the clouds.",
+                "the little bakery": "Warm bread smells came out of its door. Cakes sat in the window like jewels.",
+                "the old carousel by the river": "Painted horses waited in a circle. Their manes were gold, red and blue.",
+                "a big gum tree": "Its bark peeled away in curly strips. It smelled clean, like cough sweets.",
+                "the golden beach": "Its sand was warm and soft. Little waves came in, hush, hush, hush.",
+                "the edge of the bush": "Tall trees stood close together there. Birds called from somewhere deep inside.",
+                "a big acacia tree": "It spread its branches like a flat umbrella. Its shade was cool and wide.",
+                "the watering hole": "Animals came there to drink. Their footprints crowded the muddy edge.",
+                "the tall golden grass": "It waved and whispered in the breeze. Something small rustled through it, unseen.",
+                "the cherry blossom trees": "Pink petals drifted down like soft snow. They landed everywhere, soft and pink.",
+                "the little red bridge": "It curved over the water like a smile. Its boards went tap, tap underfoot.",
+                "the koi pond": "Orange fish glided under the surface. They opened their mouths, round and slow.",
+                "the Statue of Liberty": "She held her torch high over the water. She seemed to welcome all the boats.",
+                "a big yellow taxi": "It tooted its horn, beep, beep. Its driver waved as it went past.",
+                "a diner with shiny red seats": "Its windows glowed warm and red. Inside smelled of pancakes and hot chocolate.",
+                "the giant ferns": "They spread overhead like green umbrellas. Water dripped from their leaves, plip, plop.",
+                "the warm springs": "Steam curled up from the water. It smelled warm and eggy, just a little.",
+                "a big nest of speckled eggs": "The eggs were big and speckled all over. Something inside one gave a tiny tap.",
+                "a ring of toadstools": "They stood in a perfect circle. Fairy dancing happened inside it, {helperName} said.",
+                "a little chocolate stream": "It flowed thick and brown and sweet. It smelled like hot chocolate.",
+                "a bush covered in sweets": "Sweets grew on it like berries. Red ones, green ones and stripy ones.",
+                "a daisy as tall as a tree": "Its petals were white sails overhead. Its middle was yellow as sunshine.",
+                "a giant's welly boot": "It was taller than a house. Rainwater sloshed about inside it.",
+                "a pebble as big as a house": "It was smooth and round and enormous. A mouse could live under it, quite happily.",
+                "a bubbling cauldron": "It bubbled and muttered to itself. Green steam curled up in spirals.",
+                "a crooked chimney": "It leaned one way, then the other. Smoke came out in little purple puffs.",
+                "a pumpkin patch": "Pumpkins sat there, orange and round. One was as big as a wheelbarrow.",
+                "a wobbly jelly hill": "It wobbled when they walked near it. Wibble, wobble, went the whole hill.",
+                "the warm custard river": "It flowed warm and yellow and slow. It smelled of vanilla and Sundays.",
+                "a heap of fluffy marshmallows": "They were soft as pillows. One bounced away, boing, down the path.",
+                "a giant mushroom": "Its little door had a round window. Mice lived inside, {helperName} said.",
+                "a floating island": "Silver ribbons tied it to the ground. It bobbed gently, high in the sky.",
+                "a whispering tree": "\"Put your ear to it,\" said {helperName}. \"It tells secrets, and stories about pirates and puddings.\"",
+                "the upside-down waterfall": "Its water splashed up into the clouds. It tickled toes on its way up.",
+                "the bouncy mossy hills": "They were soft and springy as trampolines. Every step went boing, very gently.",
+                "a singing flower": "It sang softly in the breeze. Its petals opened and closed with the tune.",
+                "the sparkly purple lake": "Tiny stars sparkled in its purple water. They swirled wherever the water moved."
+            },   // V4.129: every tour stop's wonder told (Laurence, 2026-12-12: "The story should say more about each place or thing that they visit. For example, if you put your ear to the tree it would tell you secrets and stories about pirates and puddings") - introduced, explained, exemplified, one picture per stop, keyed by the spot so the shuffle keeps it true
+            homeWonderByPlace: {
+                "garden": "No wind could reach in there. Dry leaves made a soft bed inside.",
+                "park": "Its roof kept the rain off. The boards there were warm and dry.",
+                "forest": "Inside were dry leaves, soft and deep. No wind could reach in there.",
+                "river": "Dry leaves lined it, soft and deep. The river sang past, very quietly.",
+                "beach": "Under it was dry sand, soft and warm. The sea sounded far away in there.",
+                "farm": "Soft hay filled it, warm and dry. It smelled sweet, like summer fields.",
+                "zoo": "Soft straw filled it, warm and dry. Big, slow breathing sounded nearby.",
+                "mountain": "Inside was dry and still. The valley lay far below, quiet and small.",
+                "desert": "Shade lay cool under the leaves. Water sparkled nearby, soft and quiet.",
+                "jungle": "Soft leaves lined it, deep and dry. Rain could not reach in there.",
+                "northpole": "Inside, a lantern glowed warm and gold. Snow walls kept the cold wind out.",
+                "france": "Ovens warmed it, soft and steady. It smelled of bread and cakes.",
+                "australia": "Dry leaves lined it, soft and deep. No wind could reach in there.",
+                "kenya": "Cool shade lay under the branches. Soft grass made a bed there.",
+                "japan": "Paper walls glowed soft and warm. Inside was quiet as a held breath.",
+                "usa": "Squashy seats waited there, warm and red. The diner hummed quietly around it.",
+                "faraway": "Inside were soft leaves, deep and dry. The tree whispered over it, very gently.",
+                "dino": "Water sang outside it, soft and steady. Inside was dry, warm and still.",
+                "fairyland": "Its round walls kept the wind out. Inside glowed warm and golden.",
+                "giantland": "Its cushions were deep as beds. Firelight warmed it, soft and steady.",
+                "witchland": "Firelight warmed it through its windows. Smoke curled up, slow and sleepy.",
+                "pudding": "It smelled of ginger and warm sugar. Its windows glowed soft and golden."
+            },   // V4.129: why the Bird's home is cosy, shown on the tour - the word cosiest is saved for the child's deduction, so the solve is earned, not announced twice
+            comfortByPlace: {
+                "garden": "The apple tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "park": "The bandstand boards creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "forest": "The hollow tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "river": "The old willow tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "beach": "The upturned boat creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "farm": "The barn timbers creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "zoo": "Somewhere inside, an elephant breathed out, slow and soft. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "mountain": "Water dripped in the cave, slow and soft. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "desert": "Palm leaves rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "jungle": "The giant tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "northpole": "Snow settled on the igloo, soft as feathers. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "france": "The ovens ticked as they cooled, very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "australia": "The old gum tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "kenya": "The big acacia tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "japan": "Paper walls rustled very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "usa": "The diner hummed very softly around it. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "faraway": "The whispering tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "dino": "The waterfall sang very softly outside. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "fairyland": "The toadstool house hummed very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "giantland": "The fire crackled very softly beside it. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "witchland": "The cottage fire crackled very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "pudding": "The gingerbread cottage creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning."
+            },   // V4.129: the home comforting the lost note (Laurence: "In a gentle voice it was telling the lost note that everything would be alright in the morning") - the tree's own voice where a tree is true, the place's soft sounds like a voice where it is not
             leadBack: { garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" } },
             leadBackRoute: "back along the {signJunction} to the way home",
             farewell: "They waved to the Lullaby Bird. {naughtyJoinFarewell} \"Goodnight, Lullaby Bird,\" said {oneName}. The Lullaby Bird tucked her head under her wing. Her eyes were already closing.",
             worryPapa: "\"What if we can't find the last note?\" whispered {oneName}. {papa} put a kind hand on {oneNameHis} shoulder. \"Then we shall keep looking together,\" {papaHe} said.",
-            worryHelper: "\"What if we can't find the last note?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep looking together,\" {hshe} said. \"I know every cosy corner {inPlace}.\"",
+            worryHelper: "\"What if we can't find the last note?\" whispered {oneName}. {helperName} nodded slowly. \"Then we shall keep looking together,\" {hshe} said. \"I know every path {inPlace}.\"",
             endingScenes: {
                 party: "Then {party} had a little quiet party near the Lullaby Bird. They whispered their games, so as not to wake {place}. Soon everyone was yawning. {naughtyJoin}",
                 dance: "{helperName} hummed \"La, Loo, Lee, Hmmm\", very softly. {party} danced round, slower and slower. Soon everyone was yawning. {naughtyJoin}",
@@ -2929,18 +3177,18 @@ const KIT_LITTLE = {
                     "{naughty} had ideas of {nhis} own. \"From my bridge, I can see the whole stream,\" {nhe} said. \"And I am tall. I can peer over the ferns and the brambles.\" {NHe} stood up tall, and peered over everything, and pointed. {Name} looked, and there, just where {naughty} pointed, was {step}."
                 ] } },   // V4.81: the forest's own help, verbatim - the stream under his bridge and the ferns and brambles at the forest's edges are his to claim here and nowhere else
             start: [
-                "Every night, the Lullaby Bird sang a song that sent all of {place} to sleep. But tonight, {party} listened and listened, and there was no song at all. \"The Lullaby Bird has not sung,\" said {oneName}. \"Something must be wrong.\" So {helperName} led {tThem} to find her. There she was, sitting on {birdPerch}, looking puzzled. \"My notes have blown away,\" she said."
-            ],   // V4.78: the Bird is NOTICED before she is searched for (Laurence's third lullaby reader pass) - the silence is remarked, the party goes to her, and her trouble is heard from her; only then does the search begin ("So {Name} went looking")
+                "But tonight, when evening came, {party} listened and listened. There was no song at all. \"The Lullaby Bird has not sung,\" said {oneName}. \"Something must be wrong.\" {oneName} looked at {birdPerch}. The Lullaby Bird was still sitting there. Her beak opened. No note came out. \"My notes have blown away,\" she said, very quietly."
+            ],   // V4.78: the Bird is NOTICED before she is searched for (Laurence's third lullaby reader pass) - the silence is remarked, the party goes to her, and her trouble is heard from her; only then does the search begin ("So {Name} went looking")   // V4.126: the start no longer re-explains the song the premise promised and the tour planted - it turns straight on the silence, say it once
             search: [
-                "So {party} went looking for the lost notes. The first was hiding near {spot1}. It sounded like \"La\". The second was hiding by {spot2}. It sounded like \"Loo\". And the third was hiding by {spot3}. It sounded like \"Lee\".",
+                "So {party} went looking for the lost notes. First, {helperName} led {tThem} back to {spot1The}. {oneName} looked all round. {oneName2} listened very hard. Very faintly came \"La\". There it was, tucked beside {spot1The}. Then they searched by {spot2The}. They looked behind it. They listened again. Very faintly came \"Loo\". And there it was, hiding by {spot2The}. Last, they searched by {spot3The}. Nobody spoke. They listened and listened. Very faintly came \"Lee\". And there it was, tucked beside {spot3The}.",
                 "{party} lined the three notes up in a row, La, Loo and Lee, and counted them, very carefully. \"One, two, three,\" said {Name}. \"But a lullaby needs four. There is one more note to find!\""
             ],   // V4.79: the looking party is the WHOLE party (Laurence's fourth lullaby reader pass: "So Frankie, Flora and Sir Bramble went looking - what about the others? Papa, Sparkle, the Owl?") - the search and the lining-up spend {party}: the heroes and companion, the grown-up who came along, the friend and the helper, everyone the story has brought on by then, named in one list, so nobody vanishes between beats. The count's speech stays the hero's own ({Name})
             helper: [
-                "{helperName} stopped and listened. \"I saw the last note drifting past,\" {hshe} said. \"Looking for somewhere to settle. But it would not come to me. It is too shy. It will only settle in the cosiest place of all.\" {oneName} thought of the tour. \"The cosiest place {inPlace} is {snugShort},\" {oneName} said. \"Then it has gone there!\"",
-                "{helperName} stopped and listened. \"The softest note is the shyest thing alive,\" {hshe} said. \"It hides from everyone. It will only settle where everything sleeps deepest.\" {oneName} thought of the tour. \"Everything sleeps deepest in the cosiest place,\" {oneName} said. \"That is {snugShort}. Then it has gone there!\""
+                "{helperName} stopped and listened. \"I think I heard the last note go right past us,\" {hshe} said. \"It's heading back the way we came.\" {oneName} thought of the tour. \"Back the way we came is {snugShort},\" {oneName} said. \"The Lullaby Bird's home. That is the cosiest place {inPlace}. Then it has gone there!\"",
+                "{helperName} stopped and listened. \"There,\" {hshe} said. \"I heard it go past us, very softly. It is heading back the way we came.\" {oneName} thought of the tour. \"{snugShortCap} is back that way,\" {oneName} said. \"The Lullaby Bird's home. That is the cosiest place {inPlace}. Then it has gone there!\""
             ],
             solve: [
-                "After a short walk, they found {snugShort}. Curled up there, fast asleep, was the last lost note. It sounded like \"Hmmm\". {Name} carried it back. {helperName} led {tThem} back to the Lullaby Bird. She was waiting on {birdPerch}. {Name} gave all the notes to the Lullaby Bird. The bird fluffed her feathers, and sang: \"La, Loo, Lee, Hmmm...\" It was the softest, sweetest song in the world. It was so soft that the Lullaby Bird's own eyes began to close. She sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
+                "After a short walk, they found themselves back at {snugShort}. {birdComfort} Curled up there, in the Lullaby Bird's home, fast asleep, was the last lost note. It sounded like \"Hmmm\". {oneName} lifted it very gently. {Name} carried it back. {helperName} led {tThem} back to the Lullaby Bird. She was waiting on {birdPerch}. {Name} gave all the notes to the Lullaby Bird. The bird fluffed her feathers, and sang: \"La, Loo, Lee, Hmmm...\" It was the softest, sweetest song in the world. It was so soft that the Lullaby Bird's own eyes began to close. She sang the last line sitting down. \"A song is only lost things, found in the right order,\" she murmured."
             ],
             solveTags: [],
             step: "a soft, sleepy glow: the last lost note, drifting away, too quick and too quiet to follow",
@@ -3206,6 +3454,18 @@ const KIT_LITTLE = {
             noHelperTag: true,   // Cluster D: the guide is on stage from the meeting to the lead-back (site, materials, song, lesson, inside, goodbye), so no presence tag may glue itself to a paragraph - the forest telling already stood this way
             refrainIntro: "{helper} had a little song for making a den, and {hshe} taught it to {tThem}. {HShe} sang it first, all the way through, so {tThey} could learn the words.",   // V4.92: the Spell Book is DUMPED for this adventure (Laurence's design) - no found-words beat stands in a den story; the guide teaches the building song instead, the way Grandpa Vole taught the tiptoe song (Laurence's ruling, 2026-12-10, agreeing Paper Laurence: the song cannot fall from a pocket in this adventure, so the promised teacher teaches it; the verdict is closed). Setting refrainIntro also retires the found-words plan for the adventure (buildStory)
             seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would."],   // Cluster D: the premise already promised the teaching, so the seed is the meeting only. V4.92: the den's guide is met as the premise arranged - watching for them, as he said he would; the seed keeps the class 38/51/56 shape (met in his place, joins with "came along with", promises no help)
+            noWander: true,   // V4.123: the guide's tour carries the wonder in every den place, as the forest telling already did (Laurence, 2026-12-12: tour before materials, in every den place)
+            tourByPlace: {   // V4.123: wonder first, then the site is named, then the signpost's choice means something, then materials are gathered (Nicola's Pudding Land den went signpost, site, materials with no tour and no reason for the arm taken). The forest telling keeps its own tour inside its start, signpost and all, and stands down here
+                garden: "{helperName} showed {tThem} around the garden first. First came the lily pond. A frog plopped in and vanished. Then came the vegetable patch. Green rows marched away in lines. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                park: "{helperName} showed {tThem} around the park first. First came the duck pond. The ducks came paddling over, hoping for crumbs. Then came the big slide. It shone in the light. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                river: "{helperName} showed {tThem} around the river first. First came the old willow tree. Its leaves trailed in the water. Then came the little wooden jetty. It creaked under their feet. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                beach: "{helperName} showed {tThem} around the beach first. First came the tall cliffs. Gulls wheeled and cried overhead. Then came the waves. They rushed in and whispered back. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                farm: "{helperName} showed {tThem} around the farm first. First came the duck pond. The ducks splashed and quacked. Then came the orchard. Apples hung in the trees. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                zoo: "{helperName} showed {tThem} around the zoo first. First came the penguin pool. The penguins dived and splashed. Then came the monkey trees. A monkey swung overhead, chattering. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                fairyland: "{helperName} showed {tThem} around Fairyland first. First came the chocolate stream. It bubbled, sweet and brown. Then came the sweet trees. Chocolates hung from every branch. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                witchland: "{helperName} showed {tThem} around Witch Land first. First came the crooked chimney. Purple smoke curled out of it. Then came the twisty trees. Their branches reached like fingers. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\"",
+                pudding: "{helperName} showed {tThem} around Pudding Land first. First came the jelly hill. It wobbled, wibble, wobble. Then came the marshmallow heap. It was soft as a pillow. \"And the best place for a den,\" said {helperName}. \"That is {denSite}.\""
+            },
             leadBack: {   // V4.101: the guide leads the party back to the way out (Laurence's reader note on the V4.100 demonstration: better if Old Owl leads them back himself than signs left behind; Paper Laurence agreed, and Laurence agreed them all) - the route is fitted to the place and to the way home: by the Secret Way the guide leads them to the gate's far-side door or gate and is said goodbye to there, before the return through it and the keeper's goodbye on the home side; by any other way, to that place's way out, and the journey home follows. The set-off is told in short pieces, one idea to a sentence (buildStory spends the paragraph)
                 garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" },
                 park: { secret: "back along the park path to the big iron gates", other: "back along the park path to the park gate" },
@@ -3231,7 +3491,7 @@ const KIT_LITTLE = {
                 "{helperName} took a good look. {HShe} picked up {denBrokenPiece}. {HShe} turned it over slowly. \"{denRotten} through,\" {hshe} said. \"I have been using {denOldWay} for years.\" {HShe} shook {hhis} head. \"That was my old way. Today I have learnt better.\" \"Come on,\" said {oneName}. \"Let's build a better one!\" So {denBuilders} set to again, with {denSound}."   // V4.95: the lesson is the teacher's (Laurence) - the guide has been using rotten sticks for years, owns it honestly, and has learnt better today; V4.96: the leaning-together section is DELETED (Laurence: "They are not meant to lean together... it is almost meaningless") and the lead child's rallying line stands in its place - "Come on, let's build a better one!" - the child's difference is the will to rebuild, and the better den comes from the guide's lesson and everyone setting to again with sound sticks. The guide is undiminished: honest, not foolish
             ],
             solve: [
-                "At last, the den was finished. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}, and it was. {denClose}"
+                "At last, the den was finished. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}. {denClose}"
             ],
             step: "the best pieces for the den",
             steps: ["the best pieces for the den", "armfuls of soft things for the den floor"],   // Cluster D: pieces, not sticks - at the beach the walls are driftwood and in Pudding Land breadsticks, and a finder may not announce sticks there
@@ -3240,13 +3500,13 @@ const KIT_LITTLE = {
             part: "Making the den?",
             refrain: [
                 "\"Bit by bit, and side by side,\" sang {Name}, \"we will build a den to snuggle inside!\"",
-                "\"Bit by bit, and side by side,\" said {Name}, starting again. \"We will build a den to snuggle inside!\"",
-                "\"Bit by bit, and side by side,\" whispered {Name}, \"we built a den to snuggle inside.\""
+                "\"Bit by bit, and side by side,\" sang {Name} again. \"We will build a den to snuggle inside!\"",   // V4.123: the building song is SUNG at every appearance (Laurence, 2026-12-12, Nicola's den) - the guide taught a song, so nobody says it or whispers it
+                "\"Bit by bit, and side by side,\" sang {Name} very softly, \"we built a den to snuggle inside.\""
             ],
             hard: "The den kept falling down, again and again and again.",   // V4.11: the falling-down den is the problem the solve answers (Muse takeover)
             waitFor: "the den to be finished",
             solveByStep: [
-                ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}, and it was. {denClose}"],
+                ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}. {denClose}"],
                 ["armfuls of soft things for the den floor", "{denBuilders} worked together, passing and holding and fixing. At last, the den was finished. It was strong and cosy. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"We made it together,\" said {oneName}. \"That's why it's the best.\" {denClose}"]
             ],
             at: { forest: {   // V4.92: the forest telling of the den, on Laurence's design (2026-12-10) - the premise deep in the forest, the log that turns into a tunnel, the elves' hats and their letters, Old Owl waiting, and his tour. V4.95: the collecting and building are reordered and corrected (Laurence, 2026-12-10) - the tour is wonder only, nothing collected on it and nobody carrying anything through it; at the glade Owl takes them around it, showing them everything they would need, and all the collecting and building takes place in the glade, each thing's use explained as it is collected, the rocks collected once and used once in the ring, the grown-up's heavy work in the glade. V4.94: his reader notes on the V4.93 demonstration are built in full - the click heard in the hollow LOG (the log becomes the tunnel only when the magic changes it, and the click comes first), the transformation in his sequence, the grown-up's faintly glowing eyes in the darkness (the squirrel line is dropped), the bare came-along join replaced by the tour's purpose, and the tour itself in his writing (the ancient paths, the waterfall, the tallest tree, the signpost, the sunny glade; V4.98: not the entry oak)
@@ -3279,10 +3539,10 @@ const KIT_LITTLE = {
                     "But then, uh-oh! {oneName} leaned on {denBroken}. Snap! {denSnap} The den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {oneName}. Then everyone gazed at the damage to the den, in silence."   // V4.95: the fall's cause corrected (Laurence) - ONE child leans, on a thin, weak, rotten stick, and it gives way; the two children do not lean on the same stick. V4.96: the deep-breaths sentence is deleted (Laurence: it does not add anything) and his stillness stands in its place - everyone was silent and gazed at the damage to the den - before the guide's lesson
                 ],
                 solve: [
-                    "At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}, and it was. {denClose}"
+                    "At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}. {denClose}"
                 ],
                 solveByStep: [
-                    ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The big rocks held the bottom of the den fast to the forest floor. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}, and it was. {denClose}"],
+                    ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The big rocks held the bottom of the den fast to the forest floor. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"The best den ever,\" said {oneName}. {denClose}"],
                     ["armfuls of soft things for the den floor", "{denBuilders} worked together, passing and holding and fixing. At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It was strong and cosy. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"We made it together,\" said {oneName}. \"That's why it's the best.\" {denClose}"]
                 ]
             } }
@@ -3435,7 +3695,7 @@ const KIT_LITTLE = {
             endingScenes: {   // alien corners: the chosen ending stands in things the story already has - Pling's song, the stars, the wish jar, the guide - never furniture brought in from nowhere (music, picnic food, party cake)
                 party: "Then {party} had a little party under the stars. {helperName} held up the wish jar. It twinkled in the starlight. They laughed and clapped, until they were yawning.",
                 dance: "{helperName} hummed Pling's little song. {party} danced round and round, slow and sleepy. They danced until they were yawning.",
-                gifts: "Before it was time to go, {party} exchanged little gifts. {Name} gave {helperName} {giftGive}. {He} had found it {inPlace} that evening. In return, {helperName} gave {Name} {giftGet}, so that {he} would always remember this night.",
+                gifts: "Before it was time to go, {party} exchanged little gifts. {Name} gave {helperName} {giftGive}. {He} had found it {inPlace}. In return, {helperName} gave {Name} {giftGet}, so that {he} would always remember this night.",
                 picnic: "Then {party} sat down under the stars for a picnic. {helperName} told stories, soft and slow. Far away, they watched for one last blink, blink.",
                 fireworks: "Then shooting stars came whizzing silently across the sky. They sparkled red, gold and green, like the quietest fireworks ever. {party} sat together and said \"Ooooh\" and \"Aaaah\" at every one.",
                 singsong: "Then {party} gathered round for a sing-song. {helperName} hummed Pling's little tune. They clapped along, soft and sleepy, until they were swaying gently.",
@@ -3809,7 +4069,7 @@ const KIT_LITTLE = {
     ],
     vanEndings: [   // V4.122: a van night lands in the van - the opening planted tonight's bed, so the close tells the move out to it and sleeps there; the generic pool's "back home in the house, climbed into bed" would contradict it
         "Back home, {Name} brushed {his} teeth. Then out {tThey} went to the big white van. {Name} climbed into {bed}. {papa} climbed into {papaHis} bed in the van too. {gnPals}Outside, the stars twinkled. Inside, it was warm and quiet. {Name} closed {his} eyes and drifted off to sleep. Goodnight, {NameAll}.",
-        "Home at last. {Name} put on {his} softest pyjamas. {He} brushed {his} teeth. Then out {tThey} went to the big white van. {Name} climbed into {bed}. {papa} was already snoring, very gently. {Name} smiled, closed {his} eyes, and fell fast asleep. Sweet dreams, {NameAll}."
+        "Home at last. {Name} put on {his} softest pyjamas. {He} brushed {his} teeth. Then out {tThey} went to the big white van. {Name} climbed into {bed}. {papa} climbed into {papaHis} bed in the van too. {Name} smiled, closed {his} eyes, and fell fast asleep. Sweet dreams, {NameAll}."
     ],
     vanGoodnight: [
         "Back home, {Name} snuggled into {bed}. {papa} snuggled into {papaHis} bed in the van too. {Name} closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
@@ -4504,7 +4764,22 @@ const KIT_LITTLE = {
         bedMany: "their comfy beds, each with a soft, squashy pillow",   // V4.50: comfy beds, not snug beds (Laurence's third reader pass) - the person bed line only; {snug}, the find's cosy corner, is a different word for a different thing and stays
         traits: [
             "{Name} loved adventures more than anything, especially at bedtime. That was when the world went quiet, and anything could happen.",   // V4.47: split for the 18-word rule of thumb; the paragraph this lands in now closes with "Tonight, magic would happen." when magic is coming (app_main)
-            "{Name} was always kind, always curious, and always ready for fun."
+            "{Name} could be stubborn sometimes. {He} liked things done {his} own way. But {he} listened, in the end. And {he} was kind and curious and ready for fun.",   // V4.125: realistic children, BUT negates (Laurence, 2026-12-12) - a real fault first, then "But..." and the redeeming truth, which is what stands; kind, never a label that sticks
+            "Sometimes {Name} got cross very quickly. Little things could feel very big. But the cross feeling never stayed long. {He} was kind and curious and ready for fun.",
+            "{Name} could be very noisy sometimes. {He} sang, shouted and laughed out loud. But {he} knew how to listen too. And {he} was kind and curious.",
+            "{Name} did not like waiting. Waiting felt much too slow. But {he} always tried to be patient. And {he} was kind, curious and ready for fun.",
+            "Sometimes {Name} liked to be in charge. {He} told other people what to do. But {he} could say sorry and share. And {he} was kind and curious.",
+            "Sometimes {Name} felt shy with new people. {He} stayed quiet until things felt safe. But {he} was brave in {his} own way. And {he} was kind and curious.",
+            "{Name} did not always listen. Interesting things pulled at {his} eyes. But {he} noticed kind things quickly. And {he} was curious and ready for fun.",
+            "{Name} was kind and curious. {He} noticed small things other people missed. And {he} was always ready for fun.",
+            "{Name} loved jokes, songs and splashing in puddles. {He} was kind and curious too.",
+            "{Name} was gentle with small creatures. {He} asked questions about everything. And {he} was ready for fun.",
+            "{Name} was good at spotting birds. {He} knew their songs by heart. And {he} was kind and curious.",
+            "{Name} loved drawing pictures. {He} filled whole pages with colour. And {he} was ready for fun.",
+            "{Name} liked helping to carry things. {He} held on tight with both hands. And {he} was kind and curious.",
+            "{Name} remembered every song {he} heard. {He} sang them in the bath. And {he} was ready for fun.",
+            "{Name} was careful with books and toys. {He} put things back where they belonged. And {he} was kind and curious.",
+            "{Name} loved building tall towers. {He} cheered when they wobbled and fell. And {he} was ready for fun."
         ]
     },
     pal: {
@@ -4897,8 +5172,8 @@ const KIT_LITTLE = {
             label: "Exchanging gifts",
             emoji: "🎁",
             festive: true,
-            scene: "Before it was time to go, {oneName} had a present ready. {Name} gave {giftTo} {giftGive}. {giftTo} had a present ready too. In return, {giftTo} gave {Name} {giftGet}. {He} would always remember this night. {naughtyJoin}",
-            more: "And then {oneName} and {giftTo} swapped little presents. They were to remember the day by. {naughtyJoin}"
+            scene: "Before it was time to go, {oneName} looked round {inPlace} for a present. {Name} found {giftGive} and gave it to {giftTo}. {giftTo} looked round too. {giftTo} found {giftGet}. In return, {giftTo} gave it to {Name}. {He} would always remember this night. {naughtyJoin}",   // V4.123: no presents materialising (Laurence, 2026-12-12) - each present is found in the place, in front of the listener, before it is given
+            more: "And then {oneName} found {giftGive} {inPlace}. {Name} gave it to {giftTo}. {giftTo} found {giftGet} and gave it back. They were to remember the day by. {naughtyJoin}"
         },
         picnic: {
             label: "Picnic under the stars",
@@ -4948,7 +5223,7 @@ const KIT_LITTLE = {
             label: "Generosity",
             emoji: "🎁",
             acts: [
-                "When they stopped for a little rest, {Name} shared everything. {Name} shared the juiciest strawberries. {Name} shared the softest cushion. {Name} shared the very best spot to sit. \"Sharing makes it taste even better,\" said {friend}. And it really did."
+                "When they stopped for a little rest, {Name} shared everything. {Name} shared the juiciest strawberries. {Name} shared the softest cushion. {Name} shared the very best spot to sit. \"Sharing makes it taste even better,\" said {friend}."
             ],
             echo: "Giving is a funny thing, {Name} thought. It makes you feel richer, not poorer."
         },
@@ -4977,7 +5252,7 @@ const KIT_LITTLE = {
             emoji: "🐌",
             acts: [
                 "Just then, a long, long line of baby snails began to cross in front of them. They went very, very slowly. {friend} wanted to hurry, but {Name} said, \"Let's wait. They're doing their best.\" So they waited, and counted the snails, all the way up to twenty.",
-                "The next part took a very long time, and it would have been easy to give up. But {Name} kept going, slowly and carefully, a little bit at a time. \"Good things are worth waiting for,\" {he} said. And {he} was right."
+                "The next part took a very long time, and it would have been easy to give up. But {Name} kept going, slowly and carefully, a little bit at a time. \"Good things are worth waiting for,\" {he} said."
             ],
             echo: "Waiting can be hard, but {Name} had learned that the best things are worth waiting for."
         },
@@ -6589,8 +6864,8 @@ const KIT_LITTLE = {
             label: "Snowy day",
             emoji: "⛄",
             intro: [
-                "That morning, {Name} had woken up to snow! The whole world was white and soft and sparkly. There was a snowman in the garden. The snowman had a carrot nose, and a woolly scarf.",
-                "It was a snowy day. Big, soft snowflakes were drifting down, and everything was covered in a blanket of white."
+                "It had snowed all day long. That morning, {Name} had built a snowman in the garden. The snowman had a carrot nose. It wore a woolly scarf. Now the sky was getting dark. There was just time for one adventure before bed.",
+                "Snow had fallen all day, soft and quiet. {Name}'s snowman stood in the garden. Its carrot nose pointed up at the sky. Its woolly scarf was dusted white. Now evening was coming. There was just time for one adventure."   // V4.123: the snow clock told whole (Laurence, 2026-12-12) - snow all day, evening now, so a morning start never lands at night untold; the snowman is built by the children and waved goodnight to at the end, never furniture
             ],
             touch: [
             ],
@@ -6599,7 +6874,7 @@ const KIT_LITTLE = {
                 northpole: "At the North Pole, the snow was falling even more thickly than usual. Soft, gentle snowflakes twirled and danced.",
             },
             end: [
-                "Outside the window, the snow was still falling, soft and quiet. It covered the whole wide world in a blanket of white."
+                "Outside the window, snow was still falling, soft and quiet. The snowman stood in the garden, wearing its woolly scarf. {Name} waved goodnight to the snowman."
             ]
         },
         summer: {
@@ -6628,7 +6903,7 @@ const KIT_LITTLE = {
             emoji: "🎆",
             endPref: "fireworks",
             intro: [
-                "It was Bonfire Night. Everyone was wrapped up warm in hats and scarves and mittens, with sparklers ready for writing names in the air.",   // (animal heroes: see kindSwap)
+                "It was Bonfire Night. Everyone was wrapped up warm in hats and scarves and mittens.",   // (animal heroes: see kindSwap)
                 "It was Bonfire Night, the night of sparklers, hot chocolate, and fireworks that go whoosh and fizz."
             ],
             touch: [
@@ -6854,28 +7129,28 @@ const KIT_LITTLE = {
                 f: "giant mushrooms as tall as houses, with little round windows and doors",
                 spot: "a giant mushroom",
                 high: "the top of the tallest mushroom",
-                snug: "a cosy little mushroom house",
+                snug: "a cosy little mushroom house", snugShort: "the mushroom house",
                 w: "{Name} knocked on the little door of a giant mushroom. A family of mice invited {him} in for tea."
             },
             {
                 f: "islands that floated in the sky, tied to the ground with silver ribbons",
                 spot: "a floating island",
                 high: "the highest floating island",
-                snug: "a cosy nest on a floating island",
+                snug: "a cosy nest on a floating island", snugShort: "the nest",
                 w: "{Name} climbed a silver ribbon, all the way up to a floating island. {He} looked down at the whole land below."
             },
             {
                 f: "trees that whispered secrets to each other",
                 spot: "a whispering tree",
                 high: "the top of the tallest whispering tree",
-                snug: "a hollow in an old whispering tree",
+                snug: "a hollow in an old whispering tree", snugShort: "the hollow",
                 w: "{Name} put {his} ear to a whispering tree, and heard it whisper, \"Welcome, welcome.\""
             },
             {
                 f: "waterfalls that flowed upwards, splashing into the clouds",
                 spot: "the upside-down waterfall",
                 high: "the top of the upside-down waterfall",
-                snug: "a dry little cave behind the upside-down waterfall",
+                snug: "a dry little cave behind the upside-down waterfall", snugShort: "the little cave",
                 water: "the upside-down waterfall",
                 w: "{Name} stood by the upside-down waterfall. And the water tickled {his} toes on its way up to the sky."
             },
@@ -6883,21 +7158,21 @@ const KIT_LITTLE = {
                 f: "hills made of soft green moss, as bouncy as a trampoline",
                 spot: "the bouncy mossy hills",
                 high: "the top of the bounciest hill",
-                snug: "a soft mossy dip between the hills",
+                snug: "a soft mossy dip between the hills", snugShort: "the mossy dip",
                 w: "{Name} bounced from one mossy hill to the next, boing, boing, boing!"
             },
             {
                 f: "flowers as big as umbrellas, that sang softly in the breeze",
                 spot: "a singing flower",
                 high: "the top of the tallest singing flower",
-                snug: "a cosy bed of petals under the singing flowers",
+                snug: "a cosy bed of petals under the singing flowers", snugShort: "the bed of petals",
                 w: "{Name} sang along with the singing flowers, and they sang back, louder and happier than ever."
             },
             {
                 f: "a lake of purple water that sparkled like a thousand tiny stars",
                 spot: "the sparkly purple lake",
                 high: "the top of the hill above the purple lake",
-                snug: "a little boathouse by the purple lake",
+                snug: "a little boathouse by the purple lake", snugShort: "the boathouse",
                 water: "the sparkly purple lake",
                 w: "{Name} trailed {his} fingers in the purple lake, and tiny stars swirled round them."
             }
@@ -7900,7 +8175,7 @@ const KIT_LITTLE = {
         setback: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" {R} snuggled up close. \"It's all right to feel disappointed,\" {Rhe} said. \"Feelings come, and then they go, like clouds.\"",
             "\"Hmmph!\" said {Name}. \"I feel frustrated. When things are tricky, I go all fizzy inside.\" {R} was upset and worried too. {Rhe} sighed. \"Let's take three big breaths,\" {Rhe} said. \"It might help us think.\" So they did, and the fizzy feeling began to settle.",   // V4.45: the friend shares the feeling, and the breaths have their purpose (Laurence's reader redesign)
-            "\"What if we can't do it?\" whispered {Name}. \"I feel a bit worried.\" {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\" And it did."
+            "\"What if we can't do it?\" whispered {Name}. \"I feel a bit worried.\" {R} smiled. \"Thank you for telling me,\" {Rhe} said. \"Saying how you feel makes it smaller, doesn't it?\""
         ],
         setbackAlone: [
             "\"It's taking ages,\" said {Name}, in a small voice. \"I feel disappointed.\" Then {he} took a big breath. \"It's all right to feel disappointed,\" {he} said. \"Feelings come, and then they go, like clouds.\"",
@@ -7953,7 +8228,7 @@ const KIT_LITTLE = {
         planet: ["a drawing of the Earth", "a little pebble that glowed softly in the dark"],
         space: ["a drawing of the Earth", "a little pebble that glowed softly in the dark"],
         moon: ["a drawing of the Earth", "a tiny jar of sparkly moon-dust"],
-        pudding: ["a daisy chain", "a sugar flower that would never melt"],
+        pudding: ["a sugar flower that would never melt", "a tiny gingerbread heart"],   // V4.123: no daisy chain in Pudding Land (Laurence, 2026-12-12) - the gift grows where it is found
         zoo: ["a bunch of crunchy carrots", "a bright feather from the parrot house"],
         northpole: ["a woolly bobble hat", "a snowflake that would never melt"],
         witchland: ["a posy of moonflowers", "a little bottle of sparkles"],
