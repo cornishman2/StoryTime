@@ -3506,20 +3506,20 @@ const KIT_LITTLE = {
             signBridge: "But where was the big red button? It had popped off somewhere. They would have to look for it. {alienCarry} Pling trotted along beside {Name}. So off they went to look for the button.",   // V4.114 (Laurence's reader note): the disconnect between the inspection and the signpost - a stationary beat may not hand straight to a junction; the search is introduced with its purpose, the ship is carried by whoever held her steady, and Pling is seen setting off with the party, so the signpost is met on a walk the listener has been told about
             refrain2Intro: "{Name} sang the little song to cheer Pling up.",   // V4.114 (Laurence's reader note): the second appearance is introduced - after the worry, the song may not simply arrive; the refrain keeps its own "again" tag (an identical paragraph would be deduped away, and the first appearance with it)
             endingsPool: [   // V4.114 (Laurence's shaping): the alien homecoming close - finally home, tired, teeth brushed, jumped into bed; the telling carries its own close pools so the routine is said once, never doubled against the generic pool's home and teeth
-                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} thought about Pling, blinking home through the dark. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
-                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} Outside, the first star twinkled. {Name} closed {his} eyes and drifted off to sleep. Sweet dreams, {NameAll}."
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} {Name} thought about Pling, blinking home through the dark. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} Outside, the first star twinkled. {Name} closed {his} eyes and drifted off to sleep. Sweet dreams, {NameAll}."
             ],
             goodnightPool: [
-                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} snuggled down and closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
-                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} gave a big yawn. And soon {he} was fast asleep. Night night, {NameAll}."
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} {Name} snuggled down and closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
+                "Finally, {tThey} got home. {Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} {Name} gave a big yawn. And soon {he} was fast asleep. Night night, {NameAll}."
             ],
             endingsPoolHome: [   // alien corners: in the garden they are already home - the close keeps Laurence's tired, teeth, bed shaping without a second arrival
-                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} thought about Pling, blinking home through the dark. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
-                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} Outside, the first star twinkled. {Name} closed {his} eyes and drifted off to sleep. Sweet dreams, {NameAll}."
+                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} {Name} thought about Pling, blinking home through the dark. {His} eyes grew heavy... and heavier... and soon {Name} was fast asleep, dreaming happy dreams. Goodnight, {NameAll}.",
+                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} Outside, the first star twinkled. {Name} closed {his} eyes and drifted off to sleep. Sweet dreams, {NameAll}."
             ],
             goodnightPoolHome: [
-                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} snuggled down and closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
-                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into bed. {friendBed} {Name} gave a big yawn. And soon {he} was fast asleep. Night night, {NameAll}."
+                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} {Name} snuggled down and closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
+                "{Name} {a_heroNamedWas} tired. {He} brushed {his} teeth and jumped into {bedShort}. {friendBed} {Name} gave a big yawn. And soon {he} was fast asleep. Night night, {NameAll}."
             ],
             start: [
                 "Then they stopped to {alienWatch}. Bump! Something small and round landed by {spot3}. It landed with a puff of glittery smoke. A little door opened. Out climbed a tiny green alien. \"Hello,\" said the alien, in a squeaky toy voice. \"My name is Pling.\" She had three eyes. She had two wiggly antennae. \"My spaceship has broken,\" said Pling. \"I don't know how to get home. And my mummy will be waiting for me.\""
@@ -3801,8 +3801,19 @@ const KIT_LITTLE = {
     openings: [
         "Once upon a time, far, far away, there lived {a_heroNamed}. {He} lived in {homeFirst}. And every day was full of little adventures.",   // V4.47: split for the 18-word rule of thumb (Laurence's second reader pass)   // V4.83: the named cast phrase - each descriptor group carries its own "called" (Laurence's reader pass), so the single trailing "called {Name}" no longer serves two kinds of people at once
         "In a quiet corner of the world, the stars came out early. There lived {a_heroNamed}. {He} lived in {homeFirst}.",   // V4.47: split, same pass   // V4.83: the named cast phrase, as above (this opening's "named" gives way to the group's own "called")
-        "Not so very long ago, the evening sky was turning pink. And {a_heroNamed} {a_heroNamedWas} getting ready for an adventure.",   // V4.47: split, same pass   // V4.83: the named cast phrase, as above   // V4.83: the verb takes the named cast's own agreement token - the template pass that once rewrote "{Name} was" for a group cannot see a verb standing after the named phrase, so the phrase carries its agreement with it (coverage I13)
-        "Once upon a time, in a land of green hills, there lived {a_heroNamed}. {He} lived in {homeFirst}."   // V4.83: the named cast phrase, as above
+        "Not so very long ago, the evening sky was turning pink over {homeFirst}. And {a_heroNamed} {a_heroNamedWas} getting ready for an adventure.",   // V4.122: the pink sky stands over tonight's house, named - every opening now says where they live   // V4.47: split, same pass   // V4.83: the named cast phrase, as above   // V4.83: the verb takes the named cast's own agreement token - the template pass that once rewrote "{Name} was" for a group cannot see a verb standing after the named phrase, so the phrase carries its agreement with it (coverage I13)
+        "Once upon a time, in a land of green hills, there lived {a_heroNamed}. {He} lived in {homeFirst}.",   // V4.83: the named cast phrase, as above
+        "{Name} lived in {homeFirst}. {He} loved to explore. {He} loved to go out on adventures.",   // V4.122: Laurence's shape (2026-12-12) - who they are, where they live, and that they love to explore and go out on adventures; the red door is one rare home variant now, not every night's house
+        "There lived {a_heroNamed}. {He} lived in {homeFirst}. {He} loved to explore. {He} loved to go out on adventures.",   // V4.122: the same shape with the named cast phrase, for a mixed party
+        "{Name} lived in {homeFirst}. {He} loved to explore. And every day was full of little adventures."   // V4.122: Laurence's shape, closing on the old first opening's last line
+    ],
+    vanEndings: [   // V4.122: a van night lands in the van - the opening planted tonight's bed, so the close tells the move out to it and sleeps there; the generic pool's "back home in the house, climbed into bed" would contradict it
+        "Back home, {Name} brushed {his} teeth. Then out {tThey} went to the big white van. {Name} climbed into {bed}. {papa} climbed into {papaHis} bed in the van too. {gnPals}Outside, the stars twinkled. Inside, it was warm and quiet. {Name} closed {his} eyes and drifted off to sleep. Goodnight, {NameAll}.",
+        "Home at last. {Name} put on {his} softest pyjamas. {He} brushed {his} teeth. Then out {tThey} went to the big white van. {Name} climbed into {bed}. {papa} was already snoring, very gently. {Name} smiled, closed {his} eyes, and fell fast asleep. Sweet dreams, {NameAll}."
+    ],
+    vanGoodnight: [
+        "Back home, {Name} snuggled into {bed}. {papa} snuggled into {papaHis} bed in the van too. {Name} closed {his} eyes. Goodnight, {NameAll}. Sweet dreams.",
+        "That night, {Name} fell asleep in the big white van, dreaming of everything that had happened. Night night, {NameAll}."
     ],
     rest: [
         "After a while, {Name} sat down for a little rest. {He} had brought a snack in {his} pocket: a crunchy apple and two oat biscuits. {He} munched them slowly, and listened. {sound}",
