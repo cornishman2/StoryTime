@@ -18,6 +18,18 @@ if(bk==='lullaby'&&pl165.ending&&kit.endingsList[pl165.ending]&&kit.endingsList[
 P.forEach((t165,j165)=>{if(/^🤔 What do you think will happen next/.test(t165)&&/Someone kind will come and help|Something magic will happen|They will all work it out|will save the day/.test(t165))add('165 a stale ask-next option stands',at(j165));
 if(/^🤔 What was your favourite/.test(t165)&&/Turning into/.test(t165)&&!/turned into/.test(P.filter(x165=>!/^🤔/.test(x165)).join(' ')))add('165 the favourite question offers a turning that never happened',at(j165))});
 if((pl165.heroes||[]).length===1&&!pl165.papa&&!pl165.friend&&/"Will you come with us\?" asked|Thank you for helping us|Their friend [^.]*watching for (her|him)\b|\b(she|he) went together\b|"We are going to (build a den|watch for the first star)/.test(T165))add('165 solo plural leakage',k)}
+{ // 169: V4.120 - Laurence's deferred festive lullaby ending: sleep stands, the chosen celebration is named as they fall asleep and deferred to another day; a grown-up along promises in the same unheard whisper as the magic answer; no grown-up, no guide is dragged into the bedroom to promise; the goodnight stays last.
+const pl169=s.plan||{},T169=P.join(' '),def169=pl169.deferredEnding||'';
+if(def169){const words169={party:/Oh, we didn't have the party\?/,dance:/Oh, we didn't have the dance\?/,gifts:/Oh, we didn't swap our presents\?/,picnic:/Oh, we didn't have the picnic\?/,fireworks:/Oh, we didn't have the fireworks\?/,singsong:/Oh, we didn't have the sing-song\?/}[def169];
+if(bk!=='lullaby'||pl169.ending!=='sleep')add('169 a deferred festive ending is not a sleeping lullaby',k);
+if(!words169||(T169.match(/Oh, we didn't/g)||[]).length!==1||!words169.test(T169))add('169 the chosen celebration is not named once as they fall asleep',k+': '+def169);
+const at169=T169.search(/Oh, we didn't/),second169=/Can we have (it|them) another day\?/.test(T169),wantSecond169=(pl169.heroes||[]).length>1||!!pl169.papa||!!pl169.friend;
+if(second169!==wantSecond169)add('169 the another-day line does not follow the cast',k+': heroes '+(pl169.heroes||[]).join(',')+' papa '+pl169.papa+' friend '+pl169.friend);
+if(pl169.papa){const promise169=T169.indexOf('We just have to decide which.'),whisper169=T169.search(/Perhaps it came from a (wizard|fairy|witch|lizard|dairy|sandwich)\./);
+if(!(promise169>at169&&whisper169>promise169&&/did not hear (him|her)\. (They were|He was|She was) already fast asleep\./.test(T169)))add('169 the grown-up promise and magic whisper are not one unheard answer',k)}
+else if(/We just have to decide which/.test(T169))add('169 a promise is made with no grown-up along',k);
+if(!/(Goodnight|Good night|Night night|Sweet dreams)[^.!]*[.!]?$/.test(P[P.length-1]||''))add('169 the goodnight is not last',k)}
+else if(/Oh, we didn't have the (party|dance|picnic|fireworks|sing-song)\?|Oh, we didn't swap our presents\?|We just have to decide which/.test(T169))add('169 a deferred celebration is named where none was chosen',k)}
 (ORDER[k]||[]).forEach(([a,b])=>{const ia=f(a),ib=f(b);if(ib>=0&&(ia<0||ib<ia))add('1 goal used before it is introduced',at(ib))});
 if(Q.step){const sks=[Q.step,...(Q.steps||[])].map(x=>String(x).toLowerCase().replace(/^(a|an|some|the) /,'').slice(0,20));P.forEach((t,j)=>{if(j&&/wanted to stop/.test(t)&&sks.some(x=>P[j-1].toLowerCase().includes(x)))add('2 feeling overtaken by a hopeful find',at(j))})}
 if(SETTLE[k]){const st=f(SETTLE[k]);if(st>=0)for(let j=st+1;j<P.length;j++)if(LIVELY.test(P[j])){add('3 lively after settled',at(j));break}}
