@@ -1039,3 +1039,8 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Trait BUT audit: every trait fault-first, cause where shaped (stubborn only when overtired stands); noisy only when excited but quiet for a sleeping baby; dawdling, silly at bath time, questions, sky-watching, pencils and towers refitted; bird-song angel residue killed.
 - Guard: state check class 184; class 34 exemptions learn the invitation shapes.
 - Verification: dense 4,200 stories, both worlds, seven adventures, zero violations, zero errors.
+
+### V4.136 — Gina stock (2026-12-13)
+- Four beats, drawn singly, never all at once, witch-kind grown-up only, at the leaving where dressing, going out or tea honestly stands: black dress always; fancy rings from a friend, nothing more said; leather jacket never the same twice, how many answered with small elephants in a teapot until everyone argues about elephants and forgets the jackets; tea poured, a friend who turned elephants into teapots, exactly the same shape, ears on the inside, turn a teapot inside out and you get an elephant.
+- Suspected, never confirmed: the friend would have to be a witch and nobody says so; jackets never counted; nothing explained. Customise prompt carries the same facts.
+- Guard: state check class 185.
