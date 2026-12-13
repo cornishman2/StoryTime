@@ -1183,5 +1183,17 @@ if(bk==='duckling'){
  if(/wooden Betty/.test(T182)&&!/pointed at the little wooden jetty\. "First, the little wooden Betty/.test(T182))add('182 tour stop not pointed and named right first',k);
  if(/Hankie and Dora/.test(T182)&&!/name game was the game .* always played/.test(T182))add('182 name game not introduced as always played',k)}
 if(['duckling','teddy','treasure','trick','den'].includes(bk)&&/"What a night,"/.test(T182))add('182 What a night after a day trip',k)}
+{ // 183: V4.134 - residues and sibling classes (2026-12-13). Come down to the river, not come by; guide datum before the child's noticing, never after the feather or find; signs not arms in story text; tour never delays an urgent promised problem; point, name right, wrong word, shouted right wherever a deaf character misnames; tonight's camp or van decided at homecoming, not morning opening.
+const T183=P.join(' ');
+if(/arms said|arm said|promise arm|Home arm|tonight's arm/.test(T183))add('183 arms wording in story text',k);
+if(/Tonight was a van night/.test(T183))add('183 van night decided in the opening',k);
+if((s.plan||{}).home==='van'&&!/Van night tonight, just for fun/.test(T183))add('183 van night not decided at homecoming',k);
+if(bk==='duckling'){
+ if(/to come by the/.test(T183))add('183 come by, not come down',k);
+ const datum183=P.findIndex(t=>/I saw her searching this morning/.test(t)),notice183=P.findIndex(t=>/Footprints in the mud|soft white feather|mummy's feather/.test(t));
+ if(!(datum183>=0&&notice183>=0&&datum183<notice183))add('183 datum after the noticing or find',k);
+ const tour183=P.findIndex(t=>/showed .* around/.test(t)),solve183=P.findIndex(t=>/gathered her baby under her wing/.test(t));
+ if(!(tour183>solve183&&solve183>=0))add('183 tour delays urgent search',k);
+ if(/wooden Betty/.test(T183)&&!/pointed at the little wooden jetty\. "First, the little wooden Betty/.test(T183))add('183 misname without point and right name first',k)}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
