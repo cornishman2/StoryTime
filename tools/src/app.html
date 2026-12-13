@@ -349,7 +349,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.134';
+const APP_VERSION = '4.135';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1190,8 +1190,7 @@ function buildStory(o) {
     // --- Beginning ---
     const dayTrip = (!!(T && !T.gate) || !!Q.dayTrip) && !Q.eveningTrip;   // V4.114 (mill): a telling whose premise fixes an evening trip keeps the evening clock on any vehicle - the day-trip opening forms stand down there   // V4.91 (class D): a vehicle journey is a DAY trip - its own boarding lead says so ("That day, they had planned a trip...") - so the opening must keep the same honest clock: night-framed home variants ("where the stars come out early", the pink evening sky) may not pair with it, here or anywhere
     let openList = kit.openings;
-    if ((placeK === 'beach' && !Q.eveningTrip) || dayTrip) openList = openList.filter(t => !/evening sky was turning pink/.test(t));   // V4.85: the beach opens in the today register (Laurence's ruling, 2026-12-09: "Make it today every time for the beach") - the pink-sky evening opening is not drawn there; every other place keeps it, and class 104 guards the beach   // V4.91: the same filter now follows the clock, not the place - a day trip anywhere drops the evening opening
-    if (dayTrip || ['teddy','treasure','duckling','trick','den'].includes(probK)) openList = openList.filter(t => !/stars come out early/.test(t));   // V4.131: a planned day trip does not open under early stars then say today   // V4.91: and the stars opening is night-framed too - a day trip opens in the neutral variants ("far, far away", "soft green hills")
+    if (!(Q.eveningTrip && probK !== 'lullaby')) openList = openList.filter(t => !/evening sky was turning pink|stars came out early|quiet corner of the world/.test(t));   // V4.135: opening hour fits premise hour (Laurence, 2026-12-13) - evening openings only where the premise fixes an evening trip; the lullaby's premise is today planned, evening later, so it opens in the day register too. The old stars filter said "come" where the opening says "came", so it never matched and early stars opened a day trip
     let exploreOpen122 = false;
     if (!sh.fiction && chs.length) {   // children and characters together: the opening is about the children, then the characters join in
         const opening = ppl.length ? members.filter(m => !m.char) : [members[0]];
