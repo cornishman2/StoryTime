@@ -1157,5 +1157,15 @@ if(pl180.home&&pl180.home!=='van'&&/comfy beds/.test(P.slice(-2).join(' ')))add(
 if(/beside (him|her)\. Beep, beep/.test(T180)&&/driver's seat/.test(T180))add('180 children beside the driver',k);
 if(/littlest cousin had come to visit/.test(T180))add('180 cousin introduced early and unused',k);
 if(/just [A-Z][a-z]+'s size\. It sparkled/.test(T180)||/had a surprise ready/.test(T180))add('180 costume or party things materialise',k)}
+{ // 181: V4.132 - Laurence's reader notes on demonstration A (duckling, river, bikes, 2026-12-13). Bath-song opening variant; grown-up introduced before home furniture names him; trait bad-point-first then BUT; no far-far-away over the lane house; Papa's work on the path and near the water; one hop, rusty bike, ring before off; bench arrival, bikes locked, guide lives close to the bench and was waiting, never had-come; panto staging bigger each repetition; duckling planted in premise, solve by looking and following, deaf joke keeps the listening.
+const pl181=s.plan||{},T181=P.join(' ');
+if(/far, far away/.test(T181))add('181 far far away stands',k);
+if(/had come to show/.test(T181))add('181 guide had come to show them',k);
+if(pl181.papa){const esc181=String(pl181.papa).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const intro181=P.findIndex(t=>new RegExp('^'+esc181+' was the grown-up').test(t));const slept181=P.findIndex(t=>new RegExp(esc181+' slept in the (front|back) bedroom').test(t));if(slept181>=0&&!(intro181>=0&&intro181<slept181))add('181 grown-up named in home furniture before introduced',k)}
+if(/hopped onto (their shiny bikes|a bike with a shiny bell)/.test(T181))add('181 two hops stand',k);
+if(bk==='duckling'){if(!/mummy duck had been searching/.test(T181))add('181 duckling not planted in premise',k);
+if(/stand still and listen|Standing still and listening|do the listening|listen all along the water/.test(T181))add('181 listening solve stands',k);
+if(pl181.transport==='bike'&&pl181.place==='river'&&!/locked the bikes to the bench/.test(T181)&&pl181.papa)add('181 bikes not locked to the bench',k);
+if(pl181.transport==='bike'&&/back along the towpath to the little wooden jetty/.test(T181))add('181 lead-back passes the locked bikes',k)}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
