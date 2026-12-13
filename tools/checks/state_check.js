@@ -1218,5 +1218,13 @@ if(/quiet for a sleeping baby|tiptoed past, very slowly|shared the last biscuit|
 if(/had asked [^.]* to come\. /.test(T186))add('186 asked to come, not down fitted',k);
 const pl186=s.plan||{};
 if(pl186.transport==='bike'&&['river','park','farm','garden','forest','beach','zoo','castle','palace','museum','toyshop'].includes(pl186.place)&&!/locked the bikes to|leaned the bikes against/.test(T186))add('186 bikes not locked or leaned at arrival',k)}
+{ // 188: V4.139 - Laurence's reader notes (2026-12-13). Bench sentence in the stood form; the incomprehensible song-reaches line extinct; lullaby neighbours varied, not all old; Gina's gentle introduction witch-kind only, once.
+const T188=P.join(' ');
+if(/bench by the (river|duck pond|lily pond) stood|stood by the [a-z ]+ stood|stood stood/.test(T188))add('188 cumbersome bench sentence',k);
+if(/Her song reaches every one of them/.test(T188))add('188 song-reaches line stands',k);
+if(bk==='lullaby'&&!(kit.problems.lullaby.neighboursByPlace||{})[s.plan.place])add('188 lullaby place has no neighbours',k);
+const g188=(T188.match(/pretty and slim, with curly brown hair/g)||[]).length;
+if(g188>1)add('188 Gina introduction said more than once',k);
+if(g188&&!/as old as thirty/.test(T188))add('188 Gina introduction incomplete',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

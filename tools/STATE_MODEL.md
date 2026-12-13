@@ -1059,3 +1059,10 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - High short "La", lower longer "Laa", lower longer still "Laaa"; the lost note the lowest, longest "Laaaa". Pitched and timed in words at each find and at the counting, so a parent can sing them; spelling carries the duration everywhere else: search, humming, refrain ("La, Laa, Laaa" / "Where can the lost notes be?", third "La, Laa, Laaa, Laaaa"), the Bird's final song, dance and sing-song endings.
 - Parent note: sing every note as la, each lower and longer, pause before the last. Customise prompt keeps the spellings and never restores Loo, Lee or Hmmm.
 - Guard: state check class 187; classes 87/88/90/97 refitted to the la forms.
+
+### V4.139 — bench, trees, Gina introduced (2026-12-13)
+- Bench sentence in Laurence's form: "stopped where a bench stood by the river", fitted gate/fence/railings likewise, every adventure.
+- "Her song reaches every one of them" cut as a class: incomprehensible, tempting to cut, cut.
+- Lullaby: more trees around the Bird's home, varied adjectives, not all old, fitted per place (tall alder and round hawthorn at the river; perch and comfort voice move off the old willow to the alder; pear, ash, fig, paperbark, thorn tree and silver birch speak elsewhere).
+- Gina's gentle introduction, witch-kind grown-up only, said once, no fawning: pretty and slim, curly brown hair; very clever, especially when counting; always spots mistakes in children's homework; loves children, even when they are as old as thirty. Her job is never named. Counting does no solve-stealing work.
+- Guard: state check class 188.
