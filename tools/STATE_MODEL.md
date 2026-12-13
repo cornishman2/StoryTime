@@ -1053,3 +1053,9 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Promise sign never names a place already visited in the tour; lullaby other sign is the promise place, not tonight's tour stop.
 - Trait pool: life or story only, fault with cause, BUT negates, truth stands; invented angel traits and pointless tail sentences extinct.
 - Guard: state check class 186.
+
+### V4.138 — the lullaby notes are all LA (2026-12-13)
+- Laurence: the notes should all be LA, just with a different pitch and duration. "That's what real singers do."
+- High short "La", lower longer "Laa", lower longer still "Laaa"; the lost note the lowest, longest "Laaaa". Pitched and timed in words at each find and at the counting, so a parent can sing them; spelling carries the duration everywhere else: search, humming, refrain ("La, Laa, Laaa" / "Where can the lost notes be?", third "La, Laa, Laaa, Laaaa"), the Bird's final song, dance and sing-song endings.
+- Parent note: sing every note as la, each lower and longer, pause before the last. Customise prompt keeps the spellings and never restores Loo, Lee or Hmmm.
+- Guard: state check class 187; classes 87/88/90/97 refitted to the la forms.
