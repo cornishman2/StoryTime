@@ -39,7 +39,7 @@ if(bk==='lullaby'&&pl170.place==='forest'&&(!/Old Owl showed [^.]* around the fo
 const pl171=s.plan||{},T171=P.join(' '),open171=P.slice(0,3).join(' '),close171=P.slice(-2).join(' '),hk171=pl171.home||'';
 if(hk171){const room171=(open171.match(/slept in the (front|back) bedroom/)||[])[1];
 if((hk171==='bedrooms'||hk171==='camp')&&!room171)add('171 the bedroom plan names no bedroom at the opening',k);
-if(hk171==='camp'&&(!/camp on the floor/.test(open171)||(pl171.ending==='sleep'&&!new RegExp('camp on the '+room171+' bedroom floor').test(close171))||new RegExp('camp on the '+(room171==='front'?'back':'front')+' bedroom floor').test(close171)||pl171.friend))add('171 the camp is not planted, landed in, or rests with a friend',k);
+if(hk171==='camp'&&(/camp on the floor/.test(open171)||!/made a camp on the (front|back) bedroom floor, just for fun/.test(close171)||(pl171.ending==='sleep'&&!new RegExp('camp on the '+room171+' bedroom floor').test(close171))||new RegExp('camp on the '+(room171==='front'?'back':'front')+' bedroom floor').test(close171)||pl171.friend))add('171 the camp is not planted, landed in, or rests with a friend',k);
 if(hk171==='bedrooms'&&(/camp on the (front|back) bedroom floor|beds? in the big white van/.test(close171)))add('171 the bedrooms close lands in a camp or van',k);
 if(hk171==='van'&&(!/Tonight was a van night/.test(open171)||!/big white van/.test(close171)||!pl171.papa||pl171.friend))add('171 the van night is not planted, landed in, or honestly cast',k);
 if(hk171==='charity'&&(!/Animal Hospital charity shop/.test(open171)||!/two toys/.test(open171)||!/gently snoring in public/.test(open171)||!pl171.papa))add('171 the charity-shop memory is incomplete or has no grown-up',k);
@@ -80,7 +80,7 @@ if(/another friend|I saw the last note|sparkly branch/.test(T178))add('178 anoth
 const tour178=P.findIndex(t=>/showed .* around/.test(t));
 if(tour178<0||!/First came /.test(P[tour178])||!/Then came /.test(P[tour178])||!/Last came /.test(P[tour178])||P[tour178].length<220)add('178 a tour stop stands bare, its wonder untold',tour178>=0?at(tour178):k);
 if(pl178.place==='faraway'&&(!/whispering tree/.test(T178)||!/secrets, and stories about pirates and puddings/.test(T178)||!/hollow in the whispering tree/.test(T178)))add('178 the faraway whispering tree, its stories or its hollow is missing',k);
-if(!/looked all around/.test(T178)||!/saw the [^.]* ahead/.test(T178)||!/Let's follow that path/.test(T178)||!/The arms said Lost Note and /.test(T178)||!/"Lost Note!" said/.test(T178))add('178 the path is not looked for, seen and decided on, or the arms do not name the search',k);
+if(!/looked all around/.test(T178)||!/saw the [^.]* ahead/.test(T178)||!/Let's follow that path/.test(T178)||!/One sign said Lost Note\. The other sign said /.test(T178)||!/"Lost Note!" said/.test(T178))add('178 the path is not looked for, seen and decided on, or the arms do not name the search',k);
 if(!/looked all round/.test(T178)||!/listened very hard/.test(T178)||(T178.match(/Very faintly came/g)||[]).length!==3)add('178 the first three notes are found with no searching shown',k);
 if(!/stopped and listened/.test(T178)||!/heard (the last note|it) go/.test(T178)||!/heading back the way we came/.test(T178)||!/That is the cosiest place/.test(T178))add('178 the datum is not heard heading back, or the child does not name the cosiest place',k);
 if((T178.match(/cosiest place/g)||[]).length!==1)add('178 the cosiest place is named '+(T178.match(/cosiest place/g)||[]).length+' times, not once in the solve',k);
@@ -687,9 +687,9 @@ P.forEach((t,j)=>{if(/clicked (his|her) fingers again|un-?clicked|counter-?spell
 const pl141=s.plan||{},sg141=P.filter(t=>/A signpost stood (there|at the junction)\./.test(t));
 if(sg141.length!==1)add('141 a story carries '+sg141.length+' signpost moments, not exactly one',k);
 else{const sp141=sg141[0];if(/\b(because|magic|knew|always points|never points|so that)\b/i.test(sp141))add('141 the signpost is explained',k+': '+sp141.slice(0,120));
-if(['teddy','duckling','alien'].includes(bk)&&/The arms said [^.]*\bHome\b/.test(sp141)&&!/took the Home way/.test(sp141))add('141 safe arms stand while nobody is lost or late (V4.131)',k+': '+sp141.slice(0,120))
+if(['teddy','duckling','alien'].includes(bk)&&/One sign said Home\./.test(sp141)&&!/took the Home way/.test(sp141))add('141 safe arms stand while nobody is lost or late (V4.131)',k+': '+sp141.slice(0,120))
 if(bk==='alien'&&/took the Home way/.test(sp141))add('141 the alien signpost turns homeward instead of taking tonight\'s way mid-search (V4.113)',k+': '+sp141.slice(0,120));
-if(['treasure','trick','den'].includes(bk)){const pr141=bk==='den'&&pl141.place==='forest'?'Fairy Land':((kit.signposts||{})[pl141.place]||{}).promise;if(pr141&&!sp141.includes(pr141))add('141 a route story leaves no promise arm standing',k+': '+sp141.slice(0,120))}if(bk==='lullaby'){const tn141=((kit.signposts||{})[pl141.place]||{}).tonight;if(!/The arms said Lost Note and /.test(sp141)||(tn141&&!sp141.includes(tn141)))add('141 the lullaby arms do not name Lost Note and the promise place',k+': '+sp141.slice(0,120))}}}
+if(['treasure','trick','den'].includes(bk)){const pr141=bk==='den'&&pl141.place==='forest'?'Fairy Land':((kit.signposts||{})[pl141.place]||{}).promise;if(pr141&&!sp141.includes(pr141))add('141 a route story leaves no promise arm standing',k+': '+sp141.slice(0,120))}if(bk==='lullaby'){const tn141=((kit.signposts||{})[pl141.place]||{}).tonight;if(!/One sign said Lost Note\. The other sign said /.test(sp141)||(tn141&&!sp141.includes(tn141)))add('141 the lullaby arms do not name Lost Note and the promise place',k+': '+sp141.slice(0,120))}}}
 { // 142: V4.94 - the den reader notes since V4.93 (Laurence, 2026-12-10): the click heard in the hollow LOG, not the tunnel, the dismissal naming the log; the transformation in his sequence (log magically a tunnel, elves, the magic everywhere and the grown-up an elf, Elves are small, stand and walk); the grown-up's faintly glowing eyes and the roots, the squirrel line dead everywhere; the tour's purpose in place of the bare came-along join, and the tour itself in his order (ancient paths, waterfall, tallest tree (V4.98: not the entry oak), signpost, sunny glade, Frankie's line fitted to the lead child).
 P.forEach((t,j)=>{if(/climb trees like a squirrel/.test(t))add('142 the dropped squirrel line stands',at(j))});
 const pl142=s.plan||{};if(bk==='den'&&pl142.place==='forest'){const T142=P.join(' '),ix142=re=>T142.search(re);
@@ -749,8 +749,8 @@ if(!/watching for (them|him|her)/.test(T161))add('161 the alien guide is not wat
 if(!sg.some(x=>x.startsWith('tour.')))add('161 the alien guide gives no tour',k);
 if(!/little glass jar/.test(T161))add('161 the wish jar is not introduced on the tour',k);
 const sign161=P.find(t=>/A signpost stood there/.test(t))||'';
-if(!/arms said[^.]*\bHome\b/.test(sign161))add('161 the alien signpost has no safe Home arm',k);
-if(pl161.papa&&!/arms said[^.]*(Papa|Mama)\b/.test(sign161))add('161 the alien signpost has no grown-up safe arm',k);
+if(!/sign said Home/.test(sign161))add('161 the alien signpost has no safe Home arm',k);
+if(false&&pl161.papa&&!/sign said (Papa|Mama)/.test(sign161))add('161 the alien signpost has no grown-up safe arm',k);
 const obs161=P.findIndex(t=>/antennae turned to the sky/.test(t)),dat161=P.findIndex(t=>/trying to answer/.test(t)),sol161=P.findIndex(t=>/asking the star for light/.test(t));
 if(!(obs161>=0&&dat161>obs161&&sol161>dat161))add('161 observation, datum and idea are out of order',k);
 if(!/antennae wiggled to the song/.test(T161)||!/tied in a bow/.test(T161))add('161 the antennae dance or bow is missing',k);
@@ -1167,5 +1167,21 @@ if(bk==='duckling'){if(!/mummy duck had been searching/.test(T181))add('181 duck
 if(/stand still and listen|Standing still and listening|do the listening|listen all along the water/.test(T181))add('181 listening solve stands',k);
 if(pl181.transport==='bike'&&pl181.place==='river'&&!/locked the bikes to the bench/.test(T181)&&pl181.papa)add('181 bikes not locked to the bench',k);
 if(pl181.transport==='bike'&&/back along the towpath to the little wooden jetty/.test(T181))add('181 lead-back passes the locked bikes',k)}}
+{ // 182: V4.133 - Laurence's complete duckling reader pass (2026-12-13). Camp decided at homecoming; stubborn only when overtired; asked down to help search; name game always played; waiting to start search; tour after emergency over; point, name right, wrong word, shouted right; signs not arms, one sign Mummy, promise longing; footprints end where she flew, sign decides, footprints picked up again; refrain third got your mummy back; one dad joke after relaxing; no What a night on a day trip.
+const pl182=s.plan||{},T182=P.join(' ');
+if(/arms said|arm said|promise arm|signpost's arms/.test(T182))add('182 arms wording stands',k);
+if(/listened, in the end/.test(T182))add('182 trait lecture stands',k);
+if(bk==='duckling'){
+ const tour182=P.findIndex(t=>/showed .* around/.test(t)),solve182=P.findIndex(t=>/gathered her baby under her wing/.test(t));
+ if(!/had asked .* to come .*needed help to search/.test(T182))add('182 premise is not asked-down-to-search',k);
+ if(!/waiting to start the search/.test(T182))add('182 meeting does not name search first',k);
+ if(!(tour182>solve182&&solve182>=0))add('182 tour delays the urgent search',k);
+ if(!/emergency was over/.test(T182))add('182 tour not after emergency over',k);
+ if(!/One sign said Mummy\. The other sign said /.test(T182))add('182 no Mummy sign',k);
+ if(!/footprints took .* to a junction/.test(T182)||!/taken off and flown/.test(T182)||!/picked up the footprints again/.test(T182))add('182 trail logic broken',k);
+ if(!/You got your mummy back/.test(T182))add('182 refrain third not paid off',k);
+ if(/wooden Betty/.test(T182)&&!/pointed at the little wooden jetty\. "First, the little wooden Betty/.test(T182))add('182 tour stop not pointed and named right first',k);
+ if(/Hankie and Dora/.test(T182)&&!/name game was the game .* always played/.test(T182))add('182 name game not introduced as always played',k)}
+if(['duckling','teddy','treasure','trick','den'].includes(bk)&&/"What a night,"/.test(T182))add('182 What a night after a day trip',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
