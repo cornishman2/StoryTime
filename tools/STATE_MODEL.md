@@ -1032,3 +1032,10 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Point, name right in narration, wrong word, shouted right wherever a deaf character misnames (deaf guide and wax grown-up).
 - Planning order: tonight's van night decided at homecoming ("Van night tonight, just for fun"), like the camp; opening only remembers sometimes sleeping in the van.
 - Guard: state check class 183.
+
+### V4.135 — opening clock, premise invitation, trait BUT (2026-12-13)
+- Opening hour fits premise hour: evening openings (stars came out early, quiet corner, pink evening sky) only where the premise fixes an evening trip; among the seven that is the alien alone — the lullaby's premise is today planned with evening later, so it opens in the day register. Root cause named: the old stars filter said "come" where the opening says "came", so it never matched.
+- Premises invite or arrange in all seven: the guide had asked them to come (and visit, down to the beach), watching promised, tour promised; den teacher is "{helperName}, who knew about dens, had said he would show them how". No "their friend X had said", no "a friend, X", no "going to see their friend".
+- Trait BUT audit: every trait fault-first, cause where shaped (stubborn only when overtired stands); noisy only when excited but quiet for a sleeping baby; dawdling, silly at bath time, questions, sky-watching, pencils and towers refitted; bird-song angel residue killed.
+- Guard: state check class 184; class 34 exemptions learn the invitation shapes.
+- Verification: dense 4,200 stories, both worlds, seven adventures, zero violations, zero errors.
