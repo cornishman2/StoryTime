@@ -3024,7 +3024,7 @@ const KIT_LITTLE = {
             title: "{Name} and the Lost Lullaby",
             tripLead: ["Today {tThey} had planned a trip to {dest} to see {helperName}. And now it was time to leave."],   // V4.77: the visit is the trip's purpose, in Laurence's own line (his second lullaby reader pass: "Today they had planned a trip to the forest to see another friend Old Owl") - the helper is expecting them, which her seed then shows
             askEarly: true, keeperStays: true, noFeel: true, noHelperTag: true, tourFromPlace: true, seedAfterPapaTour: true, seedOwnPara: true, eveningTrip: true,
-            premise: "Today {tThey} were going to {dest}. {helperName} had asked {tThem} to come. {HShe} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. And when evening came, {tThey} would hear the Lullaby Bird sing {place} to sleep.",   // V4.126: the premise promises the song as well as the tour (Laurence, 2026-12-12: "The lost lullaby, it loses the plot, it builds up towards building a den. Then suddenly it is about the lullaby bird") - the Bird and her song are the trip's point from the first planning line, so the silence lands as the promised story, not a new one
+            premise: "Today {tThey} were going to {dest}. {helperName} had asked {tThem} to come {askedDown}. {HShe} had said {hshe} would be watching for {tThem}. {HShe} had promised to show {tThem} around. And when evening came, {tThey} would hear the Lullaby Bird sing {place} to sleep.",   // V4.126: the premise promises the song as well as the tour (Laurence, 2026-12-12: "The lost lullaby, it loses the plot, it builds up towards building a den. Then suddenly it is about the lullaby bird") - the Bird and her song are the trip's point from the first planning line, so the silence lands as the promised story, not a new one
             premisePapa: "{papa} said {papaHe} would come along too. {PapaHe} would lead the way along the path.",
             papaTour: "{papa} led the way along the path. {Name} walked close behind {papaHim}.",
             seed: ["Nearby lived {helper}. {HShe} was watching for {tThem}, just as {hshe} had said {hshe} would. {HShe} was waiting to show {tThem} all the interesting places {inPlace}."],
@@ -4769,24 +4769,22 @@ const KIT_LITTLE = {
         homeA: "a cosy house, with a red front door",   // V4.77: the first mention takes "a" - the house has not been introduced yet, so "the" presupposes it (Laurence's second lullaby reader pass). Later references keep "the", earned
         bed: "{his} own comfy bed, with its soft, squashy pillow",
         bedMany: "their comfy beds, each with a soft, squashy pillow",   // V4.50: comfy beds, not snug beds (Laurence's third reader pass) - the person bed line only; {snug}, the find's cosy corner, is a different word for a different thing and stays
-        traits: [
-            "{Name} loved adventures more than anything, especially at bedtime. That was when the world went quiet, and anything could happen.",   // V4.47: split for the 18-word rule of thumb; the paragraph this lands in now closes with "Tonight, magic would happen." when magic is coming (app_main)
-            "{Name} could be stubborn sometimes. {He} liked things done {his} own way. But that only happened when {he} got overtired.",   // V4.133: fault with its cause (Laurence, 2026-12-13) - stubborn only when overtired; the lecture form is killed,   // V4.125: realistic children, BUT negates (Laurence, 2026-12-12) - a real fault first, then "But..." and the redeeming truth, which is what stands; kind, never a label that sticks
-            "Sometimes {Name} got cross very quickly. Little things could feel very big. But the cross feeling never stayed long. Soon {he} was laughing again.",
-            "{Name} could be very noisy sometimes, especially when {he} was excited. {He} sang, shouted and laughed out loud. But {he} could be quiet for a sleeping baby. {He} tiptoed past, very slowly.",
-            "{Name} did not like waiting. Waiting felt much too slow. But {he} always tried to be patient. {He} counted to ten, very slowly.",
-            "Sometimes {Name} liked to be in charge. {He} told other people what to do. But {he} could say sorry and share. {He} always shared the last biscuit.",
-            "Sometimes {Name} felt shy with new people. {He} stayed quiet until things felt safe. But {he} was brave in {his} own way. {He} went first down the dark path.",
-            "{Name} did not always listen. Interesting things pulled at {his} eyes. But {he} noticed kind things quickly. {He} spotted a sad face at once.",
-            "{Name} sometimes dawdled, looking at everything. Interesting things stopped {him} still. But {he} always caught up in the end. {He} ran the last bit, puffing.",
-            "{Name} could be very silly sometimes, especially at bath time. {He} loved jokes, songs and splashing. But {he} knew when to stop. {He} stopped when someone said stop.",
-            "{Name} asked questions about everything. Sometimes the questions never stopped. But {he} listened to the answers. {He} remembered them, too.",
-            "{Name} sometimes walked into things, looking up at the sky. The clouds changed shape up there. But {he} looked down near steps and kerbs. {He} counted them, one, two, three.",
-            "{Name} never tidied the pencils away. They rolled all over the floor. But {he} always found the right colour. {He} knew where every one had rolled.",
-            "{Name} sometimes carried too much at once. Things wobbled and slipped. But {he} liked helping to carry things. {He} held on tight with both hands.",
-            "{Name} sometimes sang the wrong words, very loudly. But {he} remembered every song {he} heard. {He} sang them in the bath.",   // V4.132: bad point first, then BUT, and the redeeming truth stands (Laurence, 2026-12-13),
-            "{Name} could not bear anyone moving {his} books and toys. But {he} was careful with them. {He} put things back where they belonged.",
-            "{Name} hated anyone else knocking {his} towers down. That made {him} cross. But {he} loved building them tall. And when they fell, {he} cheered."
+        traits: [   // V4.137: traits from life or the story only (Laurence, 2026-12-13) - a real fault with its cause, then BUT, and the truth that stands; invented angel virtues and pointless tail sentences are extinct (no quiet-for-a-sleeping-baby where no baby exists, no tiptoeing past)
+            "{Name} could be stubborn sometimes. {He} liked things done {his} own way. But that only happened when {he} got overtired.",
+            "Sometimes {Name} got cross very quickly. Little things could feel very big. But that was mostly when {he} was hungry.",
+            "{Name} could be very noisy sometimes, especially when {he} was excited. But the noise was nearly always laughing.",
+            "{Name} did not like waiting. Waiting felt much too slow. But {he} could wait for something worth waiting for.",
+            "Sometimes {Name} liked to be in charge. {He} told other people what to do. But {he} did not mind being told, either.",
+            "Sometimes {Name} felt shy with new people. {He} stayed quiet until things felt safe. But with people {he} knew, {he} never stopped talking.",
+            "{Name} did not always listen. Interesting things pulled at {his} eyes. But that was because {he} was looking at something wonderful.",
+            "{Name} sometimes dawdled, looking at everything. Interesting things stopped {him} still. But {he} always noticed the best things first.",
+            "{Name} could be very silly sometimes, especially at bath time. But {he} knew the difference between silly and unkind.",
+            "{Name} asked questions about everything. Sometimes the questions never stopped. But {he} really wanted to know.",
+            "{Name} sometimes walked into things, looking up at the sky. But the clouds up there were worth looking at.",
+            "{Name} sometimes carried too much at once. Things wobbled and slipped. But {he} wanted to help carry them.",
+            "{Name} sometimes sang the wrong words, very loudly. But {he} remembered every song {he} heard.",
+            "{Name} could not bear anyone moving {his} books and toys. But that was because {he} knew where everything was.",
+            "{Name} hated anyone else knocking {his} towers down. That made {him} cross. But knocking them down {him}self was the best bit."
         ]
     },
     pal: {

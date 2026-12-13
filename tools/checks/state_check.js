@@ -1206,5 +1206,11 @@ const g185=[/black dress/,/fancy rings/,/leather jacket/,/turned elephants into 
 if(g185>1)add('185 Gina stock crowded, more than one beat',k);
 if(/friend[^.]*\bwas a witch\b|friend[^.]*\bis a witch\b/.test(T185))add('185 Gina friend confirmed a witch',k);
 if(/small elephants will fit in a teapot/.test(T185)&&!/how small are the elephants/.test(T185))add('185 elephants question without its turn',k)}
+{ // 186: V4.137 - Gina demo faults (Laurence, 2026-12-13). No invented angel traits or pointless tails; asked down fitted; bikes locked/leaned at bench or fence; promise sign not a tour stop already visited (checked in dense draw).
+const T186=P.join(' ');
+if(/quiet for a sleeping baby|tiptoed past, very slowly|shared the last biscuit|counted to ten, very slowly|spotted a sad face at once|went first down the dark path/.test(T186))add('186 invented angel trait or pointless tail',k);
+if(/had asked [^.]* to come\. /.test(T186))add('186 asked to come, not down fitted',k);
+const pl186=s.plan||{};
+if(pl186.transport==='bike'&&['river','park','farm','garden','forest','beach','zoo','castle','palace','museum','toyshop'].includes(pl186.place)&&!/locked the bikes to|leaned the bikes against/.test(T186))add('186 bikes not locked or leaned at arrival',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
