@@ -1200,5 +1200,11 @@ const T184=P.join(' ');
 if(bk!=='alien'&&/stars came out early|quiet corner of the world|evening sky was turning pink/.test(P[0]||''))add('184 evening opening on a day premise',k);
 if(/Their friend [A-Z]|their wise friend|A friend, [A-Z][^,]*, had said|going to see their friend/.test(T184))add('184 stiff friend premise',k);
 if(/knew their songs by heart|good at spotting birds|kind and curious/.test(T184))add('184 angel trait residue',k)}
+{ // 185: V4.136 - Gina stock (Laurence, 2026-12-13). One beat singly, never all at once; witch-kind only in the engine draw; suspected never confirmed - the friend is never called a witch, jackets never counted.
+const T185=P.join(' ');
+const g185=[/black dress/,/fancy rings/,/leather jacket/,/turned elephants into teapots/].filter(r=>r.test(T185)).length;
+if(g185>1)add('185 Gina stock crowded, more than one beat',k);
+if(/friend[^.]*\bwas a witch\b|friend[^.]*\bis a witch\b/.test(T185))add('185 Gina friend confirmed a witch',k);
+if(/small elephants will fit in a teapot/.test(T185)&&!/how small are the elephants/.test(T185))add('185 elephants question without its turn',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
