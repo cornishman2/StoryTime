@@ -1066,3 +1066,14 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Lullaby: more trees around the Bird's home, varied adjectives, not all old, fitted per place (tall alder and round hawthorn at the river; perch and comfort voice move off the old willow to the alder; pear, ash, fig, paperbark, thorn tree and silver birch speak elsewhere).
 - Gina's gentle introduction, witch-kind grown-up only, said once, no fawning: pretty and slim, curly brown hair; very clever, especially when counting; always spots mistakes in children's homework; loves children, even when they are as old as thirty. Her job is never named. Counting does no solve-stealing work.
 - Guard: state check class 188.
+
+### V4.140 — lullaby reader notes: hat, hello, rhyme (2026-12-13)
+- Sky-watching trait wonders whether the clouds were looking down at them, or they were looking up towards the sky.
+- Guide met with hello all round, fitted per guide; Grandpa Vole bows and raises his hat. Nobody walked past in silence.
+- Little boats nodding and smiling, seeming to say hello as people walked by.
+- Guide points to the Bird's home and names it himself; narrator does not announce.
+- The river flowed past, never sang past: singing is the Bird's job, and she is not singing.
+- Each found note kept warm where the guide honestly keeps things (Vole's hat, pocket, bag, under a wing, shell, trunk), taken out for the counting; the child counts, a witch-kind grown-up clever at counting watches, solve stays the child's.
+- Refrain rhymes with la: "La, Laa, Laaa" answered "Sing them back to me, la"; third "Now they are home, la, laaaa". Parent note and Customise prompt carry it.
+- Residues: premise says it once (asked down today, no "Today they were going" before it; treasure sibling too); searched-by loose pronoun named.
+- Guard: state check class 189; class 90 refitted to the rhyming answer.

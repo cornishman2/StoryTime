@@ -390,7 +390,7 @@ const party90=[...(pl90.heroes||[]),pl90.papa,pl90.friend,pl90.helper].filter((x
 [[/went looking for the lost notes/,'the search'],[/lined the three notes up/,'the lining-up']].forEach(([re90,what90])=>{const j90=P.findIndex(t=>re90.test(t));if(j90>=0)party90.forEach(nm=>{if(seen90(nm,j90)&&!new RegExp('\\b'+esc90(nm)+'\\b').test(P[j90]))add('90 '+what90+' leaves '+nm+' behind (the whole party is placed)',at(j90))})});
 const rest90=!!(pl90.papa||pl90.helper),apps90=P.filter(t=>/La, Laa, Laaa/.test(t)&&/sang|answered/.test(t));
 if(!apps90.length)add('90 no sung refrain appearance is found (the notes names are lost)',k);
-apps90.forEach((t,ai90)=>{if(rest90&&!/answered/.test(t))add('90 the refrain is sung in one voice though the party has an answering voice',k);if(ai90<2&&!/Where can the lost notes be\?/.test(t))add('90 a refrain appearance lost its questioning line',k);if(ai90>=2&&!/Now we know where the notes should be\./.test(t))add('90 the third refrain appearance lost its difference',k)});   // the appearances are found by their sung words, in story order - the seg record is a spend-time record and later passes move paragraphs without it, so a seg index is not a paragraph pointer
+apps90.forEach((t,ai90)=>{if(rest90&&!/answered/.test(t))add('90 the refrain is sung in one voice though the party has an answering voice',k);if(ai90<2&&!/Sing them back to me, la\./.test(t))add('90 a refrain appearance lost its rhyming answer',k);if(ai90>=2&&!/Now they are home, la, laaaa\./.test(t))add('90 the third refrain appearance lost its difference',k)});   // the appearances are found by their sung words, in story order - the seg record is a spend-time record and later passes move paragraphs without it, so a seg index is not a paragraph pointer
 if(pl90.naughty==='troll'){const mi90=P.findIndex(t=>/path brought/.test(t)||/Nobody crosses my bridge/.test(t));if(mi90>=0){if(!/decided to carry on searching/.test(P[mi90]))add('90 the bridge is arrived at, not reached (no decision, no path)',at(mi90));if(pl90.place==='forest'&&!/path through the trees/.test(P[mi90]))add('90 the forest bridge is reached without its trees',at(mi90));if(pl90.place!=='forest'&&/path through the trees/.test(P[mi90]))add('90 the forest path stands in another place (trees are the forest own)',at(mi90));if(/^Soon they came to/.test(P[mi90]))add('90 the stock Soon-they-came meeting is spent in the lullaby',at(mi90))}const hp90=P.findIndex(t=>/From my bridge, I can see/.test(t));if(hp90>=0&&pl90.place!=='forest'&&(/whole stream|ferns and the brambles/.test(P[hp90])))add('90 Grizzle claims the forest stream and ferns in another place',at(hp90));if(hp90>=0&&pl90.place==='forest'&&!/whole stream/.test(P[hp90]))add('90 the forest help lost its stream',at(hp90))
 const an90=P.findIndex(t=>/guarding this bridge/.test(t)),gr90=P.findIndex(t=>/sorry to hurry past/.test(t));if(an90<0)add('90 Grizzle never answers (his name and his guarding, sadly)',k);if(an90>=0&&gr90>=0&&an90>gr90)add('90 Grizzle answer comes after the greeting',k);if(an90>=0&&!/only job I have/.test(P[an90]))add('90 Grizzle answer lost its sadness (the only job he has)',at(an90));
 const iv90=P.findIndex(t=>/join the search/.test(t)),ac90=P.findIndex(t=>/I will!/.test(t));if(gr90>=0&&iv90<0)add('90 Grizzle is never invited to join the search',k);if(iv90>=0&&ac90>=0&&iv90>ac90)add('90 Grizzle volunteers before he is invited',k);if(gr90>=0&&iv90>=0&&iv90<gr90)add('90 the invitation comes before the greeting',k)}
@@ -1226,5 +1226,19 @@ if(bk==='lullaby'&&!(kit.problems.lullaby.neighboursByPlace||{})[s.plan.place])a
 const g188=(T188.match(/pretty and slim, with curly brown hair/g)||[]).length;
 if(g188>1)add('188 Gina introduction said more than once',k);
 if(g188&&!/as old as thirty/.test(T188))add('188 Gina introduction incomplete',k)}
+{ // 189: V4.140 - Laurence's lullaby reader notes (2026-12-13). Clouds wondering; hello all round, Vole bows and raises his hat; boats nod, smile, seem to say hello; guide points to the home and names it; river flows, never sings past; notes kept warm and taken out for the child's counting; refrain rhymes with la; premise says it once; no loose pronoun behind it.
+const T189=P.join(' ');
+if(/clouds up there were worth looking at/.test(T189))add('189 old sky trait stands',k);
+if(/Where can the lost notes be|Now we know where the notes should be/.test(T189))add('189 unrhymed refrain answer stands',k);
+if(/river sang past/.test(T189))add('189 river sings past',k);
+if(/Today (they|he|she) were going to [^.]*\. [^.]*had asked/.test(T189))add('189 premise repeats itself',k);
+if(/searched by [^.]*\. They looked behind it\./.test(T189))add('189 loose pronoun behind it',k);
+if(bk==='lullaby'){
+ if(!/Sing them back to me, la/.test(T189))add('189 refrain answer does not rhyme with la',k);
+ if(!/to keep it warm/.test(T189)||!/took the three notes (out|from)/.test(T189))add('189 notes not kept warm and taken out',k);
+ if(!/"Hello,/.test(T189))add('189 guide met without a hello',k);
+ if((s.plan||{}).place==='river'&&!/bowed and raised his hat/.test(T189))add('189 Vole does not bow and raise his hat',k);
+ if((s.plan||{}).place==='river'&&!/nodding and smiling/.test(T189))add('189 boats do not nod and smile',k);
+ if(!/pointed to [^.]*\. [^"]*"That is the Lullaby Bird's home/.test(T189))add('189 guide does not point to and name the home',k)}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
