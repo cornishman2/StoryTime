@@ -1024,3 +1024,11 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Refrain third appearance: "You got your mummy back."
 - No "What a night" after a day trip (the beach fit generalised).
 - Guard: state check class 182; classes 141/161/171/178 refitted to signs and the homecoming camp.
+
+### V4.134 — residues and sibling classes (2026-12-13)
+- Duckling premise: asked to come DOWN to the river (park, garden, farm fitted), never come by.
+- Guide datum before the child's noticing: duckling datum stands before the search, never after the feather or the find (datumBeforeSearch); data first, then children look, then child's idea.
+- Signs, not arms, in story text everywhere (guarded); tour never delays an urgent promised problem (duckling tour after emergency; siblings audited: lullaby plants Bird, den tour is purpose, trick leads to bridge, teddy tour is visit, alien plants jar, treasure tour before bottle is the visit).
+- Point, name right in narration, wrong word, shouted right wherever a deaf character misnames (deaf guide and wax grown-up).
+- Planning order: tonight's van night decided at homecoming ("Van night tonight, just for fun"), like the camp; opening only remembers sometimes sleeping in the van.
+- Guard: state check class 183.
