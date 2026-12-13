@@ -1044,3 +1044,12 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Four beats, drawn singly, never all at once, witch-kind grown-up only, at the leaving where dressing, going out or tea honestly stands: black dress always; fancy rings from a friend, nothing more said; leather jacket never the same twice, how many answered with small elephants in a teapot until everyone argues about elephants and forgets the jackets; tea poured, a friend who turned elephants into teapots, exactly the same shape, ears on the inside, turn a teapot inside out and you get an elephant.
 - Suspected, never confirmed: the friend would have to be a witch and nobody says so; jackets never counted; nothing explained. Customise prompt carries the same facts.
 - Guard: state check class 185.
+
+### V4.137 — Gina demonstration faults (2026-12-13)
+- Demonstration header/grade must name and quote the story actually drawn; builder grade draft only, parent reads whole.
+- Red door rare means rare: lane house standard, red door about one telling in twenty (audited by draw).
+- Premise: asked down to the river, fitted per place (down only where down is honest).
+- Bikes: bench/gate/fence/railings and locking (grown-up along) or leaning, wherever bikes arrive at such a place, every adventure.
+- Promise sign never names a place already visited in the tour; lullaby other sign is the promise place, not tonight's tour stop.
+- Trait pool: life or story only, fault with cause, BUT negates, truth stands; invented angel traits and pointless tail sentences extinct.
+- Guard: state check class 186.
