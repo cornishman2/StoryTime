@@ -1295,5 +1295,9 @@ if(/Best friends are not handed out|ears can do their listening|heap of seaweed|
 if(pl193.transport==='boat'&&!/life jackets/i.test(T193))add('193 boat without life jackets',k);
 if(bk==='teddy'&&/One sign said/.test(T193)&&!/One sign said Mr Buttons/.test(T193))add('193 teddy sign does not say Mr Buttons',k);
 if(/I wish I had a best friend/.test(T193)&&!/Swimming club/.test(T193))add('193 best-friend answer not kind ways to meet',k)}
+{ // 196: V4.147 - Laurence: a talking crab weakens the beach teddy; the grown-up along guides (tour, tiptoe song, lively hum, search, lead home), Clem a real crab in his rock pool, sideways, claws up, no words.
+const T196=P.join(' '),pl196=s.plan||{};
+if(bk==='teddy'&&pl196.place==='beach'&&/Clem[^.]*\b(said|hummed|sang|showed|led)\b|said Clem/.test(T196))add('196 Clem talks or guides on beach teddy',k);
+if(bk==='teddy'&&pl196.place==='beach'&&pl196.papa&&!/showed (them|him|her) around the beach/.test(T196))add('196 grown-up does not tour beach teddy',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

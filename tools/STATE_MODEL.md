@@ -1123,3 +1123,9 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Tiptoed-away third refrain cut from the generic telling. Dance ending: guide hums a different, lively song; Sam in the middle, bumping and laughing, second child laughing so much they struggle to stop.
 - Beach: Sam lives nearby in the seaside town; his parents come to find him with an ice cream for Sam, buy ice creams for everyone from the shop just over there, and the grown-ups arrange for the children to meet the very next day, before Sam's goodbye and the lead-back.
 - Guard: state check class 195; class 194 dance check refitted.
+
+### V4.147 — Mum guides the beach teddy, Clem a real crab (2026-12-14)
+- Laurence: a talking crab weakens the beach teddy. The grown-up along takes the guide role there: premise promises her tour, tour is rock pool, high cliffs and cave, tiptoe song and lively hum are hers, she leads the search and leads them home past the rock pool. Alone, the lead child carries the guide work.
+- Clem stays a real crab in his rock pool on the tour and on the way home: walks sideways, claws up, no words, not in the dance. Other places' guides unchanged; beach Treasure Hunt's Clem still talks (flagged for Laurence).
+- Helper datum: "And a child took him" replaces following footprints to the end after the boat is reached.
+- Guard: state check class 196.
