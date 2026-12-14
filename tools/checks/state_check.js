@@ -849,7 +849,7 @@ if(/I wish I had a best friend/.test(T194)&&!/You do lots of stuff/.test(T194))a
 if(bk==='teddy'){
  if(!/decided to take Mr Buttons/.test(T194))add('194 getting-ready decision missing',k);
  if(!/Goodbye, (Sam|Jamie)/.test(T194))add('194 Sam not said goodbye to',k);
- if(pl194.ending==='dance'&&!/hummed the tiptoe song, very slowly/.test(T194))add('194 dance music not introduced',k);
+ if(pl194.ending==='dance'&&!/hummed a different song, a lively one/.test(T194))add('194 dance music not introduced',k);
  if(!['museum','river'].includes(pl194.place)){
   if(/littlest cousin|listening for the lullaby|humming a lullaby|asked to help with the search/.test(T194))add('194 cousin or listening stands in generic telling',k);
   if(!/I have no friends\. I wanted a cuddle/.test(T194))add('194 Sam confession missing',k);
@@ -858,6 +858,16 @@ if(bk==='teddy'){
  if(pl194.place==='beach'&&pl194.transport==='boat'){
   const wet194=P.findIndex(t=>/left him in the little boat to dry out/.test(t)),tour194=P.findIndex(t=>/showed .* around/.test(t)),gone194=P.findIndex(t=>/After the tour, .* went back to the little boat\. Mr Buttons was gone/.test(t));
   if(!(wet194>=0&&tour194>wet194&&gone194>tour194))add('194 wet-tour-gone sequence broken',k)}}}
+{ // 195: V4.146 - Laurence reader notes (2026-12-14): no used-to-be Fairy; Sam's footprints child-sized; rowing boat right way up, introduced once; tiptoed-away cut; lively dance, Sam in the middle, bumping and laughing; Sam's parents, ice creams, tomorrow arranged.
+const T195=P.join(' '),pl195=s.plan||{};
+if(/used to be a Fairy|old rowing boat turned upside down|hummed the tiptoe song, very slowly/.test(T195))add('195 a reader-note fault stands',k);
+if(bk==='teddy'&&!['museum','river'].includes(pl195.place)){
+ if(/tiny footprints|no bigger than buttons|tiptoed away, .*Mr Buttons is coming back/.test(T195))add('195 tiny footprints or tiptoed-away stands',k);
+ if(pl195.ending==='dance'&&!/in the middle of it all/.test(T195))add('195 Sam not in the middle of the dance',k);
+ if(pl195.place==='beach'){
+  if((T195.match(/an old rowing boat/g)||[]).length!==1)add('195 rowing boat not introduced once',k);
+  if(!/In the old rowing boat, fast asleep/.test(T195))add('195 Sam not asleep in the boat',k);
+  if(!/lived nearby in the seaside town/.test(T195)||!/ice creams for everyone/.test(T195)||!/meet the very next day/.test(T195))add('195 Sam parents, ice creams or tomorrow missing',k)}}}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});

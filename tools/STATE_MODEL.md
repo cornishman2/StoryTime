@@ -1116,3 +1116,10 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Boundary: museum and river bespoke tellings keep their cousin, humming and listening, with Sam the searcher and chosen friend there; Sam's goodbye thanks fit the telling. Sam's name stands down to Jamie beside a hero, friend or grown-up called Sam.
 - Improver prompt carries the Sam order, tidy children, seaside home and wet-tour-gone sequence.
 - Guard: state check class 194.
+
+### V4.146 — reader notes: Sam, ice creams and tomorrow (2026-12-14)
+- Grown-up magic introduction: a Wizard is what he used to be; a Fairy or a witch is what she might be. "Used to be a Fairy" extinct everywhere, improver prompt included.
+- Generic teddy: Sam's footprints are a child's size, never tiny or button-sized (museum/river cousin trails keep theirs). Beach snug is an old rowing boat right way up, introduced once in the search and definite at the solve, Sam asleep in it.
+- Tiptoed-away third refrain cut from the generic telling. Dance ending: guide hums a different, lively song; Sam in the middle, bumping and laughing, second child laughing so much they struggle to stop.
+- Beach: Sam lives nearby in the seaside town; his parents come to find him with an ice cream for Sam, buy ice creams for everyone from the shop just over there, and the grown-ups arrange for the children to meet the very next day, before Sam's goodbye and the lead-back.
+- Guard: state check class 195; class 194 dance check refitted.

@@ -276,7 +276,7 @@ const KIT_LITTLE = {
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
             hshe: "he",
             spots: ["a rock pool", "the high cliffs", "a cave in the cliffs"],
-            snug: "an old rowing boat turned upside down",
+            snug: "an old rowing boat",
             sound: "The waves went swish, swash on the shore.",
             storm: "The wind began to whistle, and the waves rolled in, splish, splash, splosh.",
             high: "the top of the lighthouse",
@@ -2197,7 +2197,7 @@ const KIT_LITTLE = {
                 },
                 endingScenes: {
                 party: "Then it was time for a party! {helperName} fetched a little party bag. Out came tiny sandwiches and a cake with pink icing. Paper lanterns glowed above them. {party} and {sam} shared the sandwiches and cake. They laughed and played games together.",
-                dance: "Then {helperName} hummed the tiptoe song, very slowly. That was the music, a gentle, swaying tune. {party} and {sam} danced round and round together. They danced until they were tired and their hearts were full.",
+                dance: "Then {helperName} hummed a different song, a lively one. {party} and {sam} danced round and round, with {sam} in the middle of it all. They bumped into each other and laughed. {oneName2} was laughing so much {oneName2he} struggled to stop.",
                 singsong: "Then {party} and {sam} gathered round for a sing-song. {helperName} hummed the tune. {Name} sang along, softer and sleepier. Soon everyone was swaying gently.",
                 picnic: "Then {helperName} fetched a picnic basket. {party} and {sam} sat down for a picnic under the first stars. Inside were jam sandwiches, warm drinks and sweet strawberries. {helperName} told stories while they munched happily."
             },
@@ -2206,31 +2206,30 @@ const KIT_LITTLE = {
                    // V4.73: plot 1 is extinct (Laurence's "Go", 2026-12-08, on the frame principle: one proven frame per adventure, the inferior variants killed). The museum (V4.49) and the river (V4.72) already always told this telling; now every place does - the engine honours "always" as it honours an at-place forcing, and the alternation never reaches this plot. Plot 1's pieces stay in the problem above, unreachable, as a parked adventure's pieces stay in the kit.
                 title: "{Name} and the Lost Teddy",
                 start: [
-                    "Before the tour, {Name} had tucked Mr Buttons up for a rest, by {spot1}. After the tour, {Name} came back. Mr Buttons was gone! In the very same spot lay a tiny shiny pebble. It lay there like a little thank-you. A row of tiny footprints went away from it. The footprints were no bigger than buttons. \"Somebody has taken Mr Buttons,\" said {Name}. \"Let's find out who.\"",   // V4.49: the same joint-bringing claim as plot 1's start, dropped for the same reason - one carrier brings him (named at the boarding), never the whole party jointly
-                    "Before the tour, {Name} had left Mr Buttons resting, by {spot1}. After the tour, {Name} looked round. Mr Buttons wasn't there! In his place lay a tiny shiny pebble. It lay there like a little thank-you. And a row of tiny footprints, no bigger than buttons, went away. \"Somebody has taken Mr Buttons,\" said {Name}. \"Let's find out who.\""
+                    "Before the tour, {Name} had tucked Mr Buttons up for a rest, by {spot1}. After the tour, {Name} came back. Mr Buttons was gone! In the very same spot lay a tiny shiny pebble. It lay there like a little thank-you. A row of footprints went away from it. They were just a child's size. \"Somebody has taken Mr Buttons,\" said {Name}. \"Let's find out who.\"",   // V4.49: the same joint-bringing claim as plot 1's start, dropped for the same reason - one carrier brings him (named at the boarding), never the whole party jointly
+                    "Before the tour, {Name} had left Mr Buttons resting, by {spot1}. After the tour, {Name} looked round. Mr Buttons wasn't there! In his place lay a tiny shiny pebble. It lay there like a little thank-you. And a row of footprints, just a child's size, went away. \"Somebody has taken Mr Buttons,\" said {Name}. \"Let's find out who.\""
                 ],
                 search: [
-                    "{helperName} led the way and started the search for Mr Buttons. {Name} followed the tiny footprints, past {spot2} and round {spot3}.{papaSearch} The footprints went on and on. \"Whoever took him walked this way,\" said {oneName}.",   // V4.74: the search no longer announces what the singing is for - the museum/river treatment extended to the generic telling (Laurence's concurrence rule, 2026-12-08: Paper Laurence predicted the extension, Muse agreed, and that was the decision). The singing is heard, the singer is to be asked, and the conclusion stays staged in the helper beat that follows, as this telling already stages it. The Ellie form rides the same swaps as the museum's line ("seen Ellie")
+                    "{helperName} led the way and started the search for Mr Buttons. {Name} followed the footprints, past {spot2} and round {spot3}.{papaSearch} The footprints went on and on. \"Whoever took him walked this way,\" said {oneName}.",   // V4.74: the search no longer announces what the singing is for - the museum/river treatment extended to the generic telling (Laurence's concurrence rule, 2026-12-08: Paper Laurence predicted the extension, Muse agreed, and that was the decision). The singing is heard, the singer is to be asked, and the conclusion stays staged in the helper beat that follows, as this telling already stages it. The Ellie form rides the same swaps as the museum's line ("seen Ellie")
                     "They continued to follow the footprints. {helperName} led on, ever so quietly.{teddyBoat}{teddyLead}"   // V4.145: footprints, song and bed lead to Sam; listening cut (Laurence, 2026-12-14)
                 ],
                 setback: [
-                    "Then the tiny footprints vanished on the bare stones. {Name} looked all round. {helperName} looked too. \"There!\" said {oneName}. \"One tiny footprint, over there. They start again over there.\"",
+                    "Then the footprints vanished on the bare stones. {Name} looked all round. {helperName} looked too. \"There!\" said {oneName}. \"One footprint, over there. They start again over there.\"",
                     "Then {Name} found a little bed somebody had made, all soft and snug. It was just the right size for Mr Buttons. {helperName} peeped in too, but it was empty. \"Somebody made this for Mr Buttons,\" said {Name}. \"And not very long ago.\"",
-                    "Then the tiny footprints went round in a little circle. {Name} stopped and looked. \"Somebody turned round here,\" said {oneName}. \"Then they went on again.\" {helperName} found where the footprints went on."
+                    "Then the footprints went round in a little circle. {Name} stopped and looked. \"Somebody turned round here,\" said {oneName}. \"Then they went on again.\" {helperName} found where the footprints went on."
                 ],
                 helper: [
                     "{helperName} looked at the shiny pebble. \"Somebody left that very carefully,\" {hshe} said. \"And somebody made that little bed.\" {oneName} thought hard. \"Then whoever took Mr Buttons was being kind,\" {oneNamehe} said. \"They wanted a cuddle. Not to keep him. Just to cuddle him.\"",   // V4.145: datum is the pebble and the bed, deduction is the child's (Laurence, 2026-12-14)
-                    "{helperName} looked at the tiny footprints. \"Those are a child's footprints,\" {hshe} said. \"And that little bed was just the right size.\" {oneName2} thought hard. \"A child made that bed for Mr Buttons,\" {oneName2he} said. \"We follow the footprints to the end.\""   // V4.145: as above
+                    "{helperName} looked at the footprints. \"Those are a child's footprints,\" {hshe} said. \"And that little bed was just the right size.\" {oneName2} thought hard. \"A child made that bed for Mr Buttons,\" {oneName2he} said. \"We follow the footprints to the end.\""   // V4.145: as above
                 ],
                 solve: [
-                    "In {snug}, fast asleep, was a child called {sam}. {sam} was giving Mr Buttons a great big hug. {Name} did not wake {sam} at once. {He} sat down and waited. Soon {sam} opened his eyes. He saw {Name} waiting there. \"I'm sorry,\" he said. \"I have no friends. I wanted a cuddle. I left my shiniest pebble to say thank you. I made the little bed for Mr Buttons too.\" {oneName} looked at Mr Buttons. Then {oneNamehe} looked at {sam}. \"You should not have taken him,\" {oneNamehe} said. \"But I forgive you.\" {sam} gave Mr Buttons one last squeeze. Then he gave him back to {oneName}. Mr Buttons was squeezed quite flat. {teddyClick}Then he puffed himself slowly back up. He looked very pleased with himself. {sam} waved at Mr Buttons. Mr Buttons waved back with one floppy arm. \"A cuddle lent is a friend made,\" said {Name}."
+                    "In {snugThe}, fast asleep, was a child called {sam}. {sam} was giving Mr Buttons a great big hug. {Name} did not wake {sam} at once. {He} sat down and waited. Soon {sam} opened his eyes. He saw {Name} waiting there. \"I'm sorry,\" he said. \"I have no friends. I wanted a cuddle. I left my shiniest pebble to say thank you. I made the little bed for Mr Buttons too.\" {oneName} looked at Mr Buttons. Then {oneNamehe} looked at {sam}. \"You should not have taken him,\" {oneNamehe} said. \"But I forgive you.\" {sam} gave Mr Buttons one last squeeze. Then he gave him back to {oneName}. Mr Buttons was squeezed quite flat. {teddyClick}Then he puffed himself slowly back up. He looked very pleased with himself. {sam} waved at Mr Buttons. Mr Buttons waved back with one floppy arm. \"A cuddle lent is a friend made,\" said {Name}."
                 ],
-                step: "some more tiny footprints",
-                steps: ["some more tiny footprints", "the little bed, all soft and snug"],
+                step: "some more footprints",
+                steps: ["some more footprints", "the little bed, all soft and snug"],
                 refrain: [
                     "\"Tiptoe, tiptoe, quiet as a mouse,\" sang {Name} softly. \"Who's got Mr Buttons in their house?\"",
-                    "They continued the search and carried on singing the song, very softly: \"Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?\"",   // V4.123: a taught song is sung at every appearance, softly where the search needs softness (Laurence, 2026-12-12)   // V4.47: a searching frame for the refrain's second appearance, not the vague "so on they went" (Laurence's second reader pass; the refrain's words are untouched),
-                    "And as they tiptoed away, {Name} sang, very softly. \"Tiptoe, tiptoe, quiet as a mouse, Mr Buttons is coming back to our house.\""
+                    "They continued the search and carried on singing the song, very softly: \"Tiptoe, tiptoe, quiet as a mouse, who's got Mr Buttons in their house?\"",   // V4.123: a taught song is sung at every appearance, softly where the search needs softness (Laurence, 2026-12-12)   // V4.47: a searching frame for the refrain's second appearance, not the vague "so on they went" (Laurence's second reader pass; the refrain's words are untouched)
                 ],
                 hard: "The footprints had run out, and Mr Buttons was still missing.",
                 part: "Finding who took Mr Buttons?",
