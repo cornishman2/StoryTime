@@ -4779,7 +4779,7 @@ const KIT_LITTLE = {
             "{Name} sometimes dawdled, looking at everything. Interesting things stopped {him} still. But {he} always noticed the best things first.",
             "{Name} could be very silly sometimes, especially at bath time. But {he} knew the difference between silly and unkind.",
             "{Name} asked questions about everything. Sometimes the questions never stopped. But {he} really wanted to know.",
-            "{Name} sometimes walked into things, looking up at the sky. {He} often wondered if the clouds were looking down at {tThem}, or {tThey} were looking up towards the sky.",
+            "{Name} sometimes walked into things, looking up at the sky. {He} wondered if the clouds looked down. Or was the looking-up the other way round?",   // V4.150: short sentences, no she-were trap (class 7/10)
             "{Name} sometimes carried too much at once. Things wobbled and slipped. But {he} wanted to help carry them.",
             "{Name} sometimes sang the wrong words, very loudly. But {he} remembered every song {he} heard.",
             "{Name} {wasW} {tidyChild} and looked after {his} things. {He} did not like anyone moving {his} toys and books. But if something got lost, {he} {wasW} very unhappy.",

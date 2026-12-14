@@ -1311,5 +1311,8 @@ const T198=P.join(' '),pl198=s.plan||{};
 if(bk==='teddy'&&pl198.place==='beach'&&pl198.papa&&(pl198.heroes||[]).filter(h=>String(h).startsWith('kid:')).length>1){
  for(const w of ['Manilla','straw hat','Wrinkles','Tango','Blue Dairy','blue cherry','Cherries are red','skint','raspberry nipple','RASPBERRY RIPPLE']) if(!T198.includes(w)) add('198 ice-cream mishearing missing: '+w,k);
  if(/buy ice creams for everyone/.test(T198)) add('198 Sam parents buy everyone, Mum round lost',k)}}
+{ // 199: V4.150 - class 7 unused introductions: an introduced trait/feature returns later or it does not stand. Taste items exempt: Gina counting/homework, hawthorn berries.
+const rows199=[[/could be stubborn/,/stubborn|overtired/],[/tiny rainbows sprang up/,/tiny rainbows/],[/silver horn that glowed/,/\bhorn\b/],[/nose that could sniff out anything/,/\bsniff/],[/bunk beds/,/\bbunk\b/],[/Animal Hospital charity shop/,/charity-shop toys/],[/asked questions about everything/,/asked questions/],[/sometimes dawdled/,/dawdl/]];
+for(const [intro199,pay199] of rows199){const i199=P.findIndex(t=>intro199.test(t));if(i199>=0&&!P.slice(i199+1).some(t=>pay199.test(t)))add('199 unused introduction: '+intro199.source,k)}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

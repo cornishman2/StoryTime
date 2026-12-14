@@ -349,7 +349,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.149';
+const APP_VERSION = '4.150';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1244,7 +1244,7 @@ function buildStory(o) {
     if (SE) add(SE.intro, 'sintro.' + seasonK);   // Christmas Eve, a snowy day...
     if (n >= 2 || !sh.fiction) { const tr = sh.fiction ? H.traits : kit.person.traits, key = 'trait.' + (sh.fiction || 'person');   // V1.65: short stories describe the child too
         const anyExtra = chosenN >= 1 || powerPlan.length > 0;   // V3.69: with any extra, the profile line is the stack (Muse): a child gets only the love of adventures, a storybook hero none
-        if (!anyExtra) { const trPool = tr.filter(t => !(dayTrip && /especially at bedtime/.test(t)) && !(exploreOpen122 && /loved adventures/.test(t)) && !(probK === 'teddy' && placeK === 'beach' && !sh.fiction && !/tidyChild/.test(t)));   if (trPool.length) pickN(trPool, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(trPool[i], key + '#' + i)); } else if (!sh.fiction && !dayTrip && !exploreOpen122) glue(tr[0], key + '#0'); }   // V4.103 (mill): a day trip does not open at bedtime, and the profile line still stands down where an extra rides   // V4.122: an opening that already says they loved to explore and go out on adventures does not also say they loved adventures - say it once
+        if (!anyExtra) { const trPool = tr.filter(t => !(placeK !== 'beach' && /towers down/.test(t)) && !(dayTrip && /especially at bedtime/.test(t)) && !(exploreOpen122 && /loved adventures/.test(t)) && !(probK === 'teddy' && placeK === 'beach' && !sh.fiction && !/tidyChild/.test(t)));   if (trPool.length) pickN(trPool, key, n === 3 && sh.fiction ? 2 : 1).sort().forEach(i => glue(trPool[i], key + '#' + i)); } else if (!sh.fiction && !dayTrip && !exploreOpen122) glue(tr[0], key + '#0'); }   // V4.103 (mill): a day trip does not open at bedtime, and the profile line still stands down where an extra rides   // V4.122: an opening that already says they loved to explore and go out on adventures does not also say they loved adventures - say it once
     const magicTonight = !!(animal || gateOn || powerPlan.length || OB || (N && N.spell) || tok.changeLine || (T && rideMagic93));   // V4.47: magic really is coming tonight - a talking friend, the Secret Way, a power, a magic object, a spell, a transformation, or a magical ride (Laurence's second reader pass)   // V4.93: the magical-ride term reads rideMagic93, the ride's magic before any rhythm click was loaded into the {magic} token, so a natural train or horse ride never promises magic on the ride's account
     // V4.131: the announced-specialness bridge is killed (Laurence read A and B, 2026-12-12) - no feeling that an adventure was waiting, no very special day; the premise says what today holds, or nothing does
     if (H.quirkLine) glue(H.quirkLine, 'quirk');
@@ -2167,6 +2167,68 @@ function buildStory(o) {
         const drowsy120 = t => sleepy120(t) ? '' : (many120 ? 'Their eyes were closed. They were almost asleep.' : pron120 === 'he' ? 'His eyes were closed. He was almost asleep.' : 'Her eyes were closed. She was almost asleep.');
         if (!sleepy120(head120) && li120 > 0 && sleepy120(parts[li120 - 1])) parts[li120 - 1] = [norm120(parts[li120 - 1]), deferred120.text, fast120].filter(Boolean).join(' ');
         else { const normed120 = norm120(head120); parts[li120] = [normed120, drowsy120(normed120), deferred120.text, fast120, tail120].filter(Boolean).join(' '); } }   // V4.120: with no grown-up along, nobody is dragged back into the bedroom to promise - the guide has been farewelled at the way out - so the children's two lines stand and sleep takes them; a solo sleeper's second line rests
+
+    { // V4.150: CLASS 7 - unused introductions (structured test 2). Absence detector: an introduction whose distinctive thing never returns in a later paragraph is wired a return at a fitted anchor (tour, search, setback, celebration, journey home), never a new scene and never another's promised job. Taste items stand untouched: Gina counting/homework, hawthorn berries. Towers trait rests except at the beach, where a sandcastle tower can be knocked down honestly.
+      const ask150 = p => /^🤔/.test(p);
+      let last150 = parts.length - 1; while (last150 > 0 && ask150(parts[last150])) last150--;
+      const N150 = tok.Name || names[0], F150 = F.name || '', H150 = names[0] || '';
+      const HOME150 = /carried them home|chugged home|sailed home|flew .* home|went .* home|set off for home|journey home|all the way home|got home|Back home/i;
+      const TOUR150 = /showed them|showed .* round|show .* around|tour/i;
+      const SEARCH150 = /search|looking for|looked all around|listening|listened|tiptoed on/i;
+      const CELEB150 = /party|dance|dancing|celebrat|cheered|fireworks|picnic|sing-song/i;
+      const rows150 = [
+        [/could be stubborn/, /stubborn|overtired/, HOME150, '{N} got overtired and a little bit stubborn, just for a minute.'],
+        [/got cross very quickly/, /\bcross\b|hungry/, /Oh no|was gone|was empty|missing|fell down|not there/, '{N} felt cross, just for a minute.'],
+        [/could be very noisy/, /noisy|noise was/, CELEB150, '{N} made a great noisy cheer.'],
+        [/did not like waiting/, /wait(ed|ing)?\b/, /listening|listened|very still|quiet/, '{N} waited, even though waiting felt much too slow.'],
+        [/liked to be in charge/, /took charge/, SEARCH150, 'For a moment {N} took charge, and everyone listened.'],
+        [/felt shy with new people/, /talked and talked|never stopped talking/, CELEB150, 'By now {N} never stopped talking, quite happily.'],
+        [/did not always listen/, /not listening|wandered off/, TOUR150, '{N} was not listening, looking at something wonderful.'],
+        [/sometimes dawdled/, /dawdl/, /showed them|gathered|search|looking for/, '{N} dawdled behind, looking at everything, noticing the best things.'],
+        [/very silly sometimes, especially at bath time/, /\bsilly\b/, HOME150, '{N} got very silly, giggling all the way home.'],
+        [/asked questions about everything/, /asked questions/, TOUR150, '{N} asked questions about everything, one after another.'],
+        [/walked into things, looking up/, /clouds were looking down|looked up, wondering/, HOME150, '{N} looked up, wondering if the clouds were looking down.'],
+        [/carried too much at once/, /carried too much|it all wobbled/, /carried|gathered|picked up/, '{N} carried too much at once, and it all wobbled.'],
+        [/sang the wrong words/, /wrong word/, CELEB150, '{N} sang one wrong word, very loudly, then laughed and laughed.'],
+        [/tidy (child|children)/, /tidily|tidy way/, CELEB150, '{N} put everything back tidy, just where it belonged.'],
+        [/knocking .* towers down/, /sandcastle tower/, /sand|beach/, '{N} knocked down the sandcastle tower. That was the best bit.'],
+        [/tiny rainbows sprang up/, /tiny rainbows/, /trotted|hurried|followed|led the way/, '{F} tossed her rainbow mane, and tiny rainbows sprang up behind her.'],
+        [/silver horn that glowed/, /\bhorn\b/, HOME150, "{F}'s silver horn glowed softly in the dark."],
+        [/cold, wet nose, and a tail/, /wet nose|wagged .* tail/, CELEB150, "{F}'s tail wagged and wagged, and her nose was cold and wet."],
+        [/purr like a tiny engine/, /\bpurr/, CELEB150, '{F} purred and purred, like a tiny engine.'],
+        [/patched-up ear and a red bow tie/, /bow tie/, CELEB150, "{F}'s red bow tie sat crooked after all the hugging."],
+        [/big round eyes that could see in the dark/, /see in the dark/, /dark|night|stars/, '{F} could see in the dark with her big round eyes.'],
+        [/no taller than a teacup/, /pointy red hat|teacup/, CELEB150, '{F} tipped her pointy red hat.'],
+        [/white star on .* nose/, /white star|clip-clop/, HOME150, '{F} went clip-clop, clip-clop, the white star shining on her nose.'],
+        [/tiny black eyes that twinkled like currants/, /currant/, CELEB150, "{F}'s tiny black eyes twinkled like currants."],
+        [/nose that could sniff out anything/, /\bsniff/, SEARCH150, '{H} put his nose down and sniffed. Sniff, sniff, sniff.'],
+        [/waggy tail/, /waggy|wagged .* tail/, CELEB150, "{H}'s waggy tail wagged and wagged."],
+        [/muddy puddles and tummy tickles/, /tummy tickle/, HOME150, '{H} rolled over for a tummy tickle.'],
+        [/puffed out little clouds of smoke/, /clouds of smoke|toast and honey/, CELEB150, '{H} puffed out little clouds of smoke, warm and sparkly.'],
+        [/fluffiest ears/, /fluffy ears/, /listening|listened|very still/, "{H}'s fluffy ears twitched, and his nose twitched too."],
+        [/always shared .* carrots/, /shared his carrots/, CELEB150, '{H} shared his carrots, as always.'],
+        [/curled up into a tight, prickly ball/, /curled up/, HOME150, '{H} curled up into a tight, prickly ball.'],
+        [/lights flashed all the colours/, /lights flashed/, CELEB150, "{H}'s lights flashed all the colours of the rainbow."],
+        [/could count stars, and mend toys/, /counted the stars/, HOME150, '{H} counted the stars on the way home.'],
+        [/armour that was a little bit too big/, /\bclank/, /walked|hurried|followed|led/, "{H}'s armour went clank, clank, clank."],
+        [/always polite, and always kind/, /\bpolite\b/, CELEB150, '{H} was polite to everyone, as always.'],
+        [/trail of golden sparkles/, /golden sparkles/, /fluttered|flew|hurried/, '{H} left a little trail of golden sparkles.'],
+        [/parrot, Pickle/, /\bPickle\b/, CELEB150, 'Pickle sat on {H}\'s shoulder. "Ahoy!" said Pickle.'],
+        [/bunk beds/, /\bbunk\b/, HOME150, 'Their bunk beds were waiting at home.'],
+        [/red front door/, /red front door/, HOME150, 'Soon the red front door would shut softly behind them.'],
+        [/Animal Hospital charity shop/, /charity-shop toys/, HOME150, 'The charity-shop toys were waiting by the bed.'],
+      ];
+      for (const [intro150, payoff150, anchor150, sent150] of rows150) {
+        const i150 = parts.findIndex(p => intro150.test(p)); if (i150 < 0) continue;
+        if (parts.slice(i150 + 1).some(p => payoff150.test(p))) continue;
+        if (/bunk/.test(intro150.source) && parts.slice(i150 + 1).some(p => /made a camp|van night/.test(p))) continue;   // camp/van close supersedes the bunk beds
+        let j150 = parts.findIndex((p, k) => k > i150 && k < last150 && !ask150(p) && anchor150.test(p) && !/Goodbye,|Goodnight,"|went back indoors/.test(p));
+        if (j150 < 0) { const off150 = parts.findIndex((p, k) => k > i150 && /set off for home|went back indoors/.test(p)); const upto150 = off150 > i150 ? off150 : last150; for (let k = upto150 - 1; k > i150; k--) if (!ask150(parts[k]) && /looked|search|went|walked|followed|laughed/.test(parts[k])) { j150 = k; break; } }
+        if (j150 < 0) { j150 = last150 - 1; while (j150 > i150 && ask150(parts[j150])) j150--; }
+        if (j150 <= i150) continue;
+        parts[j150] += ' ' + sent150.replace(/\{N\}/g, N150).replace(/\{F\}/g, F150).replace(/\{H\}/g, H150);
+      }
+    }
     const out = { stepText: fill(String(tok.step || '')), id: newId('s'), kind: 'kit', title, emoji: SE ? SE.emoji : sh.fiction ? H.emoji : '⭐', paras: parts, segs, setAside: tok.setAside || [], heroKind: heroKindOf(sh), child: kids[0] || (child() ? child().id : null), forKids: kids,
              plan: { ver: APP_VERSION, secWords, quirk: quirkPlan ? quirkPlan.key : '', strength: strengthPlan ? strengthPlan.key : '', learn: segInfo, heroes: allNames, place: placeK, problem: probK, plot: PL ? 2 : 1, friend: F.name, papa: papa ? tok.papa : '', keeper: gateOn && keeper && !keeperIn ? keeper.name : '', transport: transK, naughty: naughtyK, conflict: conflictK, ending: endK, deferredEnding: deferredFestiveK || '', home: homePlan122 ? homePlan122.kind : '', seaside: !!(homePlan122 && homePlan122.seaside), life: life127 && lifeDone127 ? life127.kind + ':' + life127.key : '', diary: !!(fwRead && fwRead.item === 'diary'), worry128: life128 && life128.worry && worryDone128 ? life128.worry.key + (life128.worry.payoff ? (payoffDone128 ? '+payoff' : '+nopayoff') : '') : '', parent128: life128 && life128.parent && parentDone128 ? life128.parent.key : '', close128: life128 && life128.close ? life128.close.key : '', life130: life130 && life130Done ? life130.kind + ':' + life130.key + (life130.payoffText ? (life130PayoffDone ? '+payoff' : '+nopayoff') : '') : '', powers: powerPlan, worry: worryPlan, themes, helper: P.helperShort, wax: !!wax107, land: P.make ? { place: P.place, inPlace: P.inPlace } : undefined, cast, changed, season: seasonK, join: joinLine, object: objK, tell: tellK, asks },
              choice: Object.assign({}, o, { length: len }), time: Date.now() };
@@ -3221,6 +3283,7 @@ function aiRules(s) {
 - Keep the closing lines exactly as they stand, word for word: "And they all lived happily ever after." where the story has it, and the final goodnight, which must stay the very last line of all. Never mend, move or reword them. (If someone is missing a goodnight or a way home, give it to them in a paragraph before those lines.)
 - If two characters disagree or fall out, the same two must make up again. Keep the story's own time of day consistent, and fit farewells to it: no goodnight in the middle of a day trip, and a day that ends in bed shows the light going first.
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
+- Where an opening trait, a friend's horn, mane, rainbows or bow tie, a hero's nose or lights, bunk beds, a red front door or charity-shop toys return later in the story, keep that return where it stands; never cut it as repetition.
 - Keep the gentle tone and use British spelling.`;
 }
 const aiNote = s => `Please smooth the wording of this bedtime story for young children, so that it flows well when read aloud.

@@ -1141,3 +1141,9 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Sam's ice cream is still to come: his parents are buying his and have been gone a long time. Towards the end they turn up, sorry they took so long, difficulty buying the flavour Sam wanted, would he mind having this one, they think it is raspberry nipple. Children shout raspberry ripple; Sam licks it, just right; everyone eats together; grown-ups arrange tomorrow. No second ice cream for Sam from Mum's round.
 - Fitting: full scene where a grown-up comes along with two children at the beach teddy; alone or solo, Sam's parents still arrive late with the raspberry nipple and buy ice creams for everyone. Improver prompt carries every mishearing and the nipple/ripple payoff.
 - Guard: state check class 198.
+
+### V4.150 — class 7: unused introductions wired (2026-12-14)
+- Absence detector: an introduction whose distinctive thing never returns in a later paragraph is wired a return at a fitted anchor (tour, search, setback, celebration, journey home) — opening traits, friend abouts (Sparkle mane/rainbows/horn, bow tie, currant eyes, white star), hero traits (Wolfy nose/tail/tickle, Bolt lights/stars, Sir Bramble clank/politeness, Pip ears/carrots), bunk beds, red front door, charity-shop toys by the bed. No new scene, nobody takes another's promised job.
+- Towers trait rests except at the beach, where a sandcastle tower is knocked down honestly. Clouds trait split short, no she-were trap.
+- Taste items flagged, not killed: Gina counting (and homework in the same breath), hawthorn berries.
+- Improver prompt keeps the return where it stands. Guard: state check class 199.
