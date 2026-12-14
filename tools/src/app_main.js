@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.154';
+const APP_VERSION = '4.156';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1970,6 +1970,159 @@ function buildStory(o) {
         if (ci154 >= 0) parts[ci154] += ' Clem lived on the magic beach, where crabs could talk.';   // the beach teddy's Clem is a real crab and silent (Mum guides); every sibling beach where Clem guides is named the magic beach, so the two beaches never clash - Treasure Hunt, built round Clem, stands
       }
     }
+    { // V4.155: RESEARCH A - one failed try before the find/solve, fitted to each of the seven Little Ones adventures, and paragraph hooks where honest (child-writing research 2026-12-14, suggestions 1-2, Laurence approved automatic implementation). The try uses the adventure's own datum, fails funny or kind, the child learns from it and still solves; the helper's datum stands, nobody's promised job is taken, nobody is furniture (everyone listens/tiptoes where the party must stay present). Each failed-try paragraph ends on a hook - a question, a sound, a half-reveal - and one earlier search paragraph ends on an honest question too; not every paragraph, and the bedtime close is untouched, so the slowing at the end stands. Kill combinations: no try where its datum has not been established, no wish jar before the button (it is introduced after), no Sam named before the teddy find, no refrain, click or goodnight spent in the try.
+      const seven155 = ['teddy', 'treasure', 'duckling', 'lullaby', 'trick', 'den', 'alien'].includes(probK);
+      if (seven155) {
+        const one155 = tok.oneName || names[0];
+        const solve155 = {
+          teddy: /giving (?:Mr Buttons|Ellie) a great big hug/,
+          treasure: /pulled it out together/,
+          duckling: /had an idea\. "The footprints go this way/,
+          lullaby: /cosiest place/,
+          trick: /clapped and clapped|bet you cannot count/,
+          den: /fell down flat/,
+          alien: /big red button shone/
+        }[probK];
+        const si155 = parts.findIndex(q => solve155.test(q) && !/^\u{1F914}/u.test(q));
+        if (si155 > 4) {
+          const before155 = parts.slice(0, si155).join(' ');
+          let try155 = '';
+          if (probK === 'teddy' && /tiptoe/i.test(before155))
+            try155 = one155 + ' whispered, "' + teddyName + '?" No answer came. ' + one155 + ' tried again, a tiny bit louder. Still no answer at all. Calling was not the way. Tiptoe-quiet was the way. So everyone tiptoed on, listening hard. Then, very faintly, came a soft, sleepy sound. What was that?';
+          else if (probK === 'treasure' && /felt something hard/.test(before155))
+            try155 = one155 + ' tried to pull it out all alone. It would not budge. Not one inch. ' + one155 + ' sat down with a bump. "Too heavy for one," said ' + one155 + '. "We need everyone." But what was inside, making it so heavy?';
+          else if (probK === 'duckling' && /feather/.test(before155)) {
+            const actor155 = (parts[si155].match(/^(.+?) had an idea\./) || [])[1] || one155;
+            try155 = actor155 + ' hurried after the footprints, quick as quick. The footprints twisted this way and that. Soon ' + actor155 + ' had lost the trail. The duckling peeped, small and sad. "Sorry," said ' + actor155 + '. "Hurrying muddles everything. Slowly is better." So everyone went back to the feather. Then, from round the bend, came a soft sound. Was that a quack?';
+          } else if (probK === 'lullaby' && /three notes/.test(before155))
+            try155 = one155 + ' sang the three notes as loudly as possible. "La, Laa, Laaa!" Nothing answered at all. ' + one155 + ' laughed at the great big sound. "Too loud," said ' + one155 + '. "The last note is a sleepy note." So everyone listened, soft and still. Then something went past them, very softly. What was that?';
+          else if (probK === 'trick' && /teatime/.test(before155))
+            try155 = one155 + ' bowed very low, just as Bertram had at teatime. Back came Bertram\'s bow, nose to the bridge. But he stayed right in the middle. A bow was not enough. He wanted more than a bow. Then ' + one155 + ' saw his grin grow bigger. What did Bertram want most of all?';
+          else if (probK === 'trick' && /counted every step home/.test(before155)) {
+            const bm155 = parts[si155].match(/watched (.+?) count (his|her) toes/);
+            if (bm155) { const bn155 = bm155[1], bc155 = bn155.charAt(0).toUpperCase() + bn155.slice(1); try155 = one155 + ' counted the stones on the bridge, out loud. "One, two, three!" ' + bc155 + ' counted them too, happily. But ' + bn155 + ' stayed right in the middle. Counting stones was too easy. ' + (bm155[2] === 'her' ? 'She' : 'He') + ' needed a count that would take ages. What could ' + bn155 + ' count for a very long time?'; }
+          } else if (probK === 'den' && /roof/.test(before155))
+            try155 = one155 + ' tried to make the roof thicker, all at once. Wibble, wobble went the den. ' + one155 + ' stopped just in time, laughing. "Bit by bit," said ' + one155 + '. "That is the way." So everyone took the extra weight off again. But would it all stay up?';
+          else if (probK === 'alien' && /antennae wiggled to the song/.test(before155))
+            try155 = one155 + " followed Pling's wiggling antennae, just in case. They wiggled this way. They wiggled that way. But they were dancing to the song. They were not pointing at the button. \"Antennae dance,\" said " + one155 + '. "Eyes look." So everyone looked properly, eyes wide open. Then something red shone, just ahead. Could that be it?';
+          if (try155) {
+            // one earlier honest hook, on a search/middle paragraph of this adventure
+            const hooks155 = {
+              teddy: [[/just the right size for (?:Mr Buttons|Ellie)/, ' Where had ' + teddyName + ' gone next?'], [/started the search for/, ' But who had taken ' + teddyName + '?']],
+              treasure: [[/second clue/, ' Where would the clue send them?']],
+              duckling: [[/pointed at the mud/, ' Would the footprints still be there?']],
+              lullaby: [[/lined the three notes up/, ' Where was the last note hiding?']],
+              trick: [[/have to be clever/, ' But how?']],
+              den: [[/den began to grow/, ' Would it stand up tall and strong?']],
+              alien: [[/off they went to look for the button/, ' Where had it popped to?']]
+            }[probK];
+            for (const [re155, hook155] of hooks155) {
+              const hi155 = parts.findIndex((q, k) => k > 3 && k < si155 && re155.test(q) && !/^\u{1F914}/u.test(q) && !/\?["']?$/.test(q.trim()));
+              if (hi155 >= 0) { parts[hi155] += hook155; break; }
+            }
+            parts.splice(si155, 0, try155);
+          }
+        }
+      }
+    }
+    { // V4.156: RESEARCH B - two planted rich words a telling (ages 4-5) and one echo line at the close (child-writing research 2026-12-14, suggestions 4 and 6, Laurence approved automatic implementation). Each word is introduced in this adventure's own scene, exemplified by what is happening there (never dictionary-defined, never a word list bolted on), and repeated in a different context: the first word in the failed try or the find and again at the payoff, the second at the payoff and again in the echo. The words belong to the adventure's own things - the teddy, the chest, the duckling's feathers, the notes, the blocker, the den, the spaceship - so they are true in every place that adventure honestly goes. Kill combinations: no word before its thing has been seen (no glimmering key before the chest, no luminous ship before the button, no voyage before Pling leaves, no cherished teddy before the find, so Sam is never named early), no refrain, click or goodnight spent on a rich word, and no echo where the opening it mirrors did not stand. The echo mirrors this telling's opening - still loved to explore, or the home just the same - changed by tonight's adventure, and stands before the goodnight cluster: before the cuddle, the sleep, the whisper frame and the happily-ever-after, with the goodnight last and the Easy leaving never explained.
+      const seven156 = ['teddy', 'treasure', 'duckling', 'lullaby', 'trick', 'den', 'alien'].includes(probK);
+      if (seven156) {
+        const names156 = tok.Name || names[0], one156 = tok.oneName || names[0];
+        const find156 = (re, from) => parts.findIndex((q, k) => k >= (from || 0) && re.test(q) && !/^\u{1F914}/u.test(q));
+        const after156 = (i, re, text) => { if (i < 0 || !re.test(parts[i])) return false; parts[i] = parts[i].replace(re, m => m + ' ' + text); return true; };
+        const before156 = (i, re, text) => { if (i < 0 || !re.test(parts[i])) return false; parts[i] = parts[i].replace(re, m => text + ' ' + m); return true; };
+        const append156 = (i, text) => { if (i >= 0) parts[i] += ' ' + text; };
+        const try156 = {
+          teddy: /Tiptoe-quiet was the way/, treasure: /Too heavy for one/,
+          duckling: /Hurrying muddles everything/, lullaby: /The last note is a sleepy note/,
+          trick: /A bow was not enough|Counting stones was too easy/,
+          den: /Wibble, wobble went the den/, alien: /Antennae dance/
+        }[probK];
+        const payoff156 = {
+          teddy: /giving (?:Mr Buttons|Ellie) a great big hug/,
+          treasure: /pulled it out together/,
+          duckling: /Mummy Duck gathered her baby under her wing/,
+          lullaby: /Curled up there/,
+          trick: /clever way past/,
+          den: /den was finished/,
+          alien: /spaceship zoomed away/
+        }[probK];
+        const ti156 = find156(try156), pi156 = find156(payoff156, Math.max(ti156, 0));
+        let changed156 = '', echoTail156 = '';
+        if (probK === 'teddy') {
+          before156(ti156, /Then, very faintly/, 'Everything was hushed. Even a tiptoe sounded too loud.');
+          after156(pi156, /giving (?:Mr Buttons|Ellie) a great big hug\./, 'The breathing was hushed, in and out, in and out.');
+          if (!before156(pi156, /"A cuddle lent/, teddyName + ' was cherished. Cherished things get cuddled, and cuddled again.'))
+            append156(pi156, teddyName + ' was cherished. Cherished things get cuddled, and cuddled again.');
+          changed156 = 'tiptoeing and listening';
+          echoTail156 = 'And cherished ' + teddyName + ' was safe again.';
+        } else if (probK === 'treasure') {
+          const gi156 = find156(/dots were glowing/);
+          after156(gi156, /dots were glowing\./, 'They were glimmering, on and off, on and off.');
+          after156(pi156, /tiny music box\./, 'The golden key was glimmering in the light.');
+          append156(pi156, 'The little music box was a keepsake. Its tune would bring the day back.');
+          changed156 = 'pulling together';
+          echoTail156 = 'And the keepsake tune stayed with ' + (names.length > 1 ? 'them' : one156) + '.';
+        } else if (probK === 'duckling') {
+          before156(ti156, /So everyone went back to the feather\./, "The duckling's downy feathers stood up, soft and fluffy.");
+          after156(pi156, /Mummy Duck gathered her baby under her wing\./, 'The downy feathers settled flat again.');
+after156(pi156, /The downy feathers settled flat again\./, 'Behind her, the water was rippling softly.');
+          changed156 = 'going slowly';
+          echoTail156 = 'Somewhere behind, the water was still rippling softly.';
+        } else if (probK === 'lullaby') {
+          after156(ti156, /Nothing answered at all\./, 'It was not a melody yet. A melody needs its last note.');
+          after156(pi156, /softest, sweetest song in the world\./, 'Now the melody was whole, all four notes together.');
+          if (!after156(pi156, /She sang the last line sitting down\./, 'The Lullaby Bird was drowsy, head nodding, eyes closing.'))
+            before156(pi156, /"A song is only/, 'The Lullaby Bird was drowsy, head nodding, eyes closing.');
+          changed156 = 'listening for the last note';
+          echoTail156 = 'Now ' + names156 + (names.length > 1 ? ' were' : ' was') + ' drowsy too.';
+        } else if (probK === 'trick') {
+          if (!before156(ti156, /What did Bertram want most of all\?/, 'Being patient meant watching, and waiting, and not pushing past.'))
+            before156(ti156, /What could .+ count for a very long time\?/, 'Being patient meant watching, and waiting, and not pushing past.');
+          before156(pi156, /"There's always a clever way past,"/, names156 + ' felt gleeful, and grinned and grinned.');
+          changed156 = 'being patient, then clever';
+          echoTail156 = 'That gleeful feeling stayed with ' + (names.length > 1 ? 'them' : one156) + '.';
+        } else if (probK === 'den') {
+          before156(ti156, /But would it all stay up\?/, 'It was not sturdy yet. Sturdy things do not wibble and wobble.');
+          after156(pi156, /den was finished\./, 'Now the den was sturdy. It did not wibble. It did not wobble.');
+          after156(pi156, /And then it felt like home\./, 'It was a shelter, snug and safe inside.');
+          changed156 = 'building bit by bit';
+          echoTail156 = 'Home was a shelter too, just like the den.';
+        } else if (probK === 'alien') {
+          const si156 = find156(/big red button shone/, Math.max(ti156, 0));
+          after156(si156, /big red button shone[^.]*\./, 'It was luminous, shining all by itself.');
+          after156(pi156, /Blink, blink, blink went the lights!/, 'The whole ship was luminous now.');
+          after156(pi156, /spaceship zoomed away\./, "Pling's voyage home had begun, all the way to her mummy.");
+          changed156 = 'catching starlight in a jar';
+          echoTail156 = "Pling's voyage home had ended safely.";
+        }
+        // The echo: this telling's opening, changed by tonight, before the goodnight cluster.
+        let li156 = parts.length - 1;
+        while (li156 > 0 && /^\u{1F914}/u.test(parts[li156])) li156--;
+        const opening156 = parts[0] || '';
+        let first156 = '';
+        if (/loved to explore/.test(opening156)) first156 = names156 + ' still loved to explore.';
+        else {
+          const hm156 = opening156.match(/lived in (?:a|an) ([^.]+)\./) || opening156.match(/pink light lay over (?:a|an) ([^.]+)\./);
+          first156 = /got (?:back )?home to (?:the|a)|tiptoed into (?:the|a)/.test(parts[li156]) ? 'It was just the same.' : hm156 ? 'The ' + hm156[1].replace(/, with /, ' with ').replace(/ in a street.*$/, '') + ' was just the same.' : 'Home was just the same.';
+        }
+        const echo156 = first156 + ' But tonight, exploring had meant ' + changed156 + '. ' + echoTail156;
+        const cluster156 = /had a warm drink|brushed (?:their|his|her) teeth|goodnight cuddle|goodnight pat|tucked up|snuggled (?:down|into)|jumped into bed|eyes were closed|eyes grew heavy|gave a big yawn|mumbled|murmured|Where did the magic come|fast asleep|fell asleep|almost asleep|Sweet dreams|happily ever after|called an Easy|finger to (?:his|her) lips|closed (?:his|her|their) eyes|thought about all the lovely|drifted off to sleep/;
+        const last156 = parts[li156];
+        const sentRe156 = /[^.!?]+[.!?]+["']?\s*/g;
+        let insertAt156 = -1, m156;
+        while ((m156 = sentRe156.exec(last156)) !== null) {
+          if (cluster156.test(m156[0])) { insertAt156 = m156.index; break; }
+          if (m156.index + m156[0].length >= last156.length) break;
+        }
+        if (insertAt156 < 0) { // no cluster sentence found: stand before the goodnight itself
+          const gm156 = last156.search(/(?:Sweet dreams|Goodnight|Good night|Night night)/);
+          insertAt156 = gm156 >= 0 ? gm156 : last156.length;
+        }
+        parts[li156] = (last156.slice(0, insertAt156) + echo156 + ' ' + last156.slice(insertAt156)).replace(/\s{2,}/g, ' ').trim();
+      }
+    }
     { // V4.152: CLASS 9 closing fitted splits - sentences that only run long when a long step, home or route phrase lands in them are split at their own joint, one idea to a sentence. Refrain and chant words are never touched; their carriers were split at source.
       const split152 = t => t
         .replace(/: the last lost note, drifting away, too quick and too quiet to follow/g, '. It was the last lost note, drifting away. It was too quick and too quiet to follow')
@@ -3039,6 +3192,7 @@ function aiRules(s) {
 - The friend who comes along does real work fitted to her body and is present at the find and thanked at the goodbye: keep her stamped hooves, wagging tail, patted paws, flapped wings, tiny hands or soft arms exactly as written, and never give her hands, clapping, crawling or gathering she has no means for.
 - Keep every sentence short: no sentence over 18 words, and one idea to a sentence. Split a long sentence at its own joint rather than cutting ideas. Refrain and chant words stay exactly as written, with the words that introduce them as a separate sentence.
 - Fit every verb to its subject: she was and they were, one bike was and the bikes were, the palm trees are. Never write she were, was armfuls, or two children was.
+- Keep the story's two planted rich words where they stand, each shown by what is happening and repeated later; never cut them as repetition or explain them like a dictionary. Keep the closing echo of the opening, changed by the adventure, before the goodnight cluster, and never explain why anything is called an Easy.
 - Keep the gentle tone and use British spelling.`;
 }
 const aiNote = s => `Please smooth the wording of this bedtime story for young children, so that it flows well when read aloud.
