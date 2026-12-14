@@ -1089,3 +1089,13 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Defaults are shown, never written, until chosen, so existing families and their stories are unchanged. Fields live on the person record in settings, so backup/settings JSON carries them; the PIN is never in that snapshot, as before. No pictures yet: fields feed picture stock later. Clean, dirty and wet are story state, never a setting.
 - Guard: state check class 191 (picture labels never leak into story text).
 - Structured test rerun on the built engine: 738 machine-checked, 42 read whole graded; report in structured-test2-report.txt. Faults reported only, fixes next.
+
+### V4.143 — structured test classes 1-6 (2026-12-14)
+- Class 1: guide gives the promised tour (wax grown-up mishears, never conducts); grown-up present through teddy search; nobody named through the Secret Way before meeting; child hero does alien physical solve with body-fitted verbs.
+- Class 2: signpost promise reserved against whole telling (tour/search geography, place data), tonight never already toured, fitted promise pools every place, come-back note names promise way.
+- Class 3: party/picnic bags fetched or brought, alien gifts found before given, farewell party named (no place folk), Clem welcomes before signpost, no-journey arrival names whole party, flask had been put in bag before set off, lead-back once to transport actually used.
+- Class 4: den same-actor pronoun, Mo her little bag, solo happily/together/voice/one-by-one/bikes fitted, duckling you have sharp eyes, jelly hill bounces.
+- Class 5: exactly one click beside magic every grown-up story; lost-wand beat cannot swallow click; den/trick/duckling refrain seat; teddy puff seat every variant.
+- Class 6: duckling pond/reeds/bend introduced on arrival before search; station only where train brought them.
+- Classes 7-10 next build: unused introductions, friend furniture, sentences over 18 words, subject-verb clouds trait.
+- Guard: state check class 192.
