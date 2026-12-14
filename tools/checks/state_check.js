@@ -1249,5 +1249,8 @@ if(bk==='lullaby'){
  if(!/tucked the three notes [^.]* again, to keep them warm/.test(T190))add('190 the carrier of the three notes after the counting is unstated',k);
  if(!/took the three warm notes/.test(T190))add('190 the three warm notes are never taken out at the solve',k);
  if(!/Three notes were safe and warm\. One note was still missing\./.test(T190))add('190 the refrain introduction is lost',k)}}
+{ // 191: V4.142 - picture fields are settings, never story text (Laurence, 2026-12-14). Age band, height, clothes base style, own colours and hair feed picture stock later; no story reads them, and clean/dirty/wet state follows the story, never a setting.
+const T191=P.join(' ');
+if(/Shorter than most|Taller than most|Grandparent age|Younger grown-up/.test(T191))add('191 a picture field label leaked into story text',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

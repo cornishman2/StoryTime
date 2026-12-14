@@ -349,7 +349,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.141';
+const APP_VERSION = '4.142';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -396,7 +396,7 @@ function syncPapa() { if (!S.papaMerged) return; const g = papaPerson(); S.papa 
  * ending and the den hat letter all read this one fitting, so the three can never disagree. */
 const papaMagicKind = papa => { const m = papa && String(papa.magic || '').trim().toLowerCase();
     return m === 'witch' ? 'Witch' : m === 'wizard' ? 'Wizard' : m === 'fairy' ? 'Fairy' : (papa && papa.pron === 'she' ? 'Fairy' : 'Wizard'); };
-function newGrownUp(name, pron) { return { id: newId('k'), name, pron: pron || 'he', age: 'adult', adult: true, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; }
+function newGrownUp(name, pron) { return { id: newId('k'), name, pron: pron || 'he', age: 'adult', adult: true, picture: { ageBand: 'grownup', height: 'middle', clothesStyle: 'casual', colours: '', hairColour: '', hairStyle: 'wavy', hairLength: 'middle' }, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; }
 /** V3.25: once, the old separate grown-up (S.papa, from the More card) becomes a person in World. Nothing is lost: name, he/she, looks and traits all move. */
 function migratePapa() {
     if (S.papaMerged) return;
@@ -775,6 +775,37 @@ function noFriend(s, group) {
 /** V1.98: age groups. A story is pitched at its youngest hero. */
 const AGES = ['little', 'junior', 'older', 'adult'], AGE_LABEL = { little: '🧒 Little one (3–6)', junior: '🧑‍🎓 Junior (7–10)', older: '🧑 Older child (11+)', adult: '🧑‍🦳 Grown-up' };
 const ageOf = c => (c && AGES.includes(c.age)) ? c.age : (c && c.adult ? 'adult' : 'little');
+/** V4.142: picture fields (Laurence, 2026-12-14). A person record may carry
+ * picture: {ageBand,height,clothesStyle,colours,hairColour,hairStyle,hairLength}.
+ * These feed picture stock later; no story reads them, so an existing family's
+ * stories are unchanged. A child's age band is the one exception: it is the
+ * age setting itself, and the youngest child's band pitches the shelf exactly
+ * as the old age group did (3-4 and 5-6 are Little Ones, 7+ is Junior; an
+ * existing Older child keeps 'older' until a younger band is chosen). Clothes
+ * base style and own colours are who they are - identical twins are told apart
+ * by their clothes, never swapped. Clean, dirty and wet are story state, never
+ * a setting. Defaults are shown, never written, until a grown-up chooses. */
+const CHILD_AGE_BANDS = [['3-4', '3–4'], ['5-6', '5–6'], ['7+', '7 and up']];
+const ADULT_AGE_BANDS = [['younger', 'Younger grown-up'], ['grownup', 'Grown-up'], ['grandparent', 'Grandparent age']];
+const PICTURE_HEIGHTS = [['shorter', 'Shorter than most'], ['middle', 'About the middle'], ['taller', 'Taller than most']];
+const PICTURE_CLOTHES = [['casual', 'Casual'], ['smart', 'Smart'], ['scruffy', 'Scruffy']];
+const PICTURE_HAIR_COLOURS = [['', 'Not chosen'], ['black', 'Black'], ['brown', 'Brown'], ['blond', 'Blond'], ['red', 'Red'], ['grey', 'Grey'], ['white', 'White']];
+const PICTURE_HAIR_STYLES = [['straight', 'Straight'], ['wavy', 'Wavy'], ['curly', 'Curly']];
+const PICTURE_HAIR_LENGTHS = [['short', 'Short'], ['middle', 'Middle'], ['long', 'Long']];
+const pictureOf = c => {
+    const p = (c && c.picture && typeof c.picture === 'object') ? c.picture : {};
+    const pick = (v, list, d) => list.some(x => x[0] === v) ? v : d;
+    return {
+        ageBand: c && c.adult ? pick(p.ageBand, ADULT_AGE_BANDS, 'grownup')
+            : pick(p.ageBand, CHILD_AGE_BANDS, ['junior', 'older'].includes(ageOf(c)) ? '7+' : '5-6'),
+        height: pick(p.height, PICTURE_HEIGHTS, 'middle'),
+        clothesStyle: pick(p.clothesStyle, PICTURE_CLOTHES, 'casual'),
+        colours: String(p.colours || '').slice(0, 80),
+        hairColour: pick(p.hairColour, PICTURE_HAIR_COLOURS, ''),
+        hairStyle: pick(p.hairStyle, PICTURE_HAIR_STYLES, 'wavy'),
+        hairLength: pick(p.hairLength, PICTURE_HAIR_LENGTHS, 'middle')
+    };
+};
 const audienceOf = o => { const ks = ((storyHeroes(o) || {}).people || []).map(p => p.kid).filter(Boolean); return ks.length ? AGES[Math.min(...ks.map(k => AGES.indexOf(ageOf(k))))] : 'little'; };
 const PROBLEMS_OFF = ['bean', 'crown', 'tries', 'christmas', 'birthday', 'easter', 'race', 'egg', 'star', 'door', 'poorly', 'rainbow', 'oops', 'storm', 'elves', 'wishes', 'staircase', 'compass', 'bell', 'postbox', 'shrinkgiant', 'shadow', 'recipe', 'echo', 'upsidedown', 'clockwork', 'comet'];   // V4.09: elves and wishes join the list - in the Step 3 sweep each carried its fault in every sample (elves: the mending swap and the unseeded cloth; wishes: the star solves itself, no child idea) (Muse takeover)   // V4.73: the eleven junior adventures join the list - parked by Laurence's decision (2026-12-08): the launch book is the Little Ones shelf, and a junior adventure is released only one at a time, after it has passed his reader-pass programme (state check class 84 guards the parking). Their pieces stay in the kit, as the other parked adventures' do; the seven little adventures carry no age bar that can empty a draw (teddy's ages run little/junior/older, the other six carry none), so a hero of any age still draws the seven, and a saved junior story is stored text and still reads
 { const K = KIT_LITTLE; [['worries', 'sorry'], ['quirks', 'nosy'], ['strengths', 'patient'], ['seasons', 'birthday'], ['worries', 'losing'], ['worries', 'forgetful'], ['strengths', 'honest'], ['themes', 'honesty'], ['objects', 'cloak'], ['worries', 'fibs'], ['worries', 'untidy'], ['objects', 'beans'], ['objects', 'map'], ['quirks', 'stubborn'], ['quirks', 'chatterbox'], ['objects', 'boots'], ['quirks', 'loud'], ['quirks', 'slowcoach'], ['worries', 'stubborn'], ['worries', 'turns'], ['worries', 'missing'], ['quirks', 'daydreamer'], ['quirks', 'bossy'], ['quirks', 'pockets']].forEach(([g, k]) => { if (K[g]) delete K[g][k]; }); K.papaHero = []; }   // V3.78: extinct extras (Muse): sorry arc, nosy peek, patient beats, birthday season; and Grandad's hand through an unnamed tricky part   // V3.77: extinct after repeated faults (Muse; Laurence's rule)
@@ -5194,7 +5225,7 @@ function kidStrength(id, k) { kidSet(id, 'strength', k || null); render(); }   /
 function kidPower(id, k) { const c = childById(id); if (!c) return; c.powers = c.powers || []; c.powers = c.powers.includes(k) ? c.powers.filter(x => x !== k) : c.powers.concat(k); saveSettings(); render(); }
 function kidPron(id, v) { kidSet(id, 'pron', v); render(); }
 function kidAdult(id, v) { kidSet(id, 'adult', v === 'adult'); render(); }
-function kidAgeSet(id, v) { kidSet(id, 'age', v); kidSet(id, 'adult', v === 'adult'); render(); }
+function kidAgeSet(id, v) { const c = childById(id); kidSet(id, 'age', v); kidSet(id, 'adult', v === 'adult'); if (c) { c.picture = pictureOf(c); c.picture.ageBand = v === 'adult' ? 'grownup' : ['junior', 'older'].includes(v) ? '7+' : '5-6'; saveSettings(); } render(); }
 function kidPetKind(id, v) { kidPet(id, 'kind', v); render(); }
 function kidPetPron(id, v) { kidPet(id, 'pron', v); render(); }
 function kidLimit(id, v) { kidSet(id, 'limit', v); render(); }
@@ -5206,7 +5237,7 @@ function openPeople() { openWorld('people'); }
 function personRowHtml(c) {
     const pic = (c.pics || [])[0];
     const face = pic ? `<img class="pface" data-pk="${pic.k}" data-v="${pic.t}" alt="">` : badge(c, 44);
-    const bits = [AGE_LABEL[ageOf(c)].replace(/ \(.*\)/, ''), c.pron === 'he' ? 'he' : 'she', c.pet && c.pet.name ? '🐾 ' + esc(c.pet.name) : '', (c.pics || []).length ? '📷 ' + c.pics.length : ''].filter(Boolean).join(' · ');
+    const bits = [(c.adult ? ADULT_AGE_BANDS : CHILD_AGE_BANDS).find(x => x[0] === pictureOf(c).ageBand)[1], c.pron === 'he' ? 'he' : 'she', c.pet && c.pet.name ? '🐾 ' + esc(c.pet.name) : '', (c.pics || []).length ? '📷 ' + c.pics.length : ''].filter(Boolean).join(' · ');
     return `<button class="prow" onclick="personOpen('${c.id}')">${face}<span class="t"><b>${esc(c.name || 'New person')}</b><br><span>${bits}</span></span><span class="chev">▾</span></button>`;
 }
 function personPart(id, key, title, body) {
@@ -5224,8 +5255,8 @@ function personCardHtml(c) {
         <p>In stories, say:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pron, `kidPron.bind(null,'${c.id}')`)}
         ${c.adult ? `<p>Some people think ${nm} might be:</p>${seg([['', 'As usual (' + (c.pron === 'he' ? 'Wizard' : 'Fairy') + ')'], ['wizard', 'Wizard'], ['fairy', 'Fairy'], ['witch', 'Witch']], c.magic || '', `personMagic.bind(null,'${c.id}')`)}
         <p class="hint" style="margin-top:4px">Only in stories where ${nm} comes along. The story never says for certain.</p>` : ''}
-        <p>Age group:</p>${seg(AGES.map(k => [k, AGE_LABEL[k]]), ageOf(c), `kidAgeSet.bind(null,'${c.id}')`)}
-        <p class="hint" style="margin-top:4px">Stories and Customise with AI are pitched at the youngest hero. Some adventures are only for older children.</p>
+        <p>${c.adult ? 'Age:' : 'Age band:'}</p>${seg(c.adult ? ADULT_AGE_BANDS : CHILD_AGE_BANDS, pictureOf(c).ageBand, `personPicture.bind(null,'${c.id}','ageBand')`)}
+        <p class="hint" style="margin-top:4px">${c.adult ? 'Roughly, for pictures. Nobody has to confess an age.' : 'Stories are pitched at the youngest hero. Twins can share a band.'}</p>
         <p>Stories each night (tonight so far: ${t})</p>${seg([[1, '1'], [2, '2'], [3, '3'], [0, 'No limit']], c.limit, `kidLimit.bind(null,'${c.id}')`)}
         ${t ? `<button class="btn" onclick="kidResetNight('${c.id}')">Start tonight again</button>` : ''}`)}
       ${c.adult ? personPart(c.id, 'along', `🧚 In the children's stories${c.along ? ': comes along' : ''}`, `<p class="hint" style="margin-top:0">A grown-up who can come along on the children's adventures whenever you choose them in Make. One grown-up at a time.</p>
@@ -5235,7 +5266,7 @@ function personCardHtml(c) {
         <div class="pthumbs">${pics || '<span style="color:var(--soft)">No pictures yet</span>'}</div>
         <button class="btn" onclick="personPicAdd('${c.id}')">📷 Add pictures</button>
         <p>What ${esc(c.name || 'they')} look${c.name ? 's' : ''} like, in words (for AI pictures). For example: curly brown hair, freckles, a yellow dress.</p>
-        <input class="inp" maxlength="160" value="${esc(c.look || '')}" placeholder="${c.adult ? (c.pron === 'he' ? 'A man with...' : 'A woman with...') : (c.pron === 'he' ? 'A little boy with...' : 'A little girl with...')}" oninput="kidSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">`)}
+        <input class="inp" maxlength="160" value="${esc(c.look || '')}" placeholder="${c.adult ? (c.pron === 'he' ? 'A man with...' : 'A woman with...') : (c.pron === 'he' ? 'A little boy with...' : 'A little girl with...')}" oninput="kidSet('${c.id}','look',this.value.replace(/[{}<>]/g,''))">${pictureFieldsHtml(c)}`)}
       ${personPart(c.id, 'pet', '🐾 Pet or favourite toy', `<p class="hint" style="margin-top:0">To be the Friend in stories (optional).</p><input class="inp" maxlength="16" placeholder="Its name" value="${esc(c.pet.name)}" oninput="kidPet('${c.id}','name',cleanName(this.value))">
         <p>It is a:</p>${seg(Object.keys(kit.friends).map(k => [k, kit.friends[k].emoji + ' ' + kit.friends[k].label]), c.pet.kind, `kidPetKind.bind(null,'${c.id}')`)}
         <p>The pet or toy is:</p>${seg([['she', 'she / her'], ['he', 'he / him']], c.pet.pron, `kidPetPron.bind(null,'${c.id}')`)}`)}
@@ -5265,9 +5296,38 @@ function peopleHtml() {
 }
 function personOpen(id) { openPerson = openPerson === id ? null : id; openPart = 'about'; editKid = openPerson; render(); setTimeout(() => { const e = document.querySelector('.pcard'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30); }
 function personClose() { const c = childById(openPerson); if (c && !c.name.trim()) { toast('Please give them a name first'); return; } openPerson = null; editKid = null; saveSettings(); render(); toast('Saved'); }
+function personPicture(id, field, v) {   // V4.142: one picture field at a time; the age band also sets the age the shelf reads
+    const c = childById(id); if (!c) return;
+    const lists = { height: PICTURE_HEIGHTS, clothesStyle: PICTURE_CLOTHES, hairColour: PICTURE_HAIR_COLOURS, hairStyle: PICTURE_HAIR_STYLES, hairLength: PICTURE_HAIR_LENGTHS };
+    c.picture = pictureOf(c);
+    if (field === 'ageBand') {
+        const bands = c.adult ? ADULT_AGE_BANDS : CHILD_AGE_BANDS;
+        if (!bands.some(x => x[0] === v)) return;
+        c.picture.ageBand = v;
+        if (c.adult) c.age = 'adult';
+        else c.age = v === '7+' ? (c.age === 'older' ? 'older' : 'junior') : 'little';
+    } else {
+        if (!lists[field] || !lists[field].some(x => x[0] === v)) return;
+        c.picture[field] = v;
+    }
+    saveSettings(); render();
+}
+function personPictureColours(id, v) { const c = childById(id); if (!c) return; c.picture = pictureOf(c); c.picture.colours = String(v || '').replace(/[{}<>]/g, '').slice(0, 80); saveSettings(); }
+function pictureFieldsHtml(c) {   // V4.142: in Pictures, simple and crystal clear; state (clean/dirty/wet) is the story's, never a setting
+    const pic = pictureOf(c), nm = esc(c.name || 'they');
+    return `<p class="hint" style="margin-top:14px">For story pictures later, so ${nm} looks the same every time. Nothing here changes the words of a story.</p>
+        <p>Height:</p>${seg(PICTURE_HEIGHTS, pic.height, `personPicture.bind(null,'${c.id}','height')`)}
+        <p>Clothes, usually:</p>${seg(PICTURE_CLOTHES, pic.clothesStyle, `personPicture.bind(null,'${c.id}','clothesStyle')`)}
+        <p>${nm}'s own colours. Twins who look the same are told apart by their clothes, so these never swap.</p>
+        <input class="inp" maxlength="80" value="${esc(pic.colours)}" placeholder="For example: a red jumper and blue trousers" oninput="personPictureColours('${c.id}',this.value)">
+        <p class="hint" style="margin-top:4px">Clean, dirty or wet is not chosen here. That follows the story: wet after the puddle, dry before it.</p>
+        <p>Hair colour:</p>${seg(PICTURE_HAIR_COLOURS, pic.hairColour, `personPicture.bind(null,'${c.id}','hairColour')`)}
+        <p>Hair:</p>${seg(PICTURE_HAIR_STYLES, pic.hairStyle, `personPicture.bind(null,'${c.id}','hairStyle')`)}
+        <p>Hair length:</p>${seg(PICTURE_HAIR_LENGTHS, pic.hairLength, `personPicture.bind(null,'${c.id}','hairLength')`)}`;
+}
 function personMagic(id, v) { const c = childById(id); if (!c || !c.adult) return; if (['wizard', 'fairy', 'witch'].includes(v)) c.magic = v; else delete c.magic; saveSettings(); render(); }   // V4.118: the magic-kind picker - grown-ups only, in About beside he/she; "As usual" clears the record field, so the general rule (Wizard for he, Fairy for she) stands again
 function personAlong(id, v) { S.children.forEach(c => { if (c.id === id) c.along = v === 'yes'; else if (v === 'yes') c.along = false; }); activeIds = activeIds.filter(x => x !== id || v !== 'yes'); saveSettings(); render(); }
-function personAdd(adult) { const c = { id: newId('k'), name: '', pron: 'she', pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; if (adult) { c.adult = true; c.age = 'adult'; } S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
+function personAdd(adult) { const c = { id: newId('k'), name: '', pron: 'she', picture: { ageBand: adult ? 'grownup' : '5-6', height: 'middle', clothesStyle: 'casual', colours: '', hairColour: '', hairStyle: 'wavy', hairLength: 'middle' }, pet: { name: '', kind: 'puppy', pron: 'he' }, limit: 0, powers: [], friends: [], pics: [] }; if (adult) { c.adult = true; c.age = 'adult'; } S.children.push(c); saveSettings(); openPerson = c.id; editKid = c.id; openPart = 'about'; render(); setTimeout(() => { const i = document.querySelector('.pcard input.inp'); if (i) i.focus(); }, 50); }
 function personPicAdd(id) {
     const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true;
     i.onchange = async () => { const c = childById(id); if (!c) return; c.pics = c.pics || [];
