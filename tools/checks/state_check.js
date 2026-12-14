@@ -840,6 +840,24 @@ if(P.some(t=>/Climb on my back/.test(t))){if(!P.some(t=>/take a closer look at t
 if(k==='teddy'&&(s.plan||{}).place!=='museum')P.forEach((t,j)=>{if(/That humming/.test(t)&&/chimneys/.test(t))add('84 the deduction claims chimneys away from the museum',at(j))});   // keyed on the BUILT place (plan.place), as class 83's river guard is not: the engine re-draws the place when the requested one does not fit the adventure, and a museum telling can stand under another request's label
 {const lv=P.findIndex(t=>/said goodnight, and set off (home to|for home)/.test(t));if(lv>=0){const hm=P.findIndex(t=>/^(Back home|Home at last|When [A-Z][a-z]+ got home)/.test(t)||/climbed back|carried.* home|sailed home|flew home|drove slowly home|pedalled slowly home|chugged home|sat on the magic carpet again|When it was time to go home/.test(t));if(hm>=0&&lv<hm)add('83 a companion went home before the journey home that carries him',at(lv))}}
 if(k==='teddy'&&/Toy/.test(String(s.title||'')))for(let i=0;i<P.length;i++)if(/\bborrowed him\b|\bsinging him to sleep\b|\bhummed him\b|\bhe might not be lost\b|\bhe looked lonely\b|\btook him out\b|\bsung to sleep with him\b|\bdoing his job\b|\bpuffed himself slowly back up\b|\bvery pleased with himself\b|\bkeep him quite safe\b|\bHe was locked safely away\b|\bHe can't be gone\b|\bBut he was\b|\bsafe place to hide him\b|\blistening might find him\b|\bour teddy bear\b|\bHe was a soft brown bear\b|\bMr Buttons\b/.test(P[i]))add('83 an Ellie story calls the lost one him',at(i));   // word-bounded: the swapped "she might not be lost" and "she looked lonely" contain the old strings as substrings and are the CORRECT text   // V4.75: the list is now the whole Ellie audit (440 draws read sentence by sentence) - every phrase about the lost one the swap list owns a pair for, her bear shape, and her very name, which may never survive in her own story
+{ // 194: V4.145 - Laurence reader notes (2026-12-14): tidy children; getting ready, lead child decides to take Mr Buttons; best-friend reassurance with lots of stuff and one day, last sentence cut; seaside street home where boat/harbour; teddy wet before tour, gone after; Sam took him for a cuddle, pebble and bed his, forgiveness and chosen friend, Sam in ending and goodbye, dance music introduced; listening cut from generic telling (museum/river bespoke stand).
+const T194=P.join(' '),pl194=s.plan||{};
+if(/could not bear anyone moving|You listened when it mattered|Best friends are met somewhere|Borrowed Teddy|Finding who borrowed|Then the music began/.test(T194))add('194 a reader-note fault stands',k);
+if(pl194.transport==='boat'&&pl194.seaside&&!/seaside town/.test(T194))add('194 boat journey without seaside street home',k);
+if(pl194.transport==='boat'&&pl194.seaside&&/end of (a|the) country lane/.test(T194))add('194 country lane home with harbour boat',k);
+if(/I wish I had a best friend/.test(T194)&&!/You do lots of stuff/.test(T194))add('194 best-friend reassurance missing',k);
+if(bk==='teddy'){
+ if(!/decided to take Mr Buttons/.test(T194))add('194 getting-ready decision missing',k);
+ if(!/Goodbye, (Sam|Jamie)/.test(T194))add('194 Sam not said goodbye to',k);
+ if(pl194.ending==='dance'&&!/hummed the tiptoe song, very slowly/.test(T194))add('194 dance music not introduced',k);
+ if(!['museum','river'].includes(pl194.place)){
+  if(/littlest cousin|listening for the lullaby|humming a lullaby|asked to help with the search/.test(T194))add('194 cousin or listening stands in generic telling',k);
+  if(!/I have no friends\. I wanted a cuddle/.test(T194))add('194 Sam confession missing',k);
+  if(!/But I forgive you/.test(T194))add('194 forgiveness missing',k);
+  if(!/little bed somebody had made/.test(T194))add('194 little bed not found',k)}
+ if(pl194.place==='beach'&&pl194.transport==='boat'){
+  const wet194=P.findIndex(t=>/left him in the little boat to dry out/.test(t)),tour194=P.findIndex(t=>/showed .* around/.test(t)),gone194=P.findIndex(t=>/After the tour, .* went back to the little boat\. Mr Buttons was gone/.test(t));
+  if(!(wet194>=0&&tour194>wet194&&gone194>tour194))add('194 wet-tour-gone sequence broken',k)}}}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});
@@ -1132,7 +1150,7 @@ const ls177=kit.lifeStock||{};
 ['mistake-bike','mistake-foot','sacrifice','sacrifice-solo','planfail','money'].forEach(d177=>{if(!(ls177.parents128||[]).some(x=>x.key===d177))add('177 a named parents-are-people beat is missing from the stock','kit.lifeStock.parents128.'+d177)});
 ['trick','duckling','lullaby','den','alien','teddy','treasure','generic','join','asks','whisper'].forEach(d177=>{if(!(ls177.notes128||{})[d177])add('177 a parent note is missing from the stock','kit.lifeStock.notes128.'+d177)});
 if(/easy/i.test(JSON.stringify(ls177.notes128||{})))add('177 a parent note mentions an Easy','kit.lifeStock.notes128');
-const bf177=(ls177.worries128||[]).find(x=>x.key==='bestfriend');if(!bf177||!/choose each other/.test(bf177.text)||!/Will you be my friend/.test(bf177.payoffText||'')||!/will you be mine/.test(bf177.payoffText||''))add('177 the best-friend stock is not chosen and choosing back','kit.lifeStock.worries128.bestfriend')}
+const bf177=(ls177.worries128||[]).find(x=>x.key==='bestfriend');if(!bf177||!/You do lots of stuff/.test(bf177.text)||!/One day, you will find a best friend/.test(bf177.text)||!/Will you be my friend/.test(bf177.payoffText||'')||!/will you be mine/.test(bf177.payoffText||''))add('177 the best-friend stock is not chosen and choosing back','kit.lifeStock.worries128.bestfriend')}
 { // 179 kit-side (V4.130): the part-3c stock itself - Laurence's three wrong proverbs exact in the stock built in advance, the joke, nursery, tickle, insistence, journey, clothes and mirror stock whole, and nothing in it explaining an Easy.
 const ls179=kit.lifeStock||{};
 const prov179=Object.fromEntries((ls179.proverbs130||[]).map(x=>[x.key,x]));

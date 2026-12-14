@@ -1106,3 +1106,13 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Boat is a motorboat: introduced at the little harbour, unusual travel, life jackets on before boarding, noisy engine; sail forms extinct. Beach arrival grown-up jumps into water and pulls boat up onto sand.
 - Beach tour high cliffs and cave, no seaweed; teddy splashed on boat ride, left in boat to dry; taken not borrowed; Clem's tiptoe song introduced as his, ears sentence cut; grown-up search work woven in, empty paragraph cut; sign says Mr Buttons; bed made by somebody; continued search singing, footprints and lullaby listening; old rowing boat introduced in search before solve.
 - Guard: state check class 193.
+
+### V4.145 — reader notes: Sam took the teddy (2026-12-14)
+- Tidy children trait fitted singular/plural: looked after their things, did not like anyone moving toys and books, very unhappy if something got lost. Premise: while getting ready, the lead child decided to take Mr Buttons.
+- Best-friend worry: last sentence cut; grown-up reassures the child does lots of stuff (swimming club, cubs, holidays, park) and will find a best friend one day. Payoff is choosing each other, never listening.
+- Setting earns the boat: where the journey is by boat from the little harbour and the family has no home text of its own, home is a little house in a street in a seaside town (red-door variant fitted), never the end of a country lane; green-hills opening stands down there.
+- Beach boat sequence: Mr Buttons splashed and left in the little boat to dry before Clem's tour; after the tour he is gone, pebble and footprints by the boat. Generic starts likewise left before the tour, discovered gone after it.
+- Generic teddy telling: Sam took Mr Buttons because he had no friends and wanted a cuddle; Sam left the shiny pebble and made the little bed (always found); not the guide's cousin, Sam never helps search. Forgiveness in the solve; Sam in every ending scene, dance music introduced as the guide humming the tiptoe song slowly (treasure dance likewise introduced, map song), Sam said goodbye to after the payoff and before the lead-back. Listening-for-the-lullaby cut; footprints, tiptoe song and bed lead to Sam in the snug (old rowing boat at the beach). Title and favourite part say lost/took, never borrowed.
+- Boundary: museum and river bespoke tellings keep their cousin, humming and listening, with Sam the searcher and chosen friend there; Sam's goodbye thanks fit the telling. Sam's name stands down to Jamie beside a hero, friend or grown-up called Sam.
+- Improver prompt carries the Sam order, tidy children, seaside home and wet-tour-gone sequence.
+- Guard: state check class 194.
