@@ -1299,5 +1299,17 @@ if(/I wish I had a best friend/.test(T193)&&!/Swimming club/.test(T193))add('193
 const T196=P.join(' '),pl196=s.plan||{};
 if(bk==='teddy'&&pl196.place==='beach'&&/Clem[^.]*\b(said|hummed|sang|showed|led)\b|said Clem/.test(T196))add('196 Clem talks or guides on beach teddy',k);
 if(bk==='teddy'&&pl196.place==='beach'&&pl196.papa&&!/showed (them|him|her) around the beach/.test(T196))add('196 grown-up does not tour beach teddy',k)}
+{ // 197: V4.148 - Laurence: children live with their mum, never staying with her; the charity shop (and van) are Papa's in Cornwall only; the beach teddy is about friendship - best-friend worry only, tidy children planted; singing to the gate cut everywhere.
+const T197=P.join(' '),pl197=s.plan||{};
+if(/sang to the gate|singing where people could hear/.test(T197))add('197 singing to the gate stands',k);
+if((pl197.home==='charity'||pl197.home==='van')&&!/^papa$/i.test(String(pl197.papa||'')))add('197 charity/van without Papa',k+': '+pl197.papa);
+if(/came to stay with (Mama|Mum|Mom|Mother)\b|grown-up .* was staying with/.test(T197)&&!/^papa$/i.test(String(pl197.papa||'')))add('197 staying with a grown-up who is not Papa',k);
+if(bk==='teddy'&&pl197.place==='beach'&&pl197.papa&&pl197.worry128!=='bestfriend+payoff')add('197 beach teddy worry is not friendship with payoff',k+': '+pl197.worry128);
+if(bk==='teddy'&&pl197.place==='beach'&&(pl197.heroes||[]).some(h=>String(h).startsWith('kid:'))&&!/tidy child/.test(T197))add('197 beach teddy loses tidy children',k)}
+{ // 198: V4.149 - Laurence: Mum buys the ice creams, the deaf shopkeeper mishears every flavour staged bigger with the children shouting the real words, never mocked; Sam's parents late, difficulty buying his flavour, raspberry nipple shouted right to ripple.
+const T198=P.join(' '),pl198=s.plan||{};
+if(bk==='teddy'&&pl198.place==='beach'&&pl198.papa&&(pl198.heroes||[]).filter(h=>String(h).startsWith('kid:')).length>1){
+ for(const w of ['Manilla','straw hat','Wrinkles','Tango','Blue Dairy','blue cherry','Cherries are red','skint','raspberry nipple','RASPBERRY RIPPLE']) if(!T198.includes(w)) add('198 ice-cream mishearing missing: '+w,k);
+ if(/buy ice creams for everyone/.test(T198)) add('198 Sam parents buy everyone, Mum round lost',k)}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
