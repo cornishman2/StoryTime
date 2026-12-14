@@ -1252,5 +1252,14 @@ if(bk==='lullaby'){
 { // 191: V4.142 - picture fields are settings, never story text (Laurence, 2026-12-14). Age band, height, clothes base style, own colours and hair feed picture stock later; no story reads them, and clean/dirty/wet state follows the story, never a setting.
 const T191=P.join(' ');
 if(/Shorter than most|Taller than most|Grandparent age|Younger grown-up/.test(T191))add('191 a picture field label leaked into story text',k)}
+{ // 192: V4.143 - structured test classes 1-6 (Laurence, 2026-12-14). Promised jobs stay with their owners; signpost promise reserved against the whole telling; nothing materialises; pronoun/number/actor fitted; one click beside magic in every grown-up story; geography introduced before it is searched.
+const T192=P.join(' '),pl192=s.plan||{};
+if(/people on the beach|yours have sharp|his pouch|sang [A-Z][a-z]+ together|Their feet bounced|come back this way|opened the big party bag/.test(T192))add('192 structured-test fault stands',k);
+if(/Pling (poured|bent|pressed|untied)/.test(T192))add('192 Pling does the physical solve',k);
+if(/Old Owl hurried through/.test(T192))add('192 guide through Secret Way before meeting',k);
+const sg192=T192.match(/One sign said ([^.]+)\. The other sign said ([^.]+)\./);
+if(sg192&&sg192[1]===sg192[2])add('192 both signs the same',k);
+if(pl192.papa){const c192=(T192.match(/clicked (his|her) fingers/g)||[]).length;if(c192!==1)add('192 grown-up click count '+c192,k)}
+if((pl192.heroes||[]).length===1&&/they all lived happily/.test(T192))add('192 solo they all happily',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
