@@ -49,6 +49,23 @@ if(!changed205[bk].test(last205))add('205 echo not changed by the adventure',at(
 const ei205=last205.search(/still loved to explore\.|was just the same\./),ci205=last205.search(/had a warm drink|brushed (?:their|his|her) teeth|goodnight cuddle|tucked up|eyes were closed|mumbled|Where did the magic come|fast asleep|fell asleep|Sweet dreams|happily ever after|called an Easy/);
 if(ei205>=0&&ci205>=0&&ei205>ci205)add('205 echo inside the goodnight cluster',at(li205));
 if(/Easy (?:means|meant)|called an Easy because/.test(P.join(' ')))add('205 the Easy explained',at(li205))}}
+{ // 206: V4.157 - research C: length watch and read-aloud grading are a tool/report (tools/checks/researchC_detector.js), never story shortening by force - quality before length stands, so length raises flags for the grader, not faults here. This guard holds only the hard read-aloud breaks and the parent note: no tongue-twister cluster of five distinct same-cluster words, no stumble repeat, no duplicated scene, sentence-length variation not flat, and the parent note carries one fitted recall/distancing prompt saved for tomorrow's reread, never mentions an Easy, and never leaks into the paragraphs (grown-up eyes only: not read aloud, not recorded, not saved with the story text).
+const seven206=['teddy','treasure','duckling','lullaby','trick','den','alien'].includes(bk);
+if(seven206){const paras206=P.filter(t206=>!/^🤔/.test(t206)),lens206=[];
+paras206.forEach((t206,j206)=>{for(const sent206 of (t206.replace(/\b(Mr|Mrs|Ms|Dr|St)\./g,'$1\u0001').match(/[^.!?]+[.!?]+["'”]?/g)||[t206])){const ws206=(sent206.match(/[A-Za-z0-9'’-]+/g)||[]).map(y206=>y206.toLowerCase());lens206.push(ws206.length);
+for(let k206=1;k206<ws206.length;k206++)if(ws206[k206]===ws206[k206-1]&&['the','and','to','of','a','an','in','is','it'].includes(ws206[k206]))add('206 stumble repeat: '+ws206[k206],at(j206));
+const cl206={};for(const y206 of new Set(ws206)){if(y206.length<4)continue;const m206=y206.match(/^(sh|ch|th|st|sp|sk|sc|sl|sm|sn|sw|tr|dr|br|cr|fr|gr|pr|cl|fl|gl|pl|bl)/);if(m206)cl206[m206[1]]=(cl206[m206[1]]||0)+1}
+if(Math.max(0,...Object.values(cl206))>=5)add('206 tongue-twister cluster',at(j206)+': '+sent206.slice(0,110))}});
+const mean206=lens206.reduce((a206,b206)=>a206+b206,0)/Math.max(1,lens206.length),sd206=Math.sqrt(lens206.reduce((a206,b206)=>a206+(b206-mean206)**2,0)/Math.max(1,lens206.length));
+if(sd206<2)add('206 flat sentence-length variation sd '+sd206.toFixed(2),k);
+const stop206=new Set('the and was were with then they them that this from into over under she he her his had has have been would could there their what when where which while about after before'.split(' '));
+const sets206=paras206.map(t206=>new Set((t206.match(/[A-Za-z0-9'’-]+/g)||[]).map(y206=>y206.toLowerCase()).filter(y206=>y206.length>3&&!stop206.has(y206))));
+for(let i206=0;i206<paras206.length;i206++)for(let j206=i206+1;j206<paras206.length;j206++){const a206=sets206[i206],b206=sets206[j206];if(a206.size<15||b206.size<15)continue;let inter206=0;for(const y206 of a206)if(b206.has(y206))inter206++;if(inter206/(a206.size+b206.size-inter206)>0.55)add('206 duplicated scene p'+(i206+1)+'/p'+(j206+1),k)}
+if(typeof parentNote==='function'){const note206=parentNote(s);
+if(!/Save questions for tomorrow\. If you read it again then, ask: "/.test(note206))add('206 parent note has no tomorrow prompt',k+': '+note206.slice(0,120));
+if(/\bEasy\b/.test(note206))add('206 parent note mentions an Easy',k);
+const q206=(note206.match(/ask: "([^"]+)"/)||[])[1];if(q206&&paras206.join(' ').includes(q206))add('206 tomorrow prompt leaked into the story',k);
+if(/Save questions for tomorrow/.test(paras206.join(' ')))add('206 parent note leaked into the story',k)}}}
 
 { // 169: V4.120 - Laurence's deferred festive lullaby ending: sleep stands, the chosen celebration is named as they fall asleep and deferred to another day; a grown-up along promises in the same unheard whisper as the magic answer; no grown-up, no guide is dragged into the bedroom to promise; the goodnight stays last.
 const pl169=s.plan||{},T169=P.join(' '),def169=pl169.deferredEnding||'';
