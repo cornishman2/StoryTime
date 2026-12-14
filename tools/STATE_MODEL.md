@@ -1099,3 +1099,10 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Class 6: duckling pond/reeds/bend introduced on arrival before search; station only where train brought them.
 - Classes 7-10 next build: unused introductions, friend furniture, sentences over 18 words, subject-verb clouds trait.
 - Guard: state check class 192.
+
+### V4.144 — reader notes: Clem, motorboat, Sam (2026-12-14)
+- Guide introduced in premise as their friend {helper}, who/where/why known, every adventure.
+- Best-friend worry: Mum kind, ways to meet people (swimming club, cubs, holidays, park), choose each other; Sam, a child met in the teddy search who helps search, becomes the friend, chosen and choosing back. Worry stands in teddy where Sam can be met honestly.
+- Boat is a motorboat: introduced at the little harbour, unusual travel, life jackets on before boarding, noisy engine; sail forms extinct. Beach arrival grown-up jumps into water and pulls boat up onto sand.
+- Beach tour high cliffs and cave, no seaweed; teddy splashed on boat ride, left in boat to dry; taken not borrowed; Clem's tiptoe song introduced as his, ears sentence cut; grown-up search work woven in, empty paragraph cut; sign says Mr Buttons; bed made by somebody; continued search singing, footprints and lullaby listening; old rowing boat introduced in search before solve.
+- Guard: state check class 193.

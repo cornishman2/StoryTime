@@ -1261,5 +1261,11 @@ const sg192=T192.match(/One sign said ([^.]+)\. The other sign said ([^.]+)\./);
 if(sg192&&sg192[1]===sg192[2])add('192 both signs the same',k);
 if(pl192.papa){const c192=(T192.match(/clicked (his|her) fingers/g)||[]).length;if(c192!==1)add('192 grown-up click count '+c192,k)}
 if((pl192.heroes||[]).length===1&&/they all lived happily/.test(T192))add('192 solo they all happily',k)}
+{ // 193: V4.144 - Laurence reader notes (2026-12-14): guide introduced as their friend; best-friend worry answered kindly with ways to meet people and Sam the child met searching; motorboat introduced with life jackets, noisy engine never sail; beach tour cliffs and caves, teddy splashed and left in boat to dry; taken not borrowed; tiptoe song Clem's, ears sentence cut; sign says Mr Buttons; bed made by somebody; rowing boat introduced.
+const T193=P.join(' '),pl193=s.plan||{};
+if(/Best friends are not handed out|ears can do their listening|heap of seaweed|Somebody has borrowed Mr Buttons|little sailing boat/.test(T193))add('193 a reader-note fault stands',k);
+if(pl193.transport==='boat'&&!/life jackets/i.test(T193))add('193 boat without life jackets',k);
+if(bk==='teddy'&&/One sign said/.test(T193)&&!/One sign said Mr Buttons/.test(T193))add('193 teddy sign does not say Mr Buttons',k);
+if(/I wish I had a best friend/.test(T193)&&!/Swimming club/.test(T193))add('193 best-friend answer not kind ways to meet',k)}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
