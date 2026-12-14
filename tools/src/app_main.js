@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.156';
+const APP_VERSION = '4.157';
 // ---------------------------------------------------------------------
 // Story modes. Only Little Ones is switched on. Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3163,7 +3163,7 @@ function remember(st) {
 // V0.16: copy a story, copy it for an AI, edit it, or paste an improved version back.
 // =====================================================================
 const storyText = s => s.title + '\n\n' + s.paras.join('\n\n');
-/** V4.128: the parent note (Laurence, 2026-12-12) - a brief note for the grown-up, fitted to the adventure, shown above the story. It is computed here at render from the story's plan and is never part of the story itself: it is not in s.paras, so the phone's voice (readFrom, which speaks the title and the paragraphs), the recording script (recText, the title and the paragraphs) and every saved or sent copy of the story text (storyText, keepStory, remember - title and paragraphs) cannot carry it. A customised or classic story rests it, since its words may no longer match the plan. */
+/** V4.128: the parent note (Laurence, 2026-12-12) - a brief note for the grown-up, fitted to the adventure, shown above the story. It is computed here at render from the story's plan and is never part of the story itself: it is not in s.paras, so the phone's voice (readFrom, which speaks the title and the paragraphs), the recording script (recText, the title and the paragraphs) and every saved or sent copy of the story text (storyText, keepStory, remember - title and paragraphs) cannot carry it. A customised or classic story rests it, since its words may no longer match the plan. V4.157 (research C): the note ends with one recall or distancing prompt for tomorrow's reread, fitted to the adventure; tonight's first reading is not interrupted with questions, and the prompt never mentions an Easy. */
 function parentNote(s) {
     if (!s || !s.plan || s.edited || s.kind === 'classic') return '';
     const notes = (MODES[S.mode].kit.lifeStock || {}).notes128; if (!notes) return '';
@@ -3171,6 +3171,8 @@ function parentNote(s) {
     if (s.plan.join) bits.push(notes.join);
     if (s.plan.asks) bits.push(notes.asks);
     if (s.plan.papa) bits.push(notes.whisper);
+    const tomorrow = notes['tomorrow_' + s.plan.problem] || notes.tomorrow_generic;
+    if (tomorrow) bits.push('Save questions for tomorrow. If you read it again then, ask: "' + tomorrow + '"');
     return bits.filter(Boolean).join(' ');
 }
 async function copyText(t, done) {
@@ -3190,9 +3192,9 @@ function aiRules(s) {
 - It is read aloud by a phone's speech engine, so: no sentence may end with the word "to", and do not use "Shhh".
 - Where an opening trait, a friend's horn, mane, rainbows or bow tie, a hero's nose or lights, bunk beds, a red front door or charity-shop toys return later in the story, keep that return where it stands; never cut it as repetition.
 - The friend who comes along does real work fitted to her body and is present at the find and thanked at the goodbye: keep her stamped hooves, wagging tail, patted paws, flapped wings, tiny hands or soft arms exactly as written, and never give her hands, clapping, crawling or gathering she has no means for.
-- Keep every sentence short: no sentence over 18 words, and one idea to a sentence. Split a long sentence at its own joint rather than cutting ideas. Refrain and chant words stay exactly as written, with the words that introduce them as a separate sentence.
+- Keep every sentence short: no sentence over 18 words, and one idea to a sentence. Split a long sentence at its own joint rather than cutting ideas. Refrain and chant words stay exactly as written, with the words that introduce them as a separate sentence. Read it aloud in your head as you go: vary the sentence lengths, short at a discovery and slower and shorter towards the close, no tongue-twister clusters a tired grown-up would stumble on, and the first line and the last line landing cleanly.
 - Fit every verb to its subject: she was and they were, one bike was and the bikes were, the palm trees are. Never write she were, was armfuls, or two children was.
-- Keep the story's two planted rich words where they stand, each shown by what is happening and repeated later; never cut them as repetition or explain them like a dictionary. Keep the closing echo of the opening, changed by the adventure, before the goodnight cluster, and never explain why anything is called an Easy.
+- Keep the story's two planted rich words where they stand, each shown by what is happening and repeated later; never cut them as repetition or explain them like a dictionary. Keep the closing echo of the opening, changed by the adventure, before the goodnight cluster, and never explain why anything is called an Easy. Never add a grown-up's note or questions for tomorrow into the story; those live outside it.
 - Keep the gentle tone and use British spelling.`;
 }
 const aiNote = s => `Please smooth the wording of this bedtime story for young children, so that it flows well when read aloud.

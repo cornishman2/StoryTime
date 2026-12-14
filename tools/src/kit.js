@@ -1387,7 +1387,16 @@ const KIT_LITTLE = {
             generic: "Read the repeated words slowly. Pause, and let them join in where they can.",
             join: "Pause at the special words. Let them say those words with you, every time.",
             asks: "Pause at each question. Give them time to answer before you read on.",
-            whisper: "Whisper the last question really quietly. The goodnight comes last."
+            whisper: "Whisper the last question really quietly. The goodnight comes last.",
+            // V4.157: RESEARCH C - one recall or distancing prompt for tomorrow's reread (dialogic reading: recall and distancing suit ages 4-5), fitted to the adventure, in the parent note only. Tonight's first reading is not interrupted with questions; the prompt is saved for tomorrow. No name that may not stand in this telling, and never a mention of an Easy.
+            tomorrow_teddy: "Have you ever lost a favourite toy? Where did you look first?",
+            tomorrow_treasure: "If you had a treasure map, where would yours lead?",
+            tomorrow_duckling: "How did they find the duckling in the end?",
+            tomorrow_lullaby: "Can you sing the notes back, lower and longer each time?",
+            tomorrow_trick: "How did they get past in the end?",
+            tomorrow_den: "Where would your den be, and what would you build it from?",
+            tomorrow_alien: "What sound would your star make?",
+            tomorrow_generic: "What would you do if that happened to you?"
         },
         proverbs130: [   // V4.130: WRONG PROVERBS (Laurence's direction, 2026-12-12) - stock built in advance like the mishearing names. The deaf guide says them wrong in earnest; Papa says them wrong on purpose and waits; a grown-up starts one, leaves it unsaid, and a child finishes it wrong with confidence; the listening children shout the real one. Laurence's three stand first. Full stories contrived round a saying are a later pass; the sayings are planted where they fit now.
             { key: 'bird', real: 'A bird in the hand is worth two in the bush.', wrong: 'A bird in the band is worth two in the mush.', start: 'A bird in the hand is worth...', finishWrong: 'Two in the mush!' },
