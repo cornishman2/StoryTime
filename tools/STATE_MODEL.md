@@ -1077,3 +1077,9 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Refrain rhymes with la: "La, Laa, Laaa" answered "Sing them back to me, la"; third "Now they are home, la, laaaa". Parent note and Customise prompt carry it.
 - Residues: premise says it once (asked down today, no "Today they were going" before it; treasure sibling too); searched-by loose pronoun named.
 - Guard: state check class 189; class 90 refitted to the rhyming answer.
+
+### V4.141 — a completely new lullaby rhyme (2026-12-13)
+- Laurence: the La, la, la songs do not work; if no completely new rhyme, cut the refrain. New rhyme approved: "La, laa, laaa, soft and low." answered "Where did the last note go?"; third complete "La, laa, laaa, laaaa, soft and low." answered "Home again, home we go." Low and go rhyme, the question is the story, the last line lands home.
+- Retired everywhere the refrain stands: "Sing them back to me, la" and "Now they are home, la, laaaa" (V4.140), and "Where can the lost notes be?" stays extinct. Parent note and Customise prompt carry the new rhyme; class 88 exempts only the approved refrain line from the capitalised-notes rule.
+- Residues: after the counting the guide tucks the three notes back where they are kept warm (Vole's hat, pocket, bag, wing) and takes the three warm notes out again at the solve, so the carrier is always stated; hum/sing near-duplicate merged — the refrain is introduced by "Three notes were safe and warm. One note was still missing.", never by humming the three notes and then singing them.
+- Guard: state check class 190; classes 87/88/90/97/189 refitted.
