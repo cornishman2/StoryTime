@@ -1154,3 +1154,23 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - A dropped skill (kept-out ride, another finder, no-step duckling) becomes fitted work instead of furniture: friendHelp for every kind, duckling listening work per body, unicorn/pony carry the treasure map in their teeth. Trick clapping and den building already are the friend's work.
 - Closing guard: party sentences never lend the friend a clap or a crawl; friend present at the find (fitted reaction where she was absent); thanked by name at the goodbye.
 - Improver prompt keeps the fitted work and never gives the friend hands she has not got. Guard: state check class 200; detector tools/checks/friend_detector.js.
+
+### V4.152 — class 9: sentences over 18 words (2026-12-14)
+- Detector tools/checks/sentence_detector.js counts every story sentence (listener questions skipped). Standard batch 738: stories carrying a sentence over 18 words 644 -> 0 (long sentences 1,444 -> 0; structured test 2 had counted 466/738 before classes 7-8). Friend batch 672: 663 -> 0 (1,830 -> 0). Broad hunt 4,200 (seasons, conflicts, quirks, worries, powers, all casts): 0 long, 0 errors, goodnight last in all. Class 7 absence and class 8 friend detectors still 0.
+- Kit templates already stood at 18 tokens or under (class 71); the length came from expansion — name and party lists, helper/keeper abouts, homes and beds, spots and steps, seasons. Each family split at its own joint at source: refrain/chant carriers separate from the refrain words (never reworded), premise helper about then invitation, keeper kind its own sentence, party list then counting/dancing, change look and who-clause their own sentences, wonders one to a sentence, endings home then bed then pillow/sword, transport arrivals, seasons.
+- Fitted closing splits only where a long step/home/route phrase lands: lost-note and trail steps, arrow pointing, seaside-town home, lead-back through a door to the vehicle, trail right in front. No whole-sentence exemption was needed; refrains/chants/lists stand fitted, not exempted.
+- Improver prompt: no sentence over 18 words, one idea to a sentence, refrain/chant words exact with carrier separate. Guard: state check class 201.
+
+### V4.153 — class 10: subject-verb (2026-12-14)
+- Detector tools/checks/subject_verb_detector.js. The clouds trait itself was already mended at V4.150 (short sentences, no she-were trap; 0 in every batch since). Siblings hunted dense: standard batch 738 + friend batch 672 + broad hunt 4,200.
+- Four families, each fitted at source: plural step phrases take were/are in fill0 beside the old there-were fix (was armfuls, was the best pieces, was some pretty flowers); the lullaby snug verb fits its head noun (the palm trees are, the hollow is, the cave of shells is); the class 7 not-listening return fits was/were to the cast (two children were not listening); bike verbs fit the bike token itself, not the party count (one bike was locked/leaning, even with a friend along).
+- False alarms separated, never faults: Mr Buttons is one bear; "by the monkey trees was an old map" is a sound inversion; was always/as/downstairs/years old; are a child's footprints.
+- Improver prompt: fit every verb to its subject, with the three named traps. Guard: state check class 202, inside the story loop beside 201.
+
+### V4.154 — faults1: test-2 residue classes (2026-12-14)
+- Trait/home returns (class 7's returns) stand at their own beat: tour returns on the tour, search returns before the find, celebration returns after it, home returns on the way home, one return to a paragraph, never on a goodbye or after a keeper line; where no paragraph in the zone can carry a return honestly it stands in a short paragraph of its own at that beat.
+- Signpost: neither sign names a place the tour already showed, and the promise is never visited later. The den tour no longer names the site before the signpost; the alien tour no longer shows the button stop the sign points to; treasure/trick tonight signs take a fitted un-toured name; extra fitted promise names so an alternative always exists.
+- Sam is present at the teddy find (cousin tellings: he searched beside them) and at the dance, as at the goodbye.
+- Clem: silent real crab in the beach teddy in every cast (the promise ending is Sam's there); every sibling beach where Clem guides is named the magic beach at his first mention. Taste flag for Laurence: Treasure Hunt is built round Clem and stands; the magic-beach naming is the fitted distinction, not a gutting.
+- Lead-back ends at the vehicle actually arrived by (never a place-fixed silver rocket after a carpet arrival); on foot it ends at the way out.
+- Detector tools/checks/faults1_detector.js; guard state check class 203.
