@@ -1147,3 +1147,10 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Towers trait rests except at the beach, where a sandcastle tower is knocked down honestly. Clouds trait split short, no she-were trap.
 - Taste items flagged, not killed: Gina counting (and homework in the same breath), hawthorn berries.
 - Improver prompt keeps the return where it stands. Guard: state check class 199.
+
+### V4.151 — class 8: friend furniture / body capability (2026-12-14)
+- Dense friend batch (8 friends x 7 adventures x 12 = 672): faults 641 stories -> 0. No fitted work 132 -> 0, absent at find 200 -> 0, never thanked 631 -> 0, gathering 192 -> 0, crawling/tiptoeing (hoof/wing bodies) 54 -> 0, clapping 86 + group clapping 21 -> 0, holding walls/spaceship without means 288 -> 0. Standard batch 738 errors 0, goodnight last in all; class 7 absence detector still 0 unused.
+- One body table states each friend's means: hooves stamp and shoulders lean, teeth drag and backs carry, paws pat, noses push, wings flutter, talons carry, tiny hands and soft arms do what hands and arms can. Den gathering/holding/entry, trick applause/counting, alien spaceship hold/carry, sing-song clapping and treasure digging/winding all spend it.
+- A dropped skill (kept-out ride, another finder, no-step duckling) becomes fitted work instead of furniture: friendHelp for every kind, duckling listening work per body, unicorn/pony carry the treasure map in their teeth. Trick clapping and den building already are the friend's work.
+- Closing guard: party sentences never lend the friend a clap or a crawl; friend present at the find (fitted reaction where she was absent); thanked by name at the goodbye.
+- Improver prompt keeps the fitted work and never gives the friend hands she has not got. Guard: state check class 200; detector tools/checks/friend_detector.js.

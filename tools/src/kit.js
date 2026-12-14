@@ -3487,7 +3487,7 @@ const KIT_LITTLE = {
             start: [[
                  "{helperName} led {tThem} to {denSite}. {denSitePicture} \"What a place for a den,\" said {oneName}.",
                  "{helperName} showed {tThem} everything {tThey} would need to build a den. {denMaterials}",
-                 "First, {denWorkers} gathered {sticks}. \"For the walls,\" said {helperName}. Then {denWorkers} gathered {leafy}. \"For the roof,\" said {helperName}. {Name} gathered {denFloorThings}. \"For the floor,\" said {helperName}."
+                 "First, {denWorkers} gathered {sticks}. {denFriendGather} \"For the walls,\" said {helperName}. Then {denWorkers} gathered {leafy}. \"For the roof,\" said {helperName}. {Name} gathered {denFloorThings}. \"For the floor,\" said {helperName}."
             ]],   // Cluster D: one proven start, as the trick has - the signpost's tonight arm is the den site and it is REACHED, with its own picture (the zoo's elephant, the farm's barn, the beach's rock pools); the materials are seen lying there before anyone gathers them, so nothing comes from nowhere; and the whole travelling party gathers, grown-up or friend named, nobody absent from the collecting. The spot1 start, which built beside a random spot the signpost never pointed at, is killed. V4.95: the collecting happens at the site, each thing's use explained as it is collected (Laurence's reordering)
             search: [
                 "{denWorkers} began with {sticks}, for the walls. {denHold} Then {denWorkers} laid {leafy} over the top, for the roof. And {Name} covered the floor with {denFloorThings}. Bit by bit, the den began to grow.",   // Cluster D: the walls are held steady while they are fixed, BEFORE the roof goes on - the grown-up's holding stood after the roof in the moments, an order no den can be built in; the workers are named, so a friend or grown-up is present in the building, not only in the fall's crowd
@@ -3497,7 +3497,7 @@ const KIT_LITTLE = {
                 "{helperName} took a good look. {HShe} picked up {denBrokenPiece}. {HShe} turned it over slowly. \"{denRotten} through,\" {hshe} said. \"I have been using {denOldWay} for years.\" {HShe} shook {hhis} head. \"That was my old way. Today I have learnt better.\" \"Come on,\" said {oneName}. \"Let's build a better one!\" So {denBuilders} set to again, with {denSound}."   // V4.95: the lesson is the teacher's (Laurence) - the guide has been using rotten sticks for years, owns it honestly, and has learnt better today; V4.96: the leaning-together section is DELETED (Laurence: "They are not meant to lean together... it is almost meaningless") and the lead child's rallying line stands in its place - "Come on, let's build a better one!" - the child's difference is the will to rebuild, and the better den comes from the guide's lesson and everyone setting to again with sound sticks. The guide is undiminished: honest, not foolish
             ],
             solve: [
-                "At last, the den was finished. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"
+                "At last, the den was finished. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInsideLine} {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"
             ],
             step: "the best pieces for the den",
             steps: ["the best pieces for the den", "armfuls of soft things for the den floor"],   // Cluster D: pieces, not sticks - at the beach the walls are driftwood and in Pudding Land breadsticks, and a finder may not announce sticks there
@@ -3512,8 +3512,8 @@ const KIT_LITTLE = {
             hard: "The den kept falling down, again and again and again.",   // V4.11: the falling-down den is the problem the solve answers (Muse takeover)
             waitFor: "the den to be finished",
             solveByStep: [
-                ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"],
-                ["armfuls of soft things for the den floor", "{denBuilders} worked together, passing and holding and fixing. At last, the den was finished. It was strong and cosy. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"We made it together,\" said {oneName}. {denClose}"]
+                ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInsideLine} {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"],
+                ["armfuls of soft things for the den floor", "{denBuilders} worked together, passing and holding and fixing. {denFriendBuild} At last, the den was finished. It was strong and cosy. {denFloorLine} {denClick}{denInsideLine} {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"We made it together,\" said {oneName}. {denClose}"]
             ],
             at: { forest: {   // V4.92: the forest telling of the den, on Laurence's design (2026-12-10) - the premise deep in the forest, the log that turns into a tunnel, the elves' hats and their letters, Old Owl waiting, and his tour. V4.95: the collecting and building are reordered and corrected (Laurence, 2026-12-10) - the tour is wonder only, nothing collected on it and nobody carrying anything through it; at the glade Owl takes them around it, showing them everything they would need, and all the collecting and building takes place in the glade, each thing's use explained as it is collected, the rocks collected once and used once in the ring, the grown-up's heavy work in the glade. V4.94: his reader notes on the V4.93 demonstration are built in full - the click heard in the hollow LOG (the log becomes the tunnel only when the magic changes it, and the click comes first), the transformation in his sequence, the grown-up's faintly glowing eyes in the darkness (the squirrel line is dropped), the bare came-along join replaced by the tour's purpose, and the tour itself in his writing (the ancient paths, the waterfall, the tallest tree, the signpost, the sunny glade; V4.98: not the entry oak)
                 premise: "{Name} had had an idea. {TThey} wanted to build a wooden den, deep in the forest. {helperName}, who knew about dens, had said {hshe} would show {tThem} how to do it.",
@@ -3535,7 +3535,7 @@ const KIT_LITTLE = {
                     "After a few minutes' walk, {tThey} came upon a beautiful sunny glade. \"What a lovely place for a den,\" said {oneName}.",   // the glade is the building site, and the tour ends there - Frankie's line, fitted to the lead child
                     "{helperName} took {tThem} around the glade, showing {tThem} everything {tThey} would need to build a den.",   // V4.95: Laurence's sentence - the tour of wonder ends in the survey of the building site, and the collecting and building follow from it, all in the glade
                     "At the edge of the glade lay a pile of big rocks. \"Rocks first,\" said {helperName}. \"They will hold the bottom of the den to the forest floor.\" {rockPick}",   // the collecting happens in the glade, each thing's use explained as it is collected; the rocks are the grown-up's heavy work where he came along, in the glade only
-                    "Under the trees at the glade's edge lay long, straight sticks. \"Sticks for the walls,\" said {helperName}. {denWorkers} gathered as many as {tThey} could carry. Nearby lay big leafy branches. \"Branches for the roof,\" said {helperName}. {denWorkers} gathered those too. Then {Name} gathered fresh grass and flowers. \"For the floor,\" said {helperName}."
+                    "Under the trees at the glade's edge lay long, straight sticks. \"Sticks for the walls,\" said {helperName}. {denWorkers} gathered as many as {tThey} could carry. {denFriendGather} Nearby lay big leafy branches. \"Branches for the roof,\" said {helperName}. {denWorkers} gathered those too. Then {Name} gathered fresh grass and flowers. \"For the floor,\" said {helperName}."
                 ]],
                 hats: true,   // the hats carry letters in this telling - the children's own initials, the grown-up's the frame letter; buildStory spends the noticing in the tunnel and the asking at the meeting
                 noHelperTag: true,   // in this telling the guide is met at the door and is on stage from the meeting to the farewell, so he never needs a presence reminder - and the keeper's clock, which starts at the gatekeeper's own paragraph ("looked after the Secret Way"), would otherwise tag him as still with the party while they are still in the tunnel, before he is met
@@ -3545,11 +3545,11 @@ const KIT_LITTLE = {
                     "But then, uh-oh! {oneName} leaned on {denBroken}. Snap! {denSnap} The den wobbled... and wobbled... and fell down flat. \"Oh no!\" said {oneName}. Then everyone gazed at the damage to the den, in silence."   // V4.95: the fall's cause corrected (Laurence) - ONE child leans, on a thin, weak, rotten stick, and it gives way; the two children do not lean on the same stick. V4.96: the deep-breaths sentence is deleted (Laurence: it does not add anything) and his stillness stands in its place - everyone was silent and gazed at the damage to the den - before the guide's lesson
                 ],
                 solve: [
-                    "At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"
+                    "At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It had a good strong roof, and a doorway just the right size. {denFloorLine} {denClick}{denInsideLine} {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"
                 ],
                 solveByStep: [
-                    ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The big rocks held the bottom of the den fast to the forest floor. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"],
-                    ["armfuls of soft things for the den floor", "{denBuilders} worked together, passing and holding and fixing. At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It was strong and cosy. {denFloorLine} {denClick}{denInside} {denInsideVerb} inside. {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"We made it together,\" said {oneName}. {denClose}"]
+                    ["the best pieces for the den", "At last, the den was finished. {denSoundCap} stood all round, for its walls. The big rocks held the bottom of the den fast to the forest floor. The den had a good strong roof. It had a doorway, just the right size. {denFloorLine} {denClick}{denInsideLine} {helper} got the cosiest corner. They snuggled together. And then it felt like home. {oneName} grinned. \"We built it,\" {oneNamehe} said. {denClose}"],
+                    ["armfuls of soft things for the den floor", "{denBuilders} worked together, passing and holding and fixing. {denFriendBuild} At last, the den was finished. The big rocks held the bottom of the den fast to the forest floor. It was strong and cosy. {denFloorLine} {denClick}{denInsideLine} {helper} got the cosiest corner. They snuggled together. And then it felt like home. \"We made it together,\" said {oneName}. {denClose}"]
                 ]
             } }
         },
@@ -3699,12 +3699,12 @@ const KIT_LITTLE = {
             signTonightByPlace: { garden: "Old Shed", park: "Big Slide", forest: "Crunchy Leaves", river: "Old Willow Tree", beach: "Big Sandcastle", farm: "Hay Bales", zoo: "Elephant House", mountain: "Mountain Stream", desert: "Golden Sand Dune", jungle: "Twisty Vine", northpole: "Ice Cave", france: "Little Bakery", australia: "Golden Beach", kenya: "Watering Hole", japan: "Little Red Bridge", usa: "Big Yellow Taxi", dino: "Warm Springs", fairyland: "Chocolate Stream", giantland: "Giant's Welly Boot", witchland: "Crooked Chimney", pudding: "Custard River", moon: "Moon-Rock", space: "Comet Tail", planet: "Pink Pond" },   // alien corners: tonight's signpost arm names the middle tour stop, where the button is found - the choice pays off in the geography the tour already showed (Faraway Land derives its arm from its own middle spot)
             rideFlight: "\"Climb on my back,\" said {friend}. {Name} climbed on and held on tight. Pling climbed on too. She held her little spaceship tight. {helperName} came along beside them. {friend} carried them on slowly and carefully, so nobody wobbled. Then {friend} stopped, and they all slid down.",   // alien corners: the friend's ride carries the whole party - Pling, her spaceship and the guide are never vanished by a skill moment
             endingScenes: {   // alien corners: the chosen ending stands in things the story already has - Pling's song, the stars, the wish jar, the guide - never furniture brought in from nowhere (music, picnic food, party cake)
-                party: "Then {party} had a little party under the stars. {helperName} held up the wish jar. It twinkled in the starlight. They laughed and clapped, until they were yawning.",
+                party: "Then {party} had a little party under the stars. {helperName} held up the wish jar. It twinkled in the starlight. {clapParty} Soon they were yawning.",
                 dance: "{helperName} hummed Pling's little song. {party} danced round and round, slow and sleepy. They danced until they were yawning.",
                 gifts: "Before it was time to go, {oneName} looked round {inPlace} for a present. {Name} found {giftGive} and gave it to {helperName}. {helperName} looked round too. {helperName} found {giftGet}. In return, {helperName} gave it to {Name}, so that {he} would always remember this night.",
                 picnic: "Then {party} sat down under the stars for a picnic. {helperName} told stories, soft and slow. Far away, they watched for one last blink, blink.",
                 fireworks: "Then shooting stars came whizzing silently across the sky. They sparkled red, gold and green, like the quietest fireworks ever. {party} sat together and said \"Ooooh\" and \"Aaaah\" at every one.",
-                singsong: "Then {party} gathered round for a sing-song. {helperName} hummed Pling's little tune. They clapped along, soft and sleepy, until they were swaying gently.",
+                singsong: "Then {party} gathered round for a sing-song. {helperName} hummed Pling's little tune. {clapAlong} They swayed gently, softer and sleepier.",
                 promise: "Before they set off back, \"Will we see you again?\" asked {oneName}. \"Of course,\" said {helperName}. \"Promise?\" \"I promise.\" And that was a proper promise."
             },
             papaTour: "{papa} led the way along the path. {Name} walked close behind {papaHim}.",   // V4.113: the premise's promise shown before the guide is met, in sequence
@@ -5163,7 +5163,7 @@ const KIT_LITTLE = {
             emoji: "🎉",
             festive: true,
             scene: "{helperName} had brought a big party bag along. {HShe} opened it. Out came paper lanterns, tiny sandwiches, and a cake with pink icing. Then it was time for a party! {naughtyJoin} They laughed and played games until the moon was high.",
-            more: "Then {helperName} fetched a cake, and the little party began. {HShe} hummed, and everyone clapped along. Soon everyone was yawning. {naughtyJoin}"   // V4.16: the continuation now begins the party itself, gently - the old text presupposed a party the story may never have shown (Step 7 loop 1)   // V4.44: P5 - the opener varied ("And then..." opened every continuation)
+            more: "Then {helperName} fetched a cake, and the little party began. {HShe} hummed. {clapAlongShort} Soon everyone was yawning. {naughtyJoin}"   // V4.16: the continuation now begins the party itself, gently - the old text presupposed a party the story may never have shown (Step 7 loop 1)   // V4.44: P5 - the opener varied ("And then..." opened every continuation)
         },
         dance: {
             label: "A dance",
@@ -5197,7 +5197,7 @@ const KIT_LITTLE = {
             label: "A sing-song",
             emoji: "🎶",
             festive: true,
-            scene: "Then everyone gathered round for a sing-song. {helperName} hummed the tune. Everyone clapped along. And the songs grew softer and sleepier, until everyone was swaying gently. {naughtyJoin}",
+            scene: "Then everyone gathered round for a sing-song. {helperName} hummed the tune. {clapAlongShort} And the songs grew softer and sleepier, until everyone was swaying gently. {naughtyJoin}",
             more: "And {helperName} hummed a sleepy tune. The singing went on, softer and softer, until everyone was yawning. {naughtyJoin}"
         },
         promise: {
@@ -8195,7 +8195,24 @@ const KIT_LITTLE = {
         ]
     },
     friendHelp: {
-        giant: "{friend} lifted everyone up, as high as {fhis} great big arms could reach. \"Wheee!\" everyone giggled, and from up there, the whole adventure looked brand new."
+        giant: "{friend} lifted everyone up, as high as {fhis} great big arms could reach. \"Wheee!\" everyone giggled, and from up there, the whole adventure looked brand new.",
+        big: "{friend} pushed the heavy things aside with {fhis} shoulder. {FHe} stood steady, ready to carry anything back across {fhis} back.",   // V4.151: class 8 - a friend whose skill is kept out (the unicorn's ride in treasure/duckling/trick/den) still does real work, fitted to her body
+        magic: "{friend} fluttered ahead, sprinkling pixie dust. The sparkles twinkled over everything, and nothing could hide in the dark.",
+        owl: "{friend} flew up high and looked all round with {fhis} big round eyes. Then {fhe} hooted softly, twit-twoo, and fluttered back down.",
+        puppy: "{friend} put {fhis} nose down and sniffed. Sniff, sniff, sniff. {FHe} wagged {fhis} tail hard whenever the smell was right.",
+        kitten: "{friend} squeezed through the smallest gap to look. Pat, pat, pat went {fhis} little paws. Then {fhe} purred, very pleased.",
+        teddy: "{friend} sat very still and looked all around, up and down and everywhere. {FHis} soft arms were ready for a hug, just in case.",
+        small: "{friend} snuffled along low down, nose twitching. Snuffle, snuffle, snuffle. Nothing small could hide from {fhim}."
+    },
+    friendHelpDuck: {   // V4.151: class 8 - the duckling search is listening work, fitted to each body; nobody finds Mummy but the children following footprints
+        big: "{friend} trotted slowly along the water, head low. {FHe} watched the ripples and listened for a peep.",
+        magic: "{friend} fluttered ahead over the water, sparkles twinkling. {FHe} listened for a peep all the way.",
+        owl: "{friend} flew low over the reeds, big eyes watching the ripples. {FHe} listened for a peep all the way.",
+        puppy: "{friend} put {fhis} nose down to the footprints. Sniff, sniff, sniff. Then {fhe} listened, tail wagging slowly.",
+        kitten: "{friend} padded softly, ears up, listening for a peep. Pat, pat, pat went {fhis} little paws.",
+        teddy: "{friend} sat very still and listened with all {fhis} might. {FHis} soft arms were ready for a cuddle.",
+        small: "{friend} snuffled along the mud, nose twitching at the footprints. Then {fhe} listened, very still.",
+        giant: "{friend} listened with {fhis} great big ears, very quietly for a giant."
     },
     giantFor: {
         wishes: "{friend} lifted the little star up, as high as {fhis} great big arms could reach. But the sky was still much too far away.",

@@ -1314,5 +1314,18 @@ if(bk==='teddy'&&pl198.place==='beach'&&pl198.papa&&(pl198.heroes||[]).filter(h=
 { // 199: V4.150 - class 7 unused introductions: an introduced trait/feature returns later or it does not stand. Taste items exempt: Gina counting/homework, hawthorn berries.
 const rows199=[[/could be stubborn/,/stubborn|overtired/],[/tiny rainbows sprang up/,/tiny rainbows/],[/silver horn that glowed/,/\bhorn\b/],[/nose that could sniff out anything/,/\bsniff/],[/bunk beds/,/\bbunk\b/],[/Animal Hospital charity shop/,/charity-shop toys/],[/asked questions about everything/,/asked questions/],[/sometimes dawdled/,/dawdl/]];
 for(const [intro199,pay199] of rows199){const i199=P.findIndex(t=>intro199.test(t));if(i199>=0&&!P.slice(i199+1).some(t=>pay199.test(t)))add('199 unused introduction: '+intro199.source,k)}}
+{ // 200: V4.151 - class 8 friend furniture/body capability: in the seven adventures a travelling friend does fitted work, is present at the find, is thanked at the goodbye, and never gathers, crawls, claps or holds without the means.
+const pl200=s.plan||{},T200=P.join(' '),seven200=['teddy','treasure','duckling','lullaby','trick','den','alien'].includes(bk),fn200=pl200.friend?String(pl200.friend).split(',')[0]:'';
+if(seven200&&fn200&&P.some(t=>t.includes(fn200))){
+ const esc200=fn200.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ if(new RegExp(esc200+' clapped(?! (her|his) (tiny hands|soft paws))').test(T200)||new RegExp('(, | and )'+esc200+'( and [A-Z][a-z]+)? clapped along').test(T200))add('200 friend claps without hands',k+': '+fn200);
+ if(new RegExp('(, | and )'+esc200+'( and [A-Z][a-z]+)? gathered (long|big|plenty)').test(T200))add('200 friend gathers without means',k+': '+fn200);
+ if(new RegExp(esc200+' held (the walls|the little spaceship)(?! steady (in|with))').test(T200)&&!/leaned (her|his) shoulder|paws against|talons|tiny hands|soft arms|nose against|steadied the little spaceship/.test(T200))add('200 friend holds without means',k+': '+fn200);
+ const tail200=P.slice(Math.floor(P.length*2/3)).join(' ');
+ if(!new RegExp('Thank you for coming, '+esc200+'|Goodnight, '+esc200+'|Goodbye, '+esc200).test(tail200))add('200 friend not thanked at the goodbye',k+': '+fn200);
+ const FIND200={teddy:/gave (him|her|it) back|Mr Buttons waved|Sam gave/i,treasure:/pulled it out|wooden chest|found the lot/i,duckling:/Mummy Duck gathered|That's Mummy Duck/i,lullaby:/last lost note, drifting|found themselves back|Curled up there/i,trick:/Splash!|fell off the bridge/i,den:/den was finished/i,alien:/spaceship zoomed|Goodbye, Pling|Home safe/i}[bk];
+ const fi200=P.findIndex(t=>FIND200.test(t));
+ if(fi200>=0&&!P.slice(fi200,fi200+2).some(t=>t.includes(fn200)))add('200 friend absent at the find',k+': '+fn200);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
