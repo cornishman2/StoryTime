@@ -1283,3 +1283,18 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Improver prompt: never write Mama; Mum, or her own name. Guard state check class 217.
 - Treasure note folded in: the not-listening trait ("Interesting things pulled at their eyes") is cut as meaningless and poor; replaced with missing what people said while watching a beetle, a boat or a cloud, and always saying "Say it again, please" - and its return does that in the tour scene. Class: trait returns must work in the scene, never tacked on.
 - P5 red cup: the drink arrives in a blue cup, only three quarters full; the child looks and pushes it away before the shout - insistence cause and reaction shown.
+
+### V4.170 — Laurence treasure reader notes + register class (2026-12-15)
+- P6 too many littles: town harbour and motor boat everywhere the boat sets off; at the beach with a grown-up along, tied to the harbour wall floated Mum's motor boat, and the unusual line is carried across from teddy (an unusual way to travel to the beach, but it was fun) - sibling fault closed.
+- P7 the beach grew nearer, not the sand.
+- P9 say-it-again return: there was something to miss - Clem's cliff warning, missed watching two gulls fight over a chip, repeated louder with claw clicks. Trait returns must miss something real.
+- P11 it is a treasure map with clues, named so at first sight in every treasure start, generic and beach.
+- P12 sing it, not sing them, at every treasure singing.
+- P14-P15 disconnect: the signpost paragraph was completely out of place between the first clue and the cool-and-quiet thinking; treasure now meets its signpost after the second singing, where the way must be chosen, before the dots lead on.
+- P24 the map song is not gentle and swaying: Clem sings a crab song, clicking his pincers fast to keep the beat; generic treasure and endings-pool dances are fast, stamping, breathless, steps got wrong and laughed at.
+- P26 the boat cut quickly through the water, spray flying, harbour lights nearer; no rocking gently, no water whispered below.
+- P29 cut from still-love-to-explore to the keepsake tune: treasure echo and keepsake rich word gone (guard 205 fitted).
+- Register class, Laurence: the stories are too goodie-goodie, everything small, gentle, calm, nice; that makes them boring. Audit of 280 drawn stories before: little 3.5 a story, soft 1.8, quiet 1.2, gentle/gently 1.2, tiny 0.9. Killed in the seats touched: little harbour/boat/engine/bottle/chest, tiny crabs/music box, gently took out/removed, bumped gently, drank happily, sleepy tune, best treasure is the treasure you share (now finders keepers, sharers keepers too, with Noah pocketing an extra coin and Evie putting it right), hearts were full, gentle swaying. Concrete scale, speed, noise, mischief and friction in their place; warmth shown, never announced; nothing frightening. Improver prompt carries the register rule; guard state check class 218.
+
+## V4.171 (2026-12-15) — Mr Claws; sentence music
+Mr Claws replaces most tour givers (Laurence): very old friend of the grown-up since they were children, met on holiday / day off / visiting, big tummy, huge white beard, Ho ho ho, long nails children never notice, lots of holidays, always very busy in December, December never explained, identity never confirmed (guard 219). Bespoke guides stand (Clem treasure beach, Mum beach teddy, Walter museum teddy, duckling deaf/wax guides, Old Owl forest den, Vole/Owl lullaby); magical/native places keep theirs. Sentence music at age eight: some sentences too short; variation, short at tension/discovery, longer description/humour/grown-up talk, 22 cap not target; calm adjacent short narrative sentences join, max twice a paragraph, never dialogue/refrain/tension.

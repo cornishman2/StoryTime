@@ -13,7 +13,6 @@ const WORDS = {
   ],
   treasure: [
     { word: 'glimmering', intro: /They were glimmering, on and off/, repeat: /golden key was glimmering/ },
-    { word: 'keepsake', intro: /music box was a keepsake/, repeat: /keepsake tune stayed with/ }
   ],
   duckling: [
     { word: 'downy', intro: /downy feathers stood up, soft and fluffy/, repeat: /downy feathers settled flat/ },
@@ -64,6 +63,8 @@ function detect(story) {
     if (hits.length < 2) out.push({ cls: 'rich-word-not-repeated-in-contexts', para: 0, detail: adv + ' ' + w.word + ' paras=' + hits.length });
     if (ii >= li) out.push({ cls: 'rich-word-intro-in-close', para: ii + 1, detail: adv + ' ' + w.word });
   }
+  if (adv === 'treasure') { /* V4.170: Laurence cut the treasure echo and keepsake */ }
+  else {
   // Echo: mirrors this telling's opening, changed by this adventure.
   const explore = /loved to explore/.test(opening);
   const echoFirst = explore ? /still loved to explore\./ : /(?:was just the same\.|Home was just the same\.)/;
@@ -75,6 +76,7 @@ function detect(story) {
     const changedAt = last.slice(ei).search(CHANGED[adv]);
     if (cluster >= 0 && changedAt > cluster) out.push({ cls: 'echo-inside-goodnight-cluster', para: li + 1, detail: adv });
     if (/called an Easy/.test(last) && last.indexOf('called an Easy') < ei) out.push({ cls: 'echo-after-easy', para: li + 1, detail: adv });
+  }
   }
   if (/Easy (?:means|meant|is called)|called an Easy because/.test(paras.join(' ')))
     out.push({ cls: 'easy-explained', para: li + 1, detail: adv });

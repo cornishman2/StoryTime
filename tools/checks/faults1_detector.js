@@ -118,7 +118,7 @@ function detectClem(story) {
 }
 const VEHICLES = [
   ['rocket', /silver rocket/], ['carpet', /magic carpet/], ['balloon', /hot-air balloon/],
-  ['car', /little red car/], ['tractor', /big green tractor/], ['boat', /little boat/],
+  ['car', /little red car/], ['tractor', /big green tractor/], ['boat', /motor boat|the boat/],
   ['broom', /broomstick/], ['bike', /\bbikes?\b/], ['train', /little station|steam train/],
   ['horse', /Chestnut/], ['plane', /little blue plane/], ['hovercraft', /orange hovercraft/],
   ['submarine', /yellow submarine/],
