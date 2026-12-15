@@ -1,4 +1,4 @@
-// V4.152: class 9 detector - sentences over 18 words in a made story.
+// V4.152: class 9 detector - sentences over 22 words (V4.159 age re-pitch: cap upwards, one idea to a sentence, short at tension) in a made story.
 // One idea to a sentence. Refrain/chant words stand as written; their carrier
 // clauses are separate sentences at source, so no whole-sentence exemption is
 // needed in the seven finished adventures. Listener-question paragraphs are
@@ -11,5 +11,5 @@ function sentencesOf(paras) {
   });
   return out;
 }
-function detect(story) { return sentencesOf(story.paras).filter(s => s.words > 18); }
+function detect(story) { return sentencesOf(story.paras).filter(s => s.words > 22); }
 module.exports = { sentencesOf, detect };

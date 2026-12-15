@@ -7,7 +7,7 @@
 // before length stands: length and scene size raise FLAGS for the grader
 // to judge ("does this scene do a job?"), never faults, and nothing here
 // cuts a story by force. FAULTS are only the hard read-aloud breaks a
-// telling must never carry: a sentence over 18 words (breath), a
+// telling must never carry: a sentence over 22 words (breath; V4.159 cap re-pitched upwards for age 8), a
 // tongue-twister cluster, a stumble repeat, a duplicated (jobless) scene,
 // a flat sentence-length variation, the goodnight not last, and a parent
 // note that is missing its tomorrow prompt, mentions an Easy, or has
@@ -74,7 +74,7 @@ function grade(story) {
   let breathRun = 0, breathCount = 0;
   sents.forEach((s, i) => {
     const n = lens[i], ws = words(s.text).map(y => y.toLowerCase());
-    if (n > 18) fault('breath-over18', s.para, n + ' words: ' + s.text.slice(0, 90));
+    if (n > 22) fault('breath-over22', s.para, n + ' words: ' + s.text.slice(0, 90));
     if (n >= 15 && !/[,;:—]/.test(s.text)) { breathCount++; breathRun++; if (breathRun === 2) flag('breath', s.para, 'two long sentences with no pause in a row'); }
     else breathRun = 0;
     for (let k = 1; k < ws.length; k++)

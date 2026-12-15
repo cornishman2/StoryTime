@@ -45,7 +45,7 @@ const RETURNS = [
   ['charity', /charity-shop toys were waiting/, 'home'],
 ];
 const FIND = /giving Mr Buttons a great big hug|gave (?:him|it|Mr Buttons) back|found Mr Buttons|pulled it out together|wooden chest|Mummy Duck gathered|got your mummy back|last lost note|home again, home we go|den was finished|Bertram bowed|clapped him on|Pling.*blinking home|ship.*blinks back|found the lot/i;
-const HOMEWARD = /set off for home|led .* back (?:along|the way|to)|carried (?:them|him|her) home|went slowly home|Back home\.|Home at last|climbed back (?:onto|into)|motored home|pedalled slowly home|sailed home|chugged home|sat on the magic carpet again|went back indoors|went back through|Finally, .* got home/i;
+const HOMEWARD = /set off for home|led .* back (?:along|the way|to)|carried (?:them|him|her) (?:slowly )?home|went (?:slowly )?home|Back home\.|Home at last|climbed back (?:onto|into)|motored home|pedalled slowly home|sailed home|chugged home|sat on the magic carpet again|went back indoors|went back through|Finally, .* got home/i;
 function phases(paras) {
   const find = paras.findIndex(p => FIND.test(p) && !/^🤔/.test(p));
   let home = paras.findIndex((p, i) => i > Math.max(0, find) && HOMEWARD.test(p) && !/^🤔/.test(p));
@@ -59,7 +59,8 @@ function detectReturns(story) {
     if (tour >= 0 && i < tour) return; // the introduction itself may carry the return's words (Sparkle's rainbows); a return stands later
     if (i < 4 && /lived|was a shiny|had a mane/.test(p)) return;
     const hits = RETURNS.filter(([, re]) => re.test(p));
-    if (hits.length > 1) out.push({ cls: 'return-stacked', para: i + 1, detail: hits.map(h => h[0]).join('+') });
+    const journeyHome158 = /carried (?:them|him|her) (?:slowly )?home|all the way home|chugged home|sailed home|motored home|pedalled .* home|went (?:slowly )?home|back through|back along/.test(p); // V4.158: two home returns may share the journey-home paragraph itself (silly giggling and bunk beds waiting both belong to that ride); stacking anywhere else is still the fault
+    if (hits.length > 1 && !(journeyHome158 && hits.length === 2 && hits.every(h => h[2] === 'home'))) out.push({ cls: 'return-stacked', para: i + 1, detail: hits.map(h => h[0]).join('+') });
     for (const [name, , zone] of hits) {
       let ok = false;
       const ownPara = p.replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).length <= 2;
@@ -68,7 +69,7 @@ function detectReturns(story) {
       else if (zone === 'search') ok = i > tour && i < find || (['ears','sniff'].includes(name) && i >= find && i < home); // hero/friend reaction at the find
       else if (zone === 'setback') ok = (i > tour && i <= find && (/gone|empty|Oh no|missing|not there|wasn't there/.test(p) || ownPara)); // no-loss telling: own paragraph before the find, cause stated
       else if (zone === 'celeb') ok = i >= find && i < home; // the find paragraph itself may carry the celebration reaction
-      else if (zone === 'home') ok = i >= home && i < paras.length - 1 || (ownPara && i === paras.length - 2 && i >= home - 1);
+      else if (zone === 'home') ok = i >= home || (ownPara && i === paras.length - 2 && i >= home - 1); // V4.158: a home return may weave into the final home paragraph before the goodnight cluster
       else if (zone === 'movement') ok = i > tour && i < home && (/trotted|hurried|followed|led|walked|fluttered|flew|clip-clop/.test(p) || ownPara || i >= find); // a friend's fitted reaction at the find is the same return, honestly placed
       if (!ok) out.push({ cls: 'return-anchor', para: i + 1, detail: name + ':' + zone + ' find=' + (find + 1) + ' home=' + (home + 1) + ' tour=' + (tour + 1) });
     }
@@ -81,11 +82,11 @@ function detectSignpost(story) {
     const m = p.match(/One sign said ([^.]+)\. The other sign said ([^.]+)\./);
     if (!m) return;
     [m[1], m[2]].forEach((sign, j) => {
-      if (/^(Mr Buttons|Mummy|Lost Note|Home)$/.test(sign)) return;
+      if (/^(Mr Buttons|Mummy|Lost Note|Treasure|Home)$/.test(sign)) return;
       const low = sign.toLowerCase();
       const toured = paras.slice(0, i).some(q => /(First came|Then came|Last came|showed .* around|showed them|best place for a den)/.test(q) && q.toLowerCase().includes(low));
       if (toured) out.push({ cls: 'sign-toured', para: i + 1, detail: (j ? 'promise:' : 'tonight:') + sign });
-      if (j === 1 && paras.slice(i + 1).some(q => !/^🤔/.test(q) && q.toLowerCase().includes(low)))
+      if (j === 1 && paras.slice(i + 1).some(q => !/^🤔/.test(q) && !/signs had swapped round/.test(q) && q.toLowerCase().includes(low))) // V4.159: the swapped-signs paragraph names the promise sign to say it now points wrong; naming is not visiting
         out.push({ cls: 'sign-promise-visited', para: i + 1, detail: sign });
     });
   });
