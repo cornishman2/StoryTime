@@ -1429,5 +1429,26 @@ if(!/hard to make ourselves understood when we were getting the ice creams/.test
 if(!/That is our rowing boat/.test(T211))add('211 parents rowing boat missing',k);
 if(s.plan.papa&&!/started talking about boats/.test(T211))add('211 talking about boats missing',k);
 }}}
+{ // 212: V4.164 - Laurence teddy notes: black dress intro (female non-witch grown-up, beach), he had only one eye, decided to leave him, click at the signpost only, castle someone had made, Sam says Teddy never Mr Buttons, parents arrive bringing ice cream before the shop round, no long abandonment.
+if(bk==='teddy'&&s.plan&&s.plan.place==='beach'){const T212=P.join(' ');
+if(/only has one button eye/.test(T212))add('212 only has one button eye stands',k);
+if(s.plan.transport==='boat'&&!/decided to leave him in the little boat to dry out/.test(T212))add('212 decided to leave missing',k);
+if(!/castle that someone had made/.test(T212))add('212 castle someone had made missing',k);
+if(/I made the (?:castle and the little bed|little bed) for Mr Buttons/.test(T212))add('212 Sam says Mr Buttons',k);
+if(!/I made the (?:castle and the little bed|little bed) for Teddy too/.test(T212))add('212 Sam Teddy missing',k);
+if(/gone a long time|Sorry we took so long|go for more ice creams/.test(T212))add('212 long abandonment stands',k);
+if(!/parents came to find him, bringing an ice cream for him/.test(T212))add('212 parents bringing ice cream missing',k);
+const shop212=P.findIndex(t212=>/ice creams were called for/.test(t212)),par212=P.findIndex(t212=>/bringing an ice cream for him/.test(t212));
+if(shop212>=0&&par212>shop212)add('212 parents arrive after shop round',at(par212));
+if(s.plan.papa){const clicks212=P.map((t212,i212)=>/clicked (?:her|his) fingers/.test(t212)?i212:-1).filter(i212=>i212>=0);
+const sign212=P.findIndex(t212=>/A signpost stood there\./.test(t212));
+if(clicks212.length!==1)add('212 click count '+clicks212.length,k);
+else if(sign212>=0&&clicks212[0]!==sign212&&!/clicked (?:her|his) fingers to the rhythm/.test(P[clicks212[0]]))add('212 click not at signpost',at(clicks212[0]));}
+}}
+{ // 213: V4.165 - Laurence: Sam's parents' delay explained, long queue at the ice-cream place because hard to get the ice cream you want.
+if(bk==='teddy'&&s.plan&&s.plan.place==='beach'){const T213=P.join(' ');
+if(!/long queue at the ice-cream place/.test(T213))add('213 long queue missing',k);
+if(!/queue was long because it is hard to get the ice cream you want/.test(T213))add('213 queue reason missing',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

@@ -1238,3 +1238,18 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - P23-P25: to celebrate getting Mr Buttons back, Mama started to sing a happy dance song and all the children got up to dance (Sam in the middle, bumping, laughing stands); the tidy paragraph after the dance is cut; after the dance, breathless, they all sat in the sand for a rest, then will-you-be-my-friend.
 - P26: Sam's parents return, apologise for taking a long time because it was hard to make themselves understood getting the ice creams; the rowing boat is theirs; Mama and they start talking about boats; then they go for more ice creams for everyone, everyone eats together, tomorrow arranged. Raspberry nipple stands.
 - Improver prompt carries the whole shape; guard state check class 211.
+
+### V4.164 — Laurence teddy reader notes (2026-12-15)
+- P1/P4 verified standing: they loved to go out on adventures; while they were getting ready.
+- P2: Mama always wore a black dress, and people thought she might be a Fairy (female non-witch grown-up, beach teddy; Gina's witch dress beat unchanged, never doubled).
+- P5: he had only one eye.
+- P8: so, they decided to leave him in the little boat to dry out.
+- P14: when they see the signpost is the moment Mum clicks her fingers; the click moves there from the puffing-up, exactly one, beside the magic sign.
+- P15: a castle that someone had made.
+- P20 knowledge class: Sam would not know the bear's name; in his speech he says Teddy, never Mr Buttons (beach and generic Sam tellings).
+- P23 timeline honest: Sam's parents turn up straight after the dance/choosing, bringing an ice cream for him; they cannot abandon him for such a long time (he has already taken a teddy, made a castle, gone to sleep). Raspberry nipple, rowing boat and boats talk stand there; then Mama's deaf-shopkeeper round for the others; everyone eats together; tomorrow arranged. No gone-a-long-time, no second more-ice-creams trip.
+- Improver prompt carries it; guard state check class 212.
+
+### V4.165 — Laurence teddy note (2026-12-15)
+- Sam's parents' delay explained: sorry we were so long, a long queue at the ice-cream place, and the queue was long because it is hard to get the ice cream you want there (deaf shopkeeper, hard to make themselves understood). Fitted both beach teddy parents-arrival variants; parents still arrive straight after dance/choosing bringing Sam's ice cream, raspberry nipple stands.
+- Improver prompt carries it; guard state check class 213.
