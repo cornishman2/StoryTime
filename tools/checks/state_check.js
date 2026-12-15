@@ -1500,7 +1500,9 @@ const T219=P.join(' ');
 if(/Mr Claws/.test(T219)&&/Father Christmas|Santa|delivers presents|busy in December because/.test(T219))add('219 Mr Claws confirmed/December explained',k);
 if(/Mr Claws/.test(T219)&&!/Ho ho ho/.test(T219))add('219 Mr Claws without Ho ho ho intro',k);
 if(/Mr Claws/.test(T219)&&/very long nails|hand with long nails/.test(T219))add('219 Mr Claws long nails noticed',k); // V4.172: no long nails to be seen
-if(/Mr Claws/.test(T219)&&!/A maybe\?/.test(T219))add('219 baby/maybe beat missing',k); // V4.173 Laurence beat, unexplained
+if(/Mr Claws/.test(T219)&&!/Right back to when I was a maybe\. He has always been grown up\./.test(T219))add('219 maybe/always-grown-up beat missing',k); // V4.174 Laurence: Gina says maybe, not baby; Mr Claws was not young then, always grown up; children confused, unexplained
+if(/Mr Claws/.test(T219)&&/when I was a baby|A maybe\?/.test(T219))add('219 baby/maybe mishearing stands',k);
+if(/Mr Claws/.test(T219)&&/since they were children/.test(T219))add('219 Mr Claws young then stands',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&/Mr Claws/.test(T219)&&/said Clem|Clem said|Clem sang|magic beach|scuttled sideways home/.test(T219))add('219 Clem talks beside Mr Claws treasure beach',k);
 }
 { // 220: V4.173 - Gina is a friend looking after the children today, not their mum, not living there (Laurence 2026-12-15); no bolted cross return; no So They.

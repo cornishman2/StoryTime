@@ -1304,3 +1304,7 @@ Mr Claws gives the treasure-beach tour too (Laurence): Papa or Gina's very old f
 
 ## V4.173 (2026-12-15) — Gina a friend looking after them
 Gina is a friend of the family looking after the children today, never their mum and never living in their house: introduction fitted, no bedroom of hers in the home furniture. Cross-and-hungry trait return rests where no real setback stands, never bolted in at the find. Pronoun pass: So/And/But they, lower case. Guard 220. Mr Claws meeting beat (Laurence): children ask how long Gina has known him, he seems very old; right back to when I was a baby; a maybe? Confused, story moves swiftly on, joke unexplained.
+
+
+## V4.174 (2026-12-15) — Gina says maybe
+Gina herself says "Right back to when I was a maybe. He has always been grown up" — maybe, not baby, and not a child mishearing her; Mr Claws was not young then. The children are confused, nobody explains it, and the story moves swiftly on. Improver prompt carries it; guard 219 fitted.
