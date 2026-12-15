@@ -7,7 +7,7 @@
 // after the guide's goodbye with the Home sign true, sentence cap 22 with
 // short sentences at the low point, parent note pausing to predict.
 const J = {
-  teddy: { want: /have to find .* before bedtime/, cost: /tonight will feel all wrong/, second: /followed the footprints the wrong way|looked in every obvious place/, low: /Nobody laughed this time/, callback: /backwards first had taught|not been confusing/, words: ['hushed', 'cherished', 'missing', 'confusing'] },
+  teddy: { want: /have to find .* before bedtime/, cost: /tonight will feel all wrong/, second: null, low: null, callback: null, words: [] }, // V4.163: Laurence deleted the bolted tries; teddy jeopardy arises from the search itself,
   treasure: { want: /follow every clue properly/, cost: /stayed hidden for another hundred years/, second: /counted the ten steps backwards/, low: /looked like somebody's joke/, callback: /Counting backwards first had taught/, words: ['glimmering', 'keepsake', 'ancient', 'exactly'] },
   duckling: { want: /find her mummy before dark/, cost: /much too small for the dark/, second: /called out loudly/, low: /Complete silence/, callback: /silence after shouting had taught/, words: ['downy', 'rippling', 'trembling', 'silence'] },
   lullaby: { want: /whole song tonight/, cost: /nobody here will sleep properly/, second: /left a gap where the last one belonged/, low: /gap stayed empty/, callback: /empty gap had shown/, words: ['melody', 'drowsy', 'lingering', 'empty'] },
@@ -15,17 +15,17 @@ const J = {
   den: { want: /den we can really sit in/, cost: /pile of pieces again/, second: /biggest crooked pieces up first/, low: /It will never stand/, callback: /Sorting the crooked pieces first/, words: ['sturdy', 'shelter', 'crooked', 'sorted'] },
   alien: { want: /get Pling home tonight/, cost: /she will be stranded here/, second: /searched close by first/, low: /gone for good/, callback: /Searching close by first/, words: ['luminous', 'voyage', 'distant', 'signal'] }
 };
-const TRY1 = { teddy: /Tiptoe-quiet was the way/, treasure: /Too heavy for one/, duckling: /Hurrying muddles everything/, lullaby: /The last note is a sleepy note/, trick: /A bow was not enough|Counting stones was too easy/, den: /Wibble, wobble went the den/, alien: /Antennae dance/ };
+const TRY1 = { teddy: null, treasure: /Too heavy for one/, duckling: /Hurrying muddles everything/, lullaby: /The last note is a sleepy note/, trick: /A bow was not enough|Counting stones was too easy/, den: /Wibble, wobble went the den/, alien: /Antennae dance/ };
 function detect(story) {
   const faults = []; const P = story.paras || []; const adv = story.adventure || (story.plan && story.plan.problem);
   const j = J[adv]; if (!j) return faults;
   if (story.error) faults.push({ cls: 'error', para: 0, detail: String(story.error).slice(0, 120) });
   const idx = re => P.findIndex(p => re.test(p) && !/^🤔/.test(p));
-  const wi = idx(j.want), si = idx(j.second), t1 = idx(TRY1[adv]);
+  const wi = idx(j.want), si = j.second ? idx(j.second) : -1, t1 = TRY1[adv] ? idx(TRY1[adv]) : -1;
   if (wi < 0) faults.push({ cls: 'no-want', para: 0, detail: '' });
   if (idx(j.cost) < 0) faults.push({ cls: 'no-cost', para: 0, detail: '' });
-  if (si < 0) faults.push({ cls: 'no-second-try', para: 0, detail: '' });
-  else {
+  if (j.second && si < 0) faults.push({ cls: 'no-second-try', para: 0, detail: '' });
+  else if (si >= 0) {
     if (wi > si) faults.push({ cls: 'want-after-second-try', para: si + 1, detail: '' });
     if (t1 >= 0 && si > t1) faults.push({ cls: 'second-try-after-first', para: si + 1, detail: '' });
     if (!j.low.test(P[si])) faults.push({ cls: 'no-low-point', para: si + 1, detail: '' });
@@ -37,7 +37,7 @@ function detect(story) {
   }
   if (adv === 'treasure' && si >= 0) { const dig = idx(/felt something hard/); if (dig >= 0 && si > dig) faults.push({ cls: 'treasure-second-try-after-dig', para: si + 1, detail: '' }); }
   if (adv === 'den' && si >= 0) { const built = idx(/began with .*for the walls|set the rocks .*in a ring/); if (built >= 0 && si > built) faults.push({ cls: 'den-second-try-after-build', para: si + 1, detail: '' }); }
-  if (idx(j.callback) < 0) faults.push({ cls: 'no-callback', para: 0, detail: '' });
+  if (j.callback && idx(j.callback) < 0) faults.push({ cls: 'no-callback', para: 0, detail: '' });
   for (const w of j.words) {
     const hits = P.filter(p => new RegExp('\\b' + w + '\\b', 'i').test(p)).length;
     if (hits < 2) faults.push({ cls: 'rich-word-not-repeated-' + w, para: 0, detail: hits + ' paras' });

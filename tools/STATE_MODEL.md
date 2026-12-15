@@ -1223,3 +1223,18 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Found boat, look in it: generic teddy telling seats helper datum and both failed tries before the footprints reach the boat/snug; between boat paragraph and solve only the listener question may stand, and the solve opens "They looked inside the old rowing boat at once." Museum/river bespoke tellings keep their staged deduction.
 - Improver prompt carries all five; guard state check class 210; age8 detector rich word missing.
 - Names to pronouns (Laurence, same notes): engine-wide, a repeated name (or the hero group) becomes a pronoun only where that person was mentioned in the sentence just before (group: paragraph just before), no other person of the same pronoun stands there or before the name in this sentence, and the name is a plain subject or object - never a speaker tag, inside speech, a vocative, a sign, an introduction, a list or a first mention. Any doubt, the name stands. Improver prompt carries it.
+
+### V4.163 — Laurence teddy reader notes (2026-12-15)
+- P3: but negates what went before it, so the tidy trait stands without it: if something got lost, they were very unhappy.
+- P4: last sentence cut in the beach telling; he only has one button eye (premise, beach and generic).
+- P5: Mama had noticed Noah had been a bit quiet in the last few days; as they were leaving, he stopped at the gate.
+- P6: at the town harbour, tied to the harbour wall, floated Mama's motor boat; an unusual way to travel to the beach, but it was fun.
+- P7: the dolphin made a big splash as it re-entered the water.
+- P10: to their horror, Mr Buttons was gone; in his place was a shiny pebble; small, childlike footprints.
+- P11/P20: she called it a tiptoe song, but it was fun to chant it very loudly; chanted very loudly at both appearances; Mama led the way, still chanting the song.
+- P15: the peeped-in sentence deleted.
+- P18/P19 deleted: they are terrible. Class: do not add text just to get the jeopardy up, it does not work; jeopardy must arise from the story itself. Both bolted teddy tries and their callback are gone, and the cherished rich-word stuff with them; detectors and guards 204/205/208 exempt teddy, guard 211 forbids their return. Other adventures' tries stand where they arise from their own datum, for Laurence to judge in their own reads.
+- P22: they looked inside the boat; Sam tells them his name during the apology, unnamed before it; his breathing goes in and out.
+- P23-P25: to celebrate getting Mr Buttons back, Mama started to sing a happy dance song and all the children got up to dance (Sam in the middle, bumping, laughing stands); the tidy paragraph after the dance is cut; after the dance, breathless, they all sat in the sand for a rest, then will-you-be-my-friend.
+- P26: Sam's parents return, apologise for taking a long time because it was hard to make themselves understood getting the ice creams; the rowing boat is theirs; Mama and they start talking about boats; then they go for more ice creams for everyone, everyone eats together, tomorrow arranged. Raspberry nipple stands.
+- Improver prompt carries the whole shape; guard state check class 211.
