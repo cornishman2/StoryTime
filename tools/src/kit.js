@@ -751,8 +751,8 @@ const KIT_LITTLE = {
             inPlace: "in Kenya",
             trainStop: "at the little station in Kenya",   // V4.86: a train arrives at the place's station (Laurence's second Treasure Hunt pass: trains stop at stations)
             water: "the watering hole",
-            helper: "Mama Tembo, the wise old elephant",
-            helperShort: "Mama Tembo",
+            helper: "Tembo, the wise old elephant",
+            helperShort: "Tembo",
             seed: [
                 "Nearby lived {helper}. {HShe} was standing in the shade of the big acacia tree. {HShe} knew {place} well, and {hshe} led the way."
             ],   // V4.44: P1 - a place-flavoured seed of this place's own (the polish study): the helper is met in her place, never promising help (class 38 stands)
@@ -1315,7 +1315,7 @@ const KIT_LITTLE = {
         thomas: "Pyjamas", tilly: "Lily", timothy: "Sympathy", toby: "Wobbly",
         tom: "Pom-pom", tommy: "Tummy", tyler: "Smiler", victoria: "A story, ah", violet: "Pilot",
         willow: "Pillow", zack: "Quack", zach: "Quack", zara: "Tiara", zoe: "Snowy",
-        papa: "Paper", mama: "Llama", mummy: "Tummy", daddy: "Paddy", mum: "Plum", dad: "Lad",
+        papa: "Paper", mummy: "Tummy", daddy: "Paddy", mum: "Plum", dad: "Lad",
         grandad: "Grand hat", grandpa: "Grandma", granny: "Cranny", nanna: "Banana"
     },
     lifeStock: {   // V4.127: LIFE STOCK (Laurence's direction, 2026-12-12, all true) - small dangers on the way, lost things travelling into the future, Friday-swimming ears, and the Magic Diary. Drawn occasionally, never every telling; fitted honestly to place, transport and cast, or the beat rests. The grown-up along earns the looking-after: catching, plastering, mending, lifting out of the way, getting between the children and the danger. Nothing here steals the guide's tour or the child's solve: dangers live on the way, lost things live at the rushed leaving. {A} and {B} are the first and second child, fitted by the engine with their pronouns; every other token is the story's own.
@@ -1431,7 +1431,7 @@ const KIT_LITTLE = {
             soloText: "{A} groaned about the shoes. {Ahe} groaned about the coat too. {papa} put on {papaHis} crossest face. \"Right,\" {papaHe} said. \"That is quite enough groaning.\" {PapaHe} wiggled {papaHis} fingers. \"They laugh, or I make them laugh!\" The tickling would not stop at once. It went on and on. Groans turned into giggles. Giggles turned into squeals. \"Stop!\" laughed {A}. \"I am laughing!\" {papa} stopped at last, grinning."
         },
         insist130: [   // V4.130: CHILD INSISTENCES (Laurence, 2026-12-12) - minor things, a minor explosion, and the grown-up mends it as families do. Never mocking: the insistence is part of who the child is, like the stubborn-but truth. The red cup is Helen's, true: about three, any drink in a red cup with a top, filled to the very top, and the family still reminds her thirty years later.
-            { key: 'redcup', seat: 'leaving', text: "{papa} poured {A} a drink. It was in a blue cup. {A} looked at it. \"No!\" {Ahe} said. \"Cup with a top, filled up to the top!!\" {papa} did not argue. {PapaHe} found the red cup with a top. {PapaHe} filled it right up to the top. {A} drank happily through the top. \"There,\" said {papa}. \"Red cup. Top on. Filled to the top.\" {A} nodded. That was exactly right." },
+            { key: 'redcup', seat: 'leaving', text: "{papa} poured {A} a drink. It was in a blue cup, and it was only three quarters full. {A} looked at it. {Ahe} pushed it away. \"No!\" {Ahe} said. \"Cup with a top, filled up to the top!!\" {papa} did not argue. {PapaHe} found the red cup with a top. {PapaHe} filled it right up to the top. {A} drank happily through the top. \"There,\" said {papa}. \"Red cup. Top on. Filled to the top.\" {A} nodded. That was exactly right." },
             { key: 'laceups', seat: 'leaving', text: "{papa} put out {A}'s shoes. They had sticky straps. {A} shook {Ahis} head. \"Lace-up shoes,\" {Ahe} said. \"Only lace-up shoes.\" {papa} found the lace-up shoes. {PapaHe} did the laces up, twice. {A} stamped once, to try them. \"Good,\" {Ahe} said. \"These ones know the way.\"" },
             { key: 'pinkcoat', seat: 'leaving', text: "{papa} held out a smart new coat. {A} shook {Ahis} head. {Ahe} wanted the baggy pink coat. It was years old. The sleeves came over {Ahis} hands. \"That one,\" {Ahe} said. \"Only that one.\" {papa} helped {Ahim} into the pink coat. The sleeves flapped like little wings. {A} smiled inside it. \"Now I am ready,\" {Ahe} said." },
             { key: 'lefthand', seat: 'way', transports: ['none'], text: "On the path, {papa} held out {papaHis} hand. {A} took it with {Ahis} right hand. Then {Ahe} stopped. \"No,\" {Ahe} said. \"Left hand only.\" {Ahe} swapped hands at once. {papa} swapped too, without a fuss. \"Left hand it is,\" {papaHe} said. And on they went, hand in left hand." },
@@ -4785,7 +4785,7 @@ const KIT_LITTLE = {
             "{Name} did not like waiting. Waiting felt much too slow. But {he} could wait for something worth waiting for.",
             "Sometimes {Name} liked to be in charge. {He} told other people what to do. But {he} did not mind being told, either.",
             "Sometimes {Name} felt shy with new people. {He} stayed quiet until things felt safe. But with people {he} knew, {he} never stopped talking.",
-            "{Name} did not always listen. Interesting things pulled at {his} eyes. But that was because {he} was looking at something wonderful.",
+            "{Name} sometimes missed what people said. {He} was watching a beetle, or a boat, or a cloud. But {he} always said, 'Say it again, please.'",   // V4.169: Laurence - pulling at eyes meaningless, whole section poor; trait must work in a scene
             "{Name} sometimes dawdled, looking at everything. Interesting things stopped {him} still. But {he} always noticed the best things first.",
             "{Name} could be very silly sometimes, especially at bath time. But {he} knew the difference between silly and unkind.",
             "{Name} asked questions about everything. Sometimes the questions never stopped. But {he} really wanted to know.",

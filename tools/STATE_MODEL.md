@@ -1275,3 +1275,11 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - Dress colour fitted to magic kind extends to beach Treasure (light-coloured/Fairy, black/witch).
 - Clem talking flagged, not silently killed: this is the magic beach, where crabs could talk; whether Treasure's Clem should go the way of teddy's real crab is Laurence's reader decision.
 - Improver prompt carries it; guard state check class 216.
+
+### V4.169 — Mum, not Mama (2026-12-15)
+- Laurence: "Can you not write Mama, I don't think it is used in the UK. Mum is better, but use a name if you can."
+- A grown-up entered as Mama is written as Mum in stories (introduction, signpost safe sign, click, whisper, parent-note seats all read the one name); a named grown-up keeps her name (Gina stands). Papa stands, flagged for Laurence only.
+- Helper Mama Tembo is now Tembo, the wise old elephant; the mama/Llama mishearing rests (Mum/Plum stands).
+- Improver prompt: never write Mama; Mum, or her own name. Guard state check class 217.
+- Treasure note folded in: the not-listening trait ("Interesting things pulled at their eyes") is cut as meaningless and poor; replaced with missing what people said while watching a beetle, a boat or a cloud, and always saying "Say it again, please" - and its return does that in the tour scene. Class: trait returns must work in the scene, never tacked on.
+- P5 red cup: the drink arrives in a blue cup, only three quarters full; the child looks and pushes it away before the shout - insistence cause and reaction shown.

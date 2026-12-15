@@ -1158,7 +1158,7 @@ if(!/"I think he thinks he is pantomime," said Gina\./.test(T164))add('164 Gina 
 if(!/Perhaps it came from a witch," she whispered\./.test(T164)||!/Goodnight[^.]*\.$/.test(s164.paras[s164.paras.length-1].trim()))add('164 the witch whisper or the goodnight last does not stand','gina');
 if(/used to be a (Fairy|Wizard)|Perhaps it came from a (fairy|wizard)/.test(T164))add('164 the general rule overrode the recorded kind','gina');
 set164('Mama','she','');const s164b=buildStory({heroes:['kid:k1','kid:k2'],papa:true,friend:null,problem:'trick',place:'river',transport:'bike',ending:'sleep',naughty:null}),T164b=s164b.paras.join(' ');
-if(!/Some people thought that Mama used to be a Fairy\./.test(T164b)||!/Perhaps it came from a fairy," she whispered\./.test(T164b))add('164 the general fairy rule does not stand with no kind recorded','mama');
+if(!/Some people thought that Mum might be a Fairy\./.test(T164b)||/\bMama\b/.test(T164b)||!/Perhaps it came from a fairy," she whispered\./.test(T164b))add('164 the general fairy rule does not stand with no kind recorded','mum');
 // V4.118: the World picker itself - grown-ups only, every choice drawn, "As usual" clears back to the general rule, and the kind rides in the settings snapshot Repair reads.
 const keepChildren164=JSON.stringify(S.children),keepOpen164=openPerson,keepPart164=openPart;
 try{S.children.forEach(c=>{c.along=false});const adult164={id:'magic164',name:'Gina',pron:'she',age:'adult',adult:true,along:true,pet:{name:'',kind:'puppy',pron:'he'},limit:0,powers:[],friends:[],pics:[]};S.children.push(adult164);openPerson=adult164.id;openPart='about';
@@ -1457,7 +1457,7 @@ if(/light-coloured dress/.test(T214)&&/might be a witch/.test(T214))add('214 lig
 if(s.plan.papa&&/might be a Fairy/.test(T214)&&!/always wore a light-coloured dress\. Some people thought/.test(T214))add('214 Fairy light-coloured dress missing',k);
 if(s.plan.papa&&/might be a witch/.test(T214)&&!/always wore a black dress/.test(T214))add('214 witch black dress missing',k);
 if(/RASPBERRY RIPPLE!/.test(T214))add('214 raspberry shouted at parents',k);
-if(s.plan.papa&&/raspberry nipple/.test(T214)&&!/\"Raspberry ripple\?\" said /.test(T214))add('214 Mama raspberry ripple question missing',k);
+if(s.plan.papa&&/raspberry nipple/.test(T214)&&!/\"Raspberry ripple\?\" said /.test(T214))add('214 Mum raspberry ripple question missing',k);
 if(!s.plan.papa&&/raspberry nipple/.test(T214)&&!/\"Raspberry ripple\?\" said Sam\./.test(T214))add('214 Sam raspberry ripple question missing',k);
 }}
 { // 215: V4.167 - Laurence teddy notes: rowing boat exchange, shop short walk, sprinkles poured, clear Sandy Cove/Motor Boat signpost no footprints swap, Mama followed sign, tired big hug bed cuddle close.
@@ -1477,9 +1477,14 @@ if(bk==='treasure'&&s.plan&&s.plan.place==='beach'){const T216=P.join(' ');
 if(/counted the ten steps backwards|tried to pull it out all alone|hundred years, under a stone/.test(T216))add('216 bolted treasure try stands',k);
 if(/magic, or whatever it was, seemed to work/.test(T216))add('216 magic announced',k);
 if(/close to the station/.test(T216))add('216 station seed stands',k);
-if(/(?:Mama|Papa|Gina) felt something hard/.test(T216))add('216 grown-up finds chest',k);
+if(/(?:Mum|Papa|Gina) felt something hard/.test(T216))add('216 grown-up finds chest',k);
 if(/Clem wound it up|Clem had a chocolate coin/.test(T216))add('216 Clem hands/chocolate',k);
 if(/had had a lovely day, and a lovely adventure/.test(T216))add('216 farewell announced',k);
 }}
+{ // 217: V4.169 - Laurence: do not write Mama, not used in the UK; Mum where role, name where named.
+const T217=P.join(' ');
+if(/\bMama\b/.test(T217))add('217 Mama stands in story',k);
+if(s.plan&&s.plan.papa==='Mama')add('217 plan papa is Mama',k);
+}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
