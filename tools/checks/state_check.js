@@ -1499,6 +1499,8 @@ if(s.plan&&s.plan.place==='beach'&&s.plan.transport==='boat'&&!/boat cut quickly
 const T219=P.join(' ');
 if(/Mr Claws/.test(T219)&&/Father Christmas|Santa|delivers presents|busy in December because/.test(T219))add('219 Mr Claws confirmed/December explained',k);
 if(/Mr Claws/.test(T219)&&!/Ho ho ho/.test(T219))add('219 Mr Claws without Ho ho ho intro',k);
+if(/Mr Claws/.test(T219)&&/very long nails|hand with long nails/.test(T219))add('219 Mr Claws long nails noticed',k); // V4.172: no long nails to be seen
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&/Mr Claws/.test(T219)&&/said Clem|Clem said|Clem sang|magic beach|scuttled sideways home/.test(T219))add('219 Clem talks beside Mr Claws treasure beach',k);
 }
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
