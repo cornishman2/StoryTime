@@ -1356,10 +1356,10 @@ if((pl197.home==='charity'||pl197.home==='van')&&!/^papa$/i.test(String(pl197.pa
 if(/came to stay with (Mama|Mum|Mom|Mother)\b|grown-up .* was staying with/.test(T197)&&!/^papa$/i.test(String(pl197.papa||'')))add('197 staying with a grown-up who is not Papa',k);
 if(bk==='teddy'&&pl197.place==='beach'&&pl197.papa&&pl197.worry128!=='bestfriend+payoff')add('197 beach teddy worry is not friendship with payoff',k+': '+pl197.worry128);
 if(bk==='teddy'&&pl197.place==='beach'&&(pl197.heroes||[]).some(h=>String(h).startsWith('kid:'))&&!/tidy child/.test(T197))add('197 beach teddy loses tidy children',k)}
-{ // 198: V4.149 - Laurence: Mum buys the ice creams, the deaf shopkeeper mishears every flavour staged bigger with the children shouting the real words, never mocked; Sam's parents late, difficulty buying his flavour, raspberry nipple shouted right to ripple.
+{ // 198: V4.149 - Laurence: Mum buys the ice creams, the deaf shopkeeper mishears every flavour staged bigger with the children shouting the real words, never mocked; Sam's parents late, difficulty buying his flavour, raspberry nipple corrected gently by Mama asking 'Raspberry ripple?', no child shouting at Sam's parents.
 const T198=P.join(' '),pl198=s.plan||{};
 if(bk==='teddy'&&pl198.place==='beach'&&pl198.papa&&(pl198.heroes||[]).filter(h=>String(h).startsWith('kid:')).length>1){
- for(const w of ['Manilla','straw hat','Wrinkles','Tango','Blue Dairy','blue cherry','Cherries are red','skint','raspberry nipple','RASPBERRY RIPPLE']) if(!T198.includes(w)) add('198 ice-cream mishearing missing: '+w,k);
+ for(const w of ['Manilla','straw hat','Wrinkles','Tango','Blue Dairy','blue cherry','Cherries are red','skint','raspberry nipple','Raspberry ripple?']) if(!T198.includes(w)) add('198 ice-cream mishearing missing: '+w,k);
  if(/buy ice creams for everyone/.test(T198)) add('198 Sam parents buy everyone, Mum round lost',k)}}
 { // 199: V4.150 - class 7 unused introductions: an introduced trait/feature returns later or it does not stand. Taste items exempt: Gina counting/homework, hawthorn berries.
 const rows199=[[/could be stubborn/,/stubborn|overtired/],[/tiny rainbows sprang up/,/tiny rainbows/],[/silver horn that glowed/,/\bhorn\b/],[/nose that could sniff out anything/,/\bsniff/],[/bunk beds/,/\bbunk\b/],[/Animal Hospital charity shop/,/charity-shop toys/],[/asked questions about everything/,/asked questions/],[/sometimes dawdled/,/dawdl/]];
@@ -1426,10 +1426,10 @@ if(s.plan.ending==='dance'&&!/started to sing a happy dance song\. All the child
 if(/put everything back tidy/.test(T211))add('211 tidy paragraph stands',k);
 if(s.plan.papa&&s.plan.transport==='boat'&&!/At the town harbour, tied to the harbour wall, floated .*'s motor boat\. It was an unusual way to travel to the beach, but it was fun\./.test(T211))add('211 town harbour boat missing',k);
 if(!/hard to make ourselves understood when we were getting the ice creams/.test(T211))add('211 parents understood apology missing',k);
-if(!/That is our rowing boat/.test(T211))add('211 parents rowing boat missing',k);
+if(!/This is our rowing boat/.test(T211))add('211 parents rowing boat missing',k);
 if(s.plan.papa&&!/started talking about boats/.test(T211))add('211 talking about boats missing',k);
 }}}
-{ // 212: V4.164 - Laurence teddy notes: black dress intro (female non-witch grown-up, beach), he had only one eye, decided to leave him, click at the signpost only, castle someone had made, Sam says Teddy never Mr Buttons, parents arrive bringing ice cream before the shop round, no long abandonment.
+{ // 212: V4.164/V4.166 - Laurence teddy notes: dress colour fitted to magic kind (light-coloured/Fairy, black/witch, beach), he had only one eye, decided to leave him, click at the signpost only, castle someone had made, Sam says Teddy never Mr Buttons, parents arrive bringing ice cream before the shop round, no long abandonment.
 if(bk==='teddy'&&s.plan&&s.plan.place==='beach'){const T212=P.join(' ');
 if(/only has one button eye/.test(T212))add('212 only has one button eye stands',k);
 if(s.plan.transport==='boat'&&!/decided to leave him in the little boat to dry out/.test(T212))add('212 decided to leave missing',k);
@@ -1449,6 +1449,28 @@ else if(sign212>=0&&clicks212[0]!==sign212&&!/clicked (?:her|his) fingers to the
 if(bk==='teddy'&&s.plan&&s.plan.place==='beach'){const T213=P.join(' ');
 if(!/long queue at the ice-cream place/.test(T213))add('213 long queue missing',k);
 if(!/queue was long because it is hard to get the ice cream you want/.test(T213))add('213 queue reason missing',k);
+}}
+{ // 214: V4.166 - Laurence: black dress with a witch, light-coloured dress with a Fairy; Noah does not shout at Sam's parents, Mama asks 'Raspberry ripple?'
+if(bk==='teddy'&&s.plan&&s.plan.place==='beach'){const T214=P.join(' ');
+if(/black dress/.test(T214)&&/might be a Fairy/.test(T214))add('214 black dress with Fairy',k);
+if(/light-coloured dress/.test(T214)&&/might be a witch/.test(T214))add('214 light-coloured dress with witch',k);
+if(s.plan.papa&&/might be a Fairy/.test(T214)&&!/always wore a light-coloured dress\. Some people thought/.test(T214))add('214 Fairy light-coloured dress missing',k);
+if(s.plan.papa&&/might be a witch/.test(T214)&&!/always wore a black dress/.test(T214))add('214 witch black dress missing',k);
+if(/RASPBERRY RIPPLE!/.test(T214))add('214 raspberry shouted at parents',k);
+if(s.plan.papa&&/raspberry nipple/.test(T214)&&!/\"Raspberry ripple\?\" said /.test(T214))add('214 Mama raspberry ripple question missing',k);
+if(!s.plan.papa&&/raspberry nipple/.test(T214)&&!/\"Raspberry ripple\?\" said Sam\./.test(T214))add('214 Sam raspberry ripple question missing',k);
+}}
+{ // 215: V4.167 - Laurence teddy notes: rowing boat exchange, shop short walk, sprinkles poured, clear Sandy Cove/Motor Boat signpost no footprints swap, Mama followed sign, tired big hug bed cuddle close.
+if(bk==='teddy'&&s.plan&&s.plan.place==='beach'&&s.plan.papa){const T215=P.join(' ');
+if(!/This is our rowing boat/.test(T215))add('215 rowing boat line missing',k);
+if(!/I like it/.test(T215)||!/over there is our motor boat/.test(T215))add('215 motor boat exchange missing',k);
+if(/ice-cream shop (?:was|is) just over there/.test(T215))add('215 shop just over there stands',k);
+if(/tiny rain waiting to fall/.test(T215))add('215 sprinkles tiny rain stands',k);
+if(/signs had swapped round|Footprints do not swap/.test(T215))add('215 swapped signpost stands',k);
+if(!/One sign said Sandy Cove\. The other sign said (?:Motor Boat|Home)\./.test(T215))add('215 clear signpost missing',k);
+if(!/followed the sign to take them to the (?:motor boat|way home)/.test(T215))add('215 followed sign missing',k);
+if(s.plan.ending==='dance'&&!/(?:were|was) tired and .* was safe\. .* gave (?:them|him|her) a big hug and put (?:them|him|her) to bed\./.test(T215))add('215 tired hug bed close missing',k);
+if(s.plan.ending==='dance'&&!/cuddled .* as (?:she|he) was falling asleep/.test(T215))add('215 cuddle falling asleep missing',k);
 }}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

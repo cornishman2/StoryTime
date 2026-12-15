@@ -50,7 +50,7 @@ const CATS=[
  ['bunk-beds',/bunk beds/,/bunk|made a camp|van night/],
  // Gina (counting = taste flag)
  ['TASTE-gina-homework',/spotted mistakes in children.s homework/,/homework/],
- ['gina-black-dress',/always wore a black dress|black dress/,/black dress|same dress/,true],
+ ['dress-colour-kind',/always wore a (?:black|light-coloured) dress|black dress/,(?:black|light-coloured) dress|same dress/,true],
  ['gina-rings',/fancy rings/,/counted them|turned one round|From a friend/,true],
  ['gina-jackets',/leather jacket/,/leather jacket|elephants.*teapot|teapot.*elephant/,true],
  // taste flags

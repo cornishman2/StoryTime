@@ -1253,3 +1253,17 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 ### V4.165 — Laurence teddy note (2026-12-15)
 - Sam's parents' delay explained: sorry we were so long, a long queue at the ice-cream place, and the queue was long because it is hard to get the ice cream you want there (deaf shopkeeper, hard to make themselves understood). Fitted both beach teddy parents-arrival variants; parents still arrive straight after dance/choosing bringing Sam's ice cream, raspberry nipple stands.
 - Improver prompt carries it; guard state check class 213.
+
+### V4.166 — Laurence teddy notes (2026-12-15)
+- P2 dress colour fitted to magic kind as a class: a black dress belongs with a witch; a Fairy wears a light-coloured dress. Beach teddy Mama (Fairy) always wore a light-coloured dress, and people thought she might be a Fairy; a witch-kind grown-up there always wore a black dress, and people thought she might be a witch. Never black dress and Fairy together, never light-coloured dress and witch together. Gina's black-dress beat stands, witch-kind only.
+- P23 Noah does not shout at Sam's parents as soon as they turn up. Their raspberry nipple is met gently: "Raspberry ripple?" said Mama (the grown-up along; Sam himself asks where no grown-up came), then Sam licks it and says just right. The deaf shopkeeper's counter shouting stands, staged bigger, where shouting is the game.
+- Improver prompt carries both; guard state check class 214, class 198 fitted.
+
+### V4.167 — Laurence teddy reader notes (2026-12-15)
+- P23: "This is our rowing boat," said Sam's dad. "I like it," said Mama. She pointed. "And over there is our motor boat." Then the grown-ups talk about boats.
+- P24: the ice-cream shop was just a short walk away.
+- P25: he finally understood and poured sprinkles all over the ice-cream.
+- P30: the signpost section was confusing. On the way back one sign says Sandy Cove, the other Motor Boat (Home where no boat was arrived by); the footprints stuff is removed there and no swapped signs stand in this telling.
+- P31: Mama followed the sign to take them to the motor boat.
+- P34: the children were tired and Mr Buttons was safe. Mama gave them a big hug and put them to bed. Evie cuddled Mr Buttons as she was falling asleep. The whispered magic question and goodnight-last stand after it.
+- Improver prompt carries it; guard state check class 215, class 211 fitted.
