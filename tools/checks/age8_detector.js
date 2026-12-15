@@ -7,7 +7,7 @@
 // after the guide's goodbye with the Home sign true, sentence cap 22 with
 // short sentences at the low point, parent note pausing to predict.
 const J = {
-  teddy: { want: /have to find .* before bedtime/, cost: /tonight will feel all wrong/, second: /followed the footprints the wrong way|looked in every obvious place/, low: /Nobody laughed this time/, callback: /backwards first had taught|not been confusing/, words: ['hushed', 'cherished', 'forlorn', 'confusing'] },
+  teddy: { want: /have to find .* before bedtime/, cost: /tonight will feel all wrong/, second: /followed the footprints the wrong way|looked in every obvious place/, low: /Nobody laughed this time/, callback: /backwards first had taught|not been confusing/, words: ['hushed', 'cherished', 'missing', 'confusing'] },
   treasure: { want: /follow every clue properly/, cost: /stayed hidden for another hundred years/, second: /counted the ten steps backwards/, low: /looked like somebody's joke/, callback: /Counting backwards first had taught/, words: ['glimmering', 'keepsake', 'ancient', 'exactly'] },
   duckling: { want: /find her mummy before dark/, cost: /much too small for the dark/, second: /called out loudly/, low: /Complete silence/, callback: /silence after shouting had taught/, words: ['downy', 'rippling', 'trembling', 'silence'] },
   lullaby: { want: /whole song tonight/, cost: /nobody here will sleep properly/, second: /left a gap where the last one belonged/, low: /gap stayed empty/, callback: /empty gap had shown/, words: ['melody', 'drowsy', 'lingering', 'empty'] },
