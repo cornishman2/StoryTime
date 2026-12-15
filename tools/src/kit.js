@@ -1388,6 +1388,7 @@ const KIT_LITTLE = {
             join: "Pause at the special words. Let them say those words with you, every time.",
             asks: "Pause at each question. Give them time to answer before you read on.",
             whisper: "Whisper the last question really quietly. The goodnight comes last.",
+            predict: "Pause just before the answer is revealed. Let them predict how it will be solved, then read on and see.",
             // V4.157: RESEARCH C - one recall or distancing prompt for tomorrow's reread (dialogic reading: recall and distancing suit ages 4-5), fitted to the adventure, in the parent note only. Tonight's first reading is not interrupted with questions; the prompt is saved for tomorrow. No name that may not stand in this telling, and never a mention of an Easy.
             tomorrow_teddy: "Have you ever lost a favourite toy? Where did you look first?",
             tomorrow_treasure: "If you had a treasure map, where would yours lead?",
@@ -3134,20 +3135,20 @@ const KIT_LITTLE = {
                 "pudding": "It smelled of ginger and warm sugar. Its windows glowed soft and golden."
             },   // V4.129: why the Bird's home is cosy, shown on the tour - the word cosiest is saved for the child's deduction, so the solve is earned, not announced twice
             comfortByPlace: {
-                "garden": "The slim pear tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "garden": "The slim pear tree rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "park": "The bandstand boards creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
-                "forest": "The straight ash tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
-                "river": "The tall alder tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "forest": "The straight ash tree rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "river": "The tall alder tree rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "beach": "The upturned boat creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "farm": "The barn timbers creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "zoo": "Somewhere inside, an elephant breathed out, slow and soft. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "mountain": "Water dripped in the cave, slow and soft. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "desert": "Palm leaves rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
-                "jungle": "The broad fig tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "jungle": "The broad fig tree rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "northpole": "Snow settled on the igloo, soft as feathers. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "france": "The ovens ticked as they cooled, very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
-                "australia": "The pale paperbark tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
-                "kenya": "The flat-topped thorn tree spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
+                "australia": "The pale paperbark tree rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
+                "kenya": "The flat-topped thorn tree rustled very softly overhead. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "japan": "Paper walls rustled very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "usa": "The diner hummed very softly around it. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "faraway": "The silver birch spoke in a gentle voice. It was telling the lost note that everything would be alright in the morning.",
@@ -3156,7 +3157,7 @@ const KIT_LITTLE = {
                 "giantland": "The fire crackled very softly beside it. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "witchland": "The cottage fire crackled very softly. It sounded like a voice telling the lost note that everything would be alright in the morning.",
                 "pudding": "The gingerbread cottage creaked very softly. It sounded like a voice telling the lost note that everything would be alright in the morning."
-            },   // V4.129: the home comforting the lost note (Laurence: "In a gentle voice it was telling the lost note that everything would be alright in the morning") - the tree's own voice where a tree is true, the place's soft sounds like a voice where it is not
+            },   // V4.129: the home comforting the lost note (Laurence: "In a gentle voice it was telling the lost note that everything would be alright in the morning") - the place's soft sounds like a voice in every place (V4.158: a tree speaking in words before any magic or click was a talking tree; leaves rustling like a voice is the note being comforted, and the faraway whispering tree stands because that magic place introduces it whispering on the tour)
             leadBack: { garden: { secret: "back along the garden path to the leaf door", other: "back along the garden path to the back door" } },
             leadBackRoute: "back along the {signJunction} to the way home",
             farewell: "They waved to the Lullaby Bird. {naughtyJoinFarewell} \"Goodnight, Lullaby Bird,\" said {oneName}. The Lullaby Bird tucked her head under her wing. Her eyes were already closing.",
