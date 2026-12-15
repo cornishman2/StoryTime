@@ -1267,3 +1267,11 @@ Treasure Hunt: the map shows the place, rhyming words and first clue — no dott
 - P31: Mama followed the sign to take them to the motor boat.
 - P34: the children were tired and Mr Buttons was safe. Mama gave them a big hug and put them to bed. Evie cuddled Mr Buttons as she was falling asleep. The whispered magic question and goodnight-last stand after it.
 - Improver prompt carries it; guard state check class 215, class 211 fitted.
+
+### V4.168 — Treasure Hunt beach corner reader pass (2026-12-15)
+- Demonstration drawn Evie, Noah, Mama, beach Treasure Hunt, motorboat, dance; read whole before Laurence, fault classes fixed first.
+- Jeopardy arising from the story only (Laurence's rule): bolted counting-backwards try, pulling-the-chest-alone try, hundred-years-under-a-stone want and its callback cut from Treasure; the map, the clue and the four caves are the low point.
+- Tour wonder told (cliffs/gulls, rock pools, popping seaweed, long queue, sand-castle palaces), rubbish picking motivated by Clem's beach, magic shown not announced, station seed cut so boat arrivals are honest, child finds the hard thing in the digging, hands wind the music box, children eat the chocolate coins, farewell shown with Clem walking home to his rock pool.
+- Dress colour fitted to magic kind extends to beach Treasure (light-coloured/Fairy, black/witch).
+- Clem talking flagged, not silently killed: this is the magic beach, where crabs could talk; whether Treasure's Clem should go the way of teddy's real crab is Laurence's reader decision.
+- Improver prompt carries it; guard state check class 216.

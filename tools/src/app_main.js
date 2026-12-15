@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.167';
+const APP_VERSION = '4.168';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1998,8 +1998,8 @@ function buildStory(o) {
           let try155 = '';
           if (probK === 'teddy')
             try155 = '';   // V4.163: Laurence - P18/P19 deleted, they are terrible; do not add text just to get the jeopardy up, it does not work. The teddy jeopardy arises from the story itself: gone, pebble, footprints, empty castle, boat
-          else if (probK === 'treasure' && /felt something hard/.test(before155))
-            try155 = one155 + ' tried to pull it out all alone. It would not budge. Not one inch. ' + one155 + ' sat down with a bump. "Too heavy for one," said ' + one155 + '. "We need everyone." But what was inside, making it so heavy?';
+          else if (probK === 'treasure')
+            try155 = '';   // V4.168: Laurence - do not add text just to get the jeopardy up; Treasure jeopardy arises from the story: a map, a clue, four caves, nobody knowing which
           else if (probK === 'duckling' && /feather/.test(before155)) {
             const actor155 = (parts[si155].match(/^(.+?) had an idea\./) || [])[1] || one155;
             try155 = actor155 + ' hurried after the footprints, quick as quick. The footprints twisted this way and that. Soon ' + actor155 + ' had lost the trail. The duckling peeped, small and sad. "Sorry," said ' + actor155 + '. "Hurrying muddles everything. Slowly is better." So everyone went back to the feather. Then, from round the bend, came a soft sound. Was that a quack?';
@@ -2068,7 +2068,7 @@ function buildStory(o) {
           after156(gi156, /dots were glowing\./, 'They were glimmering, on and off, on and off.');
           after156(pi156, /tiny music box\./, 'The golden key was glimmering in the light.');
           append156(pi156, 'The little music box was a keepsake. Its tune would bring the day back.');
-          changed156 = 'pulling together';
+          changed156 = 'following the clues';
           echoTail156 = 'And the keepsake tune stayed with ' + (names.length > 1 ? 'them' : one156) + '.';
         } else if (probK === 'duckling') {
           before156(ti156, /So everyone went back to the feather\./, "The duckling's downy feathers stood up, soft and fluffy.");
@@ -2144,9 +2144,8 @@ after156(pi156, /The downy feathers settled flat again\./, 'Behind her, the wate
           want159 = '"We have to find ' + teddyName + ' before bedtime," said ' + A159 + '. "He is missing, and tonight will feel all wrong without him."';   // V4.162: Laurence - from however cut to the end, none of the forlorn stuff works, removed everywhere
           second159 = ''; callback159 = '';   // V4.163: Laurence - no bolted tries in the teddy telling; jeopardy must arise from the story
         } else if (probK === 'treasure') {
-          want159 = '"I want to follow every clue properly," said ' + A159 + '. "If we give up halfway, the map might as well have stayed hidden for another hundred years, under a stone somewhere." The ancient map crackled in ' + A159 + "'s hands, as if it agreed.";
-          second159 = A159 + ' counted the ten steps backwards first, very carefully, in exactly the wrong direction. Back at the big pebble, there was nothing underneath but cold earth. "Nothing," said ' + B159 + '. "Not even a clue." The ancient map suddenly looked like somebody\'s joke. ' + stepBack159 + ' Then ' + A159 + ' read the second clue again, slowly. What did it say, exactly?';
-          callback159 = 'Counting backwards first had taught them to trust the clue exactly. The ancient map had told the truth all along.';
+          want159 = '"I want to follow every clue properly," said ' + A159 + '. "Somebody hid this map for a reason."';
+          second159 = ''; callback159 = '';   // V4.168: no bolted second try in Treasure either; the four caves are the low point the story itself provides
         } else if (probK === 'duckling') {
           want159 = '"We have to find her mummy before dark," said ' + A159 + '. "A duckling alone at night will be cold, and frightened, and much too small for the dark, without its mother anywhere near." Somewhere close by came a trembling peep.';
           second159 = A159 + ' called out loudly, "Mummy Duck! Mummy Duck! Where are you?" at the top of a very helpful voice. The trembling peep stopped at once. Silence. Complete silence. "I have frightened her," said ' + A159 + ', in a much smaller voice. ' + stepBack159 + ' Then ' + B159 + ' held up one ' + (B159 === 'Wolfy' ? 'paw' : 'hand') + '. What would a frightened duckling listen for?';
@@ -2226,7 +2225,7 @@ after156(pi156, /The downy feathers settled flat again\./, 'Behind her, the wate
       }
     }
     { // V4.166: Laurence teddy reader notes (2026-12-15) - dress colour fitted to magic kind: a black dress belongs with a witch, a light-coloured dress with a Fairy, never black dress and Fairy together. V4.164: when they see the signpost is the moment Mum clicks her fingers (the click moves there from the puffing-up, still exactly one, beside the magic sign); Sam says Teddy, never Mr Buttons, because he would not know the bear's name; Sam's parents turn up now bringing an ice cream, the timeline honest.
-      if (probK === 'teddy' && placeK === 'beach' && papa) {
+      if ((probK === 'teddy' || probK === 'treasure') && placeK === 'beach' && papa) {
         if (papa.pron === 'she') {
           const kind166 = papaMagicKind(papa), dress166 = kind166 === 'Witch' ? 'a black dress' : kind166 === 'Fairy' ? 'a light-coloured dress' : '';
           if (dress166) {
@@ -2244,10 +2243,12 @@ after156(pi156, /The downy feathers settled flat again\./, 'Behind her, the wate
           }
         }
         let moved164 = false;
+        if (probK === 'teddy') {
         parts.forEach((p164, k164) => { const m164 = p164.match(new RegExp('(^|\\. )' + tok.papa.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + ' clicked (?:her|his) fingers\\. Then he puffed')); if (m164) { parts[k164] = p164.replace(m164[0], m164[1] + 'Then he puffed'); moved164 = true; } });
         if (!parts.some(p164 => /clicked (?:her|his) fingers/.test(p164))) {
           const si164 = parts.findIndex(p164 => /A signpost stood there\./.test(p164));
           if (si164 >= 0) parts[si164] = parts[si164].replace('A signpost stood there.', 'A signpost stood there. ' + tok.papa + ' clicked ' + (papa.pron === 'she' ? 'her' : 'his') + ' fingers.');
+        }
         }
       }
     }
@@ -3754,6 +3755,7 @@ function aiFacts(s) {
     if (says(p.papa)) L.push('The grown-up who comes along: ' + p.papa + '.');
     if (p.naughty && p.naughty !== 'none') { const N = naughtyAll()[p.naughty]; if (N) L.push('The naughty one: ' + (N.spell ? `${N.name}, under a spell, who becomes ${N.spell.name} once it breaks` : N.name) + '.'); }
     if (says(p.helper)) L.push('The helper: ' + p.helper + ', met once, in the adventure.');
+    if (p.problem === 'treasure' && p.place === 'beach') L.push('Beach Treasure Hunt, exactly as drawn: Clem talks because this is the magic beach, where crabs could talk - never silence him here and never move him to the real beach; no counting steps backwards, no pulling the chest out alone, no added text just to get the jeopardy up - the map, the clue and the four caves are jeopardy enough; the child finds the hard thing in the digging; hands wind the music box and the children eat the chocolate coins; Clem walks home to his rock pool. Keep all of that.');   // V4.168 treasure corner reader pass
     if (p.problem === 'teddy' && p.place === 'beach') L.push('Beach teddy, exactly as drawn: Sam\'s dad says this is our rowing boat and the grown-up points out their motor boat; the ice-cream shop is just a short walk away; the shopkeeper finally understands and pours sprinkles all over the ice-cream; on the way back the signpost says Sandy Cove one way and Motor Boat (or Home) the other, with no swapped signs and no footprints business there, and the grown-up follows the sign to the motor boat; at the close the children are tired, the teddy is safe, the grown-up gives them a big hug and puts them to bed, and the first child cuddles the teddy falling asleep. Keep all of that; never restore a swapped-signpost or footprints ending here.');   // V4.167 Laurence teddy notes
     const back = T.search(/turned back into themselves|grew to their usual sizes|set off for home|on the way home/i), pre = back > 0 ? T.slice(0, back) : T;
     const sz = (pre.match(/[^.!?"]*\b(shrank|turned into|as small as|began to shrink|stayed just the same)\b[^.!?"]*[.!?]/g) || []).map(x => x.trim().replace(/^(He|She) /, m => (p.heroes || []).length === 1 ? p.heroes[0] + ' ' : m));

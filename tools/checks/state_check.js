@@ -1472,5 +1472,14 @@ if(!/followed the sign to take them to the (?:motor boat|way home)/.test(T215))a
 if(s.plan.ending==='dance'&&!/(?:were|was) tired and .* was safe\. .* gave (?:them|him|her) a big hug and put (?:them|him|her) to bed\./.test(T215))add('215 tired hug bed close missing',k);
 if(s.plan.ending==='dance'&&!/cuddled .* as (?:she|he) was falling asleep/.test(T215))add('215 cuddle falling asleep missing',k);
 }}
+{ // 216: V4.168 - treasure beach corner: no bolted tries, magic not announced, child finds, Clem hands/chocolate, farewell shown.
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'){const T216=P.join(' ');
+if(/counted the ten steps backwards|tried to pull it out all alone|hundred years, under a stone/.test(T216))add('216 bolted treasure try stands',k);
+if(/magic, or whatever it was, seemed to work/.test(T216))add('216 magic announced',k);
+if(/close to the station/.test(T216))add('216 station seed stands',k);
+if(/(?:Mama|Papa|Gina) felt something hard/.test(T216))add('216 grown-up finds chest',k);
+if(/Clem wound it up|Clem had a chocolate coin/.test(T216))add('216 Clem hands/chocolate',k);
+if(/had had a lovely day, and a lovely adventure/.test(T216))add('216 farewell announced',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
