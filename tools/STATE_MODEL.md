@@ -1301,3 +1301,6 @@ Mr Claws replaces most tour givers (Laurence): very old friend of the grown-up s
 
 ## V4.172 (2026-12-15) — Mr Claws on the treasure beach
 Mr Claws gives the treasure-beach tour too (Laurence): Papa or Gina's very old friend since they were children, summer holiday, big tummy, huge white beard, Ho ho ho, no long nails to be seen, kind shown by listening, lots of holidays, always very busy in December, never explained, never confirmed. Clem a real crab in the rock pool there, sideways, claws up, no words. Only with Papa or Gina along does he replace a tour giver. Guard 219 fitted.
+
+## V4.173 (2026-12-15) — Gina a friend looking after them
+Gina is a friend of the family looking after the children today, never their mum and never living in their house: introduction fitted, no bedroom of hers in the home furniture. Cross-and-hungry trait return rests where no real setback stands, never bolted in at the find. Pronoun pass: So/And/But they, lower case. Guard 220. Mr Claws meeting beat (Laurence): children ask how long Gina has known him, he seems very old; right back to when I was a baby; a maybe? Confused, story moves swiftly on, joke unexplained.

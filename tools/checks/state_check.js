@@ -1500,7 +1500,14 @@ const T219=P.join(' ');
 if(/Mr Claws/.test(T219)&&/Father Christmas|Santa|delivers presents|busy in December because/.test(T219))add('219 Mr Claws confirmed/December explained',k);
 if(/Mr Claws/.test(T219)&&!/Ho ho ho/.test(T219))add('219 Mr Claws without Ho ho ho intro',k);
 if(/Mr Claws/.test(T219)&&/very long nails|hand with long nails/.test(T219))add('219 Mr Claws long nails noticed',k); // V4.172: no long nails to be seen
+if(/Mr Claws/.test(T219)&&!/A maybe\?/.test(T219))add('219 baby/maybe beat missing',k); // V4.173 Laurence beat, unexplained
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&/Mr Claws/.test(T219)&&/said Clem|Clem said|Clem sang|magic beach|scuttled sideways home/.test(T219))add('219 Clem talks beside Mr Claws treasure beach',k);
+}
+{ // 220: V4.173 - Gina is a friend looking after the children today, not their mum, not living there (Laurence 2026-12-15); no bolted cross return; no So They.
+const T220=P.join(' ');
+if(/Gina was the grown-up who lived with|Gina slept in the (?:front|back) bedroom/.test(T220))add('220 Gina living there stands',k);
+if(/\bSo They\b|\bAnd They\b|\bBut They\b/.test(T220))add('220 capital They mid-sentence',k);
+if(/felt cross, just for a minute\.[^.]*hungry, and it was still hidden/.test(T220))add('220 bolted cross-and-hungry return',k);
 }
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
