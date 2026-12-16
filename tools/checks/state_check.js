@@ -918,6 +918,26 @@ if(bk==='teddy'&&!['museum','river'].includes(pl195.place)){
   if((T195.match(/an old rowing boat/g)||[]).length!==1)add('195 rowing boat not introduced once',k);
   if(!/In the old rowing boat, fast asleep/.test(T195))add('195 Sam not asleep in the boat',k);
   if(!/lived nearby in the seaside town/.test(T195)||!/ice creams for everyone/.test(T195)||!/meet the very next day/.test(T195))add('195 Sam parents, ice creams or tomorrow missing',k)}}}
+{ // 221: V4.175 - Laurence Gina/Mr Claws reader notes: a seaside town (more than one), pronouns in the grown-up introduction, children slept in their bedroom in their beds, cross occasions very rare normally tired/hungry, no purse distraction in the Claws treasure beach, visit him at the beach, engine phut phut phut and quite noisy, water splattered, children stepped onto the beach, Mr Claws cuts (asked them, Nobody ever said why, always grown up), one introduction with welcome in the meeting, gulls nests eggs safe, Clem named suits him, mind cliffs with the gulls, dots lead to signpost points to correct cave in one paragraph, chest note share, feed the animals, very dear animals never pointed at.
+const T221=P.join(' ');
+if(/stood in a street in the seaside town|lived in the seaside town/.test(T221)) // Sam lived nearby in the seaside town is a later definite reference and standsadd('221 the seaside town stands',k);
+if(/Some people thought that (?:Gina|Mum|Papa) (?:might be|used to be)/.test(T221))add('221 grown-up name repeated where pronoun is clear',k);
+if(/got cross very quickly/.test(T221)&&!/But those occasions were very rare, and normally when (?:they|he|she) got tired or hungry/.test(T221))add('221 cross trait last sentence missing',k);
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&/Mr Claws/.test(T221)){
+ if(/\bpurse\b/i.test(T221))add('221 purse distraction stands',k);
+ if(!/visit him at the beach today/.test(T221))add('221 visit him at the beach missing',k);
+ if(!/gulls had nests high up on the cliffs\. It helped to keep their eggs safe/.test(T221))add('221 gulls nests eggs missing',k);
+ if(!/I call this fellow Clem," said Mr Claws\. "Do you think it suits him\?"/.test(T221))add('221 Clem naming missing',k);
+ if(!(T221.indexOf('mind the cliffs')>=0&&T221.indexOf('mind the cliffs')<T221.indexOf('I call this fellow Clem')))add('221 mind cliffs not with gulls',k);
+ if(!P.some(t221=>/line of dots/.test(t221)&&/signpost stood there/.test(t221)&&/pointed to one of the caves/.test(t221)))add('221 dots signpost cave not merged',k);
+ if(!/needed to go home to feed the animals/.test(T221))add('221 feed animals missing',k);
+ if(!/What animals does Mr Claws have\?" "Some animals that are very dear to him,"/.test(T221))add('221 dear animals missing',k);
+ if(/\bdeer\b/i.test(T221))add('221 deer pointed at',k);
+}
+if(/Mr Claws/.test(T221)&&/He asked (?:them|him|her) what they had been hoping to find|Nobody ever said why|He has always been grown up/.test(T221))add('221 cut Mr Claws line stands',k);
+if(bk==='treasure'&&!/Well done, you are the best, please share what's in my treasure chest!/.test(T221))add('221 chest note missing',k);
+if(s.plan&&s.plan.transport==='boat'&&/engine went putt|good and noisy/.test(T221))add('221 old boat engine line stands',k);
+}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});
@@ -1152,13 +1172,13 @@ if(!/Four\.\.\. five\.\.\. six/.test(count165)||!/one hundred/.test(count165))ad
 const g164=S.children.find(c=>c.along&&c.adult),keep164=g164?{name:g164.name,pron:g164.pron,magic:g164.magic}:null,keepP164={name:S.papa&&S.papa.name,pron:S.papa&&S.papa.pron,magic:S.papa&&S.papa.magic};
 const set164=(name,pron,magic)=>{if(g164){g164.name=name;g164.pron=pron;g164.magic=magic}S.papa=Object.assign({},S.papa,{name,pron,magic})};
 try{set164('Gina','she','witch');const s164=buildStory({heroes:['kid:k1','kid:k2'],papa:true,friend:null,problem:'trick',place:'river',transport:'bike',ending:'sleep',naughty:null}),T164=s164.paras.join(' ');
-if(!/Gina was the grown-up who lived with/.test(T164)||!/always there to look after them/.test(T164)||!/Some people thought that Gina might be a witch\. Gina would not say, but magic seemed to follow her\./.test(T164))add('164 the witch introduction does not stand','gina');
+if(!/Gina was the grown-up who lived with/.test(T164)||!/always there to look after them/.test(T164)||!/Some people thought that she might be a witch\. She would not say, but magic seemed to follow her\./.test(T164))add('164 the witch introduction does not stand','gina');
 if(!/Gina clicked her fingers\./.test(T164))add('164 the click is not Gina\'s','gina');
 if(!/"I think he thinks he is pantomime," said Gina\./.test(T164))add('164 Gina does not name the pantomime','gina');
 if(!/Perhaps it came from a witch," she whispered\./.test(T164)||!/Goodnight[^.]*\.$/.test(s164.paras[s164.paras.length-1].trim()))add('164 the witch whisper or the goodnight last does not stand','gina');
 if(/used to be a (Fairy|Wizard)|Perhaps it came from a (fairy|wizard)/.test(T164))add('164 the general rule overrode the recorded kind','gina');
 set164('Mama','she','');const s164b=buildStory({heroes:['kid:k1','kid:k2'],papa:true,friend:null,problem:'trick',place:'river',transport:'bike',ending:'sleep',naughty:null}),T164b=s164b.paras.join(' ');
-if(!/Some people thought that Mum might be a Fairy\./.test(T164b)||/\bMama\b/.test(T164b)||!/Perhaps it came from a fairy," she whispered\./.test(T164b))add('164 the general fairy rule does not stand with no kind recorded','mum');
+if(!/Some people thought that she might be a Fairy\./.test(T164b)||/\bMama\b/.test(T164b)||!/Perhaps it came from a fairy," she whispered\./.test(T164b))add('164 the general fairy rule does not stand with no kind recorded','mum');
 // V4.118: the World picker itself - grown-ups only, every choice drawn, "As usual" clears back to the general rule, and the kind rides in the settings snapshot Repair reads.
 const keepChildren164=JSON.stringify(S.children),keepOpen164=openPerson,keepPart164=openPart;
 try{S.children.forEach(c=>{c.along=false});const adult164={id:'magic164',name:'Gina',pron:'she',age:'adult',adult:true,along:true,pet:{name:'',kind:'puppy',pron:'he'},limit:0,powers:[],friends:[],pics:[]};S.children.push(adult164);openPerson=adult164.id;openPart='about';
@@ -1500,7 +1520,7 @@ const T219=P.join(' ');
 if(/Mr Claws/.test(T219)&&/Father Christmas|Santa|delivers presents|busy in December because/.test(T219))add('219 Mr Claws confirmed/December explained',k);
 if(/Mr Claws/.test(T219)&&!/Ho ho ho/.test(T219))add('219 Mr Claws without Ho ho ho intro',k);
 if(/Mr Claws/.test(T219)&&/very long nails|hand with long nails/.test(T219))add('219 Mr Claws long nails noticed',k); // V4.172: no long nails to be seen
-if(/Mr Claws/.test(T219)&&!/Right back to when I was a maybe\. He has always been grown up\./.test(T219))add('219 maybe/always-grown-up beat missing',k); // V4.174 Laurence: Gina says maybe, not baby; Mr Claws was not young then, always grown up; children confused, unexplained
+if(/Mr Claws/.test(T219)&&!/Right back to when I was a maybe\./.test(T219))add('219 maybe beat missing',k); // V4.175 Laurence: Gina says maybe; He has always been grown up cut, the maybe carries it
 if(/Mr Claws/.test(T219)&&/when I was a baby|A maybe\?/.test(T219))add('219 baby/maybe mishearing stands',k);
 if(/Mr Claws/.test(T219)&&/since they were children/.test(T219))add('219 Mr Claws young then stands',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&/Mr Claws/.test(T219)&&/said Clem|Clem said|Clem sang|magic beach|scuttled sideways home/.test(T219))add('219 Clem talks beside Mr Claws treasure beach',k);
