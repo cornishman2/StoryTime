@@ -12,7 +12,7 @@ const WORDS = {
     { word: 'cherished', intro: /was cherished\. Cherished things get cuddled/, repeat: /cherished (?:Mr Buttons|Ellie) was safe again/ }
   ],
   treasure: [
-    { word: 'glimmering', intro: /They were glimmering, on and off/, repeat: /golden key was glimmering/ },
+    { word: 'shimmering', intro: /They were shimmering, on and off/, repeat: /golden key was shimmering/ },
   ],
   duckling: [
     { word: 'downy', intro: /downy feathers stood up, soft and fluffy/, repeat: /downy feathers settled flat/ },

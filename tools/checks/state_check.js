@@ -40,7 +40,7 @@ const solves204={teddy:/giving (?:Mr Buttons|Ellie) a great big hug/,treasure:/p
 if(tries204[bk]){const ti204=P.findIndex(t204=>tries204[bk].test(t204)),si204=P.findIndex(t204=>solves204[bk].test(t204));
 if(ti204<0)add('204 no failed try',k);else{if(si204>=0&&ti204>si204)add('204 failed try after the find/solve',at(ti204));if(!/\?$/.test(P[ti204].trim()))add('204 failed try does not end on a hook',at(ti204));if(/\bSam\b|wish jar|clicked (?:his|her) fingers|Goodnight/.test(P[ti204]))add('204 failed try spends a later thing',at(ti204));if(P.filter(t204=>tries204[bk].test(t204)).length>1)add('204 failed try stands twice',at(ti204))}}}
 { // 205: V4.156 - research B: two planted rich words per telling, introduced in a fitted scene and repeated in a different paragraph, and one echo line mirroring the opening, changed by the adventure, before the goodnight cluster with the goodnight last and the Easy never explained.
-const words205={teddy:[],treasure:['glimmering'],duckling:['downy','rippling'],lullaby:['melody','drowsy'],trick:['patient','gleeful'],den:['sturdy','shelter'],alien:['luminous','voyage']};
+const words205={teddy:[],treasure:['shimmering'],duckling:['downy','rippling'],lullaby:['melody','drowsy'],trick:['patient','gleeful'],den:['sturdy','shelter'],alien:['luminous','voyage']};
 const changed205={teddy:/exploring had meant (?:chanting very loudly|tiptoeing) and following the footprints/,treasure:/exploring had meant pulling together/,duckling:/exploring had meant going slowly/,lullaby:/exploring had meant listening for the last note/,trick:/exploring had meant being patient, then clever/,den:/exploring had meant building bit by bit/,alien:/exploring had meant catching starlight in a jar/};
 if(words205[bk]){let li205=P.length-1;while(li205>0&&/^🤔/.test(P[li205]))li205--;
 for(const w205 of words205[bk]){const hits205=P.filter(t205=>new RegExp('\\b'+w205+'\\b','i').test(t205)).length;if(hits205<2)add('205 rich word not repeated in contexts: '+w205,k)}
@@ -922,13 +922,13 @@ if(bk==='teddy'&&!['museum','river'].includes(pl195.place)){
 const T221=P.join(' ');
 if(/stood in a street in the seaside town|lived in the seaside town/.test(T221)) // Sam lived nearby in the seaside town is a later definite reference and standsadd('221 the seaside town stands',k);
 if(/Some people thought that (?:Gina|Mum|Papa) (?:might be|used to be)/.test(T221))add('221 grown-up name repeated where pronoun is clear',k);
-if(/got cross very quickly/.test(T221)&&!/But those occasions were very rare, and normally when (?:they|he|she) got tired or hungry/.test(T221))add('221 cross trait last sentence missing',k);
-if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&/Mr Claws/.test(T221)){
+if(/got cross very quickly/.test(T221)&&!/But those occasions were very rare, and normally only when (?:they|he|she) got tired or hungry/.test(T221))add('221 cross trait last sentence missing',k);
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T221)){
  if(/\bpurse\b/i.test(T221))add('221 purse distraction stands',k);
  if(!/visit him at the beach today/.test(T221))add('221 visit him at the beach missing',k);
  if(!/gulls had nests high up on the cliffs\. It helped to keep their eggs safe/.test(T221))add('221 gulls nests eggs missing',k);
  if(!/I call this fellow Clem," said Mr Claws\. "Do you think it suits him\?"/.test(T221))add('221 Clem naming missing',k);
- if(!(T221.indexOf('mind the cliffs')>=0&&T221.indexOf('mind the cliffs')<T221.indexOf('I call this fellow Clem')))add('221 mind cliffs not with gulls',k);
+ if(!(T221.indexOf('mind the cliffs')>=0&&T221.indexOf('mind the cliffs')<T221.indexOf('I call him Clem')))add('221 mind cliffs not with gulls',k);
  if(!P.some(t221=>/line of dots/.test(t221)&&/signpost stood there/.test(t221)&&/pointed to one of the caves/.test(t221)))add('221 dots signpost cave not merged',k);
  if(!/needed to go home to feed the animals/.test(T221))add('221 feed animals missing',k);
  if(!/What animals does Mr Claws have\?" "Some animals that are very dear to him,"/.test(T221))add('221 dear animals missing',k);
@@ -938,6 +938,28 @@ if(/Mr Claws/.test(T221)&&/He asked (?:them|him|her) what they had been hoping t
 if(bk==='treasure'&&!/Well done, you are the best, please share what's in my treasure chest!/.test(T221))add('221 chest note missing',k);
 if(s.plan&&s.plan.transport==='boat'&&/engine went putt|good and noisy/.test(T221))add('221 old boat engine line stands',k);
 }
+{ // 222: V4.176 - Laurence's next Gina/Mr Claws notes: picturesque town near harbour/beach, explore/adventures/bath songs, Gina promised and slim full stop, normally only tired/hungry, climbed into boat/Gina engine/sea crashed, Mr Claws holidays, nobody heard him/sorry, colourful rock pools/Clem walked, shimmering dots, cleaned sand chest/melody/song, dig elsewhere/not December, life jackets/yawns, tea/cup top/camp/Gina camps/eyes closing.
+const T222=P.join(' ');
+if(/liked to explore and have adventures/.test(T222)&&!/often make up songs to sing in the bath afterwards/.test(T222))add('222 bath songs opening missing',k);
+if(/pretty and slim(?:, with curly brown hair|, and Gina had curly brown hair)/.test(T222))add('222 slim comma stands',k);
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T222)){
+ if(s.plan.transport==='boat'&&!/picturesque seaside town\. The house was not far from the harbour and not far from the beach/.test(T222))add('222 picturesque house missing',k);
+ if(/Gina was a friend of the family/.test(T222)&&!/had promised to come along on any adventure to look after/.test(T222))add('222 Gina promise missing',k);
+ if(/Gina was a friend of the family/.test(T222)&&!/pretty and slim\. Gina had curly brown hair/.test(T222))add('222 slim Gina sentence missing',k);
+ if(s.plan.transport==='boat'&&!/climbed into the boat and Gina started the engine/.test(T222))add('222 climbed into boat missing',k);
+ if(s.plan.transport==='boat'&&!/quite noisy in the boat\. The engine went phut, phut, phut and the sea crashed against the side/.test(T222))add('222 boat noise missing',k);
+ if(!/Mr Claws took lots of holidays/.test(T222))add('222 Mr Claws holidays subject missing',k);
+ if(!/nobody heard him\. They were watching two gulls/.test(T222)||!/I am sorry,\" said [^.]+\\. \"What did you say\?\"/.test(T222))add('222 nobody heard sorry missing',k);
+ if(!/huge rocks that contained rock pools/.test(T222)||!/green seaweed, grey brown limpets and red anemones/.test(T222)||!/tiny fish/.test(T222)||!/Clem walked sideways/.test(T222))add('222 rock pools missing',k);
+ if(/glimmering, on and off/.test(T222))add('222 glimmering stands',k);
+ if(!/Whatever it was they pulled it out together\. When they cleaned off the sand they found it was a treasure chest!/.test(T222))add('222 cleaned sand chest missing',k);
+ if(!/melody that would be great to dance to/.test(T222))add('222 dance melody missing',k);
+ if(/Ho ho ho in every chorus/.test(T222)&&!/made up a song that went with the melody from the music box/.test(T222))add('222 music box song missing',k);
+ if(!/When you come back, we will dig somewhere else next time/.test(T222)||!/please don't come in December/.test(T222))add('222 farewell missing',k);
+ if(s.plan.transport==='boat'&&!/put on their life jackets and jumped into the boat/.test(T222))add('222 life jackets jumped missing',k);
+ if(s.plan.transport==='boat'&&!/harbour lights came nearer and nearer and .* yawned/.test(T222))add('222 harbour yawns missing',k);
+ if(/very dear to him/.test(T222)&&(!/made them a quick tea and gave them their drinks/.test(T222)||!/cup had a top and it was full up to the top/.test(T222)||!/one last treat/.test(T222)||!/pretend they were outside/.test(T222)||!/told them a story about camping with Mr Claws/.test(T222)||!/falling asleep and their eyes were closing/.test(T222)))add('222 tea camp close missing',k);
+}}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});
@@ -1321,7 +1343,7 @@ const T188=P.join(' ');
 if(/bench by the (river|duck pond|lily pond) stood|stood by the [a-z ]+ stood|stood stood/.test(T188))add('188 cumbersome bench sentence',k);
 if(/Her song reaches every one of them/.test(T188))add('188 song-reaches line stands',k);
 if(bk==='lullaby'&&!(kit.problems.lullaby.neighboursByPlace||{})[s.plan.place])add('188 lullaby place has no neighbours',k);
-const g188=(T188.match(/pretty and slim, with curly brown hair/g)||[]).length;
+const g188=(T188.match(/pretty and slim(?:, with curly brown hair|, and Gina had curly brown hair)/g)||[]).length;
 if(g188>1)add('188 Gina introduction said more than once',k);
 if(g188&&!/as old as thirty/.test(T188))add('188 Gina introduction incomplete',k)}
 { // 189: V4.140 - Laurence's lullaby reader notes (2026-12-13). Clouds wondering; hello all round, Vole bows and raises his hat; boats nod, smile, seem to say hello; guide points to the home and names it; river flows, never sings past; notes kept warm and taken out for the child's counting; refrain rhymes with la; premise says it once; no loose pronoun behind it.
@@ -1404,7 +1426,7 @@ if(bk==='treasure'){const si207=P.findIndex(t207=>/One sign said/.test(t207));if
 for(const [intro207,pay207] of [[/could be very noisy/,/made a great noisy cheer/],[/did not like waiting/,/waited, even though waiting/],[/nose that could sniff out anything/,/sniffed the (?:air|pebble|trail)/],[/mend toys/,/mended .*?(?:toy|button|wheel|strap)/],[/little bit clumsy|rather clumsy/,/bumped into|tripped over|dropped .* and laughed/]]){const i207=P.findIndex(t207=>intro207.test(t207));if(i207>=0&&!P.slice(i207+1).some(t207=>pay207.test(t207)))add('207 unused trait: '+intro207.source,k)}
 if(bk==='lullaby'&&P.some(t207=>/tree spoke in a gentle voice|It was telling the lost note/.test(t207))&&!/whispering tree/.test(P.join(' ')))add('207 talking tree before magic',k)}
 { // 208: V4.159 - age re-pitch jeopardy: want/cost early, second failed try + low point before the first try, grown-up/guide steps back, humour callback at the payoff, four rich words repeated in contexts, signpost-swap only with a grown-up after the guide goodbye (Home sign true, child right by footprints), sentence cap 22 (guard 201).
-const J208={teddy:{want:/have to find .* before bedtime/,cost:/tonight will feel all wrong/,second:null,low:null,callback:null,words:[]},treasure:{want:/follow every clue properly/,cost:/stayed hidden for another hundred years/,second:/counted the ten steps backwards/,low:/looked like somebody's joke/,callback:/Counting backwards first had taught/,words:['glimmering','keepsake','ancient','exactly']},duckling:{want:/find her mummy before dark/,cost:/much too small for the dark/,second:/called out loudly/,low:/Complete silence/,callback:/silence after shouting had taught/,words:['downy','rippling','trembling','silence']},lullaby:{want:/whole song tonight/,cost:/nobody here will sleep properly/,second:/left a gap where the last one belonged/,low:/gap stayed empty/,callback:/empty gap had shown/,words:['melody','drowsy','lingering','empty']},trick:{want:/get past before dark/,cost:/only way home that we know/,second:/squeeze past quickly/,low:/have to turn back/,callback:/squeeze past had taught/,words:['patient','gleeful','immovable','watchful']},den:{want:/den we can really sit in/,cost:/pile of pieces again/,second:/biggest crooked pieces up first/,low:/It will never stand/,callback:/Sorting the crooked pieces first/,words:['sturdy','shelter','crooked','sorted']},alien:{want:/get Pling home tonight/,cost:/she will be stranded here/,second:/searched close by first/,low:/gone for good/,callback:/Searching close by first/,words:['luminous','voyage','distant','signal']}};
+const J208={teddy:{want:/have to find .* before bedtime/,cost:/tonight will feel all wrong/,second:null,low:null,callback:null,words:[]},treasure:{want:/follow every clue properly/,cost:/stayed hidden for another hundred years/,second:/counted the ten steps backwards/,low:/looked like somebody's joke/,callback:/Counting backwards first had taught/,words:['shimmering','keepsake','ancient','exactly']},duckling:{want:/find her mummy before dark/,cost:/much too small for the dark/,second:/called out loudly/,low:/Complete silence/,callback:/silence after shouting had taught/,words:['downy','rippling','trembling','silence']},lullaby:{want:/whole song tonight/,cost:/nobody here will sleep properly/,second:/left a gap where the last one belonged/,low:/gap stayed empty/,callback:/empty gap had shown/,words:['melody','drowsy','lingering','empty']},trick:{want:/get past before dark/,cost:/only way home that we know/,second:/squeeze past quickly/,low:/have to turn back/,callback:/squeeze past had taught/,words:['patient','gleeful','immovable','watchful']},den:{want:/den we can really sit in/,cost:/pile of pieces again/,second:/biggest crooked pieces up first/,low:/It will never stand/,callback:/Sorting the crooked pieces first/,words:['sturdy','shelter','crooked','sorted']},alien:{want:/get Pling home tonight/,cost:/she will be stranded here/,second:/searched close by first/,low:/gone for good/,callback:/Searching close by first/,words:['luminous','voyage','distant','signal']}};
 const j208=J208[bk];
 if(j208){const idx208=re=>P.findIndex(t208=>re.test(t208)&&!/^🤔/.test(t208));
 const wi208=idx208(j208.want),si208=j208.second?idx208(j208.second):-1;

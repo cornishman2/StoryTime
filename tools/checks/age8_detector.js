@@ -8,7 +8,7 @@
 // short sentences at the low point, parent note pausing to predict.
 const J = {
   teddy: { want: /have to find .* before bedtime/, cost: /tonight will feel all wrong/, second: null, low: null, callback: null, words: [] }, // V4.163: Laurence deleted the bolted tries; teddy jeopardy arises from the search itself,
-  treasure: { want: /follow every clue properly/, cost: /stayed hidden for another hundred years/, second: /counted the ten steps backwards/, low: /looked like somebody's joke/, callback: /Counting backwards first had taught/, words: ['glimmering', 'keepsake', 'ancient', 'exactly'] },
+  treasure: { want: /follow every clue properly/, cost: /stayed hidden for another hundred years/, second: /counted the ten steps backwards/, low: /looked like somebody's joke/, callback: /Counting backwards first had taught/, words: ['shimmering', 'keepsake', 'ancient', 'exactly'] },
   duckling: { want: /find her mummy before dark/, cost: /much too small for the dark/, second: /called out loudly/, low: /Complete silence/, callback: /silence after shouting had taught/, words: ['downy', 'rippling', 'trembling', 'silence'] },
   lullaby: { want: /whole song tonight/, cost: /nobody here will sleep properly/, second: /left a gap where the last one belonged/, low: /gap stayed empty/, callback: /empty gap had shown/, words: ['melody', 'drowsy', 'lingering', 'empty'] },
   trick: { want: /get past before dark/, cost: /only way home that we know/, second: /squeeze past quickly/, low: /have to turn back/, callback: /squeeze past had taught/, words: ['patient', 'gleeful', 'immovable', 'watchful'] },
