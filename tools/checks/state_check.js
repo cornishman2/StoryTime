@@ -1012,6 +1012,18 @@ if(bk==='treasure'&&pl225.place==='beach'){
   if(new RegExp('Goodnight, [^.]*'+pl225.papa+'\\.$').test(T225.trim()))add('225 goodnight names grown-up',k);
  }
 }}
+{ // 226: V4.180 - Laurence read the Hazel telling whole: first paragraph appalling (lived twice, little twice, loved twice, two-idea welded sentences), fix all problems. Openings one idea, no repeats; frame sentences split; treasure beach waiting/biscuit jammed rest, grown-up starts engine and reads words before singing, signpost not duplicated, dig where arrow points, extra coin named, no Back home fragment.
+const o226=P[0]||'',T226=P.join(' ');
+if((o226.match(/\blived\b/g)||[]).length>1)add('226 lived twice in opening',at(0));
+if((o226.match(/\blittle\b/g)||[]).length>1)add('226 little twice in opening',at(0));
+if(/loved to explore\. .*loved to go out on adventures|loved to explore, and/.test(o226))add('226 loved twice in opening',at(0));
+if(/, and (they|she|he) (lived|loved|liked)/.test(o226))add('226 opening welded two ideas',at(0));
+if(/came along on all their adventures, and/.test(T226))add('226 frame welded two ideas',k);
+if(bk==='treasure'&&P.some(t226=>/picturesque seaside town/.test(t226))&&!/not far from the harbour and not far from the beach/.test(T226))add('226 seaside house not placed',k);
+if(bk==='treasure'&&(s.plan||{}).place==='beach'){
+ if(/did not like waiting|one biscuit left in the tin|certainly an unusual bottle|long queue stood outside|signpost pointed to one of the caves|slipped an extra coin into her pocket|^Back home\. /m.test(T226))add('226 a struck Hazel fault stands',k);
+ if(/Shall I read it/.test(T226)&&!/read the words aloud/.test(T226))add('226 words sung before read',k);
+}}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});
