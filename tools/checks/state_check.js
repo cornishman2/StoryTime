@@ -944,7 +944,7 @@ if(/liked to explore and have adventures/.test(T222)&&!/often make up songs to s
 if(/pretty and slim(?:, with curly brown hair|, and Gina had curly brown hair)/.test(T222))add('222 slim comma stands',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T222)){
  if(s.plan.transport==='boat'&&!/picturesque seaside town\. The house was not far from the harbour and not far from the beach/.test(T222))add('222 picturesque house missing',k);
- if(/Gina was a friend of the family/.test(T222)&&!/had promised to come along on any adventure[.,]/.test(T222))add('222 Gina promise missing',k);
+ if(/Gina was a friend of the family/.test(T222)&&!/had promised to come along on any adventure( they went on)?[.,]/.test(T222))add('222 Gina promise missing',k);
  if(/Gina was a friend of the family/.test(T222)&&!/pretty and slim\. Gina had curly brown hair/.test(T222))add('222 slim Gina sentence missing',k);
  if(s.plan.transport==='boat'&&!/jumped into the boat and Gina started the engine/.test(T222))add('222 jumped into boat missing',k);
  if(s.plan.transport==='boat'&&!/quite noisy in the boat\. The engine went phut, phut, phut and the sea crashed against the side/.test(T222))add('222 boat noise missing',k);
@@ -982,6 +982,14 @@ if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina
  if(s.plan.transport==='boat'&&!/walked back to the boat, put on their life jackets and jumped into the boat/.test(T223))add('223 walked back boat missing',k);
  const m223=[...T223.matchAll(/"Gina," mumbled ([A-Za-z]+)\./g)].map(x=>x[1]);
  if(/very dear to him/.test(T223)&&(m223.length!==2||m223[0]===m223[1]))add('223 mumbles not one each',k);
+}}
+{ // 224: V4.178 - Laurence's Gina/Mr Claws notes: the promised sentence is two ideas cut into two (promise and dress stand apart, a bit of text added where sentences ran short, sentence music), and after the rock pools they came to the ice-cream place.
+const T224=P.join(' ');
+if(/had promised to come along on any adventure[^.]*, and (she|he) always wore/.test(T224))add('224 promise and dress joined',k);
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T224)){
+ if(/Gina was a friend of the family/.test(T224)&&!/had promised to come along on any adventure they went on\./.test(T224))add('224 Gina promise sentence missing',k);
+ if(!/After the rock pools, they came to the ice-cream place\./.test(T224))add('224 ice-cream place missing',k);
+ if(/Then came Kerry's Ice Cream Shop/.test(T224))add('224 then came Kerry stands',k);
 }}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
