@@ -929,7 +929,7 @@ if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina
  if(!/gulls had nests high up on the cliffs\. It helped to keep their eggs safe/.test(T221))add('221 gulls nests eggs missing',k);
  if(!/I call him Clem\. Do you think the name suits him\?"/.test(T221))add('221 Clem naming missing',k);
  if(!(T221.indexOf('mind the cliffs')>=0&&T221.indexOf('mind the cliffs')<T221.indexOf('I call him Clem')))add('221 mind cliffs not with gulls',k);
- if(!P.some(t221=>/line of dots/.test(t221)&&/signpost stood there/.test(t221)&&/pointed to one of the caves/.test(t221)))add('221 dots signpost cave not merged',k);
+ if(!P.some(t221=>/line of dots/.test(t221)&&/path split two ways/.test(t221)&&/signpost is pointing to that cave/.test(t221)))add('221 dots signpost cave not merged',k);
  if(!/needed to go home to feed the animals/.test(T221))add('221 feed animals missing',k);
  if(!/What animals does Mr Claws have\?" "Some animals that are very dear to him,"/.test(T221))add('221 dear animals missing',k);
  if(/\bdeer\b/i.test(T221))add('221 deer pointed at',k);
@@ -943,7 +943,7 @@ const T222=P.join(' ');
 if(/liked to explore and have adventures/.test(T222)&&!/often make up songs to sing in the bath afterwards/.test(T222))add('222 bath songs opening missing',k);
 if(/pretty and slim(?:, with curly brown hair|, and Gina had curly brown hair)/.test(T222))add('222 slim comma stands',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T222)){
- if(s.plan.transport==='boat'&&!/picturesque seaside town\. The house was not far from the harbour and not far from the beach/.test(T222))add('222 picturesque house missing',k);
+ if(s.plan.transport==='boat'&&!/picturesque town that was close to the sea/.test(T222))add('222 picturesque house missing',k);
  if(/Gina was a friend of the family/.test(T222)&&!/had promised to come along on any adventure( they went on)?[.,]/.test(T222))add('222 Gina promise missing',k);
  if(/Gina was a friend of the family/.test(T222)&&!/pretty and slim\. Gina had curly brown hair/.test(T222))add('222 slim Gina sentence missing',k);
  if(s.plan.transport==='boat'&&!/jumped into the boat and Gina started the engine/.test(T222))add('222 jumped into boat missing',k);
@@ -968,7 +968,7 @@ if(bk==='treasure'&&!/clues written to the side/.test(T223)&&/clues written unde
 if(bk==='treasure'&&!/The key was the key for the music box!/.test(T223))add('223 music box key missing',k);
 if(bk==='treasure'&&!/Tucked into the lid of the treasure chest was a note\./.test(T223))add('223 chest lid note missing',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T223)){
- if(/picturesque seaside town/.test(T223)&&!/at the end of a street in a picturesque seaside town/.test(T223))add('223 end of street missing',k);
+ if(/picturesque seaside town|at the end of a street in a picturesque/.test(T223))add('223 old seaside opening stands',k);
  if(/liked to explore and have adventures/.test(T223))add('223 lots of adventures missing',k);
  if((T223.match(/look after them/g)||[]).length)add('223 second look after stands',k);
  if(/got cross very quickly/.test(T223))add('223 cross section stands',k);
@@ -1001,8 +1001,8 @@ if(bk==='treasure'&&pl225.place==='beach'){
   if(!/hid under the stones\. "I used to live there when I was young," said Clem\./.test(T225))add('225 Clem young missing',k);
   if(!/only noise was the splash of the water as it dripped from the ceiling/.test(T225))add('225 cave drips missing',k);
   if(/Come back and dig somewhere else/.test(T225))add('225 well dig missing',k);
-  if(!P.some(t225=>/line of dots/.test(t225)&&/signpost stood there/.test(t225)&&/pointed to one of the caves/.test(t225)))add('225 dots signpost cave not merged',k);
-  const d225=T225.indexOf('line of dots'),sp225=T225.indexOf('signpost stood there');
+  if(!P.some(t225=>/line of dots/.test(t225)&&/path split two ways/.test(t225)&&/signpost is pointing to that cave/.test(t225)))add('225 dots signpost cave not merged',k);
+  const d225=T225.indexOf('line of dots'),sp225=T225.indexOf('pointing the way was a signpost');
   if(!(d225>=0&&sp225>d225))add('225 dots after signpost',k);
  }
  if(pl225.papa){
@@ -1019,7 +1019,7 @@ if((o226.match(/\blittle\b/g)||[]).length>1)add('226 little twice in opening',at
 if(/loved to explore\. .*loved to go out on adventures|loved to explore, and/.test(o226))add('226 loved twice in opening',at(0));
 if(/, and (they|she|he) (lived|loved|liked)/.test(o226))add('226 opening welded two ideas',at(0));
 if(/came along on all their adventures, and/.test(T226))add('226 frame welded two ideas',k);
-if(bk==='treasure'&&P.some(t226=>/picturesque seaside town/.test(t226))&&!/not far from the harbour and not far from the beach/.test(T226))add('226 seaside house not placed',k);
+if(bk==='treasure'&&/picturesque seaside town|not far from the harbour and not far from the beach/.test(T226))add('226 old seaside opening stands',k);
 if(bk==='treasure'&&(s.plan||{}).place==='beach'){
  if(/did not like waiting|one biscuit left in the tin|certainly an unusual bottle|long queue stood outside|signpost pointed to one of the caves|slipped an extra coin into her pocket|^Back home\. /m.test(T226))add('226 a struck Hazel fault stands',k);
  if(/Shall I read it/.test(T226)&&!/read the words aloud/.test(T226))add('226 words sung before read',k);
@@ -1029,6 +1029,19 @@ const T227=P.join(' ');
 if(bk==='treasure'&&(s.plan||{}).place==='beach'&&/One sign said Treasure\./.test(T227)&&/entrance (?:is shaped )?like an X/.test(T227)){
  if(!/The signpost is pointing to that cave, the one that has an entrance like an X!/.test(T227))add('227 signpost cave X not one noticing',k);
  if(/signpost pointed to one of the caves|entrance is shaped like an X/.test(T227))add('227 signpost cave duplicated',k);
+}}
+{ // 228: V4.182 - Laurence: once upon a time there were two girls called Frankie and Flora; they lived in a small house in a picturesque town that was close to the sea. Fitted to every opening, who and where separate, nothing twice. Dots along a sandy path to a junction, path split two ways, signpost pointing the way. Whole Hazel read residues: unusual once, no loose hands, shimmering alone, Clem dance unpaid melody cut, farewell waved back.
+const T228=P.join(' '),o228=P[0]||'';
+if(/There lived .* in (?:a|the) (?:small |little )?house|picturesque seaside town|not far from the harbour and not far from the beach/.test(o228))add('228 old opening stands',at(0));
+if((s.plan||{}).seaside&&!/picturesque town that was close to the sea/.test(o228))add('228 seaside opening not placed',at(0));
+if(bk==='treasure'&&(s.plan||{}).place==='beach'){
+ const dp228=P.find(t228=>/line of dots/.test(t228)&&/One sign said Treasure\./.test(t228));
+ if(dp228&&(!/followed the dots along a sandy path until it came to a junction\. Here the path split two ways, and pointing the way was a signpost\./.test(dp228)||/Step by step, .* followed the dots|A signpost stood there/.test(dp228)))add('228 dots sandy path missing',k);
+ if(/dots were glowing/.test(T228))add('228 dots glowing stands',k);
+ if((T228.match(/\bunusual\b/g)||[]).length>1)add('228 unusual twice',k);
+ if(/bottle looked unusual|turned it round in (?:their|her|his) hands/.test(T228))add('228 bottle fault stands',k);
+ if(!/Mr Claws/.test(T228)&&/melody that would be great to dance to/.test(T228))add('228 dance melody unpaid',k);
+ if(/Come back and we'll dig somewhere else next time/.test(T228)&&!/waved back/.test(T228))add('228 farewell unanswered',k);
 }}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
