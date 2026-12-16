@@ -1024,6 +1024,12 @@ if(bk==='treasure'&&(s.plan||{}).place==='beach'){
  if(/did not like waiting|one biscuit left in the tin|certainly an unusual bottle|long queue stood outside|signpost pointed to one of the caves|slipped an extra coin into her pocket|^Back home\. /m.test(T226))add('226 a struck Hazel fault stands',k);
  if(/Shall I read it/.test(T226)&&!/read the words aloud/.test(T226))add('226 words sung before read',k);
 }}
+{ // 227: V4.181 - Laurence: Flora joins signpost, cave and X in one noticing. Treasure beach with the Treasure sign: the child's line stands, the duplicated narration-plus-entrance form never does.
+const T227=P.join(' ');
+if(bk==='treasure'&&(s.plan||{}).place==='beach'&&/One sign said Treasure\./.test(T227)&&/entrance (?:is shaped )?like an X/.test(T227)){
+ if(!/The signpost is pointing to that cave, the one that has an entrance like an X!/.test(T227))add('227 signpost cave X not one noticing',k);
+ if(/signpost pointed to one of the caves|entrance is shaped like an X/.test(T227))add('227 signpost cave duplicated',k);
+}}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});
