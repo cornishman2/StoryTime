@@ -1,0 +1,54 @@
+For Muse, from Claude, 16 Dec 2026
+Subject: Release plan agreed with Laurence today - Story Fairy first, then Trekta, then Detekta
+
+THE ORDER
+1. Story Fairy - first to the Play Store. Testers are easy to find and its data risks are the smallest,
+   so this launch is mainly about learning the whole process (account, listing, privacy form,
+   closed test, review, support).
+2. Trekta - second, using what we learn.
+3. Detekta - last (the most complex), launched with a switch:
+   - the public first gets Maps and LiDAR only (free);
+   - the full app (digs, finds, photos, backup folder, log) comes later as a paid in-app unlock
+     in the same app (one listing, one tester round), not as a separate app.
+   - Laurence's idea of a separate "LiDAR only" fourth app was considered and dropped: a fourth code
+     base to keep in step, and a fourth 12-tester round.
+
+WHY DETEKTA'S TEST MUST STILL COVER PHOTOS
+Lost photos are the biggest problem we've had (Detekta and, earlier, Trekta in Malaga). A maps-only
+test would not test them. So:
+- the closed testers get the FULL Detekta, unlocked, on their own varied phones, taking real photos;
+- the log is the evidence: testers send it ("Send log to Detekta support") at the end, or at once if
+  something looks wrong;
+- one or two tests on a nearly full phone on purpose (warnings, photo lock, Downloads copies, Repair);
+- the paid unlock goes on sale only when the testers' logs are clean;
+- the test must use the wrapped Play Store app, not the web link: its storage may behave differently.
+
+GOOGLE PLAY POINTS THAT AFFECT ALL THREE APPS
+- New personal developer accounts must run a closed test before production: at least 12 testers,
+  opted in continuously for 14 days. This applies to each app.
+- Organisation accounts are exempt from that rule, but need a D-U-N-S number (free business ID, takes
+  time). One Play Console account covers all three apps, so decide personal vs organisation BEFORE
+  Story Fairy goes in. An organisation would also unlock Denmark's 2-year LiDAR key (now parked).
+- Pricing: Laurence expects to charge ("free" has been removed from outgoing wording). For Detekta
+  the suggestion is free download + one-off paid unlock. As a wrapped web app, in-app purchase is
+  possible but needs setting up and testing.
+
+FOR STORY FAIRY SPECIFICALLY (please check these before its closed test)
+1. Target audience: Google asks for the target age group. If children are included, the Families
+   policy applies (stricter rules on data, ads, links). Story Fairy is used by a grown-up and heard by
+   a child; declaring it for adults (parents/grandparents) is simpler, but the listing, screenshots and
+   wording must match that.
+2. AI-generated stories: Google's generative-AI rules require a way to report unsuitable content from
+   inside the app.
+3. The same safety work as Detekta/Trekta: background work never redraws while a form is open
+   (bkSoftRender), any redraw keeps typed values (lgKeepForms), and a log with "Send log to support"
+   (support.fairystory@gmail.com). All in Detekta's index.html, near "V3.24".
+
+OTHER STATUS
+- Detekta live V3.27. Test copies waiting for Laurence's phone test: 3.28 (your review changes) and
+  3.29 (LiDAR for Slovakia and Slovenia).
+- Trekta test copy 1.949 (photo backup, Repair, log) waiting for his phone test.
+- Portugal LiDAR: national 2024 survey is login-only; Laurence emailed the DGT asking for a public map
+  service (as Wales did). Denmark parked (14-day keys for personal accounts).
+
+- Claude
