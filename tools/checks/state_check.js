@@ -925,9 +925,9 @@ if(/Some people thought that (?:Gina|Mum|Papa) (?:might be|used to be)/.test(T22
 if(/got cross very quickly/.test(T221)&&!/But those occasions were very rare, and normally only when (?:they|he|she) got tired or hungry/.test(T221))add('221 cross trait last sentence missing',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T221)){
  if(/\bpurse\b/i.test(T221))add('221 purse distraction stands',k);
- if(!/visit him at the beach today/.test(T221))add('221 visit him at the beach missing',k);
+ if(!/promised them a guided tour of the beach/.test(T221))add('221 guided tour promise missing',k);
  if(!/gulls had nests high up on the cliffs\. It helped to keep their eggs safe/.test(T221))add('221 gulls nests eggs missing',k);
- if(!/I call this fellow Clem," said Mr Claws\. "Do you think it suits him\?"/.test(T221))add('221 Clem naming missing',k);
+ if(!/I call him Clem\. Do you think the name suits him\?"/.test(T221))add('221 Clem naming missing',k);
  if(!(T221.indexOf('mind the cliffs')>=0&&T221.indexOf('mind the cliffs')<T221.indexOf('I call him Clem')))add('221 mind cliffs not with gulls',k);
  if(!P.some(t221=>/line of dots/.test(t221)&&/signpost stood there/.test(t221)&&/pointed to one of the caves/.test(t221)))add('221 dots signpost cave not merged',k);
  if(!/needed to go home to feed the animals/.test(T221))add('221 feed animals missing',k);
@@ -944,12 +944,12 @@ if(/liked to explore and have adventures/.test(T222)&&!/often make up songs to s
 if(/pretty and slim(?:, with curly brown hair|, and Gina had curly brown hair)/.test(T222))add('222 slim comma stands',k);
 if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T222)){
  if(s.plan.transport==='boat'&&!/picturesque seaside town\. The house was not far from the harbour and not far from the beach/.test(T222))add('222 picturesque house missing',k);
- if(/Gina was a friend of the family/.test(T222)&&!/had promised to come along on any adventure to look after/.test(T222))add('222 Gina promise missing',k);
+ if(/Gina was a friend of the family/.test(T222)&&!/had promised to come along on any adventure[.,]/.test(T222))add('222 Gina promise missing',k);
  if(/Gina was a friend of the family/.test(T222)&&!/pretty and slim\. Gina had curly brown hair/.test(T222))add('222 slim Gina sentence missing',k);
- if(s.plan.transport==='boat'&&!/climbed into the boat and Gina started the engine/.test(T222))add('222 climbed into boat missing',k);
+ if(s.plan.transport==='boat'&&!/jumped into the boat and Gina started the engine/.test(T222))add('222 jumped into boat missing',k);
  if(s.plan.transport==='boat'&&!/quite noisy in the boat\. The engine went phut, phut, phut and the sea crashed against the side/.test(T222))add('222 boat noise missing',k);
  if(!/Mr Claws took lots of holidays/.test(T222))add('222 Mr Claws holidays subject missing',k);
- if(!/nobody heard him\. They were watching two gulls/.test(T222)||!/I am sorry,\" said [^.]+\\. \"What did you say\?\"/.test(T222))add('222 nobody heard sorry missing',k);
+ if(/mind the cliffs/.test(T222)&&(!/nobody heard him/.test(T222)||!/I am sorry/.test(T222)))add('222 nobody heard sorry missing',k);
  if(!/huge rocks that contained rock pools/.test(T222)||!/green seaweed, grey brown limpets and red anemones/.test(T222)||!/tiny fish/.test(T222)||!/Clem walked sideways/.test(T222))add('222 rock pools missing',k);
  if(/glimmering, on and off/.test(T222))add('222 glimmering stands',k);
  if(!/Whatever it was they pulled it out together\. When they cleaned off the sand they found it was a treasure chest!/.test(T222))add('222 cleaned sand chest missing',k);
@@ -958,7 +958,30 @@ if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina
  if(!/When you come back, we will dig somewhere else next time/.test(T222)||!/please don't come in December/.test(T222))add('222 farewell missing',k);
  if(s.plan.transport==='boat'&&!/put on their life jackets and jumped into the boat/.test(T222))add('222 life jackets jumped missing',k);
  if(s.plan.transport==='boat'&&!/harbour lights came nearer and nearer and .* yawned/.test(T222))add('222 harbour yawns missing',k);
- if(/very dear to him/.test(T222)&&(!/made them a quick tea and gave them their drinks/.test(T222)||!/cup had a top and it was full up to the top/.test(T222)||!/one last treat/.test(T222)||!/pretend they were outside/.test(T222)||!/told them a story about camping with Mr Claws/.test(T222)||!/falling asleep and their eyes were closing/.test(T222)))add('222 tea camp close missing',k);
+ if(/very dear to him/.test(T222)&&(!/made them a quick tea and gave them their drinks/.test(T222)||!/cup had a top and it was full up to the top/.test(T222)||!/one last treat/.test(T222)||!/pretend they were outside/.test(T222)||!/told them a story about a camping trip with Mr Claws/.test(T222)||!/falling asleep and their eyes were closing/.test(T222)))add('222 tea camp close missing',k);
+}}
+{ // 223: V4.177 - Laurence's next Gina/Mr Claws notes: end of a street, had had lots of adventures, second look after cut, cross cut for bedtime stories, guided tour promised, nobody would climb aboard/jumped in, looked to see if long nails, rocks fall down from there, miniature palaces, clues to the side, Gina reads first (girls cannot know yet) then sing them, key for the music box, note in lid of chest, by this time late, walked back to boat, camping trip, two mumbles one each.
+const T223=P.join(' ');
+if(bk==='treasure'&&/singing words|sing it again/.test(T223))add('223 singing words stands',k);
+if(bk==='treasure'&&s.plan&&s.plan.papa&&!/looked at the words on the map\. "Shall I read it\?"/.test(T223))add('223 grown-up read first missing',k);
+if(bk==='treasure'&&!/clues written to the side/.test(T223)&&/clues written under/.test(T223))add('223 clues under stands',k);
+if(bk==='treasure'&&!/The key was the key for the music box!/.test(T223))add('223 music box key missing',k);
+if(bk==='treasure'&&!/Tucked into the lid of the treasure chest was a note\./.test(T223))add('223 chest lid note missing',k);
+if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina)$/i.test(s.plan.papa||'')&&/Mr Claws/.test(T223)){
+ if(/picturesque seaside town/.test(T223)&&!/at the end of a street in a picturesque seaside town/.test(T223))add('223 end of street missing',k);
+ if(/liked to explore and have adventures/.test(T223))add('223 lots of adventures missing',k);
+ if((T223.match(/look after them/g)||[]).length)add('223 second look after stands',k);
+ if(/got cross very quickly/.test(T223))add('223 cross section stands',k);
+ if(!/promised them a guided tour of the beach/.test(T223))add('223 guided tour missing',k);
+ if(s.plan.transport==='boat'&&(!/Nobody would climb aboard without one/.test(T223)||!/jumped into the boat and Gina started the engine/.test(T223)))add('223 boat boarding missing',k);
+ if(!/looked to see if Mr Claws had long nails/.test(T223)||/name promised/.test(T223))add('223 nails check wrong',k);
+ if(!/Rocks fall down from there/.test(T223)||!/miniature palaces/.test(T223))add('223 cliffs palaces missing',k);
+ if(!/"X marks the spot," read Gina\./.test(T223))add('223 Gina reads refrain missing',k);
+ if(!/The words on the map!" said [^.]+\. "Let's sing them\./.test(T223))add('223 sing them missing',k);
+ if(!/By this time it was getting late/.test(T223))add('223 by this time missing',k);
+ if(s.plan.transport==='boat'&&!/walked back to the boat, put on their life jackets and jumped into the boat/.test(T223))add('223 walked back boat missing',k);
+ const m223=[...T223.matchAll(/"Gina," mumbled ([A-Za-z]+)\./g)].map(x=>x[1]);
+ if(/very dear to him/.test(T223)&&(m223.length!==2||m223[0]===m223[1]))add('223 mumbles not one each',k);
 }}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
