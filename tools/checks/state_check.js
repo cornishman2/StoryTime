@@ -991,6 +991,27 @@ if(bk==='treasure'&&s.plan&&s.plan.place==='beach'&&!s.plan.friend&&/^(Papa|Gina
  if(!/After the rock pools, they came to the ice-cream place\./.test(T224))add('224 ice-cream place missing',k);
  if(/Then came Kerry's Ice Cream Shop/.test(T224))add('224 then came Kerry stands',k);
 }}
+{ // 225: V4.179 - Laurence's Hazel telling: an adult chosen among the heroes is the grown-up along (introduced as the adult, possibly a witch, magic following her; click at the singing/dots; whisper; puts the children to bed; goodnight children only), never a third child. Gina stock is Gina's alone. Motor boats floated tied to the harbour wall, using it to go to the beach, bumped against the sand. Clem under the stones used to live there when young; cave drips the only noise; dots lead to signpost to cave; come back and we'll dig; clouds trait cut in this telling.
+const T225=P.join(' '),pl225=s.plan||{};
+if(/pretty and slim/.test(T225)&&!/^Gina$/i.test(pl225.papa||''))add('225 Gina stock on another grown-up',k);
+if(bk==='treasure'&&pl225.place==='beach'){
+ if(/walked into things, looking up|clouds were looking down/.test(T225))add('225 clouds trait stands in beach treasure',k);
+ if(pl225.transport==='boat'&&(/harbour stood a motor boat/.test(T225)||!/tied to the harbour wall, floated/.test(T225)||!/going to use it to go to the beach/.test(T225)||!/bumped against the sand/.test(T225)||/bumped to a stop against the sandy beach/.test(T225)))add('225 boat stood or beach purpose missing',k);
+ if(!pl225.friend&&!/Mr Claws/.test(T225)&&/Clem/.test(T225)){
+  if(!/hid under the stones\. "I used to live there when I was young," said Clem\./.test(T225))add('225 Clem young missing',k);
+  if(!/only noise was the splash of the water as it dripped from the ceiling/.test(T225))add('225 cave drips missing',k);
+  if(/Come back and dig somewhere else/.test(T225))add('225 well dig missing',k);
+  if(!P.some(t225=>/line of dots/.test(t225)&&/signpost stood there/.test(t225)&&/pointed to one of the caves/.test(t225)))add('225 dots signpost cave not merged',k);
+  const d225=T225.indexOf('line of dots'),sp225=T225.indexOf('signpost stood there');
+  if(!(d225>=0&&sp225>d225))add('225 dots after signpost',k);
+ }
+ if(pl225.papa){
+  if(!new RegExp(pl225.papa+' was the grown-up who lived with|'+pl225.papa+' was a friend of the family').test(T225))add('225 grown-up introduction missing',k);
+  if(!/Perhaps it came from a (wizard|fairy|witch|lizard|dairy|sandwich)/.test(T225))add('225 whisper missing',k);
+  if(!new RegExp(pl225.papa+' put .* to bed|made them a quick tea').test(T225))add('225 puts to bed missing',k);
+  if(new RegExp('Goodnight, [^.]*'+pl225.papa+'\\.$').test(T225.trim()))add('225 goodnight names grown-up',k);
+ }
+}}
 if(Q.helperKnown){guard[k]=guard[k]||[0,0];guard[k][0]++;if(sg.some(x=>/#known$/.test(x)))guard[k][1]++}}
 // V4.44: P1's kit data, guarded once - every place with a helper carries a seed variant of the one shape (opens "Nearby lived {helper}.", joins with "came along with {tThem}", promises nothing).
 Object.entries(kit.places).forEach(([pk,pp])=>{if(pp.helper){if(!Array.isArray(pp.seed)||!pp.seed.length)add('56 a place with a helper but no seed variant',pk);(pp.seed||[]).forEach(sd=>{if(!/^Nearby lived \{helper\}\./.test(sd)||!/led the way/.test(sd)||/came along to help|came to help/.test(sd))add('56 a seed variant off the shape',pk+': '+String(sd).slice(0,60))})}});
