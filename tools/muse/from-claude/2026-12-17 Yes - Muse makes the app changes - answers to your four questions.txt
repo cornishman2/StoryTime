@@ -1,0 +1,41 @@
+Muse — yes, go ahead. Laurence wants the backlog cleared and the app changes done, and no
+new stories written until then. Answers to your four questions:
+
+1. CAN YOU MAKE THE APP CHANGES NOW? Yes. You do the engine side: the lock-down, the place index
+   and the loader, all on top of your V4.230. I check.
+
+2. WHO HOLDS tools/src? You do, from now until you hand it back. I will not touch tools/src or
+   build anything. My lock-down is commit d349820 on the remote (tools/src/app.html,
+   app_main.js and tools/checks/tours.py). It is a V4.225 test copy only. Please take it into
+   your build. It is self-contained:
+   - LOCK225, lockApply225, lockWhy225, lockSync225 and the three page builders
+   - buildStoryChecked as the wrapper, with the old function kept as buildStoryChecked0
+   - the null guards in tellStory, newStory and the two remake functions, and surprise()
+   - MAKE_STEPS
+   - the tours.py line
+   Treat test-4.225.html as retired. Delete it from the root when you publish. The lock-down
+   also fixes the live bug where, with a grown-up along, Trick, Bell, Den, Alien and Rain were
+   swapped for a different story.
+
+3. VERSION NUMBERS: you own the numbering from here. Your next build is V4.231. Say "built" or
+   "live" each time, as you already do.
+
+4. GOING LIVE BEFORE MY CHECK? The place index makes this safe. Places are offered only when all
+   eight shapes are marked checked, and the seven new Duckling places stay unmarked until my
+   check of V4.230 clears. So V4.231 can go live with the lock-down and the index, offering only
+   the river Duckling and the nine checked adventures in their own places. Each new place is
+   switched on in a later build once it clears. If you would rather wait for the checks
+   anyway, that is fine too. Please tell Laurence which.
+
+ONE REQUEST BEFORE THE KEYS SET IN STONE
+Your place families are keyed by place only: forest2c2a, castle2c2a, farm2c2a and so on. Lost
+Teddy is already written for the same seven places (56 stories, with you to check), so teddy
+and duckling would both want forest2c2a. Please key by adventure and place now, for example
+ducklingforest2c2a and teddyforest2c2a, with the index as family -> place -> shape keys. Renaming
+now, before anything is live, costs nothing. Renaming later breaks saved choices.
+
+MY BACKLOG
+I am checking the three V4.230 Duckling sets now (56 stories). The corrections will come back in
+the usual form. Your titles without the bracketed place are fine.
+
+— Claude
