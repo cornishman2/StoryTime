@@ -1261,7 +1261,7 @@ if(!(Q165.endingsPoolHome||[]).length||!(Q165.goodnightPoolHome||[]).length)add(
 const J165=JSON.stringify(Q165);if(/button was lost too|crumpled piece of paper/.test(J165))add('168 a killed alien form stands in the kit','kit.problems.alien')}
 // 163 kit-side (V4.115/V4.116): Bertram's pieces carry the pantomime tokens, the twirl fall and the encore; the chosen-baddy pieces carry none of it, and the balloon solve stays killed.
 {const Q163=kit.problems.trick||{},base163=JSON.stringify([Q163.search,Q163.solve]),naughty163=JSON.stringify([(Q163.withNaughty||{}).search,(Q163.withNaughty||{}).solve]);
-if(!/\{trickPanto\}/.test(base163)||!/\{trickWater\}/.test(base163)||!/\{trickBehind\}/.test(base163)||!/covered in \{trickWeed\}/.test(base163)||!/And you clapped!!/.test(base163)||!/hung out of his mouth/.test(base163)||!/\{trickEncore\}/.test(base163))add('163 Bertram\'s pantomime pieces are missing','kit.problems.trick');
+if(!/\{trickPanto\}/.test(base163)||!/\{trickWater\}/.test(base163)||!/\{trickBehind\}/.test(base163)||!/covered in \{trickWeed\}/.test(base163)||!/And you clapped!/.test(base163)||!/hung out of his mouth/.test(base163)||!/\{trickEncore\}/.test(base163))add('163 Bertram\'s pantomime pieces are missing','kit.problems.trick');
 if(/trickPanto|trickBehind|trickEncore|trickWeed|covered in (weed|custard)|give us a twirl|And you clapped|hung out of his mouth/.test(naughty163))add('163 the pantomime stands in the chosen-baddy pieces','kit.problems.trick.withNaughty');
 if(/puff as big as a balloon|round as a balloon/.test(base163))add('163 the killed balloon solve stands in the kit','kit.problems.trick')}
 // 167 kit-side (Cluster D): one proven den start at the signpost site, no alone duplicate, no late papa holding moment, no helper tag, pieces not sticks; the trick start carries the only-way and {inPlace} boast, and the counting solve hears the count finish.
@@ -1754,7 +1754,7 @@ if(bk==='treasure2c2a'){
 { // 238: V4.192 - Laurence additions and coin continuity. Papa was also looking after them that day; on Saturday he did not need to go to work; Papa and Gina had been friends for years. (Clem coin sequence superseded V4.194: coin cut.)
 const T238=P.join(' '),OPEN238=P.slice(0,4).join(' ');
 if(bk==='treasure2c2a'){
- if(!/was looking after/.test(OPEN238)||!/was also looking after/.test(OPEN238))add('238 treasure looking after not shared',k);
+ if((OPEN238.match(/looking after/g)||[]).length!==1||/was also looking after/.test(OPEN238))add('238 treasure looking after not once',k);
  if(!/had been friends for years/.test(OPEN238))add('238 treasure grown-ups friendship lost',k);
  if(!/It was Saturday, so (he|she) did not need to go to work/.test(OPEN238))add('238 treasure Saturday work lost',k);
 }}
@@ -1781,7 +1781,7 @@ if(bk==='treasure2c2a'){
  if(!/Painted on the underside of the pebble/.test(T241)||!/Maps like that sometimes answer a song/.test(T241))add('241 treasure clue or song reason lost',k);
  if(!/had been pulled up in the shadows/.test(T241)||!/sand beside the boat/.test(T241))add('241 treasure rowing boat or dig place lost',k);
  if(!/one coin for/.test(T241)||!/Everybody put a chocolate coin in a pocket/.test(T241))add('241 treasure coins not shared and pocketed',k);
- if(!/packed the towels, the map, the music box and the golden key/.test(T241))add('241 treasure packing lost',k);
+ if(!/packed the towels, the map, the music box, the golden key and the empty coin bag/.test(T241))add('241 treasure packing lost',k);
  if(!/At the path, Mr Claws stopped and waved/.test(T241)||!/untied the rope and pushed the boat/.test(T241))add('241 treasure parting or boat return lost',k);
  if(!/tucked the blankets in on one side/.test(T241)||!/tucked them in on the other/.test(T241)||!/"Goodnight," said/.test(T241))add('241 treasure both grown-ups close lost',k);
 }}
@@ -1793,5 +1793,263 @@ if(bk==='treasure2c2a'){
  if(!/wanted the tour to show something unexpected/.test(T242)||!/wanted something unusual/.test(T242))add('242 treasure unexpected/unusual wants lost',k);
  if(!/Nothing unexpected yet/.test(T242)||!/Nothing unusual either/.test(T242))add('242 treasure wants not carried through tour',k);
 }}
+{ // 243: V4.197 - Treasure Hunt single adult rewritten from scratch (Laurence, 2026-12-17). One adult in the house, looking after said once, wants unexpected/unusual, no Clem coin, objects packed, goodnight last.
+const T243=P.join(' ');
+if(bk==='treasure2c1a'){
+ if(!/(had come to the house that morning|lived with)/.test(P[2]||''))add('243 treasure single adult opening lost',k);
+ if((T243.match(/looking after/g)||[]).length!==1)add('243 treasure looking after doubled or lost',k);
+ if(!/wanted the tour to show something unexpected/.test(T243)||!/wanted something unusual/.test(T243))add('243 treasure wants lost',k);
+ if(/Clem's coin|one more for Clem|right order|shared days were the best/.test(T243))add('243 treasure cut fault returned',k);
+ if(!/empty chest stayed in the cave/.test(T243)||!/packed the towels, the map and the note/.test(T243))add('243 treasure packing lost',k);
+ if(!/Goodnight\."$/.test(P[P.length-1]||''))add('243 treasure goodnight not last',k);
+}}
+{ // 244: V4.198 - Claude check of V4.197 single-adult Treasure (Laurence, 2026-12-17: fix the mistakes, regenerate, send regenerated version to Claude). Mr Claws introduced before use, one clue on map under drawing, second under pebble, bag set down/unpacked, note packed, visitor/tea consistent, life jackets once, bottle handed over, eight coins two each.
+const T244=P.join(' ');
+if(bk==='treasure2c1a'){
+ if(/to meet Mr Claws/.test(P[1]||''))add('244 Mr Claws used before introduced',k);
+ if(/clues written to the side|first clue under the words/.test(T244))add('244 clue places inconsistent',k);
+ if(!/Under the drawing, one clue was written/.test(T244)||!/second clue/.test(T244))add('244 clue trail lost',k);
+ if(!/set the beach bag down beside it/.test(T244)||!/took the towels and sandwiches out of the beach bag/.test(T244))add('244 beach bag flow lost',k);
+ if(!/packed the towels, the map and the note/.test(T244))add('244 chest note not packed',k);
+ if((T244.match(/life jackets/gi)||[]).length>3)add('244 life jackets repeated',k);
+ if(!/handed the bottle to/.test(T244))add('244 bottle not handed over',k);
+ if(!/eight coins/.test(T244))add('244 eight coins lost',k);
+}}
+{ // 245: V4.199 - Claude check of V4.198 single-adult Treasure: no mistakes, two wording points. Arranged a beach tour (not the, before the tour is mentioned) with no guided-tour repeat; goodnight whispered to match sweet dreams.
+const T245=P.join(' ');
+if(bk==='treasure2c1a'){
+ if(/arranged the beach tour|promised them a guided tour/.test(T245))add('245 beach tour wording returned',k);
+ if(!/arranged a beach tour with Mr Claws/.test(T245))add('245 arranged a beach tour lost',k);
+ if(!/\"Sweet dreams,[^"]*" whispered \S+\. \"Goodnight\.\"$/.test(P[P.length-1]||''))add('245 goodnight not joined last',k);
+}}
+{ // 246: V4.200 - Treasure Hunt next two shapes fresh originals (Laurence, 2026-12-17): 1 child 2 grown-ups and 2 children alone, mill until free of mistakes, both to Claude. Mr Claws introduced before use, looking after once, wants unexpected/unusual, one clue on map, note packed, coins two each.
+const T246=P.join(' ');
+if(bk==='treasure1c2a'||bk==='treasure2c'){
+ if(/to meet Mr Claws|clues written to the side|Clem's coin|arranged the beach tour/.test(T246))add('246 treasure next-shape fault returned',k);
+ if(!/arranged a beach tour/.test(T246)||!/wanted the tour to show something unexpected/.test(T246)||!/wanted something unusual/.test(T246))add('246 treasure next-shape opening or wants lost',k);
+ if(!/Under the drawing, one clue was written/.test(T246)||!/second clue/.test(T246))add('246 treasure clue trail lost',k);
+ if(!/packed the towels, the map and the note/.test(T246)||!/empty chest stayed in the cave/.test(T246))add('246 treasure packing lost',k);
+ if(bk==='treasure1c2a'&&((T246.match(/looking after/g)||[]).length!==1||!/eight coins/.test(T246)))add('246 treasure 1c2a looking-after or coins lost',k);
+ if(bk==='treasure2c'&&!/six coins/.test(T246))add('246 treasure 2c coins lost',k);
+ if(!/Goodnight[,.]" (she|he) (said|whispered)\."$/.test(P[P.length-1]||''))add('246 treasure goodnight not last',k);
+}}
+{ // 247: V4.201 - Claude corrections for Treasure Hunt next two shapes, checked cold by Muse (hands, handovers, who knows what). Bottle handed over before the request; lone singer; both grown-ups whisper; paper into the map-holder's hand; music box under one arm after coins pocketed, kitchen table, fetched, key handed over; child does not know the animals; goodnight inside the whisper.
+const T247=P.join(' ');
+if(bk==='treasure1c2a'){
+ if(!/handed the bottle to/.test(T247)||!/I will sing the words again/.test(T247))add('247 treasure 1c2a bottle or singer lost',k);
+ if(!/\"Goodnight,\" whispered/.test(P[P.length-1]||''))add('247 treasure 1c2a goodnight not whispered',k);
+}
+if(bk==='treasure2c'){
+ if(/carried nothing, because the treasure/.test(T247)||/very dear to him/.test(T247))add('247 treasure 2c old fault returned',k);
+ if(!/tucked it under one arm/.test(T247)||!/music box on the kitchen table/.test(T247)||!/fetched the music box from the kitchen/.test(T247))add('247 treasure 2c music box journey lost',k);
+ if(!/I do not know/.test(T247)||!/\"Goodnight\.\"$/.test(P[P.length-1]||''))add('247 treasure 2c animals or goodnight lost',k);
+}}
+{ // 248: V4.202 - Treasure Hunt remaining four shapes brand new rewrites (Laurence, 2026-12-17): 1c1a, 2a, 1c, 1a, mill until no mistakes, Claude to check and send corrected versions back.
+const T248=P.join(' ');
+if(['treasure1c1a','treasure2a','treasure1c','treasure1a'].includes(bk)){
+ if(/to meet Mr Claws|clues written to the side|Clem's coin|arranged the beach tour|right order/.test(T248))add('248 treasure remaining-shape fault returned',k);
+ if(!/arranged a beach tour/.test(T248)||!/wanted the tour to show something unexpected/.test(T248)||!/wanted something unusual/.test(T248))add('248 treasure remaining-shape opening or wants lost',k);
+ if(!/Under the drawing, one clue was written/.test(T248)||!/second clue/.test(T248))add('248 treasure clue trail lost',k);
+ if(!/packed the towels, the map and the note/.test(T248)||!/empty chest stayed in the cave/.test(T248))add('248 treasure packing lost',k);
+ if(bk==='treasure1c1a'&&((T248.match(/looking after/g)||[]).length!==1||!/six coins/.test(T248)))add('248 treasure 1c1a looking-after or coins lost',k);
+ if(bk==='treasure2a'&&!/six coins/.test(T248))add('248 treasure 2a coins lost',k);
+ if((bk==='treasure1c'||bk==='treasure1a')&&!/four coins/.test(T248))add('248 treasure lone-shape coins lost',k);
+ if(!/Goodnight[,.]\" (she|he) whispered\.\"$/.test(P[P.length-1]||'')&&!/Goodnight\.\"$/.test(P[P.length-1]||'')&&!/Goodnight\.$/.test(P[P.length-1]||''))add('248 treasure goodnight not last',k);
+}}
+{ // 249: V4.203 - Treasure Hunt remaining four shapes, Claude corrections (Laurence, 2026-12-17).
+const T249=P.join(' ');
+if(bk==='treasure2a'){
+ if(/friend of the family/.test(T249)||!/had come to \S+'s house that morning/.test(T249))add('249 treasure 2a house or family fault returned',k);
+ if(/sang it back at once/.test(T249)&&!/^\S+ sang it back at once/m.test(P[23]||''))add('249 treasure 2a reader sings back',k);
+}
+if(bk==='treasure1c'||bk==='treasure1a'){
+ if(/sang it back|where everybody could see it|Everybody put their chocolate coins/.test(T249))add('249 treasure lone everybody or sang-back returned',k);
+ if(!/They both put their chocolate coins in a pocket/.test(T249))add('249 treasure lone coins not both',k);
+}
+if(bk==='treasure1c'){
+ if(!/next time," said Mr Claws/.test(T249)||!/wondered what animals Mr Claws had/.test(T249)||/mumbled/.test(T249))add('249 treasure 1c speaker or bedtime fault returned',k);
+ if((T249.match(/all the way/g)||[]).length>1)add('249 treasure 1c all the way twice',k);
+}
+if(bk==='treasure1a'){
+ if(!/smiled at his ordinary short nails/.test(T249)||!/How long have we known each other/.test(T249)||!/nobody there to see/.test(T249))add('249 treasure 1a nails maybe or bedtime fault returned',k);
+ if(/looked for long nails|You seem very old|take (herself|himself) across|out of the beach bag and set it on the table/.test(T249))add('249 treasure 1a old fault returned',k);
+}}
+{ // 250: V4.204 - Treasure Hunt one child, Claude wording point (Laurence, 2026-12-17).
+if(bk==='treasure1c'){
+ const T250=P.join(' ');
+ if((T250.match(/eyes closed/g)||[]).length>1||!/drifted off, \S+ wondered what animals Mr Claws had/.test(T250))add('250 treasure 1c eyes closed twice returned',k);
+}}
+{ // 251: V4.205 - Treasure Hunt earlier shapes fixed (Laurence, 2026-12-17: fix them). Two children two grown-ups: looking after said once, clear roles. Two children one grown-up: no Next twice, whispered not three times. Same wording classes in sibling shapes; bottle handed over.
+const T251=P.join(' ');
+if(/^treasure/.test(bk)){
+ for(let i251=1;i251<P.length;i251++)if(/^Next /.test(P[i251-1])&&/^Next /.test(P[i251]))add('251 treasure Next twice running',at(i251));
+ if(((P[P.length-1]||'').match(/whispered/g)||[]).length>2)add('251 treasure whispered three times in last paragraph',k);
+}
+if(bk==='treasure2c2a'){
+ if((T251.match(/looking after/g)||[]).length!==1||/was also looking after/.test(T251))add('251 treasure 2c2a looking after doubled or lost',k);
+ if(!/arranged a beach tour with Mr Claws/.test(P[2]||'')||!/was looking after/.test(P[3]||''))add('251 treasure 2c2a roles not clear',k);
+}
+if(bk==='treasure2c1a'){
+ if(!/On the way, they passed Kerry's Ice Cream Shop/.test(T251))add('251 treasure 2c1a Kerry wording lost',k);
+ if(!/handed the bottle to/.test(T251))add('251 treasure 2c1a bottle not handed over',k);
+ if(!/\"Sweet dreams,[^"]*" whispered \S+\. \"Goodnight\.\"$/.test(P[P.length-1]||''))add('251 treasure 2c1a goodnight not joined',k);
+}}
+{ // 252: V4.206 - Claude check of all eight V4.205 Treasure shapes: seven clean, two children two grown-ups corrected to match. Mr Claws introduced before use, a beach tour arranged, life jackets once, beach bag accounted for, cork in sack, one clue under the drawing, ten coins two each, note and empty coin bag packed, empty chest left, both grown-ups whisper.
+if(bk==='treasure2c2a'){
+ const T252=P.join(' ');
+ if(/Mr Claws/.test(P[1]||'')||!/arranged a beach tour with Mr Claws/.test(P[2]||''))add('252 treasure 2c2a Mr Claws used before introduced',k);
+ if((T252.match(/life jackets/gi)||[]).length!==3||/Life jackets went on first/.test(T252))add('252 treasure 2c2a life jackets said too often',k);
+ if(!/beach bag sat at their feet/.test(T252)||!/carried the beach bag up the sand/.test(T252)||!/set the beach bag down beside it/.test(T252)||!/took the towels and sandwiches out of the beach bag/.test(T252))add('252 treasure 2c2a beach bag not accounted for',k);
+ if(!/put the cork and the empty bottle in his sack/.test(T252))add('252 treasure 2c2a cork not in sack',k);
+ if(!/Under the drawing, one clue was written/.test(T252)||/clues written to the side|With clues|follow the clues|first clue/.test(T252))add('252 treasure 2c2a clue places wrong',k);
+ if(/junction\. \S+ carried the beach bag\./.test(T252))add('252 treasure 2c2a stray bag sentence at junction',k);
+ if(!/There were ten coins, two each for/.test(T252)||!/Everybody put their chocolate coins in a pocket/.test(T252))add('252 treasure 2c2a coins not two each',k);
+ if(!/packed the towels, the map and the note/.test(T252)||!/empty coin bag too/.test(T252)||!/empty chest stayed in the cave/.test(T252))add('252 treasure 2c2a packing incomplete',k);
+ if(!/said softly/.test(P[P.length-1]||'')||!/\"Goodnight,\" whispered/.test(P[P.length-1]||''))add('252 treasure 2c2a goodnight not whispered by both',k);
+}}
+{ // 253: V4.207 - Claude V4.206 check wording point, fitted as a class across all eight Treasure shapes: coins counted in one sentence, there were N coins, two each for the cast and Mr Claws; never there were twice, never so there were.
+if(/^treasure/.test(bk)){
+ const T253=P.join(' ');
+ if(!/There were (ten|eight|six|four) coins, two each for [^.]*Mr Claws\./.test(T253))add('253 treasure coins not counted two each in one sentence',k);
+ if(/coins\. There were two for|coins, so there were two for/.test(T253))add('253 treasure coins there-were twice',k);
+}}
+{ // 254: V4.208 - Lost Duckling all eight cast shapes brand new rewrites through the mill: river, Grandpa Vole deaf, name game, search before tour, waddle refrain three times third changed, signpost Mummy/Waterfall, one click beside shimmering footprints, tour signs read before wrong names, penny pond proverb, goodnight last.
+if(/^duckling[0-9]/.test(bk)){
+ const T254=P.join(' ');
+ if((T254.match(/Waddle, waddle, quack/g)||[]).length!==3)add('254 duckling refrain not three times',k);
+ if((T254.match(/clicked (?:his|her) fingers/g)||[]).length!==1||!/shimmer/.test(T254))add('254 duckling click not once beside shimmer',k);
+ if(!/One sign said Mummy\. The other sign said Waterfall\./.test(T254))add('254 duckling signpost signs wrong',k);
+ if(!/In for a penny, into a pond/.test(T254)||!/In for a penny, in for a pound/.test(T254))add('254 duckling penny proverb missing',k);
+ if(/\{[A-Za-z]+\}|Mama|Shhh/.test(T254))add('254 duckling token or banned word',k);
+ if(!/Goodnight/.test(P[P.length-1]||''))add('254 duckling goodnight not last',k);
+ const search254=T254.search(/search first|We search first|tour can wait/i),tour254=T254.search(/Now the tour|began the promised tour|Tour time|Now there could be a tour/i);
+ if(search254<0||tour254<0||tour254<search254)add('254 duckling tour before search',k);
+}}
+{ // 255: V4.209 - Claude's Duckling corrections: Mummy Duck speech joined, searching datum the right way round, duckling feather yellow not white, friend introduced and greeted as known, nobody stands up unsat, jetty groans not boat, both hands once.
+if(/^duckling[0-9]/.test(bk)){
+ const T255=P.join(' ');
+ if(/circled the post, searching\." "/.test(T255))add('255 duckling split speech',k);
+ if(/mother duck flies when she searches/.test(T255))add('255 duckling datum back to front',k);
+ if(/beside them lay a soft white feather/.test(T255))add('255 duckling white duckling feather',k);
+ if(/bumped the jetty and groaned/.test(T255))add('255 duckling boat groaned',k);
+ if(/with the duckling in both hands/.test(T255))add('255 duckling both hands twice',k);
+}}
+{ // 256: V4.210 - Lost Lullaby all eight cast shapes brand new rewrites through the mill.
+if(/^lullaby[0-9]/.test(bk)){
+ const T256=P.join(' ');
+ if((T256.match(/clicked (?:his|her) fingers/g)||[]).length!==1)add('256 lullaby click not once',k);
+ if(!/Lost Note/.test(T256)||!/Waterfall/.test(T256))add('256 lullaby signpost missing',k);
+ if(!/La, Laa, Laaa, Laaaa|La\. Laa\. Laaa\. Laaaa/.test(T256))add('256 lullaby four notes missing',k);
+ if(/\{[A-Za-z]+\}|Mama|Shhh/.test(T256))add('256 lullaby token or banned word',k);
+ if(!/Goodnight/.test(P[P.length-1]||''))add('256 lullaby goodnight not last',k);
+}}
+{ // 257: V4.211 - Claude's Lullaby corrections plus Grandpa Vole deaf with wrong names in the two-children shapes, as Laurence ruled: same character in every shape.
+if(/^lullaby[0-9]/.test(bk)){
+ const T257=P.join(' ');
+ if(/Laaaa and Laaaa\.\" \"|cosiest hollow it can find\.\" \"|Dry leaves, deep and soft\.\" \"/.test(T257))add('257 lullaby split speech',k);
+ if(/for the evening on (?:his|her) bike\. (?:his|her) bike leaned/.test(T257))add('257 lullaby bike lowercase or evening twice',k);
+ if(/told (?:him|her) the plan/.test(T257))add('257 lullaby told her the plan',k);
+ if(/held (?:his|her) coat/.test(T257))add('257 lullaby coat unmentioned',k);
+ if(bk==='lullaby2c2a'||bk==='lullaby2c1a'){
+  if(!/rather deaf/.test(T257))add('257 lullaby Vole not deaf',k);
+  if(!/\"Betty,\" said Grandpa Vole/.test(T257)||!/\"Beads,\" said Grandpa Vole/.test(T257)||!/\"Pillow,\" said Grandpa Vole/.test(T257))add('257 lullaby tour signs not misheard',k);
+  if(!/That is what I said/.test(T257))add('257 lullaby name game missing',k);
+ }
+}}
+{ // 258: V4.212 - Clever Trick all eight cast shapes brand new rewrites through the mill.
+if(/^trick[0-9]/.test(bk)){
+ const T258=P.join(' ');
+ if((T258.match(/clicked (?:his|her) fingers|clicked the fingers/g)||[]).length!==1)add('258 trick click not once',k);
+ if(!/One sign said Bridge/.test(T258)||!/Waterfall/.test(T258))add('258 trick signpost missing',k);
+ if(!/pantomime/.test(T258)||!/And you clapped!/.test(T258)||!/Encore!/.test(T258))add('258 trick pantomime missing',k);
+ if(/\{[A-Za-z]+\}|Mama|Shhh/.test(T258))add('258 trick token or banned word',k);
+ if(!/Goodnight/.test(P[P.length-1]||''))add('258 trick goodnight not last',k);
+ if((T258.match(/Tip, tap|Tap, tip/g)||[]).length!==3)add('258 trick refrain not three times',k);
+}}
+{ // 259: V4.213 - Lost Lullaby jetty posts wording (Claude check of V4.211); Tina and Paper accepted by Laurence as the last joke.
+if(bk==='lullaby2c2a'||bk==='lullaby2c1a'){
+ const T259=P.join(' ');
+ if(/knocked softly against its posts/.test(T259))add('259 lullaby its posts after Betty',k);
+ if(!/knocked softly against the jetty posts/.test(T259))add('259 lullaby jetty posts missing',k);
+}}
+{ // 260: V4.214 - The Lost Silver Bell all eight cast shapes, Claude's draft checked cold and corrected by Muse.
+if(/^bell[0-9]/.test(bk)){
+ const T260=P.join(' ');
+ if((T260.match(/clicked (?:his|her) fingers/g)||[]).length!==1)add('260 bell click not once',k);
+ if(!/Lost Bell/.test(T260)||!/Pond/.test(T260))add('260 bell signpost missing',k);
+ if((T260.match(/Jingle, jangle/g)||[]).length!==3)add('260 bell refrain not three times',k);
+ if(!/That is what I said/.test(T260)||!/Santa/.test(T260))add('260 bell hare or santa missing',k);
+ if(/\{[A-Za-z]+\}|Mama|Shhh/.test(T260))add('260 bell token or banned word',k);
+ if(!/Goodnight/.test(P[P.length-1]||''))add('260 bell goodnight not last',k);
+}}
+{ // 261: V4.215 - Clever Trick, Claude corrections in (46 paragraphs). Behind-you line makes sense with no contraction in dialogue, goodbye in person in every shape, no repeated clever-at-counting or had-no-work, attributed shout, encore pronoun, promised-to-meet named, single exclamation, in a pantomime, then not when-the-tub-was-full, beds not spare beds, staying at her house plainly, walking song with a lead-in before the third refrain, wings kept folded.
+if(/^trick[0-9]/.test(bk)){
+ const T261=P.join(' ');
+ if(/Look out for the river|clapped!!|is pantomime,|walking refrain|Wings cannot clap|had no work|spare beds in/.test(T261))add('261 trick old fault back',k);
+ if(!/behind you!/.test(T261)||!/in a pantomime/.test(T261))add('261 trick corrected line missing',k);
+}}
+{ // 262: V4.216 - Lost Silver Bell rewritten for Santa (Laurence's decision), Claude's eight shapes checked cold and corrected by Muse. Santa by name, sleigh and reindeer, pink shells accounted for, jingle across the sky, no Mr Claws left in this telling.
+if(/^bell[0-9]/.test(bk)){
+ const T262=P.join(' ');
+ if(/Mr Claws/.test(T262))add('262 bell mr claws left in santa telling',k);
+ if(!/pink shell/.test(T262)||!/jingled across the sky/.test(T262)||!/reindeer/.test(T262))add('262 bell santa beats missing',k);
+ if(/wore a dark coat and a flat brown hat/.test(T262))add('262 bell coat and hat worn indoors',k);
+}}
+{ // 263: V4.217 - Lost Silver Bell, Claude correction: in two children/one grown-up the bell jingles in Frankie's named pocket, not 'her pocket' straight after 'Frankie slid after her', which pointed at Flora.
+if(bk==='bell2c1a'){
+ const T263=P.join(' ');
+ if(/slid after (?:her|him)\. The bell jingled in (?:her|his) pocket/.test(T263))add('263 bell pocket pronoun points at other child',k);
+ if(!/The bell jingled in [A-Z][A-Za-z]*'s pocket all the way/.test(T263))add('263 bell named pocket missing',k);
+}}
+{ // 264: V4.218 - Making a Den all eight cast shapes brand new rewrites, mill until no mistakes, Claude to check.
+if(/^den[0-9]/.test(bk)){
+ const T264=P.join(' ');
+ if((T264.match(/clicked (?:his|her|their) fingers/g)||[]).length!==1)add('264 den click not once',k);
+ if(!/Fairy Land/.test(T264)||!/Ancient Forest/.test(T264))add('264 den signpost missing',k);
+ if((T264.match(/Bit by bit, and side by side/g)||[]).length!==3)add('264 den refrain not three times',k);
+ if(!/Old Owl/.test(T264)||!/Old Toad/.test(T264)||!/felt like home/.test(T264))add('264 den beats missing',k);
+ if(/\{[A-Za-z]+\}|Mama|Shhh/.test(T264))add('264 den token or banned word',k);
+ if(!/Goodnight/.test(P[P.length-1]||''))add('264 den goodnight not last',k);
+}}
+{ // 265: V4.219 - Making a Den, Claude corrections in (58 paragraphs). Wants paid off in the snuggled-inside paragraph, floor never quite unexpected, W for a witch is Wonderful never Funny, elves small so now room to stand, children alone told their grown-ups, lone singer sang it with him, no stayed-for-tea against staying the weekend, signpost longing before another day, sandwiches and hot drinks never tea twice, they wondered where neither could say.
+if(/^den[0-9]/.test(bk)){
+ const T265=P.join(' ');
+ if(/quite unexpected|stand for Funny|As they got smaller|made tea and drinks|There was nobody to ask/.test(T265)&&!/den1c|den1a/.test(bk))add('265 den old fault back',k);
+ if(/quite unexpected|stand for Funny|got smaller|made tea and drinks/.test(T265))add('265 den old fault back',k);
+ if(!/looked down the Fairy Land path with longing/.test(T265))add('265 den signpost longing missing',k);
+ if(!/soft blanket of/.test(T265))add('265 den soft floor missing',k);
+}}
+{ // 266: V4.220 - Little Lost Alien all eight cast shapes brand new rewrites, wants paid off every shape, Claude to check.
+if(/^alien[0-9]/.test(bk)){
+ const T266=P.join(' ');
+ if((T266.match(/clicked (?:his|her|their) fingers/g)||[]).length!==1)add('266 alien click not once',k);
+ if(!/Reeds\. Waterfall\./.test(T266)||!/looked down the Waterfall path with longing/.test(T266))add('266 alien signpost missing',k);
+ if((T266.match(/Beep, boop/g)||[]).length!==3)add('266 alien refrain not three times',k);
+ if(!/Pling/.test(T266)||!/wish jar/.test(T266)||!/empty jar back/.test(T266)||!/just as .* had wanted|just as I wanted|just as we wanted/.test(T266))add('266 alien beats or want payoff missing',k);
+ if(/\{[A-Za-z]+\}|Mama|Shhh/.test(T266))add('266 alien token or banned word',k);
+ if(!/Goodnight/.test(P[P.length-1]||''))add('266 alien goodnight not last',k);
+}}
+{ // 267: V4.221 - Making a Den order fault fixed in all eight shapes: the party crawls or snuggles into the finished den and wants are paid off before the inside whispered song, never inside whispering before crawling in.
+if(/^den[0-9]/.test(bk)){
+ const wi=P.findIndex(p=>/Inside the finished den, .* whispered the song/.test(p));
+ const ci=P.findIndex(p=>/crawled in through the low doorway|snuggled inside/.test(p));
+ if(wi<0||ci<0||wi<ci)add('267 den inside whispering before crawling in',k);
+}}
+{ // 268: V4.222 - Little Lost Alien Claude corrections with deaf Grandpa Vole in all eight shapes: very old and rather deaf before the name game, Ping for Pling, wrong names at goodbye, Jetty signpost way taken and search along riverbank, spaceship carried not picked up after holding, wish jar tucked under his arm never left, button pocketed where carrier picks ship up again, walking home before arriving.
+if(/^alien[0-9]/.test(bk)){
+ const T=P.join(' ');
+ if(!/very old, and rather deaf/.test(T)||!/Ping\?/.test(T)||!/Jetty\. Waterfall/.test(T)||/Reeds\. Waterfall/.test(T)||/set the empty jar down/.test(T)||!/tucked the empty jar under one arm/.test(T))add('268 alien deaf Vole or Claude correction missing',k);
+}}
+{ // 269: V4.223 - The Rain in Fairy Land all eight shapes, Claude draft checked cold and corrected by Muse: premise before wants and wants paid, one shoulder where one rider, Aunty Helen planted at the bottom of the lane and meeting the children alone coming back, tall door opened and shut, Mr Spider and Witch Drizzle introduced before named, sandwiches counted down with the bag swung round, rain stops before the click beside the shimmer, signpost Fairy Fair path taken at last, tour signs read aloud, basket in one hand and last sandwich in the other, goodbyes in person, clothes torch and empty bag put away.
+if(/^rain[0-9]/.test(bk)){
+ const T=P.join(' ');
+ if(!/A rain cloud has come from Witchland/.test(T)||!/as tall as a house/.test(T)||!/I am Mr Spider/.test(T)||!/I am Witch Drizzle/.test(T)||!/Pitter, patter, drip and drop/.test(T)||!/Sooty is home, the rain can stop/.test(T)||!/The rain had stopped\./.test(T)||!/took the Fairy Fair path at last/.test(T)||!/basket of fairy cakes in one hand/.test(T)||!/Thank you, and goodbye, Mr Spider/.test(T))add('269 rain correction missing',k);
+ if((bk==='rain1c'||bk==='rain2c')&&!/Aunty Helen lived at the bottom of the lane/.test(T))add('269 Aunty Helen not planted',k);
+ if((bk==='rain1c'||bk==='rain2c')&&!/At the bottom of the lane, Aunty Helen was waiting/.test(T))add('269 Aunty Helen does not meet them',k);
+}}
+{ // 270: V4.224 - Claude wording paragraphs: Rain Giant Rumble says When you grow as big as me to child and grown-up correctors alike; Alien alone hero/grown-up straightens wing by name then pronoun presses button.
+if(/^rain[0-9]/.test(bk)){const T=P.join(' ');if(/When you are as big as me/.test(T))add('270 rain grow wording missing',k);}
+if(bk==='alien1c'||bk==='alien1a'){const T=P.join(' ');if(!/straightened the bent wing\. Then (?:she|he) pressed/.test(T))add('270 alien alone pronoun wording missing',k);}
+}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
