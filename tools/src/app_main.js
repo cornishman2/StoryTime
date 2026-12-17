@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.185';
+const APP_VERSION = '4.186';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -151,17 +151,19 @@ function castInfo(c) {   // what a choice's cast actually is, under the story ru
     return { heroes, people, chars, friend, palFriend, magicFriend, joining, companion, humans };
 }
 
-/* V4.183: Laurence's special pair - The River in the Jungle and The First Lesson
+/* V4.183: Laurence's special stories - The River in the Jungle and The First Lesson
    (2026-12-16: "place these stories in the engine so we can change the characters").
-   Each needs exactly two children, a second grown-up who is lost, and a witch-kind
-   grown-up who does the saving and explains nothing (the lesson explains the Easy,
-   in the lesson only). The cast is fitted, never forced: with any other cast the
+   The jungle and the two-child lesson need exactly two children; the one-child
+   lesson (V4.186, retold for one child and put through the new mill) needs exactly
+   one. Each also needs a second grown-up who is lost, and a witch-kind grown-up
+   who does the saving and explains nothing (the lessons explain the Easy, in the
+   lessons only). The cast is fitted, never forced: with any other cast the
    adventure stands greyed in Make with its reason, is never picked for you, and is
    never built with the wrong people standing in the roles. The witch may be the
    grown-up who comes along or the adult chosen among the heroes; the other adult
    is the one who is lost. Gina's own stock (rings, curly brown hair, leather
    jacket) stands only where the witch is Gina. */
-const SPECIAL183 = ['jungleriver', 'firstlesson'];
+const SPECIAL183 = ['jungleriver', 'firstlesson', 'firstlessonone'];   // V4.186: the one-child lesson is its own retelling, never the two-child story with a child missing
 function specialCast183(o) {
     if (!o || !SPECIAL183.includes(o.problem) || !o.papa || o.friend || (o.naughty && o.naughty !== 'none')) return null;
     const pl = peopleList();
@@ -171,18 +173,18 @@ function specialCast183(o) {
     const kids = people.filter(x => x.kid && !x.kid.adult);
     const adultHeroes = people.filter(x => x.kid && x.kid.adult);
     const along = papaPerson();
-    if (kids.length !== 2 || adultHeroes.length !== 1 || !along) return null;
+    if (kids.length !== (o.problem === 'firstlessonone' ? 1 : 2) || adultHeroes.length !== 1 || !along) return null;   // V4.186: each cast shape has its own excellent story
     const adults = [along, adultHeroes[0].kid];
     const witches = adults.filter(a => papaMagicKind(a) === 'Witch');
     if (witches.length !== 1) return null;
     const witch = witches[0], lost = adults.find(a => a !== witch);
     const names = kids.map(k => k.name).concat([cap(String(witch.name).trim()), cap(String(lost.name).trim())]);
-    if (new Set(names.map(n => n.toLowerCase())).size !== 4) return null;
+    if (new Set(names.map(n => n.toLowerCase())).size !== names.length) return null;
     return { kids, witch, lost };
 }
 function buildSpecial183(o) {
     const cast = specialCast183(o), kit = MODES[S.mode].kit, Q = kit.problems[o.problem];
-    const [a, b] = cast.kids, W = cast.witch, L = cast.lost;
+    const a = cast.kids[0], b = cast.kids[1] || a, W = cast.witch, L = cast.lost;   // V4.186: b stands only for token shape in the one-child lesson; its paragraphs never name a second child
     const pr = x => x.pron === 'he' ? ['he', 'him', 'his', 'He', 'His', 'himself'] : ['she', 'her', 'her', 'She', 'Her', 'herself'];
     const [ahe, ahim, ahis, aHe, aHis, ahimself] = pr(a), [bhe, bhim, bhis, bHe, bHis] = pr(b);
     const [whe, whim, whis, wHe, wHis] = pr(W), [lhe, lhim, lhis, lHe, lHis] = pr(L);
@@ -197,6 +199,8 @@ function buildSpecial183(o) {
         twoKids: bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children',
         youngOnes: bothShe ? 'two young women' : bothHe ? 'two young men' : 'two young people',
         littleOnes: bothShe ? 'little girls' : bothHe ? 'little boys' : 'little children',   // V4.184: the lesson mill - the original story is the standard, fitted to the cast
+        youngOne: a.pron === 'he' ? 'young man' : 'young woman',   // V4.186: the one-child lesson mill
+        littleOne: a.pron === 'he' ? 'little boy' : 'little girl',
         bothOnes: bothShe ? 'both girls' : bothHe ? 'both boys' : 'both of them',
         Lappeared: L.pron === 'he' ? 'A man appeared' : 'A woman appeared',
         siblingHand: a.pron === 'she' ? (b.pron === 'she' ? "her sister's hand" : "his sister's hand") : (b.pron === 'he' ? "his brother's hand" : "her brother's hand"),
@@ -218,14 +222,14 @@ function buildSpecial183(o) {
     return { stepText: '', id: newId('s'), kind: 'kit', title: fill183(Q.title.replace('{Name}', a.name + ' and ' + b.name)), emoji: Q.emoji,
         paras, segs: paras.map(() => o.problem), setAside: [], heroKind: 'person',
         child: kidIds[0] || null, forKids: kidIds,
-        plan: { ver: APP_VERSION, heroes: [a.name, b.name], place: o.problem === 'jungleriver' ? 'jungle' : (o.place || 'jungle'),
+        plan: { ver: APP_VERSION, heroes: cast.kids.map(k => k.name), place: o.problem === 'jungleriver' ? 'jungle' : (o.place || 'jungle'),
             problem: o.problem, plot: 1, friend: '', papa: wName, keeper: '', transport: null, naughty: null,
-            conflict: null, ending: 'sleep', learn: [], cast: [a.name, b.name, wName, lName], special183: true },
+            conflict: null, ending: 'sleep', learn: [], cast: cast.kids.map(k => k.name).concat([wName, lName]), special183: true },
         choice: Object.assign({}, o, { length: 'medium' }), time: Date.now() };
 }
 function legalCast(c) {   // the nearest legal version of a choice: what Make shows, and all the engine will build
     const out = Object.assign({}, c);
-    if (SPECIAL183.includes(out.problem) && specialCast183(out)) { out.object = null; out.friend = null; out.naughty = 'none'; return out; }   // V4.183: the special pair keeps its four people - two children and two grown-ups is the story
+    if (SPECIAL183.includes(out.problem) && specialCast183(out)) { out.object = null; out.friend = null; out.naughty = 'none'; return out; }   // V4.183/V4.186: a special story keeps its own cast shape - the children it was retold for and two grown-ups
     const info = castInfo(out);
     out.heroes = info.heroes.slice();
     if (info.friend !== out.friend) out.friend = info.friend;
@@ -3526,7 +3530,7 @@ function buildHtml() {
       ${seasonTop() ? '' : seasonRowHtml()}
       `,
         () => whoRowHtml(),
-        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const trickGrey = k => k === 'trick' && !!choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace(k, choice.place, choice.naughty); const specialGrey = k => SPECIAL183.includes(k) && !specialCast183(Object.assign({}, choice, { problem: k })); const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && (fitsPlace(k, choice.place, choice.naughty) || trickGrey(k) || specialGrey(k))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3', ok.filter(k => trickGrey(k) || specialGrey(k))) + (g === 'Special stories' && ok.some(specialGrey) ? rowNote('These two stories need two children, a second grown-up, and a grown-up who might be a witch. Choose them on the Who step, and the stories will open.') : '') : ''; }).join('')}${choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace('trick', choice.place, choice.naughty) ? rowNote('Bertram the toad only lives where it is wet. The Clever Trick needs a stream, a river or a pond, so it can\'t happen here. Choose a baddy on the Who step, and the trick can happen here with them instead.') : ''}${choice.problem === 'treasure' ? `<h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote('The Treasure Hunt has a map of its own, so this choice is set aside.') : rowNote('The Treasure Hunt is the one adventure with a magic object, and there it is found in the story, with the treasure. Leave it for no magic object.')}` : ''}`,   // V4.88: the Magic object section lives here now, under the adventure it belongs to, and appears only for the Treasure Hunt (Laurence) - it stood on the Journey step until this build
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const trickGrey = k => k === 'trick' && !!choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace(k, choice.place, choice.naughty); const specialGrey = k => SPECIAL183.includes(k) && !specialCast183(Object.assign({}, choice, { problem: k })); const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && (fitsPlace(k, choice.place, choice.naughty) || trickGrey(k) || specialGrey(k))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3', ok.filter(k => trickGrey(k) || specialGrey(k))) + (g === 'Special stories' && ok.some(specialGrey) ? rowNote('The jungle story and the two-child lesson need two children. The one-child lesson needs one child. Each also needs a second grown-up, and a grown-up who might be a witch. Choose them on the Who step, and the right story will open.') : '') : ''; }).join('')}${choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace('trick', choice.place, choice.naughty) ? rowNote('Bertram the toad only lives where it is wet. The Clever Trick needs a stream, a river or a pond, so it can\'t happen here. Choose a baddy on the Who step, and the trick can happen here with them instead.') : ''}${choice.problem === 'treasure' ? `<h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote('The Treasure Hunt has a map of its own, so this choice is set aside.') : rowNote('The Treasure Hunt is the one adventure with a magic object, and there it is found in the story, with the treasure. Leave it for no magic object.')}` : ''}`,   // V4.88: the Magic object section lives here now, under the adventure it belongs to, and appears only for the Treasure Hunt (Laurence) - it stood on the Journey step until this build
         () => `${quirkRowHtml()}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1></div>
@@ -3596,7 +3600,7 @@ function surprise() {
 
 function tellStory() {
     if (limitReached()) return go('limit');
-    if (SPECIAL183.includes(choice.problem) && !specialCast183(choice)) { toast('That story needs two children, a second grown-up, and a grown-up who might be a witch. Choose them first.'); makeStep = 2; return go('build'); }   // V4.183: no wrong cast, and no silent swap
+    if (SPECIAL183.includes(choice.problem) && !specialCast183(choice)) { toast(choice.problem === 'firstlessonone' ? 'That story needs one child, a second grown-up, and a grown-up who might be a witch. Choose them first.' : 'That story needs two children, a second grown-up, and a grown-up who might be a witch. Choose them first.'); makeStep = 2; return go('build'); }   // V4.183/V4.186: no wrong cast, and no silent swap
     cur = buildStoryChecked(choice); countStory(); remember(cur);
     if (cur.plan) { const keep = makeStep; choiceFromStory(cur); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
     saveChoice(); go('story');
@@ -3628,7 +3632,7 @@ function parentNote(s) {
     const notes = (MODES[S.mode].kit.lifeStock || {}).notes128; if (!notes) return '';
     if (SPECIAL183.includes(s.plan.problem)) {   // V4.183: no predict pause and no generic whisper - the jungle explains nothing, the lesson whispers its own last line
         const tomorrow183 = notes['tomorrow_' + s.plan.problem];
-        const note183 = s.plan.problem === 'firstlesson' && s.plan.papa ? notes[s.plan.problem].replace('Whisper the last line', 'Whisper ' + s.plan.papa + "'s last line")   // V4.184: the mill - whisper Gina's last line, fitted to the witch
+        const note183 = (s.plan.problem === 'firstlesson' || s.plan.problem === 'firstlessonone') && s.plan.papa ? notes[s.plan.problem].replace('Whisper the last line', 'Whisper ' + s.plan.papa + "'s last line")   // V4.184/V4.186: the mill - whisper Gina's last line, fitted to the witch
             : s.plan.problem === 'jungleriver' && s.plan.cast ? notes[s.plan.problem].replace('with the words', 'with ' + s.plan.cast[3] + "'s words").replace('explain the click', 'explain ' + s.plan.cast[2] + "'s click")   // V4.185: the jungle mill - Papa's words, Gina's click, fitted to the cast
             : notes[s.plan.problem];
         return [note183, tomorrow183 ? 'Save questions for tomorrow. If you read it again then, ask: "' + tomorrow183 + '"' : ''].filter(Boolean).join(' ');
@@ -4007,6 +4011,7 @@ function aiFacts(s) {
     if (p.problem === 'treasure' && p.place === 'beach') L.push(p.helper === 'Mr Claws' ? 'Beach Treasure Hunt, exactly as drawn: Mr Claws gives the tour - Papa or Gina\'s very old friend, on his summer holiday, big tummy, huge white beard, Ho ho ho, no long nails to be seen, lots of holidays and always very busy in December, and December is never explained and who he is is never confirmed; Gina herself says, "Right back to when I was a maybe. He has always been grown up" - maybe, never baby, and Mr Claws was not young then - and the children are confused, nobody explains it, and the story moves swiftly on; Clem is a real crab in the rock pool, sideways, claws up, no words; after the rock pools they came to the ice-cream place; Gina\'s promised sentence and her dress sentence stand apart, one idea each, a bit of text added rather than the two joined into one sentence; no counting steps backwards, no pulling the chest out alone, no added text just to get the jeopardy up - the map, the clue and the four caves are jeopardy enough; the child finds the hard thing in the digging; hands wind the music box and the children eat the chocolate coins. Keep all of that.' : 'Beach Treasure Hunt, exactly as drawn: Clem talks because this is the magic beach, where crabs could talk - never silence him here and never move him to the real beach; no counting steps backwards, no pulling the chest out alone, no added text just to get the jeopardy up - the map, the clue and the four caves are jeopardy enough; the child finds the hard thing in the digging; hands wind the music box and the children eat the chocolate coins; Clem walks home to his rock pool. Keep all of that.');   // V4.168 treasure corner reader pass
     if (p.problem === 'jungleriver') L.push('The River in the Jungle, exactly as drawn: the grown-up who is lost holds the snapped bridge rope so the children cross, the witch clicks her fingers as the flood wave comes, POP, and that grown-up is gone. The witch explains nothing - not at the gorge, not at camp, not at bedtime - and nobody says where the lost grown-up went. The shirt is packed because it is theirs, the bridge words are written under the waterfall drawing, and the worst joke makes them laugh before they cry. Keep all of that; never add an explanation, a rescue, or a return. The original story is the standard (V4.185 mill): a picturesque town that was close to the sea, the witch was their friend, both girls, the girls in the tent, Mr Buttons with no teddy added after his name, one hand from each girl - fitted to the cast, never flattened to both children or the children where the original says girls.');   // V4.183
     if (p.problem === 'firstlesson') L.push('The First Lesson, exactly as drawn: twenty-five years on, the children grown up, the witch unchanged, basic witch skills in an empty classroom. POP and Mr Buttons is back, POP POP POP and three more loved lost toys. Here, and only here, the witch explains Easys: easy come, easy go, they come easily and they go easily, no wand needed to disappear or return, Easys do what they want. The grown-up lost in the jungle returns last, wand POP and finger click together, and the witch whispers, "Perhaps it was a witch." Keep all of that; never explain the Easy in any childhood story. The original story is the standard (V4.184 mill): little girls, both girls counted, a man appeared before he is named, her sister\'s hand, and the lost grown-up cries Girls! - fitted to the cast, never flattened to children, both of them, or the name given away early.');   // V4.183
+    if (p.problem === 'firstlessonone') L.push('The First Lesson for one child, exactly as drawn: twenty-five years on, the one child grown up, the witch unchanged, basic witch skills in an empty classroom with one chair facing the table. POP and Mr Buttons is back, POP POP POP and three more loved lost toys, every one of them the one child\'s own. Here, and only here, the witch explains Easys: easy come, easy go, they come easily and they go easily, no wand needed to disappear or return, Easys do what they want. The child tries the pencil, then the apple, and asks, "Can people be Easys too?" The witch does not answer. The grown-up lost in the jungle returns last, wand POP and finger click together, and the witch whispers, "Perhaps it was a witch." Keep all of that; never add a second child, never explain the Easy in any childhood story. The one-child original is the standard (V4.186 mill): a young woman, a little girl, one chair, the pencil rolling towards the witch, the witch counting with her, a man appeared before he is named - fitted to the cast, never flattened.');   // V4.186
     if (p.problem === 'teddy' && p.place === 'beach') L.push('Beach teddy, exactly as drawn: Sam\'s dad says this is our rowing boat and the grown-up points out their motor boat; the ice-cream shop is just a short walk away; the shopkeeper finally understands and pours sprinkles all over the ice-cream; on the way back the signpost says Sandy Cove one way and Motor Boat (or Home) the other, with no swapped signs and no footprints business there, and the grown-up follows the sign to the motor boat; at the close the children are tired, the teddy is safe, the grown-up gives them a big hug and puts them to bed, and the first child cuddles the teddy falling asleep. Keep all of that; never restore a swapped-signpost or footprints ending here.');   // V4.167 Laurence teddy notes
     const back = T.search(/turned back into themselves|grew to their usual sizes|set off for home|on the way home/i), pre = back > 0 ? T.slice(0, back) : T;
     const sz = (pre.match(/[^.!?"]*\b(shrank|turned into|as small as|began to shrink|stayed just the same)\b[^.!?"]*[.!?]/g) || []).map(x => x.trim().replace(/^(He|She) /, m => (p.heroes || []).length === 1 ? p.heroes[0] + ' ' : m));

@@ -1636,18 +1636,18 @@ if(/Gina was the grown-up who lived with|Gina slept in the (?:front|back) bedroo
 if(/\bSo They\b|\bAnd They\b|\bBut They\b/.test(T220))add('220 capital They mid-sentence',k);
 if(/felt cross, just for a minute\.[^.]*hungry, and it was still hidden/.test(T220))add('220 bolted cross-and-hungry return',k);
 }
-{ // 229: V4.183 - Laurence's special pair in the engine: built only with two children, a second grown-up and a witch-kind grown-up; never picked for you, never the wrong cast in the roles. The jungle explains nothing; the lesson explains the Easy there and only there; goodnight last.
+{ // 229: V4.183/V4.186 - Laurence's special stories in the engine: built only with their own cast shape, a second grown-up and a witch-kind grown-up; never picked for you, never the wrong cast in the roles. The jungle explains nothing; the lessons explain the Easy there and only there; goodnight last.
 const T229=P.join(' ');
-if(['jungleriver','firstlesson'].includes(bk)){
+if(['jungleriver','firstlesson','firstlessonone'].includes(bk)){
  if(!/POP!/.test(T229))add('229 special story without POP',k);
  if(!/^Goodnight,/.test(P[P.length-1]||''))add('229 special goodnight not last',at(P.length-1));
  if(/\{\w+\}/.test(T229))add('229 special token left standing',k);
  if(bk==='jungleriver'&&!/Hold tight\. Look up\. One step at a time\./.test(T229))add('229 bridge words missing',k);
  if(bk==='jungleriver'&&/travelling into the future|Easy come, easy go/.test(T229))add('229 jungle explains the disappearance',k);
- if(bk==='firstlesson'&&!/Easy come, easy go\. They come easily, and they go easily\./.test(T229))add('229 lesson Easy unexplained',k);
- if(bk==='firstlesson'&&!/Perhaps it was a witch/.test(T229))add('229 perhaps it was a witch missing',k);
+ if((bk==='firstlesson'||bk==='firstlessonone')&&!/Easy come, easy go\. They come easily, and they go easily\./.test(T229))add('229 lesson Easy unexplained',k);
+ if((bk==='firstlesson'||bk==='firstlessonone')&&!/Perhaps it was a witch/.test(T229))add('229 perhaps it was a witch missing',k);
 }
-if(!['jungleriver','firstlesson'].includes(bk)&&/Easy come, easy go\. They come easily/.test(T229))add('229 Easy explained outside the lesson',k);
+if(!['jungleriver','firstlesson','firstlessonone'].includes(bk)&&/Easy come, easy go\. They come easily/.test(T229))add('229 Easy explained outside the lesson',k);
 }
 { // 230: V4.184 - the new mill: the original lesson story is the standard. Generated must stay very close, fitted to the cast: little girls/boys/children, both girls/boys counted, a man/woman appeared before the name, a sister's or brother's hand, Girls!/Boys! cried. Flattened forms (since they were children, both of them counted where both are girls or boys) are faults.
 const T230=P.join(' ');
@@ -1668,6 +1668,19 @@ if(bk==='jungleriver'){
  if(!/both (girls|boys|of them)/.test(T231))add('231 jungle mill: both ones lost',k);
  if(/Mr Buttons, (her|his) teddy/.test(T231))add('231 jungle mill: teddy added after Mr Buttons',k);
  if(!/and the River in the Jungle$/.test(s.title||''))add('231 jungle mill: title not the original shape',k);
+}}
+{ // 232: V4.186 - the one-child lesson mill: the retold one-child original is the standard. Exactly one child in the plan and cast; a young woman/man, a little girl/boy, one chair facing the table, every lost toy the one child's own, the pencil rolling towards the witch, the witch counting with her/him, "Can people be Easys too?" unanswered, a man/woman appeared before the name, and the title in the original shape. A second child standing in the story is a fault.
+const T232=P.join(' ');
+if(bk==='firstlessonone'){
+ if(!s.plan||(s.plan.heroes||[]).length!==1||(s.plan.cast||[]).length!==3)add('232 one-child lesson cast shape lost',k);
+ if(!/there was a young (woman|man) called/.test(T232))add('232 one-child lesson young one flattened',k);
+ if(!/since (she|he) was a little (girl|boy)\./.test(T232))add('232 one-child lesson little one flattened',k);
+ if(!/One chair stood facing the table\./.test(T232))add('232 one-child lesson chair lost',k);
+ if(!/rolling towards [A-Z]/.test(T232))add('232 one-child lesson pencil return lost',k);
+ if(!/counted with (her|him)\./.test(T232))add('232 one-child lesson counting together lost',k);
+ if(!/Can people be Easys too\?/.test(T232))add('232 one-child lesson question lost',k);
+ if(!/A (man|woman) appeared\./.test(T232))add('232 one-child lesson lost grown-up named before appearing',k);
+ if(!/and the First Lesson$/.test(s.title||''))add('232 one-child lesson title not the original shape',k);
 }}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

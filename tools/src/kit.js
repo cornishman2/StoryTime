@@ -1386,6 +1386,7 @@ const KIT_LITTLE = {
             treasure: "Read the clue words slowly. Pause before each clue is solved. Let them guess first.",
             jungleriver: "Read the bridge part slowly. Let them join in with the words: \"Hold tight. Look up. One step at a time.\" Do not explain the click. The goodnight comes last.",
             firstlesson: "Read each POP with a little jump in your voice. Pause before Mr Buttons appears. Let them guess what has come back. Whisper the last line really quietly. The goodnight comes last.",
+            firstlessonone: "Read each POP with a little jump in your voice. Pause before Mr Buttons appears. Let them guess what has come back. Whisper the last line really quietly. The goodnight comes last.",   // V4.186: the one-child lesson
             generic: "Read the repeated words slowly. Pause, and let them join in where they can.",
             join: "Pause at the special words. Let them say those words with you, every time.",
             asks: "Pause at each question. Give them time to answer before you read on.",
@@ -1396,6 +1397,7 @@ const KIT_LITTLE = {
             tomorrow_treasure: "If you had a treasure map, where would yours lead?",
             tomorrow_jungleriver: "What words would you say to help someone cross a bridge?",
             tomorrow_firstlesson: "If a lost toy came back, which one would you choose?",
+            tomorrow_firstlessonone: "If a lost toy came back, which one would you choose?",
             tomorrow_duckling: "How did they find the duckling in the end?",
             tomorrow_lullaby: "Can you sing the notes back, lower and longer each time?",
             tomorrow_trick: "How did they get past in the end?",
@@ -3907,7 +3909,7 @@ const KIT_LITTLE = {
             ]
         },
         firstlesson: {   // V4.183: Laurence's future lesson (2026-12-16), the jungle story's pair, twenty-five years on. Same special cast. Here the Easy is explained, in the lesson, by the witch herself - the childhood stories still never explain it.
-            label: "The First Lesson",
+            label: "The First Lesson (two children)",   // V4.186: each cast shape has its own retelling
             emoji: "🪄",
             title: "{A}, {B} and the First Lesson",   // V4.184: the mill - the original title, fitted to the children
             special183: true,
@@ -3936,6 +3938,38 @@ const KIT_LITTLE = {
                 "{A} and {B} ran to {Lhim}. {LHe} hugged them both at once. Mr Buttons was squashed between them. Nobody minded. For a long time, nobody said anything at all.",
                 "At last, {L} turned to {W}. {LHis} voice was shaky. \"{W},\" {Lhe} said. \"What happened?\" {W} put {Whis} finger to {Whis} lips. \"Perhaps it was a witch,\" {Whe} whispered.",
                 "Goodnight, {A}. Goodnight, {B}. Goodnight, {L}."
+            ]
+        },
+        firstlessonone: {   // V4.186: the First Lesson retold for one child (Laurence, 2026-12-17), guided by the two-child original and put through the new mill. It is its own excellent story, never the two-child story with a child missing: one chair facing the table, every lost toy the one child's own, both tries hers, and her question - "Can people be Easys too?" - unanswered before the return.
+            label: "The First Lesson (one child)",
+            emoji: "🪄",
+            title: "{A} and the First Lesson",
+            special183: true,
+            part: "The first lesson?",
+            paras183: [
+                "Once upon a time there was a {youngOne} called {A}. Twenty-five years had passed since {Ahe} was a {littleOne}. {AHe} had a job and a home of {Ahis} own. But some things had not changed at all.",
+                "{W} had not changed. {Wstock} {A} had worked that out years ago.",
+                "One wet Thursday evening, {W} asked {Ahim} to meet {Whim} in an empty classroom. Rain tapped on the windows. {Wjacket}On the teacher's table lay a wand. Beside it lay a pencil and an apple. One chair stood facing the table.",
+                "{A} sat down facing {Whim}. \"You know I am special,\" said {W}. \"You have known for a long time.\" {WHe} looked at {A}. \"What you do not know is that you are too.\"",
+                "Nobody spoke. Outside, the rain tapped harder. \"It is time,\" said {W}, \"for you to start learning basic witch skills.\" {WHe} picked up the wand. \"Lesson one. Lost things.\"",
+                "{W} pointed the wand at the table. POP! Mr Buttons appeared. He sat on the table, just as he always had. One button eye looked up at {Ahim}.",
+                "\"Mr Buttons!\" yelled {A}. \"I lost you years ago!\" {AHe} picked him up very carefully. His fur was worn in exactly the right places. Then {Ahe} put one hand over {Ahis} mouth.",
+                "{W} pointed the wand again. POP! POP! POP! Three more loved, lost toys appeared on the table. There was a clockwork mouse with one bent ear. There was a wooden boat with a red sail. There was a rag doll in a yellow dress.",
+                "\"My mouse,\" said {A}. \"You vanished under the sofa.\" {AHe} touched the wooden boat. \"I searched the whole beach for you.\" {AHe} picked up the rag doll. \"And you,\" {Ahe} said. \"I cried for you.\"",
+                "\"Lost things are not always lost,\" said {W}. \"Some of them are travelling into the future. That is why your keys turn up on the table. You searched there twice. Then they arrive.\"",
+                "\"We call things like that Easys,\" said {W}. \"Easy come, easy go. They come easily, and they go easily. An Easy does not need a wand to disappear. It does not need a wand to come back either. Easys do what they want.\"",
+                "\"Then how did you bring them here?\" asked {A}. {W} smiled. \"I asked very politely. And I pointed in the right direction.\" {WHe} held out the wand. \"Your turn.\"",
+                "{A} took the wand. {AHe} pointed it at the pencil on the table. POP! The pencil vanished. {AHe} counted one, two under {Ahis} breath. POP! The pencil was back, rolling towards {W}.",
+                "\"Two seconds,\" said {W}. \"Very good. Now try the apple.\" {A} pointed the wand at the apple. POP! The apple vanished. This time, {W} counted with {Ahim}. POP! The apple came back with a leaf on top.",
+                "\"It did not have a leaf before,\" said {A}. \"Easys do what they want,\" said {W}. \"Even when a witch is helping.\" {A} laughed. Then {Ahe} stopped laughing.",
+                "{AHe} was looking at Mr Buttons. \"All those years,\" {Ahe} said. \"Where was he?\" \"Travelling,\" said {W}. \"He was never gone for good. He was only on his way here.\"",
+                "The rain had stopped. The classroom was very quiet. {W} took back the wand. \"Can people be Easys too?\" asked {A}. {W} did not answer. \"I have one more thing to show you,\" {Whe} said.",
+                "{WHe} pointed the wand at the empty space beside the table. As the wand went POP, {W} clicked {Whis} fingers. {Lappeared}. {LHe} stood blinking in the classroom light.",
+                "{A} made a small sound. {AHe} held Mr Buttons tightly. {AHe} started to cry. \"{L}?\" {Ahe} said. \"{L}, I thought you had died. You disappeared that day in the jungle.\"",
+                "{L} looked at {A}. Slowly, {Lhe} began to recognise {Ahim}. \"{A}!\" {Lhe} said. \"You are all grown up!\" Then {L} started to cry too.",
+                "{A} ran to {Lhim}. {LHe} hugged {Ahim}. Mr Buttons was squashed between them. Nobody minded. For a long time, nobody said anything at all.",
+                "At last, {L} turned to {W}. {LHis} voice was shaky. \"{W},\" {Lhe} said. \"What happened?\" {W} put {Whis} finger to {Whis} lips. \"Perhaps it was a witch,\" {Whe} whispered.",
+                "Goodnight, {A}. Goodnight, {L}."
             ]
         },
         crown: {
@@ -6554,8 +6588,8 @@ const KIT_LITTLE = {
             ["teddy", "duckling", "lullaby", "treasure", "crown", "storm", "birthday", "star", "poorly", "alien"]
         ],
         [
-            "Special stories",   // V4.183: Laurence's jungle and future-lesson pair - each needs two children, a second grown-up, and a witch-kind grown-up, and stands greyed with that reason until the cast fits
-            ["jungleriver", "firstlesson"]
+            "Special stories",   // V4.183/V4.186: Laurence's jungle and future lessons - the jungle and two-child lesson need two children, the one-child lesson needs one; each needs a second grown-up and a witch-kind grown-up, and stands greyed with that reason until the cast fits
+            ["jungleriver", "firstlesson", "firstlessonone"]
         ],
         [
             "Magic",
@@ -7657,7 +7691,8 @@ const KIT_LITTLE = {
         christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
         jungleriver: ["jungle"],   // V4.183: the rope bridge, the gorge and the flood are the jungle's own
-        firstlesson: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "castle", "palace", "desert", "jungle", "sea", "northpole", "france", "australia", "kenya", "japan", "usa", "moon", "space", "planet", "faraway", "dino", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"]   // V4.183: an empty classroom, anywhere; the special cast is its gate
+        firstlesson: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "castle", "palace", "desert", "jungle", "sea", "northpole", "france", "australia", "kenya", "japan", "usa", "moon", "space", "planet", "faraway", "dino", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],   // V4.183: an empty classroom, anywhere; the special cast is its gate
+        firstlessonone: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "castle", "palace", "desert", "jungle", "sea", "northpole", "france", "australia", "kenya", "japan", "usa", "moon", "space", "planet", "faraway", "dino", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"]   // V4.186: the same empty classroom, one chair facing the table; the one-child cast is its gate
     },
     // V4.112: Bertram stays where it is wet (Laurence's ruling, 2026-12-11: "Bertrum stays in streams, rivers and lakes etc. Anywhere wet."). These are the trick places whose own water stands in the telling - the bridge Bertram sits on crosses it, and the tour or the destination names it: lily pond, duck pond, river, sea and rock pools, duck pond and stream, penguin and flamingo ponds, mountain stream, river and waterfall, the Seine, creek and Golden Beach, river and watering hole, koi pond, Giggling Stream, steamy stream and Warm Springs, babbling brook, purple stream, custard river. The trick's other places are dry for him: the forest (trees; its stream is a stock bridge line, never in the telling), the desert (a dry riverbed), the North Pole (a frozen pond - ice is not wet, and he is a toad), the USA (a city; its river never enters the telling). A place merely near water is not wet. The wet rule binds Bertram only: where the family chose another baddy, that baddy's own native places govern, and the trick can happen in a dry place with them as blocker. No dry-land blocker is invented - that would be direction, and direction is Laurence's. Class 160 guards both sides.
     bertramPlaces: ["garden", "park", "river", "beach", "farm", "zoo", "mountain", "jungle", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "witchland", "pudding"],
