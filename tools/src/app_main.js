@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.192';
+const APP_VERSION = '4.193';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make

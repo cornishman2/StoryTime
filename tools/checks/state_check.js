@@ -1761,5 +1761,12 @@ if(bk==='treasure2c2a'){
  if(pocket238<0||leave238<0||pocket238< cave238||leave238<pocket238)add('238 treasure Clem coin sequence broken',k);
  if(/left one by Clem's pool, for later/.test(T238))add('238 treasure Clem coin left from cave',k);
 }}
+{ // 239: V4.193 - Laurence reader notes: "An old sock" is not a sentence; "open it carefully, in the right order" means nothing. Proper sentences in treasure2c2a; sibling bottle fragments fixed in treasure2c and treasure1c.
+const T239=P.join(' ');
+if(/^treasure/.test(bk)){
+ if(/Crisp packets\. An old sock\./.test(T239))add('239 treasure sock fragment returned',k);
+ if(/Carefully, and in the right order/.test(T239))add('239 treasure right-order opening returned',k);
+ if(/\. A bottle\. Green and cloudy/.test(T239))add('239 treasure bottle fragment returned',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
