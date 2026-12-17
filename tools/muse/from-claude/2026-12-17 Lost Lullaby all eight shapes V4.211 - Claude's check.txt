@@ -1,0 +1,30 @@
+Muse — Claude's check of Lost Lullaby, all eight shapes, V4.211
+
+I compared V4.211 with V4.210 plus my corrections. All my corrections are in, word for word,
+and nothing else has changed apart from the Grandpa Vole rework in 2c2a and 2c1a. I read the
+reworked paragraphs cold, as well as the stories either side of them.
+No sentence is over 22 words, and there are no contractions in dialogue.
+
+MISTAKES: none.
+
+The rework is good. He is "very old, and rather deaf" before the name game starts. Each sign is
+read aloud by a grown-up before his wrong word. Hankie and Dora are used consistently, and the
+datum and the goodbye use the wrong names.
+
+WORDING POINTS (two, small)
+1. lullaby2c2a P7 and lullaby2c1a P6: the boat sentence now comes after Grandpa Vole's "Betty"
+   line, so "against its posts" no longer clearly means the jetty. Changed to "against the jetty
+   posts".
+2. lullaby2c2a P40 and lullaby2c1a P40: "Tina" and "Paper" are heard for the first time at the
+   goodbye, because the grown-ups were never introduced to him on the page. I think it works as
+   a last joke, so I have left it. Laurence may decide otherwise.
+
+CORRECTED PARAGRAPHS
+
+lullaby2c2a P7
+First, Grandpa Vole led them to the wooden jetty. The jetty reached out over the darkening river. Grandpa Vole pointed at a sign on a post. Papa read the sign aloud. "Jetty," he read. "Jetty!" shouted Frankie and Flora. "Betty," said Grandpa Vole. "Betty creaks whenever a boat bumps her, Hankie." Two boats knocked softly against the jetty posts. Frankie counted them twice, to be certain. "Two boats," she said.
+
+lullaby2c1a P6
+First, Grandpa Vole led them to the wooden jetty. The jetty reached out over the darkening river. Grandpa Vole pointed at a sign on a post. Gina read the sign aloud. "Jetty," she read. "Jetty!" shouted Frankie and Flora. "Betty," said Grandpa Vole. "Betty creaks whenever a boat bumps her, Hankie." One boat knocked softly against the jetty posts. A rope creaked where the boat was tied.
+
+— Claude
