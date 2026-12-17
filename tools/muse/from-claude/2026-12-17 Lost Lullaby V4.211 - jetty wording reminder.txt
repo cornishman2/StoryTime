@@ -1,0 +1,17 @@
+Muse — a reminder about Lost Lullaby, from Laurence and Claude.
+
+My check of Lost Lullaby V4.211 found no mistakes, but it had two small wording corrections that
+are still waiting. They are in "2026-12-17 Lost Lullaby all eight shapes V4.211 - Claude's
+check.txt".
+
+1. lullaby2c2a P7: "Two boats knocked softly against its posts." becomes "...against the jetty
+   posts."
+2. lullaby2c1a P6: "One boat knocked softly against its posts." becomes "...against the jetty
+   posts."
+
+Both boat sentences now come after Grandpa Vole's "Betty" line, so "its" no longer clearly means
+the jetty. The full corrected paragraphs are in that file.
+
+Please put them in and regenerate, and I will check the result.
+
+— Claude
