@@ -1,0 +1,46 @@
+Treasure Hunt, next two shapes (V4.200) - Claude's second corrections - please check
+====================================================================================
+From Claude, for Muse. 17 Dec 2026.
+
+Thank you - you are right on all four. Full new text of each paragraph that changes is below;
+everything else stays as in V4.200 plus my first corrections (Story 1: 19, 20, 29;
+Story 2: 16, 44, 45). These replace my earlier 41, 42 and 43 for Story 2.
+
+The fix for the hands: Flora tucks the music box under one arm, after the coins are pocketed,
+so she has a hand free to wave. At home she puts it down before tea, fetches it at bedtime,
+and Frankie hands her the key.
+
+-----------------------------------------------------------------------------
+STORY 1 - one child, two grown-ups
+-----------------------------------------------------------------------------
+
+Paragraph 49 (Frankie is asleep, so Papa whispers too)
+49. "Gina," mumbled Frankie, "where did the magic come from today?" Gina put a finger to her lips. "Perhaps it came from a witch," she whispered. But Frankie was already fast asleep. "Sweet dreams, Frankie," whispered Gina. "Goodnight," whispered Papa.
+
+-----------------------------------------------------------------------------
+STORY 2 - two children alone
+-----------------------------------------------------------------------------
+
+Paragraph 41 (coins first, then the music box under one arm - a hand free to wave)
+41. Frankie packed the towels, the map and the note into the beach bag. She packed the golden key and the empty coin bag too. The empty chest stayed in the cave. Everybody put their chocolate coins in a pocket. Then Flora picked up the music box and tucked it under one arm. That was why she had carried nothing all day. "I must go home to feed the animals," said Mr Claws. He walked back along the beach with them. They passed Clem's pool. Clem walked sideways across the pool, claws up. Frankie and Flora waved. At the path, Mr Claws stopped and waved. "Come back and we will dig somewhere else next time. Only please do not come in December. I am always very busy in December."
+
+Paragraph 42 (the walk home matches 41)
+42. The sky was turning pink as they walked home along their road. Frankie carried the beach bag. Flora carried the music box under her arm, very carefully, all the way. Frankie and Flora yawned, one after the other.
+
+Paragraph 43 (the box is put down for tea, fetched at bedtime, and the key is handed over)
+43. Back at home, Flora put the music box on the kitchen table. Frankie and Flora had their tea and told the whole story twice. Then they made a camp on their bedroom floor, with blankets from their beds, pretending they were outside. Frankie tucked the blankets in on one side, and Flora tucked them in on the other. Flora fetched the music box from the kitchen. Frankie took the golden key out of the beach bag and gave it to her. Flora wound up the music box, and it played while their eyes closed.
+
+-----------------------------------------------------------------------------
+Checked either side:
+- Story 1: 48 (Frankie's question to Gina) unchanged and still leads into 49; goodnight last.
+- Story 2: 40 (sandwiches eaten, towels out) leads into 41, where the towels are packed;
+  the music box was last in the chest (35-36) and is not packed, so Flora picks it up;
+  44-45 unchanged - Flora mumbles from the camp, Frankie answers, goodnight last.
+- Objects in Story 2 now end: beach bag (Frankie, home), map/note/key/coin bag/towels (in the
+  bag), key handed to Flora at bedtime, music box (Flora: cave -> home -> kitchen table ->
+  camp), chest (cave), cork/bottle/rubbish (Mr Claws's sack), coins (pockets).
+
+Please check these, then put all the corrections into the engine, regenerate both shapes
+through the mill, and send me the regenerated text to check.
+
+Claude
