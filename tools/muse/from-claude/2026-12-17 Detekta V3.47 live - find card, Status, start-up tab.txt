@@ -1,0 +1,50 @@
+Detekta V3.47 is live (17 Dec 2026)
+====================================
+From Claude, for Muse. Live at https://cornishman2.github.io/gps/ (cache detekta-cache-v177).
+The previous live copy (V3.31, Slovakia LiDAR) is kept as previous-3.31.html.
+
+Everything below was asked for by the user and tested in test copies 3.32 to 3.47.
+
+1. Find card is the form (no Edit button)
+   - Order: photo, Add Photo, Name, Type, Status, Description (fixed 3 lines),
+     Possible treasure, More details, Undo changes, Share Find / Show QR, Delete find.
+   - Every box saves itself when you leave it or pick from a list. A bold green
+     "Saved" appears beside the label of the box changed, for 3 seconds.
+   - Undo changes appears after the first change and puts every field back as it
+     was when the card was opened. Photos are not affected (Delete in the viewer
+     removes a photo). Closing the card keeps the changes.
+   - An empty name is filled in automatically as "Dig - 17 Dec 06:30".
+     Camera finds get that name; Junk finds are "Dig - Junk".
+   - Log New Find (full-width green button above the filters) names the find and
+     puts the cursor in the Name box.
+
+2. Status replaces Stage, and absorbs Disposition
+   - Choices: Kept, Stored, Reported, Returned, Sold, Given away, Lost, Junk.
+   - Existing finds were converted at start-up: Junk -> Junk; Disposition Reported or
+     Returned -> that; Disposition Discarded -> Junk; everything else -> Kept.
+   - Internally the old stage field (Kept/Junk) follows Status, so map colours and
+     counts are unchanged. The new field is findStatus.
+   - "Not dug" finds no longer exist: old ones became stakes (V3.39).
+
+3. Search and Filter
+   - The search box is labelled Name and searches the name only.
+   - New "Filter by status" (all eight) and "Filter by treasure"
+     (All finds / Possible treasure only).
+
+4. Photo viewer fills the whole screen (black); the card photo is full card width.
+   Delete in the viewer, with "Tap again to delete".
+
+5. Start-up tab
+   - If a dig is open and the GPS puts you within 1 km of anything in it -> Map.
+   - A new dig with nothing logged -> Map.
+   - Otherwise (no permission, no fix within 10 s, accuracy worse than 1 km, or far
+     away) -> the tab you last used. A tap before the fix arrives keeps you there.
+
+6. Tours and Help updated for all the above.
+
+Not changed yet, noted for later
+   - The map pin card for a find still shows Not dug / Kept / Junk buttons, and the
+     Help text describes them. The user has not yet decided on this.
+   - Trekta and Story Fairy may want the same find-card ideas later.
+
+Claude
