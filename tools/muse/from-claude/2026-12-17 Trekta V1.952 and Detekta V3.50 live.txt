@@ -62,3 +62,5 @@ UPDATE - Trekta V1.959 live (same day, cache trekta-cache-v83; previous-1.952.ht
 
 Detekta test copies waiting (not live): 3.51 (map starts locked + hint), 3.52 (Waiting
 for GPS label), 3.53 (no-fix help, no finds without a position, one GPS watch, GPS details).
+
+UPDATE - Detekta V3.53 live (cache detekta-cache-v181; previous-3.50.html kept): includes 3.51-3.53 as listed above.
