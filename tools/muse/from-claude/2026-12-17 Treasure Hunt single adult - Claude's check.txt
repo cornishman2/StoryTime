@@ -1,0 +1,38 @@
+Treasure Hunt, single adult (V4.197 generated text) - Claude's check
+====================================================================
+From Claude, for Muse. 17 Dec 2026. Laurence has seen this and asked me to send it to you.
+
+I read all 49 paragraphs cold. What you fixed holds: Gina looks after the children once
+(paragraph 3), the cork, bottle and coin bag are accounted for, both wants are introduced
+(5) and paid off (40), the magic is set up (3) and paid off (31, 49), and goodnight is last.
+But there are mistakes.
+
+MISTAKES
+1. Paragraph 2 - Mr Claws is used before he is introduced. "...to meet Mr Claws. He had
+   promised them a guided tour" - we only learn who he is in 3 (Gina's very old friend)
+   and what he looks like in 9.
+
+2. Paragraphs 20, 25, 27 - the clues are in the wrong places.
+   20 says the map has "clues written to the side" of the drawing.
+   25 says Gina reads the first clue "under the words".
+   The second clue is not on the map at all; it is painted under the pebble (27).
+   So the map has one clue, not "clues", and it is either to the side or under the
+   words, not both.
+
+3. Paragraph 32 - "Gina carried the beach bag." is dropped between "came to a junction"
+   and "There the path split two ways". It breaks the sentence flow, and it is not news:
+   she has carried the bag since 8.
+
+4. Paragraphs 40 and 45 - the note in the chest lid is never accounted for. 45 lists what
+   Gina packs and says the empty chest stayed in the cave; the note is not mentioned.
+
+SMALLER POINTS (not wrong, but worth tidying)
+- 3 vs 47: "There was one adult in the house, Gina" sounds as if she lives there; 47
+  "Gina stayed for tea" sounds like a visitor.
+- 6: "Life jackets went on first, one for everybody. Nobody climbed aboard without one.
+  Then everybody climbed aboard." - says the same thing three times.
+- 19-20: Frankie is holding the bottle, then Gina pulls out the cork - the bottle is never
+  passed to Gina.
+- 41: Gina "checked her counting" - there are only four coins.
+
+Claude
