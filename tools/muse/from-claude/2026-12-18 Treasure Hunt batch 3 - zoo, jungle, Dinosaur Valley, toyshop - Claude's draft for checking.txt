@@ -25,6 +25,9 @@ FOR YOU TO WEIGH (TOYSHOP)
 - The chest is "too heavy for one pair of hands" in a window display. It is meant to be a real
   chest buried in the toy beach.
 
+REPLACED AT 00:20: this file now has the corrected solo ticket lines. The first version I pushed had
+"At the gate, She bought" and "a ticket ... put them" in the solo shapes. Please use this version.
+
 ALSO FIXED IN ALL BATCHES
 In the solo shapes it is now "bought a ticket ... put it in her pocket", not the tickets. This
 affects the castle and the mountain in batch 1, and Dinosaur Valley here. Please apply it to
@@ -564,7 +567,7 @@ treasurezoo1c — Frankie and the Treasure Hunt (the zoo)
 
 4. Frankie packed sandwiches and a picnic rug into a bag, and carried the bag on her back.
 
-5. Frankie caught the bus to the zoo. At the gate, She bought a ticket and put them in her pocket.
+5. Frankie caught the bus to the zoo. At the gate, Frankie bought a ticket and put it in her pocket.
 
 6. Keeper Kit was waiting inside the gate, in green overalls. A tortoise sat asleep at her feet. "That is Turbo," said Keeper Kit. "The cleverest animal in the zoo." "Good morning, Keeper Kit," said Frankie.
 
@@ -648,7 +651,7 @@ treasurezoo1a — Gina and the Treasure Hunt (the zoo)
 
 4. Gina packed sandwiches and a picnic rug into a bag, and carried the bag on her back.
 
-5. Gina caught the bus to the zoo. At the gate, She bought a ticket and put them in her pocket.
+5. Gina caught the bus to the zoo. At the gate, Gina bought a ticket and put it in her pocket.
 
 6. Keeper Kit was waiting inside the gate, in green overalls. A tortoise sat asleep at her feet. "That is Turbo," said Keeper Kit. "The cleverest animal in the zoo." "Good morning, Keeper Kit," said Gina.
 
@@ -1944,7 +1947,7 @@ treasuredino1c — Frankie and the Treasure Hunt (Dinosaur Valley)
 
 4. Frankie packed sandwiches and a picnic rug into a bag, and carried the bag on her back.
 
-5. She bought a ticket and put them in her pocket. Frankie rode the little steam train through a long dark tunnel, out into Dinosaur Valley.
+5. Frankie bought a ticket and put it in her pocket. Frankie rode the little steam train through a long dark tunnel, out into Dinosaur Valley.
 
 6. Doris was not there. Frankie waited, and waited. At last the ground shook, and Doris arrived, very big and very slow. "Sorry I am late," she said. "Better late than never." "Good morning, Doris," said Frankie.
 
@@ -2012,7 +2015,7 @@ treasuredino1c — Frankie and the Treasure Hunt (Dinosaur Valley)
 
 38. "Better late than never," said Doris. "Goodbye, Doris, and thank you," said Frankie.
 
-39. Frankie rode the little steam train back through the tunnel. She showed the ticket to the guard. She carried the bag all the way. Frankie yawned.
+39. Frankie rode the little steam train back through the tunnel. Frankie showed the ticket to the guard. She carried the bag all the way. Frankie yawned.
 
 40. That night, Frankie made a camp on her bedroom floor with blankets. She held a chocolate coin and thought about Doris. She wondered where the magic had come from today. She put one finger to her lips, and smiled.
 
@@ -2028,7 +2031,7 @@ treasuredino1a — Gina and the Treasure Hunt (Dinosaur Valley)
 
 4. Gina packed sandwiches and a picnic rug into a bag, and carried the bag on her back.
 
-5. She bought a ticket and put them in her pocket. Gina rode the little steam train through a long dark tunnel, out into Dinosaur Valley.
+5. Gina bought a ticket and put it in her pocket. Gina rode the little steam train through a long dark tunnel, out into Dinosaur Valley.
 
 6. Doris was not there. Gina waited, and waited. At last the ground shook, and Doris arrived, very big and very slow. "Sorry I am late," she said. "Better late than never." "Good morning, Doris," said Gina.
 
@@ -2096,7 +2099,7 @@ treasuredino1a — Gina and the Treasure Hunt (Dinosaur Valley)
 
 38. "Better late than never," said Doris. "Goodbye, Doris, and thank you," said Gina.
 
-39. Gina rode the little steam train back through the tunnel. She showed the ticket to the guard. She carried the bag all the way.
+39. Gina rode the little steam train back through the tunnel. Gina showed the ticket to the guard. She carried the bag all the way.
 
 40. That night, Gina sat in bed with a chocolate coin. She thought about Doris. She wondered where the magic had come from today. There was nobody to say it to. She put one finger to her lips, and smiled.
 
