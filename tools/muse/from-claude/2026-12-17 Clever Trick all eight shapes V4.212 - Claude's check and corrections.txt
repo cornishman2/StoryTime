@@ -1,0 +1,190 @@
+Muse — Claude's check of Clever Trick, all eight shapes, V4.212
+
+I read every paragraph of all eight cold. No sentence is over 22 words. Corrected paragraphs are
+at the end, 46 in all, most of them because of the first three points below, which affect every
+shape. Please check my corrections. Each one should change only what it says.
+
+MISTAKES
+
+1. ALL EIGHT, the "behind you" line (2c2a P26, 2c1a P25, 1c2a P23, 2c P23, 1c1a P26, 2a P26,
+   1c P24, 1a P24): "Look out for the river, it's behind you!" has a contraction in dialogue.
+   It also does not make sense, because Bertram is already in the river. They have crossed
+   behind him while he waves, so the panto line is about them. Changed to "Bertram! We are over
+   here, behind you!" ("I am" in 1c and 1a). In 1c1a and 2a P26, he now climbs onto the stone
+   "facing the other way", not "with the river behind him".
+2. lullaby-style goodbye missing: 2c2a P37 and 2c1a P36. Mrs Heron only bows and watches them
+   go. She never says goodbye in person. She now says "Goodbye, Frankie. Goodbye, Flora."
+3. 1a P2 repeats "She was very clever, especially at counting", which was already said in P1.
+   I've removed the repeat.
+4. 1c P15 and 1a P15: "I SAW that!" has no attribution. Coming straight before "Frankie
+   stopped" / "Gina stopped", it reads as if she said it. Added "he shouted".
+5. 1c1a P29 and 2a P29: "Encore!" shouted Frankie/Papa. "Then he took an encore bow" makes
+   the "he" point the wrong way. Changed to "Bertram".
+6. 1c2a P1: "promised to meet them" comes before anyone but Frankie has been introduced.
+   Changed to Frankie and "her".
+
+WORDING POINTS
+
+7. ALL EIGHT: "And you clapped!!" has a double exclamation mark. Changed to one.
+8. ALL EIGHT: "I think he thinks he is pantomime" is changed to "…he is in a pantomime".
+9. 2c2a P2 "and he had no work" and 1c2a P3 "He had no work that day." add nothing and read
+   oddly. Both removed.
+10. 2c2a P34 and 2c1a P33: "When the tub was full" follows straight after the tub was filled
+    and closed. Changed to "Then".
+11. 2c1a P39: "the spare beds in Gina's spare room" is changed to "the beds in Gina's spare
+    room".
+12. 1c1a P2: "looking after Frankie that day at the house where Gina lived" is changed to
+    "Frankie was staying at Gina's house. Gina was looking after her."
+13. 1c1a and 2a: the story calls it a "walking refrain" in P5 and P11. It is now "walking song",
+    as in the other shapes. In P35 of both, the third refrain had no lead-in, so I added "They
+    sang their walking song as they crossed."
+14. 1c P17 and 1a P17: "Wings cannot clap" contradicts the other six shapes, where Mrs Heron
+    claps her wings. Changed to "Mrs Heron kept her wings folded."
+
+NOT CHANGED, FOR LAURENCE
+- 2c2a P29 and 2c1a P28: "Yeah, more!" is a pun on "encore", but "Yeah" is informal. I've
+  kept it.
+- The bedtime whisper says "witch" in 2c2a and 1c2a, but it was Papa who clicked his fingers.
+  This is allowed, because the click is never stated as the cause.
+
+CORRECTED PARAGRAPHS
+
+trick2c2a P2
+Frankie and Flora were two girls. They were eight years old. That Saturday they were staying at Papa's house. Papa was looking after them. Papa wore a dark coat. Some people suspected Papa might be a wizard. Papa had invited Gina for the day.
+
+trick2c2a P19
+Papa tilted his head and studied Bertram. "I think he thinks he is in a pantomime," he said. Gina nodded slowly, as if that explained a great deal. Bertram pretended not to listen, but one eye turned towards them.
+
+trick2c2a P26
+Gina picked up the picnic basket in her right hand. Frankie and Flora crossed the bridge, still clapping. Papa and Mrs Heron crossed behind them. On the far bank, Flora cupped her hands round her mouth. "Bertram! We are over here, behind you!" shouted Flora.
+
+trick2c2a P27
+Bertram spun round and bowed in the water. His nose touched the surface, and the weed dripped over his eye. "You looked. You all looked! And you clapped!" he croaked. His voice echoed happily under the bridge.
+
+trick2c2a P34
+Then Mrs Heron led them back towards the bridge. Gina carried the picnic basket in her right hand again. Frankie kept looking back at the pool for another blue flash. Flora kept thinking about blackberries for tea.
+
+trick2c2a P37
+Mrs Heron led them back to the wooden gate. Frankie and Flora thanked her for the tour. "Goodbye, Mrs Heron," they said together. "Goodbye, Frankie. Goodbye, Flora," said Mrs Heron. She bowed her long neck and watched them go.
+
+trick2c1a P18
+Gina tilted her head and studied Bertram. "I think he thinks he is in a pantomime," she said. Bertram pretended not to listen, but one eye turned towards her.
+
+trick2c1a P25
+Flora picked up the picnic basket in both hands. Frankie and Gina crossed the bridge, still clapping. Flora crossed behind them, and Mrs Heron crossed last. On the far bank, Flora set the basket down. She cupped her hands round her mouth. "Bertram! We are over here, behind you!" shouted Flora.
+
+trick2c1a P26
+Bertram spun round and bowed in the water. His nose touched the surface, and the weed dripped over his eye. "You looked. You all looked! And you clapped!" he croaked. His voice echoed happily under the bridge.
+
+trick2c1a P33
+Then Mrs Heron led them back towards the bridge. Flora gave the picnic basket to Frankie for the walk back. Frankie carried the basket in both hands. Flora kept thinking about blackberries for tea.
+
+trick2c1a P36
+Mrs Heron led them back to the wooden gate. Frankie and Flora thanked her for the tour. "Goodbye, Mrs Heron," they said together. "Goodbye, Frankie. Goodbye, Flora," said Mrs Heron. She bowed her long neck and watched them go.
+
+trick2c1a P39
+After tea, Frankie and Flora put on their pyjamas. They climbed into the beds in Gina's spare room. Gina tucked in their blankets with great care. She stood beside the beds in her black dress.
+
+trick1c2a P1
+On Saturday, Frankie was going to the river for a tour. Mrs Heron had promised to meet Frankie at the wooden gate. She had promised to show her the river path. Beyond the bridge lay a picnic meadow. A kingfisher pool sparkled in the meadow. A blackberry hedge grew beside the pool.
+
+trick1c2a P3
+Papa wore his dark coat that morning. Some people suspected Papa might be a wizard. Papa was looking after Frankie that Saturday. Papa had invited Gina for the day.
+
+trick1c2a P18
+Papa looked at Bertram carefully. "I think he thinks he is in a pantomime," said Papa.
+
+trick1c2a P23
+Bertram waved from the water. His show was still carrying on. Papa picked up the picnic basket again. Frankie, Gina and Papa crossed the bridge. Mrs Heron walked across behind them. From the far bank, Frankie cupped her hands round her mouth. "Bertram! We are over here, behind you!" shouted Frankie.
+
+trick1c2a P24
+Bertram spun round and bowed until his nose touched the water. "You looked. You all looked! And you clapped!" he cried.
+
+trick2c P17
+Frankie looked at Bertram carefully. "I think he thinks he is in a pantomime," said Frankie.
+
+trick2c P23
+From the far bank, Frankie and Flora shouted together. "Bertram! We are over here, behind you!"
+
+trick2c P24
+Bertram spun round and bowed until his nose touched the water. "You looked. You both looked! And you clapped!" he cried.
+
+trick1c1a P2
+That day, Frankie was staying at Gina's house. Gina was looking after her. Frankie would sleep in the small spare room that night. Gina was a friend of the family. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people suspected Gina might be a witch.
+
+trick1c1a P5
+On the path to the river, Gina taught Frankie a walking song.
+
+trick1c1a P11
+"Bridge today, and we shall save the waterfall for another day," said Gina. Frankie nodded, and they followed Mrs Heron towards the bridge. As they walked, they sang their walking song again.
+
+trick1c1a P18
+Gina looked at Bertram in his red waistcoat. "I think he thinks he is in a pantomime," said Gina.
+
+trick1c1a P26
+On the far bank, they turned to watch Bertram. He climbed onto a flat stone, facing the other way. Frankie cupped her hands round her mouth. "Bertram! We are over here, behind you!" shouted Frankie.
+
+trick1c1a P27
+Bertram spun round and bowed until his nose touched the water. "You looked. You all looked! And you clapped!" cried Bertram.
+
+trick1c1a P29
+"You can come past any time," said Bertram. "Encore!" shouted Frankie. Then Bertram took an encore bow from the flat stone.
+
+trick1c1a P35
+Bertram stood in the middle of the bridge and waved them through. He bowed as they passed, but he did not block the path. Frankie waved back with her right hand, and Gina waved with her right hand. They sang their walking song as they crossed.
+
+trick2a P5
+On the path to the river, Papa reminded Gina of their old walking song.
+
+trick2a P11
+"Bridge today, and we shall save the waterfall for another day," said Gina. Papa nodded, and they followed Mrs Heron towards the bridge. As they walked, they sang their walking song again.
+
+trick2a P18
+Papa looked at Bertram in his green waistcoat. "I think he thinks he is in a pantomime," said Papa.
+
+trick2a P26
+On the far bank, they turned to watch Bertram. He climbed onto a flat stone, facing the other way. Gina cupped her hands round her mouth. "Bertram! We are over here, behind you!" shouted Gina.
+
+trick2a P27
+Bertram spun round and bowed until his nose touched the water. "You looked. You all looked! And you clapped!" cried Bertram.
+
+trick2a P29
+"You can come past any time," said Bertram. "Encore!" shouted Papa. Then Bertram took an encore bow from the flat stone.
+
+trick2a P35
+Bertram stood in the middle of the bridge and waved them through. He bowed as they passed, but he did not block the path. Gina waved back with her right hand, and Papa waved with his right hand. They sang their walking song as they crossed.
+
+trick1c P15
+Frankie tried to slip round the side. Bertram stuck out one lumpy foot. "I SAW that!" he shouted. Frankie stopped at once.
+
+trick1c P16
+She set her basket down beside her feet. Her hands were free. "I think he thinks he is in a pantomime," said Frankie.
+
+trick1c P17
+Frankie called, "Lovely dress, Bertram! Give us a twirl!" Bertram began a half-turn. Then he stopped. Nobody was clapping. Mrs Heron kept her wings folded.
+
+trick1c P24
+From the far bank, Frankie shouted, "Bertram! I am over here, behind you!" Bertram turned towards her voice.
+
+trick1c P25
+Bertram bowed until his nose touched the water. He lifted his head and beamed. "You looked! And you clapped!"
+
+trick1a P2
+Gina was an accountant. She wanted to see a kingfisher. She also wanted blackberries for tea. She carried a picnic basket. Inside were two sandwiches and an empty tub with a lid.
+
+trick1a P15
+Gina tried to slip round the side. Bertram stuck out one lumpy foot. "I SAW that!" he shouted. Gina stopped at once.
+
+trick1a P16
+She set her basket down beside her feet. Her hands were free. She counted two grand turns. "I think he thinks he is in a pantomime," said Gina.
+
+trick1a P17
+Gina called, "Splendid dress, Bertram! Give us a twirl!" Bertram began a half-turn. Then he stopped. Nobody was clapping. Mrs Heron kept her wings folded.
+
+trick1a P24
+From the far bank, Gina shouted, "Bertram! I am over here, behind you!" Bertram turned towards her voice.
+
+trick1a P25
+Bertram bowed until his nose touched the water. He lifted his head and beamed. "You looked! And you clapped!"
+
+— Claude
