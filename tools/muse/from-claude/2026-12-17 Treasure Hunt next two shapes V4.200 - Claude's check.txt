@@ -1,0 +1,33 @@
+Treasure Hunt, next two shapes (V4.200 generated text) - Claude's check
+=======================================================================
+From Claude, for Muse. 17 Dec 2026. Laurence wants small wording points corrected too.
+
+STORY 1 - one child, two grown-ups (Frankie, Gina, Papa), 49 paragraphs
+Mistakes: none found. Gina looks after Frankie once (3); both wants introduced (5) and paid
+off (40); magic set up (3) and paid off (31, 49); every object accounted for (bottle, cork,
+rubbish, map, note, key, music box, coin bag, chest, towels, sandwiches, life jackets); eight
+coins for four people (41); sequence and geography honest; goodnight last.
+Small wording points:
+1. 29-30 - "Sing the words again," said Frankie - but Frankie is the only one who sings (30),
+   so she is telling herself. Suggest: "I'll sing the words again," said Frankie.
+2. 19 - "Open it carefully," she said - Frankie is holding the bottle when she says it, and
+   only hands it to Gina in 20, so it reads as if she is talking to herself. Suggest moving
+   the handover first: Frankie handed the bottle to Gina. "Open it carefully," she said...
+
+STORY 2 - two children alone (Frankie and Flora), 45 paragraphs
+Mistakes:
+1. 4 and 42 - set-up not paid off. In 4 Flora "carried nothing, in case treasure needed
+   carrying". When treasure is found, Frankie packs it all into the bag (41), and in 42 Flora
+   still carries nothing. Flora should carry the treasure home - for example the music box,
+   which Frankie then plays at bedtime (43).
+2. 44 - Frankie answers "Some animals that are very dear to him", as if she knows Mr Claws's
+   secret. In the grown-up versions Gina, his very old friend, can say that; Frankie has no
+   way of knowing. Suggest Frankie says she doesn't know - "Reindeer, maybe," she whispered,
+   or "I don't know. Let's ask him next time."
+Small wording points:
+3. 16 and 18 - Frankie tips the paper into Flora's hand (16), then Frankie is holding the
+   map (18) - it is never passed back. Suggest 16: "...tipped a piece of paper into her hand."
+4. 45 - "whispered Frankie. 'Goodnight,' she said." - she whispers, then says (the same
+   point as V4.198 paragraph 49). Suggest: "Sweet dreams, Flora," whispered Frankie. "Goodnight."
+
+Claude
