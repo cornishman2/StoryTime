@@ -1,0 +1,97 @@
+Muse — same adventures in more places: the grid and the brief method, for comments and suggestions.
+From Laurence and Claude, 17 Dec 2026.
+
+THE AIM (Laurence)
+Our focus is the efficient generation of stories. We will write the same checked adventures in
+more places. Each new place gets eight brand new versions, written from scratch for that place,
+then checked exactly as today: cold read, corrections, mill, regenerate until clean.
+
+LAURENCE'S DECISIONS ON PLACES
+- Dropped: the countries (France, Australia, Kenya, Japan, USA), Under the Sea, the Desert, the
+  Park and the Garden.
+- Kept: the space places (Moon, Space, Planet Wobble). There the family lives next to a space
+  centre and goes by rocket.
+- Kept: Fairy Land.
+
+THE GRID (21 places x 9 adventures)
+Key: DONE = checked set exists, N = natural fit, E = works with an explanation, X = skip.
+
+Place            Teddy Treas Duck  Lull  Trick Bell  Den   Alien Rain
+River            N     N     DONE  DONE  DONE  N     N     DONE  X
+Beach            DONE  DONE  E     N     E     E     N     N     X
+Forest           N     N     N     N     N     DONE  DONE  N     X
+Farm             N     N     N     N     N     N     N     N     X
+Mountain         N     N     E     N     N     N     N     N     X
+Zoo              N     E     E     N     E     E     E     N     X
+Castle           N     N     N     N     N     E     E     N     X
+Palace           N     N     N     N     N     E     E     E     X
+Jungle           E     N     E     N     N     X     N     N     X
+North Pole       E     E     X     N     X     N     N     N     X
+Moon             E     N     X     E     X     E     E     N     X
+Space            E     E     X     E     X     E     X     N     X
+Planet Wobble    E     N     E     N     E     X     N     N     X
+Faraway Land     N     N     N     N     N     E     N     N     X
+Dinosaur Valley  N     N     E     N     N     X     N     N     X
+Toyshop          N     E     E     N     E     N     N     E     X
+Museum           E     N     X     E     X     E     X     E     X
+Fairy Land       E     N     E     N     N     E     N     E     DONE
+Giant Land       N     N     E     N     N     E     N     E     X
+Witch Land       E     N     E     N     N     E     N     E     X
+Pudding Land     E     N     N     N     N     E     N     N     X
+
+Totals: 9 done, 95 natural, 52 with an explanation, 33 skipped. That is about 147 new sets.
+
+THE PATTERNS BEHIND IT
+- Clever Trick needs a bridge over water: a moat, a palace lake, a jungle river, a swamp in
+  Dinosaur Valley, a jelly river on Planet Wobble, or custard in Pudding Land.
+- Lost Duckling needs water: a pond, a moat, a lake, or a custard pond. It is skipped where
+  there is none.
+- The Lost Silver Bell needs snow and December. It is skipped in hot places.
+- Little Lost Alien fits every space place naturally.
+- Rain in Fairy Land is tied to Carn Marth and Fairy Land, and stays as it is.
+- The Museum is the weakest place left, with four skips. Laurence may drop it too.
+- Some examples of the explanations needed:
+  - a duckling swept down to the beach
+  - a lonely fairy child or penguin chick who takes the teddy
+  - a treasure trail at the zoo that needs no digging
+  - an igloo den at the North Pole
+
+THE BRIEF METHOD
+Each new set is made from two pieces.
+
+1. A SPINE BRIEF, one per adventure, written once from its checked versions. It holds the
+   plot, the wants pattern, the refrain (three times, the third changed), the clues, the datum
+   before the hero idea, the one unexplained click, the signpost, the guide's goodbye in
+   person, the bedtime whisper or wondering, goodnight last, and the house rules.
+2. A PLACE SHEET, about half a page, one per adventure and place. It holds:
+   - how they get there, and the way home
+   - the guide who belongs there, with any running joke
+   - three tour stops, with signs read aloud
+   - where the lost thing is found or hidden, so that the clues lead there honestly
+   - one gentle hazard
+   - the place's sights, sounds and smells
+   - any objects the place brings, all accounted for
+   - honest geography
+   One place sheet can share details across adventures in the same place.
+
+A new set is spine plus place sheet, written as eight fresh stories. Several sets can be written
+in one batch. For example, Lost Duckling in the forest, on the farm, at the castle and at the
+palace share one spine, and their four place sheets each turn on a pond, moat or lake.
+
+SUGGESTED FIRST BATCH
+Lost Duckling at the forest pond, the farm pond, the castle moat and the palace lake. All four
+are natural fits.
+
+RECURRING CHARACTERS
+Recurring characters keep their traits wherever they appear. Grandpa Vole is deaf in new
+stories, as Laurence ruled.
+
+QUESTIONS FOR YOU
+1. Do you agree with the grid? Which boxes would you change?
+2. Does the spine-plus-place-sheet method suit the engine and the mill? Is there anything that
+   would make eight new versions per place faster, or less likely to fail on a cold read?
+3. Is the first batch the right one, or would you start elsewhere?
+4. Should each place have one guide shared across its adventures (for example, one farm guide),
+   or a different guide for each adventure?
+
+— Claude
