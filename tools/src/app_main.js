@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.224';
+const APP_VERSION = '4.225';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -3574,7 +3574,7 @@ function homeHtml() {
     return `<div class="hero"><div class="moon">🧚</div><h1>Story Fairy</h1><p>${greeting()}${ls.length ? ', ' + esc(listenerNames()) : ''}</p>
         ${kidsList().length > 1 || (kidsList().length === 1 && !ls.length) ? `<button class="chip" onclick="openWho()">${ls.length ? ls.map(c => badge(c, 22)).join('') + ' ' + esc(listenerNames()) : '✨ Someone else'} · change</button>` : `<span class="chip">${m.emoji} ${m.label} · ages ${m.ages}</span>`}</div>
       ${ts.map(({ s, kids }) => `<button class="big tonight" onclick="openSaved('${s.id}', true)">${s.pic ? `<img class="tpic" data-pic="${s.id}" alt="">` : '<span class="e">🎙️</span>'}<span><b>Tonight's story${ls.length > 1 && kids.length < ls.length ? ' for ' + esc(andList(kids)) : ''}</b><span>${esc(s.title)}${s.voice ? ', read by ' + esc(s.voice.by) : ''}</span></span></button>`).join('')}
-      <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose who, where and what happens</span></span></button>
+      <button class="big main" onclick="openBuild()"><span class="e">✨</span><span><b>Make a story</b><span>Choose the adventure, and who is going</span></span></button>
       <button class="big" onclick="storyNow()"><span class="e">🎲</span><span><b>Surprise story</b><span>Everything picked for you. Tap Read to me when you're ready</span></span></button>
       <button class="big" onclick="go('classics')"><span class="e">📖</span><span><b>Classic Tales</b><span>Gentle fairy tales and fables</span></span></button>
       <button class="big" onclick="go('saved')"><span class="e">❤️</span><span><b>My Stories</b><span>${myStories().length ? myStories().length + ' saved' : 'Stories you keep'}</span></span></button>
@@ -3783,7 +3783,8 @@ function worryRowHtml() {
 }
 /** V0.69: Make is a few short pages, one at a time, with Back, Next and Make it on every page. */
 let makeStep = 0, makePart = 0, makeParts = 1;   // V3.07: a long step is shown in parts, packed by how tall its sections really are
-const MAKE_STEPS = [
+const MAKE_STEPS = [{ t: 'Adventure', s: 'Adventure', e: '🧭' }, { t: 'Where', s: 'Where', e: '🗺️' }, { t: "Who's going", s: 'Who', e: '👥' }];   // V4.225: the lock-down - Adventure, then Where, then Who (Laurence)
+const MAKE_STEPS_OLD = [
     { t: 'Where', s: 'Where', e: '🗺️' }, { t: 'Journey and magic', s: 'Journey', e: '🪄' }, { t: "Who's in it", s: 'Who', e: '👥' }, { t: 'Adventure', s: 'Adventure', e: '🧭' },
     { t: 'Feelings', s: 'Feelings', e: '💛' }, { t: 'The ending', s: 'Ending', e: '🌙' }];   // V4.88: ONE Where, at the start (Laurence: "Where is at the start and in the middle" - V4.87's place-first Who page duplicated the old Where step, so the place was chosen twice); the Journey step comes second, straight after the place it belongs to (Laurence, later the same day: the journey belongs to the place, like the guide and the baddy fitting); the Telling step is cut entirely (Laurence: "They can do this using Improve" - the feature now named Customise), so six steps remain
 function makeGo(n, part) { makeStep = Math.max(0, Math.min(MAKE_STEPS.length - 1, n)); makePart = part || 0; render(); window.scrollTo(0, 0); }
@@ -3817,7 +3818,7 @@ function partFor(el) { const sec = el && el.closest && el.closest('#mkpage > [da
 function normalTelling(c) { const out = Object.assign({}, c); if (out.asks) LS.set('asks', false); out.tell = null; out.join = null; out.asks = false; out.power = null; out.powers = null; out.worry = null; out.strength = null; out.strengthWho = null; out.conflict = null; out.themes = []; return out; }   // V4.88: saved theme picks migrate harmlessly too - the lead child's growth theme governs the story's theme from now on   // V4.88: saved strength and conflict picks migrate the same way - the strength is a World fact now, and conflict is the adventure's own   // V4.88: a saved per-story growth-theme pick is dropped harmlessly - the theme is a fact about the child now, read from the lead hero's World entry, and the engine ignores the field in any case   // V4.88: a saved special-power choice migrates harmlessly too - the power is killed, and the story is simply made without one (the engine ignores the field in any case)
 function buildHtml() {
     const kit = MODES[S.mode].kit;
-    choice = normalTelling(legalCast(choice));   // V4.87: saved choices that break the cast rules open on the nearest legal cast — what was dropped stays visible, greyed, never vanished   // V4.88: and on the normal way of telling
+    choice = normalTelling(legalCast(choice)); lockSync225();   // V4.225   // V4.87: saved choices that break the cast rules open on the nearest legal cast — what was dropped stays visible, greyed, never vanished   // V4.88: and on the normal way of telling
     if (choice.friend && !friendList()[choice.friend]) choice.friend = null;
     const trans = Object.assign(!choice.place || NEAR_PLACES.includes(choice.place) ? { none: { label: 'None', emoji: '🚫' } } : {}, kit.transport);
     const transList = Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, trans);   // V4.87: vehicles that can't go to the chosen place are greyed, with the reason
@@ -3842,10 +3843,10 @@ function buildHtml() {
       ${rs ? `<div class="remake">✏️ Changing the choices for <b>"${esc(rs.title)}"</b>. Change anything below, then tap <b>✨ Make it</b>: you can keep the old story or replace it. <button class="small" style="margin:8px 0 0" onclick="remakeCancel()">Cancel</button></div>` : ''}
       <div class="msteps">${MAKE_STEPS.map((m, k) => `<button class="${k === st ? 'on' : ''}" onclick="makeGo(${k})" aria-label="${m.t}"><span class="e">${m.e}</span><span>${m.s}</span></button>`).join('')}</div>
       <p class="mstep">Step ${st + 1} of ${MAKE_STEPS.length}<span id="mkpart"></span>: <b>${MAKE_STEPS[st].t}</b>${st >= 3 ? ' <span>(you can skip this)</span>' : ''}</p>
-      <div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>${extrasOf(choice) >= 2 ? '<p class="hint" style="text-align:center;margin:-4px 0 10px">Two extras is the most for one story. Take one away to choose another.</p>' : ''}
+      ${choice.problem ? `<div style="text-align:center;margin:-2px 0 10px"><span style="display:inline-block;background:#0c1230;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:5px 14px;font-size:15px;color:#fff">⏱ About <b>${storyMinutes()}</b> to read aloud</span></div>` : ''}
       <p id="mkrem" class="whosum" style="display:none;margin:0 0 10px"></p>
-      <div id="mkpage">${page()}</div>
-      ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">Anything you don't choose is picked for you. Select a choice again to take it off.</p>` : ''}
+      <div id="mkpage">${[lockAdvHtml225, lockPlaceHtml225, lockWhoHtml225][st]()}</div>
+      ${st === last ? `<p style="text-align:center;color:var(--soft);font-size:15px;margin-top:14px">If nobody is chosen, the story is for the children listening tonight. Select a choice again to take it off.</p>` : ''}
       ${rs ? `<button class="alt" style="margin-top:14px" onclick="remakeCancel()">Cancel: leave the story as it is</button>` : ''}
       ${rs ? '' : `<div style="text-align:center;margin-top:18px"><button class="small" style="margin:0 auto;display:block" onclick="startFresh()">🧹 Clear all choices</button></div>`}
       <div class="mknav"><div class="in">
@@ -3890,7 +3891,10 @@ function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinO
 /** V3.37: the story's extras (Muse): worry, quirk, strength, each theme, falling-out, naughty one, power, magic object, season. */
 const extrasCount = () => ['quirk', 'object', 'season'].filter(k => choice[k] && choice[k] !== 'none').length + (choice.themes || []).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0);
 const moreCount = () => ['transport', 'object', 'ending'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length;   // V4.88: 'tell', 'join' and 'asks' leave the count with the Telling step they belonged to; themes leave it with the Theme section
-function surprise() {
+function surprise() {   // V4.225: a surprise is a random checked adventure, for the children listening tonight (and the grown-up, if that makes a checked shape)
+    { const base = { heroes: [], themes: [], asks: choice.asks, length: choice.length }; const fams = LOCK225.map(x => x[0]).sort(() => Math.random() - .5); const papas = Math.random() < .5 ? [true, false] : [false, true];
+      for (const f of fams) for (const pp of papas) { const o = Object.assign({}, base, { adv: f, papa: pp }); if (lockApply225(o)) { choice = o; return tellStory(); } }
+      toast('Choose who is listening first: one or two children.'); return; }
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
     const fk = Object.keys(friendList()).filter(k => !k.startsWith('pal:'));   // a surprise: who comes is picked too, and shown under the title
     choice = { heroes: [], themes: [], friend: Math.random() < .65 ? rnd(fk) : null, papa: Math.random() < .4, place: null, transport: Math.random() < .4 ? 'secret' : null, naughty: Math.random() < .5 ? rnd(nk) : 'none', conflict: Math.random() < .3 ? rnd(ck) : 'none',
@@ -3903,8 +3907,115 @@ function surprise() {
     tellStory();
 }
 
+/* V4.225: THE LOCK-DOWN (Laurence, 2026-12-17: "we lock it down hard. The first choice is
+   the adventure, the next choice is who goes, only children and parents").
+   Make offers only the nine checked adventures. Each has its own place (shown as information
+   until an adventure has more than one), and its own journey, guide and ending. Who goes is
+   1 or 2 children and 0, 1 or 2 grown-ups - nothing else. The app picks the checked cast shape
+   from who goes, and builds that and only that: if the checked story cannot be built, nothing
+   is made and the reason is said in plain words. No companion, baddy, pet, journey, gatekeeper,
+   feeling or ending is offered, because a checked story would ignore it or be set aside by it. */
+const LOCK225 = [
+    ['teddy', 'Lost Teddy', '🧸', TEDDY187, o => teddyCast187(o)],
+    ['treasure', 'Treasure Hunt', '🗺️', TREASURE189, o => treasureCast189(o)],
+    ['duckling', 'Lost Duckling', '🦆', DUCKLING208, o => ducklingCast208(o)],
+    ['lullaby', 'Lost Lullaby', '🎵', LULLABY210, o => lullabyCast210(o)],
+    ['trick', 'Clever Trick', '🐸', TRICK212, o => trickCast212(o)],
+    ['bell', 'The Lost Silver Bell', '🔔', BELL214, o => bellCast214(o)],
+    ['den', 'Making a Den', '🪵', DEN218, o => denCast218(o)],
+    ['alien', 'Little Lost Alien', '👽', ALIEN220, o => alienCast220(o)],
+    ['rain', 'Rain in Fairy Land', '🌧️', RAIN223, o => rainCast223(o)]];
+const LOCK_SHAPES225 = { '2,2': '2c2a', '2,1': '2c1a', '1,2': '1c2a', '2,0': '2c', '1,1': '1c1a', '0,2': '2a', '1,0': '1c', '0,1': '1a' };
+const lockFam225 = f => LOCK225.find(x => x[0] === f) || null;
+/** the family of a choice: its adv, or, for a choice saved before V4.225, the family of its shape key */
+function lockAdv225(o) { if (!o) return null; if (o.adv && lockFam225(o.adv)) return o.adv; const k = String(o.problem || ''); const f = LOCK225.find(x => x[3][k]); return f ? f[0] : null; }
+/** who goes, exactly as the checked stories count them (mirrors millCast189) */
+function lockPeople225(o) {
+    const pl = peopleList(); let ids = (o.heroes || []).filter(id => pl[id]);
+    if (!ids.length) ids = listeners().map(c => 'kid:' + c.id).filter(id => pl[id]);
+    const kids = ids.filter(id => !(pl[id].kid && pl[id].kid.adult)), adultIds = ids.filter(id => pl[id].kid && pl[id].kid.adult);
+    const along = o.papa ? papaPerson() : null;
+    return { ids, kids, adultIds, along, nKids: kids.length, nAdults: adultIds.length + (along ? 1 : 0) };
+}
+/** the places an adventure has (all its shapes share them) */
+function lockPlaces225(f) { const k = MODES[S.mode].kit; return ((k.adventurePlaces || {})[f + '2c1a'] || []).filter(p => k.places[p]); }
+/** the choice the engine is given: the checked shape for this cast, its own place, nothing else */
+function lockApply225(o) {
+    const f = lockAdv225(o); if (!f) return null;
+    const P = lockPeople225(o), suf = LOCK_SHAPES225[P.nKids + ',' + P.nAdults]; if (!suf) return null;
+    const pl = lockPlaces225(f), place = pl.includes(o.place) ? o.place : pl[0];
+    const out = Object.assign({}, o, { adv: f, problem: f + suf, place, heroes: (o.heroes || []).filter(id => peopleList()[id]), friend: null, naughty: 'none', conflict: 'none',
+        transport: null, keeper: null, ending: null, power: null, powers: null, worry: null, quirk: null, season: null, object: null, strength: null, strengthWho: null, themes: [], tell: null, join: null });
+    return lockFam225(f)[4](out) ? out : null;
+}
+/** why a choice cannot be made, in plain words; '' when it can */
+function lockWhy225(o) {
+    const f = lockAdv225(o); if (!f) return 'Choose an adventure first.';
+    const P = lockPeople225(o), F = lockFam225(f);
+    if (!P.nKids && !P.nAdults) return 'Choose who is going: at least one child or grown-up.';
+    if (P.nKids > 2) return (o.heroes || []).filter(id => peopleList()[id]).length ? 'At most two children can go on these adventures.' : 'Choose who is going: at most two children.';
+    if (P.nAdults > 2) return 'At most two grown-ups can go on these adventures.';
+    if (o.papa && !P.along) return 'Add the grown-up in 🌍 World, under People, first.';
+    if (!lockApply225(o)) return `${F[1]} cannot use these names. Two people may not share a name, and a few names belong to the story's own characters.`;
+    return '';
+}
+/** keep the Make choice locked: the adventure decides the rest */
+function lockSync225() {
+    const f = lockAdv225(choice); choice.adv = f;
+    const L = f ? lockApply225(choice) : null;
+    if (f) { const pl = lockPlaces225(f); if (!pl.includes(choice.place)) choice.place = pl[0] || null; }
+    choice.problem = L ? L.problem : null;
+    Object.assign(choice, { friend: null, naughty: 'none', conflict: 'none', transport: null, keeper: null, ending: null });
+    choice.heroes = (choice.heroes || []).filter(id => peopleList()[id]);
+}
+function lockChooseAdv225(f) { choice.adv = choice.adv === f ? null : f; choice.place = null; lockSync225(); render(); }
+function lockTogglePerson225(id) {
+    const pl = peopleList(); if (!pl[id]) return;
+    const on = (choice.heroes || []).includes(id);
+    if (on) { choice.heroes = choice.heroes.filter(x => x !== id); lockSync225(); render(); return; }
+    const adult = !!(pl[id].kid && pl[id].kid.adult), P = lockPeople225(Object.assign({}, choice, { heroes: (choice.heroes || []).filter(x => pl[x]).length ? choice.heroes : [] }));
+    const nK = (choice.heroes || []).filter(x => pl[x] && !(pl[x].kid && pl[x].kid.adult)).length, nA = (choice.heroes || []).filter(x => pl[x] && pl[x].kid && pl[x].kid.adult).length + (choice.papa ? 1 : 0);
+    if (!adult && nK >= 2) { toast('At most two children can go. Take one off to choose another.'); return; }
+    if (adult && nA >= 2) { toast('At most two grown-ups can go. Take one off to choose another.'); return; }
+    choice.heroes = (choice.heroes || []).concat(id); lockSync225(); render();
+}
+function lockTogglePapa225() {
+    if (!choice.papa) { const nA = (choice.heroes || []).filter(x => { const p = peopleList()[x]; return p && p.kid && p.kid.adult; }).length; if (nA >= 2) { toast('At most two grown-ups can go. Take one off to choose another.'); return; } }
+    choice.papa = !choice.papa; lockSync225(); render();
+}
+function lockAdvHtml225() {
+    const kit = MODES[S.mode].kit;
+    const t = LOCK225.map(([f, label, emoji]) => { const pl = lockPlaces225(f).map(p => kit.places[p].label).join(', ');
+        return `<button class="tile ${choice.adv === f ? 'on' : ''}" onclick="lockChooseAdv225('${f}')">${choice.adv === f ? '<span class="tick small">✓</span>' : ''}<span class="e">${emoji}</span><span>${esc(label)}</span><span style="display:block;font-size:13px;color:var(--soft);margin-top:2px">${esc(pl)}</span></button>`; }).join('');
+    return `<h2 class="lab">Which adventure?</h2>${rowNote('Every one of these stories has been carefully checked. More adventures, and more places for them, will come.')}<div class="grid g3">${t}</div>`;
+}
+function lockPlaceHtml225() {
+    const kit = MODES[S.mode].kit, f = choice.adv;
+    if (!f) return `<h2 class="lab">Where?</h2>${rowNote('Choose the adventure first, and its place will be here.')}`;
+    const F = lockFam225(f), pl = lockPlaces225(f);
+    const t = pl.map(p => { const x = kit.places[p], on = choice.place === p; return `<button class="tile ${on ? 'on' : ''}" ${pl.length === 1 ? 'disabled' : ''} onclick="choice.place='${p}';lockSync225();render()">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${x.emoji}</span><span>${esc(x.label)}</span></button>`; }).join('');
+    return `<h2 class="lab">Where?</h2><div class="grid g3">${t}</div>${pl.length === 1 ? rowNote(`${esc(F[1])} happens ${esc(kit.places[pl[0]].inPlace || 'there')}, so there is nothing to choose. More places for it will come.`) : rowNote('Choose where the adventure happens.')}`;
+}
+function lockWhoHtml225() {
+    const p = peopleList(), chosen = choice.heroes || [];
+    const adultId = id => !!(p[id] && p[id].kid && p[id].kid.adult);
+    const tile = (label, inner, on, onclick) => `<button class="tile ${on ? 'on' : ''}" onclick="${onclick}">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
+    const inner = x => x.kid ? badge(x.kid, 44) : `<span class="kid" style="width:44px;height:44px;font-size:20px;background:#c7c2e8">${esc(x.name.charAt(0))}</span>`;
+    const kidsT = Object.keys(p).filter(id => (id.startsWith('kid:') && !adultId(id)) || id.startsWith('pal:')).map(id => tile(p[id].name, inner(p[id]), chosen.includes(id), `lockTogglePerson225('${id}')`)).join('');
+    const pn = S.papa && String(S.papa.name || '').trim() ? cap(String(S.papa.name).trim()) : '';
+    const grownT = Object.keys(p).filter(adultId).map(id => tile(p[id].name, inner(p[id]), chosen.includes(id), `lockTogglePerson225('${id}')`)).join('') + (pn ? tile(pn, grownEmoji(), !!choice.papa, 'lockTogglePapa225()') : '');
+    const why = lockWhy225(choice), L = !why && lockApply225(choice), P = lockPeople225(choice);
+    const names = P.kids.map(id => p[id].name).concat(P.adultIds.map(id => p[id].name), P.along ? [cap(String(P.along.name).trim())] : []);
+    const sum = L ? `In this story: <b>${esc(andList(names))}</b>. ${esc(lockFam225(L.adv)[1])} has been checked for exactly this many children and grown-ups.` : esc(why);
+    return `<h2 class="lab">Who's going?</h2>
+      <p class="subhead">Children</p><p style="color:var(--soft);font-size:15px;margin:2px 2px 6px">One or two children.</p><div class="grid g4">${kidsT}</div>${kidsT ? '' : rowNote('Add your children in 🌍 World, under People.')}
+      <p class="subhead">Grown-ups</p><p style="color:var(--soft);font-size:15px;margin:2px 2px 6px">None, one or two grown-ups.</p>${grownT ? `<div class="grid g4">${grownT}</div>` : rowNote('Add a grown-up in 🌍 World, under People, and tick Comes along.')}
+      ${rowNote('Only children and grown-ups go on these adventures. The story brings its own friends and helpers.')}
+      <div class="whosum">${(choice.heroes || []).length ? '' : 'Nobody chosen yet, so the story is for the children listening tonight. '}${sum}</div>`;
+}
 function tellStory() {
     if (limitReached()) return go('limit');
+    { lockSync225(); const why225 = lockWhy225(choice); if (why225) { toast(why225); makeStep = choice.adv ? 2 : 0; return go('build'); } }   // V4.225: the lock-down
     if (TEDDY187_KEYS.includes(choice.problem) && !teddyCast187(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.187
     if (TREASURE189_KEYS.includes(choice.problem) && !treasureCast189(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.189
     if (DUCKLING208_KEYS.includes(choice.problem) && !ducklingCast208(choice)) { toast('That Lost Duckling story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.208
@@ -3915,8 +4026,8 @@ function tellStory() {
     if (ALIEN220_KEYS.includes(choice.problem) && !alienCast220(choice)) { toast('That Little Lost Alien story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.220
     if (RAIN223_KEYS.includes(choice.problem) && !rainCast223(choice)) { toast('That Rain in Fairy Land story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.223
     if (SPECIAL183.includes(choice.problem) && !specialCast183(choice)) { toast(choice.problem === 'firstlessonone' ? 'That story needs one child, a second grown-up, and a grown-up who might be a witch. Choose them first.' : 'That story needs two children, a second grown-up, and a grown-up who might be a witch. Choose them first.'); makeStep = 2; return go('build'); }   // V4.183/V4.186: no wrong cast, and no silent swap
-    cur = buildStoryChecked(choice); countStory(); remember(cur);
-    if (cur.plan) { const keep = makeStep; choiceFromStory(cur); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
+    { const st225 = buildStoryChecked(choice); if (!st225) { toast(LOCK_FAIL225); makeStep = 2; return go('build'); } cur = st225; } countStory(); remember(cur);
+    if (cur.plan) { const keep = makeStep, adv225 = choice.adv; choiceFromStory(cur); choice.adv = adv225; lockSync225(); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
     saveChoice(); go('story');
 }
 /** V0.85: the choices are kept, even after the app is closed, until you start fresh. */
@@ -4773,7 +4884,10 @@ function grownUpStays(s) {
     const mid = P.slice(i0 + 1, n - 1), gap = mid.reduce((g, p) => p.includes(pn) ? Object.assign(g, { run: 0 }) : Object.assign(g, { run: g.run + 1, max: Math.max(g.max, g.run + 1) }), { run: 0, max: 0 }).max;
     return has(i0 + 2, n - 4) && has(n - 4, n) && gap <= 2;   // V3.88 (Laurence): named at least every third paragraph, or he stays home
 }
-function buildStoryChecked(o) {
+const LOCK_FAIL225 = 'Sorry, that checked story could not be made with these choices. Nothing has been changed.';
+/** V4.225: the lock-down - only the checked story for this adventure and cast is ever made; anything else makes nothing */
+function buildStoryChecked(o) { const L = lockApply225(o); if (!L) return null; const s = buildStory(L); return s && (s.plan || {}).problem === L.problem ? s : null; }   // a checked story is its own text: built straight, never ranked against redraws (buildStoryChecked0's grown-up redraw set Clever Trick and the Silver Bell aside whenever the grown-up came along)
+function buildStoryChecked0(o) {
     let best = null, bf = 1e9;
     for (let i = 0; i < 6; i++) { const s = buildStory(o), f = storyRecord(s) + storyFaults(s) + (SPECIAL183.includes((s.plan || {}).problem) || TEDDY187_KEYS.includes((s.plan || {}).problem) || TREASURE189_KEYS.includes((s.plan || {}).problem) || DUCKLING208_KEYS.includes((s.plan || {}).problem) || LULLABY210_KEYS.includes((s.plan || {}).problem) || TRICK212_KEYS.includes((s.plan || {}).problem) || grownUpStays(s) ? 0 : 6); if (f < bf) { best = s; bf = f; } if (f === 0) break; }   // V1.26/V4.183
     if (best && o.papa && !SPECIAL183.includes((best.plan || {}).problem) && !TEDDY187_KEYS.includes((best.plan || {}).problem) && !TREASURE189_KEYS.includes((best.plan || {}).problem) && !DUCKLING208_KEYS.includes((best.plan || {}).problem) && !LULLABY210_KEYS.includes((best.plan || {}).problem) && !grownUpStays(best)) {   // V3.66/V4.183: a special story is never replaced by a grown-up-less redraw: if the grown-up would vanish, they stay at home this time, and still say goodnight
@@ -5024,7 +5138,7 @@ function leaveStory() { go(cur && (cur.fromSaved || cur.fromLib) ? 'saved' : cur
 function newStory() {
     if (cur.kind === 'classic') return go('classics');
     if (limitReached()) return go('limit');
-    cur = buildStoryChecked(cur.choice || choice); countStory(); remember(cur); go('story');
+    { const st225 = buildStoryChecked(cur.choice || choice); if (!st225) { toast(LOCK_FAIL225); return; } cur = st225; } countStory(); remember(cur); go('story');
 }
 function applyFont() { const s = document.getElementById('story'); if (s) s.style.fontSize = S.fontSize + 'px'; }
 function fontStep(d) { S.fontSize = Math.max(16, Math.min(34, S.fontSize + d)); saveSettings(); applyFont(); const e = document.getElementById('tsz-demo'); if (e) e.style.fontSize = S.fontSize + 'px'; }
@@ -5199,7 +5313,7 @@ function remakeAsk() {   // always ask: keep the old one, or replace it
 function remakeNew() {
     const old = saved.find(s => s.id === remakeFrom); if (!old) { remakeFrom = null; return tellStory(); }
     if (limitReached()) return go('limit');
-    const st = buildStoryChecked(choice); countStory();
+    const st = buildStoryChecked(choice); if (!st) { toast(LOCK_FAIL225); return; } countStory();
     const s = keepStory(st, { plan: st.plan, segs: st.segs, choice: st.choice, folder: old.folder });
     remakeFrom = null; cur = Object.assign({}, s, { fromSaved: true }); remember(cur); go('story');
     toast('New version saved in ' + ((folders.find(f => f.id === old.folder) || {}).name || 'the folder') + '. The old one is kept too.');
@@ -5209,7 +5323,7 @@ function remakeReplace() {
     const warn = [old.voice ? `<b>${esc(old.voice.by)}'s recording will be deleted</b>, because the words will be different.` : '',
         old.edited ? '<b>The customised words and edits will be lost.</b>' : '', old.pic ? 'The pictures are kept, but they may not match the new story.' : ''].filter(Boolean).join('<br>');
     sheet(`Replace "${esc(old.title)}"?`, `The story will be written again with the new choices. The old words can't be got back.${warn ? '<br><br>' + warn : ''}<br><br>To keep the old one, choose "Make a new version" instead.`, 'Replace it', async () => {
-        const st = buildStoryChecked(choice); countStory();
+        const st = buildStoryChecked(choice); if (!st) { toast(LOCK_FAIL225); return; } countStory();
         if (old.voice) { for (const k of old.voice.parts) await audioDel(old.id + '|' + k); delete old.voice; }
         Object.assign(old, { title: st.title, emoji: st.emoji, paras: st.paras, plan: st.plan, segs: st.segs, choice: st.choice, edited: false, changed: Date.now() });
         old.hist = Object.assign({}, old.hist, { remade: Date.now() }); delete old.hist.improved; delete old.hist.edited; delete old.hist.recorded;
@@ -6246,22 +6360,20 @@ const TOURS_LIST = [
     { say: 'Welcome to Story Fairy. This short tour shows you around. Tap Next to go on, or Stop at any time.' },
     { setup: goTab('saved'), target: () => $q('.tabs'), say: 'Along the bottom are five tabs: Stories, Make, Story, World and More.' },
     { target: () => tabBtn(0), say: 'The Stories tab keeps all the stories you save, in folders.' },
-    { target: () => tabBtn(1), say: 'The Make tab is where you make a new story, by choosing who is in it, where it happens, and what happens.' },
+    { target: () => tabBtn(1), say: 'The Make tab is where you make a new story, by choosing the adventure, where it happens, and who is going.' },
     { target: () => tabBtn(2), say: 'The Story tab shows the story you are reading, like a book lying open on the bed. Whatever story you make will be open here, in this tab.' },
     { target: () => tabBtn(3), say: 'The World tab holds everyone and everywhere your stories can include: the people, the characters and the places. It asks for your PIN first, so little fingers cannot change them.' },
     { target: () => tabBtn(4), say: 'The More tab has everything else. For example: who is listening, backups, and these tours.' },
     { setup: goTab('grown'), target: () => $q('.whochip') && $q('.whochip').closest('.card'), say: 'This is what you see when you tap the More tab. At the top, you choose who is listening tonight. The stories are about them.' },
     { say: 'That is the end of this tour. You will find other tours in the More tab, under Help. One shows you how to make a story. Another shows you how to read, and how to record your own voice. There are also tours on improving a story, and on keeping your stories safe.' }] },
-  { id: 'make', emoji: '✨', title: 'Making a story', sub: 'Who, where, what happens, and more', steps: [
+  { id: 'make', emoji: '✨', title: 'Making a story', sub: 'The adventure, where it happens, and who is going', steps: [   // V4.225: the lock-down - three pages
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
-    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'You choose, and Story Fairy\'s story engine makes a brand-new story from your choices. Making a story is a few short pages. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
-    { target: () => labGrid("Who's in this story?"), say: 'The first page is who is in the story. Only the ones you select come along. The children who are listening are already chosen.' },
-    { target: () => $q('.whosum'), say: 'Further down, you can add a grown-up, like Papa, friends, a pet or a storybook friend, the gatekeeper, and a naughty one. And here at the bottom, it says exactly who will be in the story.' },
-    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on, and Previous goes back. A long page comes in parts, and the line under the steps says which part you are on, so Next takes you through the parts first, then on to the next page. Make it makes the story straight away, from any page. Anything you have not chosen is picked for you.' },
-    { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'The next page is where the story happens. The places are in groups: close to home, further away, around the world, up in space, and magical lands, like Dinosaur Valley, or a Faraway Land that is made up for each story. At the end, you can choose a season or a special day, like Christmas or Bonfire Night.' },
-    { setup: () => makeGo(2), target: () => labGrid('The adventure'), say: 'Then the adventure: what happens in the story. These are in groups too: finding things, magic, helping, trying and learning, and special days. Older children have adventures of their own, which appear when the story is about them.' },
-    { setup: () => makeGo(3), target: () => labGrid('Way of telling'), say: 'Then how the story is told: the way of telling, a line for the children to join in with, and questions for them to answer. The time at the bottom shows how long the story will take to read aloud.' },
-    { setup: () => makeGo(4), target: () => $q('.mstep'), say: 'From here on, the pages are extras, and you can skip them. The journey: how they get there, a magic object, and a special power. Then feelings: something to grow through, a little quirk, a strength to celebrate, a falling out, or a theme. And last of all, the ending.' },
+    { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'Making a story is three short pages: the adventure, where it happens, and who is going. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
+    { target: () => labGrid('Which adventure?'), say: 'First, the adventure. Every one of these stories has been carefully written and checked. Under each one is the place where it happens.' },
+    { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'Next, where it happens. For now, each adventure has its own place, so this page simply shows it. More places will come.' },
+    { setup: () => makeGo(2), target: () => labGrid("Who's going?"), say: 'Last, who is going: one or two children, and none, one or two grown-ups. If you choose nobody, the story is for the children listening tonight.' },
+    { target: () => $q('.whosum'), say: 'Here at the bottom, it says exactly who will be in the story, and that the adventure has been checked for that many people.' },
+    { target: () => $q('.mknav'), say: 'At the bottom, Next goes on, and Previous goes back. Make it makes the story straight away.' },
     { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [

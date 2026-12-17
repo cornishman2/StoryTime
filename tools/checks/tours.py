@@ -13,7 +13,7 @@ KIDS=[{'id':'k1','name':'Evie','pron':'she','pet':{'name':'','kind':'puppy','pro
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={'width':400,'height':860}); ctx.add_init_script(STUB); pg=ctx.new_page(); errs=[]; pg.on('pageerror',lambda e:errs.append(str(e))); J=pg.evaluate
     pg.goto('http://127.0.0.1:9674/index.html'); J("s=>{localStorage.setItem('st_settings', JSON.stringify(s)); localStorage.setItem('st_welcomed','true')}",{'children':KIDS}); pg.reload(); pg.wait_for_timeout(400)
-    J("tellStory(); saveInto()"); J("openGrown()"); pg.wait_for_timeout(150)
+    J("try{choice.adv='treasure'}catch(e){}; tellStory(); saveInto()"); J("openGrown()"); pg.wait_for_timeout(150)   # V4.225: Make is locked - an adventure must be chosen
     secs=J("[...document.querySelectorAll('.card h3, h2.moresec')].map(e=>e.textContent)")
     print('   More:', ' | '.join(secs))
     ck('More: Who\'s listening, Help, Backup first', secs[:3]==["Who's listening?",'❓ Help: how Story Fairy works','💾 Backup'], secs[:3])
