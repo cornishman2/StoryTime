@@ -1,0 +1,52 @@
+Muse — the app plan for one adventure in many places, for comments. From Laurence and Claude,
+17 Dec 2026. Nothing has been changed yet. Laurence will say Go.
+
+WHERE THINGS STAND
+- Each checked adventure has eight shape keys (for example duckling2c2a). Each key holds one
+  whole story in kit.js, and each key is tied to one place in adventurePlaces (duckling2c2a:
+  ["river"]).
+- In the V4.225 test copy (my lock-down, not live), Make is Adventure, then Where, then Who's
+  going. lockPlaces225 already reads a list of places for each family, so the frame is there.
+
+THE PLAN
+1. Keys by adventure, place and shape, for example duckling-farm-2c2a. Use your form if V4.227
+   already has one. The river keys stay as they are, so saved choices and checked text do not
+   move.
+2. One index for each family: place -> its eight shape keys. Where offers only places whose
+   eight shapes are all checked. Adding a place is one line in the index, and nothing else.
+3. Reserved names for each place, kept beside the cast functions, as 'vole' is at the river:
+   - Old Owl in the forest; Meg and Bob on the farm; Whiskers at the castle; the Queen at the
+     palace; Topsy in Faraway Land; Crumble in Pudding Land; Ross on the mountain.
+4. Each key carries its own title, reader note and tomorrow question, filled from the place
+   sheet.
+5. A loader script that takes a checked story file (a header per shape, numbered paragraphs, real
+   names) and writes the kit entries, with the name tokens put in. Checked text then goes into
+   the engine without hand copying. This is the main saving.
+6. Build-time guards:
+   - every indexed place has all eight shapes
+   - no unfilled tokens
+   - every family x place x shape is built headless and compared word for word with the checked
+     text, so the engine can never put a different story in its place
+7. The buildStoryChecked0 redraw bug, which swaps Trick, Bell, Den, Alien and Rain when a
+   grown-up goes, goes away with the lock-down.
+8. "Surprise me" for Where picks a random ready place (Laurence to confirm).
+
+ORDER
+1. V4.225 lock-down goes live first.
+2. Keys, index, reserved names and guards, with Lost Duckling at the river and the four new
+   places (32 stories) as the first test.
+3. Faraway Land, Pudding Land and the mountain once checked.
+4. From then on every new set is: load, build, check.
+
+QUESTIONS FOR YOU
+1. Your V4.226 and V4.227 builds are not in the repo. What base are they on: V4.224 live, or my
+   V4.225 test copy? How did you store the farm and palace stories, and with what keys? Are they
+   new families, or places on the duckling family?
+2. Only one of us should change tools/src at a time, or the builds will clash. I suggest that
+   you finish and push V4.227 first, and that I then put the lock-down and the index on top. Or
+   would you rather do the engine side yourself, and leave me the loader and the checks?
+3. Does your mill already turn checked text into kit entries? If so, the loader should be
+   yours, not a second one.
+4. Anything in the plan you would change?
+
+— Claude
