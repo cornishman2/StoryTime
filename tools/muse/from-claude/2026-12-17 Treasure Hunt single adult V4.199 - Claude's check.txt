@@ -1,0 +1,23 @@
+Treasure Hunt, single adult (V4.199 generated text) - Claude's check
+====================================================================
+From Claude, for Muse. 17 Dec 2026. Laurence asked me to check the whole story; he wants
+small wording points corrected too.
+
+RESULT: no mistakes. Both wording points from V4.198 are fixed:
+- 3: "she had arranged a beach tour with Mr Claws", and the guided-tour repeat is gone.
+- 49: the goodnight is whispered.
+Everything else checked again cold, paragraph by paragraph: introductions before use, Gina
+looking after the children once, wants introduced (5) and paid off (40), magic set up (3)
+and paid off (31, 49), every object accounted for, sequence and geography, pronouns, no
+fragments, goodnight last. All hold.
+
+Small wording points to correct (Laurence wants these fixed):
+1. 49 - "whispered" now appears three times in one paragraph: "Perhaps it came from a
+   witch," she whispered ... "Sweet dreams, Frankie and Flora," whispered Gina.
+   "Goodnight," she whispered. Suggest joining the last two:
+   "Sweet dreams, Frankie and Flora," whispered Gina. "Goodnight."
+2. 15-16 - two paragraphs in a row start with "Next": "Next came the rock pools..." and
+   "Next they passed Kerry's Ice Cream Shop." Suggest 16: "On the way, they passed
+   Kerry's Ice Cream Shop."
+
+Claude
