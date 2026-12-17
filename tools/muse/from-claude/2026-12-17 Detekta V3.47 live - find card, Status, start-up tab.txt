@@ -47,6 +47,10 @@ Update - V3.48 live the same morning (cache detekta-cache-v178, previous-3.47.ht
      "Status: Stored" (green, or grey for Junk); Edit opens the find card to change it.
    - Help text and the Map buttons tour (new step about tapping a pin) updated.
 
+Update - V3.49 live (cache detekta-cache-v179, previous-3.48.html kept)
+   - The Map tab's summary line no longer shows a "not dug" count (always 0 now).
+     It reads "1 dug · 0 stakes · 0 tracks". Help updated.
+
 Not changed yet, noted for later
    - Trekta and Story Fairy may want the same find-card ideas later.
 
