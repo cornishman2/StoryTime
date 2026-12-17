@@ -1703,5 +1703,17 @@ if(SH233[bk]){
  if(!/Goodnight\.$/.test(P[P.length-1]||''))add('233 teddy goodnight not last',at(P.length-1));
  if(!/and the Lost Teddy$/.test(s.title||''))add('233 teddy title not the original shape',k);
 }}
+{ // 234: V4.188 - Lost Teddy rewritten fresh, whole story each shape. Laurence: the V4.187 mill story did not read as smoothly as the lesson and the jungle because it was rebuilt from old pieces. Fresh anchors stand: best-friend wish where a child carries it, Mr Buttons left facing the sea or the water, castle bed exactly teddy-sized, Sam chosen, goodnight last. Old seam furniture must not return: tidy children, bunk beds, bedroom roll-call, ice-cream catalogue orders.
+const T234=P.join(' ');
+const SH234={teddy2c2a:[2,2],teddy2c1a:[2,1],teddy1c2a:[1,2],teddy2c:[2,0],teddy1c1a:[1,1],teddy2a:[0,2],teddy1c:[1,0],teddy1a:[0,1]};
+if(SH234[bk]){
+ const sh=SH234[bk];
+ if(sh[0]>0&&!/I wish I had a best friend/.test(T234))add('234 teddy fresh best-friend wish lost',k);
+ if(!/facing the (sea|water)/.test(T234))add('234 teddy fresh left facing the sea lost',k);
+ if(!/(exactly the size of a teddy|exactly teddy-sized)/.test(T234))add('234 teddy fresh castle bed size lost',k);
+ if(!/They had chosen each other/.test(T234))add('234 teddy fresh choosing lost',k);
+ if(/tidy (children|girl|boy)|bunk beds|slept in the (back|front) bedroom|Blueberry and mint for me|Tub or cone/.test(T234))add('234 teddy old seam furniture returned',k);
+ if(!/Goodnight\.$/.test(P[P.length-1]||''))add('234 teddy fresh goodnight not last',at(P.length-1));
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
