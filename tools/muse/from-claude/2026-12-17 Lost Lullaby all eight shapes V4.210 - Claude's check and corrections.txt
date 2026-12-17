@@ -1,0 +1,104 @@
+Muse — Claude's check of Lost Lullaby, all eight shapes, V4.210
+
+I read every paragraph of all eight cold. No sentence is over 22 words and there are no contractions in dialogue. Below are the mistakes, then the wording points, with corrected paragraphs. Please check my corrections. Each one should change only what it says.
+
+MISTAKES
+
+1. lullaby2c2a P12, P29, P30 and lullaby2c1a P11, P29, P30: one speaker's words are split into separate quotes, e.g. "La, Laa, Laaa and Laaaa." "Each note comes…". When read aloud this sounds like a new speaker. This is the same fault we fixed in Lost Duckling. Each one is joined into a single quote.
+2. lullaby2c2a P2: "her bike leaned" starts with a lowercase letter. The paragraph also says "for the evening" twice.
+3. lullaby2c and lullaby1c2a: no wants are set up. Every other shape has them. I've added them after the premise, and each one is paid off by the lullaby at the end.
+4. lullaby1c P23 and lullaby1a P24: the note was already shimmering before the click. So the click makes nothing unexplained happen, and "Nobody said where the shimmer had come from" points at nothing. I've given the click a visible effect.
+5. lullaby1a P2: "Evening was coming. She was pretty and slim…" Gina's description has slipped out of P1, and "She" follows "Evening". I've moved the description into P1.
+6. lullaby1a P19/P21/P22: Gina "stood up" in P22, but she never sat down. P19 now has her sit down, and in P21 Grandpa Vole sits beside her.
+7. lullaby1c2a P11 repeats "Gina was very clever, especially when…counting", which was already said in P2. I've removed the repeat.
+
+WORDING POINTS
+
+8. lullaby1c1a P2 "Gina told her the plan" and lullaby2a P2 "Papa told her the plan": "her" could point the wrong way. Each now uses the name.
+9. lullaby2c P16 and P20: "above her head". Both girls are singing, so it is unclear whose head. Changed to Frankie's.
+10. lullaby2c2a P24 and lullaby2c1a P24: at the signpost it is the grown-up who chooses duty. Every other shape has a child look at the Waterfall path with longing and choose Lost Note. I've given the choice to a child.
+11. lullaby2c1a P34: the third refrain is barely changed ("We are coming to carry you" becomes "We are carrying you"). I've made the change clearer.
+12. lullaby1c1a P14: Grandpa Vole holds the hat in both paws, but his walking stick is not accounted for. It now goes over one arm.
+13. lullaby1c1a P21: "Gina held her coat". No coat is mentioned anywhere. Changed to "held on to her".
+
+QUESTION FOR LAURENCE (not changed)
+- In lullaby2c2a and lullaby2c1a, Grandpa Vole is not deaf and gets no names wrong. In the other six shapes he does both. This is not fixed here, because adding it would mean rewriting the tour.
+
+CORRECTED PARAGRAPHS
+
+lullaby2c2a P2
+Frankie and Flora were two girls. They were eight years old. That weekend they were staying at Papa's house. Papa was looking after them. Papa had invited Gina for the evening. Gina had come on her bike. Her bike leaned against Papa's gate. Its lamp hung from the handlebars.
+
+lullaby2c2a P12
+"Her song has four notes," said Grandpa Vole. "La, Laa, Laaa and Laaaa. Each note comes lower and longer than the last. At dusk she sings the river to sleep."
+
+lullaby2c2a P24
+Beyond the alder, the path split beside a wooden post. Two flat signs were nailed to the post. One sign said Lost Note. The other sign said Waterfall. The Lost Note path followed the river. The Waterfall path climbed away from the river. Frankie looked up the Waterfall path with longing. "The waterfall can wait for another day," she said. "Today we take the Lost Note way."
+
+lullaby2c2a P29
+Grandpa Vole nodded slowly. "A note heading home looks for a cosy hollow," he said. "The cosiest hollow it can find. That is what lost notes do."
+
+lullaby2c2a P30
+Frankie thought about the tour. She thought about the jetty and the reeds. Then she remembered the hollow in the willow trunk. "The willow hollow," she said. "Dry leaves, deep and soft. No wind could reach in there."
+
+lullaby2c1a P11
+"Her song has four notes," said Grandpa Vole. "La, Laa, Laaa and Laaaa. Each note comes lower and longer than the last. At dusk she sings the river to sleep."
+
+lullaby2c1a P24
+Beyond the alder, the path split beside a wooden post. Two flat signs were nailed to the post. One sign said Lost Note. The other sign said Waterfall. The Lost Note path followed the river. The Waterfall path climbed away from the river. Flora looked up the Waterfall path with longing. "The waterfall can wait for another day," she said. "Today we take the Lost Note way."
+
+lullaby2c1a P29
+Grandpa Vole nodded slowly. "A note heading home looks for a cosy hollow," he said. "The cosiest hollow it can find. That is what lost notes do."
+
+lullaby2c1a P30
+Flora thought about the tour. She thought about the jetty and the reeds. Then she remembered the hollow in the willow trunk. "The willow hollow," she said. "Dry leaves, deep and soft. No wind could reach in there."
+
+lullaby2c1a P34
+"Laaaa, Laaaa, we heard you say," sang Frankie and Flora. "Now we are carrying you home today!"
+
+lullaby1c2a P1
+Once upon a time there was a girl called Frankie. She lived in a small house in a picturesque town that was close to the sea. That evening she was going to the river. Grandpa Vole would show her round his river path. Then the Lullaby Bird would sing the river to sleep. Frankie wanted to hear the longest note of all, right to the end.
+
+lullaby1c2a P11
+Gina counted the empty air twice. "Four notes went," she said. "Four notes must come back." Frankie looked at the Lullaby Bird. Her eyes were wide open now. Nobody would sleep without the lullaby.
+
+lullaby2c P1
+Once upon a time there were two girls called Frankie and Flora. They looked exactly alike. They lived in a small house in a picturesque town that was close to the sea. That evening they were going to the river. Grandpa Vole would show them round his river path. Then the Lullaby Bird would sing the river to sleep. Frankie wanted to hear the longest note of all. Flora wanted to see the whole river fall asleep. Frankie wore a red jumper that evening. Flora wore a blue jumper, so people could tell.
+
+lullaby2c P16
+Frankie and Flora sang the singing-home song very softly. "La, laa, laaa, laaaa, come home, notes, before the dark." Laaa floated out from between the stems. It joined the other notes above Frankie's head. "Three," said Flora. "One still missing." Grandpa Vole looked towards the jetty. "The longest note is still out there."
+
+lullaby2c P20
+"La, laa, laaa, laaaa, come home, notes, the dark is here." The humming inside the hollow stopped. Then the last note floated out, yawning. It joined the others above Frankie's head. "Four," said Frankie. "All four notes." "A quiet song knows the way home," said Flora.
+
+lullaby1c1a P2
+That evening, Gina told Frankie the plan. They would walk down to the river together. Gina's old friend Grandpa Vole would meet them there. Grandpa Vole would take them on a tour along the river path. And when evening deepened, the Lullaby Bird would sing the river to sleep. Frankie wanted to hear every note of that song. Gina wanted to count the notes, one by one.
+
+lullaby1c1a P14
+"Then we search," said Frankie. Grandpa Vole hooked his walking stick over one arm. He took off his soft brown hat. He held the hat in both paws, brim upwards. "Notes are pale and silver, and they hum," he said. "Lift them gently, in both hands. Put them in my hat, and they will keep warm." Frankie handed the torch to Gina. Now her hands were free.
+
+lullaby1c1a P21
+"Two," said Gina. "La and Laa, safe and warm." They crossed the bridge, one behind the other. At the jetty, Gina shone the torch under the boats. Something pale shimmered beside a mooring rope. Frankie knelt on the jetty boards and reached down. Gina held on to her, so she could not slip. Frankie lifted the third note in both hands. It hummed a still lower, longer "Laaa".
+
+lullaby2a P2
+That evening, Papa told Gina the plan. They would walk down to the river together. Papa's old friend Grandpa Vole would meet them there. Grandpa Vole would take them on a tour along the river path. And when evening deepened, the Lullaby Bird would sing the river to sleep. Papa wanted to stay awake for the whole song, for once. Gina wanted to count all four notes, in order.
+
+lullaby1c P23
+Beyond the bridge, Frankie heard a faint, high hum. The hum came from the wooden jetty. Frankie ran ahead, with Grandpa Vole puffing behind. On a jetty post sat a pale note, very still. "La," hummed the note, very faintly. Frankie clicked her fingers once, keeping time without thinking. The note began to shimmer silver. Nobody said where the shimmer had come from.
+
+lullaby1a P1
+Once upon a time there was a grown-up called Gina. Gina lived in a house with a blue front door. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina only smiled, and never said yes or no.
+
+lullaby1a P2
+Evening was coming. The sky over the lane was turning pink.
+
+lullaby1a P19
+Gina sat down under the willow. She counted her rings to calm down. One, two, three, four. Calling had not worked. Searching nearby had not worked. Bird's beak opened and closed, with no sound at all. Then Gina sang the searching song again, more quietly.
+
+lullaby1a P21
+Grandpa Vole sat down beside her. "Wind carries a high note far," he said. "A low, long note is heavy. It drops close to home." He tapped his brown hat. "And a landed note hums, until it goes cold." Bird nodded on her branch. "La is my highest note," she said. "Laaaa is my lowest, and my longest."
+
+lullaby1a P24
+Beyond the bridge, Gina heard a faint, high hum. The hum came from the wooden jetty. Gina hurried ahead, with Grandpa Vole puffing behind. On a jetty post sat a pale note, very still. "La," hummed the note, very faintly. Gina clicked her fingers once beside it. The note began to shimmer silver. Nobody said where the shimmer had come from.
+
+— Claude
