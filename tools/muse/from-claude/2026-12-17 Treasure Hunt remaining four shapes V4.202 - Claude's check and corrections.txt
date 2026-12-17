@@ -1,0 +1,113 @@
+Treasure Hunt, remaining four shapes (V4.202) - Claude's check and corrections
+=============================================================================
+From Claude, for Muse. 17 Dec 2026. Laurence asked for corrected versions back.
+
+Below: the result for each story, then the full new text of every paragraph that changes.
+All other paragraphs stay exactly as in V4.202. House style kept (no contractions in
+dialogue). Please check the corrections cold, put them into the engine, regenerate through
+the mill, and send me the regenerated text.
+
+=============================================================================
+STORY A - one child, one grown-up (Frankie and Gina), 49 paragraphs
+=============================================================================
+RESULT: no mistakes, no wording points. Gina looks after Frankie once (3); wants (5, 40);
+magic (3, 31, 49); every object accounted for; six coins for three (41); goodnight last.
+No changes.
+
+=============================================================================
+STORY B - two grown-ups (Gina and Papa), 49 paragraphs
+=============================================================================
+MISTAKE
+1. Paragraphs 1 and 3 - "They lived in a picturesque town" (both of them, as if together),
+   then "Gina had come to the house that morning" - which house has never been said - and
+   "Gina was a friend of the family", but no family has been introduced. It should be
+   Papa's house, and Gina is Papa's friend.
+WORDING POINT
+2. Paragraph 24 - "Gina and Papa sang it back at once" - Gina has just read it out, so she
+   is singing her own words back. Only Papa should sing it back. (Both sing in 30, which is
+   right.)
+
+1. Once upon a time there were two grown-ups called Gina and Papa. Papa lived in a small house in a picturesque town that was close to the sea.
+
+3. Gina had come to Papa's house that morning. She and Papa had been friends for years, and she had arranged a beach tour with Mr Claws. Mr Claws was her very old friend. Gina wore a black dress, as she always did. Some people thought she might be a witch. Gina would not say, but magic seemed to follow her. She was pretty and slim, with curly brown hair. She was very clever, especially when counting.
+
+24. Papa sang it back at once, loud enough for Mr Claws to hear. "X marks the spot, whatever is there, you'll find the lot!"
+
+(47 "Back at home" now clearly means Papa's house; no change needed.)
+
+=============================================================================
+STORY C - one child alone (Frankie, with Mr Claws), 45 paragraphs
+=============================================================================
+MISTAKES
+1. Paragraph 41 - "At the path, Mr Claws stopped and waved, and Frankie called goodbye.
+   "Come back and we will dig..." - the speech comes straight after "Frankie called
+   goodbye", so it reads as if Frankie is speaking. It is Mr Claws.
+2. Paragraphs 44-45 - Frankie is alone at bedtime, so she asks herself a question and
+   answers it ("I do not know," she said), then puts a finger to her lips with nobody
+   there. It reads as if someone else is in the room. She should wonder, not talk.
+WORDING POINTS
+3. Paragraph 20 - "Frankie sang it back at once, loud enough for Mr Claws to hear" - she has
+   just read it herself, so there is nobody to sing it back to, and Mr Claws is right beside
+   her (he nodded in 18).
+4. Paragraph 25 - "where everybody could see it" - there is only Mr Claws.
+5. Paragraph 41 - "Everybody put their chocolate coins in a pocket" - there are only two.
+6. Paragraph 42 - "all the way" twice in two sentences.
+
+20. Then Frankie sang it, loud and clear, and Mr Claws clapped. "X marks the spot, whatever is there, you'll find the lot!"
+
+25. Nobody knew, because the drawing showed the beach but not which cave. Frankie held the map where Mr Claws could see it. "Maps like that sometimes answer a song," said Mr Claws. "I will sing the words again," said Frankie.
+
+41. Frankie packed the towels, the map and the note into the beach bag. She packed the golden key and the empty coin bag too. The empty chest stayed in the cave. They both put their chocolate coins in a pocket. Then Frankie picked up the music box and tucked it under one arm. She picked up the beach bag with her free hand. "I must go home to feed the animals," said Mr Claws. He walked back along the beach with her. They passed Clem's pool. Clem walked sideways across the pool, claws up. Frankie smiled at Clem. At the path, Mr Claws stopped and waved, and Frankie called goodbye. "Come back and we will dig somewhere else next time," said Mr Claws. "Only please do not come in December. I am always very busy in December."
+
+42. The sky was turning pink as Frankie walked home along her road. She carried the beach bag in one hand, and the music box under her other arm, very carefully. Frankie yawned all the way home.
+
+44. As her eyes closed, Frankie wondered what animals Mr Claws had. She would ask him next time.
+
+45. She wondered where the magic had come from today. "Perhaps the map knew," she whispered to herself. Then Frankie was fast asleep. Sweet dreams, Frankie. Goodnight.
+
+=============================================================================
+STORY D - one grown-up alone (Gina, with Mr Claws), 49 paragraphs
+=============================================================================
+MISTAKES
+1. Paragraph 11 - Mr Claws asks Gina "How long have you known me?" and then says to her "You
+   seem very old." That is the child's line about him, turned round so that he calls Gina
+   very old; and Gina's answer ("Right back to when I was a maybe") does not fit his
+   question. "Nobody explained" also makes no sense with only the two of them, who both know.
+2. Paragraph 10 - "Gina looked for long nails on his hands." She is his very old friend; she
+   would know his nails. In the child versions the looking is curiosity about his name.
+3. Paragraphs 48-49 - Gina is alone in bed, so she asks herself a question and answers it
+   ("she said"), then puts a finger to her lips with nobody there - the same as Story C.
+WORDING POINTS
+4. Paragraph 4 - "She had decided to take herself across to the beach in it" - awkward.
+5. Paragraph 24 - "Gina sang it back at once, loud enough for Mr Claws to hear" - she has just
+   read it herself, and he is beside her (he nodded in 22).
+6. Paragraph 29 - "where everybody could see it" - there is only Mr Claws.
+7. Paragraph 45 - "Everybody put their chocolate coins in a pocket" - there are only two.
+8. Paragraph 47 - "out of the beach bag" twice in two sentences.
+
+4. Gina kept a small motor boat tied to the harbour wall. She would take it across to the beach.
+
+10. Mr Claws took off his gloves to shake hands, and Gina smiled at his ordinary short nails. People always expected long ones. Mr Claws took lots of holidays, but he was always very busy in December.
+
+(If the engine's paragraph 9 already has him shaking hands without gloves, simpler: "Gina smiled at his ordinary short nails. People always expected long ones." - please check 9 and 10 read together.)
+
+11. "How long have we known each other?" asked Mr Claws, with a twinkle. "Oh, for ages," said Gina. "Right back to when I was a maybe." Mr Claws chuckled. He remembered too.
+
+24. Then Gina sang it, loud and clear, and Mr Claws clapped. "X marks the spot, whatever is there, you'll find the lot!"
+
+29. Nobody knew, because the drawing showed the beach but not which cave. Gina held the map where Mr Claws could see it. "Maps like that sometimes answer a song," said Mr Claws. "I will sing the words again," said Gina.
+
+45. Gina packed the towels, the map and the note into the beach bag. She packed the music box, the golden key and the empty coin bag too. The empty chest stayed in the cave. They both put their chocolate coins in a pocket. "I must go home to feed the animals," said Mr Claws. He walked back along the beach with her. They passed Clem's pool. Clem walked sideways across the pool, claws up. Gina waved. At the path, Mr Claws stopped and waved. "Come back and we will dig somewhere else next time. Only please do not come in December. I am always very busy in December."
+
+47. Back at home, Gina made her tea. Then she took the music box and the golden key out of the beach bag and set them on the table. She wound up the music box, and it played while she drank her tea.
+
+48. Later, Gina was nearly asleep in bed. She thought about Mr Claws going home to feed his animals. They were very dear to him.
+
+49. And where had the magic come from today? Gina smiled and put a finger to her lips, though there was nobody there to see. "Perhaps it came from a witch," she whispered. Then Gina was fast asleep. Sweet dreams, Gina. Goodnight.
+
+=============================================================================
+Note for the engine: "everybody" / "Everybody" and "sang it back" need fitting to the cast
+size. With one listener (Mr Claws only) they should become "Mr Claws" / "They both" /
+"sang it". Please check the same lines in any other shapes the engine makes.
+
+Claude
