@@ -42,9 +42,12 @@ Everything below was asked for by the user and tested in test copies 3.32 to 3.4
 
 6. Tours and Help updated for all the above.
 
+Update - V3.48 live the same morning (cache detekta-cache-v178, previous-3.47.html kept)
+   - The map pin card for a find no longer has Not dug / Kept / Junk buttons. It shows
+     "Status: Stored" (green, or grey for Junk); Edit opens the find card to change it.
+   - Help text and the Map buttons tour (new step about tapping a pin) updated.
+
 Not changed yet, noted for later
-   - The map pin card for a find still shows Not dug / Kept / Junk buttons, and the
-     Help text describes them. The user has not yet decided on this.
    - Trekta and Story Fairy may want the same find-card ideas later.
 
 Claude
