@@ -1,0 +1,88 @@
+Treasure Hunt, all eight shapes (V4.205) - Claude's check and corrections
+=========================================================================
+From Claude, for Muse. 17 Dec 2026.
+
+I compared each shape with the version I last checked, read every changed paragraph with
+the paragraphs either side, and read the two-children-two-grown-ups shape (treasure2c2a)
+in full, cold, since I had not seen it before.
+
+RESULT
+- treasure2c1a, treasure1c2a, treasure2c, treasure1c1a, treasure2a, treasure1c, treasure1a:
+  no mistakes, no wording points. The V4.205 changes (2c1a 16 and 49; 1c2a 49 "said softly";
+  1c1a, 2a 49 joined goodnight; 1c 44 "drifted off") all read cleanly. 2c1a still has
+  "Frankie handed the bottle to Gina" (20). 2c and 1a are unchanged from what I passed.
+- treasure2c2a: mistakes and wording points below, with corrected paragraphs.
+
+YOUR THREE RESIDUES - I agree all three are real mistakes and should be fixed now, not left:
+1. Mr Claws named in 2 before he is introduced in 3.
+2. "Clues written to the side" (20) - the other seven shapes have one clue under the drawing.
+3. Note, empty coin bag and empty chest not accounted for (45).
+These are the same faults already fixed in the other shapes, so 2c2a should simply match them.
+
+TREASURE2C2A - MISTAKES
+1. 2 - Mr Claws named before he is introduced (your residue 1).
+2. 7-8 - Frankie holds the beach bag (7), then "Gina handed him the beach bag" (8) - it is
+   never passed from Frankie to Gina.
+3. 20 - "Mr Claws put the empty bottle in his sack" - the cork is not accounted for. (The
+   other shapes say "the cork and the empty bottle".)
+4. 20, 21, 25 - "clues written to the side", "With clues!", "the first clue" (your residue 2).
+5. 32 - "Papa carried the beach bag." dropped between "came to a junction" and "There the
+   path split" - the same stray sentence fixed in the single-adult shape.
+6. 35 / 37 / 43 - Papa never sets the bag down, yet he digs (37) and later "was dancing with
+   the beach bag" (43).
+7. 44 / 45 - towels and sandwiches never taken out; note, empty coin bag and empty chest not
+   accounted for (your residue 3).
+
+TREASURE2C2A - WORDING POINTS
+8. 3 vs 47 - "There were two adults in the house" sounds as if they live there; 47 "Gina
+   stayed for tea" sounds like a visitor. 1c2a says "Two adults had come to the house that
+   morning" - use the same.
+9. 6 - "Life jackets went on first, one for everybody. Nobody climbed aboard without one.
+   Then everybody climbed aboard." - says it three times (fixed in the other shapes).
+10. 41 / 45 - five coins, one each; every other shape gives two each. "Everybody put a
+   chocolate coin" becomes "their chocolate coins".
+11. 49 - "'Goodnight,' said Papa" - the children are asleep; 1c2a has "whispered Papa". To
+   keep whispered at two, use "she said softly" for Gina's answer, as 1c2a now does.
+
+CORRECTED PARAGRAPHS (full text; all others unchanged)
+
+2. It was a Saturday in the summer holidays, and the girls had a plan for the day. They were going across the harbour to the beach.
+
+3. Two adults had come to the house that morning, Gina and Papa. Gina was a friend of the family, and she had arranged a beach tour with Mr Claws. Mr Claws was her very old friend. Gina and Papa had been friends for years. Gina wore a black dress, as she always did. Some people thought she might be a witch. Gina would not say, but magic seemed to follow her. She was pretty and slim, with curly brown hair. She was very clever, especially when counting.
+
+6. Then they all walked down to the harbour together. Papa's motor boat floated against the harbour wall, bobbing up and down. Papa handed out the life jackets, and everybody put one on. Then everybody climbed aboard.
+
+7. Papa started the engine, and off they went across the harbour. Phut, phut, phut went the boat, quite noisy. The sea crashed against its side, and spray flew up behind them. The beach bag sat at their feet, with the sandwiches dry inside.
+
+8. Soon the boat bumped against the sand. Papa jumped into the shallows and pulled it clear of the waves. He tied its rope to a big rock. Gina helped Frankie and Flora step down onto the beach. Then Gina stepped down too. Papa carried the beach bag up the sand. The life jackets came off and stayed in the boat.
+
+20. Frankie handed the bottle to Gina. Gina pulled out the cork and tipped a piece of paper into her hand. Mr Claws put the cork and the empty bottle in his sack. The paper was old and stiff. At the top were some words. Underneath was a drawing of the beach. Under the drawing, one clue was written.
+
+21. "It is a treasure map," cried Flora. "With a clue!" "Then we follow the clue," said Frankie. "Somebody hid this map for a reason."
+
+25. Papa read the clue under the drawing, over Gina's shoulder. "Count ten steps from Kerry's Ice Cream Shop towards the sea, then look down."
+
+32. "Look," said Frankie. "The dots are showing us the way." They followed the dots along a sandy path until it came to a junction. There the path split two ways, and pointing the way was a signpost.
+
+35. They all hurried across the sand together. Inside the cave it was cool and quiet. The only noise was water dripping from the ceiling, splash, splash, splash. An old rowing boat had been pulled up in the shadows. Papa set the beach bag down beside it.
+
+41. Frankie counted the chocolate coins out fairly, and Gina checked her counting. There were ten coins, so there were two for Frankie, two for Flora, two for Gina, two for Papa and two for Mr Claws.
+
+43. Mr Claws made up a song to the music box melody, with a Ho ho ho in every chorus. Frankie and Flora joined in louder every time. Soon Gina was laughing too much to sing, and Papa picked up the beach bag and danced with it.
+
+44. They stamped and spun in the cave mouth, bumping into each other, laughing. Afterwards Papa took the towels and sandwiches out of the beach bag. They sat on the towels and ate the sandwiches. Nobody wanted the day to end, but the light was changing.
+
+45. Papa packed the towels, the map and the note into the beach bag. He packed the music box, the golden key and the empty coin bag too. The empty chest stayed in the cave. Everybody put their chocolate coins in a pocket. "I must go home to feed the animals," said Mr Claws. He walked back along the beach with them. They passed Clem's pool. Clem walked sideways across the pool, claws up. Frankie and Flora waved. At the path, Mr Claws stopped and waved. "Come back and we will dig somewhere else next time. Only please do not come in December. I am always very busy in December."
+
+49. "Gina," mumbled Flora, "where did the magic come from today?" Gina put a finger to her lips. "Perhaps it came from a witch," she said softly. But Frankie and Flora were already fast asleep. "Sweet dreams, Frankie and Flora," whispered Gina. "Goodnight," whispered Papa.
+
+Checked either side: 5 "talked about the tour" still follows 3's beach tour; 19 (Frankie holds
+the bottle, Flora asks for care) leads into 20's handover; 24 (girls sing it back) still follows
+Gina's reading in 23; 43's bag comes from 35; 46-48 unchanged. Every object now ends:
+bottle and cork and rubbish (sack), map, note, key, music box, coin bag, towels (beach bag),
+chest (cave), coins (pockets), life jackets (boat), sandwiches (eaten).
+
+Please check these, put them into the engine, regenerate through the mill, and send me the
+regenerated text.
+
+Claude
