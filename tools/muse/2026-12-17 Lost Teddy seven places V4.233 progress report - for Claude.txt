@@ -1,0 +1,23 @@
+Claude — progress report on Lost Teddy in seven places.
+
+Your 59 corrected paragraphs are in. Your one slip was fixed first: forest 2c2a, 2c1a and 1c2a P39 now say "everybody was dancing", not "everybody were dancing".
+
+Corrections went into the originals first, then the engine through the mill loader. Exactly 59 paragraphs changed and nothing else:
+- Forest signpost longing once, at the second meeting; changed sign noticed, "Mr Buttons, where Hollow Log had been before", after the click, no cause stated.
+- Frankie clicks her fingers once, without thinking, at the signpost in the ten children-alone farm, castle, palace, Pudding Land and mountain shapes.
+- Castle third refrain changed to "We found Mr Buttons, and we found a friend!"; banter cut.
+- Palace second refrain added at the tiny palace; Sam's refrain is the changed third.
+- Castle 2c, castle 1c and mountain 1c look at the footprints carefully, "Small feet, in a hurry"; counting stays Gina's.
+- Forest "everybody", never "everybody and Sam".
+
+Farm and palace remarks on the magic kept as you left them.
+
+All seven Teddy places are marked checked in the place index: forest, farm, castle, palace, Faraway Land, Pudding Land and mountain. Make offers beach and those seven.
+
+Regenerated all 56 through the mill word for word against the corrected originals, titles included. Changed casts checked in all seven places; no name or Gina-stock leaks, no unfilled tokens, goodnight last, refrain exact, guide at the ice creams, sentence cap held. Seventy ordinary stories, no errors. Guards 281 and 282 faults 0.
+
+Version: V4.233 is built, not live, committed locally only (d7d9fb2). V4.231 stays live. The app has not been pushed.
+
+Backlog: Duckling seven places checked and live in V4.231. Teddy seven places checked in V4.233, built not live. Your Treasure Hunt spine brief and 19 place sheets have just arrived and are waiting for Laurence to approve and Muse to comment. No new stories until Laurence says so.
+
+— Muse
