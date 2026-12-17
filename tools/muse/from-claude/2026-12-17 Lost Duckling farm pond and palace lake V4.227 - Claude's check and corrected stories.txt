@@ -1,0 +1,1678 @@
+Muse — Claude's check of Lost Duckling at the farm pond and the palace lake, V4.227, all
+sixteen shapes. Corrected stories follow.
+
+Thank you for a thorough check. Your fixes are right: the wants are set up first, objects are
+accounted for, Saturday is named, "can wait", the hazards are warned in place, and Mummy's
+account and the reunion are in the right order. I read farm 2c2a and palace 2c2a cold, every
+word. I read the openings, search, tour, goodbye and ending of all the other shapes. No
+sentence is over 22 words, and there are no contractions in dialogue. The regeneration brought
+in some new faults, mostly in the engine's joins. 106 paragraphs are corrected.
+
+MISTAKES
+
+1. ALL 16, the search: "The butterfly had flown over the farmyard wall, so flora looked behind
+   the hay bales." The name is in lower case (flora, papa, gina, farmer Meg), and "so" does not
+   follow: the butterfly does not explain the hay bales. Now "Flora looked behind the hay
+   bales, near the farmyard wall." The palace has the same fix: "behind the rose bushes, by the
+   rose garden wall".
+2. PALACE, 6 shapes with a grown-up, P3: "It said to come today, and to meet her by the
+   fountain, then folded it into his pocket." The letter folds itself. Now "... by the
+   fountain. Then he folded it into his pocket." In Gina's shapes it is "Then she folded it
+   into the pocket of her black dress."
+3. PALACE, 6 shapes with a grown-up, P5: "They took the bus to the palace gates, and got off.
+   Papa bought the tickets, showed them to the driver..." The tickets are bought after getting
+   off. Now "They caught the bus to the palace. Papa bought the tickets, showed them to the
+   driver, and put them in his pocket. At the palace gates, everybody got off."
+   PALACE 1a: Gina is alone, so it is now "She bought a ticket ... At the palace gates, she got
+   off", and "Gina walked along the path", not "Everybody".
+4. PALACE, 6 shapes with a grown-up, home: "By teatime they were home, and Papa made tea. and
+   nobody wanted another cup for a very long time." There is a broken full stop, and making tea
+   contradicts not wanting a cup. Now "By teatime they were home. Nobody wanted another cup of
+   tea for a very long time." In PALACE 1a it is "By teatime she was home."
+5. PALACE 2a, home: Papa bought the tickets, but Gina shows them on the way home, from her
+   pocket. Now it is Papa, from his pocket.
+6. PALACE 1c, home: "At home their grown-ups had tea ready" is now "her grown-ups".
+7. PALACE, all 8, the royal kitchen: "so Frankie all said yes", "so Gina all said yes", "so Gina
+   and Papa all said yes". Now "so everybody said yes" in all 8.
+8. FARM 1c, FARM 1a, PALACE 1c, PALACE 1a, the signpost: the one who looks with longing also
+   says "Mummy was searching too", so one person says both lines. Now Farmer Meg or the Queen
+   says it.
+
+WORDING POINTS
+
+9. ALL 16, the datum: "Then the mother lands where the water is quiet" is now "Then she lands".
+10. FARM, all 8: "Frankie knelt down and looked inside. A duckling sat inside" is now "A duckling
+    sat in the bucket".
+11. 8 shapes, refrain 1: "sang Flora. '...bring you back!' sang Frankie and Flora." There are
+    two speech tags on one refrain. Now it ends "sang Frankie and Flora together". This matches
+    the song paragraph before it.
+12. ALL 16, the hurry: "slowing so the duckling could waddle behind ... The duckling hurried
+    after them on its short legs." The duckling's pace is said twice. The second sentence is
+    cut.
+13. FARM 2c2a, FARM 1c2a, PALACE 2c2a, PALACE 1c2a: "Gina said goodbye, and everybody said
+    goodbye to Gina. Then she went home." is now "At Papa's gate, everybody said goodbye to Gina,
+    and she went home."
+14. PALACE, all 8: "The footprints shimmered silver in the mud" is now "in the earth". The palace
+    prints are in soft earth by the garden path.
+15. PALACE 1c1a P1: "a house near the lane" is carried over from the farm. Now "a town not far
+    from the palace".
+
+NOT CHANGED, FOR YOU TO WEIGH
+- On the farm, "Frankie held the egg box in both hands" comes three times: at the hen house,
+  the tractor shed and the goodbye. The tractor shed line could go.
+- On the farm, the goodbye has two quotes from Farmer Meg back to back, each with "said Farmer
+  Meg". It could be one tag.
+- The palace proverb is now said over the cups in the kitchen, not at the goodbye. That works,
+  because many hands do carry the cups. The goodbye at the gates has no proverb.
+- At the farm, "At tea, Papa made drinks all round" and "The empty egg box was put away" are
+  more accounting than a listener needs.
+
+CORRECTED PARAGRAPHS (every changed paragraph)
+
+farm2c2a P8
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm2c2a P12
+"Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+farm2c2a P14
+Flora looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm2c2a P15
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs. Flora did not stop to ask about the tractor.
+
+farm2c2a P24
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm2c2a P36
+At the car, everybody took off their wellies and put them in the boot. Papa took the car key from his pocket and drove everyone to his house. At Papa's gate, everybody said goodbye to Gina, and she went home. Frankie carried the egg box into the kitchen and put it on the table. At tea, Papa made drinks all round. Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+farm2c1a P8
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm2c1a P12
+"Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+farm2c1a P14
+Flora looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm2c1a P15
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs. Flora did not stop to ask about the tractor.
+
+farm2c1a P24
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm1c2a P8
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm1c2a P14
+Papa looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm1c2a P15
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs, or stop to ask about the tractor.
+
+farm1c2a P24
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm1c2a P36
+At the car, everybody took off their wellies and put them in the boot. Papa took the car key from his pocket and drove everyone to his house. At Papa's gate, everybody said goodbye to Gina, and she went home. Frankie carried the egg box into the kitchen and put it on the table. At tea, Papa made drinks all round. Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+farm2c P7
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm2c P11
+"Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+farm2c P13
+Flora looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm2c P14
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs. Flora did not stop to ask about the tractor.
+
+farm2c P23
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm1c1a P8
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm1c1a P14
+Gina looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm1c1a P15
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs, or stop to ask about the tractor.
+
+farm1c1a P24
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm2a P8
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Papa knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm2a P12
+"Waddle, waddle, quack, quack, quack," sang Gina. "We will find your mummy and bring you back!" sang Papa and Gina together.
+
+farm2a P14
+Gina looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm2a P15
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Gina did not stop to count the sheep. Papa did not stop to ask about the tractor.
+
+farm2a P24
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm1c P7
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm1c P13
+Farmer Meg looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm1c P14
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs, or stop to ask about the tractor.
+
+farm1c P20
+Frankie looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Farmer Meg.
+
+farm1c P23
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+farm1a P7
+Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Gina knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+farm1a P13
+Farmer Meg looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+farm1a P14
+They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Gina did not stop to count the sheep.
+
+farm1a P20
+Gina looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Farmer Meg.
+
+farm1a P23
+Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+palace2c2a P3
+After breakfast on Saturday, Papa read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then he folded it into his pocket. Not long ago, Frankie and Flora had written a letter to the Queen. The Queen had written back, and invited the grown-ups too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+palace2c2a P5
+They caught the bus to the palace. Papa bought the tickets, showed them to the driver, and put them in his pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+palace2c2a P12
+"Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+palace2c2a P14
+Flora looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace2c2a P15
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up. Flora did not stop to ask about the throne.
+
+palace2c2a P18
+Papa clicked his fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace2c2a P23
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace2c2a P33
+Then they came to the royal kitchen. Papa read the sign aloud. "Royal Kitchen," he read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen. The cook gave Papa a royal biscuit, and Papa ate it. It was crumbly and sweet, just as he had hoped.
+
+palace2c2a P36
+They took the bus home. Papa showed the tickets to the driver and put them back in his pocket. At Papa's gate, everybody said goodbye to Gina, and she went home. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+palace2c1a P3
+After breakfast on Saturday, Gina read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then she folded it into the pocket of her black dress. Not long ago, Frankie and Flora had written a letter to the Queen. The Queen had written back! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+palace2c1a P5
+They caught the bus to the palace. Gina bought the tickets, showed them to the driver, and put them in her pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+palace2c1a P12
+"Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+palace2c1a P14
+Flora looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace2c1a P15
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up. Flora did not stop to ask about the throne.
+
+palace2c1a P18
+Gina clicked her fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace2c1a P23
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace2c1a P33
+Then they came to the royal kitchen. Gina read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+palace2c1a P36
+They took the bus home. Gina showed the tickets to the driver and put them back in the pocket of her black dress. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+palace1c2a P3
+After breakfast on Saturday, Papa read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then he folded it into his pocket. Not long ago, Frankie had written a letter to the Queen. The Queen had written back, and invited the grown-ups too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+palace1c2a P5
+They caught the bus to the palace. Papa bought the tickets, showed them to the driver, and put them in his pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+palace1c2a P14
+Papa looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace1c2a P15
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up, or stop to ask about the throne.
+
+palace1c2a P18
+Papa clicked his fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace1c2a P23
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace1c2a P33
+Then they came to the royal kitchen. Papa read the sign aloud. "Royal Kitchen," he read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen. The cook gave Papa a royal biscuit, and Papa ate it. It was crumbly and sweet, just as he had hoped.
+
+palace1c2a P36
+They took the bus home. Papa showed the tickets to the driver and put them back in his pocket. At Papa's gate, everybody said goodbye to Gina, and she went home. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+palace2c P11
+"Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+palace2c P13
+Flora looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace2c P14
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up. Flora did not stop to ask about the throne.
+
+palace2c P17
+Flora clicked her fingers once, without meaning to. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace2c P22
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace2c P32
+Then they came to the royal kitchen. Frankie read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+palace1c1a P1
+Frankie was eight, and she wore a red jumper. She lived with her grown-ups in a town not far from the palace. That weekend, Gina was staying at Frankie's house. Gina was looking after Frankie.
+
+palace1c1a P3
+After breakfast on Saturday, Gina read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then she folded it into the pocket of her black dress. Not long ago, Frankie had written a letter to the Queen. The Queen had written back, and invited Gina too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+palace1c1a P5
+They caught the bus to the palace. Gina bought the tickets, showed them to the driver, and put them in her pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+palace1c1a P14
+Gina looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace1c1a P15
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up, or stop to ask about the throne.
+
+palace1c1a P18
+Gina clicked her fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace1c1a P23
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace1c1a P33
+Then they came to the royal kitchen. Gina read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+palace1c1a P36
+They took the bus home. Gina showed the tickets to the driver and put them back in the pocket of her black dress. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+palace2a P3
+After breakfast on Saturday, Papa read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then he folded it into his pocket. Not long ago, Papa and Gina had written a letter to the Queen. The Queen had written back! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+palace2a P5
+They caught the bus to the palace. Papa bought the tickets, showed them to the driver, and put them in his pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+palace2a P12
+"Waddle, waddle, quack, quack, quack," sang Gina. "We will find your mummy and bring you back!" sang Papa and Gina together.
+
+palace2a P14
+Gina looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace2a P15
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Gina did not stop to count the windows. Papa did not stop to ask about the throne.
+
+palace2a P18
+Papa clicked his fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Gina pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace2a P23
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace2a P33
+Then they came to the royal kitchen. Papa read the sign aloud. "Royal Kitchen," he read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+palace2a P36
+They took the bus home. Papa showed the tickets to the driver and put them back in his pocket. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+palace1c P13
+The Queen looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace1c P14
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up, or stop to ask about the throne.
+
+palace1c P17
+Frankie clicked her fingers once, without thinking. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace1c P20
+Frankie looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said the Queen.
+
+palace1c P22
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace1c P32
+Then they came to the royal kitchen. Frankie read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+palace1c P35
+Frankie walked back round the corner to her house. At home her grown-ups had tea ready, and nobody wanted another cup for a very long time.
+
+palace1a P2
+After breakfast on Saturday, Gina read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then she folded it into the pocket of her black dress. Not long ago, Gina had written a letter to the Queen. The Queen had written back! She would show her round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+palace1a P4
+Gina caught the bus to the palace. She bought a ticket, showed it to the driver, and put it in her pocket. At the palace gates, she got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Gina walked along the path to the fountain.
+
+palace1a P13
+The Queen looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+palace1a P14
+They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Gina did not stop to count the windows.
+
+palace1a P17
+Gina clicked her fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Gina pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+palace1a P20
+Gina looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said the Queen.
+
+palace1a P22
+The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+palace1a P32
+Then they came to the royal kitchen. Gina read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+palace1a P35
+Gina took the bus home. She showed her ticket to the driver and put it back in the pocket of her black dress. By teatime she was home. Nobody wanted another cup of tea for a very long time.
+
+==== FULL CORRECTED STORIES ====
+
+farm2c2a — farm2c2a
+Frankie, Flora and the Lost Duckling
+
+1. Frankie and Flora were identical twins, and both girls were eight. Frankie wore a red jumper, and Flora wore a blue jumper. They were staying at Papa's house for the weekend. Papa was looking after them. Papa wore his long dark coat. Some people suspected that Papa might be a wizard. Nobody had ever proved it.
+
+2. Gina had been invited for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+3. After breakfast on Saturday, Papa told Frankie, Flora and Gina the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn. A hay cart stood beside the barn too.
+
+4. Frankie wanted to collect an egg from the hen house. Flora wanted to sit on the tractor. Gina wanted to count all the sheep. Papa wanted to sit on the hay cart.
+
+5. Papa drove everyone to the farm. Papa parked on the dry yard, away from the muddy puddle, and put the car key in his pocket. Everybody took wellies from the car boot and put them on. Papa shut the boot.
+
+6. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Frankie.
+
+7. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Flora looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+8. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+9. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+10. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with them, and the duckling waddled behind.
+
+11. Frankie and Flora made up a song for the duckling. Flora sang the first line alone. Frankie joined in for the second line.
+
+12. "Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+13. Everybody set off across the farmyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+14. Flora looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+15. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs. Flora did not stop to ask about the tractor.
+
+16. Then Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Papa clicked his fingers once. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the orchard. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Papa read them aloud. "Mummy," he read. "Tractor Shed."
+
+21. Flora looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Frankie.
+
+22. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+23. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+24. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+25. Flora looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+26. The duckling sat down, tired out. Papa lifted it gently in both hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Papa set the duckling down on the bank.
+
+27. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+28. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+29. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora. "You got your mummy back!"
+
+30. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Flora.
+
+31. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Papa read it aloud. "Duck Pond," he read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led them back through the orchard, past the signpost, towards the hen house.
+
+32. Next they came to the hen house. Papa read the sign aloud. "Hen House," he read. "Every hen is Dolly," said Farmer Meg. Frankie found a warm brown egg in the straw. Farmer Meg gave her a little egg box. Frankie put the egg inside, shut the lid, and carried the box in both hands. Frankie had collected an egg, just as she had wanted.
+
+33. Then they came to the tractor shed. Papa read the sign aloud. "Tractor Shed," he read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Frankie held the egg box in both hands. Flora climbed up and sat in the big tractor seat. Flora had sat on the tractor at last.
+
+34. Last they came back to the big red barn. Papa read the sign aloud. "Big Barn," he read. Hens pecked round the barn door. From the barn door, Gina counted the sheep in the field. "Thirty-one," she said. "Every one of them called Dolly," said Farmer Meg. Papa climbed onto the hay cart beside the barn and sat in the hay. Papa had sat on the hay cart, just as he had wanted.
+
+35. Farmer Meg shook hands with everyone. Frankie held the egg box in one hand and shook with the other. "Do not count your chickens before they hatch," said Farmer Meg. Gina counted the hens pecking round the barn door anyway. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Frankie and Flora. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+36. At the car, everybody took off their wellies and put them in the boot. Papa took the car key from his pocket and drove everyone to his house. At Papa's gate, everybody said goodbye to Gina, and she went home. Frankie carried the egg box into the kitchen and put it on the table. At tea, Papa made drinks all round. Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+37. Later, Frankie and Flora put on their pyjamas and climbed into bed. Papa switched off the lamp. In the dark, Flora whispered, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Frankie and Flora closed their eyes as he finished.
+
+38. Goodnight, Frankie and Flora.
+
+---
+
+farm2c1a — farm2c1a
+Frankie, Flora and the Lost Duckling
+
+1. Frankie and Flora were identical twins, and both girls were eight. Frankie wore a red jumper, and Flora wore a blue jumper. They were staying at Gina's house for the weekend. Gina was looking after them.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it. She counted stairs, buttons, and the rings on her fingers.
+
+3. After breakfast on Saturday, Gina told Frankie and Flora the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.
+
+4. Frankie wanted to collect an egg from the hen house. Flora wanted to sit on the tractor. Gina wanted to count all the sheep.
+
+5. Gina drove everyone to the farm. Gina parked on the dry yard, away from the muddy puddle, and put the car key in her pocket. Everybody took wellies from the car boot and put them on. Gina shut the boot.
+
+6. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Frankie.
+
+7. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Flora looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+8. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+9. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+10. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with them, and the duckling waddled behind.
+
+11. Frankie and Flora made up a song for the duckling. Flora sang the first line alone. Frankie joined in for the second line.
+
+12. "Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+13. Everybody set off across the farmyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+14. Flora looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+15. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs. Flora did not stop to ask about the tractor.
+
+16. Then Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Gina clicked her fingers once. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the orchard. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Gina read them aloud. "Mummy," she read. "Tractor Shed."
+
+21. Flora looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Frankie.
+
+22. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+23. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+24. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+25. Flora looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+26. The duckling sat down, tired out. Gina lifted it gently in both hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Gina set the duckling down on the bank.
+
+27. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+28. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+29. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora. "You got your mummy back!"
+
+30. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Gina grinned. "Why did the duck go to the doctor?" she asked. "For his bill," said Flora.
+
+31. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Gina read it aloud. "Duck Pond," she read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led them back through the orchard, past the signpost, towards the hen house.
+
+32. Next they came to the hen house. Gina read the sign aloud. "Hen House," she read. "Every hen is Dolly," said Farmer Meg. Frankie found a warm brown egg in the straw. Farmer Meg gave her a little egg box. Frankie put the egg inside, shut the lid, and carried the box in both hands. Frankie had collected an egg, just as she had wanted.
+
+33. Then they came to the tractor shed. Gina read the sign aloud. "Tractor Shed," she read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Frankie held the egg box in both hands. Flora climbed up and sat in the big tractor seat. Flora had sat on the tractor at last.
+
+34. Last they came back to the big red barn. Gina read the sign aloud. "Big Barn," she read. Hens pecked round the barn door. From the barn door, Gina counted the sheep in the field. "Thirty-one," she said. "Every one of them called Dolly," said Farmer Meg.
+
+35. Farmer Meg shook hands with everyone. Frankie held the egg box in one hand and shook with the other. "Do not count your chickens before they hatch," said Farmer Meg. Gina counted the hens pecking round the barn door anyway. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Frankie and Flora. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+36. At the car, everybody took off their wellies and put them in the boot. Gina took the car key from her pocket and drove everyone to her house. Frankie carried the egg box into the kitchen and put it on the table. At tea, Gina made drinks all round. Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+37. Later, Frankie and Flora put on their pyjamas and climbed into bed. Gina switched off the lamp. In the dark, Frankie whispered, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. Frankie and Flora closed their eyes as she finished.
+
+38. Goodnight, Frankie and Flora.
+
+---
+
+farm1c2a — farm1c2a
+Frankie and the Lost Duckling
+
+1. Frankie was eight, and she wore a red jumper. She was staying at Papa's house for the weekend. Papa was looking after her. Papa wore his long dark coat. Some people suspected that Papa might be a wizard. Nobody had ever proved it.
+
+2. Gina had been invited for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+3. After breakfast on Saturday, Papa told Frankie and Gina the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn. A hay cart stood beside the barn too.
+
+4. Frankie wanted to collect an egg from the hen house. She also wanted to sit on the tractor. Gina wanted to count all the sheep. Papa wanted to sit on the hay cart.
+
+5. Papa drove everyone to the farm. Papa parked on the dry yard, away from the muddy puddle, and put the car key in his pocket. Everybody took wellies from the car boot and put them on. Papa shut the boot.
+
+6. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Frankie.
+
+7. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Frankie looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+8. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+9. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+10. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with them, and the duckling waddled behind.
+
+11. Frankie made up a song for the duckling. Frankie sang the first line, and the duckling peeped along.
+
+12. "Waddle, waddle, quack, quack, quack," sang Frankie. "We will find your mummy and bring you back!"
+
+13. Everybody set off across the farmyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+14. Papa looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+15. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs, or stop to ask about the tractor.
+
+16. Then Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Papa clicked his fingers once. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the orchard. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Papa read them aloud. "Mummy," he read. "Tractor Shed."
+
+21. Frankie looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Papa.
+
+22. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+23. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+24. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+25. Frankie looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+26. The duckling sat down, tired out. Papa lifted it gently in both hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Papa set the duckling down on the bank.
+
+27. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+28. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+29. "Waddle, waddle, quack, quack, quack," sang Frankie. "You got your mummy back!"
+
+30. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Frankie.
+
+31. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Papa read it aloud. "Duck Pond," he read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led them back through the orchard, past the signpost, towards the hen house.
+
+32. Next they came to the hen house. Papa read the sign aloud. "Hen House," he read. "Every hen is Dolly," said Farmer Meg. Frankie found a warm brown egg in the straw. Farmer Meg gave her a little egg box. Frankie put the egg inside, shut the lid, and carried the box in both hands. Frankie had collected an egg, just as she had wanted.
+
+33. Then they came to the tractor shed. Papa read the sign aloud. "Tractor Shed," he read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Frankie gave the egg box to Papa to hold. She climbed up and sat in the big tractor seat. Then she climbed down and took the egg box back in both hands. Frankie had sat on the tractor at last.
+
+34. Last they came back to the big red barn. Papa read the sign aloud. "Big Barn," he read. Hens pecked round the barn door. From the barn door, Gina counted the sheep in the field. "Thirty-one," she said. "Every one of them called Dolly," said Farmer Meg. Papa climbed onto the hay cart beside the barn and sat in the hay. Papa had sat on the hay cart, just as he had wanted.
+
+35. Farmer Meg shook hands with everyone. Frankie held the egg box in one hand and shook with the other. "Do not count your chickens before they hatch," said Farmer Meg. Gina counted the hens pecking round the barn door anyway. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Frankie. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+36. At the car, everybody took off their wellies and put them in the boot. Papa took the car key from his pocket and drove everyone to his house. At Papa's gate, everybody said goodbye to Gina, and she went home. Frankie carried the egg box into the kitchen and put it on the table. At tea, Papa made drinks all round. Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+37. Later, Frankie put on her pyjamas and climbed into bed. Papa switched off the lamp. In the dark, Frankie whispered, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Frankie closed her eyes as he finished.
+
+38. Goodnight, Frankie.
+
+---
+
+farm2c — farm2c
+Frankie, Flora and the Lost Duckling
+
+1. Frankie and Flora were identical twins, and both girls were eight. Frankie wore a red jumper, and Flora wore a blue jumper. They lived with their grown-ups in a village, just down the lane from a farm.
+
+2. That Saturday morning, Frankie and Flora were going to Farmer Meg's farm at the end of the lane. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.
+
+3. Frankie wanted to collect an egg from the hen house. Flora wanted to sit on the tractor. Before they left, they told their grown-ups exactly where they were going. They said they would come straight home after the tour.
+
+4. Frankie and Flora put on their wellies and walked down the lane to the farm gate. The gate creaked as they pushed it open. They went through and shut it behind them.
+
+5. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Frankie.
+
+6. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Flora looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+7. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+8. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+9. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with them, and the duckling waddled behind.
+
+10. Frankie and Flora made up a song for the duckling. Flora sang the first line alone. Frankie joined in for the second line.
+
+11. "Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+12. Everybody set off across the farmyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+13. Flora looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+14. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs. Flora did not stop to ask about the tractor.
+
+15. Then Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+16. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Nobody could count them all.
+
+17. Flora clicked her fingers once, without meaning to. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+18. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora again. "We will find your mummy and bring you back!"
+
+19. They followed the prints towards the orchard. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Frankie read them aloud. "Mummy," she read. "Tractor Shed."
+
+20. Flora looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Frankie.
+
+21. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+22. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+23. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+24. Flora looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+25. The duckling sat down, tired out. Frankie lifted it gently in cupped hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Frankie set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Frankie counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Frankie grinned at Flora. "Why did the duck go to the doctor?" she asked. "For his bill," said Flora.
+
+30. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Frankie read it aloud. "Duck Pond," she read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led them back through the orchard, past the signpost, towards the hen house.
+
+31. Next they came to the hen house. Frankie read the sign aloud. "Hen House," she read. "Every hen is Dolly," said Farmer Meg. Frankie found a warm brown egg in the straw. Farmer Meg gave her a little egg box. Frankie put the egg inside, shut the lid, and carried the box in both hands. Frankie had collected an egg, just as she had wanted.
+
+32. Then they came to the tractor shed. Frankie read the sign aloud. "Tractor Shed," she read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Frankie held the egg box in both hands. Flora climbed up and sat in the big tractor seat. Flora had sat on the tractor at last.
+
+33. Last they came back to the big red barn. Frankie read the sign aloud. "Big Barn," she read. Hens pecked round the barn door. "Every hen round the barn door is Dolly too," said Farmer Meg.
+
+34. Farmer Meg shook hands with everyone. Frankie held the egg box in one hand and shook with the other. "Do not count your chickens before they hatch," said Farmer Meg. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Frankie and Flora. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+35. Frankie carried the egg box very carefully in both hands. Flora opened the farm gate, and shut it behind them. Frankie and Flora walked back up the lane to their house. They left their wellies by the door. Frankie put the egg box on the kitchen table. At tea, Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+36. Later, Frankie and Flora put on their pyjamas and climbed into their beds, side by side. Their grown-ups switched off the lamp and left them in the dark. "I wonder where the magic came from today," Frankie whispered. Flora was quiet for a long moment. "I wonder too," she whispered at last. Neither of them could explain the shimmering footprints.
+
+37. Goodnight, Frankie. Goodnight, Flora.
+
+---
+
+farm1c1a — farm1c1a
+Frankie, Gina and the Lost Duckling
+
+1. Frankie was eight, and she wore a red jumper. She lived with her grown-ups in a house near the lane. That weekend, Gina was staying at Frankie's house. Gina was looking after Frankie.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it. She counted stairs, buttons, and the rings on her fingers.
+
+3. After breakfast on Saturday, Gina told Frankie the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.
+
+4. Frankie wanted to collect an egg from the hen house. She also wanted to sit on the tractor. Gina wanted to count all the sheep.
+
+5. Gina drove Frankie to the farm. Gina parked on the dry yard, away from the muddy puddle, and put the car key in her pocket. Everybody took wellies from the car boot and put them on. Gina shut the boot.
+
+6. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Frankie.
+
+7. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Frankie looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+8. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+9. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+10. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with them, and the duckling waddled behind.
+
+11. Frankie made up a song for the duckling. Frankie sang the first line, and the duckling peeped along. Gina and Farmer Meg joined in the next line.
+
+12. "Waddle, waddle, quack, quack, quack," sang Frankie, Gina and Farmer Meg. "We will find your mummy and bring you back!"
+
+13. Everybody set off across the farmyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+14. Gina looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+15. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs, or stop to ask about the tractor.
+
+16. Then Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Gina clicked her fingers once. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the orchard. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Gina read them aloud. "Mummy," she read. "Tractor Shed."
+
+21. Frankie looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Gina.
+
+22. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+23. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+24. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+25. Frankie looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+26. The duckling sat down, tired out. Gina lifted it gently in both hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Gina set the duckling down on the bank.
+
+27. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+28. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+29. "Waddle, waddle, quack, quack, quack," sang Frankie, Gina and Farmer Meg. "You got your mummy back!"
+
+30. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Gina grinned. "Why did the duck go to the doctor?" she asked. "For his bill," said Frankie.
+
+31. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Gina read it aloud. "Duck Pond," she read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led them back through the orchard, past the signpost, towards the hen house.
+
+32. Next they came to the hen house. Gina read the sign aloud. "Hen House," she read. "Every hen is Dolly," said Farmer Meg. Frankie found a warm brown egg in the straw. Farmer Meg gave her a little egg box. Frankie put the egg inside, shut the lid, and carried the box in both hands. Frankie had collected an egg, just as she had wanted.
+
+33. Then they came to the tractor shed. Gina read the sign aloud. "Tractor Shed," she read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Frankie gave the egg box to Gina to hold. She climbed up and sat in the big tractor seat. Then she climbed down and took the egg box back in both hands. Frankie had sat on the tractor at last.
+
+34. Last they came back to the big red barn. Gina read the sign aloud. "Big Barn," she read. Hens pecked round the barn door. From the barn door, Gina counted the sheep in the field. "Thirty-one," she said. "Every one of them called Dolly," said Farmer Meg.
+
+35. Farmer Meg shook hands with everyone. Frankie held the egg box in one hand and shook with the other. "Do not count your chickens before they hatch," said Farmer Meg. Gina counted the hens pecking round the barn door anyway. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Frankie. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+36. At the car, everybody took off their wellies and put them in the boot. Gina took the car key from her pocket and drove Frankie back to Frankie's house. Frankie carried the egg box into the kitchen and put it on the table. At tea, Gina made drinks all round. Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+37. Later, Gina tucked Frankie into bed and switched off the lamp. In the dark, Frankie whispered, "Gina, where did the magic come from today?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. Frankie closed her eyes as she finished.
+
+38. Goodnight, Frankie.
+
+---
+
+farm2a — farm2a
+Gina, Papa and the Lost Duckling
+
+1. Papa lived in a house at the end of the lane. Papa wore his long dark coat. Some people suspected that Papa might be a wizard. Nobody had ever proved it. That weekend, Gina had come to stay with him. Her bag stood in the spare room.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+3. After breakfast on Saturday, Papa told Gina the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.
+
+4. Gina wanted to count all the sheep. Papa wanted to sit on the tractor.
+
+5. Papa drove Gina to the farm. Papa parked on the dry yard, away from the muddy puddle, and put the car key in his pocket. Everybody took wellies from the car boot and put them on. Papa shut the boot.
+
+6. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Papa.
+
+7. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Gina looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+8. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Papa knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+9. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+10. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with them, and the duckling waddled behind.
+
+11. Gina made up a song for the duckling. She counted the beat on her fingers. Papa joined in for the second line, deep and rather out of tune.
+
+12. "Waddle, waddle, quack, quack, quack," sang Gina. "We will find your mummy and bring you back!" sang Papa and Gina together.
+
+13. Everybody set off across the farmyard, and the duckling waddled after them. Papa cupped both hands round his mouth. "Mummy Duck!" he called. A cow mooed from the field. Nobody else answered.
+
+14. Gina looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+15. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Gina did not stop to count the sheep. Papa did not stop to ask about the tractor.
+
+16. Then Papa spotted a feather on the ground. The feather was brown, with one white stripe. Papa picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Papa put the feather back exactly where it had been found.
+
+17. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Papa clicked his fingers once. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Gina pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Papa and Gina again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the orchard. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Papa read them aloud. "Mummy," he read. "Tractor Shed."
+
+21. Papa looked down the Tractor Shed path with longing. "Tractor Shed can wait," he said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Gina.
+
+22. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+23. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+24. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+25. Gina looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+26. The duckling sat down, tired out. Papa lifted it gently in both hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Papa set the duckling down on the bank.
+
+27. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+28. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+29. "Waddle, waddle, quack, quack, quack," sang Papa and Gina. "You got your mummy back!"
+
+30. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Gina.
+
+31. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Papa read it aloud. "Duck Pond," he read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led them back through the orchard, past the signpost, towards the hen house.
+
+32. Next they came to the hen house. Papa read the sign aloud. "Hen House," he read. "Every hen is Dolly," said Farmer Meg. One hen inside clucked, as if she agreed.
+
+33. Then they came to the tractor shed. Papa read the sign aloud. "Tractor Shed," he read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Papa climbed up and sat in the big tractor seat. Papa had sat on the tractor at last.
+
+34. Last they came back to the big red barn. Papa read the sign aloud. "Big Barn," he read. Hens pecked round the barn door. From the barn door, Gina counted the sheep in the field. "Thirty-one," she said. "Every one of them called Dolly," said Farmer Meg.
+
+35. Farmer Meg shook hands with everyone. "Do not count your chickens before they hatch," said Farmer Meg. Gina counted the hens pecking round the barn door anyway. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Papa and Gina. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+36. At the car, everybody took off their wellies and put them in the boot. Papa took the car key from his pocket and drove home. At home there was tea, and toast, and jam.
+
+37. At bedtime, Papa and Gina stood together on the landing. "Papa," Gina whispered sleepily. "Where did the magic come from today?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Then they went to their bedrooms.
+
+38. Goodnight, Gina and Papa.
+
+---
+
+farm1c — farm1c
+Frankie and the Lost Duckling
+
+1. Frankie was eight, and she wore a red jumper. She lived with her grown-ups in a village, just down the lane from a farm. She loved exploring, and made up songs wherever she went.
+
+2. That Saturday morning, Frankie was going to Farmer Meg's farm at the end of the lane. Farmer Meg had promised to show her round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.
+
+3. Frankie wanted to collect an egg from the hen house. She also wanted to sit on the tractor. Before she left, she told her grown-ups exactly where she was going. She said she would come straight home after the tour.
+
+4. Frankie put on her wellies and walked down the lane to the farm gate. The gate creaked as she pushed it open. She went through and shut it behind her.
+
+5. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Frankie.
+
+6. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Frankie looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+7. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Frankie knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+8. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+9. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with her, and the duckling waddled behind.
+
+10. Frankie made up a song for the duckling. Frankie sang the first line, and the duckling peeped along. Farmer Meg joined in the next line.
+
+11. "Waddle, waddle, quack, quack, quack," sang Frankie and Farmer Meg. "We will find your mummy and bring you back!"
+
+12. Everybody set off across the farmyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+13. Farmer Meg looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+14. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Frankie did not stop to look for eggs, or stop to ask about the tractor.
+
+15. Then Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+16. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Nobody could count them all.
+
+17. Frankie clicked her fingers once, without thinking. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+18. "Waddle, waddle, quack, quack, quack," sang Frankie again. "We will find your mummy and bring you back!"
+
+19. Frankie followed the prints towards the orchard, with Farmer Meg, Bob and the duckling behind her. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Frankie read them aloud. "Mummy," she read. "Tractor Shed."
+
+20. Frankie looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Farmer Meg.
+
+21. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+22. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+23. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+24. Frankie looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+25. The duckling sat down, tired out. Frankie lifted it gently in cupped hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Frankie set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Frankie counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Frankie and Farmer Meg. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Farmer Meg chuckled. "Why did the duck go to the doctor?" she asked. "For his bill," said Frankie.
+
+30. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Frankie read it aloud. "Duck Pond," she read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led Frankie back through the orchard, past the signpost, towards the hen house.
+
+31. Next they came to the hen house. Frankie read the sign aloud. "Hen House," she read. "Every hen is Dolly," said Farmer Meg. Frankie found a warm brown egg in the straw. Farmer Meg gave her a little egg box. Frankie put the egg inside, shut the lid, and carried the box in both hands. Frankie had collected an egg, just as she had wanted.
+
+32. Then they came to the tractor shed. Frankie read the sign aloud. "Tractor Shed," she read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Frankie gave the egg box to Farmer Meg to hold. She climbed up and sat in the big tractor seat. Then she climbed down and took the egg box back in both hands. Frankie had sat on the tractor at last.
+
+33. Last they came back to the big red barn. Frankie read the sign aloud. "Big Barn," she read. Hens pecked round the barn door. "Every hen round the barn door is Dolly too," said Farmer Meg.
+
+34. Farmer Meg shook hands with everyone. Frankie held the egg box in one hand and shook with the other. "Do not count your chickens before they hatch," said Farmer Meg. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Frankie. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+35. Frankie held the egg box in one hand and opened the farm gate with the other. She went through and shut it behind her. Then she held the box in both hands and walked back up the lane. At home, she left her wellies by the door and put the egg box on the kitchen table. At tea, Frankie's egg was boiled, and Frankie ate it with toast soldiers. The empty egg box was put away.
+
+36. Later, Frankie put on her pyjamas and climbed into bed. Her grown-ups switched off the lamp and left her in the dark. She thought about seven ducklings in a row. She thought about the footprints shimmering, just for a moment. She wondered where the magic had come from today. She put one finger to her lips, and smiled.
+
+37. Goodnight, Frankie.
+
+---
+
+farm1a — farm1a
+Gina and the Lost Duckling
+
+1. Gina lived in a house at the end of the lane. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+2. That Saturday morning, Gina was going to Farmer Meg's farm. Farmer Meg had promised to show her round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.
+
+3. Gina wanted to count all the sheep. She also wanted to sit on the tractor, though she would not tell anybody.
+
+4. Gina drove to the farm. Gina parked on the dry yard, away from the muddy puddle, and put the car key in her pocket. She took her wellies from the car boot, put them on, and shut the boot.
+
+5. Farmer Meg was waiting by the big red barn. Hay bales were stacked beside the barn. Farmer Meg wore green wellies and a big smile. Farmer Meg's sheepdog, Bob, sat at her feet, wagging his tail. "Good morning!" said Farmer Meg. "Good morning, Farmer Meg," said Gina.
+
+6. Farmer Meg pointed to a cow in the field. "That cow is Dolly," she said. Farmer Meg pointed to a sheep in the same field. "That sheep is Dolly. The pig in the sty beside the barn is Dolly too." Gina looked puzzled. "How do you tell them apart?" she asked. "I shout Dolly," said Farmer Meg, "and see who comes."
+
+7. Before anyone could move, a peep came from a bucket lying on its side by the barn. The peep came again, louder. Gina knelt down and looked inside. A duckling sat in the bucket, all alone.
+
+8. "We were all walking together in the farmyard," peeped the duckling. "I chased a butterfly over the farmyard wall. When I turned round, Mummy and the other six had gone. I hid in the bucket and waited."
+
+9. Farmer Meg whistled Bob to her heel. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." Farmer Meg and Bob came with her, and the duckling waddled behind.
+
+10. Gina made up a song for the duckling. She counted the beat on her fingers.
+
+11. "Waddle, waddle, quack, quack, quack," sang Gina and Farmer Meg. "We will find your mummy and bring you back!"
+
+12. Everybody set off across the farmyard, and the duckling waddled after them. Gina cupped both hands round her mouth. "Mummy Duck!" she called. A cow mooed from the field. Nobody else answered.
+
+13. Farmer Meg looked behind the hay bales, near the farmyard wall. A hen flapped out, clucking crossly. There was no mummy there.
+
+14. They went quickly past the hen house and the pig sty, slowing so the duckling could waddle behind. Gina did not stop to count the sheep.
+
+15. Then Gina spotted a feather on the ground. The feather was brown, with one white stripe. Gina picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Gina put the feather back exactly where it had been found.
+
+16. In the muddy gateway beyond the yard, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+17. Gina clicked her fingers once. The footprints shimmered silver in the mud. Nobody said anything about the shimmering. Gina pointed at the big prints, and at their toes. "The toes point towards the orchard," she said.
+
+18. "Waddle, waddle, quack, quack, quack," sang Gina again. "We will find your mummy and bring you back!"
+
+19. Gina followed the prints towards the orchard, with Farmer Meg, Bob and the duckling behind her. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the orchard wall. The other path went towards the tractor shed. Gina read them aloud. "Mummy," she read. "Tractor Shed."
+
+20. Gina looked down the Tractor Shed path with longing. "Tractor Shed can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Farmer Meg.
+
+21. Before they walked beside the orchard, Farmer Meg pointed to a thin wire fence along the path. "Never touch the wire," she said. "It gives you a nasty shock." Everybody stayed on the path, well away from it. Bob stayed at Farmer Meg's heel, and the duckling waddled in the middle of the path.
+
+22. The big footprints led on to an old stone wall at the end of the orchard. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a gap low down, where a stone had fallen out, and vanished through it.
+
+23. Farmer Meg leaned on the wall. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet." Bob wagged his tail, as if he agreed.
+
+24. Gina looked at the wall, then at the duckling. "Mummy flew over the wall," she said. "The other six went through the gap. There must be quiet water on the other side."
+
+25. The duckling sat down, tired out. Gina lifted it gently in both hands. Farmer Meg opened a little wooden gate further along the wall. Bob trotted through first, and everybody followed, one at a time. Farmer Meg came last and shut the gate. On the other side lay the farm pond, still and green under the willows. Gina set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the willow leaves rustled. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Gina and Farmer Meg. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the wall. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Gina grinned. "Why did the duck go to the doctor?" she asked. "For his bill," said Farmer Meg.
+
+30. "Now for the tour," said Farmer Meg. Beside the pond stood a sign. Gina read it aloud. "Duck Pond," she read. "Every duck on it is called Dolly," said Farmer Meg. "Even the ones who have only just come home." Then Farmer Meg opened the little gate. Bob and everybody went through, and Farmer Meg shut it behind them. She led Gina back through the orchard, past the signpost, towards the hen house.
+
+31. Next they came to the hen house. Gina read the sign aloud. "Hen House," she read. "Every hen is Dolly," said Farmer Meg. One hen inside clucked, as if she agreed.
+
+32. Then they came to the tractor shed. Gina read the sign aloud. "Tractor Shed," she read. "The tractor is not called Dolly," said Farmer Meg. "The tractor is called Tractor." Gina climbed up and sat in the big tractor seat. "I wanted to do this all along," she said. Farmer Meg laughed. Gina had sat on the tractor at last.
+
+33. Last they came back to the big red barn. Gina read the sign aloud. "Big Barn," she read. Hens pecked round the barn door. From the barn door, Gina counted the sheep in the field. "Thirty-one," she said. "Every one of them called Dolly," said Farmer Meg.
+
+34. Farmer Meg shook hands with everyone. "Do not count your chickens before they hatch," said Farmer Meg. Gina counted the hens pecking round the barn door anyway. "Goodbye, and thank you for finding the duckling," said Farmer Meg. "Come back soon." "Goodbye, Farmer Meg, and thank you," said Gina. Bob barked goodbye. "Bob is called Dolly too," said Farmer Meg, "but only on Sundays."
+
+35. At the car, Gina took off her wellies and put them in the boot. Gina took the car key from her pocket and drove home. At home there was tea, and toast, and jam.
+
+36. Later, Gina put on her pyjamas, climbed into bed, and switched off the lamp. She thought about seven ducklings in a row. She thought about the footprints shimmering, just for a moment. She wondered where the magic had come from today. There was nobody to say it to. She put one finger to her lips, and smiled.
+
+37. Goodnight, Gina.
+
+---
+
+
+palace2c2a — palace2c2a
+Frankie, Flora and the Lost Duckling
+
+1. Frankie and Flora were identical twins, and both girls were eight. Frankie wore a red jumper, and Flora wore a blue jumper. They were staying at Papa's house for the weekend. Papa was looking after them. Papa wore his long dark coat. Some people suspected that Papa might be a wizard. Nobody had ever proved it.
+
+2. Gina had been invited for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+3. After breakfast on Saturday, Papa read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then he folded it into his pocket. Not long ago, Frankie and Flora had written a letter to the Queen. The Queen had written back, and invited the grown-ups too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+4. Frankie wanted to see the guards at the throne room doors, close up. Flora wanted to sit on the throne. Gina wanted to count the palace windows. Papa wanted to taste a royal biscuit.
+
+5. They caught the bus to the palace. Papa bought the tickets, showed them to the driver, and put them in his pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+6. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Frankie.
+
+7. "Would anybody like a cup of tea?" asked the Queen. Flora said that they had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+8. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Frankie knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Frankie.
+
+9. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+10. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with them, and the duckling waddled behind.
+
+11. Frankie and Flora made up a song for the duckling. Flora sang the first line alone. Frankie joined in for the second line.
+
+12. "Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+13. Everybody set off across the palace courtyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+14. Flora looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+15. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up. Flora did not stop to ask about the throne.
+
+16. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Papa clicked his fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the lake. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Papa read them aloud. "Mummy," he read. "Throne Room."
+
+21. Flora looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Frankie.
+
+22. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+23. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+24. Flora looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+25. The duckling sat down, tired out. Papa lifted it gently in both hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Papa set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Flora.
+
+30. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led them back through the maze to the rose garden. Papa read the sign aloud. "Rose Garden," he read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+31. Next they came to a pair of tall golden doors. Papa read the sign aloud. "Throne Room," he read. Two more guards stood by the doors in their tall furry hats. One of them gave Frankie a tiny wink. Frankie had seen the guards close up, just as she had wanted.
+
+32. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Flora sat on the throne, just for a moment. It was very comfy. Flora had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+33. Then they came to the royal kitchen. Papa read the sign aloud. "Royal Kitchen," he read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen. The cook gave Papa a royal biscuit, and Papa ate it. It was crumbly and sweet, just as he had hoped.
+
+34. Last they came back to the fountain, where they had started. Papa read the sign aloud. "Fountain," he read. From the fountain, Gina counted every window in the long palace front. "Two hundred and twelve," she said. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+35. The Queen straightened her crown. Then she walked with them to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Frankie and Flora.
+
+36. They took the bus home. Papa showed the tickets to the driver and put them back in his pocket. At Papa's gate, everybody said goodbye to Gina, and she went home. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+37. Later, Frankie and Flora put on their pyjamas and climbed into bed. Papa switched off the lamp. In the dark, Flora whispered, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Frankie and Flora closed their eyes as he finished.
+
+38. Goodnight, Frankie and Flora.
+
+---
+
+palace2c1a — palace2c1a
+Frankie, Flora and the Lost Duckling
+
+1. Frankie and Flora were identical twins, and both girls were eight. Frankie wore a red jumper, and Flora wore a blue jumper. They were staying at Gina's house for the weekend. Gina was looking after them.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it. She counted stairs, buttons, and the rings on her fingers.
+
+3. After breakfast on Saturday, Gina read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then she folded it into the pocket of her black dress. Not long ago, Frankie and Flora had written a letter to the Queen. The Queen had written back! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+4. Frankie wanted to see the guards at the throne room doors, close up. Flora wanted to sit on the throne. Gina wanted to count the palace windows.
+
+5. They caught the bus to the palace. Gina bought the tickets, showed them to the driver, and put them in her pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+6. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Frankie.
+
+7. "Would anybody like a cup of tea?" asked the Queen. Flora said that they had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+8. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Frankie knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Frankie.
+
+9. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+10. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with them, and the duckling waddled behind.
+
+11. Frankie and Flora made up a song for the duckling. Flora sang the first line alone. Frankie joined in for the second line.
+
+12. "Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+13. Everybody set off across the palace courtyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+14. Flora looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+15. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up. Flora did not stop to ask about the throne.
+
+16. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Gina clicked her fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the lake. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Gina read them aloud. "Mummy," she read. "Throne Room."
+
+21. Flora looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Frankie.
+
+22. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+23. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+24. Flora looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+25. The duckling sat down, tired out. Gina lifted it gently in both hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Gina set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Gina grinned. "Why did the duck go to the doctor?" she asked. "For his bill," said Flora.
+
+30. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led them back through the maze to the rose garden. Gina read the sign aloud. "Rose Garden," she read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+31. Next they came to a pair of tall golden doors. Gina read the sign aloud. "Throne Room," she read. Two more guards stood by the doors in their tall furry hats. One of them gave Frankie a tiny wink. Frankie had seen the guards close up, just as she had wanted.
+
+32. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Flora sat on the throne, just for a moment. It was very comfy. Flora had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+33. Then they came to the royal kitchen. Gina read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+34. Last they came back to the fountain, where they had started. Gina read the sign aloud. "Fountain," she read. From the fountain, Gina counted every window in the long palace front. "Two hundred and twelve," she said. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+35. The Queen straightened her crown. Then she walked with them to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Frankie and Flora.
+
+36. They took the bus home. Gina showed the tickets to the driver and put them back in the pocket of her black dress. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+37. Later, Frankie and Flora put on their pyjamas and climbed into bed. Gina switched off the lamp. In the dark, Frankie whispered, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. Frankie and Flora closed their eyes as she finished.
+
+38. Goodnight, Frankie and Flora.
+
+---
+
+palace1c2a — palace1c2a
+Frankie and the Lost Duckling
+
+1. Frankie was eight, and she wore a red jumper. She was staying at Papa's house for the weekend. Papa was looking after her. Papa wore his long dark coat. Some people suspected that Papa might be a wizard. Nobody had ever proved it.
+
+2. Gina had been invited for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+3. After breakfast on Saturday, Papa read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then he folded it into his pocket. Not long ago, Frankie had written a letter to the Queen. The Queen had written back, and invited the grown-ups too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+4. Frankie wanted to see the guards at the throne room doors, close up. She also wanted to sit on the throne. Gina wanted to count the palace windows. Papa wanted to taste a royal biscuit.
+
+5. They caught the bus to the palace. Papa bought the tickets, showed them to the driver, and put them in his pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+6. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Frankie.
+
+7. "Would anybody like a cup of tea?" asked the Queen. Frankie said that they had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+8. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Frankie knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Frankie.
+
+9. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+10. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with them, and the duckling waddled behind.
+
+11. Frankie made up a song for the duckling. Frankie sang the first line, and the duckling peeped along.
+
+12. "Waddle, waddle, quack, quack, quack," sang Frankie. "We will find your mummy and bring you back!"
+
+13. Everybody set off across the palace courtyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+14. Papa looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+15. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up, or stop to ask about the throne.
+
+16. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Papa clicked his fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the lake. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Papa read them aloud. "Mummy," he read. "Throne Room."
+
+21. Frankie looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Papa.
+
+22. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+23. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+24. Frankie looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+25. The duckling sat down, tired out. Papa lifted it gently in both hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Papa set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Frankie. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Frankie.
+
+30. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led them back through the maze to the rose garden. Papa read the sign aloud. "Rose Garden," he read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+31. Next they came to a pair of tall golden doors. Papa read the sign aloud. "Throne Room," he read. Two more guards stood by the doors in their tall furry hats. One of them gave Frankie a tiny wink. Frankie had seen the guards close up, just as she had wanted.
+
+32. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Frankie sat on the throne, just for a moment. It was very comfy. Frankie had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+33. Then they came to the royal kitchen. Papa read the sign aloud. "Royal Kitchen," he read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen. The cook gave Papa a royal biscuit, and Papa ate it. It was crumbly and sweet, just as he had hoped.
+
+34. Last they came back to the fountain, where they had started. Papa read the sign aloud. "Fountain," he read. From the fountain, Gina counted every window in the long palace front. "Two hundred and twelve," she said. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+35. The Queen straightened her crown. Then she walked with them to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Frankie.
+
+36. They took the bus home. Papa showed the tickets to the driver and put them back in his pocket. At Papa's gate, everybody said goodbye to Gina, and she went home. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+37. Later, Frankie put on her pyjamas and climbed into bed. Papa switched off the lamp. In the dark, Frankie whispered, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Frankie closed her eyes as he finished.
+
+38. Goodnight, Frankie.
+
+---
+
+palace2c — palace2c
+Frankie, Flora and the Lost Duckling
+
+1. Frankie and Flora were identical twins, and both girls were eight. Frankie wore a red jumper, and Flora wore a blue jumper. They lived with their grown-ups in a town, just round the corner from the palace.
+
+2. That Saturday morning was the day. Not long ago, Frankie and Flora had written a letter to the Queen. The Queen had written back! Her letter said to come today, and to meet her by the fountain. She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning. After breakfast, Frankie and Flora were ready to go.
+
+3. Frankie wanted to see the guards at the throne room doors, close up. Flora wanted to sit on the throne. Before they left, they told their grown-ups exactly where they were going. They said they would come straight home after the tour.
+
+4. Frankie and Flora walked round the corner to the palace gates. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. They walked along the path to the fountain.
+
+5. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Frankie.
+
+6. "Would anybody like a cup of tea?" asked the Queen. Flora said that they had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+7. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Frankie knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Frankie.
+
+8. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+9. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with them, and the duckling waddled behind.
+
+10. Frankie and Flora made up a song for the duckling. Flora sang the first line alone. Frankie joined in for the second line.
+
+11. "Waddle, waddle, quack, quack, quack," sang Flora. "We will find your mummy and bring you back!" sang Frankie and Flora together.
+
+12. Everybody set off across the palace courtyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+13. Flora looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+14. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up. Flora did not stop to ask about the throne.
+
+15. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+16. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Nobody could count them all.
+
+17. Flora clicked her fingers once, without meaning to. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Flora pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+18. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora again. "We will find your mummy and bring you back!"
+
+19. They followed the prints towards the lake. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Frankie read them aloud. "Mummy," she read. "Throne Room."
+
+20. Flora looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Frankie.
+
+21. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+22. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+23. Flora looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+24. The duckling sat down, tired out. Frankie lifted it gently in cupped hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Frankie set the duckling down on the bank.
+
+25. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+26. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Frankie counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+27. "Waddle, waddle, quack, quack, quack," sang Frankie and Flora. "You got your mummy back!"
+
+28. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Frankie grinned at Flora. "Why did the duck go to the doctor?" she asked. "For his bill," said Flora.
+
+29. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led them back through the maze to the rose garden. Frankie read the sign aloud. "Rose Garden," she read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+30. Next they came to a pair of tall golden doors. Frankie read the sign aloud. "Throne Room," she read. Two more guards stood by the doors in their tall furry hats. One of them gave Frankie a tiny wink. Frankie had seen the guards close up, just as she had wanted.
+
+31. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Flora sat on the throne, just for a moment. It was very comfy. Flora had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+32. Then they came to the royal kitchen. Frankie read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+33. Last they came back to the fountain, where they had started. Frankie read the sign aloud. "Fountain," she read. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+34. The Queen straightened her crown. Then she walked with them to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Frankie and Flora.
+
+35. Frankie and Flora walked back round the corner to their house. At home their grown-ups had tea ready, and nobody wanted another cup for a very long time.
+
+36. Later, Frankie and Flora put on their pyjamas and climbed into their beds, side by side. Their grown-ups switched off the lamp and left them in the dark. "I wonder where the magic came from today," Frankie whispered. Flora was quiet for a long moment. "I wonder too," she whispered at last. Neither of them could explain the shimmering footprints.
+
+37. Goodnight, Frankie. Goodnight, Flora.
+
+---
+
+palace1c1a — palace1c1a
+Frankie, Gina and the Lost Duckling
+
+1. Frankie was eight, and she wore a red jumper. She lived with her grown-ups in a town not far from the palace. That weekend, Gina was staying at Frankie's house. Gina was looking after Frankie.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it. She counted stairs, buttons, and the rings on her fingers.
+
+3. After breakfast on Saturday, Gina read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then she folded it into the pocket of her black dress. Not long ago, Frankie had written a letter to the Queen. The Queen had written back, and invited Gina too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+4. Frankie wanted to see the guards at the throne room doors, close up. She also wanted to sit on the throne. Gina wanted to count the palace windows.
+
+5. They caught the bus to the palace. Gina bought the tickets, showed them to the driver, and put them in her pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+6. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Frankie.
+
+7. "Would anybody like a cup of tea?" asked the Queen. Frankie said that they had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+8. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Frankie knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Frankie.
+
+9. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+10. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with them, and the duckling waddled behind.
+
+11. Frankie made up a song for the duckling. Frankie sang the first line, and the duckling peeped along. Gina and the Queen joined in the next line.
+
+12. "Waddle, waddle, quack, quack, quack," sang Frankie, Gina and the Queen. "We will find your mummy and bring you back!"
+
+13. Everybody set off across the palace courtyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+14. Gina looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+15. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up, or stop to ask about the throne.
+
+16. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+17. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Gina clicked her fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Frankie again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the lake. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Gina read them aloud. "Mummy," she read. "Throne Room."
+
+21. Frankie looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Gina.
+
+22. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+23. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+24. Frankie looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+25. The duckling sat down, tired out. Gina lifted it gently in both hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Gina set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Frankie, Gina and the Queen. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Gina grinned. "Why did the duck go to the doctor?" she asked. "For his bill," said Frankie.
+
+30. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led them back through the maze to the rose garden. Gina read the sign aloud. "Rose Garden," she read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+31. Next they came to a pair of tall golden doors. Gina read the sign aloud. "Throne Room," she read. Two more guards stood by the doors in their tall furry hats. One of them gave Frankie a tiny wink. Frankie had seen the guards close up, just as she had wanted.
+
+32. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Frankie sat on the throne, just for a moment. It was very comfy. Frankie had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+33. Then they came to the royal kitchen. Gina read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+34. Last they came back to the fountain, where they had started. Gina read the sign aloud. "Fountain," she read. From the fountain, Gina counted every window in the long palace front. "Two hundred and twelve," she said. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+35. The Queen straightened her crown. Then she walked with them to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Frankie.
+
+36. They took the bus home. Gina showed the tickets to the driver and put them back in the pocket of her black dress. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+37. Later, Gina tucked Frankie into bed and switched off the lamp. In the dark, Frankie whispered, "Gina, where did the magic come from today?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. Frankie closed her eyes as she finished.
+
+38. Goodnight, Frankie.
+
+---
+
+palace2a — palace2a
+Gina, Papa and the Lost Duckling
+
+1. Papa lived in a house at the end of the lane. Papa wore his long dark coat. Some people suspected that Papa might be a wizard. Nobody had ever proved it. That weekend, Gina had come to stay with him. Her bag stood in the spare room.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+3. After breakfast on Saturday, Papa read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then he folded it into his pocket. Not long ago, Papa and Gina had written a letter to the Queen. The Queen had written back! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+4. Gina wanted to count the palace windows. Papa wanted to sit on the throne.
+
+5. They caught the bus to the palace. Papa bought the tickets, showed them to the driver, and put them in his pocket. At the palace gates, everybody got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Everybody walked along the path to the fountain.
+
+6. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Papa.
+
+7. "Would anybody like a cup of tea?" asked the Queen. Papa said that they had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+8. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Papa knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Papa.
+
+9. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+10. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with them, and the duckling waddled behind.
+
+11. Gina made up a song for the duckling. She counted the beat on her fingers. Papa joined in for the second line, deep and rather out of tune.
+
+12. "Waddle, waddle, quack, quack, quack," sang Gina. "We will find your mummy and bring you back!" sang Papa and Gina together.
+
+13. Everybody set off across the palace courtyard, and the duckling waddled after them. Papa cupped both hands round his mouth. "Mummy Duck!" he called. The fountain splashed and splashed. Nobody else answered.
+
+14. Gina looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+15. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Gina did not stop to count the windows. Papa did not stop to ask about the throne.
+
+16. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Papa spotted a feather on the ground. The feather was brown, with one white stripe. Papa picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Papa put the feather back exactly where it had been found.
+
+17. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+18. Papa clicked his fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Gina pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+19. "Waddle, waddle, quack, quack, quack," sang Papa and Gina again. "We will find your mummy and bring you back!"
+
+20. They followed the prints towards the lake. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Papa read them aloud. "Mummy," he read. "Throne Room."
+
+21. Papa looked back towards the palace with longing. "Throne Room can wait," he said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said Gina.
+
+22. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+23. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+24. Gina looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+25. The duckling sat down, tired out. Papa lifted it gently in both hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Papa set the duckling down on the bank.
+
+26. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+27. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+28. "Waddle, waddle, quack, quack, quack," sang Papa and Gina. "You got your mummy back!"
+
+29. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Gina.
+
+30. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led them back through the maze to the rose garden. Papa read the sign aloud. "Rose Garden," he read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+31. Next they came to a pair of tall golden doors. Papa read the sign aloud. "Throne Room," he read. Two more guards stood by the doors in their tall furry hats.
+
+32. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Papa sat on the throne, just for a moment. It was very comfy. Papa had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+33. Then they came to the royal kitchen. Papa read the sign aloud. "Royal Kitchen," he read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+34. Last they came back to the fountain, where they had started. Papa read the sign aloud. "Fountain," he read. From the fountain, Gina counted every window in the long palace front. "Two hundred and twelve," she said. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+35. The Queen straightened her crown. Then she walked with them to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Papa and Gina.
+
+36. They took the bus home. Papa showed the tickets to the driver and put them back in his pocket. By teatime they were home. Nobody wanted another cup of tea for a very long time.
+
+37. At bedtime, Papa and Gina stood together on the landing. "Papa," Gina whispered sleepily. "Where did the magic come from today?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Then they went to their bedrooms.
+
+38. Goodnight, Gina and Papa.
+
+---
+
+palace1c — palace1c
+Frankie and the Lost Duckling
+
+1. Frankie was eight, and she wore a red jumper. She lived with her grown-ups in a town, just round the corner from the palace. She loved exploring, and made up songs wherever she went.
+
+2. That Saturday morning was the day. Not long ago, Frankie had written a letter to the Queen. The Queen had written back! Her letter said to come today, and to meet her by the fountain. She would show her round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning. After breakfast, Frankie was ready to go.
+
+3. Frankie wanted to see the guards at the throne room doors, close up. She also wanted to sit on the throne. Before she left, she told her grown-ups exactly where she was going. She said she would come straight home after the tour.
+
+4. Frankie walked round the corner to the palace gates. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. She walked along the path to the fountain.
+
+5. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Frankie.
+
+6. "Would anybody like a cup of tea?" asked the Queen. Frankie said that she had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+7. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Frankie knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Frankie.
+
+8. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+9. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with her, and the duckling waddled behind.
+
+10. Frankie made up a song for the duckling. Frankie sang the first line, and the duckling peeped along. The Queen joined in the next line.
+
+11. "Waddle, waddle, quack, quack, quack," sang Frankie and the Queen. "We will find your mummy and bring you back!"
+
+12. Everybody set off across the palace courtyard, and the duckling waddled after them. Frankie cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+13. The Queen looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+14. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Frankie did not stop to look at the guards close up, or stop to ask about the throne.
+
+15. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Frankie spotted a feather on the ground. The feather was brown, with one white stripe. Frankie picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Frankie put the feather back exactly where it had been found.
+
+16. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Nobody could count them all.
+
+17. Frankie clicked her fingers once, without thinking. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Frankie pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+18. "Waddle, waddle, quack, quack, quack," sang Frankie again. "We will find your mummy and bring you back!"
+
+19. Frankie followed the prints towards the lake, with the Queen and the duckling behind her. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Frankie read them aloud. "Mummy," she read. "Throne Room."
+
+20. Frankie looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said the Queen.
+
+21. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+22. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+23. Frankie looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+24. The duckling sat down, tired out. Frankie lifted it gently in cupped hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Frankie set the duckling down on the bank.
+
+25. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+26. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Frankie counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+27. "Waddle, waddle, quack, quack, quack," sang Frankie and the Queen. "You got your mummy back!"
+
+28. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. The Queen laughed. "Why did the duck go to the doctor?" she asked. "For his bill," said Frankie.
+
+29. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led her back through the maze to the rose garden. Frankie read the sign aloud. "Rose Garden," she read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+30. Next they came to a pair of tall golden doors. Frankie read the sign aloud. "Throne Room," she read. Two more guards stood by the doors in their tall furry hats. One of them gave Frankie a tiny wink. Frankie had seen the guards close up, just as she had wanted.
+
+31. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Frankie sat on the throne, just for a moment. It was very comfy. Frankie had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+32. Then they came to the royal kitchen. Frankie read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+33. Last they came back to the fountain, where they had started. Frankie read the sign aloud. "Fountain," she read. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+34. The Queen straightened her crown. Then she walked with her to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Frankie.
+
+35. Frankie walked back round the corner to her house. At home her grown-ups had tea ready, and nobody wanted another cup for a very long time.
+
+36. Later, Frankie put on her pyjamas and climbed into bed. Her grown-ups switched off the lamp and left her in the dark. She thought about seven ducklings in a row. She thought about the footprints shimmering, just for a moment. She wondered where the magic had come from today. She put one finger to her lips, and smiled.
+
+37. Goodnight, Frankie.
+
+---
+
+palace1a — palace1a
+Gina and the Lost Duckling
+
+1. Gina lived in a house at the end of the lane. Gina wore a black dress. She was pretty and slim, with curly brown hair. Gina was very clever, especially at counting. Some people suspected that Gina might be a witch. Nobody had ever proved it.
+
+2. After breakfast on Saturday, Gina read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then she folded it into the pocket of her black dress. Not long ago, Gina had written a letter to the Queen. The Queen had written back! She would show her round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.
+
+3. Gina wanted to count the palace windows. She also wanted to sit on the throne.
+
+4. Gina caught the bus to the palace. She bought a ticket, showed it to the driver, and put it in her pocket. At the palace gates, she got off. Two guards in tall furry hats stood very still beside the gates. The guards opened the gates. Gina walked along the path to the fountain.
+
+5. The Queen was waiting by the fountain. She was small and smiling, and her crown sat slightly crooked. "Welcome to my palace," she said. "Thank you, Your Majesty," said Gina.
+
+6. "Would anybody like a cup of tea?" asked the Queen. Gina said that she had only just had breakfast. "Then I shall ask again later," said the Queen.
+
+7. Before anyone could move, a peep came from under a bench by the fountain. The peep came again, louder. Gina knelt down and peeped under the bench. A duckling sat underneath, all alone. The duckling waddled out to Gina.
+
+8. "We were all walking together in the palace garden," peeped the duckling. "I chased a butterfly over the rose garden wall. When I turned round, Mummy and the other six had gone. I hid under the bench and waited."
+
+9. The Queen straightened her crown. "No tour yet," she said. "We search first, and the tour comes after. The footprints will tell us where your family went." The Queen came with her, and the duckling waddled behind.
+
+10. Gina made up a song for the duckling. She counted the beat on her fingers.
+
+11. "Waddle, waddle, quack, quack, quack," sang Gina and the Queen. "We will find your mummy and bring you back!"
+
+12. Everybody set off across the palace courtyard, and the duckling waddled after them. Gina cupped both hands round her mouth. "Mummy Duck!" she called. The fountain splashed and splashed. Nobody else answered.
+
+13. The Queen looked behind the rose bushes, by the rose garden wall. A blackbird flew out with a cross chirp. There was no mummy there.
+
+14. They went quickly past the rose garden and the guards at the palace door, slowing so the duckling could waddle behind. Gina did not stop to count the windows.
+
+15. Then they turned back across the courtyard, past the fountain, towards the garden path. The duckling waddled towards the fountain's wet, slippery edge. "No climbing on the fountain," said the Queen. "Even I am not allowed." Beside the garden path, Gina spotted a feather on the ground. The feather was brown, with one white stripe. Gina picked it up and held it out. The duckling stretched its neck towards it. "That is my mummy's feather," it peeped. Gina put the feather back exactly where it had been found.
+
+16. In the soft earth where the garden path began, there were webbed footprints. One set of prints was much bigger than the rest, and it led onward. The duckling prints crossed over each other. Gina counted six little sets of prints beside the big set.
+
+17. Gina clicked her fingers once. The footprints shimmered silver in the earth. Nobody said anything about the shimmering. Gina pointed at the big prints, and at their toes. "The toes point towards the lake," she said.
+
+18. "Waddle, waddle, quack, quack, quack," sang Gina again. "We will find your mummy and bring you back!"
+
+19. Gina followed the prints towards the lake, with the Queen and the duckling behind her. Soon the path split beside a wooden post. Two flat signs were nailed to the post. One path went on towards the lake. The other path went back towards the palace. Gina read them aloud. "Mummy," she read. "Throne Room."
+
+20. Gina looked back towards the palace with longing. "Throne Room can wait," she said. "Mummy first." They took the Mummy path. The little footprints clustered beside the post. The big footprints looped right round it. "Mummy was searching too," said the Queen.
+
+21. The big footprints led on to the tall green hedge of the palace maze. There they stopped. Another brown feather lay in the mud, with the same white stripe. Nobody touched it. The duckling prints ran up to a small gap beside the maze entrance, and vanished through it.
+
+22. The Queen had bent down to look at the feather, and her crown had slipped crooked again. She straightened it. "Listen," she said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. I have watched them from my window for years."
+
+23. Gina looked at the hedge, then at the duckling. "Mummy flew over the hedge," she said. "The other six went through the gap, into the maze. There must be quiet water beyond the maze."
+
+24. The duckling sat down, tired out. Gina lifted it gently in both hands. The Queen knew the way through the maze. She led everybody in through the entrance, and round its turns, left, right, and left again. Small webbed prints crossed the maze path ahead of them. They came out through the far arch, and there lay the quiet corner of the palace lake, under a weeping willow. Gina set the duckling down on the bank.
+
+25. The duckling peeped as loudly as it could. For a moment, only the lake water lapped the bank. Then a quack came from across the water. Six ducklings paddled out behind their mummy.
+
+26. The duckling raced down the bank and splashed in. Mummy Duck gathered every duckling close. Gina counted the six ducklings, then the lost one. "Seven," she said. "Everybody home."
+
+27. "Waddle, waddle, quack, quack, quack," sang Gina and the Queen. "You got your mummy back!"
+
+28. "I walked round the signpost looking for my little one," said Mummy Duck. "Then the other six went through the gap, and I flew over the hedge. I landed here, where the water is quiet, and called and called." Mummy Duck thanked everybody. Gina grinned. "Why did the duck go to the doctor?" she asked. "For his bill," said the Queen.
+
+29. "Now for the tour," said the Queen. "But first, would the ducks like a cup of tea?" The ducks did not want any tea. The Queen led her back through the maze to the rose garden. Gina read the sign aloud. "Rose Garden," she read. "Would anybody like a cup of tea?" asked the Queen. The roses were red and pink and white, and the blackbird chirped at them again. Everybody shook their heads.
+
+30. Next they came to a pair of tall golden doors. Gina read the sign aloud. "Throne Room," she read. Two more guards stood by the doors in their tall furry hats.
+
+31. The throne was red and gold, and very big. "Would you like to sit on it?" asked the Queen. Gina sat on the throne, just for a moment. It was very comfy. Gina had sat on the throne at last. "Would anybody like a cup of tea?" asked the Queen. Everybody shook their heads again.
+
+32. Then they came to the royal kitchen. Gina read the sign aloud. "Royal Kitchen," she read. The cook stood beside a teapot and a row of cups. "Would anybody like a cup of tea?" asked the Queen. Now everybody was thirsty, so everybody said yes. The Queen poured tea for everybody, and last of all for herself. Everybody drank their tea, then helped to carry the cups to the sink. "Many hands make light work," said the Queen.
+
+33. Last they came back to the fountain, where they had started. Gina read the sign aloud. "Fountain," she read. From the fountain, Gina counted every window in the long palace front. "Two hundred and twelve," she said. The bench stood empty, and the fountain splashed and splashed. The Queen's crown had slipped crooked again.
+
+34. The Queen straightened her crown. Then she walked with her to the palace gates. "Goodbye," said the Queen, "and thank you for finding our lost duckling." "Goodbye, Your Majesty, and thank you," said Gina.
+
+35. Gina took the bus home. She showed her ticket to the driver and put it back in the pocket of her black dress. By teatime she was home. Nobody wanted another cup of tea for a very long time.
+
+36. Later, Gina put on her pyjamas, climbed into bed, and switched off the lamp. She thought about seven ducklings in a row. She thought about the footprints shimmering, just for a moment. She wondered where the magic had come from today. There was nobody to say it to. She put one finger to her lips, and smiled.
+
+37. Goodnight, Gina.
+
+---
+
+
+— Claude
