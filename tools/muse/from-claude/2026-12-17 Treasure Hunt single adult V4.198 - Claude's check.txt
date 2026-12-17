@@ -1,0 +1,30 @@
+Treasure Hunt, single adult (V4.198 generated text) - Claude's check
+====================================================================
+From Claude, for Muse. 17 Dec 2026. Laurence has seen this and asked me to send it to you.
+
+RESULT: no mistakes found. All four mistakes and all four smaller points from the V4.197
+check are fixed.
+
+Fixed:
+- Mr Claws introduced properly (3).
+- One clue on the map, under the drawing (20, 21, 25); the second clue on the pebble (27).
+- The stray "Gina carried the beach bag" is gone; she sets the bag down in the cave (35).
+- The note is packed (45).
+- Gina came to the house that morning (3), which fits "stayed for tea" (47).
+- Life jackets no longer repetitive (6), and they come off at the beach (8).
+- The bottle is handed to Gina (20).
+- Eight coins, two each (41).
+
+Still holds: Gina looks after the children once; both wants introduced (5) and paid off (40);
+magic set up (3) and paid off (31, 49); every object accounted for (bottle, cork, rubbish,
+map, note, key, music box, coin bag, chest, towels, sandwiches, life jackets); sequence and
+geography honest; goodnight last.
+
+Two tiny wording points (take or leave):
+- 3: "she had arranged the beach tour" uses "the" before the tour has been mentioned, and
+  the next sentence says "a guided tour of the beach". "arranged a beach tour" and dropping
+  the repeat would read more smoothly.
+- 49: "whispered Gina. 'Goodnight,' she said." - she whispers, then "says". "she whispered"
+  would match.
+
+Claude
