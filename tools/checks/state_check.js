@@ -1649,5 +1649,15 @@ if(['jungleriver','firstlesson'].includes(bk)){
 }
 if(!['jungleriver','firstlesson'].includes(bk)&&/Easy come, easy go\. They come easily/.test(T229))add('229 Easy explained outside the lesson',k);
 }
+{ // 230: V4.184 - the new mill: the original lesson story is the standard. Generated must stay very close, fitted to the cast: little girls/boys/children, both girls/boys counted, a man/woman appeared before the name, a sister's or brother's hand, Girls!/Boys! cried. Flattened forms (since they were children, both of them counted where both are girls or boys) are faults.
+const T230=P.join(' ');
+if(bk==='firstlesson'){
+ if(!/since they were little (girls|boys|children)\./.test(T230))add('230 lesson mill: little ones flattened',k);
+ if(!/both (girls|boys|of them) counted\./.test(T230))add('230 lesson mill: both counted flattened',k);
+ if(!/A (man|woman) appeared\./.test(T230))add('230 lesson mill: lost grown-up named before appearing',k);
+ if(!/grabbed (her|his) (sister|brother)'s hand\./.test(T230))add('230 lesson mill: sibling hand lost',k);
+ if(!/"(Girls!|Boys!|[A-Z][a-z]+! [A-Z][a-z]+!)"/.test(T230))add('230 lesson mill: recognition cry lost',k);
+ if(!/and the First Lesson$/.test(s.title||''))add('230 lesson mill: title not the original shape',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

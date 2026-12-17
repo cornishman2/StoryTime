@@ -3909,11 +3909,11 @@ const KIT_LITTLE = {
         firstlesson: {   // V4.183: Laurence's future lesson (2026-12-16), the jungle story's pair, twenty-five years on. Same special cast. Here the Easy is explained, in the lesson, by the witch herself - the childhood stories still never explain it.
             label: "The First Lesson",
             emoji: "🪄",
-            title: "The First Lesson",
+            title: "{A}, {B} and the First Lesson",   // V4.184: the mill - the original title, fitted to the children
             special183: true,
             part: "The first lesson?",
             paras183: [
-                "Once upon a time there were {youngOnes} called {A} and {B}. Twenty-five years had passed since they were children. They had jobs and homes of their own. But some things had not changed at all.",
+                "Once upon a time there were {youngOnes} called {A} and {B}. Twenty-five years had passed since they were {littleOnes}. They had jobs and homes of their own. But some things had not changed at all.",
                 "{W} had not changed. {Wstock} {A} and {B} had worked that out years ago.",
                 "One wet Thursday evening, {W} asked them to meet {Whim} in an empty classroom. Rain tapped on the windows. {Wjacket}On the teacher's table lay a wand. Beside it lay a pencil and an apple.",
                 "\"You know I am special,\" said {W}. \"You have known for a long time.\" {WHe} looked at {A}. Then {Whe} looked at {B}. \"What you do not know is that you are too.\"",
@@ -3926,13 +3926,13 @@ const KIT_LITTLE = {
                 "\"We call things like that Easys,\" said {W}. \"Easy come, easy go. They come easily, and they go easily. An Easy does not need a wand to disappear. It does not need a wand to come back either. Easys do what they want.\"",
                 "\"Then how did you bring them here?\" asked {A}. {W} smiled. \"I asked very politely. And I pointed in the right direction.\" {WHe} held out the wand. \"Your turn.\"",
                 "{A} took the wand first. {AHe} pointed it at the pencil on the table. POP! The pencil vanished. {AHe} counted one, two under {Ahis} breath. POP! The pencil was back, rolling towards {B}.",
-                "\"Two seconds,\" said {W}. \"Very good. Now {B}.\" {B} pointed the wand at the apple. POP! The apple vanished. This time, both of them counted. POP! The apple came back with a leaf on top.",
+                "\"Two seconds,\" said {W}. \"Very good. Now {B}.\" {B} pointed the wand at the apple. POP! The apple vanished. This time, {bothOnes} counted. POP! The apple came back with a leaf on top.",
                 "\"It did not have a leaf before,\" said {B}. \"Easys do what they want,\" said {W}. \"Even when a witch is helping.\" {A} laughed. Then {Ahe} stopped laughing.",
                 "{AHe} was looking at Mr Buttons. \"All those years,\" {Ahe} said. \"Where was he?\" \"Travelling,\" said {W}. \"He was never gone for good. He was only on his way here.\"",
                 "The rain had stopped. The classroom was very quiet. {W} took back the wand. \"I have one more thing to show you,\" {Whe} said.",
-                "{WHe} pointed the wand at the empty space beside the table. As the wand went POP, {W} clicked {Whis} fingers. {L} appeared. {LHe} stood blinking in the classroom light.",
-                "{A} made a small sound. {B} grabbed {A}'s hand. {A} started to cry. \"{L}?\" {Ahe} said. \"{L}, we thought you had died. You disappeared that day in the jungle.\"",
-                "{L} looked at {A}. {LHe} looked at {B}. Slowly, {Lhe} began to recognise them. \"{A}! {B}!\" {Lhe} said. \"You are all grown up!\" Then {L} started to cry too.",
+                "{WHe} pointed the wand at the empty space beside the table. As the wand went POP, {W} clicked {Whis} fingers. {Lappeared}. {LHe} stood blinking in the classroom light.",
+                "{A} made a small sound. {B} grabbed {siblingHand}. {A} started to cry. \"{L}?\" {Ahe} said. \"{L}, we thought you had died. You disappeared that day in the jungle.\"",
+                "{L} looked at {A}. {LHe} looked at {B}. Slowly, {Lhe} began to recognise them. \"{cryOut}\" {Lhe} said. \"You are all grown up!\" Then {L} started to cry too.",
                 "{A} and {B} ran to {Lhim}. {LHe} hugged them both at once. Mr Buttons was squashed between them. Nobody minded. For a long time, nobody said anything at all.",
                 "At last, {L} turned to {W}. {LHis} voice was shaky. \"{W},\" {Lhe} said. \"What happened?\" {W} put {Whis} finger to {Whis} lips. \"Perhaps it was a witch,\" {Whe} whispered.",
                 "Goodnight, {A}. Goodnight, {B}. Goodnight, {L}."
