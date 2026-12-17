@@ -1384,6 +1384,8 @@ const KIT_LITTLE = {
             alien: "Make the beep, boop sounds together. Pause, and let them answer the star with you.",
             teddy: "Read the searching words slowly. Pause, and let them call out with you.",
             treasure: "Read the clue words slowly. Pause before each clue is solved. Let them guess first.",
+            jungleriver: "Read the bridge part slowly. Let them join in with the words: \"Hold tight. Look up. One step at a time.\" Do not explain the click. The goodnight comes last.",
+            firstlesson: "Read each POP with a little jump in your voice. Pause before Mr Buttons appears. Let them guess what has come back. Whisper the last line really quietly. The goodnight comes last.",
             generic: "Read the repeated words slowly. Pause, and let them join in where they can.",
             join: "Pause at the special words. Let them say those words with you, every time.",
             asks: "Pause at each question. Give them time to answer before you read on.",
@@ -1392,6 +1394,8 @@ const KIT_LITTLE = {
             // V4.157: RESEARCH C - one recall or distancing prompt for tomorrow's reread (dialogic reading: recall and distancing suit ages 4-5), fitted to the adventure, in the parent note only. Tonight's first reading is not interrupted with questions; the prompt is saved for tomorrow. No name that may not stand in this telling, and never a mention of an Easy.
             tomorrow_teddy: "Have you ever lost a favourite toy? Where did you look first?",
             tomorrow_treasure: "If you had a treasure map, where would yours lead?",
+            tomorrow_jungleriver: "What words would you say to help someone cross a bridge?",
+            tomorrow_firstlesson: "If a lost toy came back, which one would you choose?",
             tomorrow_duckling: "How did they find the duckling in the end?",
             tomorrow_lullaby: "Can you sing the notes back, lower and longer each time?",
             tomorrow_trick: "How did they get past in the end?",
@@ -3846,6 +3850,93 @@ const KIT_LITTLE = {
                     "a tiny sparkle of starlight, shining through the clouds"
                 ]
             }}
+        },
+        jungleriver: {   // V4.183: Laurence's jungle sacrifice story (2026-12-16), placed in the engine so the characters can be changed. A special story: it needs two children, a second grown-up who is lost, and a witch-kind grown-up who saves the day and explains nothing. The engine builds it only when that cast is chosen (specialCast183); it is never picked for you and never forced on the wrong cast. {W} is the witch, {L} is the grown-up who is lost.
+            label: "The River in the Jungle",
+            emoji: "🌴",
+            title: "The River in the Jungle",
+            special183: true,
+            part: "Holding the bridge?",
+            paras183: [
+                "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town. But this story happened far away from home.",
+                "{L} had taken them to see a jungle waterfall. {W} had come too. {WHe} had promised to help look after them. {WHe} wore a {Wdress} and strong boots. Some people thought {Whe} might be a witch. {W} would not say, but magic seemed to follow {Whim}.",
+                "The jungle was hot and green and noisy. Monkeys shouted in the trees. Bright birds flashed between the leaves. The path smelled of rain and warm earth.",
+                "{L} carried the map. {A} carried the water bottle. {B} carried a notebook for drawing anything interesting. {W} carried sandwiches, because explorers get hungry.",
+                "They crossed a rope bridge over a deep gorge. Far below them, a river rushed between the rocks. The bridge swayed as they walked. \"Hold tight,\" said {L}. \"Look up. One step at a time.\"",
+                "{A} and {B} said it with {Lhim}. \"Hold tight. Look up. One step at a time.\" Soon they were safely across. Then they followed the path towards the waterfall.",
+                "The waterfall was taller than a house. White water crashed into a pool below. Spray drifted through the trees and cooled their faces. {B} drew it in {Bhis} notebook. {A} stood with {Ahis} arms wide and laughed. Then they sat on a warm rock and ate {W}'s sandwiches.",
+                "Then {L} looked at the river. It had turned brown. Broken branches were racing past in the water. Rain must have fallen far away in the hills. \"We need to go back now,\" said {L}. \"The river is rising.\"",
+                "They hurried along the path. The monkeys had stopped shouting. The birds had gone quiet. From the gorge came a deep, growing roar.",
+                "When they reached the bridge, they stopped. A fallen branch had smashed three planks near the far end. The ropes were still holding, but the bridge twisted in the wind. Below it, the river had become a torrent.",
+                "{L} tested the first plank with {Lhis} boot. It creaked, but it held. \"{W} first,\" {Lhe} said. \"Then {A}. Then {B}. I will come last.\"",
+                "{W} crossed slowly, holding both ropes. The bridge dipped under {Whis} boots. At the broken planks, {Whe} stepped carefully from one side to the other. At last {Whe} reached the far bank and turned round.",
+                "{A} crossed next. {AHe} did not look down. \"Hold tight,\" {Ahe} whispered. \"Look up. One step at a time.\" {W} caught {Ahis} hand and pulled {Ahim} safely onto the bank.",
+                "{B} was halfway across when there was a sharp crack. One of the side ropes snapped. The bridge twisted sideways, and {B} clung to the planks. \"{L}!\" {Bhe} cried.",
+                "{L} ran onto the bridge. {LHe} caught the two ends of the snapped rope and pulled them together. {LHe} braced {Lhis} boots against the planks and held the bridge steady. \"Crawl past me, {B},\" {Lhe} called. \"Hold tight. Look up. One step at a time.\"",
+                "{B} crawled past {L} on {Bhis} hands and knees. {BHe} crossed the broken planks one by one. {W} reached out and caught {Bhim}. {A} held {W} round the waist so {Whe} would not slip. Together, they pulled {B} onto the bank.",
+                "Now {L} was alone in the middle of the bridge. {LHe} held the snapped rope together with both hands. {LHis} arms were already shaking. If {Lhe} let go, the bridge would twist and fall.",
+                "\"I cannot let go,\" {Lhe} called. Below {Lhim}, the brown water smashed against the rocks. A whole tree rushed past, turning over and over.",
+                "{W} looked along the bank for another rope. There was none. {A} looked for a long branch. Every branch was too short. {B} shouted for help, but nobody answered. There was only the roar of the river.",
+                "Then they heard a deeper sound from upstream. A wall of water was coming round the bend. It carried branches, leaves and white foam. It was moving faster than anyone could run.",
+                "{L} saw it too. {LHe} looked at {A}. {LHe} looked at {B}. Then {Lhe} smiled at them, even though {Lhis} hands were shaking. \"{W},\" {Lhe} called, \"take them up the path. Do not stop. Do not come back.\"",
+                "\"{L}!\" screamed {A}. {B} tried to run towards the bridge. {W} caught both children and held them tightly. They clung to {Whis} {Wdress}. {WHis} face was white. {WHe} was looking only at {L}.",
+                "{L} was still holding the snapped rope together. {LHe} was still smiling for them. The wall of water rushed into the gorge. {W} raised one hand. {WHe} clicked {Whis} fingers.",
+                "POP!",
+                "{L} was gone.",
+                "The water smashed into the bridge. Ropes snapped. Planks flew into the air. The whole bridge tore away and vanished into the torrent. In a few seconds, there was nothing left of it at all.",
+                "{A} and {B} screamed {L}'s name. They screamed it again and again. The river roared back at them. {W} held them while they cried. {WHe} did not let go.",
+                "\"Where is {Lhe}?\" sobbed {B}. \"Where did {L} go?\" {W} looked at the empty gorge. Tears were running down {Whis} face. {WHe} said nothing at all.",
+                "At last, {W} led them up the path. Their legs shook. Their clothes were wet with spray. Every few steps, {A} looked back. There was nobody behind them.",
+                "They reached the camp as the light was fading. {W} made hot drinks. {WHe} wrapped both children in blankets. {WHe} sat between them while they cried themselves quiet.",
+                "{L}'s cup stood beside the fire. Nobody touched it. {LHis} sleeping mat lay empty beside theirs. {B} held {Bhis} notebook against {Bhis} chest. \"{LHe} held the bridge for us,\" {Bhe} whispered.",
+                "\"Yes,\" said {W}. \"{LHe} did.\"",
+                "That night, the children slept in the tent with {W} between them. Whenever one of them woke crying, {W} was already awake. {WHe} held their hands until they slept again.",
+                "In the morning, the rain had stopped. Sunlight shone through the wet leaves. Birds were calling again. The river below the gorge was still high, but it was no longer roaring.",
+                "{W} packed the camp. {WHe} packed the tent. {WHe} packed the blankets. {WHe} packed the water bottle and {B}'s notebook. Then {Whe} picked up {L}'s shirt.",
+                "{WHe} folded it very carefully. {WHe} smoothed out every crease. Then {Whe} put it in the bag with their own clothes. {A} watched {Whim}. \"Why are you packing {L}'s shirt?\" {Ahe} asked.",
+                "{W} looked at the shirt for a long time. \"Because it is {Lhis},\" {Whe} said.",
+                "Many days later, they were home again. The house was quiet. {L}'s chair stood empty by the table. {W} made tea. {WHe} made toast. {WHe} stayed with {A} and {B}, just as {Whe} had promised.",
+                "That evening, {B} opened {Bhis} notebook. There was {Bhis} drawing of the waterfall. Underneath it, {Bhe} wrote {L}'s words in big letters. HOLD TIGHT. LOOK UP. ONE STEP AT A TIME.",
+                "{A} read them aloud. Then {B} read them too. Their voices shook at first. Then they grew stronger. {W} listened with {Whis} eyes closed.",
+                "Later, {W} put them to bed. {A} cuddled Mr Buttons, {Ahis} teddy. {W} tucked the covers round both children and sat beside them. \"Tell us about {L},\" said {A}.",
+                "So {W} told them about {L} carrying the map. {WHe} told them about {L} testing the bridge. {WHe} told them about {L} smiling, even when {Lhis} hands were shaking. Then {Whe} told them {Lhis} worst joke.",
+                "{A} laughed before {Ahe} could stop {Ahimself}. {B} laughed too. Then they both cried a little. {W} held one hand from each child and waited until they were calm.",
+                "\"Where did {L} go?\" mumbled {B}. {BHis} eyes were closing. {A} was already nearly asleep. {W} put {Whis} finger to {Whis} lips. {WHe} did not answer.",
+                "Outside the window, the first star appeared. Inside the room, all was quiet. {A} and {B} slept safely in their beds, with {W} watching over them.",
+                "Goodnight, {A}. Goodnight, {B}."
+            ]
+        },
+        firstlesson: {   // V4.183: Laurence's future lesson (2026-12-16), the jungle story's pair, twenty-five years on. Same special cast. Here the Easy is explained, in the lesson, by the witch herself - the childhood stories still never explain it.
+            label: "The First Lesson",
+            emoji: "🪄",
+            title: "The First Lesson",
+            special183: true,
+            part: "The first lesson?",
+            paras183: [
+                "Once upon a time there were {youngOnes} called {A} and {B}. Twenty-five years had passed since they were children. They had jobs and homes of their own. But some things had not changed at all.",
+                "{W} had not changed. {Wstock} {A} and {B} had worked that out years ago.",
+                "One wet Thursday evening, {W} asked them to meet {Whim} in an empty classroom. Rain tapped on the windows. {Wjacket}On the teacher's table lay a wand. Beside it lay a pencil and an apple.",
+                "\"You know I am special,\" said {W}. \"You have known for a long time.\" {WHe} looked at {A}. Then {Whe} looked at {B}. \"What you do not know is that you are too.\"",
+                "Nobody spoke. Outside, the rain tapped harder. \"It is time,\" said {W}, \"for you to start learning basic witch skills.\" {WHe} picked up the wand. \"Lesson one. Lost things.\"",
+                "{W} pointed the wand at the table. POP! Mr Buttons appeared. He sat on the table, just as he always had. One button eye looked up at them.",
+                "\"Mr Buttons!\" yelled {A}. \"I lost you years ago!\" {AHe} picked him up very carefully. His fur was worn in exactly the right places. {B} put one hand over {Bhis} mouth.",
+                "{W} pointed the wand again. POP! POP! POP! Three more loved, lost toys appeared on the table. There was a clockwork mouse with one bent ear. There was a wooden boat with a red sail. There was a rag doll in a yellow dress.",
+                "\"My mouse,\" said {B}. \"You vanished under the sofa.\" \"My boat,\" said {A}. \"We searched the whole beach.\" {B} picked up the rag doll. \"And you,\" {Bhe} said. \"I cried for you.\"",
+                "\"Lost things are not always lost,\" said {W}. \"Some of them are travelling into the future. That is why your keys turn up on the table. You searched there twice. Then they arrive.\"",
+                "\"We call things like that Easys,\" said {W}. \"Easy come, easy go. They come easily, and they go easily. An Easy does not need a wand to disappear. It does not need a wand to come back either. Easys do what they want.\"",
+                "\"Then how did you bring them here?\" asked {A}. {W} smiled. \"I asked very politely. And I pointed in the right direction.\" {WHe} held out the wand. \"Your turn.\"",
+                "{A} took the wand first. {AHe} pointed it at the pencil on the table. POP! The pencil vanished. {AHe} counted one, two under {Ahis} breath. POP! The pencil was back, rolling towards {B}.",
+                "\"Two seconds,\" said {W}. \"Very good. Now {B}.\" {B} pointed the wand at the apple. POP! The apple vanished. This time, both of them counted. POP! The apple came back with a leaf on top.",
+                "\"It did not have a leaf before,\" said {B}. \"Easys do what they want,\" said {W}. \"Even when a witch is helping.\" {A} laughed. Then {Ahe} stopped laughing.",
+                "{AHe} was looking at Mr Buttons. \"All those years,\" {Ahe} said. \"Where was he?\" \"Travelling,\" said {W}. \"He was never gone for good. He was only on his way here.\"",
+                "The rain had stopped. The classroom was very quiet. {W} took back the wand. \"I have one more thing to show you,\" {Whe} said.",
+                "{WHe} pointed the wand at the empty space beside the table. As the wand went POP, {W} clicked {Whis} fingers. {L} appeared. {LHe} stood blinking in the classroom light.",
+                "{A} made a small sound. {B} grabbed {A}'s hand. {A} started to cry. \"{L}?\" {Ahe} said. \"{L}, we thought you had died. You disappeared that day in the jungle.\"",
+                "{L} looked at {A}. {LHe} looked at {B}. Slowly, {Lhe} began to recognise them. \"{A}! {B}!\" {Lhe} said. \"You are all grown up!\" Then {L} started to cry too.",
+                "{A} and {B} ran to {Lhim}. {LHe} hugged them both at once. Mr Buttons was squashed between them. Nobody minded. For a long time, nobody said anything at all.",
+                "At last, {L} turned to {W}. {LHis} voice was shaky. \"{W},\" {Lhe} said. \"What happened?\" {W} put {Whis} finger to {Whis} lips. \"Perhaps it was a witch,\" {Whe} whispered.",
+                "Goodnight, {A}. Goodnight, {B}. Goodnight, {L}."
+            ]
         },
         crown: {
             label: "The Lost Crown",
@@ -6463,6 +6554,10 @@ const KIT_LITTLE = {
             ["teddy", "duckling", "lullaby", "treasure", "crown", "storm", "birthday", "star", "poorly", "alien"]
         ],
         [
+            "Special stories",   // V4.183: Laurence's jungle and future-lesson pair - each needs two children, a second grown-up, and a witch-kind grown-up, and stands greyed with that reason until the cast fits
+            ["jungleriver", "firstlesson"]
+        ],
+        [
             "Magic",
             ["door", "bean", "wishes", "rainbow", "elves", "egg"]
         ],
@@ -7560,7 +7655,9 @@ const KIT_LITTLE = {
         crown: ["fairyland", "giantland", "witchland", "pudding", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino"],   // V3.74: birds nest outdoors (Muse)
         egg: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],   // V3.75: no nest indoors (Muse)
         christmas: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "castle", "palace", "toyshop", "museum", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
-        easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"]
+        easter: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "desert", "jungle", "northpole", "france", "australia", "kenya", "japan", "usa", "faraway", "dino", "fairyland", "giantland", "witchland", "pudding"],
+        jungleriver: ["jungle"],   // V4.183: the rope bridge, the gorge and the flood are the jungle's own
+        firstlesson: ["garden", "park", "forest", "river", "beach", "farm", "zoo", "mountain", "castle", "palace", "desert", "jungle", "sea", "northpole", "france", "australia", "kenya", "japan", "usa", "moon", "space", "planet", "faraway", "dino", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"]   // V4.183: an empty classroom, anywhere; the special cast is its gate
     },
     // V4.112: Bertram stays where it is wet (Laurence's ruling, 2026-12-11: "Bertrum stays in streams, rivers and lakes etc. Anywhere wet."). These are the trick places whose own water stands in the telling - the bridge Bertram sits on crosses it, and the tour or the destination names it: lily pond, duck pond, river, sea and rock pools, duck pond and stream, penguin and flamingo ponds, mountain stream, river and waterfall, the Seine, creek and Golden Beach, river and watering hole, koi pond, Giggling Stream, steamy stream and Warm Springs, babbling brook, purple stream, custard river. The trick's other places are dry for him: the forest (trees; its stream is a stock bridge line, never in the telling), the desert (a dry riverbed), the North Pole (a frozen pond - ice is not wet, and he is a toad), the USA (a city; its river never enters the telling). A place merely near water is not wet. The wet rule binds Bertram only: where the family chose another baddy, that baddy's own native places govern, and the trick can happen in a dry place with them as blocker. No dry-land blocker is invented - that would be direction, and direction is Laurence's. Class 160 guards both sides.
     bertramPlaces: ["garden", "park", "river", "beach", "farm", "zoo", "mountain", "jungle", "france", "australia", "kenya", "japan", "faraway", "dino", "fairyland", "witchland", "pudding"],

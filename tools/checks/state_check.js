@@ -1636,5 +1636,18 @@ if(/Gina was the grown-up who lived with|Gina slept in the (?:front|back) bedroo
 if(/\bSo They\b|\bAnd They\b|\bBut They\b/.test(T220))add('220 capital They mid-sentence',k);
 if(/felt cross, just for a minute\.[^.]*hungry, and it was still hidden/.test(T220))add('220 bolted cross-and-hungry return',k);
 }
+{ // 229: V4.183 - Laurence's special pair in the engine: built only with two children, a second grown-up and a witch-kind grown-up; never picked for you, never the wrong cast in the roles. The jungle explains nothing; the lesson explains the Easy there and only there; goodnight last.
+const T229=P.join(' ');
+if(['jungleriver','firstlesson'].includes(bk)){
+ if(!/POP!/.test(T229))add('229 special story without POP',k);
+ if(!/^Goodnight,/.test(P[P.length-1]||''))add('229 special goodnight not last',at(P.length-1));
+ if(/\{\w+\}/.test(T229))add('229 special token left standing',k);
+ if(bk==='jungleriver'&&!/Hold tight\. Look up\. One step at a time\./.test(T229))add('229 bridge words missing',k);
+ if(bk==='jungleriver'&&/travelling into the future|Easy come, easy go/.test(T229))add('229 jungle explains the disappearance',k);
+ if(bk==='firstlesson'&&!/Easy come, easy go\. They come easily, and they go easily\./.test(T229))add('229 lesson Easy unexplained',k);
+ if(bk==='firstlesson'&&!/Perhaps it was a witch/.test(T229))add('229 perhaps it was a witch missing',k);
+}
+if(!['jungleriver','firstlesson'].includes(bk)&&/Easy come, easy go\. They come easily/.test(T229))add('229 Easy explained outside the lesson',k);
+}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
