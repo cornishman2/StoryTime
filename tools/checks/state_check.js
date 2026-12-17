@@ -1682,5 +1682,26 @@ if(bk==='firstlessonone'){
  if(!/A (man|woman) appeared\./.test(T232))add('232 one-child lesson lost grown-up named before appearing',k);
  if(!/and the First Lesson$/.test(s.title||''))add('232 one-child lesson title not the original shape',k);
 }}
+{ // 233: V4.187 - Lost Teddy through the new mill, all eight cast shapes (at least one person, up to two children and two grown-ups). Each shape its own excellent story: retellings of the beach telling where it honestly reduces, new stories for the grown-up-only shapes where the teddy is the grown-up's own, kept since childhood. Exact cast shape in the plan, beach place, refrain three times with the third changed, Sam says Teddy not Mr Buttons, signpost signs, one finger click beside the magic where a grown-up comes, goodnight last, no tokens, no Mama, no Shhh.
+const T233=P.join(' ');
+const SH233={teddy2c2a:[2,2],teddy2c1a:[2,1],teddy1c2a:[1,2],teddy2c:[2,0],teddy1c1a:[1,1],teddy2a:[0,2],teddy1c:[1,0],teddy1a:[0,1]};
+if(SH233[bk]){
+ const sh=SH233[bk];
+ if(!s.plan||(s.plan.heroes||[]).length!==sh[0]||(s.plan.cast||[]).length!==sh[0]+sh[1])add('233 teddy mill cast shape lost',k);
+ if(!s.plan||s.plan.place!=='beach')add('233 teddy mill place not beach',k);
+ if((T233.match(/Tiptoe, tiptoe, quiet as a mouse/g)||[]).length!==3)add('233 teddy refrain not three times',k);
+ if(!/We found Mr Buttons, and we found a friend!/.test(T233))add('233 teddy third refrain not changed',k);
+ if(!/I made the castle and the bed for Teddy too\./.test(T233))add('233 Sam does not say Teddy',k);
+ if(/I made the castle and the bed for Mr Buttons/.test(T233))add('233 Sam knows the name Mr Buttons',k);
+ if(!/One sign said Mr Buttons\. The other sign said Sandy Cove\./.test(T233))add('233 teddy signpost signs lost',k);
+ if(sh[1]>0&&!/clicked (her|his) fingers\. One sign said Mr Buttons/.test(T233))add('233 teddy click beside magic lost',k);
+ if(!/A cuddle lent is a friend made/.test(T233))add('233 cuddle lent line lost',k);
+ if(!/raspberry nipple/.test(T233)||!/Raspberry ripple/.test(T233))add('233 raspberry ripple payoff lost',k);
+ if(!/Shout nicely, and we shall get there/.test(T233))add('233 shout nicely lost',k);
+ if(sh[0]===0&&!/had kept him since (he|she) was a (boy|girl)\./.test(T233))add('233 grown-up teddy not kept since childhood',k);
+ if(/\{\w+\}|\bMama\b|Shhh/.test(T233))add('233 token/Mama/Shhh stands',k);
+ if(!/Goodnight\.$/.test(P[P.length-1]||''))add('233 teddy goodnight not last',at(P.length-1));
+ if(!/and the Lost Teddy$/.test(s.title||''))add('233 teddy title not the original shape',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

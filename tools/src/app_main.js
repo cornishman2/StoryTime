@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.186';
+const APP_VERSION = '4.187';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -227,9 +227,75 @@ function buildSpecial183(o) {
             conflict: null, ending: 'sleep', learn: [], cast: cast.kids.map(k => k.name).concat([wName, lName]), special183: true },
         choice: Object.assign({}, o, { length: 'medium' }), time: Date.now() };
 }
+
+/* V4.187: Lost Teddy through the new mill (Laurence, 2026-12-17). Eight cast
+   shapes: at least one person, up to two children and two grown-ups. Each shape
+   has its own excellent story - retellings of the beach telling where it honestly
+   reduces, new stories for the grown-up-only shapes, where the teddy is the
+   grown-up's own, kept since childhood. Built only with its own cast shape,
+   greyed with its reason otherwise, never picked for you. {A}/{B} children,
+   {M} guide grown-up, {P} second grown-up; names, pronouns, dress and magic
+   kind fitted to the cast, so copying a character and changing the name holds. */
+const TEDDY187 = { teddy2c2a: [2,2], teddy2c1a: [2,1], teddy1c2a: [1,2], teddy2c: [2,0], teddy1c1a: [1,1], teddy2a: [0,2], teddy1c: [1,0], teddy1a: [0,1] };
+const TEDDY187_KEYS = Object.keys(TEDDY187);
+function teddyCast187(o) {
+    if (!o || !TEDDY187[o.problem] || o.friend || (o.naughty && o.naughty !== 'none')) return null;
+    const pl = peopleList();
+    let ids = (o.heroes || []).filter(id => pl[id]);
+    if (!ids.length) ids = listeners().map(c => 'kid:' + c.id).filter(id => pl[id]);
+    const people = ids.map(id => pl[id]);
+    const kids = people.filter(x => !(x.kid && x.kid.adult));
+    const adultHeroes = people.filter(x => x.kid && x.kid.adult).map(x => x.kid);
+    const along = o.papa ? papaPerson() : null;
+    if (o.papa && !along) return null;
+    const adults = (along ? [along] : []).concat(adultHeroes.filter(a => a !== along));
+    const shape = TEDDY187[o.problem];
+    if (kids.length !== shape[0] || adults.length !== shape[1]) return null;
+    const names = kids.map(k => k.name).concat(adults.map(a => cap(String(a.name).trim())));
+    if (names.some(n => ['sam','clem'].includes(n.toLowerCase()))) return null;
+    if (new Set(names.map(n => n.toLowerCase())).size !== names.length) return null;
+    return { kids, adults };
+}
+function buildTeddy187(o) {
+    const cast = teddyCast187(o), kit = MODES[S.mode].kit, Q = kit.problems[o.problem];
+    const a = cast.kids[0] || { name: '', pron: 'she' }, b = cast.kids[1] || a;
+    const M = cast.adults[0] || { name: '', pron: 'she' }, P = cast.adults[1] || M;
+    const pr = x => x.pron === 'he' ? ['he','him','his','He','His','himself'] : ['she','her','her','She','Her','herself'];
+    const [ahe,ahim,ahis,aHe,aHis,ahimself] = pr(a), [bhe,bhim,bhis,bHe,bHis] = pr(b);
+    const [mhe,mhim,mhis,mHe,mHis,mhimself] = pr(M), [phe,phim,phis,pHe,pHis] = pr(P);
+    const dress = x => { const k = papaMagicKind(x); return k === 'Witch' ? (x.pron === 'he' ? 'black coat' : 'black dress') : k === 'Fairy' ? (x.pron === 'he' ? 'light-coloured coat' : 'light-coloured dress') : 'dark coat'; };
+    const bothShe = a.pron === 'she' && b.pron === 'she', bothHe = a.pron === 'he' && b.pron === 'he';
+    const tok = {
+        A: a.name, B: b.name, M: cap(String(M.name).trim()), P: cap(String(P.name).trim()),
+        Ahe: ahe, Ahim: ahim, Ahis: ahis, AHe: aHe, AHis: aHis, Ahimself: ahimself,
+        Bhe: bhe, Bhim: bhim, Bhis: bhis, BHe: bHe, BHis: bHis,
+        Mhe: mhe, Mhim: mhim, Mhis: mhis, MHe: mHe, MHis: mHis, Mhimself: mhimself,
+        Phe: phe, Phim: phim, Phis: phis, PHe: pHe, PHis: pHis,
+        twoKids: bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children',
+        bothKids: bothShe ? 'both girls' : bothHe ? 'both boys' : 'both children',
+        kidWordA: a.pron === 'he' ? 'boy' : 'girl',
+        kidWordM: M.pron === 'he' ? 'boy' : 'girl',
+        kidWordP: P.pron === 'he' ? 'boy' : 'girl',
+        Mdress: dress(M), Pdress: dress(P),
+        MkindLow: papaMagicKind(M).toLowerCase(), PkindLow: papaMagicKind(P).toLowerCase(),
+        Mwhisper: 'Perhaps it came from a ' + papaMagicKind(M).toLowerCase() + ','
+    };
+    const fill = t => String(t).replace(/\{(\w+)\}/g, (m,k) => tok[k] != null ? tok[k] : m);
+    const paras = Q.paras187.map(fill);
+    const kidIds = cast.kids.map(k => k.kid.id);
+    const castNames = cast.kids.map(k => k.name).concat(cast.adults.map(x => cap(String(x.name).trim())));
+    return { stepText: '', id: newId('s'), kind: 'kit', title: fill(Q.title), emoji: Q.emoji,
+        paras, segs: paras.map(() => o.problem), setAside: [], heroKind: 'person',
+        child: kidIds[0] || null, forKids: kidIds,
+        plan: { ver: APP_VERSION, heroes: cast.kids.map(k => k.name), place: 'beach',
+            problem: o.problem, plot: 1, friend: '', papa: cast.adults.length ? cap(String(cast.adults[0].name).trim()) : '', keeper: '', transport: null, naughty: null,
+            conflict: null, ending: 'sleep', learn: [], cast: castNames, special187: true },
+        choice: Object.assign({}, o, { length: 'medium' }), time: Date.now() };
+}
 function legalCast(c) {   // the nearest legal version of a choice: what Make shows, and all the engine will build
     const out = Object.assign({}, c);
-    if (SPECIAL183.includes(out.problem) && specialCast183(out)) { out.object = null; out.friend = null; out.naughty = 'none'; return out; }   // V4.183/V4.186: a special story keeps its own cast shape - the children it was retold for and two grown-ups
+    if (SPECIAL183.includes(out.problem) && specialCast183(out)) { out.object = null; out.friend = null; out.naughty = 'none'; return out; }
+    if (TEDDY187_KEYS.includes(out.problem) && teddyCast187(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'beach'; return out; }   // V4.187: a Lost Teddy shape keeps its own cast   // V4.183/V4.186: a special story keeps its own cast shape - the children it was retold for and two grown-ups
     const info = castInfo(out);
     out.heroes = info.heroes.slice();
     if (info.friend !== out.friend) out.friend = info.friend;
@@ -388,7 +454,7 @@ function chooseHero(id) {
     else {
         if (h.length >= MAX_HEROES) { toast(`Up to ${MAX_HEROES} heroes at once`); return; }
         const before = castInfo(choice), isPerson = !!peopleList()[id];   // V4.87: the cast rules, in the picker too
-        if (isPerson && before.humans >= (SPECIAL183.includes(choice.problem) ? 4 : MAX_PEOPLE)) { toast('Three people is the most for one story. Take someone off to choose another.'); return; }   // V4.183: four for the special pair
+        if (isPerson && before.humans >= 4) { toast('Four people is the most for one story: two children and two grown-ups. Take someone off to choose another.'); return; }   // V4.187: Laurence's cast rules   // V4.183: four for the special pair
         if (!isPerson && charKindOf(id) !== 'animal' && before.people.length && before.companion) { toast('One companion is the most. Take the companion off to choose another.'); return; }
         h.push(id);
         if (!isPerson && charKindOf(id) !== 'animal' && before.people.length && choice.papa) { choice.papa = false; setTimeout(() => toast('A companion is coming, so the grown-up stays home.'), 60); }   // V4.87: the trade-off, said out loud
@@ -543,6 +609,10 @@ function buildStory(o) {
         if (specialCast183(o)) return buildSpecial183(o);
         o = Object.assign({}, o, { problem: null });
     }
+    if (o && TEDDY187_KEYS.includes(o.problem)) {   // V4.187: each Lost Teddy shape built only with its own cast
+        if (teddyCast187(o)) return buildTeddy187(o);
+        o = Object.assign({}, o, { problem: null });
+    }
     if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
     { let n = 0; o = Object.assign({}, o); EXTRA_KEYS.forEach(k => { if (k === 'themes') { o.themes = (o.themes || []).filter(() => n < MAX_EXTRAS ? (n++, true) : false); return; } if (o[k] && o[k] !== 'none' && o[k] !== 'own') { if (n < MAX_EXTRAS) n++; else o[k] = k === 'naughty' || k === 'conflict' ? 'none' : null; } }); }   // V3.62: two extras at most, in Make's order
     o = legalCast(o);   // V4.87: Laurence's cast rules hold for every route into the engine
@@ -559,7 +629,7 @@ function buildStory(o) {
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.problem === 'treasure' && o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) && !(o.object === 'boots' && (o.heroes || []).length > 1) ? o.object : null,   /* V3.74: one pair of boots, one hero (Muse) */ OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object   // V4.88: the magic object belongs to the Treasure Hunt alone (Laurence) - in every other adventure no object is drawn at all: the child solves the problem, and an object that solves it from outside is the killed sudden-helper in another form. In the Treasure Hunt the object is found in the story (below, at the solve), never brought and never used. (The gate names the requested adventure: the built adventure is the requested one wherever a problem is named, and an unnamed draw carries no object.)
-    const hasProb = p => !!o.problem || Object.keys(kit.problems).some(k => probOk(k, audienceOf(o)) && k !== 'shrinkgiant' && fitsPlace(k, p, o.naughty)); const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place && fitsPlace(o.problem, o.place, o.naughty) && hasProb(o.place) ? o.place : rnd(Object.keys(kit.places).filter(p => fitsPlace(o.problem, p, o.naughty) && hasProb(p) && !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => fitsPlace(p, placeK, o.naughty)).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !SPECIAL183.includes(k) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
+    const hasProb = p => !!o.problem || Object.keys(kit.problems).some(k => probOk(k, audienceOf(o)) && k !== 'shrinkgiant' && fitsPlace(k, p, o.naughty)); const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place && fitsPlace(o.problem, o.place, o.naughty) && hasProb(o.place) ? o.place : rnd(Object.keys(kit.places).filter(p => fitsPlace(o.problem, p, o.naughty) && hasProb(p) && !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => fitsPlace(p, placeK, o.naughty)).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !SPECIAL183.includes(k) && !TEDDY187_KEYS.includes(k) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]) || String(o.friend).startsWith('char:'), friendK = noF ? null : o.friend;   /* V3.98: a character from another place is not a travelling friend (Muse) */
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -3299,7 +3369,7 @@ function choose(g, k) {
     if (g === 'themes') { let t = (choice.themes || []).slice(); if (t.includes(k)) t = t.filter(x => x !== k); else { if (t.length >= 2) { toast('Up to two themes at once'); return; } if (extrasOf(choice) >= MAX_EXTRAS) { toast('Two extras is the most for one story. Take one away first.'); return; } t.push(k); } choice.themes = t; render(); return; }
     const noneRows = { naughty: 'none', conflict: 'none' }, TR = MODES[S.mode].kit.transport;
     if (k === 'auto' || k === 'own') { choice[g] = null; render(); return; }   // V1.64: picked for you, or their own
-    if (g === 'papa') { if (!choice.papa) { const ci = castInfo(choice); if (ci.companion) { toast('A companion is coming, so the grown-up stays home. Take the companion off first.'); return; } if (ci.humans >= (SPECIAL183.includes(choice.problem) ? 4 : MAX_PEOPLE)) { toast('Three people is the most for one story. Take someone off first.'); return; } } choice.papa = !choice.papa; render(); return; }   // V4.87/V4.183
+    if (g === 'papa') { if (!choice.papa) { const ci = castInfo(choice); if (ci.companion) { toast('A companion is coming, so the grown-up stays home. Take the companion off first.'); return; } if (ci.humans >= 4) { toast('Four people is the most for one story: two children and two grown-ups. Take someone off first.'); return; } } choice.papa = !choice.papa; render(); return; }   // V4.87/V4.183
     if (g === 'gate') { choice.transport = choice.transport === 'secret' ? null : 'secret'; render(); return; }   // the gatekeeper and the Secret Way go together
     if (g === 'keeper') { choice.keeper = choice.keeper === k ? null : k; render(); return; }   // V4.88: a pick from the place's keeper pool (only shown where several keepers belong to the place)
     if (g === 'place' && choice.transport === 'secret' && !keeperFor(k)) { choice.transport = null; toast('No gatekeeper there, so they\'ll travel another way'); }
@@ -3318,7 +3388,7 @@ function choose(g, k) {
 const rowNote = t => `<p style="color:var(--soft);font-size:15px;margin:8px 2px 0">${t}</p>`;
 function whoRowHtml() {
     const kit = MODES[S.mode].kit, p = peopleList(), chosen = choice.heroes || [], HA = heroesAll(), fl = friendList(), FR = allFriends();
-    const info = castInfo(choice), DIS = 'disabled style="opacity:.45"', full = info.humans >= (SPECIAL183.includes(choice.problem) ? 4 : MAX_PEOPLE);   // V4.183: the special pair takes two children and two grown-ups
+    const info = castInfo(choice), DIS = 'disabled style="opacity:.45"', full = info.humans >= 4;   // V4.187   // V4.183: the special pair takes two children and two grown-ups
     const rule = t => `<p style="color:var(--soft);font-size:15px;margin:2px 2px 6px">${t}</p>`;
     const sec = (t, r, inner, extra) => `<p class="subhead">${t}</p>${rule(r)}${inner ? `<div class="grid g4">${inner}</div>` : ''}${extra || ''}`;
     const tile = (label, inner, on, grey, onclick) => `<button class="tile ${on ? 'on' : ''}" ${grey ? DIS : ''} onclick="${onclick}">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${inner}</span><span>${esc(label)}</span></button>`;
@@ -3530,7 +3600,7 @@ function buildHtml() {
       ${seasonTop() ? '' : seasonRowHtml()}
       `,
         () => whoRowHtml(),
-        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const trickGrey = k => k === 'trick' && !!choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace(k, choice.place, choice.naughty); const specialGrey = k => SPECIAL183.includes(k) && !specialCast183(Object.assign({}, choice, { problem: k })); const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && (fitsPlace(k, choice.place, choice.naughty) || trickGrey(k) || specialGrey(k))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3', ok.filter(k => trickGrey(k) || specialGrey(k))) + (g === 'Special stories' && ok.some(specialGrey) ? rowNote('The jungle story and the two-child lesson need two children. The one-child lesson needs one child. Each also needs a second grown-up, and a grown-up who might be a witch. Choose them on the Who step, and the right story will open.') : '') : ''; }).join('')}${choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace('trick', choice.place, choice.naughty) ? rowNote('Bertram the toad only lives where it is wet. The Clever Trick needs a stream, a river or a pond, so it can\'t happen here. Choose a baddy on the Who step, and the trick can happen here with them instead.') : ''}${choice.problem === 'treasure' ? `<h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote('The Treasure Hunt has a map of its own, so this choice is set aside.') : rowNote('The Treasure Hunt is the one adventure with a magic object, and there it is found in the story, with the treasure. Leave it for no magic object.')}` : ''}`,   // V4.88: the Magic object section lives here now, under the adventure it belongs to, and appears only for the Treasure Hunt (Laurence) - it stood on the Journey step until this build
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const trickGrey = k => k === 'trick' && !!choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace(k, choice.place, choice.naughty); const specialGrey = k => (SPECIAL183.includes(k) && !specialCast183(Object.assign({}, choice, { problem: k }))) || (TEDDY187_KEYS.includes(k) && !teddyCast187(Object.assign({}, choice, { problem: k, place: 'beach' }))); const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && (fitsPlace(k, choice.place, choice.naughty) || trickGrey(k) || specialGrey(k))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3', ok.filter(k => trickGrey(k) || specialGrey(k))) + (g === 'Special stories' && ok.some(specialGrey) ? rowNote('The jungle story and the two-child lesson need two children. The one-child lesson needs one child. Each also needs a second grown-up, and a grown-up who might be a witch. Each Lost Teddy story needs exactly the children and grown-ups in its name. Choose them on the Who step, and the right story will open.') : '') : ''; }).join('')}${choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace('trick', choice.place, choice.naughty) ? rowNote('Bertram the toad only lives where it is wet. The Clever Trick needs a stream, a river or a pond, so it can\'t happen here. Choose a baddy on the Who step, and the trick can happen here with them instead.') : ''}${choice.problem === 'treasure' ? `<h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote('The Treasure Hunt has a map of its own, so this choice is set aside.') : rowNote('The Treasure Hunt is the one adventure with a magic object, and there it is found in the story, with the treasure. Leave it for no magic object.')}` : ''}`,   // V4.88: the Magic object section lives here now, under the adventure it belongs to, and appears only for the Treasure Hunt (Laurence) - it stood on the Journey step until this build
         () => `${quirkRowHtml()}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1></div>
@@ -3600,6 +3670,7 @@ function surprise() {
 
 function tellStory() {
     if (limitReached()) return go('limit');
+    if (TEDDY187_KEYS.includes(choice.problem) && !teddyCast187(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.187
     if (SPECIAL183.includes(choice.problem) && !specialCast183(choice)) { toast(choice.problem === 'firstlessonone' ? 'That story needs one child, a second grown-up, and a grown-up who might be a witch. Choose them first.' : 'That story needs two children, a second grown-up, and a grown-up who might be a witch. Choose them first.'); makeStep = 2; return go('build'); }   // V4.183/V4.186: no wrong cast, and no silent swap
     cur = buildStoryChecked(choice); countStory(); remember(cur);
     if (cur.plan) { const keep = makeStep; choiceFromStory(cur); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
@@ -3630,6 +3701,10 @@ const storyText = s => s.title + '\n\n' + s.paras.join('\n\n');
 function parentNote(s) {
     if (!s || !s.plan || s.edited || s.kind === 'classic') return '';
     const notes = (MODES[S.mode].kit.lifeStock || {}).notes128; if (!notes) return '';
+    if (TEDDY187_KEYS.includes(s.plan.problem)) {   // V4.187: the mill stories carry their own note
+        const tomorrow187 = notes['tomorrow_' + s.plan.problem];
+        return [notes[s.plan.problem], tomorrow187 ? 'Save questions for tomorrow. If you read it again then, ask: "' + tomorrow187 + '"' : ''].filter(Boolean).join(' ');
+    }
     if (SPECIAL183.includes(s.plan.problem)) {   // V4.183: no predict pause and no generic whisper - the jungle explains nothing, the lesson whispers its own last line
         const tomorrow183 = notes['tomorrow_' + s.plan.problem];
         const note183 = (s.plan.problem === 'firstlesson' || s.plan.problem === 'firstlessonone') && s.plan.papa ? notes[s.plan.problem].replace('Whisper the last line', 'Whisper ' + s.plan.papa + "'s last line")   // V4.184/V4.186: the mill - whisper Gina's last line, fitted to the witch
@@ -4011,6 +4086,7 @@ function aiFacts(s) {
     if (p.problem === 'treasure' && p.place === 'beach') L.push(p.helper === 'Mr Claws' ? 'Beach Treasure Hunt, exactly as drawn: Mr Claws gives the tour - Papa or Gina\'s very old friend, on his summer holiday, big tummy, huge white beard, Ho ho ho, no long nails to be seen, lots of holidays and always very busy in December, and December is never explained and who he is is never confirmed; Gina herself says, "Right back to when I was a maybe. He has always been grown up" - maybe, never baby, and Mr Claws was not young then - and the children are confused, nobody explains it, and the story moves swiftly on; Clem is a real crab in the rock pool, sideways, claws up, no words; after the rock pools they came to the ice-cream place; Gina\'s promised sentence and her dress sentence stand apart, one idea each, a bit of text added rather than the two joined into one sentence; no counting steps backwards, no pulling the chest out alone, no added text just to get the jeopardy up - the map, the clue and the four caves are jeopardy enough; the child finds the hard thing in the digging; hands wind the music box and the children eat the chocolate coins. Keep all of that.' : 'Beach Treasure Hunt, exactly as drawn: Clem talks because this is the magic beach, where crabs could talk - never silence him here and never move him to the real beach; no counting steps backwards, no pulling the chest out alone, no added text just to get the jeopardy up - the map, the clue and the four caves are jeopardy enough; the child finds the hard thing in the digging; hands wind the music box and the children eat the chocolate coins; Clem walks home to his rock pool. Keep all of that.');   // V4.168 treasure corner reader pass
     if (p.problem === 'jungleriver') L.push('The River in the Jungle, exactly as drawn: the grown-up who is lost holds the snapped bridge rope so the children cross, the witch clicks her fingers as the flood wave comes, POP, and that grown-up is gone. The witch explains nothing - not at the gorge, not at camp, not at bedtime - and nobody says where the lost grown-up went. The shirt is packed because it is theirs, the bridge words are written under the waterfall drawing, and the worst joke makes them laugh before they cry. Keep all of that; never add an explanation, a rescue, or a return. The original story is the standard (V4.185 mill): a picturesque town that was close to the sea, the witch was their friend, both girls, the girls in the tent, Mr Buttons with no teddy added after his name, one hand from each girl - fitted to the cast, never flattened to both children or the children where the original says girls.');   // V4.183
     if (p.problem === 'firstlesson') L.push('The First Lesson, exactly as drawn: twenty-five years on, the children grown up, the witch unchanged, basic witch skills in an empty classroom. POP and Mr Buttons is back, POP POP POP and three more loved lost toys. Here, and only here, the witch explains Easys: easy come, easy go, they come easily and they go easily, no wand needed to disappear or return, Easys do what they want. The grown-up lost in the jungle returns last, wand POP and finger click together, and the witch whispers, "Perhaps it was a witch." Keep all of that; never explain the Easy in any childhood story. The original story is the standard (V4.184 mill): little girls, both girls counted, a man appeared before he is named, her sister\'s hand, and the lost grown-up cries Girls! - fitted to the cast, never flattened to children, both of them, or the name given away early.');   // V4.183
+    if (TEDDY187_KEYS.includes(p.problem)) L.push('Lost Teddy through the new mill, exactly as drawn for this cast shape: the beach telling - picturesque town close to the sea, motor boat phut phut phut or the walk to the beach, dolphin or wave splash, Mr Buttons left to dry, rock pools with Clem the real crab, cliffs, cave, shiny pebble and small footprints, tiptoe refrain chanted very loudly three times with the third changed, signpost signs Mr Buttons and Sandy Cove with one finger click beside the magic, castle and bed just right for a teddy, the child works it out, Sam asleep in the rowing boat saying Teddy because he cannot know the name, apology, forgiveness, a cuddle lent is a friend made, dance, choosing each other, Sam\'s parents and the long queue, raspberry nipple corrected to raspberry ripple, the deaf shopkeeper and shout nicely, ice creams eaten together, tomorrow arranged, return signpost, harbour lights, whispered where did the magic come from, goodnight last. In the grown-up-only shapes the teddy is the grown-up\'s own, kept since childhood - that is a different story, keep it so. The original for this shape is the standard: fitted to the cast, never flattened, never a person added or taken away.');   // V4.187
     if (p.problem === 'firstlessonone') L.push('The First Lesson for one child, exactly as drawn: twenty-five years on, the one child grown up, the witch unchanged, basic witch skills in an empty classroom with one chair facing the table. POP and Mr Buttons is back, POP POP POP and three more loved lost toys, every one of them the one child\'s own. Here, and only here, the witch explains Easys: easy come, easy go, they come easily and they go easily, no wand needed to disappear or return, Easys do what they want. The child tries the pencil, then the apple, and asks, "Can people be Easys too?" The witch does not answer. The grown-up lost in the jungle returns last, wand POP and finger click together, and the witch whispers, "Perhaps it was a witch." Keep all of that; never add a second child, never explain the Easy in any childhood story. The one-child original is the standard (V4.186 mill): a young woman, a little girl, one chair, the pencil rolling towards the witch, the witch counting with her, a man appeared before he is named - fitted to the cast, never flattened.');   // V4.186
     if (p.problem === 'teddy' && p.place === 'beach') L.push('Beach teddy, exactly as drawn: Sam\'s dad says this is our rowing boat and the grown-up points out their motor boat; the ice-cream shop is just a short walk away; the shopkeeper finally understands and pours sprinkles all over the ice-cream; on the way back the signpost says Sandy Cove one way and Motor Boat (or Home) the other, with no swapped signs and no footprints business there, and the grown-up follows the sign to the motor boat; at the close the children are tired, the teddy is safe, the grown-up gives them a big hug and puts them to bed, and the first child cuddles the teddy falling asleep. Keep all of that; never restore a swapped-signpost or footprints ending here.');   // V4.167 Laurence teddy notes
     const back = T.search(/turned back into themselves|grew to their usual sizes|set off for home|on the way home/i), pre = back > 0 ? T.slice(0, back) : T;
@@ -4447,8 +4523,8 @@ function grownUpStays(s) {
 }
 function buildStoryChecked(o) {
     let best = null, bf = 1e9;
-    for (let i = 0; i < 6; i++) { const s = buildStory(o), f = storyRecord(s) + storyFaults(s) + (SPECIAL183.includes((s.plan || {}).problem) || grownUpStays(s) ? 0 : 6); if (f < bf) { best = s; bf = f; } if (f === 0) break; }   // V1.26/V4.183
-    if (best && o.papa && !SPECIAL183.includes((best.plan || {}).problem) && !grownUpStays(best)) {   // V3.66/V4.183: a special story is never replaced by a grown-up-less redraw: if the grown-up would vanish, they stay at home this time, and still say goodnight
+    for (let i = 0; i < 6; i++) { const s = buildStory(o), f = storyRecord(s) + storyFaults(s) + (SPECIAL183.includes((s.plan || {}).problem) || TEDDY187_KEYS.includes((s.plan || {}).problem) || grownUpStays(s) ? 0 : 6); if (f < bf) { best = s; bf = f; } if (f === 0) break; }   // V1.26/V4.183
+    if (best && o.papa && !SPECIAL183.includes((best.plan || {}).problem) && !TEDDY187_KEYS.includes((best.plan || {}).problem) && !grownUpStays(best)) {   // V3.66/V4.183: a special story is never replaced by a grown-up-less redraw: if the grown-up would vanish, they stay at home this time, and still say goodnight
         const pn = best.plan.papa; let b2 = null, f2 = 1e9;
         for (let i = 0; i < 4; i++) { const s = buildStory(Object.assign({}, o, { papa: false })), f = storyRecord(s) + storyFaults(s); if (f < f2) { b2 = s; f2 = f; } if (f === 0) break; }
         if (b2 && pn && !(o.heroes || []).some(h => String(h).startsWith('kid:'))) { b2.plan.papaHome = pn; return b2; }   // V3.95: a storybook hero's grown-up is simply not in the story (Laurence)
