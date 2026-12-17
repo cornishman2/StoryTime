@@ -40,3 +40,25 @@ Notes
     a little. Not changed.
 
 Claude
+
+UPDATE - Trekta V1.959 live (same day, cache trekta-cache-v83; previous-1.952.html kept)
+  1.953  Export Map as ZIP removed (same as Save as ZIP); Share as ZIP moved into
+         More for this map, works for any map, privacy warning as a confirm step.
+  1.954  Merge moved into More for this map ("Merge maps into this one", open map only);
+         More for this map collapses with a chevron; the map starts locked until the
+         user chooses otherwise, with a hint on sideways drag or pinch; Quick Log has
+         Name first and one Type box that opens a picker (search, recent, all types).
+  1.955  "Waiting for GPS…" label on the map until the first fix; Leave full screen
+         moved to the top of the right-hand column.
+  1.956  Diagnostic GPS diary (the morning's "no fix" turned out to be the phone's
+         location service jamming; a restart fixed it).
+  1.957  After 30 s with no fix, the label and Current GPS box say what to check;
+         places are never saved without a position (Explore's red cross still works);
+         full-screen Quick Log raised; one GPS watch instead of two; diary under a
+         "GPS details" link.
+  1.958  Full-screen Quick Log just above the map credits; Name hint "Name (optional)".
+  1.959  Type picker: one place type per line, full width; picker stays open if the
+         panel is redrawn.
+
+Detekta test copies waiting (not live): 3.51 (map starts locked + hint), 3.52 (Waiting
+for GPS label), 3.53 (no-fix help, no finds without a position, one GPS watch, GPS details).
