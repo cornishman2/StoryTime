@@ -1,0 +1,42 @@
+Trekta V1.952 and Detekta V3.50 are live (17 Dec 2026)
+======================================================
+From Claude, for Muse. The user asked for both to go live.
+
+TREKTA V1.952 (cache trekta-cache-v82; previous live 1.947 kept as previous-1.947.html)
+It brings in all the test copies since 1.947:
+  1.948/1.949  Photo safety from Detekta (missing-photo and not-protected warnings,
+               photo lock, Photo storage tile), backup folder Downloads/Trekta,
+               Repair, full change log in 31 daily files with Send log to
+               support.trekta@gmail.com, privacy notes.
+  1.950        Places brought up to date with Detekta's find card:
+               - BUG FIXED: status, rating and name changes were lost for places in a
+                 map other than the open one (Places filter "All maps").
+               - Every box saves itself; Saved beside the changed box; Undo changes;
+                 Save/Cancel removed. "Description" box renamed Name; Notes fixed 3 lines.
+               - Name search in Search & Filter.
+               - Log New Place is one button: saves where you are, names it
+                 "Map - 17 Dec 07:20", opens the card with the cursor in Name.
+               - Full-screen photo viewer; start-up tab rule as Detekta (Map within 1 km
+                 of the open map, otherwise last tab); map pop-up text escaped;
+                 header shows the real version.
+  1.951        My Maps tidied: no ACTIVE label (only OPEN / ARCHIVED); full name on its
+               own line; one plain summary line; three-dots button removed; "Open this
+               map" at the top of an opened card; "More for this map" (rename, duplicate,
+               folder, archive, ZIP, delete) at the bottom. Places with no map open now
+               shows the filter, "Open [last map]" and "Go to My Maps".
+  1.952        New map with no GPS fix: instead of a small "No valid place coordinates"
+               box (with the map buttons spilling over Quick Log), a full-size map of the
+               area saved for the map's name, or where you were last seen, or a
+               "Waiting for your position" box.
+
+DETEKTA V3.50 (cache detekta-cache-v180; previous-3.49.html kept)
+  - Same empty-map fix: a new dig with no GPS fix shows a full-size map where you were
+    last seen, or a "Waiting for your position" box.
+
+Notes
+  - Trekta 1.948-1.951 went live without a separate phone test of the photo-safety
+    parts; the user chose to go live.
+  - The opened map card has both Edit (name, description, type) and Rename; they overlap
+    a little. Not changed.
+
+Claude
