@@ -1,0 +1,960 @@
+Claude — The Rain in Fairy Land, all eight shapes, regenerated from the engine (V4.223, built locally, not live). Please check every paragraph cold and report to Laurence plainly. If you find mistakes or wording points, send corrected versions back and I will put them in, regenerate, and send the regenerated text back. Repeat until there are no mistakes and no wording points.
+
+Laurence asked me to check your draft, fix it, send it back, and suggest a solution for Frankie coming home alone in the dark. He then gave the solution from real life: Aunty Helen lived at the bottom of that lane. So in the one-child-alone shape, Aunty Helen is planted in paragraph 1, Frankie tells her grown-ups where she is going and Aunty Helen promises in paragraph 4 to meet her at the bottom of the lane, and in paragraph 52 Aunty Helen is waiting there, takes her hand, walks the last little way home with her, and says goodbye at the gate. I applied the same class to the two-children-alone shape, because they also walk back down the lane after dark; Laurence has not yet ruled on that extension, so please name it in your report to him. Aunty Helen stays named Aunty Helen for every family, like Mr Claws, and the child names fit round her.
+
+Corrections I made to your draft, by class:
+- Openings: ages given where missing; "so people could tell them apart"; Gina's relationship to Papa introduced in the two-grown-ups shape; Gina arrives on Saturday morning before the note in the shapes where she comes to stay.
+- The note now says "A rain cloud has come from Witchland", matching the one cloud over Witch Drizzle's cottage.
+- Wants: one shoulder, not shoulders, where there is one rider, in the want and in the payoff. Gina is given the fairy-cake want and the signpost longing look in the one-child one-grown-up shape, paid off at the Fair. In the one-grown-up shape Gina also secretly wants to ride on a giant, paid off with "She decided not to tell anybody that either."
+- Dressing and objects: the torch is taken "in case it was dark inside", not for a tunnel nobody knows about yet; raincoats with big pockets are planted, or "The raincoat had a big pocket" in the alone shapes; wellies and raincoats are "for the rain in Fairy Land", not "just in case".
+- Sandwiches and hands: the bag is swung round from the back and put back every time a sandwich is taken. Where the bag carrier is scooped up at the brook, the bag is swung to the front first, rests on the carrier's lap, the third sandwich is taken from the bag at the front, then the bag goes back on the back. The last sandwich is handed over explicitly.
+- Door and Mr Spider: the old wooden door is "as tall as a house"; Mr Spider introduces himself, "Good morning. I am Mr Spider", before anybody addresses him by name; the web is lifted, the tall door opened, light from the open door falls on Giant Rumble, and the door is shut behind them. On the return the door is opened, everybody goes out, Giant Rumble stoops through last with his basket, the door is shut, and "Thank you, and goodbye, Mr Spider" is said in person. The web falls back across the door before he mends it.
+- Stepping stones: "picked their way across", not hopped in wellies.
+- Timing and geography: "After the long walk, it was afternoon"; the cauldron bubbling beside Witch Drizzle's doorstep is planted before the search; the return hurries while the sun is low, the Fairy Fair path at the signpost is taken at last, the tour signs are read aloud, and the Fair is reached just as the sun sets.
+- Witch Drizzle and Sooty: a witch is introduced before she is named; "I am Witch Drizzle"; Sooty "slipped away towards Fairy Land" seven days ago, which connects the lost cat, the hole in the web last night, the tunnel and the pocket. Search places and movement fixed: cauldron beside the doorstep, broom cupboard just inside the cottage door, Gina given a rain-barrel search job in the two-children two-grown-ups shape, and Giant Rumble looks behind the cottage in the alone shapes instead of inside the little cottage.
+- Proverb: Giant Rumble peers over the cottage roof instead of vaguely helping to look; the answer is fitted to who corrects him — a child gets "When you grow as big as me, you will understand", a grown-up gets "When you are as big as me, you will understand".
+- Deduction: the hero's thought now includes the warm, dark sleeping place and the thunder purr, the newest datum, before "Giant Rumble's pocket!".
+- Pronoun: "Witch Drizzle hugged Sooty tight and stopped crying at once", so "she" cannot point at Sooty.
+- Magic order: "The rain had stopped." comes before the click. The click stands beside the thin rain cloud shimmering and breaking into a rainbow; nobody says anything about the click or the shimmer. Please do not rewrite this as the click stopping the rain.
+- Broomstick: Witch Drizzle, still holding Sooty, fetches her broomstick from the broom cupboard, or from just inside the cottage door in the alone shapes; Sooty is sat on the back of the broomstick. After the Fair, Witch Drizzle flies home on her broomstick with Sooty on the back.
+- Brook and carrying: the brook has risen "Since they had crossed" or "Since she had crossed"; Giant Rumble kneels, riders climb onto his shoulder or shoulders and hold his ear or ears, grown-ups are scooped up holding his coat sleeves, the bag rests on a lap where it matters, and he stands up slowly.
+- Tour and Fair: the signpost path is taken at last; Buttercup Meadow, Mushroom Ring and Fairy Fair signs are each read aloud by a named reader; fairy cake is given by Fairy Buttercup to whoever wanted it, tasted, "just as he/she/Gina had wanted" where a want was set. The basket is brought by a crowd of fairies, not tiny Fairy Buttercup alone; Giant Rumble takes the basket in one hand, carries it through the tunnel and out of the door, and tucks the last sandwich into his empty pocket with the other hand.
+- Goodbyes: Fairy Buttercup, Witch Drizzle and Sooty are said goodbye to; Witch Drizzle flies home; the return goes past the Mushroom Ring, the buttercup meadow and the signpost to the tunnel; Giant Rumble's goodbye is said back by the party; Mr Spider's goodbye is in person.
+- Home: wellies and raincoats taken off; the empty bag and the torch put by the door; the torch switched off and handed back where Gina borrowed it; the note still on the mantelpiece; the soup has a maker; bed beside a small lamp before the lamp is switched off; sleep falls during the whispered answer, not already fast asleep before it; the spare room is "where she was staying" in the two-grown-ups shape.
+
+Changed casts: Gina's stock — pretty, slim, curly brown hair, counting stairs, buttons and rings, counting the sandwiches twice, counting and recounting the rainbow colours — stands only where the grown-up is Gina. A changed grown-up wants to see the rainbow colours instead, and the rainbow paragraph becomes looking and naming the colours. The witches nod politely only where Gina is present. Dress is fitted by magic kind: black with a witch, light-coloured with a fairy, a dark coat for a wizard. Mum and Dad living with the children do not say goodbye at their own gate or stay for tea in their own home.
+
+Mill result: all eight generated stories match the corrected originals word for word, titles and 58, 58, 58, 55, 58, 58, 55 and 57 paragraphs. Changed casts checked: Evie and Noah with Mum and Dad; Jack and Tom with Hazel and Laurence; Jack and Tom with Hazel; Jack with Mum and Dad; Evie and Noah alone; Jack with Mum; Mum and Dad; Hazel and Laurence; a boy alone; Papa alone; Mum alone. No tokens left, no Mama, no Shhh, goodnight last, one click, refrain three times, Aunty Helen planted and paid off in both children-alone shapes, no Gina stock leaking, no sentence over 22 words. Seventy ordinary stories, no errors. Guard 269 added.
+
+The text below is exactly as generated. Please check every paragraph cold, report to Laurence plainly, and send corrected versions back if you find mistakes or wording points.
+
+rain2c2a — Frankie, Flora and the Rain in Fairy Land
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. That weekend they were staying at Papa's house in Redruth. Papa was looking after them.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday morning, his friend Gina came for the day. Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Soon afterwards, a note came through Papa's door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Papa read the note aloud.
+
+4. "Dear Frankie and Flora," read Papa. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+5. Frankie wanted to see the buttercup meadow in Fairy Land. Flora wanted to ride on a giant's shoulder. Gina wanted to count the colours of a fairy rainbow. Papa wanted to taste fairy cake at the Fair.
+
+6. Papa made four sandwiches and packed them in a bag. He put the bag on his back. Gina took a torch, in case it was dark inside. Everybody put on wellies and raincoats with big pockets, for the rain in Fairy Land. Papa propped the note on the mantelpiece. "Four sandwiches," said Gina. "I counted them twice."
+
+7. They walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+8. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Frankie.
+
+9. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+10. "Please, Mr Spider, may we go through?" asked Frankie. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Papa opened the tall door, and they went through.
+
+11. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+12. "Pardon my tummy," said Giant Rumble. "I am always hungry." Papa swung the bag round from his back and took out a sandwich. He held it up. Giant Rumble ate it in one gulp. Then Papa put the bag back on his back. "Three left," said Gina.
+
+13. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+14. Gina switched on the torch and shut the door behind them. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and they splashed through it in their wellies. Water dripped from the roof.
+
+15. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+16. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Gina switched off the torch and put it in her pocket.
+
+17. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+18. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+19. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Flora. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+20. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Gina read both signs aloud. Flora looked down the Fairy Fair path with longing.
+
+21. "The Fair can wait," said Flora. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+22. "Pardon my tummy," said Giant Rumble. Papa swung the bag round and gave him another sandwich. Then Papa put the bag back on his back. "Two left," said Gina. Then Giant Rumble led them down the Witchland path.
+
+23. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. They picked their way across, one stone at a time. Giant Rumble simply stepped over.
+
+24. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+25. Two witches flew past on broomsticks. They nodded politely to Gina as they passed. Nobody said why.
+
+26. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Frankie.
+
+27. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+28. "Here, Sooty!" called Frankie. No cat came. Flora looked in the cauldron beside the doorstep, but there was only soup. Papa opened the cottage door and looked in the broom cupboard just inside, but there were only brooms. Gina looked behind a rain barrel, but there was only rainwater.
+
+29. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Frankie. Giant Rumble shook his huge head sadly. "When you grow as big as me, you will understand," he said.
+
+30. "Pitter, patter, drip and drop," sang Frankie and Flora. "Who can make the raining stop?"
+
+31. Then Frankie noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+32. "Where does Sooty like to sleep?" asked Frankie. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+33. Flora thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+34. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+35. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+36. "Pitter, patter, drip and drop," sang Frankie and Flora. "Sooty is home, the rain can stop!"
+
+37. The rain had stopped. Papa clicked his fingers once. Beside them, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+38. "Red, orange, yellow, green, blue, indigo, violet," counted Gina. "Seven colours," she said. "Just as I wanted."
+
+39. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Flora. Still holding Sooty, Witch Drizzle fetched her broomstick from the broom cupboard. She sat Sooty on the back of the broomstick.
+
+40. The sun was already low over Witchland. "The Fair is at sunset," said Frankie. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led them back along the path.
+
+41. But at the brook, everybody stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since they had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+42. "Hold on tight," said Giant Rumble, and he knelt down. Papa swung the sandwich bag round to his front. Flora climbed onto Giant Rumble's left shoulder and Frankie onto his right. Frankie and Flora held on to his big ears. Then he scooped up Gina and Papa, one in the crook of each arm. The bag rested on Papa's lap. Gina and Papa held tightly to his coat sleeves. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+43. On the far bank, Giant Rumble set everybody down safely. Flora had ridden on a giant's shoulder, just as she had wanted. "Pardon my tummy," said Giant Rumble. Papa took another sandwich from the bag at his front and gave it to him. Then Papa put the bag back on his back. "One left," said Gina.
+
+44. They hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet them. Her petal hat stood straight up again.
+
+45. At the signpost, they took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed them round. First came a sign, and Frankie read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps. Frankie had seen the buttercup meadow, just as she had wanted.
+
+46. Next came a sign, and Flora read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Flora read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+47. They reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Papa a slice of fairy cake. Papa tasted it. It was light as a feather and sweet as honey, just as he had wanted.
+
+48. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Flora. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+49. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+50. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+51. When the Fair was over, they said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led them back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Gina took the torch from her pocket and switched it on.
+
+52. They splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to their ankles. At the old door, Mr Spider was waiting in his web.
+
+53. "Please, Mr Spider, may we come out?" asked Frankie. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Papa opened the tall door. Everybody went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door last, with his basket in one hand. Papa shut the door. "Thank you, and goodbye, Mr Spider," said Frankie.
+
+54. Papa swung the bag round from his back and took out the last sandwich. Papa handed it to Giant Rumble. "For your journey," said Frankie. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Frankie and Flora. Then he strode away over Carn Marth towards Giant Land.
+
+55. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. They walked back down the lane to Redruth by torchlight.
+
+56. At Papa's gate, Gina switched off the torch and handed it back to Papa. She said goodbye to Frankie, Flora and Papa, and went home. Inside, everybody took off their wellies and raincoats. Papa put the empty bag and the torch by the door. The note was still on the mantelpiece. Papa made hot soup. Then Frankie and Flora put on their pyjamas and climbed into bed beside a small lamp.
+
+57. Papa switched off the lamp. In the dark, Flora whispered, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Frankie and Flora were asleep before Papa had finished. They did not hear a word of it.
+
+58. Goodnight, Frankie and Flora.
+
+rain2c1a — Frankie, Flora and the Rain in Fairy Land
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. That weekend they were staying at Gina's house in Redruth. Gina was looking after them.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. She counted stairs, buttons, and the rings on her fingers. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. On Saturday morning, a note came through Gina's door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Gina read the note aloud.
+
+4. "Dear Frankie and Flora," read Gina. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+5. Frankie wanted to see the buttercup meadow in Fairy Land. Flora wanted to ride on a giant's shoulder. Gina wanted to count the colours of a fairy rainbow.
+
+6. Gina made four sandwiches and packed them in a bag. She put the bag on her back. Frankie took a torch, in case it was dark inside. Everybody put on wellies and raincoats with big pockets, for the rain in Fairy Land. Gina propped the note on the mantelpiece. "Four sandwiches," said Gina. "I counted them twice."
+
+7. They walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+8. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Flora.
+
+9. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+10. "Please, Mr Spider, may we go through?" asked Flora. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Gina opened the tall door, and they went through.
+
+11. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+12. "Pardon my tummy," said Giant Rumble. "I am always hungry." Gina swung the bag round from her back and took out a sandwich. She held it up. Giant Rumble ate it in one gulp. Then Gina put the bag back on her back. "Three left," said Gina.
+
+13. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+14. Frankie switched on the torch and shut the door behind them. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and they splashed through it in their wellies. Water dripped from the roof.
+
+15. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+16. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Frankie switched off the torch and put it in her pocket.
+
+17. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+18. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+19. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Frankie. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+20. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Gina read both signs aloud. Frankie looked down the Fairy Fair path with longing.
+
+21. "The Fair can wait," said Frankie. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+22. "Pardon my tummy," said Giant Rumble. Gina swung the bag round and gave him another sandwich. Then Gina put the bag back on her back. "Two left," said Gina. Then Giant Rumble led them down the Witchland path.
+
+23. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. They picked their way across, one stone at a time. Giant Rumble simply stepped over.
+
+24. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+25. Two witches flew past on broomsticks. They nodded politely to Gina as they passed. Nobody said why.
+
+26. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Flora.
+
+27. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+28. "Here, Sooty!" called Flora. No cat came. Frankie looked in the cauldron beside the doorstep, but there was only soup. Gina opened the cottage door and looked in the broom cupboard just inside, but there were only brooms.
+
+29. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Flora. Giant Rumble shook his huge head sadly. "When you grow as big as me, you will understand," he said.
+
+30. "Pitter, patter, drip and drop," sang Frankie and Flora. "Who can make the raining stop?"
+
+31. Then Flora noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+32. "Where does Sooty like to sleep?" asked Flora. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+33. Frankie thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+34. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+35. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+36. "Pitter, patter, drip and drop," sang Frankie and Flora. "Sooty is home, the rain can stop!"
+
+37. The rain had stopped. Gina clicked her fingers once. Beside them, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+38. "Red, orange, yellow, green, blue, indigo, violet," counted Gina. "Seven colours," she said. "Just as I wanted."
+
+39. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Frankie. Still holding Sooty, Witch Drizzle fetched her broomstick from the broom cupboard. She sat Sooty on the back of the broomstick.
+
+40. The sun was already low over Witchland. "The Fair is at sunset," said Flora. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led them back along the path.
+
+41. But at the brook, everybody stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since they had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+42. "Hold on tight," said Giant Rumble, and he knelt down. Gina swung the sandwich bag round to her front. Flora climbed onto Giant Rumble's left shoulder and Frankie onto his right. Frankie and Flora held on to his big ears. Then he scooped up Gina in the crook of one arm. The bag rested on Gina's lap. Gina held tightly to his coat sleeve. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+43. On the far bank, Giant Rumble set everybody down safely. Flora had ridden on a giant's shoulder, just as she had wanted. "Pardon my tummy," said Giant Rumble. Gina took another sandwich from the bag at her front and gave it to him. Then Gina put the bag back on her back. "One left," said Gina.
+
+44. They hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet them. Her petal hat stood straight up again.
+
+45. At the signpost, they took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed them round. First came a sign, and Flora read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps. Frankie had seen the buttercup meadow, just as she had wanted.
+
+46. Next came a sign, and Frankie read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Frankie read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+47. They reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Frankie and Flora a slice of fairy cake each. They tasted it. It was light as a feather and sweet as honey.
+
+48. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Frankie. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+49. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+50. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+51. When the Fair was over, they said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led them back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Frankie took the torch from her pocket and switched it on.
+
+52. They splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to their ankles. At the old door, Mr Spider was waiting in his web.
+
+53. "Please, Mr Spider, may we come out?" asked Flora. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Gina opened the tall door. Everybody went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door last, with his basket in one hand. Gina shut the door. "Thank you, and goodbye, Mr Spider," said Flora.
+
+54. Gina swung the bag round from her back and took out the last sandwich. Gina handed it to Giant Rumble. "For your journey," said Flora. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Frankie and Flora. Then he strode away over Carn Marth towards Giant Land.
+
+55. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. They walked back down the lane to Redruth by torchlight.
+
+56. Inside Gina's house, Frankie switched off the torch and put it by the door. Everybody took off their wellies and raincoats. Gina put the empty bag by the door. The note was still on the mantelpiece. Gina made hot soup. Then Frankie and Flora put on their pyjamas and climbed into bed beside a small lamp.
+
+57. Gina switched off the lamp. In the dark, Frankie whispered, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. Frankie and Flora were asleep before Gina had finished. They did not hear a word of it.
+
+58. Goodnight, Frankie and Flora.
+
+rain1c2a — Frankie and the Rain in Fairy Land
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. That weekend she was staying at Papa's house in Redruth. Papa was looking after her.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday morning, his friend Gina came for the day. Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Soon afterwards, a note came through Papa's door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Papa read the note aloud.
+
+4. "Dear Frankie," read Papa. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+5. Frankie wanted to see the buttercup meadow in Fairy Land. She also wanted to ride on a giant's shoulder. Gina wanted to count the colours of a fairy rainbow. Papa wanted to taste fairy cake at the Fair.
+
+6. Papa made four sandwiches and packed them in a bag. He put the bag on his back. Gina took a torch, in case it was dark inside. Everybody put on wellies and raincoats with big pockets, for the rain in Fairy Land. Papa propped the note on the mantelpiece. "Four sandwiches," said Gina. "I counted them twice."
+
+7. They walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+8. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Frankie.
+
+9. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+10. "Please, Mr Spider, may we go through?" asked Frankie. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Papa opened the tall door, and they went through.
+
+11. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+12. "Pardon my tummy," said Giant Rumble. "I am always hungry." Papa swung the bag round from his back and took out a sandwich. He held it up. Giant Rumble ate it in one gulp. Then Papa put the bag back on his back. "Three left," said Gina.
+
+13. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+14. Gina switched on the torch and shut the door behind them. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and they splashed through it in their wellies. Water dripped from the roof.
+
+15. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+16. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Gina switched off the torch and put it in her pocket.
+
+17. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+18. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+19. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Frankie. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+20. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Gina read both signs aloud. Frankie looked down the Fairy Fair path with longing.
+
+21. "The Fair can wait," said Frankie. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+22. "Pardon my tummy," said Giant Rumble. Papa swung the bag round and gave him another sandwich. Then Papa put the bag back on his back. "Two left," said Gina. Then Giant Rumble led them down the Witchland path.
+
+23. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. They picked their way across, one stone at a time. Giant Rumble simply stepped over.
+
+24. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+25. Two witches flew past on broomsticks. They nodded politely to Gina as they passed. Nobody said why.
+
+26. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Frankie.
+
+27. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+28. "Here, Sooty!" called Frankie. No cat came. Gina looked in the cauldron beside the doorstep, but there was only soup. Papa opened the cottage door and looked in the broom cupboard just inside, but there were only brooms.
+
+29. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Papa. Giant Rumble shook his huge head sadly. "When you are as big as me, you will understand," he said.
+
+30. "Pitter, patter, drip and drop," sang Frankie. "Who can make the raining stop?"
+
+31. Then Frankie noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+32. "Where does Sooty like to sleep?" asked Frankie. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+33. Frankie thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+34. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+35. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+36. "Pitter, patter, drip and drop," sang Frankie. "Sooty is home, the rain can stop!"
+
+37. The rain had stopped. Papa clicked his fingers once. Beside them, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+38. "Red, orange, yellow, green, blue, indigo, violet," counted Gina. "Seven colours," she said. "Just as I wanted."
+
+39. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Frankie. Still holding Sooty, Witch Drizzle fetched her broomstick from the broom cupboard. She sat Sooty on the back of the broomstick.
+
+40. The sun was already low over Witchland. "The Fair is at sunset," said Frankie. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led them back along the path.
+
+41. But at the brook, everybody stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since they had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+42. "Hold on tight," said Giant Rumble, and he knelt down. Papa swung the sandwich bag round to his front. Frankie climbed onto Giant Rumble's shoulder and held on to his big ear. Then he scooped up Gina and Papa, one in the crook of each arm. The bag rested on Papa's lap. Gina and Papa held tightly to his coat sleeves. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+43. On the far bank, Giant Rumble set everybody down safely. Frankie had ridden on a giant's shoulder, just as she had wanted. "Pardon my tummy," said Giant Rumble. Papa took another sandwich from the bag at his front and gave it to him. Then Papa put the bag back on his back. "One left," said Gina.
+
+44. They hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet them. Her petal hat stood straight up again.
+
+45. At the signpost, they took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed them round. First came a sign, and Frankie read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps. Frankie had seen the buttercup meadow, just as she had wanted.
+
+46. Next came a sign, and Gina read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Gina read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+47. They reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Papa a slice of fairy cake. Papa tasted it. It was light as a feather and sweet as honey, just as he had wanted.
+
+48. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Frankie. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+49. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+50. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+51. When the Fair was over, they said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led them back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Gina took the torch from her pocket and switched it on.
+
+52. They splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to their ankles. At the old door, Mr Spider was waiting in his web.
+
+53. "Please, Mr Spider, may we come out?" asked Frankie. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Papa opened the tall door. Everybody went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door last, with his basket in one hand. Papa shut the door. "Thank you, and goodbye, Mr Spider," said Frankie.
+
+54. Papa swung the bag round from his back and took out the last sandwich. Papa handed it to Giant Rumble. "For your journey," said Frankie. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Frankie. Then he strode away over Carn Marth towards Giant Land.
+
+55. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. They walked back down the lane to Redruth by torchlight.
+
+56. At Papa's gate, Gina switched off the torch and handed it back to Papa. She said goodbye to Frankie and Papa, and went home. Inside, everybody took off their wellies and raincoats. Papa put the empty bag and the torch by the door. The note was still on the mantelpiece. Papa made hot soup. Then Frankie put on her pyjamas and climbed into bed beside a small lamp.
+
+57. Papa switched off the lamp. In the dark, Frankie whispered, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. Frankie was asleep before Papa had finished. She did not hear a word of it.
+
+58. Goodnight, Frankie.
+
+rain2c — Frankie, Flora and the Rain in Fairy Land
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. They lived in a small house in Redruth with their grown-ups. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. Their Aunty Helen lived at the bottom of the lane.
+
+2. On Saturday morning, a note came through their door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Flora read the note aloud.
+
+3. "Dear Frankie and Flora," read Flora. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+4. Frankie wanted to see the buttercup meadow in Fairy Land. Flora wanted to ride on a giant's shoulder. Before they left, they told their grown-ups where they were going. Aunty Helen said she would meet them at the bottom of the lane when they came back.
+
+5. Frankie made four sandwiches and packed them in a bag. She put the bag on her back. Flora took a torch, in case it was dark inside. They both put on wellies and raincoats with big pockets, for the rain in Fairy Land. Flora propped the note on the mantelpiece. "Four sandwiches," said Frankie.
+
+6. They walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+7. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Frankie.
+
+8. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+9. "Please, Mr Spider, may we go through?" asked Frankie. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Frankie opened the tall door, and they went through.
+
+10. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+11. "Pardon my tummy," said Giant Rumble. "I am always hungry." Frankie swung the bag round from her back and took out a sandwich. She held it up. Giant Rumble ate it in one gulp. Then Frankie put the bag back on her back. "Three left," said Frankie.
+
+12. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+13. Flora switched on the torch and shut the door behind them. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and they splashed through it in their wellies. Water dripped from the roof.
+
+14. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+15. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Flora switched off the torch and put it in her pocket.
+
+16. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+17. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+18. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Flora. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+19. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Frankie read both signs aloud. Flora looked down the Fairy Fair path with longing.
+
+20. "The Fair can wait," said Flora. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+21. "Pardon my tummy," said Giant Rumble. Frankie swung the bag round and gave him another sandwich. Then Frankie put the bag back on her back. "Two left," said Frankie. Then Giant Rumble led them down the Witchland path.
+
+22. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. They picked their way across, one stone at a time. Giant Rumble simply stepped over.
+
+23. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+24. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Frankie.
+
+25. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+26. "Here, Sooty!" called Frankie. No cat came. Flora looked in the cauldron beside the doorstep, but there was only soup. Frankie opened the cottage door and looked in the broom cupboard just inside, but there were only brooms.
+
+27. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Frankie. Giant Rumble shook his huge head sadly. "When you grow as big as me, you will understand," he said.
+
+28. "Pitter, patter, drip and drop," sang Frankie and Flora. "Who can make the raining stop?"
+
+29. Then Frankie noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+30. "Where does Sooty like to sleep?" asked Frankie. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+31. Flora thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+32. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+33. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+34. "Pitter, patter, drip and drop," sang Frankie and Flora. "Sooty is home, the rain can stop!"
+
+35. The rain had stopped. Flora clicked her fingers once, without meaning to. Beside them, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+36. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Frankie. Still holding Sooty, Witch Drizzle fetched her broomstick from the broom cupboard. She sat Sooty on the back of the broomstick.
+
+37. The sun was already low over Witchland. "The Fair is at sunset," said Frankie. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led them back along the path.
+
+38. But at the brook, everybody stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since they had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+39. "Hold on tight," said Giant Rumble, and he knelt down. Flora climbed onto his left shoulder and Frankie onto his right. Frankie and Flora held on to his big ears. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+40. On the far bank, Giant Rumble set everybody down safely. Flora had ridden on a giant's shoulder, just as she had wanted. "Pardon my tummy," said Giant Rumble. Frankie swung the bag round and gave him another sandwich. Then Frankie put the bag back on her back. "One left," said Frankie.
+
+41. They hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet them. Her petal hat stood straight up again.
+
+42. At the signpost, they took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed them round. First came a sign, and Frankie read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps. Frankie had seen the buttercup meadow, just as she had wanted.
+
+43. Next came a sign, and Flora read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Flora read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+44. They reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Frankie and Flora a slice of fairy cake each. They tasted it. It was light as a feather and sweet as honey.
+
+45. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Flora. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+46. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+47. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+48. When the Fair was over, they said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led them back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Flora took the torch from her pocket and switched it on.
+
+49. They splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to their ankles. At the old door, Mr Spider was waiting in his web.
+
+50. "Please, Mr Spider, may we come out?" asked Frankie. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Frankie opened the tall door. Everybody went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door last, with his basket in one hand. Frankie shut the door. "Thank you, and goodbye, Mr Spider," said Frankie.
+
+51. Frankie swung the bag round from her back and took out the last sandwich. Frankie handed it to Giant Rumble. "For your journey," said Frankie. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Frankie and Flora. Then he strode away over Carn Marth towards Giant Land.
+
+52. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. Frankie and Flora walked back down the lane by torchlight. At the bottom of the lane, Aunty Helen was waiting, just as she had promised. She walked with them the last little way home. At their gate, they said goodbye to Aunty Helen, and she went back to her house.
+
+53. At home, their grown-ups were waiting for them. Flora switched off the torch and put it by the door. Frankie and Flora took off their wellies and raincoats. Frankie put the empty bag by the door. The note was still on the mantelpiece. Their grown-ups had made hot soup for tea. Then Frankie and Flora put on their pyjamas and climbed into their beds, side by side.
+
+54. Frankie stared at the ceiling in the dark. "I wonder where the magic came from today," she said. Flora was quiet for a long moment. "I wonder too," she said at last. Neither of them could explain the shimmering rain cloud.
+
+55. Goodnight, Frankie. Goodnight, Flora.
+
+rain1c1a — Frankie, Gina and the Rain in Fairy Land
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. She lived in a house in Redruth. That week, Gina was staying at the house. Gina was looking after Frankie.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. She counted stairs, buttons, and the rings on her fingers. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. On Saturday morning, a note came through the door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Gina read the note aloud.
+
+4. "Dear Frankie and Gina," read Gina. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+5. Frankie wanted to see the buttercup meadow in Fairy Land. She also wanted to ride on a giant's shoulder. Gina wanted to count the colours of a fairy rainbow. She also wanted to taste fairy cake at the Fair.
+
+6. Gina made four sandwiches and packed them in a bag. She put the bag on her back. Frankie took a torch, in case it was dark inside. They both put on wellies and raincoats with big pockets, for the rain in Fairy Land. Gina propped the note on the mantelpiece. "Four sandwiches," said Gina. "I counted them twice."
+
+7. They walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+8. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Frankie.
+
+9. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+10. "Please, Mr Spider, may we go through?" asked Frankie. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Gina opened the tall door, and they went through.
+
+11. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+12. "Pardon my tummy," said Giant Rumble. "I am always hungry." Gina swung the bag round from her back and took out a sandwich. She held it up. Giant Rumble ate it in one gulp. Then Gina put the bag back on her back. "Three left," said Gina.
+
+13. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+14. Frankie switched on the torch and shut the door behind them. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and they splashed through it in their wellies. Water dripped from the roof.
+
+15. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+16. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Frankie switched off the torch and put it in her pocket.
+
+17. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+18. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+19. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Frankie. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+20. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Gina read both signs aloud. Gina looked down the Fairy Fair path with longing.
+
+21. "The Fair can wait," said Frankie. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+22. "Pardon my tummy," said Giant Rumble. Gina swung the bag round and gave him another sandwich. Then Gina put the bag back on her back. "Two left," said Gina. Then Giant Rumble led them down the Witchland path.
+
+23. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. They picked their way across, one stone at a time. Giant Rumble simply stepped over.
+
+24. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+25. Two witches flew past on broomsticks. They nodded politely to Gina as they passed. Nobody said why.
+
+26. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Frankie.
+
+27. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+28. "Here, Sooty!" called Frankie. No cat came. Frankie looked in the cauldron beside the doorstep, but there was only soup. Gina opened the cottage door and looked in the broom cupboard just inside, but there were only brooms.
+
+29. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Gina. Giant Rumble shook his huge head sadly. "When you are as big as me, you will understand," he said.
+
+30. "Pitter, patter, drip and drop," sang Frankie. "Who can make the raining stop?"
+
+31. Then Frankie noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+32. "Where does Sooty like to sleep?" asked Frankie. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+33. Frankie thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+34. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+35. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+36. "Pitter, patter, drip and drop," sang Frankie. "Sooty is home, the rain can stop!"
+
+37. The rain had stopped. Gina clicked her fingers once. Beside them, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+38. "Red, orange, yellow, green, blue, indigo, violet," counted Gina. "Seven colours," she said. "Just as I wanted."
+
+39. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Frankie. Still holding Sooty, Witch Drizzle fetched her broomstick from the broom cupboard. She sat Sooty on the back of the broomstick.
+
+40. The sun was already low over Witchland. "The Fair is at sunset," said Frankie. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led them back along the path.
+
+41. But at the brook, everybody stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since they had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+42. "Hold on tight," said Giant Rumble, and he knelt down. Gina swung the sandwich bag round to her front. Frankie climbed onto Giant Rumble's shoulder and held on to his big ear. Then he scooped up Gina in the crook of one arm. The bag rested on Gina's lap. Gina held tightly to his coat sleeve. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+43. On the far bank, Giant Rumble set everybody down safely. Frankie had ridden on a giant's shoulder, just as she had wanted. "Pardon my tummy," said Giant Rumble. Gina took another sandwich from the bag at her front and gave it to him. Then Gina put the bag back on her back. "One left," said Gina.
+
+44. They hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet them. Her petal hat stood straight up again.
+
+45. At the signpost, they took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed them round. First came a sign, and Frankie read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps. Frankie had seen the buttercup meadow, just as she had wanted.
+
+46. Next came a sign, and Gina read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Gina read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+47. They reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Frankie and Gina a slice of fairy cake each. They tasted it. It was light as a feather and sweet as honey, just as Gina had wanted.
+
+48. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Frankie. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+49. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+50. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+51. When the Fair was over, they said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led them back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Frankie took the torch from her pocket and switched it on.
+
+52. They splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to their ankles. At the old door, Mr Spider was waiting in his web.
+
+53. "Please, Mr Spider, may we come out?" asked Frankie. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Gina opened the tall door. Everybody went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door last, with his basket in one hand. Gina shut the door. "Thank you, and goodbye, Mr Spider," said Frankie.
+
+54. Gina swung the bag round from her back and took out the last sandwich. Gina handed it to Giant Rumble. "For your journey," said Frankie. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Frankie and Gina. Then he strode away over Carn Marth towards Giant Land.
+
+55. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. They walked back down the lane to Redruth by torchlight.
+
+56. At home, Frankie switched off the torch and put it by the door. Frankie and Gina took off their wellies and raincoats. Gina put the empty bag by the door. The note was still on the mantelpiece. Gina made hot soup. Then Frankie put on her pyjamas and climbed into bed beside a small lamp.
+
+57. Gina tucked Frankie in and switched off the lamp. "Gina," Frankie mumbled. "Where did the magic come from today?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. Frankie was asleep before Gina had finished. She did not hear a word of it.
+
+58. Goodnight, Frankie.
+
+rain2a — Gina, Papa and the Rain in Fairy Land
+
+1. Once upon a time there was a grown-up called Papa. He lived in a house in Redruth. Papa had a dark coat and a flat brown hat. Some people whispered that Papa might be a wizard. That weekend, his friend Gina had come to stay.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people whispered that Gina might be a witch.
+
+3. On Saturday morning, a note came through Papa's door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Gina read the note aloud.
+
+4. "Dear Papa and Gina," read Gina. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+5. Gina wanted to count the colours of a fairy rainbow. Papa wanted to taste fairy cake at the Fair. Neither of them said so, but both rather wanted to ride on a giant.
+
+6. Papa made four sandwiches and packed them in a bag. He put the bag on his back. Gina took a torch, in case it was dark inside. They both put on wellies and raincoats with big pockets, for the rain in Fairy Land. Papa propped the note on the mantelpiece. "Four sandwiches," said Gina. "I counted them twice."
+
+7. They walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+8. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Papa.
+
+9. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+10. "Please, Mr Spider, may we go through?" asked Papa. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Papa opened the tall door, and they went through.
+
+11. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+12. "Pardon my tummy," said Giant Rumble. "I am always hungry." Papa swung the bag round from his back and took out a sandwich. He held it up. Giant Rumble ate it in one gulp. Then Papa put the bag back on his back. "Three left," said Gina.
+
+13. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+14. Gina switched on the torch and shut the door behind them. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and they splashed through it in their wellies. Water dripped from the roof.
+
+15. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+16. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Gina switched off the torch and put it in her pocket.
+
+17. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+18. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+19. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Gina. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+20. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Gina read both signs aloud. Papa looked down the Fairy Fair path with longing.
+
+21. "The Fair can wait," said Papa. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+22. "Pardon my tummy," said Giant Rumble. Papa swung the bag round and gave him another sandwich. Then Papa put the bag back on his back. "Two left," said Gina. Then Giant Rumble led them down the Witchland path.
+
+23. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. They picked their way across, one stone at a time. Giant Rumble simply stepped over.
+
+24. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+25. Two witches flew past on broomsticks. They nodded politely to Gina as they passed. Nobody said why.
+
+26. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Papa.
+
+27. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+28. "Here, Sooty!" called Papa. No cat came. Gina looked in the cauldron beside the doorstep, but there was only soup. Papa opened the cottage door and looked in the broom cupboard just inside, but there were only brooms.
+
+29. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Papa. Giant Rumble shook his huge head sadly. "When you are as big as me, you will understand," he said.
+
+30. "Pitter, patter, drip and drop," sang Gina and Papa. "Who can make the raining stop?"
+
+31. Then Papa noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+32. "Where does Sooty like to sleep?" asked Papa. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+33. Gina thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+34. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+35. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+36. "Pitter, patter, drip and drop," sang Gina and Papa. "Sooty is home, the rain can stop!"
+
+37. The rain had stopped. Papa clicked his fingers once. Beside them, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+38. "Red, orange, yellow, green, blue, indigo, violet," counted Gina. "Seven colours," she said. "Just as I wanted."
+
+39. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Papa. Still holding Sooty, Witch Drizzle fetched her broomstick from the broom cupboard. She sat Sooty on the back of the broomstick.
+
+40. The sun was already low over Witchland. "The Fair is at sunset," said Papa. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led them back along the path.
+
+41. But at the brook, everybody stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since they had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+42. "Hold on tight," said Giant Rumble, and he knelt down. Gina climbed onto his left shoulder. Papa climbed onto his right shoulder. Gina and Papa held on to his big ears. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+43. On the far bank, Giant Rumble set everybody down safely. Gina and Papa had ridden on a giant's shoulders after all. "Pardon my tummy," said Giant Rumble. Papa swung the bag round and gave him another sandwich. Then Papa put the bag back on his back. "One left," said Gina.
+
+44. They hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet them. Her petal hat stood straight up again.
+
+45. At the signpost, they took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed them round. First came a sign, and Papa read it aloud. "Buttercup Meadow," he read. Every buttercup had opened in the evening sun, like a thousand tiny lamps.
+
+46. Next came a sign, and Gina read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Gina read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+47. They reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Papa a slice of fairy cake. Papa tasted it. It was light as a feather and sweet as honey, just as he had wanted.
+
+48. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Gina. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+49. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+50. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+51. When the Fair was over, they said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led them back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Gina took the torch from her pocket and switched it on.
+
+52. They splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to their ankles. At the old door, Mr Spider was waiting in his web.
+
+53. "Please, Mr Spider, may we come out?" asked Papa. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Papa opened the tall door. Everybody went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door last, with his basket in one hand. Papa shut the door. "Thank you, and goodbye, Mr Spider," said Papa.
+
+54. Papa swung the bag round from his back and took out the last sandwich. Papa handed it to Giant Rumble. "For your journey," said Papa. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Gina and Papa. Then he strode away over Carn Marth towards Giant Land.
+
+55. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. They walked back down the lane to Redruth by torchlight.
+
+56. Inside, Gina switched off the torch and put it by the door. Gina and Papa took off their wellies and raincoats. Papa put the empty bag by the door. The note was still on the mantelpiece. Papa made hot soup. Gina counted the rainbow colours again, out loud, and Papa laughed.
+
+57. At bedtime, Papa stood at his bedroom door. Gina stood at the door of the spare room where she was staying. "Papa," she said sleepily. "Where did the magic come from today?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered.
+
+58. Goodnight, Gina and Papa.
+
+rain1c — Frankie and the Rain in Fairy Land
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. She lived in a house in Redruth with her grown-ups. She loved exploring, and made up songs wherever she went. Her Aunty Helen lived at the bottom of the lane.
+
+2. On Saturday morning, a note came through the door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Frankie read the note aloud.
+
+3. "Dear Frankie," read Frankie. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+4. Frankie wanted to see the buttercup meadow in Fairy Land. She also wanted to ride on a giant's shoulder. Before she left, she told her grown-ups where she was going. Aunty Helen said she would meet her at the bottom of the lane when she came back.
+
+5. Frankie made four sandwiches and packed them in a bag. She put the bag on her back and took a torch, in case it was dark inside. She put on her wellies and raincoat for the rain in Fairy Land. The raincoat had a big pocket. She propped the note on the mantelpiece. "Four sandwiches," she said.
+
+6. She walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+7. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Frankie.
+
+8. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+9. "Please, Mr Spider, may I go through?" asked Frankie. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Frankie opened the tall door, and she went through.
+
+10. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+11. "Pardon my tummy," said Giant Rumble. "I am always hungry." Frankie swung the bag round from her back and took out a sandwich. She held it up. Giant Rumble ate it in one gulp. Then Frankie put the bag back on her back. "Three left," said Frankie.
+
+12. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+13. Frankie switched on the torch and shut the door behind her. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and she splashed through it in her wellies. Water dripped from the roof.
+
+14. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+15. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Frankie switched off the torch and put it in her pocket.
+
+16. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+17. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+18. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Frankie. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+19. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Frankie read both signs aloud. She looked down the Fairy Fair path with longing.
+
+20. "The Fair can wait," said Frankie. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+21. "Pardon my tummy," said Giant Rumble. Frankie swung the bag round and gave him another sandwich. Then Frankie put the bag back on her back. "Two left," said Frankie. Then Giant Rumble led her down the Witchland path.
+
+22. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. She picked her way across, one stone at a time. Giant Rumble simply stepped over.
+
+23. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+24. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Frankie.
+
+25. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+26. "Here, Sooty!" called Frankie. No cat came. Frankie looked in the cauldron beside the doorstep, but there was only soup. Giant Rumble looked behind the cottage, but Sooty was not there.
+
+27. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Frankie. Giant Rumble shook his huge head sadly. "When you grow as big as me, you will understand," he said.
+
+28. "Pitter, patter, drip and drop," sang Frankie. "Who can make the raining stop?"
+
+29. Then Frankie noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+30. "Where does Sooty like to sleep?" asked Frankie. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+31. Frankie thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+32. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+33. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+34. "Pitter, patter, drip and drop," sang Frankie. "Sooty is home, the rain can stop!"
+
+35. The rain had stopped. Frankie clicked her fingers once, without thinking. Beside her, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+36. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Frankie. Still holding Sooty, Witch Drizzle fetched her broomstick from just inside the cottage door. She sat Sooty on the back of the broomstick.
+
+37. The sun was already low over Witchland. "The Fair is at sunset," said Frankie. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led her back along the path.
+
+38. But at the brook, Frankie stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since she had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+39. "Hold on tight," said Giant Rumble, and he knelt down. Frankie climbed onto his shoulder and held on to his big ear. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+40. On the far bank, Giant Rumble set Frankie down safely. Frankie had ridden on a giant's shoulder, just as she had wanted. "Pardon my tummy," said Giant Rumble. Frankie swung the bag round and gave him another sandwich. Then Frankie put the bag back on her back. "One left," said Frankie.
+
+41. She hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet her. Her petal hat stood straight up again.
+
+42. At the signpost, she took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed her round. First came a sign, and Frankie read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps. Frankie had seen the buttercup meadow, just as she had wanted.
+
+43. Next came a sign, and Frankie read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Frankie read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+44. She reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Frankie a slice of fairy cake. Frankie tasted it. It was light as a feather and sweet as honey.
+
+45. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Frankie. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+46. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+47. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+48. When the Fair was over, Frankie said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led Frankie back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Frankie took the torch from her pocket and switched it on.
+
+49. She splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to her ankles. At the old door, Mr Spider was waiting in his web.
+
+50. "Please, Mr Spider, may I come out?" asked Frankie. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Frankie opened the tall door and went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door after her, with his basket in one hand. Frankie shut the door. "Thank you, and goodbye, Mr Spider," said Frankie.
+
+51. Frankie swung the bag round from her back and took out the last sandwich. Frankie handed it to Giant Rumble. "For your journey," said Frankie. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Frankie. Then he strode away over Carn Marth towards Giant Land.
+
+52. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. Frankie walked back down the lane by torchlight. At the bottom of the lane, Aunty Helen was waiting, just as she had promised. Frankie took Aunty Helen's hand with her free hand. Together, they walked the last little way home. At Frankie's gate, she said goodbye to Aunty Helen, and Aunty Helen went back to her house.
+
+53. At home, her grown-ups were waiting for her. Frankie switched off the torch and put it by the door. She took off her wellies and raincoat. She put the empty bag by the door. The note was still on the mantelpiece. Her grown-ups had made hot soup for tea. Frankie washed her hands and ate it. Then she put on her pyjamas and climbed into bed.
+
+54. Frankie thought about a little black cat, asleep in a giant's pocket. She thought about the rain cloud shimmering, just for a moment. She wondered where the magic had come from today. She put one finger to her lips, and smiled.
+
+55. Goodnight, Frankie.
+
+rain1a — Gina and the Rain in Fairy Land
+
+1. Once upon a time there was a grown-up called Gina. She lived in a house in Redruth. She wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. She only smiled, and never said yes or no.
+
+2. On Saturday morning, a note came through the door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. Gina read the note aloud.
+
+3. "Dear Gina," read Gina. "It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup."
+
+4. Gina wanted to count the colours of a fairy rainbow. She also wanted to taste fairy cake at the Fair, though she would not tell anybody. And she rather wanted to ride on a giant, though she would not tell anybody that either.
+
+5. Gina made four sandwiches and packed them in a bag. She put the bag on her back and took a torch, in case it was dark inside. She put on her wellies and raincoat for the rain in Fairy Land. The raincoat had a big pocket. She propped the note on the mantelpiece. "Four sandwiches," she said. "I counted them twice."
+
+6. She walked up the lane from Redruth to Carn Marth. The sky over Redruth was clear and blue. Near the top of the hill, an old wooden door, as tall as a house, was set into the hillside. A silvery web was spun right across it.
+
+7. In the middle of the web sat a spider. He was small and brown, with a very polite face. "Good morning. I am Mr Spider," he said, and bowed with four of his legs. "Good morning, Mr Spider," said Gina.
+
+8. Near the bottom of the web was a small, round hole. "Somebody went out through my web last night, without so much as a please," said Mr Spider. "Somebody small and black and furry. Then they came back in again, still without a please." He sighed.
+
+9. "Please, Mr Spider, may I go through?" asked Gina. "Since you ask so nicely," said Mr Spider. He lifted the web aside like a curtain. Gina opened the tall door, and she went through.
+
+10. Just inside, the tunnel was tall and dark and dripping. Giant Rumble was waiting there, stooping under the roof. Light from the open door fell on him. He was enormous and gentle, with a long brown coat and big kind eyes. Then a sound like thunder rolled round the tunnel.
+
+11. "Pardon my tummy," said Giant Rumble. "I am always hungry." Gina swung the bag round from her back and took out a sandwich. She held it up. Giant Rumble ate it in one gulp. Then Gina put the bag back on her back. "Three left," said Gina.
+
+12. "Thank you," said Giant Rumble. "The other giants have sent me away from Giant Land for a while. My tummy rumbles so loudly that nobody can sleep." He looked very homesick. "So I live in this tunnel now," he said.
+
+13. Gina switched on the torch and shut the door behind her. Giant Rumble led the way through the tunnel. A little stream ran along the floor, and she splashed through it in her wellies. Water dripped from the roof.
+
+14. Halfway through, a deep rumble rolled round the tunnel. "Pardon my tummy," said Giant Rumble. Then he stopped and looked puzzled. "That was not my tummy," he said. Nobody knew what it was.
+
+15. At the far end, the tunnel opened into Fairy Land. It was grey and soggy, and the rain was pouring down. All the buttercups were tightly closed. Gina switched off the torch and put it in her pocket.
+
+16. Fairy Buttercup was waiting under a dripping leaf. She was tiny, with yellow wings and a petal hat. The rain had made her hat droop over one eye. "Thank you for coming," she said. Then she sang a sad little song about the rain.
+
+17. "Pitter, patter, drip and drop," sang Fairy Buttercup. "Who can make the raining stop?"
+
+18. Giant Rumble looked up at the grey sky. "Never mind," he said. "Every cloud has a silver spoon!" "You mean every cloud has a silver lining!" said Gina. Giant Rumble gave her a sad, kind look. "You poor thing," he said.
+
+19. Fairy Buttercup flew ahead to a signpost. One sign said Witchland. The other sign said Fairy Fair. Gina read both signs aloud. She looked down the Fairy Fair path with longing.
+
+20. "The Fair can wait," said Gina. "Witchland first." "I shall get the Fair ready," said Fairy Buttercup. "Please be back by sunset!" Then she flew away along the Fairy Fair path.
+
+21. "Pardon my tummy," said Giant Rumble. Gina swung the bag round and gave him another sandwich. Then Gina put the bag back on her back. "Two left," said Gina. Then Giant Rumble led her down the Witchland path.
+
+22. The Witchland path came to a brook. Big stepping stones crossed it, just above the water. She picked her way across, one stone at a time. Giant Rumble simply stepped over.
+
+23. After the long walk, it was afternoon. On the other side of the brook lay Witchland. It was dark and quiet, with crooked chimneys and bubbling cauldrons. A fat grey rain cloud hung over one little crooked cottage. A cauldron bubbled beside its doorstep. The rain from that cloud was drifting all the way to Fairy Land.
+
+24. Two witches flew past on broomsticks. They nodded politely to Gina as they passed. Nobody said why.
+
+25. Under the rain cloud sat a witch, on her cottage doorstep. She was crying into a big spotty handkerchief. Every tear made the rain cloud fatter. "Whatever is the matter?" asked Gina.
+
+26. "I am Witch Drizzle," sobbed the witch. "My cat Sooty is lost. She has been gone for seven days. She slipped away towards Fairy Land, and I cannot find her. When a witch is sad, it rains, and I cannot stop." She blew her nose very loudly.
+
+27. "Here, Sooty!" called Gina. No cat came. Gina looked in the cauldron beside the doorstep, but there was only soup. Giant Rumble looked behind the cottage, but Sooty was not there.
+
+28. Giant Rumble peered over the cottage roof. "Many hands make light pudding!" he said. "You mean many hands make light work!" said Gina. Giant Rumble shook his huge head sadly. "When you are as big as me, you will understand," he said.
+
+29. "Pitter, patter, drip and drop," sang Gina. "Who can make the raining stop?"
+
+30. Then Gina noticed something on Giant Rumble's coat. There were black hairs all round one big pocket. They were short and soft, like cat hairs.
+
+31. "Where does Sooty like to sleep?" asked Gina. Witch Drizzle sniffed. "Sooty sleeps wherever it is warm and dark," she said. "And her purr sounds like thunder."
+
+32. Gina thought hard. There was the hole in Mr Spider's web. There was the rumble in the tunnel that was not a tummy. There were black hairs on the coat. Sooty liked warm, dark places, and her purr sounded like thunder. "Giant Rumble's pocket!" she said.
+
+33. Giant Rumble lifted the flap of his big coat pocket. Curled up inside, fast asleep, was a little black cat. She woke, stretched, and began to purr like thunder. "So that was not my tummy!" said Giant Rumble, delighted.
+
+34. Witch Drizzle gave a cry of joy. Giant Rumble lifted Sooty out very gently and handed her over. Witch Drizzle hugged Sooty tight and stopped crying at once.
+
+35. "Pitter, patter, drip and drop," sang Gina. "Sooty is home, the rain can stop!"
+
+36. The rain had stopped. Gina clicked her fingers once. Beside her, the thin rain cloud shimmered. Then it broke into a rainbow that stretched all the way to Fairy Land. Nobody said anything about the click or the shimmer.
+
+37. "Red, orange, yellow, green, blue, indigo, violet," counted Gina. "Seven colours," she said. "Just as I wanted."
+
+38. Witch Drizzle smiled for the first time in seven days. "I have been so lonely without Sooty," she said. "Then come to the Fairy Fair!" said Gina. Still holding Sooty, Witch Drizzle fetched her broomstick from just inside the cottage door. She sat Sooty on the back of the broomstick.
+
+39. The sun was already low over Witchland. "The Fair is at sunset," said Gina. "We must hurry." Witch Drizzle flew ahead with Sooty, and Giant Rumble led her back along the path.
+
+40. But at the brook, Gina stopped. The rain had stopped, but a whole week of rain was still running down the hills. Since she had crossed, the brook had risen over the stepping stones. It rushed past, brown and fast and deep.
+
+41. "Hold on tight," said Giant Rumble, and he knelt down. Gina climbed onto his shoulder and held on to his big ear. He stood up slowly. Then he waded across the brook, one careful step at a time.
+
+42. On the far bank, Giant Rumble set Gina down safely. Gina had ridden on a giant's shoulder. She decided not to tell anybody that either. "Pardon my tummy," said Giant Rumble. Gina swung the bag round and gave him another sandwich. Then Gina put the bag back on her back. "One left," said Gina.
+
+43. She hurried back through Fairy Land while the sun was low over the trees. The rainbow shone over everything. Fairy Buttercup flew to meet her. Her petal hat stood straight up again.
+
+44. At the signpost, she took the Fairy Fair path at last. On the way to the Fair, Fairy Buttercup showed her round. First came a sign, and Gina read it aloud. "Buttercup Meadow," she read. Every buttercup had opened in the evening sun, like a thousand tiny lamps.
+
+45. Next came a sign, and Gina read it aloud. "Mushroom Ring," she read. Little fairies were dancing round it. Last came a sign, and Gina read it aloud. "Fairy Fair," she read. Lanterns glowed among the trees, and music was beginning.
+
+46. She reached the Fairy Fair just as the sun set. Witch Drizzle was already there, with Sooty on her lap. The fairies made her very welcome. Fairy Buttercup gave Gina a slice of fairy cake. Gina tasted it. It was light as a feather and sweet as honey, just as she had wanted.
+
+47. Giant Rumble ate nine slices of fairy cake, one after another. "A great big pie makes nine!" he said happily. "You mean a stitch in time saves nine!" said Gina. Giant Rumble patted her gently on the head with one finger. "You poor thing," he said.
+
+48. Then something wonderful happened. Giant Rumble's tummy was quiet. It did not rumble once. "I am full!" he said, amazed. "For the very first time!"
+
+49. "Then you can go home to Giant Land," said Fairy Buttercup. A crowd of fairies brought Giant Rumble a basket of fairy cakes for bedtime. He took the basket in one hand. Witch Drizzle stroked Sooty. "A worry shared is a worry halved," she said.
+
+50. When the Fair was over, Gina said goodbye to Fairy Buttercup and Witch Drizzle and Sooty. Witch Drizzle flew home on her broomstick, with Sooty on the back. Giant Rumble led Gina back past the Mushroom Ring and the buttercup meadow. They passed the signpost and came to the tunnel. Giant Rumble carried his basket of fairy cakes in one hand. Gina took the torch from her pocket and switched it on.
+
+51. She splashed back through the tunnel by torchlight. The stream was a little higher now, but only up to her ankles. At the old door, Mr Spider was waiting in his web.
+
+52. "Please, Mr Spider, may I come out?" asked Gina. "Since you ask so nicely," said Mr Spider, and he lifted the web aside. Gina opened the tall door and went out onto Carn Marth, under the first stars. Giant Rumble stooped through the door after her, with his basket in one hand. Gina shut the door. "Thank you, and goodbye, Mr Spider," said Gina.
+
+53. Gina swung the bag round from her back and took out the last sandwich. Gina handed it to Giant Rumble. "For your journey," said Gina. Giant Rumble still held his basket in one hand. He tucked the sandwich into his empty pocket with the other hand. He listened to his tummy, and there was not a single rumble. "Goodbye, and thank you," he said. "Goodbye, Giant Rumble," said Gina. Then he strode away over Carn Marth towards Giant Land.
+
+54. Mr Spider let the web fall back across the door. Then he began to mend the hole in his web, one polite stitch at a time. She walked back down the lane to Redruth by torchlight.
+
+55. At home, Gina switched off the torch and put it by the door. She took off her wellies and raincoat. She put the empty bag by the door. The note was still on the mantelpiece. Gina washed her hands and ate her tea. Then she put on her pyjamas and climbed into bed.
+
+56. Gina thought about a little black cat, asleep in a giant's pocket. She thought about the rain cloud shimmering, just for a moment. She wondered where the magic had come from today. There was nobody to say it to. She put one finger to her lips, and smiled.
+
+57. Goodnight, Gina.
+
