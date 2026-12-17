@@ -1751,15 +1751,12 @@ if(bk==='treasure2c2a'){
  if(!/kept a small motor boat tied to the harbour wall/.test(OPEN237))add('237 treasure boat not introduced before use',k);
  if(/was looking after [^.]*\. [^.]*was taking them/.test(OPEN237))add('237 treasure looking after doubled',k);
 }}
-{ // 238: V4.192 - Laurence additions and coin continuity. Papa was also looking after them that day; on Saturday he did not need to go to work; Papa and Gina had been friends for years. Clem's coin is pocketed in the cave and left by his pool only on the walk back.
+{ // 238: V4.192 - Laurence additions and coin continuity. Papa was also looking after them that day; on Saturday he did not need to go to work; Papa and Gina had been friends for years. (Clem coin sequence superseded V4.194: coin cut.)
 const T238=P.join(' '),OPEN238=P.slice(0,4).join(' ');
 if(bk==='treasure2c2a'){
  if(!/was looking after/.test(OPEN238)||!/was also looking after/.test(OPEN238))add('238 treasure looking after not shared',k);
  if(!/had been friends for years/.test(OPEN238))add('238 treasure grown-ups friendship lost',k);
  if(!/It was Saturday, so (he|she) did not need to go to work/.test(OPEN238))add('238 treasure Saturday work lost',k);
- const pocket238=T238.indexOf("put Clem's coin in"),leave238=T238.indexOf("left Clem's coin beside it"),cave238=T238.indexOf('Inside the cave');
- if(pocket238<0||leave238<0||pocket238< cave238||leave238<pocket238)add('238 treasure Clem coin sequence broken',k);
- if(/left one by Clem's pool, for later/.test(T238))add('238 treasure Clem coin left from cave',k);
 }}
 { // 239: V4.193 - Laurence reader notes: "An old sock" is not a sentence; "open it carefully, in the right order" means nothing. Proper sentences in treasure2c2a; sibling bottle fragments fixed in treasure2c and treasure1c.
 const T239=P.join(' ');
@@ -1767,6 +1764,26 @@ if(/^treasure/.test(bk)){
  if(/Crisp packets\. An old sock\./.test(T239))add('239 treasure sock fragment returned',k);
  if(/Carefully, and in the right order/.test(T239))add('239 treasure right-order opening returned',k);
  if(/\. A bottle\. Green and cloudy/.test(T239))add('239 treasure bottle fragment returned',k);
+}}
+{ // 240: V4.194 - Laurence reader notes on treasure2c2a, applied as classes: cut "They could not sing..." (grown-up still reads first), refrain sung for Mr Claws not Clem, Clem coin cut in every Treasure shape. Clem pool wave may remain.
+const T240=P.join(' ');
+if(/^treasure/.test(bk)){
+ if(/could not sing words|cannot sing words/.test(T240))add('240 treasure could-not-sing returned',k);
+ if(/loud enough for Clem to hear|nobody was listening except Clem|Clem was not judging/.test(T240))add('240 treasure refrain audience Clem returned',k);
+ if(/Clem's coin|one more for Clem|coin by Clem|for Clem's pool|left by Clem's pool/.test(T240))add('240 treasure Clem coin returned',k);
+}}
+{ // 241: V4.195 - Treasure Hunt 2 children 2 grown-ups regenerate-check-fix clean loop (Laurence, 2026-12-17: regenerate, check it and fix mistakes, repeat until there are no mistakes, then show me). No unused introductions, no vanishing objects, honest geography and sequence, both grown-ups present to the goodnight.
+const T241=P.join(' ');
+if(bk==='treasure2c2a'){
+ if(/always spotted mistakes|loved children, even when|long queue stood|rubbish on his beach|went back to the shop|Underneath lay the second clue|It might help/.test(T241))add('241 treasure clean-loop fault returned',k);
+ if(!/sack over one shoulder/.test(T241)||!/empty bottle in his sack/.test(T241))add('241 treasure sack or bottle lost',k);
+ if(!/walked back towards the boat/.test(T241)||!/went on to the shop/.test(T241))add('241 treasure geography lost',k);
+ if(!/Painted on the underside of the pebble/.test(T241)||!/Maps like that sometimes answer a song/.test(T241))add('241 treasure clue or song reason lost',k);
+ if(!/had been pulled up in the shadows/.test(T241)||!/sand beside the boat/.test(T241))add('241 treasure rowing boat or dig place lost',k);
+ if(!/one coin for/.test(T241)||!/Everybody put a chocolate coin in a pocket/.test(T241))add('241 treasure coins not shared and pocketed',k);
+ if(!/packed the towels, the map, the music box and the golden key/.test(T241))add('241 treasure packing lost',k);
+ if(!/At the path, Mr Claws stopped and waved/.test(T241)||!/untied the rope and pushed the boat/.test(T241))add('241 treasure parting or boat return lost',k);
+ if(!/tucked the blankets in on one side/.test(T241)||!/tucked them in on the other/.test(T241)||!/"Goodnight," said/.test(T241))add('241 treasure both grown-ups close lost',k);
 }}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
