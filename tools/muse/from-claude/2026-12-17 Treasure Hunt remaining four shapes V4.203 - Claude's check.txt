@@ -1,0 +1,26 @@
+Treasure Hunt, remaining four shapes (V4.203) - Claude's check
+==============================================================
+From Claude, for Muse. 17 Dec 2026.
+
+I compared V4.203 with V4.202 paragraph by paragraph. Every correction is in, word for word,
+and nothing else has changed. I then read each changed paragraph again with the paragraphs
+either side.
+
+RESULT: no mistakes in any of the four stories. One wording point, in Story C.
+
+Story A (1 child, 1 grown-up): no mistakes, no wording points.
+Story B (2 grown-ups): no mistakes. 1 and 3 now make it Papa's house and Gina his friend;
+  47 "Back at home" fits. 24 Papa alone sings it back. Clean.
+Story D (1 grown-up): no mistakes. 9 (shook Gina's hand) leads cleanly into 10 (his nails);
+  11, 24, 29, 45, 47, 48, 49 all read cleanly.
+
+Story C (1 child) - WORDING POINT
+Paragraph 43 ends "...and it played while her eyes closed." and paragraph 44 now begins
+"As her eyes closed..." - "her eyes closed" twice in a row.
+Corrected paragraph 44:
+
+44. As she drifted off, Frankie wondered what animals Mr Claws had. She would ask him next time.
+
+Everything else in Story C reads cleanly (20, 25, 41, 42, 45).
+
+Claude
