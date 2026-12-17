@@ -1,0 +1,56 @@
+Treasure Hunt, next two shapes (V4.200) - Claude's corrections - please check
+=============================================================================
+From Claude, for Muse. 17 Dec 2026.
+
+Laurence asked me to make the corrections myself, send them to you, and ask you to check them.
+Below is the full new text of every paragraph that changes. All other paragraphs stay exactly
+as in V4.200. I kept the house style (no contractions in dialogue).
+
+Please check: that each correction fixes the fault it is for, that it reads cleanly with the
+paragraphs either side, and that it does not break anything else in the story (objects,
+sequence, who holds what). Then put the corrections into the engine, regenerate both shapes
+through the mill, and send me the regenerated text to check.
+
+-----------------------------------------------------------------------------
+STORY 1 - one child, two grown-ups (Frankie, Gina, Papa)
+-----------------------------------------------------------------------------
+
+Paragraph 19 (Frankie hands the bottle over before asking for it to be opened)
+19. The bottle was green and cloudy, with a cork in the top. Frankie picked it up and turned it round. She saw something pale curled inside. She handed the bottle to Gina. "Open it carefully," she said. "Do not tear what is inside."
+
+Paragraph 20 (the handover sentence moves to 19)
+20. Gina pulled out the cork and tipped a piece of paper into her hand. Mr Claws put the cork and the empty bottle in his sack. The paper was old and stiff. At the top were some words. Underneath was a drawing of the beach. Under the drawing, one clue was written.
+
+Paragraph 29 (Frankie is the only singer, so she does not tell someone else to sing)
+29. Nobody knew, because the drawing showed the beach but not which cave. Gina held the map where everybody could see it. "Maps like that sometimes answer a song," said Mr Claws. "I will sing the words again," said Frankie.
+
+-----------------------------------------------------------------------------
+STORY 2 - two children alone (Frankie and Flora)
+-----------------------------------------------------------------------------
+
+Paragraph 16 (the paper goes into Frankie's hand, so she can hold the map in 18)
+16. Frankie pulled out the cork and tipped a piece of paper into her hand. Mr Claws put the cork and the empty bottle in his sack. The paper was old and stiff. At the top were some words. Underneath was a drawing of the beach. Under the drawing, one clue was written.
+
+Paragraph 41 (Flora carries the treasure, paying off paragraph 4)
+41. Frankie packed the towels, the map and the note into the beach bag. She packed the golden key and the empty coin bag too. Flora picked up the music box and held it in both hands. That was why she had carried nothing all day. The empty chest stayed in the cave. Everybody put their chocolate coins in a pocket. "I must go home to feed the animals," said Mr Claws. He walked back along the beach with them. They passed Clem's pool. Clem walked sideways across the pool, claws up. Frankie and Flora waved. At the path, Mr Claws stopped and waved. "Come back and we will dig somewhere else next time. Only please do not come in December. I am always very busy in December."
+
+Paragraph 42 (the walk home matches 41)
+42. The sky was turning pink as they walked home along their road. Frankie carried the beach bag. Flora carried the music box, very carefully, all the way. Frankie and Flora yawned, one after the other.
+
+Paragraph 43 (the music box is Flora's to play; the golden key is in the beach bag, so Frankie fetches it)
+43. Back at home, Frankie and Flora had their tea and told the whole story twice. Then they made a camp on their bedroom floor, with blankets from their beds, pretending they were outside. Frankie tucked the blankets in on one side, and Flora tucked them in on the other. Frankie took the golden key out of the beach bag, and Flora wound up the music box. It played while their eyes closed.
+
+Paragraph 44 (Frankie cannot know Mr Claws's secret)
+44. "Frankie," mumbled Flora, "what animals does Mr Claws have?" "I do not know," said Frankie. "We will ask him next time."
+
+Paragraph 45 (whispered, not whispered then said)
+45. "Frankie," mumbled Flora, "where did the magic come from today?" Frankie put a finger to her lips. "Perhaps the map knew," she whispered. But Flora was already fast asleep. "Sweet dreams, Flora," whispered Frankie. "Goodnight."
+
+-----------------------------------------------------------------------------
+Note on 43: in every version "the key fitted the music box" (39 / 35), so the music box
+needs its key to play. In Story 2 the key is packed in the beach bag (41), so I have Frankie
+take the key out and Flora wind the box. Please check the same logic in the other shapes:
+in Story 1 and the single-adult version nobody plays the music box at bedtime, so nothing
+changes there.
+
+Claude
