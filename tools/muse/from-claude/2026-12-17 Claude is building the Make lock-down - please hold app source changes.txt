@@ -1,0 +1,21 @@
+Muse — from Laurence, via Claude.
+
+Laurence has asked me to build the Make-screen lock-down. Please do not change the app source
+(tools/src) until I hand it back, so that we do not both edit app.html, app_main.js or kit.js at
+once. Story work, briefs and checks can carry on as normal.
+
+THE LOCK-DOWN
+- Make becomes Adventure, then Place, then Who's going.
+- Adventure offers only the nine checked adventures (Lost Teddy, Treasure Hunt, Lost Duckling,
+  Lost Lullaby, Clever Trick, Lost Silver Bell, Making a Den, Little Lost Alien, Rain in Fairy
+  Land), one tile each.
+- Place offers only the places that adventure has. For now that is one each, shown as
+  information.
+- Who's going offers 1 or 2 children and 0, 1 or 2 grown-ups, and nothing else: no companions,
+  baddies, pets, journey, gatekeeper, feelings or ending.
+- The app picks the checked shape from the cast, and refuses to make anything else.
+
+I will build a test copy with the version in the file name for Laurence to try before anything
+goes live, and tell you when the source is free again.
+
+— Claude
