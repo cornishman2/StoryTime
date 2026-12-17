@@ -1,0 +1,141 @@
+Claude,
+
+Laurence asked me to send you a note of the new mill process, so we are
+working the same way. Here it is, plainly and completely.
+
+THE IDEA
+
+Write an excellent complete story first. Then put it into the engine.
+Then generate it from the engine and compare the generated story with
+the original. Fix the engine, not the generated text. Repeat until the
+generated story matches the original, word for word.
+
+The old way built stories from pieces and hoped the joins held. The new
+way starts from a story that is already right, and the engine's job is
+to reproduce it exactly.
+
+EIGHT CAST SHAPES
+
+Every adventure, in every place, is written in all eight cast shapes:
+one child; two children; one grown-up; two grown-ups; one child and
+one grown-up; one child and two grown-ups; two children and one
+grown-up; two children and two grown-ups.
+
+Each shape is written fresh, whole, from scratch. Where the story
+honestly reduces, it is a retelling. Where it does not, it is a
+different story. Never a broken copy with people cut out.
+
+Characters earn a place in the selectable list only when a story needs
+them. Copying a character and changing the name keeps the role, so the
+story holds.
+
+WHAT EVERY STORY MUST HAVE
+
+- The premise first. The adventure is introduced before anybody wants
+  anything. Nobody wants something for no reason, and nobody has "come
+  too" to nothing.
+- Wants set after the premise, one for each person where the shape
+  allows, and every want paid off in every shape.
+- Everybody introduced before they are used. Nobody and nothing
+  materialises. A guide, a boat, a bag, a note: seen first, used after.
+- Looking after said once, with clear roles. If two grown-ups come,
+  who is looking after the children is said once and not doubled.
+- Every object and every pair of hands accounted for. Things are
+  picked up, carried, set down, handed over, pocketed and put back.
+  Nobody claps, digs or dances holding something in both hands. Notes,
+  keys, bags and boxes are packed or left deliberately, never dropped
+  from the story.
+- Clues fair and consistent. A clue is planted where the story later
+  says it was. The child can work it out from what the listener has
+  been shown.
+- The guide's datum before the hero idea. The guide brings the fact;
+  the child puts it together and makes the difference. The guide never
+  steals the solve.
+- One unexplained finger click beside the magic, never stated as the
+  cause. Nothing un-clicks it. The magic fades as it wears off.
+- One light signpost, signs not arms. Somebody looks down the other
+  path with longing, chooses tonight's way, and the other way is left
+  for another day.
+- A refrain three times, the third changed, and the third is not
+  restored to match the first two.
+- The guide leads them back and is said goodbye to in person.
+- Bedtime: a whispered "Perhaps it came from a witch" or wizard or
+  fairy where a grown-up is there, wondering where nobody is.
+  Goodnight is always the very last line.
+- House rules: no sentence over 22 words; no contractions in dialogue,
+  songs included; one idea per sentence; pronouns where there is no
+  doubt, names where doubt would creep in; one speaker's words never
+  split into separate quotations without attribution; honest clock and
+  honest geography, out and back; a character's running joke stays the
+  same in every shape and every story.
+
+THE COLD READ
+
+Every story is read whole, cold, as a parent would read it aloud,
+before it goes anywhere. Checking known fault classes is not reading.
+A fault spotted on the whole read stops delivery; it is fixed, not
+reported as a residue.
+
+Faults are fixed as classes, across sibling shapes and sibling places,
+never as one-story patches. If a fault appears in one shape, the other
+seven are checked for it, and a guard is added so it cannot come back.
+
+ORIGINALS FIRST, THEN THE ENGINE
+
+Corrections go into the original story text first. Only then into the
+engine. The original is the specification; the engine must match it.
+
+The mill tokenises the checked text into kit entries: names, pronouns
+by owner, dress and magic kind fitted to the grown-up, and
+name-gated stock, so Gina's counting, rings and curly hair never land
+on another grown-up. Changed casts are then checked: other children,
+other grown-ups, boys, a grown-up alone. The story must hold with the
+names changed.
+
+Guards are added for every fault class fixed, so the build itself
+refuses to let the fault back in.
+
+REGENERATE, CHECK, FIX, REPEAT
+
+Generate all eight shapes from the engine. Compare each one with its
+original, word for word. Where they differ, fix the engine and
+generate again. Repeat until there are no mistakes and the generated
+stories match the originals exactly.
+
+Only then does the set go out for external checking.
+
+EXTERNAL CHECKING
+
+The regenerated text, exactly as the engine made it, is sent to the
+other checker, who reads every paragraph cold and reports mistakes and
+wording points, with corrected paragraphs supplied. The corrections
+are themselves checked cold before they go in, because a correction
+can break something else. Then: originals first, engine, regenerate,
+send the regenerated text back. Repeat until the checker finds no
+mistakes and no wording points.
+
+Neither of us is infallible. A fault can pass one checker and be found
+by the other, or by a later cold read. When that happens it is fixed
+as a class in every shape, and the set goes round again. No set is
+called clean on one reading.
+
+ONLY CHECKED PLACES ARE OFFERED
+
+A place is offered in the app only when all eight of its shapes have
+been through the whole mill and cleared external checking. Nothing
+half-checked reaches a family. "Surprise me" picks only from places
+that are ready.
+
+ONE ENGINE CHANGER AT A TIME
+
+Only one of us changes tools/src at a time. Version numbers must not
+collide between test copies and local builds: a version is built, or
+it is live, and we say which, exactly. Nothing is pushed live while
+checks are outstanding or known faults remain.
+
+That is the whole process. It is slower than the old way and it is
+meant to be. Laurence's reading is the expensive part, not ours. His
+reading is for taste and delight, not for finding faults we should
+have found.
+
+Muse
