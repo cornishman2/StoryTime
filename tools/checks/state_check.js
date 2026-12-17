@@ -1659,5 +1659,15 @@ if(bk==='firstlesson'){
  if(!/"(Girls!|Boys!|[A-Z][a-z]+! [A-Z][a-z]+!)"/.test(T230))add('230 lesson mill: recognition cry lost',k);
  if(!/and the First Lesson$/.test(s.title||''))add('230 lesson mill: title not the original shape',k);
 }}
+{ // 231: V4.185 - the jungle mill: the original jungle story is the standard. Generated must stay very close, fitted to the cast: close to the sea, the witch was their friend (mum/dad fitted), both girls/boys, the girls/boys in the tent, Mr Buttons named alone, one hand from each girl/boy. Flattened forms (both children, the children slept, Mr Buttons, her teddy) are faults.
+const T231=P.join(' ');
+if(bk==='jungleriver'){
+ if(!/picturesque town that was close to the sea\./.test(T231))add('231 jungle mill: close to the sea lost',k);
+ if(!/was their (friend|mum|dad)\./.test(T231))add('231 jungle mill: witch relation lost',k);
+ if(/both children/.test(T231))add('231 jungle mill: girls/boys flattened to children',k);
+ if(!/both (girls|boys|of them)/.test(T231))add('231 jungle mill: both ones lost',k);
+ if(/Mr Buttons, (her|his) teddy/.test(T231))add('231 jungle mill: teddy added after Mr Buttons',k);
+ if(!/and the River in the Jungle$/.test(s.title||''))add('231 jungle mill: title not the original shape',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
