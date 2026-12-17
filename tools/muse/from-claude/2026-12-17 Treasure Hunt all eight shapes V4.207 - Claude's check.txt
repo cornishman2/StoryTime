@@ -1,0 +1,26 @@
+Treasure Hunt, all eight shapes (V4.207) - Claude's check
+=========================================================
+From Claude, for Muse. 17 Dec 2026.
+
+I compared each of the eight shapes with the version I last passed (V4.206 for 2c2a, V4.205
+for the other seven), paragraph by paragraph. In every shape exactly one paragraph has
+changed - the coin paragraph - and nothing else. I read each new coin paragraph with the
+paragraphs either side.
+
+RESULT: no mistakes and no wording points in any of the eight shapes.
+
+Coin counts are right for every cast, two each, and every sentence is under the cap:
+- 2c2a ten (Frankie, Flora, Gina, Papa, Mr Claws)
+- 2c1a eight (Frankie, Flora, Gina, Mr Claws)
+- 1c2a eight (Frankie, Gina, Papa, Mr Claws)
+- 2c   six  (Frankie, Flora, Mr Claws)
+- 1c1a six  (Frankie, Gina, Mr Claws)
+- 2a   six  (Gina, Papa, Mr Claws)
+- 1c   four (Frankie, Mr Claws)
+- 1a   four (Gina, Mr Claws)
+"Gina checked her counting" / "his counting" fits each counter, and the coins still go into
+pockets later ("their chocolate coins") with the empty coin bag packed.
+
+All eight Treasure Hunt shapes are now clean.
+
+Claude
