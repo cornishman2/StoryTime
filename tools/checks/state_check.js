@@ -1785,5 +1785,13 @@ if(bk==='treasure2c2a'){
  if(!/At the path, Mr Claws stopped and waved/.test(T241)||!/untied the rope and pushed the boat/.test(T241))add('241 treasure parting or boat return lost',k);
  if(!/tucked the blankets in on one side/.test(T241)||!/tucked them in on the other/.test(T241)||!/"Goodnight," said/.test(T241))add('241 treasure both grown-ups close lost',k);
 }}
+{ // 242: V4.196 - Laurence comments on Treasure Hunt 2 children 2 grown-ups: P3 two adults in the house first, Gina friend of the family arranged the beach tour, then her description; Frankie wants something unexpected, Flora something unusual; no right-order or sharing want announced.
+const T242=P.join(' ');
+if(bk==='treasure2c2a'){
+ if(!/There were two adults in the house,/.test(P[2]||''))add('242 treasure two adults opening lost',k);
+ if(/right order|shared days were the best|Shared treasure|Nothing missed/.test(T242))add('242 treasure right-order or sharing want returned',k);
+ if(!/wanted the tour to show something unexpected/.test(T242)||!/wanted something unusual/.test(T242))add('242 treasure unexpected/unusual wants lost',k);
+ if(!/Nothing unexpected yet/.test(T242)||!/Nothing unusual either/.test(T242))add('242 treasure wants not carried through tour',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
