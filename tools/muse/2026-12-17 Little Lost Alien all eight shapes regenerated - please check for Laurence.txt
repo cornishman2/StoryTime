@@ -1,0 +1,826 @@
+Muse — Little Lost Alien all eight shapes regenerated, V4.222, please check for Laurence.
+
+I checked every paragraph of your corrected eight cold. Five paragraphs corrected, nothing else changed:
+- Two children alone P7, one child/one grown-up P8, two grown-ups P8: Grandpa Vole nodded at the one person introduced, not at each of them.
+- One child alone P39 and one grown-up alone P40: Frankie/Gina straightened the bent wing by name, not an ambiguous she (Pling is also she).
+
+Mill: loop 1 found the two home-order paragraphs still old in the tea tokens, fixed. Loop 2 regenerated: all eight generated stories match the corrected originals word for word, titles and 50, 50, 50, 49, 50, 50, 49 and 50 paragraphs. Changed casts hold (Evie/Noah with Mum and Dad, Jack/Tom with Hazel copied from Gina and Laurence copied from Papa, mixed and alone casts); seventy ordinary stories, no errors. Guard 268 added.
+
+Grandpa Vole audit, as you asked: Lost Duckling and Lost Lullaby eight shapes are already deaf in all eight. In ordinary engine stories Grandpa Vole is the river helper in ordinary tellings of every main adventure, and the engine only makes him deaf in Lost Duckling (deafGuide104 is duckling-only), so an ordinary river telling of another adventure still has a hearing Grandpa Vole. I have named that for Laurence rather than silently reworking the ordinary engine in this build. Please say what you think the right fix is.
+
+Please check every paragraph of all eight cold and report the results to Laurence plainly — no mistakes, or each mistake with shape and paragraph number, plus wording points — with corrected versions back if you find any.
+
+V4.222 is built, not live.
+
+alien2c2a — Frankie, Flora and the Little Lost Alien
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell. That weekend they were staying at Papa's house. Papa was looking after them.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday, his friend Gina came for the day. Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Frankie and Flora had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star.
+
+4. Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. Flora wanted to hear the tall reeds whisper. Papa wanted to see boat lights on the water. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free. Then everybody set off down the lane.
+
+7. They walked down the lane to the river gate. Grandpa Vole was watching for them beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Frankie. Grandpa Vole cupped one paw round his ear. "Good evening, Hankie," he said, beaming.
+
+8. "Frankie!" shouted Frankie. "That is what I said, Hankie," said Grandpa Vole. "And this is Flora, Gina and Papa," said Frankie. Grandpa Vole nodded at each of them. "Dora, Tina and Paper," he said. "Lovely names." Nobody could help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+9. "Thank you," said Frankie. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+10. First, Grandpa Vole showed them the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+11. Then he led them along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+12. "There," said Flora. "The reeds really are whispering." Papa pointed at the wiggly boat lights. "And there are mine," he said. "Just as I wanted."
+
+13. Then they stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+14. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+15. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+16. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+17. "Sing to her, Hankie," said Grandpa Vole. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+18. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+19. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+20. But the big red button was still missing. Papa carried the little spaceship very carefully in both hands. Pling trotted beside Frankie. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+21. At the junction between the willow and the reeds stood a signpost. Gina read the signs aloud. "Jetty. Waterfall." Frankie looked down the Waterfall path with longing.
+
+22. "Waterfall another day," said Frankie. "Pling first." They took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+23. They searched under the old willow tree. They searched along the riverbank, very gently, so nothing was squashed. They found a feather, a smooth stone, and no button at all.
+
+24. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+25. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+26. "What if we cannot get Pling home?" whispered Frankie. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+27. To cheer Pling up, Frankie and Flora sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+28. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+29. Searching on, they came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+30. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+31. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+32. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+33. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the little glass jar in Grandpa Vole's paws.
+
+34. "The wish jar!" said Frankie. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+35. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+36. Papa set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+37. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was. The jar stayed exactly where Grandpa Vole held it.
+
+38. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+39. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+40. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+41. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+42. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+43. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+44. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+45. When it was time to go, Grandpa Vole led them back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Frankie. "Thank you for helping us."
+
+46. "Goodbye, Hankie. Goodbye, Dora. Goodbye, Tina. Goodbye, Paper," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until they reached the lane. Then he went back to his jetty.
+
+47. Frankie and Flora talked about Pling's antennae all the way home. Back at the house, Gina stayed for sandwiches and hot drinks. Before bed, Gina counted seven stars from the window.
+
+48. Later, Papa tucked Frankie and Flora into bed. In the dark, Flora mumbled, "Papa, where did the magic come from?" Papa put one finger to his lips.
+
+49. "Perhaps it came from a wizard," whispered Papa. "Sweet dreams, Frankie and Flora." But Frankie and Flora were already fast asleep.
+
+50. Goodnight, Frankie and Flora.
+
+alien2c1a — Frankie, Flora and the Little Lost Alien
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell. They lived in a small house in a picturesque town close to the sea.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Gina was a friend of the family. Today she was looking after Frankie and Flora. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Frankie and Flora had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star.
+
+4. Gina said she would come along too. She would carry anything that needed carrying. She would count the stars as well.
+
+5. Frankie wanted to see the first star blink. Flora wanted to hear the tall reeds whisper. Gina wanted to count seven stars before bedtime.
+
+6. Flora put a little snack in her pocket, in case of emergencies. Frankie carried nothing, so both her hands were free. Then everybody set off down the lane.
+
+7. They walked down the lane to the river gate. Grandpa Vole was watching for them beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Flora. Grandpa Vole cupped one paw round his ear. "Good evening, Dora," he said, beaming.
+
+8. "Flora!" shouted Flora. "That is what I said, Dora," said Grandpa Vole. "And this is Frankie and Gina," said Flora. Grandpa Vole nodded at each of them. "Hankie and Tina," he said. "Lovely names." Nobody could help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+9. "Thank you," said Flora. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+10. First, Grandpa Vole showed them the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+11. Then he led them along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+12. "There," said Flora. "The reeds really are whispering, just as I wanted." Frankie looked up, but the sky was not dark enough for stars yet.
+
+13. Then they stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+14. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+15. "We will help you, Pling," said Flora. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+16. Gina held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+17. "Sing to her, Dora," said Grandpa Vole. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+18. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+19. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+20. But the big red button was still missing. Gina carried the little spaceship very carefully in both hands. Pling trotted beside Flora. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+21. At the junction between the willow and the reeds stood a signpost. Gina read the signs aloud. "Jetty. Waterfall." Flora looked down the Waterfall path with longing.
+
+22. "Waterfall another day," said Flora. "Pling first." They took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+23. They searched under the old willow tree. They searched along the riverbank, very gently, so nothing was squashed. They found a feather, a smooth stone, and no button at all.
+
+24. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+25. Flora dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+26. "What if we cannot get Pling home?" whispered Flora. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+27. To cheer Pling up, Frankie and Flora sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+28. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+29. Searching on, they came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Flora. Flora picked it up carefully and showed it to Pling.
+
+30. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+31. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+32. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+33. Flora watched the antennae turn once more. "She is asking the star for light," said Flora. Then Flora looked at the little glass jar in Grandpa Vole's paws.
+
+34. "The wish jar!" said Flora. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+35. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+36. Gina set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+37. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was. The jar stayed exactly where Grandpa Vole held it.
+
+38. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+39. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+40. Together, they straightened the bent wing. Then Flora pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+41. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+42. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+43. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Flora. "Home safe."
+
+44. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+45. When it was time to go, Grandpa Vole led them back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Flora. "Thank you for helping us."
+
+46. "Goodbye, Dora. Goodbye, Hankie. Goodbye, Tina," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until they reached the lane. Then he went back to his jetty.
+
+47. Frankie and Flora talked about Pling all the way home. Back at their house, Gina made sandwiches and hot drinks. Before bed, Gina counted seven stars from the window.
+
+48. Later, Gina tucked Frankie and Flora into bed. In the dark, Frankie mumbled, "Gina, where did the magic come from?" Gina put one finger to her lips.
+
+49. "Perhaps it came from a witch," whispered Gina. "Sweet dreams, Frankie and Flora." But Frankie and Flora were already fast asleep.
+
+50. Goodnight, Frankie and Flora.
+
+alien1c2a — Frankie and the Little Lost Alien
+
+1. Once upon a time there was a girl called Frankie. That weekend she was staying at Papa's house. Papa was looking after her.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday, his friend Gina came for the day. Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Frankie had planned an evening trip to the river. Grandpa Vole, her friend, had promised to show her round the river. Then they would watch for the first star.
+
+4. Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. Papa wanted to see boat lights on the water. Gina wanted to count seven stars before bedtime.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Gina carried nothing, so both her hands were free. Then everybody set off down the lane.
+
+7. They walked down the lane to the river gate. Grandpa Vole was watching for them beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Frankie. Grandpa Vole cupped one paw round his ear. "Good evening, Hankie," he said, beaming.
+
+8. "Frankie!" shouted Frankie. "That is what I said, Hankie," said Grandpa Vole. "And this is Gina and Papa," said Frankie. Grandpa Vole nodded at each of them. "Tina and Paper," he said. "Lovely names." Nobody could help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+9. "Thank you," said Frankie. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+10. First, Grandpa Vole showed them the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+11. Then he led them along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+12. Papa pointed at the wiggly boat lights on the water. "There they are," he said. "Just as I wanted." Frankie looked up for the first star.
+
+13. Then they stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+14. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+15. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+16. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+17. "Sing to her, Hankie," said Grandpa Vole. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+18. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+19. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+20. But the big red button was still missing. Papa carried the little spaceship very carefully in both hands. Pling trotted beside Frankie. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+21. At the junction between the willow and the reeds stood a signpost. Gina read the signs aloud. "Jetty. Waterfall." Frankie looked down the Waterfall path with longing.
+
+22. "Waterfall another day," said Frankie. "Pling first." They took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+23. They searched under the old willow tree. They searched along the riverbank, very gently, so nothing was squashed. They found a feather, a smooth stone, and no button at all.
+
+24. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+25. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+26. "What if we cannot get Pling home?" whispered Frankie. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+27. To cheer Pling up, Frankie sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+28. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+29. Searching on, they came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+30. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+31. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+32. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+33. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the little glass jar in Grandpa Vole's paws.
+
+34. "The wish jar!" said Frankie. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+35. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+36. Papa set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+37. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was. The jar stayed exactly where Grandpa Vole held it.
+
+38. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+39. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+40. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+41. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+42. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+43. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+44. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+45. When it was time to go, Grandpa Vole led them back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Frankie. "Thank you for helping us."
+
+46. "Goodbye, Hankie. Goodbye, Tina. Goodbye, Paper," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until they reached the lane. Then he went back to his jetty.
+
+47. Frankie talked about Pling's antennae all the way home. Back at the house, Gina stayed for sandwiches and hot drinks. Before bed, Gina counted seven stars from the window.
+
+48. Later, Papa tucked Frankie into bed. In the dark, she mumbled, "Papa, where did the magic come from?" Papa put one finger to his lips.
+
+49. "Perhaps it came from a wizard," whispered Papa. "Sweet dreams, Frankie." But Frankie was already fast asleep.
+
+50. Goodnight, Frankie.
+
+alien2c — Frankie, Flora and the Little Lost Alien
+
+1. Once upon a time there were two girls called Frankie and Flora. They looked exactly alike. They lived in a small house at the bottom of a hill. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell.
+
+2. Frankie and Flora had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star. They told their grown-ups exactly where they were going.
+
+3. There was nobody to carry anything heavy for them. "We shall carry anything heavy together," said Frankie. "Bit by bit," said Flora. Neither of them was worried.
+
+4. Frankie wanted to see the first star blink. Flora wanted to hear the tall reeds whisper. They both wanted hot soup when they got home.
+
+5. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free. Then they set off down the lane.
+
+6. They walked down the lane to the river gate. Grandpa Vole was watching for them beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Frankie. Grandpa Vole cupped one paw round his ear. "Good evening, Hankie," he said, beaming.
+
+7. "Frankie!" shouted Frankie. "That is what I said, Hankie," said Grandpa Vole. "And this is Flora," said Frankie. Grandpa Vole nodded at Flora. "Dora," he said. "A lovely name." Nobody could help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+8. "Thank you," said Frankie. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+9. First, Grandpa Vole showed them the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+10. Then he led them along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+11. "There," said Flora. "The reeds really are whispering, just as I wanted." Frankie looked up, but the sky was not dark enough for stars yet.
+
+12. Then they stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+15. Frankie and Flora together held the little spaceship very steady, one at each side. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her, Hankie," said Grandpa Vole. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Frankie and Flora together carried the little spaceship very carefully, one at each side. Pling trotted beside Frankie. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+20. At the junction between the willow and the reeds stood a signpost. Frankie read the signs aloud. "Jetty. Waterfall." Frankie looked down the Waterfall path with longing.
+
+21. "Waterfall another day," said Frankie. "Pling first." They took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+22. They searched under the old willow tree. They searched along the riverbank, very gently, so nothing was squashed. They found a feather, a smooth stone, and no button at all.
+
+23. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+24. Frankie and Flora set the little spaceship down carefully on the grass. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+25. "What if we cannot get Pling home?" whispered Frankie. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+26. To cheer Pling up, Frankie and Flora sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+27. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+28. Searching on, they came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Frankie. Frankie picked the button up carefully and showed it to Pling. She put it in her pocket. Then Frankie and Flora picked the little spaceship up again, one at each side.
+
+29. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+30. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+31. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+32. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the little glass jar in Grandpa Vole's paws.
+
+33. "The wish jar!" said Frankie. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+34. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+35. Frankie and Flora together set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+36. Flora clicked her fingers in time with the song in her head. Nobody said anything about it. The jar stayed exactly where Grandpa Vole held it.
+
+37. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+38. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+39. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+40. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+41. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+42. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+43. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+44. When it was time to go, Grandpa Vole led them back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Frankie. "Thank you for helping us."
+
+45. "Goodbye, Hankie. Goodbye, Dora," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until they reached the lane. Then he went back to his jetty.
+
+46. Back at home, their grown-ups had made hot soup for tea. Frankie and Flora told their grown-ups about Pling. The hot soup was just as they had wanted.
+
+47. Later, Frankie and Flora climbed into bed. Flora wondered where the magic had come from. Frankie wondered too, but neither of them could say.
+
+48. Frankie put one finger to her lips and smiled. "Blink, blink," she whispered. "Home safe."
+
+49. Goodnight, Frankie and Flora.
+
+alien1c1a — Frankie, Gina and the Little Lost Alien
+
+1. Once upon a time there was a girl called Frankie. She lived in a small house in a picturesque town close to the sea.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Gina was looking after Frankie today. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Frankie had planned an evening trip to the river. Grandpa Vole, her friend, had promised to show her round the river. Then they would watch for the first star.
+
+4. Gina said she would come along too. She would carry anything that needed carrying. She would count the stars as well.
+
+5. Frankie wanted to see the first star blink. Gina wanted to count seven stars before bedtime. They both wanted to hear the tall reeds whisper.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Gina carried nothing, so both her hands were free. Then they set off down the lane.
+
+7. They walked down the lane to the river gate. Grandpa Vole was watching for them beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Frankie. Grandpa Vole cupped one paw round his ear. "Good evening, Hankie," he said, beaming.
+
+8. "Frankie!" shouted Frankie. "That is what I said, Hankie," said Grandpa Vole. "And this is Gina," said Frankie. Grandpa Vole nodded at Gina. "Tina," he said. "A lovely name." Nobody could help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+9. "Thank you," said Frankie. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+10. First, Grandpa Vole showed them the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+11. Then he led them along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+12. "There," said Frankie. "The reeds really are whispering, just as we wanted." Gina nodded and looked up for the first star.
+
+13. Then they stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+14. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+15. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+16. Gina held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+17. "Sing to her, Hankie," said Grandpa Vole. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+18. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+19. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+20. But the big red button was still missing. Gina carried the little spaceship very carefully in both hands. Pling trotted beside Frankie. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+21. At the junction between the willow and the reeds stood a signpost. Gina read the signs aloud. "Jetty. Waterfall." Frankie looked down the Waterfall path with longing.
+
+22. "Waterfall another day," said Frankie. "Pling first." They took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+23. They searched under the old willow tree. They searched along the riverbank, very gently, so nothing was squashed. They found a feather, a smooth stone, and no button at all.
+
+24. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+25. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+26. "What if we cannot get Pling home?" whispered Frankie. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+27. To cheer Pling up, Frankie sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+28. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+29. Searching on, they came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+30. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+31. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+32. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+33. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the little glass jar in Grandpa Vole's paws.
+
+34. "The wish jar!" said Frankie. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+35. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+36. Gina set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+37. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was. The jar stayed exactly where Grandpa Vole held it.
+
+38. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+39. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+40. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+41. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+42. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+43. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+44. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+45. When it was time to go, Grandpa Vole led them back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Frankie. "Thank you for helping us."
+
+46. "Goodbye, Hankie. Goodbye, Tina," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until they reached the lane. Then he went back to his jetty.
+
+47. Frankie talked about Pling all the way home. Back at home, Gina made sandwiches and hot drinks. Before bed, Gina counted seven stars from the window.
+
+48. Later, Gina tucked Frankie into bed. In the dark, she mumbled, "Gina, where did the magic come from?" Gina put one finger to her lips.
+
+49. "Perhaps it came from a witch," whispered Gina. "Sweet dreams, Frankie." But Frankie was already fast asleep.
+
+50. Goodnight, Frankie.
+
+alien2a — Gina, Papa and the Little Lost Alien
+
+1. Once upon a time there was a grown-up called Papa. He lived in a house at the bottom of a hill. Papa had a dark coat and a flat brown hat. Some people whispered that Papa might be a wizard. That weekend, Gina had come to stay.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Gina and Papa had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star.
+
+4. Papa said he would carry anything that needed carrying. Gina said she would count the stars. Neither of them had forgotten how to have an adventure.
+
+5. Papa wanted to see boat lights on the water. Gina wanted to count seven stars before bedtime. They both wanted to hear the tall reeds whisper.
+
+6. Papa put a little snack in his pocket, in case of emergencies. Gina carried nothing, so both her hands were free. Then they set off down the lane.
+
+7. They walked down the lane to the river gate. Grandpa Vole was watching for them beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Papa. Grandpa Vole cupped one paw round his ear. "Good evening, Paper," he said, beaming.
+
+8. "Papa!" shouted Papa. "That is what I said, Paper," said Grandpa Vole. "And this is Gina," said Papa. Grandpa Vole nodded at Gina. "Tina," he said. "A lovely name." Nobody could help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+9. "Thank you," said Papa. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+10. First, Grandpa Vole showed them the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+11. Then he led them along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+12. Papa pointed at the wiggly boat lights on the water. "There they are," he said. "Just as I wanted." "The reeds really are whispering, just as we wanted," said Gina.
+
+13. Then they stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+14. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+15. "We will help you, Pling," said Papa. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+16. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+17. "Sing to her, Paper," said Grandpa Vole. "A song can steady anybody." So Gina and Papa made up a getting-home song, and Pling listened with all three eyes.
+
+18. "Beep, boop, zoom, zoom," sang Gina and Papa. "We will get you home, and soon, soon, soon!"
+
+19. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+20. But the big red button was still missing. Papa carried the little spaceship very carefully in both hands. Pling trotted beside Papa. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+21. At the junction between the willow and the reeds stood a signpost. Gina read the signs aloud. "Jetty. Waterfall." Papa looked down the Waterfall path with longing.
+
+22. "Waterfall another day," said Papa. "Pling first." They took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+23. They searched under the old willow tree. They searched along the riverbank, very gently, so nothing was squashed. They found a feather, a smooth stone, and no button at all.
+
+24. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+25. Papa set the little spaceship down carefully on the grass. Papa dug deep into his pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+26. "What if we cannot get Pling home?" whispered Papa. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+27. To cheer Pling up, Gina and Papa sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+28. "Beep, boop, zoom, zoom," sang Gina and Papa. "We will get you home, and soon, soon, soon!"
+
+29. Searching on, they came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Papa. Papa picked the button up carefully and showed it to Pling. He put it in his pocket. Then Papa picked the little spaceship up again in both hands.
+
+30. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+31. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like.
+
+32. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+33. Papa watched the antennae turn once more. "She is asking the star for light," said Papa. Then Papa looked at the little glass jar in Grandpa Vole's paws.
+
+34. "The wish jar!" said Papa. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+35. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+36. Papa set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+37. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was. The jar stayed exactly where Grandpa Vole held it.
+
+38. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+39. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+40. Together, they straightened the bent wing. Then Papa pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+41. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+42. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+43. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Papa. "Home safe."
+
+44. "Beep, boop, blink, blink," sang Gina and Papa very softly. "Home safe, home safe, quick as a wink!"
+
+45. When it was time to go, Grandpa Vole led them back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Papa. "Thank you for helping us."
+
+46. "Goodbye, Paper. Goodbye, Tina," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until they reached the lane. Then he went back to his jetty.
+
+47. Back at the house, Gina and Papa made sandwiches and hot drinks. Gina counted seven stars from the window before bed. Papa counted them too, and got seven as well.
+
+48. Later, Gina and Papa were ready for bed. "Where did the magic come from?" she whispered. Papa put one finger to his lips.
+
+49. "Perhaps it came from a wizard," whispered Papa. "Sweet dreams." Outside, far away, something blinked once across the sky.
+
+50. Goodnight, Gina and Papa.
+
+alien1c — Frankie and the Little Lost Alien
+
+1. Once upon a time there was a girl called Frankie. She lived in a small house in a picturesque town close to the sea.
+
+2. Frankie had planned an evening trip to the river. Grandpa Vole, her friend, had promised to show her round the river. Then she would watch for the first star. She told her grown-ups exactly where she was going.
+
+3. There was nobody to carry anything heavy for her. "I shall carry anything heavy carefully," she said. She was stubborn, and she meant it.
+
+4. Frankie wanted to see the first star blink. She wanted to hear the tall reeds whisper. She wanted hot soup when she got home.
+
+5. Frankie put a little snack in her pocket, in case of emergencies. She carried nothing else, so both her hands were free. Then she set off down the lane.
+
+6. She walked down the lane to the river gate. Grandpa Vole was watching for her beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Frankie. Grandpa Vole cupped one paw round his ear. "Good evening, Hankie," he said, beaming.
+
+7. "Frankie!" shouted Frankie. "That is what I said, Hankie," said Grandpa Vole. Frankie could not help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+8. "Thank you," said Frankie. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+9. First, Grandpa Vole showed her the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+10. Then he led her along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+11. "There," said Frankie. "The reeds really are whispering, just as I wanted." She looked up, but the sky was not dark enough for stars yet.
+
+12. Then she stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+15. Frankie held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her, Hankie," said Grandpa Vole. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched the river, just in case.
+
+19. But the big red button was still missing. Frankie carried the little spaceship very carefully in both hands. Pling trotted beside Frankie. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+20. At the junction between the willow and the reeds stood a signpost. Frankie read the signs aloud. "Jetty. Waterfall." Frankie looked down the Waterfall path with longing.
+
+21. "Waterfall another day," said Frankie. "Pling first." She took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+22. She searched under the old willow tree. She searched along the riverbank, very gently, so nothing was squashed. She found a feather, a smooth stone, and no button at all.
+
+23. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+24. Frankie set the little spaceship down carefully on the grass. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+25. "What if we cannot get Pling home?" whispered Frankie. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+26. To cheer Pling up, Frankie sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+27. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+28. Searching on, she came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Frankie. Frankie picked the button up carefully and showed it to Pling. She put it in her pocket. Then she picked the little spaceship up again in both hands.
+
+29. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+30. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+31. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+32. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the little glass jar in Grandpa Vole's paws.
+
+33. "The wish jar!" said Frankie. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+34. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+35. Frankie set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+36. Frankie clicked her fingers in time with the song in her head. Nobody said anything about it. The jar stayed exactly where Grandpa Vole held it.
+
+37. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+38. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+39. Frankie straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+40. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+41. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+42. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+43. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+44. When it was time to go, Grandpa Vole led her back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Frankie. "Thank you for helping me."
+
+45. "Goodbye, Hankie," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until she reached the lane. Then he went back to his jetty.
+
+46. Back at home, her grown-ups had made hot soup for tea. Frankie told her grown-ups about Pling. The hot soup was just as she had wanted.
+
+47. Later, Frankie climbed into bed. She wondered where the magic had come from. There was nobody to ask.
+
+48. She put one finger to her lips and smiled. "Blink, blink," she whispered. "Home safe."
+
+49. Goodnight, Frankie.
+
+alien1a — Gina and the Little Lost Alien
+
+1. Once upon a time there was a grown-up called Gina. She lived in a small house in a picturesque town close to the sea.
+
+2. She wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Gina had planned an evening trip to the river. Grandpa Vole, her friend, had promised to show her round the river. Then she would watch for the first star.
+
+4. She would carry anything that needed carrying herself. She would count the stars as well. She had not forgotten how to have an adventure.
+
+5. Gina wanted to count seven stars before bedtime. She wanted to hear the tall reeds whisper. She wanted to see boat lights on the water.
+
+6. Gina put a little snack in her pocket, in case of emergencies. She carried nothing else, so both her hands were free. Then she set off down the lane.
+
+7. She walked down the lane to the river gate. Grandpa Vole was watching for her beside the little wooden jetty. He was very old, and rather deaf. "Good evening, Grandpa Vole," said Gina. Grandpa Vole cupped one paw round his ear. "Good evening, Tina," he said, beaming.
+
+8. "Gina!" shouted Gina. "That is what I said, Tina," said Grandpa Vole. Gina could not help laughing. "Now," said Grandpa Vole, "I promised to show you round the river."
+
+9. "Thank you," said Gina. Grandpa Vole lifted a small glass jar. "For wishes," he said. "You never know when a wish might come in handy."
+
+10. First, Grandpa Vole showed her the little wooden jetty. Little boats bobbed beside it, and their lights shone on the water. The lights broke into wiggles whenever a boat moved.
+
+11. Then he led her along the towpath to the old willow tree. Its leaves trailed in the river like long green hair. Last came the tall reeds, whispering and rustling in the evening breeze. Between the willow and the reeds, the towpath came to a junction.
+
+12. "There," said Gina. "The reeds really are whispering, just as I wanted." She pointed at the wiggly boat lights. "And there are mine," she said.
+
+13. Then she stopped beside the reeds to watch for the first star. Bump! Something small and round landed in the grass. It landed with a puff of glittery smoke, and a little door opened.
+
+14. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting." Grandpa Vole cupped one paw round his ear. "Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole.
+
+15. "We will help you, Pling," said Gina. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. Pling pointed back towards the jetty. "It flew that way," she said.
+
+16. Gina held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+17. "Sing to her, Tina," said Grandpa Vole. "A song can steady anybody." So Gina made up a getting-home song, and Pling listened with all three eyes.
+
+18. "Beep, boop, zoom, zoom," sang Gina. "We will get you home, and soon, soon, soon!"
+
+19. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched the river, just in case.
+
+20. But the big red button was still missing. Gina carried the little spaceship very carefully in both hands. Pling trotted beside Gina. Grandpa Vole came along too, carrying his wish jar. Off they went to search.
+
+21. At the junction between the willow and the reeds stood a signpost. Gina read the signs aloud. "Jetty. Waterfall." Gina looked down the Waterfall path with longing.
+
+22. "Waterfall another day," said Gina. "Pling first." She took the Jetty way, searching the grass on both sides of the path. There was no red button anywhere.
+
+23. She searched under the old willow tree. She searched along the riverbank, very gently, so nothing was squashed. She found a feather, a smooth stone, and no button at all.
+
+24. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+25. Gina set the little spaceship down carefully on the grass. Gina dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+26. "What if we cannot get Pling home?" whispered Gina. Grandpa Vole patted the glass jar. "Then we shall stay with her," he said. "And we shall watch for her mummy's light."
+
+27. To cheer Pling up, Gina sang the getting-home song again. Pling's antennae lifted a little, and her three eyes stopped looking quite so sad.
+
+28. "Beep, boop, zoom, zoom," sang Gina. "We will get you home, and soon, soon, soon!"
+
+29. Searching on, she came back to the little wooden jetty. Beside it, something red shone in the grass. "The button!" cried Gina. Gina picked the button up carefully and showed it to Pling. She put it in her pocket. Then she picked the little spaceship up again in both hands.
+
+30. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in my ship." Pling's antennae turned towards the sky.
+
+31. Above the river, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like.
+
+32. "Look at Ping's antennae," said Grandpa Vole. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+33. Gina watched the antennae turn once more. "She is asking the star for light," said Gina. Then Gina looked at the little glass jar in Grandpa Vole's paws.
+
+34. "The wish jar!" said Gina. "Hold it up, Grandpa Vole. Catch the sparkle!" Grandpa Vole stared at the jar. "Catch starlight in a wish jar!" he said.
+
+35. "All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one." He held the jar up high towards the blinking star.
+
+36. Gina set the little spaceship down gently on the grass beside the jetty. Then everybody stood quite still and watched the jar.
+
+37. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was. The jar stayed exactly where Grandpa Vole held it.
+
+38. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Grandpa Vole handed the jar to Pling very carefully, with both paws.
+
+39. Pling poured the sparkle into the little spaceship, then handed the empty jar back to Grandpa Vole. Blink, blink, blink went the lights!
+
+40. Gina straightened the bent wing. Then Gina pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+41. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Grandpa Vole tucked the empty jar under one arm. Then he untied the bow very gently.
+
+42. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed up over the river. It left a trail of twinkles behind it.
+
+43. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Gina. "Home safe."
+
+44. "Beep, boop, blink, blink," sang Gina very softly. "Home safe, home safe, quick as a wink!"
+
+45. When it was time to go, Grandpa Vole led her back along the towpath. At the river gate, he stopped and turned round. "Goodbye, Grandpa Vole," said Gina. "Thank you for helping me."
+
+46. "Goodbye, Tina," said Grandpa Vole. "Sleep well, and mind the towpath in the dark." He waved until she reached the lane. Then he went back to his jetty.
+
+47. Back at home, Gina made sandwiches and a hot drink. Gina counted seven stars from the window before bed. Outside the window, the first star was still blinking.
+
+48. Later, Gina was ready for bed. She wondered where the magic had come from. There was nobody to ask.
+
+49. She put one finger to her lips and smiled. "Blink, blink," she whispered. "Home safe."
+
+50. Goodnight, Gina.
+
