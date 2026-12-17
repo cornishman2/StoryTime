@@ -2051,5 +2051,118 @@ if(/^rain[0-9]/.test(bk)){
 if(/^rain[0-9]/.test(bk)){const T=P.join(' ');if(/When you are as big as me/.test(T))add('270 rain grow wording missing',k);}
 if(bk==='alien1c'||bk==='alien1a'){const T=P.join(' ');if(!/straightened the bent wing\. Then (?:she|he) pressed/.test(T))add('270 alien alone pronoun wording missing',k);}
 }
+{ // 271: V4.225 - Lost Duckling in more places: forest pond Old Owl nodding off and proverb finished leap, signpost Mummy/Bluebell Wood, bramble tunnel, tour signs read aloud; castle moat Sir Whiskers Ta-ra after signs read aloud, collar key gate locked and key back, signpost Mummy/Tallest Tower; both refrain three times third changed, no contraction in the song, one click, goodnight last.
+if(/^duckling(forest|castle)[0-9]/.test(bk)){const T=P.join(' ');
+if((T.match(/Waddle, waddle/g)||[]).length!==3||!/You got your mummy back/.test(T))add('271 duckling refrain wrong',k);
+if(/We'll find your mummy/.test(T))add('271 contraction in refrain',k);
+if((T.match(/clicked (?:his|her) fingers/g)||[]).length!==1)add('271 click count wrong',k);
+if(!/^Goodnight/.test(P[P.length-1]))add('271 goodnight not last',k);}
+if(/^ducklingforest[0-9]/.test(bk)){const T=P.join(' ');
+if(!/I was only resting my eyes/.test(T)||!/Look before you/.test(T)||!/\.\.\.leap!/.test(T))add('271 Old Owl joke or proverb missing',k);
+if(!/One sign said Mummy/.test(T)||!/Bluebell Wood can wait for another day/.test(T))add('271 forest signpost wrong',k);
+if(!/"Hollow Log," read/.test(T)||!/"Tall Oak," read/.test(T)||!/"Stepping Stones," read/.test(T)||!/"Forest Gate," read/.test(T))add('271 forest tour sign not read aloud',k);}
+if(/^ducklingcastle[0-9]/.test(bk)){const T=P.join(' ');
+if((T.match(/Ta-ra!/g)||[]).length!==5)add('271 Sir Whiskers Ta-ra count wrong',k);
+if(!/I am a gentleman, and I would never chase a duck/.test(T)||!/Slow and steady wins the race/.test(T))add('271 Sir Whiskers joke or proverb missing',k);
+if(!/One sign said Mummy/.test(T)||!/Tallest Tower/.test(T))add('271 castle signpost wrong',k);
+if(!/hung the (?:little iron )?key back on the velvet collar/.test(T))add('271 collar key not hung back',k);}
+}
+{ // 272: V4.226 - Lost Duckling in more places, Claude's farm pond and palace lake checked cold by Muse: Saturday named, premise places introduced before wants, bucket on its side, feather put back, signpost can wait, reunion before changed refrain, tour sign beside pond before gate, egg box hands, Dolly line by Farmer Meg, Queen tea cups carried from kitchen, goodbye at palace gates; both refrain three times third changed, no contraction, one click, goodnight last.
+if(/^duckling(farm|palace)[0-9]/.test(bk)){const T=P.join(' ');
+if((T.match(/Waddle, waddle/g)||[]).length!==3||!/You got your mummy back/.test(T))add('272 duckling refrain wrong',k);
+if(/We'll find your mummy/.test(T))add('272 contraction in refrain',k);
+if((T.match(/clicked (?:his|her) fingers/g)||[]).length!==1)add('272 click count wrong',k);
+if(!/^Goodnight/.test(P[P.length-1]))add('272 goodnight not last',k);
+if(/another day/.test(T)&&/Tractor Shed another|Throne Room another/.test(T))add('272 signpost another day untrue',k);
+if(!/put the feather back exactly where it had been found/.test(T))add('272 feather not put back',k);}
+if(/^ducklingfarm[0-9]/.test(bk)){const T=P.join(' ');
+if(!/only on Sundays/.test(T)||!/Do not count your chickens before they hatch/.test(T))add('272 Farmer Meg joke or proverb missing',k);
+if(!/bucket lying on its side/.test(T)||!/Tractor Shed can wait/.test(T))add('272 farm bucket or signpost wrong',k);
+if(!/"Duck Pond," (?:he|she) read/.test(T)||!/"Hen House," (?:he|she) read/.test(T)||!/"Tractor Shed," (?:he|she) read/.test(T)||!/"Big Barn," (?:he|she) read/.test(T))add('272 farm tour sign not read aloud',k);}
+if(/^ducklingpalace[0-9]/.test(bk)){const T=P.join(' ');
+if(!/Would anybody like a cup of tea/.test(T)||!/Many hands make light work/.test(T))add('272 Queen joke or proverb missing',k);
+if(!/Throne Room can wait/.test(T)||!/helped to carry the cups back to the fountain/.test(T))add('272 palace signpost or tea cups wrong',k);
+if(!/"Rose Garden," (?:he|she) read/.test(T)||!/"Throne Room," (?:he|she) read/.test(T)||!/"Royal Kitchen," (?:he|she) read/.test(T)||!/"Fountain," (?:he|she) read/.test(T))add('272 palace tour sign not read aloud',k);}
+}
+{ // 273: V4.227 - palace second cold read: Queen's letter come today meet by fountain and grown-ups invited, duckling waddles out, footprints will tell, toes point, one singer joined so We has owners, Mummy path taken, maze entrance and far arch, crown slipped again, tea offered answered at every stop and drunk in kitchen, windows in long palace front, goodbye our lost duckling at gates.
+if(/^ducklingpalace[0-9]/.test(bk)){const T=P.join(' ');
+if(!/come today, and to meet her by the fountain/.test(T)||!/duckling waddled out/.test(T)||!/footprints will tell us/.test(T)||!/toes point towards the lake/.test(T))add('273 palace letter duckling or toes missing',k);
+if(!/They took the Mummy path/.test(T)||!/beside the maze entrance/.test(T)||!/far arch/.test(T))add('273 palace signpost or maze wrong',k);
+if(!/Everybody shook their heads/.test(T)||!/Everybody drank their tea/.test(T)||!/our lost duckling/.test(T))add('273 palace tea or goodbye wrong',k);}
+if(/^duckling(farm|palace)(1c1a|1c|1a)$/.test(bk)){const T=P.join(' ');if(!/joined in the next line/.test(T))add('273 one singer We has no joiner',k);}
+}
+{ // 274: V4.228 - Claude forest and castle corrections checked cold by Muse: Tall Oak Old Owl named in all eight forest shapes, Listen not tummy, den tie removed, wants said not chosen, nobody knocked back, Ta-ra at castle meeting, frog out of leaves, signpost beside moat path, garden wall gate, quiet stretch beyond wall, waddled through gap, guide leads back over drawbridge, feather picked up, gate holder last and unlock first on return, goodbye to ducks and route back to drawbridge, cook introduced, Sir Whiskers climbs and comes down, spoken goodbye.
+if(/^ducklingforest[0-9]/.test(bk)){const T=P.join(' ');
+if(/chose a want|chose her wants|made a den|not my tummy|Then his head/.test(T))add('274 forest Claude correction missing',k);
+if(!/said what (?:they|she) most wanted to do|thought about what she most wanted to do/.test(T))add('274 forest wants wording missing',k);
+if(!/Then Old Owl's head/.test(T))add('274 forest Tall Oak owner missing',k);}
+if(bk==='ducklingforest1c'){const T=P.join(' ');if(!/Nobody knocked back/.test(T))add('274 ducklingforest1c knock missing',k);}
+if(/^ducklingcastle[0-9]/.test(bk)){const T=P.join(' ');
+if(/signpost stood in the courtyard|inside the (?:castle )?wall|far side of the moat|swam under the gate|splash of leaves/.test(T))add('274 castle geography wrong',k);
+if(!/beside the moat path/.test(T)||!/garden wall that ran down to the water/.test(T)||!/quiet stretch of moat beyond the garden wall/.test(T))add('274 castle moat path or garden wall missing',k);
+if(!/led them back over the drawbridge to the moat path|led her back over the drawbridge to the moat path/.test(T))add('274 castle guide route missing',k);
+if(!/picked it up/.test(T)||!/waddled through the gap under the gate/.test(T))add('274 castle feather or gap missing',k);
+if(!/waved goodbye to Mummy Duck and the seven ducklings/.test(T)||!/back along the moat path, past the signpost, to the drawbridge/.test(T))add('274 castle return route missing',k);
+if(!/A cook in the kitchens/.test(T)||!/Sir Whiskers climbed ahead/.test(T)||!/came down ahead/.test(T))add('274 castle cook or Whiskers stairs missing',k);}
+}
+{ // 275: V4.229 - forest second cold read: knock outside log, count twice paid, stepping stones final bank gate side, tunnel holder first, Owl branch, signs read once, grown-ups walk with, resident grown-ups tuck children alone, no said-nothing-then-speaks, kettle hums.
+if(/^ducklingforest[0-9]/.test(bk)){const T=P.join(' ');if(/Nobody knocked back|kettle clicked|walked behind|said nothing at all/.test(T))add('275 forest second read fault',k);if(!/held the brambles back/.test(T))add('275 tunnel holder missing',k);}
+if(bk==='ducklingforest2c1a'){const T=P.join(' ');if(!/counted twice/.test(T))add('275 count twice unpaid',k);}
+}   // V4.231: close guard 275 (brace missing, state check could not run)
+{ // 274: V4.228 - Claude forest and castle corrections checked cold by Muse: Tall Oak Old Owl named in all eight forest shapes, Listen not tummy, den tie removed, wants said not chosen, nobody knocked back, Ta-ra at castle meeting, frog out of leaves, signpost beside moat path, garden wall gate, quiet stretch beyond wall, waddled through gap, guide leads back over drawbridge, feather picked up, gate holder last and unlock first on return, goodbye to ducks and route back to drawbridge, cook introduced, Sir Whiskers climbs and comes down, spoken goodbye.
+if(/^ducklingforest[0-9]/.test(bk)){const T=P.join(' ');
+if(/chose a want|chose her wants|made a den|not my tummy|Then his head/.test(T))add('274 forest Claude correction missing',k);
+if(!/said what (?:they|she) most wanted to do|thought about what she most wanted to do/.test(T))add('274 forest wants wording missing',k);
+if(!/Then Old Owl's head/.test(T))add('274 forest Tall Oak owner missing',k);}
+if(bk==='ducklingforest1c'){const T=P.join(' ');if(!/Nobody knocked back/.test(T))add('274 ducklingforest1c knock missing',k);}
+if(/^ducklingcastle[0-9]/.test(bk)){const T=P.join(' ');
+if(/signpost stood in the courtyard|inside the (?:castle )?wall|far side of the moat|swam under the gate|splash of leaves/.test(T))add('274 castle geography wrong',k);
+if(!/beside the moat path/.test(T)||!/garden wall that ran down to the water/.test(T)||!/quiet stretch of moat beyond the garden wall/.test(T))add('274 castle moat path or garden wall missing',k);
+if(!/led them back over the drawbridge to the moat path|led her back over the drawbridge to the moat path/.test(T))add('274 castle guide route missing',k);
+if(!/picked it up/.test(T)||!/waddled through the gap under the gate/.test(T))add('274 castle feather or gap missing',k);
+if(!/waved goodbye to Mummy Duck and the seven ducklings/.test(T)||!/back along the moat path, past the signpost, to the drawbridge/.test(T))add('274 castle return route missing',k);
+if(!/A cook in the kitchens/.test(T)||!/Sir Whiskers climbed ahead/.test(T)||!/came down ahead/.test(T))add('274 castle cook or Whiskers stairs missing',k);}
+}
+{ // 276: V4.230 - Claude corrections forest/castle (sign readers named, waddled not swum, tunnel before reeds, wondered aloud, one goodbye tag, mumbled once, jumper pocket) and Muse cold-read classes (gentleman line at duckling reveal, wants paper checked and put back, twig dropped, tunnel holder, log sitter climbs out, handkerchief returned, castle wave before gate locked, gate holder last, Whiskers pushes Great Hall door).
+if(/^ducklingcastle[0-9]/.test(bk)){const T=P.join(' ');if(/swum under the gate|in the kitchens gave|pocket of her red jumper/.test(T))add('276 castle correction missing',k);if(!/A sign said Great Hall/.test(T)||!/never chase a duck/.test(T))add('276 castle sign or gentleman missing',k);}
+if(/^ducklingforest[0-9]/.test(bk)){const T=P.join(' ');if(/waited in the reeds, then waddled|without meaning to/.test(T))add('276 forest correction missing',k);if(!/waddled through the tunnel to me, and waited in the reeds/.test(T))add('276 forest tunnel order missing',k);}
+}
+{ // 277: V4.230 - Claude corrections farm/palace (lowercase names, letter folds, tickets before boarding, broken tea sentence, everybody said yes, guide says searching too, datum she lands, duckling in the bucket, refrain together, pace once, prints in the earth) and Muse classes (They followed with guide, She sang first line, refrain singers match set-up, no sentence ending to, gates shut, biscuits paid or cut, unattributed Dolly line, butterfly to the wall).
+if(/^duckling(farm|palace)[0-9]/.test(bk)){const T=P.join(' ');if(/so (flora|papa|gina) |all said yes|mother lands|without meaning to|nobody to say it to/.test(T))add('277 farm palace correction missing',k);if(!/Then she lands/.test(T))add('277 datum missing',k);}
+if(/^ducklingpalace[0-9]/.test(bk)){const T=P.join(' ');if(!/shut the gates again/.test(T))add('277 palace gates not shut',k);}
+}
+{ // 278: V4.230 - Faraway/Pudding/mountain: doors and gates shut both ways, feather put back, second feather untouched, can wait not another day, reunion before changed refrain, guide joke every shape, tickets on the mountain train.
+if(/^duckling(faraway|pudding|mountain)[0-9]/.test(bk)){const T=P.join(' ');if(/another day/.test(T))add('278 another day visited on tour',k);if(!/can wait/.test(T)||!/put it back exactly where/.test(T))add('278 can wait or feather missing',k);}
+if(/^ducklingfaraway[0-9]/.test(bk)&&!/There is no place like home/.test(P.join(' ')))add('278 faraway proverb missing',k);
+if(/^ducklingpudding[0-9]/.test(bk)&&!/Perfect/.test(P.join(' ')))add('278 pudding perfect missing',k);
+if(/^ducklingmountain[0-9]/.test(bk)&&!/Onwards and upwards/.test(P.join(' ')))add('278 mountain onwards missing',k);
+}
+
+{ // 279: V4.231 - the place index: every indexed place has all eight shapes, checked places
+  // carry title, reader note and tomorrow question per key, adventurePlaces agrees, and no
+  // place-only Duckling key survives the adventure+place rename.
+if (!guard.g279) { guard.g279 = 1;
+const ix = KIT_LITTLE.placeIndex231 || {};
+for (const [fam, places] of Object.entries(ix)) for (const [place, e] of Object.entries(places)) {
+    for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+        const k = e.prefix + suf;
+        if (!KIT_LITTLE.problems[k]) add('279 index key missing', k);
+        else if (!KIT_LITTLE.problems[k].title) add('279 index key no title', k);
+        if (e.checked && !((KIT_LITTLE.lifeStock || {}).notes128 || {})[k]) add('279 checked key no reader note', k);
+        if (e.checked && !((KIT_LITTLE.lifeStock || {}).notes128 || {})['tomorrow_' + k]) add('279 checked key no tomorrow question', k);
+        if (!((KIT_LITTLE.adventurePlaces || {})[k] || []).includes(place)) add('279 adventurePlaces disagrees', k);
+    }
+}
+for (const k of Object.keys(KIT_LITTLE.problems))
+    if (/^(forest|castle|farm|palace|faraway|pudding|mountain)(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$/.test(k)) add('279 place-only key survives', k);
+} }
+{ // 280: V4.231 - Claude's 66 paragraphs in Faraway/Pudding/mountain: the four slips gone -
+  // no "so Flora looked behind", pace said once, refrain ends together, Gina goodbye once.
+if (/^duckling(faraway|pudding|mountain)[0-9]/.test(bk)) { const T = P.join(' ');
+    if (/so (Flora|Frankie|Papa|Gina) looked behind/.test(T)) add('280 so-looked slip back', k);
+    if (/hurried after them on (its|her|his) short legs/.test(T)) add('280 pace said twice', k);
+    if (/said goodbye at the gate, and everybody said goodbye/.test(T)) add('280 Gina goodbye twice', k); }
+}
+}   // V4.231: close the story loop (brace missing since before V4.230, state check could not run)
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
