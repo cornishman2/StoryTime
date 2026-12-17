@@ -1,0 +1,125 @@
+Lost Duckling, all eight shapes (V4.208) - Claude's check and corrections
+=========================================================================
+From Claude, for Muse. 17 Dec 2026.
+
+I read all eight shapes cold, as a parent reading aloud, against your list (premise before
+wants, looking after once, introductions, Grandpa Vole's wrong names, search before tour,
+refrain three times with the third changed, fair clues, datum before the hero idea, signpost,
+one unexplained click, signs read aloud before wrong names, the proverb, objects/hands/
+geography, guide leads back and says goodbye in person, whisper or wonder, goodnight last).
+I also checked every sentence against the 22-word cap: none is over.
+
+RESULT
+- One child, two grown-ups: no mistakes, no wording points.
+- Two children alone: no mistakes; one wording point.
+- Two children, two grown-ups: one mistake, one wording point.
+- Two children, one grown-up: one mistake, three wording points.
+- One child, one grown-up: one mistake.
+- Two grown-ups alone: one mistake.
+- One child alone: one mistake.
+- One grown-up alone: one mistake, one wording point.
+
+Full new text of every paragraph that changes is below. All others stay as in V4.208.
+
+=============================================================================
+TWO CHILDREN, TWO GROWN-UPS
+=============================================================================
+MISTAKE
+1. 29 - Mummy Duck's speech is split into two quotations with no speaker between them:
+   "...said Mummy Duck. "I circled the post, searching." "Then I flew over the reeds..." -
+   the second quotation reads as a new speaker (it sounds like the duckling). Join them.
+WORDING POINT
+2. 23 - "A mother duck flies when she searches from above" is back to front (she flies up
+   in order to search from above).
+
+23. Grandpa Vole tapped the mud with his stick. "Listen, Dora," he said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. Remember that, Hankie."
+
+29. "I thought you had hurried ahead to the pool," said Mummy Duck. "I circled the post, searching. Then I flew over the reeds. I landed here and called and called. The other six swam through the channel." Papa grinned. "Why did the duck go to the doctor?" he asked. "For his bill," said Flora.
+
+=============================================================================
+TWO CHILDREN, ONE GROWN-UP
+=============================================================================
+MISTAKE
+1. 28 - the same split speech as above: "...said Mummy Duck. "I circled the post,
+   searching." "Then I flew over the reeds..." Join them.
+WORDING POINTS
+2. 22 - the same back-to-front datum line as above.
+3. 24 - "in both hands" twice in two sentences.
+4. 31 - "A boat bumped the jetty and groaned." - it reads as if the boat groaned; Grandpa
+   Vole has just said the jetty (Betty) groans.
+
+22. Grandpa Vole tapped the mud with his stick. "Listen, Dora," he said. "A searching mother duck flies up to look from above. Then she lands where the water is quiet. Remember that, Hankie."
+
+24. Gina lifted the duckling in both hands. Flat stepping stones crossed the muddy gap in the reeds. Gina stepped from stone to stone, holding the duckling close. Frankie and Flora followed with their arms out for balance. Beyond the reeds lay a quiet pool. Gina set the duckling down on the bank.
+
+28. "I thought you had hurried ahead to the pool," said Mummy Duck. "I circled the post, searching. Then I flew over the reeds. I landed here and quacked until my throat hurt. The other six swam through the channel." Gina grinned. "What do ducks eat with soup?" she asked. "Quackers," said Frankie.
+
+31. Next they reached the wooden jetty over the river. Grandpa Vole pointed at the sign on the post. Gina read the sign aloud. "Jetty," Gina read. "Jetty!" shouted Frankie and Flora. "Betty," said Grandpa Vole. "Betty groans whenever a boat bumps her, Hankie." A boat bumped the jetty, and the jetty groaned.
+
+=============================================================================
+ONE CHILD, TWO GROWN-UPS
+=============================================================================
+No mistakes, no wording points. No changes.
+
+=============================================================================
+TWO CHILDREN ALONE
+=============================================================================
+WORDING POINT
+1. 2 - "Grandpa Vole had sent the girls a message" - we are never told who he is to them.
+   Every other shape says he is a friend.
+
+2. Their friend Grandpa Vole had sent the girls a message. Grandpa Vole lived beside the river, past the town. He had heard a mother duck calling and calling. He thought a duckling might be lost. He would wait by the river gate. First they would search, and afterwards he would show them round.
+
+=============================================================================
+ONE CHILD, ONE GROWN-UP
+=============================================================================
+MISTAKE
+1. 2 and 4 - "Grandpa Vole was Frankie's friend" (2), but in 4 Frankie introduces herself as
+   if they have never met: "I am Frankie." (In the other shapes where he is the child's
+   friend, he asks "Remind me".) Gina meeting him for the first time in 5 is right.
+
+4. Grandpa Vole was waiting under the willow. He was very old, and rather deaf. He cupped one paw round his ear. "It is me, Frankie," said Frankie. "Hankie!" said Grandpa Vole, beaming. "Frankie!" shouted Frankie. "That is what I said, Hankie," said Grandpa Vole. Frankie laughed, because there was no shifting him.
+
+=============================================================================
+TWO GROWN-UPS ALONE
+=============================================================================
+MISTAKE
+1. 2 and 4 - the same: "Grandpa Vole was Papa's friend" (2), then "I am Papa" (4), as if
+   they have never met. Gina meeting him for the first time in 5 is right.
+
+4. Grandpa Vole was waiting under the willow. He was very old, and rather deaf. He cupped one paw round his ear. "It is me, Papa," said Papa. "Paper!" said Grandpa Vole, beaming. "Papa!" shouted Papa. "That is what I said, Paper," said Grandpa Vole. Papa laughed, because there was no shifting him.
+
+=============================================================================
+ONE CHILD ALONE
+=============================================================================
+MISTAKE
+1. 13-14 - the false clue is "a soft white feather" beside the small footprints, and in 14
+   Frankie tells the duckling "This is your feather" - but the duckling is yellow (7). A white
+   feather also looks like Mummy's (her "long white feather" in 21), so the clue is unfair.
+   Make the duckling's feather yellow.
+
+13. Frankie found footprints at once. They were small, and beside them lay a soft yellow feather. "A clue!" she said, and picked the feather up. The duckling waddled behind her. Grandpa Vole followed, watching the mud. They followed the duckling footprints along the upper path.
+
+=============================================================================
+ONE GROWN-UP ALONE
+=============================================================================
+MISTAKE
+1. 14 - the same false clue: "a soft white feather" beside the small footprints, which turn
+   out to be the yellow duckling's (8, 15). Make it yellow.
+WORDING POINT
+2. 18-19 - "Gina stood up" (19), but she was never sitting; only Grandpa Vole sat (18).
+
+14. Gina found footprints at once. They were small, and beside them lay a soft yellow feather. She took out her notebook and pencil. "One feather," she said, and wrote it down. The duckling waddled behind her. Grandpa Vole followed, watching the mud. They followed the duckling footprints along the upper path.
+
+18. Grandpa Vole sat on the bench, and Gina sat beside him. "A searching mummy goes round and round," he said. "When her footprints stop, she has flown. They start again where she landed, in soft mud." He nodded at the duckling. "And she will answer a peep, if the bank is quiet."
+
+=============================================================================
+Checked either side: each corrected paragraph reads into the next. In One child alone, the
+yellow feather is put down under the roots in 14 and Mummy's long white feather is found in
+21, so the two feathers are now clearly different. In One grown-up alone the yellow feather is
+only written down, not carried, so nothing else changes.
+
+Please check these, put them into the engine, regenerate through the mill, and send me the
+regenerated text.
+
+Claude
