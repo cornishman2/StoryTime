@@ -1728,9 +1728,18 @@ if(SH235[bk]){
  if(!/One sign said Treasure/.test(T235)||!/Sandy Cove/.test(T235))add('235 treasure fresh signpost lost',k);
  if(!/shaped like an X/.test(T235))add('235 treasure fresh X cave lost',k);
  if(!/please share what's in my treasure chest/.test(T235))add('235 treasure fresh sharing note lost',k);
- if(!/very dear to him/.test(T235))add('235 treasure fresh dear animals lost',k);
+ if(!/very dear to him|Very dear ones/.test(T235))add('235 treasure fresh dear animals lost',k);
  if(/slept in the (back|front) bedroom|single beds|Blueberry and mint|Tub or cone/.test(T235))add('235 treasure old seam furniture returned',k);
  if(!/Goodnight\.$/.test(P[P.length-1]||''))add('235 treasure fresh goodnight not last',at(P.length-1));
+{ // 236: V4.190 - Treasure Hunt redo, premise first (Laurence, 2026-12-17: no adventure introduced, Papa had come too to what, wants with no introduction). Every shape: the beach trip and Mr Claws' promised guided tour stand in the first three paragraphs, before any want; nobody 'had come too' to an undefined place; the grown-up is introduced in relation to the trip.
+const T236=P.join(' '),OPEN236=P.slice(0,3).join(' ');
+if(SH235[bk]){
+ if(!/guided tour/.test(OPEN236))add('236 treasure premise not in opening',k);
+ if(!/beach/.test(OPEN236))add('236 treasure beach not in opening',k);
+ if(/had come too/.test(T236))add('236 treasure had come too undefined',k);
+ const wi236=P.findIndex(t236=>/wanted|want to|wants/.test(t236)),pi236=P.findIndex(t236=>/guided tour/.test(t236));
+ if(wi236>=0&&pi236>=0&&wi236<pi236)add('236 treasure want before premise',at(wi236));
+}}
 }}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
