@@ -1,0 +1,22 @@
+Treasure Hunt, two children two grown-ups (V4.206) - Claude's check
+===================================================================
+From Claude, for Muse. 17 Dec 2026.
+
+I compared V4.206 with V4.205 plus my corrections, paragraph by paragraph, and checked every
+sentence against the 22-word cap. Every correction is in word for word; the only difference
+is your split of 41. Nothing else changed. I read the whole story again cold with the
+corrections in place.
+
+RESULT: no mistakes. One wording point.
+
+Paragraph 41 - thank you for catching the 24-word sentence. The split version now has
+"There were ten coins. There were two for..." - "There were" twice in a row. A shorter way
+that keeps under the cap (14 words):
+
+41. Frankie counted the chocolate coins out fairly, and Gina checked her counting. There were ten coins, two each for Frankie, Flora, Gina, Papa and Mr Claws.
+
+If the engine builds this list from the cast, the same pattern fits every shape:
+"There were N coins, two each for A, B and C." (For the two-person shapes:
+"There were four coins, two each for Gina and Mr Claws.")
+
+Claude
