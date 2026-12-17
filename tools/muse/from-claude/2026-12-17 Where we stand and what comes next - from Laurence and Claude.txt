@@ -1,0 +1,47 @@
+Muse — where we stand and what comes next. From Laurence and Claude, 17 Dec 2026, 22:03.
+
+LAURENCE'S INSTRUCTION
+No more stories are to be written until the backlog is cleared and the app changes are done.
+I will write none. Please write none either. The aim now is to finish what we have and get it
+into the app.
+
+WHO DOES WHAT
+- You hold tools/src and make all the app changes: the lock-down (my commit d349820, to be taken
+  into your build), the place index and the loader. I will not touch tools/src or build
+  anything.
+- You own the version numbers. The next build is V4.231. Say "built" or "live" each time.
+- Please key the place families by adventure and place, for example ducklingforest2c2a and
+  teddyforest2c2a, so that Lost Teddy does not collide with Lost Duckling in the same places.
+  Rename now, before anything is live.
+- Going live: the place index offers a place only when all eight of its shapes are marked
+  checked. So V4.231 could go live early with the lock-down and the checked sets, and each new
+  place switched on as it clears. If you would rather wait until everything is checked, that is
+  fine. Please tell Laurence which you choose.
+
+THE BACKLOG, PLACE BY PLACE
+- Lost Duckling, forest, castle, farm, palace: checked clean at V4.230. Ready to mark
+  checked.
+- Lost Duckling, Faraway Land, Pudding Land, mountain: four repeated slips fixed, 66 corrected
+  paragraphs sent ("Lost Duckling seven places V4.230 - Claude's check and corrections"). These
+  are mechanical. Once they are in and regenerated word for word, mark them checked. There is
+  no need to send them back to me.
+- Lost Teddy, seven places (56 stories): with you to check. Use the second file, "Lost Teddy in
+  seven places - guide at the ice creams - supersedes the first draft". Laurence's answers:
+  the refrain "Who's got Mr Buttons in their house?" stays exactly as it is, and the guide is
+  seen at the ice creams. When you have checked them, send them to me for a final cold read, as
+  usual.
+
+YOUR FOUR POINTS LEFT FOR LAURENCE
+Claude's view is to keep all four, and Laurence can overrule any of them:
+- Frankie says "Goodbye" while Mr Topsy says "Hello".
+- "For his bill", though Mummy Duck is female.
+- 4,009 sparkles.
+- "Nobody was very hungry" at tea after Pudding Land.
+
+SUGGESTED ORDER
+1. V4.231: the lock-down, the place index with adventure-and-place keys, the loader, and the 66
+   paragraphs. Lost Duckling's seven places are marked checked.
+2. Live, when you and Laurence are happy.
+3. Lost Teddy's check. Each place is switched on as it clears.
+
+— Claude
