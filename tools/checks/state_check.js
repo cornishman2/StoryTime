@@ -1715,5 +1715,22 @@ if(SH234[bk]){
  if(/tidy (children|girl|boy)|bunk beds|slept in the (back|front) bedroom|Blueberry and mint for me|Tub or cone/.test(T234))add('234 teddy old seam furniture returned',k);
  if(!/Goodnight\.$/.test(P[P.length-1]||''))add('234 teddy fresh goodnight not last',at(P.length-1));
 }}
+{ // 235: V4.189 - Treasure Hunt rewritten fresh, whole story each shape, exactly the same process as Lost Teddy (Laurence, 2026-12-17). Fresh anchors stand: Mr Claws and December never explained, Clem the real crab, Kerry's named on the tour and in the clue, X refrain with the third changed, signpost Treasure and Sandy Cove, cave mouth like an X, note please share, dear animals never pointed at, goodnight last. Old seam furniture must not return: bedroom roll-call, bath-songs unpaid, ice-cream catalogue.
+const T235=P.join(' ');
+const SH235={treasure2c2a:[2,2],treasure2c1a:[2,1],treasure1c2a:[1,2],treasure2c:[2,0],treasure1c1a:[1,1],treasure2a:[0,2],treasure1c:[1,0],treasure1a:[0,1]};
+if(SH235[bk]){
+ if(!/Mr Claws/.test(T235))add('235 treasure fresh Mr Claws lost',k);
+ if(!/very busy in December/.test(T235))add('235 treasure fresh December lost',k);
+ if((T235.match(/Kerry's Ice Cream Shop/g)||[]).length<2)add('235 treasure fresh Kerry not named twice',k);
+ if(!/Count ten steps from Kerry's Ice Cream Shop towards the sea/.test(T235))add('235 treasure fresh first clue lost',k);
+ if((T235.match(/X marks the spot/g)||[]).length<5)add('235 treasure fresh refrain lost',k);
+ if(!/And we found the lot/.test(T235))add('235 treasure fresh third refrain lost',k);
+ if(!/One sign said Treasure/.test(T235)||!/Sandy Cove/.test(T235))add('235 treasure fresh signpost lost',k);
+ if(!/shaped like an X/.test(T235))add('235 treasure fresh X cave lost',k);
+ if(!/please share what's in my treasure chest/.test(T235))add('235 treasure fresh sharing note lost',k);
+ if(!/very dear to him/.test(T235))add('235 treasure fresh dear animals lost',k);
+ if(/slept in the (back|front) bedroom|single beds|Blueberry and mint|Tub or cone/.test(T235))add('235 treasure old seam furniture returned',k);
+ if(!/Goodnight\.$/.test(P[P.length-1]||''))add('235 treasure fresh goodnight not last',at(P.length-1));
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
