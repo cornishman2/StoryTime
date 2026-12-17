@@ -1741,5 +1741,25 @@ if(SH235[bk]){
  if(wi236>=0&&pi236>=0&&wi236<pi236)add('236 treasure want before premise',at(wi236));
 }}
 }}
+{ // 237: V4.191 - Treasure Hunt 2 children 2 grown-ups only, rewritten fresh (Laurence, 2026-12-17: that morning undefined, why Gina looking after them if Papa was there, what motor boat). The day is defined, both grown-ups have a reason, the boat is introduced before use.
+const T237=P.join(' '),OPEN237=P.slice(0,4).join(' ');
+if(bk==='treasure2c2a'){
+ if(!/Saturday in the summer holidays/.test(OPEN237))add('237 treasure day not defined',k);
+ if(/That morning/.test(T237))add('237 treasure that morning undefined',k);
+ if(!/arranged the tour/.test(OPEN237))add('237 treasure guide grown-up reason lost',k);
+ if(!/looking after/.test(OPEN237))add('237 treasure second grown-up reason lost',k);
+ if(!/kept a small motor boat tied to the harbour wall/.test(OPEN237))add('237 treasure boat not introduced before use',k);
+ if(/was looking after [^.]*\. [^.]*was taking them/.test(OPEN237))add('237 treasure looking after doubled',k);
+}}
+{ // 238: V4.192 - Laurence additions and coin continuity. Papa was also looking after them that day; on Saturday he did not need to go to work; Papa and Gina had been friends for years. Clem's coin is pocketed in the cave and left by his pool only on the walk back.
+const T238=P.join(' '),OPEN238=P.slice(0,4).join(' ');
+if(bk==='treasure2c2a'){
+ if(!/was looking after/.test(OPEN238)||!/was also looking after/.test(OPEN238))add('238 treasure looking after not shared',k);
+ if(!/had been friends for years/.test(OPEN238))add('238 treasure grown-ups friendship lost',k);
+ if(!/It was Saturday, so (he|she) did not need to go to work/.test(OPEN238))add('238 treasure Saturday work lost',k);
+ const pocket238=T238.indexOf("put Clem's coin in"),leave238=T238.indexOf("left Clem's coin beside it"),cave238=T238.indexOf('Inside the cave');
+ if(pocket238<0||leave238<0||pocket238< cave238||leave238<pocket238)add('238 treasure Clem coin sequence broken',k);
+ if(/left one by Clem's pool, for later/.test(T238))add('238 treasure Clem coin left from cave',k);
+}}
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}

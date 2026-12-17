@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.190';
+const APP_VERSION = '4.192';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -293,6 +293,8 @@ function buildMill189(o, cast, parasKey, flag) {
         Phe: phe, Phim: phim, Phis: phis, PHe: pHe, PHis: pHis,
         twoKids: bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children',
         bothKids: bothShe ? 'both girls' : bothHe ? 'both boys' : 'both children',
+        theKids: bothShe ? 'the girls' : bothHe ? 'the boys' : 'the children',   // V4.191
+        theKidsCap: bothShe ? 'The girls' : bothHe ? 'The boys' : 'The children',   // V4.192
         kidWordA: a.pron === 'he' ? 'boy' : 'girl',
         kidWordM: M.pron === 'he' ? 'boy' : 'girl',
         kidWordP: P.pron === 'he' ? 'boy' : 'girl',
@@ -302,6 +304,9 @@ function buildMill189(o, cast, parasKey, flag) {
         Ahers: a.pron === 'he' ? 'his' : 'hers', Bhers: b.pron === 'he' ? 'his' : 'hers',
         Mrole2: /^gina$/i.test(String(M.name).trim()) ? M.name + ' was a friend of the family. Today ' + mhe + ' was looking after ' + a.name + ' and ' + b.name + '.' : /^mum$/i.test(String(M.name).trim()) ? M.name + ' was the grown-up who lived with ' + a.name + ' and ' + b.name + '.' : M.name + ' was looking after ' + a.name + ' and ' + b.name + ' today.',
         Mrole1: /^gina$/i.test(String(M.name).trim()) ? M.name + ' was looking after ' + a.name + ' today.' : /^mum$/i.test(String(M.name).trim()) ? M.name + ' was the grown-up who lived with ' + a.name + '.' : M.name + ' was looking after ' + a.name + ' today.',
+        MclawsRole: /^gina$/i.test(String(M.name).trim()) ? M.name + ' was a friend of the family, and Mr Claws was ' + mhis + ' very old friend. ' + mHe + ' was looking after ' + a.name + ' and ' + b.name + ' that day. ' + mHe + ' had arranged the tour, so ' + a.name + ' and ' + b.name + ' had asked ' + mhim + ' to come with them.' : /^(papa|dad)$/i.test(String(M.name).trim()) ? M.name + ' knew Mr Claws well; he was ' + mhis + ' very old friend. ' + mHe + ' was looking after ' + a.name + ' and ' + b.name + ' that day. ' + mHe + ' had arranged the tour for them.' : /^mum$/i.test(String(M.name).trim()) ? M.name + ' was the grown-up who lived with ' + a.name + ' and ' + b.name + '. She was looking after them that day. She had arranged the tour with Mr Claws, an old friend of the family.' : M.name + ' was a friend of the family. ' + mHe + ' was looking after ' + a.name + ' and ' + b.name + ' that day. ' + mHe + ' had arranged the tour with Mr Claws, an old friend of the family, so ' + a.name + ' and ' + b.name + ' had asked ' + mhim + ' to come with them.',   // V4.192: Laurence - Papa was also looking after them that day; both grown-ups share the looking after, each with a reason to be there
+        MPfriends: cap(String(M.name).trim()) + ' and ' + cap(String(P.name).trim()) + ' had been friends for years.',   // V4.192: Laurence - Papa and Gina had been friends for years
+        Pwork: 'It was Saturday, so ' + phe + ' did not need to go to work.',   // V4.192: Laurence - on Saturday, Papa did not need to go to work
         ClawsFriendM: /^(gina|papa)$/i.test(String(M.name).trim()) ? 'He was ' + cap(String(M.name).trim()) + "'s very old friend" : 'He was an old friend of the family',
         Mmaybe: /^gina$/i.test(String(M.name).trim()) ? '"Oh, for ages," said ' + M.name + '. "Right back to when I was a maybe."' : '"Longer than I can remember," said ' + M.name + '.',
         Mstock: /^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting, and ' + mhe + " always spotted mistakes in children's homework. " + mHe + ' loved children, even when they were as old as thirty.' : '',
