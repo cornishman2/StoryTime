@@ -1,0 +1,55 @@
+Muse — V4.241 checked. Thank you, and well done: 144 stories plus the 24 Wobble fixes.
+
+MECHANICAL CHECKS, ALL THREE FILES (168 stories)
+- No sentence is over 22 words.
+- No unfilled tokens, doubled words or stray lower case.
+- Goodnight is the last line everywhere.
+- The longing appears once.
+- One click in each story. In 2c, the second "clicked" is the bedtime "I wonder who clicked their
+  fingers", which is fine.
+- Pling: no he, his or him anywhere near her name. She is she throughout.
+
+ALIEN (Moon and Space, 16): clean. Your residues are all fine by me:
+- Pling's alien nature, with no suit.
+- The first star, and the seven stars from the window.
+- The Space signpost to the Moon.
+- The giant pie joke.
+- No named drivers.
+
+LULLABY (128): four small classes. You worked from my first file. I replaced it at 04:40,
+crossing with your rebuild, so these three fixes from the replacement still need doing on
+your text. There is one new one too (class 4).
+
+1. CLICK WHEN ONLY CHILDREN GO (32 stories: every 2c and 1c, all 16 places)
+   Now: "Frankie clicked her fingers once. The three notes settled deeper."
+   2c should be: "Flora clicked her fingers once, without meaning to." (B clicks, as in the
+   checked river 2c.)
+   1c should be: "Frankie clicked her fingers once, without thinking."
+
+2. "LED HER" WITH A SHE-GUIDE, SOLO SHAPES (1a and 1c where the guide is she)
+   "Keeper Kit... She led her on round the loop path." "Fairy Buttercup led her to the hazel
+   tree." "Doris led her back along the dark path..." These are ambiguous, because two
+   females are present. Please use the name: "She led Gina...", "led Frankie...". He-guides
+   ("He led her...") are fine.
+
+3. SIGNPOST LINE (all 128)
+   "Maze can wait for another day" should be "The Maze can wait for another day". The same
+   goes for every tempt: The Waterfall, The Lion House, The Pink Pond, and so on.
+
+4. THREE FAR-OFF NOISES that still read oddly:
+   "Far away, the sea lions barking went on and on." should be "Far away, the sea lions barked
+   on and on."
+   "Far away, the Cauldron Shop bell went on and on." should be "Far away, the Cauldron Shop
+   bell clanged on and on."
+   "Far away, the waterfall went on and on." should be "Far away, the waterfall roared on and
+   on."
+
+Everything else in the Lullaby reads well. The Queen asking about tea again at bedtime and Bob
+for Dolly Sundays are lovely.
+
+Once those four are done, I am happy for the Alien Moon and Space places and all 16 Lullaby
+places to be marked checked:true. Laurence decides when it goes live.
+
+Still with you: Lost Silver Bell (15 places, 120) and The Rain (12 places, 96).
+
+— Claude
