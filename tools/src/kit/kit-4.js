@@ -107,7 +107,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A}, {B} and {M} the plan. They would take the boat up the jungle river. Polly the parrot had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -159,7 +159,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. That weekend they were staying at the house of their family friend {M}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at the house of their family friend {M}. {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} and {B} the plan. They would take the boat up the jungle river. Polly the parrot had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -516,7 +516,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A}, {B} and {M} the plan. They would ride the steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -568,7 +568,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. That weekend they were staying at the house of their family friend {M}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at the house of their family friend {M}. {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} and {B} the plan. They would ride the steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -925,7 +925,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A}, {B} and {M} the plan. They would walk into town to Mrs Thimble's toyshop. Captain Tin, the clockwork soldier, had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -977,7 +977,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. That weekend they were staying at the house of their family friend {M}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at the house of their family friend {M}. {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} and {B} the plan. They would walk into town to Mrs Thimble's toyshop. Captain Tin, the clockwork soldier, had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -1334,7 +1334,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would fly to the Moon in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -1386,7 +1386,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at {TreasureFamilyFriendHouse234}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would fly to the Moon in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -1743,7 +1743,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would fly up into space in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -1795,7 +1795,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at {TreasureFamilyFriendHouse234}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would fly up into space in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -2152,7 +2152,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the alien had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -2204,7 +2204,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at {TreasureFamilyFriendHouse234}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the alien had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -2561,7 +2561,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
+                "{TeddyTwinsNoJumper232} {TeddyStayP2a232}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would ride the snow train to the North Pole. Tinsel, Santa's chief elf, had promised to show them round, and would be watching for them. Afterwards, they would have a picnic at the North Pole.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -2613,7 +2613,7 @@ Object.assign(KIT_LITTLE.problems, {
             special235: true,
             part: "Finding the treasure?",
             paras235: [
-                "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
+                "{TeddyTwinsNoJumper232} That weekend they were staying at {TreasureFamilyFriendHouse234}. {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart.",
                 "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would ride the snow train to the North Pole. Tinsel, Santa's chief elf, had promised to show them round, and would be watching for them. Afterwards, they would have a picnic at the North Pole.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
@@ -2970,7 +2970,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den by the river. Their friend Grandpa Vole had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy. {M} came along too.",
@@ -3009,7 +3009,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den by the river. Their friend Grandpa Vole had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} sticks.",
@@ -3273,7 +3273,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on the farm. Their friend Farmer Meg had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy. {M} came along too.",
@@ -3312,7 +3312,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on the farm. Their friend Farmer Meg had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} poles.",
@@ -3576,7 +3576,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den at the castle. Their friend Sir Whiskers had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy. {M} came along too.",
@@ -3615,7 +3615,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den at the castle. Their friend Sir Whiskers had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} handles.",
@@ -3879,7 +3879,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in the palace garden. The Queen herself had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy. {M} came along too.",
@@ -3918,7 +3918,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in the palace garden. The Queen herself had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} canes.",
@@ -4182,7 +4182,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Faraway Land. Their friend Mr Topsy had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy. {M} came along too.",
@@ -4221,7 +4221,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Faraway Land. Their friend Mr Topsy had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} sticks.",
@@ -4485,7 +4485,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Pudding Land. Their friend Mrs Crumble had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy. {M} came along too.",
@@ -4524,7 +4524,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Pudding Land. Their friend Mrs Crumble had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} breadsticks.",
@@ -4788,7 +4788,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on the mountain. Ranger Ross had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -4827,7 +4827,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on the mountain. Ranger Ross had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} branches.",
@@ -5091,7 +5091,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232} in Redruth. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232} in Redruth. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Fairy Land. Fairy Buttercup had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -5130,7 +5130,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232} in Redruth. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232} in Redruth. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Fairy Land. Fairy Buttercup had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} twigs.",
@@ -5394,7 +5394,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232} in Redruth. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232} in Redruth. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Giant Land. Giant Rumble had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -5433,7 +5433,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232} in Redruth. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232} in Redruth. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Giant Land. Giant Rumble had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} pencils.",
@@ -5697,7 +5697,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232} in Redruth. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232} in Redruth. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Witch Land. Witch Drizzle had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -5736,7 +5736,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232} in Redruth. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232} in Redruth. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Witch Land. Witch Drizzle had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} broomsticks.",
@@ -6000,7 +6000,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den at the zoo. Keeper Kit had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -6039,7 +6039,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den at the zoo. Keeper Kit had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} canes.",
@@ -6303,7 +6303,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in the jungle. Polly the parrot had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -6342,7 +6342,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in the jungle. Polly the parrot had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} canes.",
@@ -6606,7 +6606,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Dinosaur Valley. Doris had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -6645,7 +6645,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in Dinosaur Valley. Doris had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} stalks.",
@@ -6909,7 +6909,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in the toyshop. Captain Tin, the clockwork soldier, had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -6948,7 +6948,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den in the toyshop. Captain Tin, the clockwork soldier, had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} tubes.",
