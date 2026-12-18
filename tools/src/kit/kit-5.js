@@ -25908,22 +25908,22 @@ Object.assign(KIT_LITTLE, {
         },   // V4.239: Clever Trick thirteen places checked by Claude (sight article and basket classes in), all offered with river
         bell: {
             forest: { checked: true, prefix: "bell", label: "Bramble Wood" },
-            river: { checked: false, prefix: "bellriver", label: "The river" },
-            farm: { checked: false, prefix: "bellfarm", label: "The farm" },
-            castle: { checked: false, prefix: "bellcastle", label: "The castle" },
-            palace: { checked: false, prefix: "bellpalace", label: "The palace" },
-            faraway: { checked: false, prefix: "bellfaraway", label: "Faraway Land" },
-            pudding: { checked: false, prefix: "bellpudding", label: "Pudding Land" },
-            mountain: { checked: false, prefix: "bellmountain", label: "The mountain" },
-            fairyland: { checked: false, prefix: "bellfairyland", label: "Fairy Land" },
-            giantland: { checked: false, prefix: "bellgiantland", label: "Giant Land" },
-            witchland: { checked: false, prefix: "bellwitchland", label: "Witch Land" },
-            zoo: { checked: false, prefix: "bellzoo", label: "The zoo" },
-            jungle: { checked: false, prefix: "belljungle", label: "The jungle" },
-            dino: { checked: false, prefix: "belldino", label: "Dinosaur Valley" },
-            toyshop: { checked: false, prefix: "belltoyshop", label: "The toyshop" },
-            northpole: { checked: false, prefix: "bellnorthpole", label: "The North Pole" }
-        },   // V4.242: Lost Silver Bell fifteen places built, checked:false until Claude final cold read clears each place; Bramble Wood stays checked, so Make offers Bramble Wood only
+            river: { checked: false, offered: true, prefix: "bellriver", label: "The river" },
+            farm: { checked: false, offered: true, prefix: "bellfarm", label: "The farm" },
+            castle: { checked: false, offered: true, prefix: "bellcastle", label: "The castle" },
+            palace: { checked: false, offered: true, prefix: "bellpalace", label: "The palace" },
+            faraway: { checked: false, offered: true, prefix: "bellfaraway", label: "Faraway Land" },
+            pudding: { checked: false, offered: true, prefix: "bellpudding", label: "Pudding Land" },
+            mountain: { checked: false, offered: true, prefix: "bellmountain", label: "The mountain" },
+            fairyland: { checked: false, offered: true, prefix: "bellfairyland", label: "Fairy Land" },
+            giantland: { checked: false, offered: true, prefix: "bellgiantland", label: "Giant Land" },
+            witchland: { checked: false, offered: true, prefix: "bellwitchland", label: "Witch Land" },
+            zoo: { checked: false, offered: true, prefix: "bellzoo", label: "The zoo" },
+            jungle: { checked: false, offered: true, prefix: "belljungle", label: "The jungle" },
+            dino: { checked: false, offered: true, prefix: "belldino", label: "Dinosaur Valley" },
+            toyshop: { checked: false, offered: true, prefix: "belltoyshop", label: "The toyshop" },
+            northpole: { checked: false, offered: true, prefix: "bellnorthpole", label: "The North Pole" }
+        },   // V4.242: Lost Silver Bell fifteen places built, checked:false; offered:true from V4.243 at Laurence word, with no checked-quality claim; Make offers all sixteen Bell places
         den: {
             forest: { checked: true, prefix: "den", label: "The forest" },
             river: { checked: true, prefix: "denriver", label: "The river" },
@@ -25951,19 +25951,28 @@ Object.assign(KIT_LITTLE, {
         },   // V4.242: Little Lost Alien Moon and Space checked clean by Claude, offered with river
         rain: {
             fairyland: { checked: true, prefix: "rain", label: "Fairy Land" },
-            river: { checked: false, prefix: "rainriver", label: "The river" },
-            forest: { checked: false, prefix: "rainforest", label: "The forest" },
-            farm: { checked: false, prefix: "rainfarm", label: "The farm" },
-            castle: { checked: false, prefix: "raincastle", label: "The castle" },
-            palace: { checked: false, prefix: "rainpalace", label: "The palace" },
-            faraway: { checked: false, prefix: "rainfaraway", label: "Faraway Land" },
-            pudding: { checked: false, prefix: "rainpudding", label: "Pudding Land" },
-            mountain: { checked: false, prefix: "rainmountain", label: "The mountain" },
-            giantland: { checked: false, prefix: "raingiantland", label: "Giant Land" },
-            zoo: { checked: false, prefix: "rainzoo", label: "The zoo" },
-            jungle: { checked: false, prefix: "rainjungle", label: "The jungle" },
-            dino: { checked: false, prefix: "raindino", label: "Dinosaur Valley" }
-        }   // V4.242: The Rain twelve places built, checked:false until Claude final cold read clears each place; Fairy Land stays checked, so Make offers Fairy Land only
+            river: { checked: false, offered: true, prefix: "rainriver", label: "The river" },
+            forest: { checked: false, offered: true, prefix: "rainforest", label: "The forest" },
+            farm: { checked: false, offered: true, prefix: "rainfarm", label: "The farm" },
+            castle: { checked: false, offered: true, prefix: "raincastle", label: "The castle" },
+            palace: { checked: false, offered: true, prefix: "rainpalace", label: "The palace" },
+            faraway: { checked: false, offered: true, prefix: "rainfaraway", label: "Faraway Land" },
+            pudding: { checked: false, offered: true, prefix: "rainpudding", label: "Pudding Land" },
+            mountain: { checked: false, offered: true, prefix: "rainmountain", label: "The mountain" },
+            giantland: { checked: false, offered: true, prefix: "raingiantland", label: "Giant Land" },
+            zoo: { checked: false, offered: true, prefix: "rainzoo", label: "The zoo" },
+            jungle: { checked: false, offered: true, prefix: "rainjungle", label: "The jungle" },
+            dino: { checked: false, offered: true, prefix: "raindino", label: "Dinosaur Valley" }
+        },
+        specialjungle: {
+            jungle: { checked: false, offered: true, prefix: "jungleriver", special: "jungleriver", label: "The jungle", emoji: "🌴" }
+        },
+        speciallesson: {
+            classroom: { checked: false, offered: true, prefix: "firstlesson", special: "firstlesson", label: "The classroom", emoji: "🏫" }
+        },
+        speciallessonone: {
+            classroom: { checked: false, offered: true, prefix: "firstlessonone", special: "firstlessonone", label: "The classroom", emoji: "🏫" }
+        }   // V4.243: specials restored to Make; offered is selection only, no checked-quality claim   // V4.242: The Rain twelve places built, checked:false; offered:true from V4.243 at Laurence word, with no checked-quality claim; Make offers all thirteen Rain places
     },
     adventurePlaces: {
         staircase: ["castle", "palace", "toyshop", "museum", "fairyland", "giantland", "witchland", "pudding"],
