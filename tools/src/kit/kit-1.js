@@ -7882,7 +7882,7 @@ const KIT_LITTLE = {
             special214: true,
             part: "Where is Santa's silver bell?",
             paras214: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} {BellStay2}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {BellIntro253} {BellStay2} {BellClothes253}",
                 "{BellIntro2}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note had come through {P}'s door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"I have just come home from my holidays in the sunshine. Yesterday I took my sleigh out over Bramble Wood for practice. My small silver bell fell off into the trees. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Old Hare will meet you at the stile. He will help you search, and then show you round the wood. I shall come to the stile at dusk to collect it. With love, Santa.\"",
@@ -7928,7 +7928,7 @@ const KIT_LITTLE = {
             special214: true,
             part: "Where is Santa's silver bell?",
             paras214: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} {BellStay2}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {BellIntro253} {BellStay2} {BellClothes253}",
                 "{M} wore a {Mdress}.{MstockClean}{BellMcountStairs} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note had come through {M}'s door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"I have just come home from my holidays in the sunshine. Yesterday I took my sleigh out over Bramble Wood for practice. My small silver bell fell off into the trees. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Old Hare will meet you at the stile. He will help you search, and then show you round the wood. I shall come to the stile at dusk to collect it. With love, Santa.\"",

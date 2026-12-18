@@ -52,7 +52,7 @@ Object.assign(KIT_LITTLE.problems, {
             special218: true,
             part: "Can they build a den that stands up?",
             paras218: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} {BellStay2}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {BellIntro253} {BellStay2} {BellClothes253}",
                 "{BellIntro2}",
                 "{A} and {B} had had an idea. They wanted to build a wooden den deep in the forest. Their wise friend Old Owl had promised to show them how.",
                 "{P} said {Phe} would come along too. {PHe} would lift anything that was heavy. {M} said {Mhe} would come and {DenCountJob}.",
@@ -103,8 +103,8 @@ Object.assign(KIT_LITTLE.problems, {
             special218: true,
             part: "Can they build a den that stands up?",
             paras218: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} They lived in a small house in a picturesque town close to the sea.",
-                "{Mrole2} {M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {BellIntro253} {Mrole2} {BellClothes253} They lived in a small house in a picturesque town close to the sea.",
+                "{M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "{A} and {B} had had an idea that Saturday. They wanted to build a wooden den deep in the forest. Their wise friend Old Owl had promised to show them how.",
                 "{M} said {Mhe} would come along too. {MHe} would lift anything that was heavy. {MHe} would {DenCountJob} as well.",
                 "{A} wanted a den tall enough to sit up in. {B} wanted something unusual for its floor. {M} wanted a roof that would not fall down.",
@@ -458,7 +458,7 @@ Object.assign(KIT_LITTLE.problems, {
             special220: true,
             part: "Can they get Pling home?",
             paras220: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} {BellStay2}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {BellIntro253} {BellStay2} {BellClothes253}",
                 "{BellIntro2}",
                 "{A} and {B} had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star.",
                 "{P} said {Phe} would come along too. {PHe} would carry anything that needed carrying. {M} said {Mhe} would come and count the stars.",
@@ -517,8 +517,8 @@ Object.assign(KIT_LITTLE.problems, {
             special220: true,
             part: "Can they get Pling home?",
             paras220: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} They lived in a small house in a picturesque town close to the sea.",
-                "{Mrole2} {M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {BellIntro253} {Mrole2} {BellClothes253} They lived in a small house in a picturesque town close to the sea.",
+                "{M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "{A} and {B} had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star.",
                 "{M} said {Mhe} would come along too. {MHe} would carry anything that needed carrying. {MHe} would count the stars as well.",
                 "{A} wanted to see the first star blink. {B} wanted to hear the tall reeds whisper. {M} wanted to count seven stars before bedtime.",
@@ -928,7 +928,7 @@ Object.assign(KIT_LITTLE.problems, {
             special223: true,
             part: "Who can make the raining stop?",
             paras223: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {RainTwins} {RainStay2}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {RainIntro253} {RainStay2} {RainClothes253}",
                 "{RainIntro2}",
                 "Soon afterwards, a note came through {P}'s door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup.\"",
@@ -995,7 +995,7 @@ Object.assign(KIT_LITTLE.problems, {
             special223: true,
             part: "Who can make the raining stop?",
             paras223: [
-                "Once upon a time there were {twoKids} called {A} and {B}. {RainTwins} {RainStayM2}",
+                "Once upon a time there were {twoKids} called {A} and {B}. {RainIntro253} {RainStayM2} {RainClothes253}",
                 "{M} wore a {Mdress}.{MstockClean}{RainMcountStairs} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "On Saturday morning, a note came through {M}'s door. It was written on a buttercup-yellow leaf. It was from Fairy Buttercup, who lived in Fairy Land. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in Fairy Land for seven days. The buttercups will not open, and the Fairy Fair is at sunset today. A rain cloud has come from Witchland. Please help! My friend Giant Rumble will meet you at the old door on Carn Marth. He is always hungry, so please bring sandwiches. Love, Fairy Buttercup.\"",
@@ -1457,7 +1457,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayP2} {Duck225Pintro}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayP2} {TwinsClothesPlain253} {Duck225Pintro}",
                 "{Duck225InviteM} {Duck225Mintro}",
                 "At breakfast, {P} spread a map on the kitchen table. \"This morning we shall ride our bikes to the forest,\" said {P}. \"Old Owl has promised to meet us at the forest gate. He has promised to show us round the forest.\" {A} cheered so loudly that {B} covered {Bhis} ears.",
                 "Now that the plan was clear, everybody said what they most wanted to do. \"I want to cross the stepping stones over the stream,\" said {A}. \"I want to see a squirrel,\" said {B}. {Duck225WantStones} \"I want to sit inside the hollow log,\" said {P}.",
@@ -1511,7 +1511,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayM2}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayM2} {TwinsClothesPlain253}",
                 "{Duck225Mintro}",
                 "On Saturday morning, {M} pinned a forest map to the fridge. \"This morning we shall ride our bikes to the forest,\" said {M}. \"Old Owl has promised to meet us at the forest gate. He has promised to show us round the forest.\" {A} put {Ahis} shoes on the wrong feet with excitement.",
                 "With the plan settled, everybody said what they most wanted to do. \"I want to cross the stepping stones over the stream,\" said {A}. \"I want to see a squirrel,\" said {B}. {Duck225WantStones} \"I shall count them twice if nobody stops me.\"",
@@ -1565,7 +1565,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} was eight, and {Ahe} wore a red jumper. {Duck225StayP1} {Duck225Pintro}",
+                "{OneIntro253} {Duck225StayP1} {OneClothes253} {Duck225Pintro}",
                 "{Duck225InviteM} {Duck225Mintro}",
                 "After breakfast, {P} unrolled a map on the table. \"This morning we shall ride our bikes to the forest,\" said {P}. \"Old Owl has promised to meet us at the forest gate. He has promised to show us round the forest.\" {A} traced the forest path with one finger.",
                 "Once the plan was clear, everybody said what they most wanted to do. \"I want to cross the stepping stones, and I also want to see a squirrel,\" said {A}. {Duck225WantStones} \"I want to sit inside the hollow log,\" said {P}.",
@@ -1672,7 +1672,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a house near the lane. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a house near the lane. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}",
                 "On Saturday morning, {M} spread a map on the kitchen table. \"This morning we shall ride our bikes to the forest,\" said {M}. \"Old Owl has promised to meet us at the forest gate. He has promised to show us round the forest.\" {A} finished {Ahis} toast in three enormous bites.",
                 "With the plan settled, each of them said what they most wanted to do. \"I want to cross the stepping stones over the stream,\" said {A}. {Duck225WantStones} \"I shall count them aloud, stone by stone.\" {A} promised not to splash {Ahim}.",
@@ -1886,7 +1886,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayP2} {Duck225Pintro}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayP2} {TwinsClothesPlain253} {Duck225Pintro}",
                 "{Duck225InviteM} {Duck225Mintro}",
                 "After breakfast, {P} told them the plan for the morning. They would catch a train to the castle on the hill. Sir Whiskers, the castle cat, had promised to meet them at the drawbridge and show them round.",
                 "Then everybody said what they wanted most. {A} wanted to climb the Tallest Tower, and {B} wanted to see the Great Hall. {Duck225WantTowers} {P} wanted to taste a bun from the castle kitchens.",
@@ -1940,7 +1940,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayM2}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayM2} {TwinsClothesPlain253}",
                 "{Duck225Mintro}",
                 "Over toast, {M} explained the plan for the morning. They would travel by train to the castle on the hill. Sir Whiskers, the castle cat, had promised to meet them at the drawbridge and show them round.",
                 "{A} bounced in {Ahis} chair with excitement. \"I want to climb the Tallest Tower,\" {Ahe} said. {B} wanted to see the Great Hall, and {M} wanted to count the castle towers.",
@@ -1994,7 +1994,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} was eight, and {Ahe} wore a red jumper. {Duck225StayP1} {Duck225Pintro}",
+                "{OneIntro253} {Duck225StayP1} {OneClothes253} {Duck225Pintro}",
                 "{Duck225InviteM} {Duck225Mintro}",
                 "At breakfast, {P} set out the plan for the morning. They would catch a train to the castle on the hill. Sir Whiskers, the castle cat, had promised to meet them at the drawbridge and show them round.",
                 "{A} wanted to climb the Tallest Tower and see the Great Hall. {Duck225WantTowers} {P} wanted to taste a bun from the castle kitchens, and {Phe} said so twice.",
@@ -2102,7 +2102,7 @@ Object.assign(KIT_LITTLE.problems, {
             special225: true,
             part: "Following the footprints?",
             paras225: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a house near the lane. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a house near the lane. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}",
                 "At breakfast, {M} told {A} the plan for the morning. They would catch a train to the castle on the hill. Sir Whiskers, the castle cat, had promised to meet them at the drawbridge and show them round.",
                 "{A} wanted to climb the Tallest Tower most of all. {Duck225WantTowers} \"Nine would be a very satisfying number,\" said {M}, buttering {Mhis} toast.",
@@ -2315,7 +2315,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayP2} {Duck225Pintro}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayP2} {TwinsClothesPlain253} {Duck225Pintro}",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast on Saturday, {P} told {A}, {B} and {M} the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn. A hay cart stood beside the barn too.",
                 "{A} wanted to collect an egg from the hen house. {B} wanted to sit on the tractor. {Duck226WantSheep} {P} wanted to sit on the hay cart.",
@@ -2362,7 +2362,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayM2}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayM2} {TwinsClothesPlain253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast on Saturday, {M} told {A} and {B} the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.",
                 "{A} wanted to collect an egg from the hen house. {B} wanted to sit on the tractor. {Duck226WantSheep}",
@@ -2409,7 +2409,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} was eight, and {Ahe} wore a red jumper. {Duck225StayP1} {Duck225Pintro}",
+                "{OneIntro253} {Duck225StayP1} {OneClothes253} {Duck225Pintro}",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast on Saturday, {P} told {A} and {M} the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn. A hay cart stood beside the barn too.",
                 "{A} wanted to collect an egg from the hen house. {AHe} also wanted to sit on the tractor. {Duck226WantSheep} {P} wanted to sit on the hay cart.",
@@ -2502,7 +2502,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a house near the lane. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a house near the lane. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast on Saturday, {M} told {A} the plan. They would drive to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob, and a duck pond under the willows. There was a hen house, a tractor shed, and sheep in the field beside the barn.",
                 "{A} wanted to collect an egg from the hen house. {MHe} also wanted to sit on the tractor. {Duck226WantSheep}",
@@ -2688,7 +2688,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayP2} {Duck225Pintro}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayP2} {TwinsClothesPlain253} {Duck225Pintro}",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast on Saturday, {P} read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then {Phe} folded it into {Phis} pocket. Not long ago, {A} and {B} had written a letter to the Queen. The Queen had written back, and invited the grown-ups too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.",
                 "{A} wanted to see the guards at the throne room doors, close up. {B} wanted to sit on the throne. {Duck226WantWindows} {P} wanted to taste a royal biscuit.",
@@ -2735,7 +2735,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayM2}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayM2} {TwinsClothesPlain253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast on Saturday, {M} read out the Queen's letter again. It said to come today, and to meet {Mhis} by the fountain. Then {Mhe} folded it into the {Duck225DressPocket}. Not long ago, {A} and {B} had written a letter to the Queen. The Queen had written back! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count.",
                 "{A} wanted to see the guards at the throne room doors, close up. {B} wanted to sit on the throne. {Duck226WantWindows}",
@@ -2782,7 +2782,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} was eight, and {Ahe} wore a red jumper. {Duck225StayP1} {Duck225Pintro}",
+                "{OneIntro253} {Duck225StayP1} {OneClothes253} {Duck225Pintro}",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast on Saturday, {P} read out the Queen's letter again. It said to come today, and to meet her by the fountain. Then {Phe} folded it into {Phis} pocket. Not long ago, {A} had written a letter to the Queen. The Queen had written back, and invited the grown-ups too! She would show them round the palace herself. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count. In the royal kitchen, biscuits were baked every morning.",
                 "{A} wanted to see the guards at the throne room doors, close up. {AHe} also wanted to sit on the throne. {Duck226WantWindows} {P} wanted to taste a royal biscuit.",
@@ -2875,7 +2875,7 @@ Object.assign(KIT_LITTLE.problems, {
             special226: true,
             part: "Following the footprints?",
             paras226: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a town not far from the palace. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a town not far from the palace. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast on Saturday, {M} read out the Queen's letter again. It said to come today, and to meet {Mhis} by the fountain. Then {Mhe} folded it into the {Duck225DressPocket}. Not long ago, {A} had written a letter to the Queen. The Queen had written back, and invited {M} too! {MHe} would show them round the palace {Mhim}self. There was a fountain, a rose garden, and a lake with ducks. Guards in tall furry hats stood at the gates and the throne room doors. The palace had more windows than anybody could count.",
                 "{A} wanted to see the guards at the throne room doors, close up. {MHe} also wanted to sit on the throne. {Duck226WantWindows}",
@@ -3061,7 +3061,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayP2} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayP2} {TwinsClothesPlain253} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast, {P} told {A}, {B} and {M} the plan. They would go through the little golden door in the hedge at the bottom of the garden, to Faraway Land. Mr Topsy lived in Faraway Land, and he had promised to show them round. Faraway Land had Sparkly Hill, the Rainbow Bridge and the Singing Trees. There was a Lily Pond, and a stream that giggled.",
                 "{A} wanted to slide down Sparkly Hill. {B} wanted to walk across the Rainbow Bridge. {Duck230WantSparkles} {P} wanted to hear the Singing Trees sing.",
@@ -3108,7 +3108,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayM2}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayM2} {TwinsClothesPlain253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast, {M} told {A} and {B} the plan. They would go through the little golden door in the hedge at the bottom of the garden, to Faraway Land. Mr Topsy lived in Faraway Land, and he had promised to show them round. Faraway Land had Sparkly Hill, the Rainbow Bridge and the Singing Trees. There was a Lily Pond, and a stream that giggled.",
                 "{A} wanted to slide down Sparkly Hill. {B} wanted to walk across the Rainbow Bridge. {Duck230WantSparkles}",
@@ -3155,7 +3155,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} was eight, and {Ahe} wore a red jumper. {Duck225StayP1} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
+                "{OneIntro253} {Duck225StayP1} {OneClothes253} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast, {P} told {A} and {M} the plan. They would go through the little golden door in the hedge at the bottom of the garden, to Faraway Land. Mr Topsy lived in Faraway Land, and he had promised to show them round. Faraway Land had Sparkly Hill, the Rainbow Bridge and the Singing Trees. There was a Lily Pond, and a stream that giggled.",
                 "{A} wanted to slide down Sparkly Hill. {AHe} also wanted to walk across the Rainbow Bridge. {Duck230WantSparkles} {P} wanted to hear the Singing Trees sing.",
@@ -3248,7 +3248,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a house with a long garden. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a house with a long garden. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast, {M} told {A} the plan. They would go through the little golden door in the hedge at the bottom of the garden, to Faraway Land. Mr Topsy lived in Faraway Land, and he had promised to show them round. Faraway Land had Sparkly Hill, the Rainbow Bridge and the Singing Trees. There was a Lily Pond, and a stream that giggled.",
                 "{A} wanted to slide down Sparkly Hill. {AHe} also wanted to walk across the Rainbow Bridge. {Duck230WantSparkles}",
@@ -3434,7 +3434,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayP2} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayP2} {TwinsClothesPlain253} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast, {P} told {A}, {B} and {M} the plan. They would go through the chocolate door in the hedge at the bottom of the garden, to Pudding Land. Mrs Crumble was the Pudding Land cook, and she had promised to show them round. Pudding Land had Jelly Hill, the Marshmallow Heap and the Waffle Bridge. There was a Lemonade Pond, and a river made of custard.",
                 "{A} wanted to roll down Jelly Hill. {B} wanted to jump on the Marshmallow Heap. {Duck230WantSquares} {P} wanted to taste the custard.",
@@ -3481,7 +3481,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {Duck225StayM2}",
+                "{A} and {B} were {Duck225Twins}. {Duck225StayM2} {TwinsClothesPlain253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast, {M} told {A} and {B} the plan. They would go through the chocolate door in the hedge at the bottom of the garden, to Pudding Land. Mrs Crumble was the Pudding Land cook, and she had promised to show them round. Pudding Land had Jelly Hill, the Marshmallow Heap and the Waffle Bridge. There was a Lemonade Pond, and a river made of custard.",
                 "{A} wanted to roll down Jelly Hill. {B} wanted to jump on the Marshmallow Heap. {Duck230WantSquares}",
@@ -3528,7 +3528,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} was eight, and {Ahe} wore a red jumper. {Duck225StayP1} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
+                "{OneIntro253} {Duck225StayP1} {OneClothes253} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast, {P} told {A} and {M} the plan. They would go through the chocolate door in the hedge at the bottom of the garden, to Pudding Land. Mrs Crumble was the Pudding Land cook, and she had promised to show them round. Pudding Land had Jelly Hill, the Marshmallow Heap and the Waffle Bridge. There was a Lemonade Pond, and a river made of custard.",
                 "{A} wanted to roll down Jelly Hill. {AHe} also wanted to jump on the Marshmallow Heap. {Duck230WantSquares} {P} wanted to taste the custard.",
@@ -3621,7 +3621,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a house with a long garden. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a house with a long garden. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast, {M} told {A} the plan. They would go through the chocolate door in the hedge at the bottom of the garden, to Pudding Land. Mrs Crumble was the Pudding Land cook, and she had promised to show them round. Pudding Land had Jelly Hill, the Marshmallow Heap and the Waffle Bridge. There was a Lemonade Pond, and a river made of custard.",
                 "{A} wanted to roll down Jelly Hill. {AHe} also wanted to jump on the Marshmallow Heap. {Duck230WantSquares}",
@@ -3807,7 +3807,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. They were staying at {P}'s house in a village at the foot of a mountain for the weekend. {P} was looking after them. {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
+                "{A} and {B} were {Duck225Twins}. They were staying at {P}'s house in a village at the foot of a mountain for the weekend. {P} was looking after them. {TwinsClothesPlain253} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast, {P} told {A}, {B} and {M} the plan. They would ride the little red train up the mountain. Ranger Ross had a hut there, near a waterfall and a mountain lake. He had promised to show them round. There were Echo Rocks, and stone steps up to Eagle Rock. Eagles circled over Eagle Rock.",
                 "{A} wanted to see an eagle. {B} wanted to hear the echo at Echo Rocks. {Duck230WantSteps} {P} wanted to feel the spray from the waterfall.",
@@ -3854,7 +3854,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. They were staying at {M}'s house in a village at the foot of a mountain for the weekend. {M} was looking after them.",
+                "{A} and {B} were {Duck225Twins}. They were staying at {M}'s house in a village at the foot of a mountain for the weekend. {M} was looking after them. {TwinsClothesPlain253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast, {M} told {A} and {B} the plan. They would ride the little red train up the mountain. Ranger Ross had a hut there, near a waterfall and a mountain lake. He had promised to show them round. There were Echo Rocks, and stone steps up to Eagle Rock. Eagles circled over Eagle Rock.",
                 "{A} wanted to see an eagle. {B} wanted to hear the echo at Echo Rocks. {Duck230WantSteps}",
@@ -3901,7 +3901,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} was staying at {P}'s house in a village at the foot of a mountain for the weekend. {P} was looking after {Ahim}. {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
+                "{OneIntro253} {AHe} was staying at {P}'s house in a village at the foot of a mountain for the weekend. {P} was looking after {Ahim}. {OneClothes253} {P} wore {Phis} long dark coat and a flat brown hat. Some people suspected that {P} might be a wizard. Nobody had ever proved it.",
                 "{Duck230InviteDay} {Duck225Mintro}",
                 "After breakfast, {P} told {A} and {M} the plan. They would ride the little red train up the mountain. Ranger Ross had a hut there, near a waterfall and a mountain lake. He had promised to show them round. There were Echo Rocks, and stone steps up to Eagle Rock. Eagles circled over Eagle Rock.",
                 "{A} wanted to see an eagle. {AHe} also wanted to hear the echo at Echo Rocks. {Duck230WantSteps} {P} wanted to feel the spray from the waterfall.",
@@ -3994,7 +3994,7 @@ Object.assign(KIT_LITTLE.problems, {
             special230: true,
             part: "Following the footprints?",
             paras230: [
-                "{A} was eight, and {Ahe} wore a red jumper. {AHe} lived with {Ahis} grown-ups in a house in a village at the foot of a mountain. {Duck225StayM1}",
+                "{OneIntro253} {AHe} lived with {Ahis} grown-ups in a house in a village at the foot of a mountain. {Duck225StayM1} {OneClothes253}",
                 "{Duck225Mintro}{Duck226BeatStairs}",
                 "After breakfast, {M} told {A} the plan. They would ride the little red train up the mountain. Ranger Ross had a hut there, near a waterfall and a mountain lake. He had promised to show them round. There were Echo Rocks, and stone steps up to Eagle Rock. Eagles circled over Eagle Rock.",
                 "{A} wanted to see an eagle. {AHe} also wanted to hear the echo at Echo Rocks. {Duck230WantSteps}",
@@ -4180,7 +4180,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{A} and {B} were {Duck225Twins}. {A} wore a red jumper, and {B} wore a blue jumper. {TeddyStayP2Forest232} {TeddyPintroForest232}",
+                "{A} and {B} were {Duck225Twins}. {TeddyStayP2Forest232} {TwinsClothesPlain253} {TeddyPintroForest232}",
                 "{TeddyFriendWeekend232} {TeddyMintroForestPlain232}",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took Mr Buttons almost everywhere. At night, {A} told Mr Buttons everything.",
                 "At breakfast on Saturday, {P} spread a map on the kitchen table. \"This morning we shall walk to the forest,\" said {P}. \"Old Owl has promised to meet us at the forest gate. Old Owl has promised to show us round the forest.\" {A} cheered so loudly that {B} covered {Bhis} ears.",
@@ -4241,7 +4241,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwinsForest2_232} {TeddyStayM2ForestOnly232} {TeddyLookM2_232}",
+                "{TwinsForest2Intro253} {TeddyStayM2ForestOnly232} {TeddyLookM2_232} {TwinsClothesReversePlain253}",
                 "{TeddyMintroForest232}",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took Mr Buttons almost everywhere. At night, {A} told Mr Buttons everything.",
                 "At breakfast on Saturday, {M} pinned a forest map to the fridge. \"This morning we shall walk to the forest,\" said {M}. \"Old Owl has promised to meet us at the forest gate. Old Owl has promised to show us round the forest.\" {A} put {Ahis} shoes on the wrong feet with excitement. Then {A} fixed {Ahis} shoes, left and right.",
@@ -4302,7 +4302,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyOneForest232} {A} was staying at {P}'s house for the weekend. {TeddyLookP1_232} {TeddyPintroForestYesNo232}",
+                "{OneIntro253} {A} was staying at {P}'s house for the weekend. {TeddyLookP1_232} {OneClothes253} {TeddyPintroForestYesNo232}",
                 "{TeddyFriendWeekend232} {TeddyMintroForestEither232}",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took Mr Buttons almost everywhere. At night, {A} told Mr Buttons everything.",
                 "At breakfast on Saturday, {P} unrolled a map on the table. \"This morning we shall walk to the forest,\" said {P}. \"Old Owl has promised to meet us at the forest gate. Old Owl has promised to show us round the forest.\" {A} traced the forest path with one finger.",
@@ -4424,7 +4424,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyOneForestYears232} {TeddyStayM1Forest232}",
+                "{OneIntroYears253} {TeddyStayM1Forest232} {OneClothes253}",
                 "{TeddyMintroForest232}",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took Mr Buttons almost everywhere. At night, {A} told Mr Buttons everything.",
                 "At breakfast on Saturday, {M} laid a forest map beside the toast. \"This morning we shall walk to the forest,\" said {M}. \"Old Owl has promised to meet us at the forest gate. Old Owl has promised to show us round the forest.\" {A} finished {Ahis} toast in three enormous bites.",
@@ -4668,7 +4668,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwinsPocket232} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothesPocket253}",
                 "{TeddyPintroDeep232} {TeddyFriendEarlyBreakfast232} {TeddyMintroPocketCountEither232}",
                 "At breakfast on Saturday, {P} told {A}, {B} and {M} the plan. They would walk down the lane to Farmer Meg's farm. Farmer Meg had promised to show them round. She and Bob the sheepdog would meet them at the farm gate.",
                 "{B} had been quiet for days. At the breakfast table, {B} put down {Bhis} spoon and looked at {M}. \"I wish I had a best friend,\" said {B}. {M} did not laugh. \"You meet people at swimming club, and in the park,\" said {M}. \"One day, you will find one.\"",
@@ -4744,7 +4744,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwinsPocket232} {TeddyStayM2a232}, just up the lane from a farm. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}, just up the lane from a farm. {TeddyLookM2_232} {TwinsClothesPocket253}",
                 "{TeddyMintroPocketCount232}",
                 "At breakfast on Saturday, {M} told {A} and {B} the plan. They would walk down the lane to Farmer Meg's farm. Farmer Meg had promised to show them round. She and Bob the sheepdog would meet them at the farm gate.",
                 "{B} had been quiet for days. At the breakfast table, {B} put down {Bhis} spoon and looked at {M}. \"I wish I had a best friend,\" said {B}. {M} did not laugh. \"You meet people at swimming club, and in the park,\" said {M}. \"One day, you will find one.\"",
@@ -5273,7 +5273,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwins232} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {TeddyFriendEarlyDay232} {TeddyMintro232}",
                 "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took {Phim} almost everywhere.",
                 "That Saturday, they were all going to the castle on the hill. Sir Whiskers, the castle cat, had promised to meet them in the courtyard. He had promised to show them round the castle.",
@@ -5330,7 +5330,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwins232} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TeddyMintroAloneNames232}",
                 "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere.",
                 "That Saturday, they were all going to the castle on the hill. Sir Whiskers, the castle cat, had promised to meet them in the courtyard. He had promised to show them round the castle.",
@@ -5726,7 +5726,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwinsApart232} {TeddyStayP2b232}, just round the corner from the palace. {TeddyLookP2names232} {TeddyFriendJoined232}",
+                "{TwinsIntro253} {TeddyStayP2b232}, just round the corner from the palace. {TeddyLookP2names232} {TwinsClothesApart253} {TeddyFriendJoined232}",
                 "{TeddyPintro232} {TeddyMintroNames232}",
                 "{A} and {B} had written to the Queen and asked to see the palace. The Queen had written back and invited {A}, {B}, {P} and {M} for Saturday. After breakfast on Saturday, {P} read the Queen's letter aloud once more. The letter said to meet the Queen by the fountain. The Queen would show them the rose garden and the throne room. Then the Queen would lead the way along the garden path, past the maze signpost, to the summer house. The royal cook would serve ice creams at the kitchen window beside the summer house. Other visiting families would be in the garden too. {P} folded the letter and left it on the breakfast table.",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took him almost everywhere.",
@@ -5773,7 +5773,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "{TeddyTwinsApart232} {TeddyStayM2b232}, just round the corner from the palace. {TeddyLookM2names232}",
+                "{TwinsIntro253} {TeddyStayM2b232}, just round the corner from the palace. {TeddyLookM2names232} {TwinsClothesApart253}",
                 "{TeddyMintroNamesAlone232}",
                 "{A} and {B} had written to the Queen and asked to see the palace. The Queen had written back and invited {A}, {B} and {M} for Saturday. After breakfast on Saturday, {M} read the Queen's letter aloud once more. The letter said to meet the Queen by the fountain. The Queen would show them the rose garden and the throne room. Then the Queen would lead the way along the garden path, past the maze signpost, to the summer house. The royal cook would serve ice creams at the kitchen window beside the summer house. Other visiting families would be in the garden too. {M} folded the letter and left it on the breakfast table.",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took him almost everywhere.",
