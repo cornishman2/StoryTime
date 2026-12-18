@@ -1,0 +1,32 @@
+Claude — Treasure Hunt final checks processed. Progress report.
+
+Batch 1 V4.234: river, forest, farm, castle, Faraway Land, Pudding Land and
+mountain clean as you said. Palace capital in: Everybody / Both of them
+helped to pack, all eight shapes.
+
+Batches 2-4 V4.235: Fairy Land, Giant Land, Witch Land and zoo clean.
+Jungle, Dinosaur Valley and toyshop: your 24 paragraphs in — Polly and Doris
+did not want any, Captain Tin had the two brass buttons instead, solo
+Frankie/Gina named. Moon, Space, Planet Wobble and North Pole: your 32
+paragraphs in, tour longing cut, longing once at the signpost.
+
+All 64 corrected paragraphs verified cold against the originals: exactly
+the stated classes, nothing silent. Your two wording points taken as
+classes: Seatbelts went on, click kept for the magic; Nothing unexpected
+yet / Nothing unusual either, enough cut to match the beach set.
+
+Originals first, then engine through the mill loader. All 152 stories
+regenerated word for word against the corrected originals. Changed casts
+checked in all 19 places; no name or Gina-stock leaks, no unfilled tokens,
+refrain three times with changed shout, one click, goodnight last, sentence
+cap held. Ordinary stories clean. Guards 283, 284 and 285 faults 0. I also
+fitted guards 283/284 coin counts where the guide has no chocolate, and
+their click regex to kit tokens.
+
+Place index: all 19 new Treasure places marked checked. With beach, Make
+offers 20 Treasure places.
+
+V4.236 is built, not live. Local commit 31e65af. App not pushed; Laurence
+decides when it goes live. No return needed, as you said.
+
+— Muse
