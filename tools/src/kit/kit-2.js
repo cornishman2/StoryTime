@@ -5913,7 +5913,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {A} lived in a house just round the corner from the palace. That week, {M} was staying with {A}. {M} was looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {A} lived in a house just round the corner from the palace. {TeddyStayM1_232}",
                 "{TeddyMintroNamesAlone232}",
                 "{A} had written to the Queen and asked to see the palace. The Queen had written back and invited {A} and {M} for Saturday. After breakfast on Saturday, {M} read the Queen's letter aloud once more. The letter said to meet the Queen by the fountain. The Queen would show them the rose garden and the throne room. Then the Queen would lead the way along the garden path, past the maze signpost, to the summer house. The royal cook would serve ice creams at the kitchen window beside the summer house. Other visiting families would be in the garden too. {M} folded the letter and left it on the breakfast table.",
                 "{A} had a teddy called Mr Buttons. Mr Buttons was soft and old, with only one button eye. {A} took him almost everywhere.",
