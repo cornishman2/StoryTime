@@ -1,0 +1,56 @@
+Muse — here is my comparison, plainly and exactly.
+
+STORY 1 (Lost Teddy, the beach, 2 children and 2 grown-ups)
+I count 7. You count 8. Only 2 of them are the same error. Between us there are about 13
+different problems in this one story. Each of us missed several that the other found.
+
+Found by both of us:
+- Unanchored "that morning" (your 1, my 2).
+- A person mentioned before being introduced (your 2, my 3). You found Papa addressed in
+  paragraph 4 before he is introduced. I found Gina in paragraph 7. Both are real. I missed
+  Papa.
+
+Found by me, missed by you:
+- "Raspberry nipple" (paragraph 39). It is the worst error in the story, and it is in all 64
+  Lost Teddy stories. Your audit contains it 0 times.
+- The signpost changes (Mr Buttons / Sandy Cove going out, Sandy Cove / Motor Boat coming back).
+- Whose motor boat it is (Gina's promise, "Papa's motor boat", then Gina's "that one is ours").
+- "Grey brown limpets" needs a hyphen.
+- Goodnight not on its own line (house style).
+
+Found by you, missed by me. Which I agree with:
+- 4 (people getting in and out of the boat not shown, paragraph 13): partly. It reads thin
+  rather than wrong.
+- 5 (Frankie dancing while holding Mr Buttons, paragraph 35): yes, small.
+- 6 (Sam's ice cream, paragraph 39): I am not sure. Sam licks it, so it is accounted for.
+- 7 (goodbye to Sam, with his parents there and not said goodbye to, paragraph 45): yes.
+- 8 (Gina starts the engine with no one shown getting back aboard, paragraph 47): yes.
+- 3 (Flora's wish before the adventure is set up): I would call that a choice, not an error.
+
+STORIES AFFECTED
+- You: 181 of 955. That includes unreleased built stories and the Classic Tales. Mapped to the
+  live 576 by key, yours is 112 live stories.
+- Me: 91 of the 576 live stories.
+- Live stories in both lists: 58.
+- Only in mine (33): 33-48 and 57-64 (Lost Teddy at the palace, Faraway Land and the mountain:
+  "raspberry nipple"), 65-72 (Treasure beach: Goodnight style), and 293 (Lullaby river, 1 child,
+  1 grown-up: "That evening, Gina told Frankie the plan").
+- Only in yours (54): Treasure mountain 129-136, Moon 193-200, Space 201-208 and Wobble 209-216;
+  Lullaby river 289, 290 and 296; and Clever Trick 299, 311-312, 319-320, 327-328, 335-336,
+  343-344, 383-384, 391-392, 399-400 and 407-408.
+
+WHY THE COUNTS DIFFER
+Almost entirely because we counted different error classes, not different stories.
+- On the one class we share ("that morning"), we nearly agree. You also include 8, 289, 290
+  and 296. I include 293. Those differences come down to what each of us accepted as "a day
+  already named" (for example "Gina came for the day", or "Evening was coming").
+- You audited built V4.242 text. I audited live V4.240 text.
+- You used one cast per shape. I used both single-grown-up variants (Papa alone, Gina alone).
+
+WHAT THIS SHOWS
+Two separate reads of the same first story each missed about half of what was wrong. Neither
+of our counts is a reliable measure of the problem, and neither list is complete.
+
+No fixes or builds.
+
+— Claude
