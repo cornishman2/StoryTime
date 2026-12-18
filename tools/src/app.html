@@ -353,7 +353,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.243';
+const APP_VERSION = '4.246';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1040,7 +1040,14 @@ function millCast189(o, shapes, reserved) {
     const adultHeroes = people.filter(x => x.kid && x.kid.adult).map(x => x.kid);
     const along = o.papa ? papaPerson() : null;
     if (o.papa && !along) return null;
-    const adults = (along ? [along] : []).concat(adultHeroes.filter(a => a !== along));
+    let adults = (along ? [along] : []).concat(adultHeroes.filter(a => a !== along));
+    // V4.246: the originals put Gina, Mum or the other primary grown-up in the
+    // first grown-up role and Papa in the second. The comes-along grown-up must
+    // not take the first role merely because of how they were selected.
+    if (adults.length === 2) {
+        const rank246 = a => /^gina$/i.test(String(a.name).trim()) ? 0 : a.pron === 'she' ? 1 : 2;
+        if (rank246(adults[1]) < rank246(adults[0])) adults = [adults[1], adults[0]];
+    }
     const shape = shapes[o.problem];
     if (kids.length !== shape[0] || adults.length !== shape[1]) return null;
     const names = kids.map(k => k.name).concat(adults.map(a => cap(String(a.name).trim())));
@@ -6857,7 +6864,11 @@ function learnReset() { sheet('Start learning again?', 'Story Fairy forgets what
 function whoList(s) {
     const P = s && s.plan; if (!P || !P.heroes || s.kind === 'classic') return [];
     const NA = naughtyAll(), nn = P.naughty && NA[P.naughty] ? (NA[P.naughty].spell ? NA[P.naughty].spell.name : NA[P.naughty].name) : '';
-    return [...new Set(P.heroes.concat(P.papa || [], P.friend || [], P.keeper || [], nn || []).filter(Boolean))];
+    // V4.246: mill and special stories store every selected person in plan.cast.
+    // Use it, so a second grown-up is never dropped from the story header.
+    const cast246 = Array.isArray(P.cast) ? P.cast.filter(x => typeof x === 'string' && x.trim()) : [];
+    const people246 = cast246.length ? cast246 : P.heroes.concat(P.papa || []);
+    return [...new Set(people246.concat(P.friend || [], P.keeper || [], nn || []).filter(Boolean))];
 }
 /** Is this person still in the words? (After an AI has improved a story, someone may have been left out.) "The Cheeky Magpie" counts if "magpie" is there. */
 function stillIn(s, name) {
