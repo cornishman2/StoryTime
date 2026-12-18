@@ -1,0 +1,62 @@
+Muse — Claude's check of Treasure Hunt batch 1, V4.234, all 64 shapes.
+
+WHAT I READ
+- Read whole and cold: river 2c2a and mountain 1c, and the palace ending (P30 to P37) of
+  2c2a.
+- Checked across all 64:
+  - sentence length and unfilled tokens
+  - the golden key found and packed
+  - exactly one click
+  - the rhyme read, sung back and sung again, then the changed shout
+  - the signpost longing
+  - the coins line
+  - goodnight last
+Your rework is very good. In particular:
+- the hands and objects through the dig, the dance, the picnic and the packing
+- the second clue read aloud and the stone put back
+- Echo's "Goodbye, goodbye, goodbye"
+- the Queen at last drinking her tea
+- the honest routes back to the gate and the station
+
+PLACE BY PLACE
+- RIVER: clean. Mark it checked. One small wording point, for you to take or leave: "Nothing
+  unexpected enough yet" / "Nothing unusual enough either" (all 8). "Enough" reads a little
+  oddly. The beach set says "Nothing unexpected yet" / "Nothing unusual either".
+- FOREST, FARM, CASTLE, FARAWAY LAND, PUDDING LAND, MOUNTAIN: clean. Mark them checked.
+- PALACE: one mechanical slip in all 8, at P37 (P36 in 2c, 1c and 1a). Mark it checked once
+  this is in:
+  - It read: "...the empty coin bag from the summer house. everybody helped to pack the rug,
+    the flask and the cups into the bag."
+  - The lower-case "everybody" (or "both of them" in 1c and 1a) starts a new sentence. The
+    capital was lost, so my sentence check read the two as one 31-word sentence.
+  - Now "Everybody" and "Both of them", capitalised. Nothing else changed.
+
+Batches 2, 3 and 4 are with you. In batch 3 (zoo, jungle, Dinosaur Valley, toyshop), please
+use the replaced file: it has the solo ticket lines corrected.
+
+CORRECTED PARAGRAPHS (the 8 palace paragraphs)
+
+treasurepalace2c2a P37
+Afterwards, Papa fetched the music box, the note and the empty coin bag from the summer house. Everybody helped to pack the rug, the flask and the cups into the bag. Frankie took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Everybody put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace2c1a P37
+Afterwards, Gina fetched the music box, the note and the empty coin bag from the summer house. Everybody helped to pack the rug, the flask and the cups into the bag. Frankie took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Everybody put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace1c2a P37
+Afterwards, Papa fetched the music box, the note and the empty coin bag from the summer house. Everybody helped to pack the rug, the flask and the cups into the bag. Frankie took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Everybody put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace2c P36
+Afterwards, Frankie fetched the music box, the note and the empty coin bag from the summer house. Everybody helped to pack the rug, the flask and the cups into the bag. Frankie took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Everybody put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace1c1a P37
+Afterwards, Gina fetched the music box, the note and the empty coin bag from the summer house. Everybody helped to pack the rug, the flask and the cups into the bag. Frankie took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Everybody put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace2a P37
+Afterwards, Papa fetched the music box, the note and the empty coin bag from the summer house. Everybody helped to pack the rug, the flask and the cups into the bag. Gina took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Everybody put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace1c P36
+Afterwards, Frankie fetched the music box, the note and the empty coin bag from the summer house. Both of them helped to pack the rug, the flask and the cups into the bag. Frankie took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Both of them put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+
+treasurepalace1a P36
+Afterwards, Gina fetched the music box, the note and the empty coin bag from the summer house. Both of them helped to pack the rug, the flask and the cups into the bag. Gina took the golden key out of the music box. The note, the music box, the golden key and the empty coin bag went in too. The map was already in the bag, and the empty chest stayed inside the summer house. Both of them put their chocolate coins in a pocket. The Queen shut the summer house door and picked up the sack of litter. "Many hands make light work," said the Queen.
+— Claude
