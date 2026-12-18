@@ -2592,6 +2592,31 @@ const late303 = [
 for (const re303 of late303)
   if (re303.test(kit303)) add('303 clothes before looking after again', String(re303));
 } }
+{ // 304: V4.254 - the day is stated in the second paragraph, Saturday
+  // is not repeated, that day/morning/evening never stands before its
+  // anchor, and friend relationships are said once. Laurence: "Papa
+  // was looking after.... that day. What day? ... There is too much
+  // 'friends with' going on. It was a Saturday. That should be the
+  // second paragraph." Audit of live V4.253, all 939 locked and
+  // special stories: weekday first stated after paragraph 2 in 235,
+  // weekday repeated in the opening in 103, unanchored that
+  // day/morning/evening in 92, friend phrases repeated in 25; 422
+  // stories with at least one. The day sentence now stands at the
+  // start of paragraph 2, later weekday mentions in the opening are
+  // that morning/that day, one morning/evening anchors the lullaby
+  // and duckling openings, and the treasure tokens no longer say
+  // friend of the family and friends for years beside Mr Claws the
+  // very old friend.
+if (!guard.g304) { guard.g304 = 1;
+const kit304 = JSON.stringify((MODES[S.mode].kit||{}).problems||{});
+const late304 = [
+  /It was Saturday, so/,
+  /had been friends for years, and [^"]*had arranged a beach tour/,
+  /was a friend of the family, and [^"]*had arranged a beach tour/
+];
+for (const re304 of late304)
+  if (re304.test(kit304)) add('304 day or friend fault again', String(re304));
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction
