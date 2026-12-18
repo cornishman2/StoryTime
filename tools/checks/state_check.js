@@ -2521,6 +2521,15 @@ if (!adv299 || /lockPlaces225\(f\)|font-size:13px|esc\(pl\)/.test(adv299)) add('
 if (!/class=\"tile adv /.test(adv299)) add('299 adventure cards are not equal tidy tiles', 'lockAdvHtml225');
 if (!/lockPlaces225\(f\)/.test(where299)) add('299 places missing from Where step', 'lockPlaceHtml225');
 } }
+{ // 300: V4.250 - the phone must not keep showing the last version from
+  // its ordinary web cache: service-worker checks bypass that cache, an
+  // update is asked for on load, and a takeover reloads the page once.
+if (!guard.g300) { guard.g300 = 1;
+const reg300 = typeof registerServiceWorker250 === 'function' ? String(registerServiceWorker250) : '';
+if (!/updateViaCache:\s*'none'/.test(reg300)) add('300 service worker check can use web cache', 'registerServiceWorker250');
+if (!/\.update\(\)/.test(reg300)) add('300 no service worker update asked for', 'registerServiceWorker250');
+if (!/controllerchange/.test(reg300) || !/location\.reload\(\)/.test(reg300)) add('300 no reload when new service worker takes over', 'registerServiceWorker250');
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction

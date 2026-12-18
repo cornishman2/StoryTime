@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.249';
+const APP_VERSION = '4.250';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -7986,4 +7986,20 @@ if (!S.children.length && !LS.get('welcomed', false) && !LS.get('pin', null)) we
 else if (S.children.length) LS.set('welcomed', true);
 render();
 try { bkInit(); } catch (e) {}
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// V4.250: a phone could keep showing the last version because the page and
+// sw.js were taken from its ordinary web cache. Never use that cache for the
+// service-worker check, ask for an update on every load, and reload once
+// when a new service worker takes over from an old one.
+function registerServiceWorker250() {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !reloading) { reloading = true; location.reload(); }
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(r => r.update()).catch(() => {});
+  });
+}
+registerServiceWorker250();
