@@ -6,7 +6,7 @@ Everything needed to change and check Story Fairy from any Claude session.
     pip install playwright --break-system-packages && python3 -m playwright install chromium
 
 ## Folders
-- `src/`: the app's source. `app_main.js` (the engine), `kit.js` (all the story pieces), `classics.js`, `app.html` (styles and page).
+- `src/`: the app's source. `app_main.js` (the engine), `kit/kit-1.js` ... `kit-5.js` (all the story pieces, split V4.240 because one file outgrew GitHub pushes; published as `story-1.js` ... `story-5.js` beside `index.html` and cached by the service worker), `classics.js`, `app.html` (styles and page).
 - `out/current/`: the built app (made by build.py; not part of the website).
 - `checks/`: automatic checks.
 
@@ -24,4 +24,4 @@ Everything needed to change and check Story Fairy from any Claude session.
 3. Make a batch for Muse to grade:  `python3 tools/make_batch.py "TEST 50" dragon 12`.
 
 ## Publishing
-Before every update, check the live version and date first. Then copy the current `index.html` and `sw.js` to `previous_index.html` and `previous_sw.js`, copy in the new ones from `tools/out/current/`, commit with the attribution lines, and push.
+Before every update, check the live version and date first. Then copy the current `index.html` and `sw.js` to `previous_index.html` and `previous_sw.js`, copy in the new `index.html`, `sw.js` and `story-*.js` from `tools/out/current/`, commit with the attribution lines, and push.

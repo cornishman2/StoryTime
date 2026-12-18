@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mill loader (V4.231): checked story file -> kit.js entries, no hand copying.
+"""Mill loader (V4.231, split kit V4.240): checked story file -> kit entries, no hand copying.
 
 A checked story file has one header per cast shape ("key — key"), a title
 line, then numbered paragraphs with real names (Frankie, Flora, Gina, Papa).
@@ -7,11 +7,12 @@ This loader tokenises names, pronouns (by owner), the twins opening, the
 Gina/Papa introductions and the bedtime whisper, applies any set-specific
 replacements from a JSON config (Gina-gated counting wants/payoffs and the
 like, plus the guide names whose pronouns must stay literal), and writes the
-paragraph arrays into tools/src/kit.js under each key's parasNNN array.
+paragraph arrays into the tools/src/kit/kit-N.js chunk holding each key,
+under its parasNNN array.
 
 Usage:
   mill_loader.py --originals FILE [FILE...] --config CONFIG.json \
-      --kit tools/src/kit.js --paras-key paras230 [--dry-run]
+      --kit tools/src/kit --paras-key paras230 [--dry-run]
 
 Config JSON: {"replacements": [[old, new], ...],
               "guide_female": "Mrs Crumble|Mummy Duck",
@@ -502,18 +503,47 @@ def tokenise(stories, config):
     return S
 
 
+def kit_files(kit_path):
+    """V4.240: the kit is split into tools/src/kit/kit-1.js ... kit-N.js.
+    --kit may name that directory, one chunk, or the old kit.js stub beside
+    the directory; either way every chunk is searched for each key."""
+    p = pathlib.Path(kit_path)
+    if p.is_dir():
+        files = sorted(p.glob('kit-*.js'),
+                       key=lambda f: int(re.search(r'kit-(\d+)\.js$', f.name).group(1)))
+    elif (p.parent / 'kit').is_dir():
+        files = sorted((p.parent / 'kit').glob('kit-*.js'),
+                       key=lambda f: int(re.search(r'kit-(\d+)\.js$', f.name).group(1)))
+    else:
+        files = [p]
+    if not files:
+        raise SystemExit('no kit chunks found at ' + str(kit_path))
+    return files
+
+
 def write_kit(kit_path, stories, paras_key, dry_run=False):
-    kit = pathlib.Path(kit_path).read_text()
+    files = kit_files(kit_path)
+    texts = {f: f.read_text() for f in files}
     for key, paras in stories.items():
-        i = kit.index('        %s: {' % key)
-        j = kit.index('            %s: [\n' % paras_key, i)
-        e = kit.index('            ],\n', j)
-        block = '            %s: [\n' % paras_key + ''.join(
-            '                %s,\n' % json.dumps(p, ensure_ascii=False) for p in paras)
-        kit = kit[:j] + block + kit[e:]
-        print('kit', key, len(paras), 'paragraphs')
+        for f in files:
+            kit = texts[f]
+            marker = '        %s: {' % key
+            if marker not in kit:
+                continue
+            i = kit.index(marker)
+            j = kit.index('            %s: [\n' % paras_key, i)
+            e = kit.index('            ],\n', j)
+            block = '            %s: [\n' % paras_key + ''.join(
+                '                %s,\n' % json.dumps(p, ensure_ascii=False) for p in paras)
+            texts[f] = kit[:j] + block + kit[e:]
+            print('kit', f.name, key, len(paras), 'paragraphs')
+            break
+        else:
+            raise SystemExit('key not found in any kit chunk: ' + key)
     if not dry_run:
-        pathlib.Path(kit_path).write_text(kit)
+        for f in files:
+            if texts[f] != f.read_text():
+                f.write_text(texts[f])
 
 
 def main():

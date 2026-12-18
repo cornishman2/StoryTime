@@ -4,12 +4,15 @@
 Usage:  python3 tools/import_adventure.py form.txt
   - Checks every line of the form against the rules.
   - If anything is wrong, nothing is changed, and it prints a FIX LIST to paste back to Muse.
-  - If it is all right, it adds the adventure to tools/src/kit.js, builds the app into tools/out/current,
+  - If it is all right, it adds the adventure to the kit chunks in tools/src/kit/, builds the app into tools/out/current,
     makes 3,000 test stories with the new adventure and runs the checks on them.
 """
 import sys, os, re, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
-KIT = os.path.join(HERE, 'src', 'kit.js')
+KITDIR = os.path.join(HERE, 'src', 'kit')   # V4.240: kit split into kit-1.js ... kit-N.js
+def kit_files():
+    return sorted((os.path.join(KITDIR, f) for f in os.listdir(KITDIR) if re.fullmatch(r'kit-\d+\.js', f)),
+                  key=lambda f: int(re.search(r'kit-(\d+)\.js$', f).group(1)))
 
 # the self-adjusting words a new adventure may use, and what they become
 TOKENS = {
@@ -128,19 +131,25 @@ def to_js(got):
 
 def main():
     got = parse(open(sys.argv[1], encoding='utf-8').read()); fix = check(got)
-    kit = open(KIT, encoding='utf-8').read(); key = (got.get('KEY') or [''])[0]
+    kit = '\n'.join(open(f, encoding='utf-8').read() for f in kit_files()); key = (got.get('KEY') or [''])[0]
     if key and re.search(r'\n        ' + re.escape(key) + r': \{', kit): fix.append(f'KEY: "{key}" is already used. Please choose another.')
     if fix:
         print('NOT ADDED. Nothing has changed.\n\n---- FIX LIST: paste this back to Muse ----\nPlease correct these and send the whole form again:'); [print('- ' + f) for f in fix]; sys.exit(1)
     if WARN: print('Worth a look (not stopping the import):'); [print('  - ' + w) for w in WARN]; print()
     o = to_js(got); body = json.dumps(o, ensure_ascii=False, indent=4).replace('\n', '\n        ')
+    # new problem entry at the head of chunk 1's problems; group entry in
+    # whichever chunk holds problemGroups (the last one)
+    first = kit_files()[0]; kit = open(first, encoding='utf-8').read()
     i = kit.index('    problems: {') + len('    problems: {')
-    kit = kit[:i] + f'\n        {key}: {body},' + kit[i:]
-    j = kit.index('    problemGroups: [') + len('    problemGroups: [')
+    open(first, 'w', encoding='utf-8').write(kit[:i] + f'\n        {key}: {body},' + kit[i:])
     grp = 'For older children' if o.get('ages') and 'little' not in o['ages'] else 'New adventures'
-    if f'"{grp}"' in kit: kit = re.sub(r'("' + grp + r'",\s*\[)', r'\1"' + key + '", ', kit, 1)
-    else: kit = kit[:j] + f'\n        ["{grp}", ["{key}"]],' + kit[j:]
-    open(KIT, 'w', encoding='utf-8').write(kit)
+    for path in kit_files():
+        kit = open(path, encoding='utf-8').read()
+        if '    problemGroups: [' not in kit: continue
+        j = kit.index('    problemGroups: [') + len('    problemGroups: [')
+        if f'"{grp}"' in kit: kit = re.sub(r'("' + grp + r'",\s*\[)', r'\1"' + key + '", ', kit, 1)
+        else: kit = kit[:j] + f'\n        ["{grp}", ["{key}"]],' + kit[j:]
+        open(path, 'w', encoding='utf-8').write(kit); break
     print(f'Added "{o["label"]}" to the pieces. Building and testing...')
     subprocess.run([sys.executable, os.path.join(HERE, 'build.py')], check=True)
     js = open(os.path.join(HERE, 'checks', 'adventure_check.js')).read().replace('__KEY__', key)

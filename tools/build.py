@@ -5,18 +5,36 @@ a=open(S('app_main.js')).read(); h2=open(S('app.html')).read(); x=h2.index("<scr
 h2=h2[:x]+"<script>\n"+a+h2[y:]; open(S('app.html'),'w').write(h2)
 V=re.search(r"APP_VERSION = '([0-9.]+)'",a).group(1)
 out=os.path.join(HERE,'out','current'); os.makedirs(out,exist_ok=True)
+# V4.240: the story data lives in tools/src/kit/kit-1.js ... kit-N.js and is
+# published as story-1.js ... story-N.js beside index.html, because the one
+# big file outgrew what can be pushed to GitHub in a single piece. The page
+# loads them in order before the engine; the service worker caches them all,
+# so the app still works with no signal. The ?v= version keeps a phone from
+# mixing this version's page with the last version's story files.
+import glob
+chunks=sorted(glob.glob(S('kit/kit-*.js')),key=lambda p:int(re.search(r'kit-(\d+)\.js$',p).group(1)))
+assert chunks, 'no kit chunks in tools/src/kit/'
+story_files=[]
+for i,chunk in enumerate(chunks,1):
+    name=f'story-{i}.js'; story_files.append(name)
+    open(os.path.join(out,name),'w').write(open(chunk).read())
 h=open(S('app.html')).read()
-h=h.replace('/*KIT*/',open(S('kit.js')).read()).replace('/*CLASSICS*/',open(S('classics.js')).read())
-assert f"APP_VERSION = '{V}'" in h
+h=h.replace('/*VERSION*/',V).replace('/*CLASSICS*/',open(S('classics.js')).read())
+assert f"APP_VERSION = '{V}'" in h and '/*VERSION*/' not in h
+for name in story_files: assert f'{name}?v={V}' in h, name+' not loaded by app.html'
 open(f'{out}/index.html','w').write(h)
-open(f'{out}/index.dev.html','w').write(h)   # the readable copy, for us (not published)
+# the readable copy, for us (not published): story data inlined, one file
+dev=re.sub(r'<script src="story-\d+\.js\?v=[^"]*"></script>\n','',h)
+dev=dev.replace('<script>\n', '<script>\n'+'\n'.join(open(c).read() for c in chunks)+'\n', 1)
+open(f'{out}/index.dev.html','w').write(dev)
 import subprocess
 if not os.path.isdir(os.path.join(HERE,'node_modules','terser')): subprocess.run(['npm','install','--no-save','--silent','terser@5'],cwd=HERE,check=True)
-subprocess.run(['node',os.path.join(HERE,'minify.js'),f'{out}/index.html'],check=True)   # V3.18: the published page is minified
+subprocess.run(['node',os.path.join(HERE,'minify.js'),f'{out}/index.html']+[os.path.join(out,n) for n in story_files],check=True)   # V3.18: the published page and story files are minified
 cache='storytime-cache-v'+V.replace('.','-')
+files_js=', '.join(["'./'","'./index.html'"]+[f"'./{n}?v={V}'" for n in story_files]+["'./manifest.json'","'./icon-192.png'","'./icon-512.png'","'./icon-maskable-512.png'","'./privacy.html'"])
 sw=f"""// Story Fairy service worker: keeps the app working with no signal.
 const CACHE = '{cache}';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html'];
+const FILES = [{files_js}];
 self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
 self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener('fetch', e => {{
