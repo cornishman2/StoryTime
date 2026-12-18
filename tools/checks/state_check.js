@@ -2568,6 +2568,30 @@ const late302 = [
 for (const re302 of late302)
   if (re302.test(kit302)) add('302 looking after stands late again', String(re302));
 } }
+{ // 303: V4.253 - the looking-after sentence stands before any
+  // description, children's clothes included. Laurence: "The looking
+  // after paragraph needs to come at the beginning, early on." The
+  // V4.252 audit definition (description before the care sentence in
+  // the opening) still found 252 child-and-grown-up stories, nearly
+  // all the red/blue jumper sentence before staying/looking-after;
+  // twins and one-child introductions are split from the clothes
+  // sentence (TwinsIntro253 and friends) and the clothes stand after
+  // the care sentence. The two First Lesson specials have no
+  // looking-after: the children are grown women.
+if (!guard.g303) { guard.g303 = 1;
+const kit303 = JSON.stringify((MODES[S.mode].kit||{}).problems||{});
+const late303 = [
+  /\{(TreasureTwins234|TreasureTwinsPockets234|TreasureTwinsReverse234|TeddyTwins232|TeddyTwinsPocket232|TeddyTwinsApart232|TeddyTwinsPlain232|TeddyTwinsForest232|TeddyTwinsForest2_232|BellTwins|RainTwins|TeddyOneForest232|TeddyOneForestYears232|TeddyOnePocket232)\} \{[^}]*Stay/,
+  /\{TeddyTwinsNoJumper232\} \{A\} wore a red jumper/,
+  /\{A\} and \{B\} were \{Duck225Twins\}\. \{A\} wore a red jumper[^\\\"]*\{[^}]*Stay/,
+  /\{A\} was eight, and \{Ahe\} wore a red jumper\. \{[^}]*Stay/,
+  /\{AHe\} was eight years old, and \{Ahe\} wore a red jumper\. \{[^}]*Stay/,
+  /\{AHe\} wore a red jumper with pockets\. \{AHe\} lived/,
+  /\{BellTwins\} They lived in a small house/
+];
+for (const re303 of late303)
+  if (re303.test(kit303)) add('303 clothes before looking after again', String(re303));
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction
