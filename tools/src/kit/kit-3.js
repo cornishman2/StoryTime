@@ -839,7 +839,7 @@ Object.assign(KIT_LITTLE.problems, {
             paras232: [
                 "{TeddyTwinsPlain232} {TeddyStayP2a232}. {TeddyLookP2_232}",
                 "{TeddyPintroHad232} {TeddyFriendNoComma232} {TeddyMintro232}",
-                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took {Phim} almost everywhere.",
+                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took {Phim} almost everywhere. That Saturday, they were going to Pudding Land.",
                 "{B} had been quiet for days. At breakfast {Bhe} put down {Bhis} spoon. {B} said, \"I wish I had a best friend.\" {M} did not laugh. {M} said, \"You meet people at swimming club and in the park. One day you will find one.\"",
                 "After breakfast on Saturday, {P} told {A}, {B} and {M} the plan. They would go through the chocolate door in the hedge at the bottom of the garden. The door led to Pudding Land. Mrs Crumble, the Pudding Land cook, had promised to show them round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge.",
                 "{A} wanted to roll down Jelly Hill. {B} wanted to bounce on the Marshmallow Heap. {P} wanted to cross the Waffle Bridge. {TeddyWantSquares232}",
@@ -888,7 +888,7 @@ Object.assign(KIT_LITTLE.problems, {
             paras232: [
                 "{TeddyTwinsPlain232} {TeddyStayM2a232}. {TeddyLookM2_232}",
                 "{TeddyMintroNoEither232}",
-                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere.",
+                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere. That Saturday, they were going to Pudding Land.",
                 "{B} had been quiet for days. At breakfast {Bhe} put down {Bhis} spoon. {B} said, \"I wish I had a best friend.\" {M} did not laugh. {M} said, \"You meet people at swimming club and in the park. One day you will find one.\"",
                 "After breakfast on Saturday, {M} told {A} and {B} the plan. They would go through the chocolate door in the hedge at the bottom of the garden. The door led to Pudding Land. Mrs Crumble, the Pudding Land cook, had promised to show them round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge.",
                 "{A} wanted to roll down Jelly Hill. {B} wanted to bounce on the Marshmallow Heap. {TeddyWantSquares232}",
@@ -937,7 +937,7 @@ Object.assign(KIT_LITTLE.problems, {
             paras232: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}. {TeddyLookP1_232}",
                 "{TeddyPintroHad232} {TeddyFriendNoComma232} {TeddyMintro232}",
-                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took {Phim} almost everywhere.",
+                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took {Phim} almost everywhere. That Saturday, they were going to Pudding Land.",
                 "{A} had been quiet for days. At breakfast {Ahe} put down {Ahis} spoon. {A} said, \"I wish I had a best friend.\" {M} did not laugh. {M} said, \"You meet people at swimming club and in the park. One day you will find one.\"",
                 "After breakfast on Saturday, {P} told {A} and {M} the plan. They would go through the chocolate door in the hedge at the bottom of the garden. The door led to Pudding Land. Mrs Crumble, the Pudding Land cook, had promised to show them round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge.",
                 "{A} wanted to roll down Jelly Hill. {A} also wanted to bounce on the Marshmallow Heap. {P} wanted to cross the Waffle Bridge. {TeddyWantSquares232}",
@@ -986,8 +986,8 @@ Object.assign(KIT_LITTLE.problems, {
             paras232: [
                 "{TeddyTwinsPlain232} They lived with their grown-ups in a house with a long garden.",
                 "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere.",
-                "{B} had been quiet for days. At breakfast {Bhe} put down {Bhis} spoon. {B} said, \"I wish I had a best friend. A sister is not the same.\" {A} did not laugh. {A} said, \"One day you will find one.\"",
-                "That Saturday {A} and {B} were going to Pudding Land. The way there was through the chocolate door in the hedge at the bottom of the garden. Mrs Crumble, the Pudding Land cook, had promised to show them round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge. Before they left, they told their grown-ups exactly where they were going.",
+                "That Saturday {A} and {B} were going to Pudding Land. The way there was through the chocolate door in the hedge at the bottom of the garden. Mrs Crumble, the Pudding Land cook, had promised to show them round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge.",
+                "{B} had been quiet for days. At breakfast {Bhe} put down {Bhis} spoon. {B} said, \"I wish I had a best friend. A sister is not the same.\" {A} did not laugh. {A} said, \"One day you will find one.\" Before they left, they told their grown-ups exactly where they were going.",
                 "{A} wanted to roll down Jelly Hill. {B} wanted to bounce on the Marshmallow Heap. {B} wanted to cross the Waffle Bridge too.",
                 "{A} and {B} walked to the bottom of the garden. Mr Buttons was tucked under {A}'s arm. {A} opened the chocolate door. A warm smell of baking came through. They stepped through one at a time. {A} came last and shut the door behind them.",
                 "Mrs Crumble was waiting on the other side. She was round and rosy, with a white apron and a wooden spoon. Mrs Crumble said, \"Good morning!\" {A} said, \"Good morning, Mrs Crumble.\" Beside the path lay Lemonade Pond. A fat duck landed on the pond with a splash. Fizzy lemonade went all over {A} and {B} and all over Mr Buttons. The duck shook lemonade off its wings and paddled away.",
@@ -1034,7 +1034,7 @@ Object.assign(KIT_LITTLE.problems, {
             paras232: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house with a long garden. That weekend {M} was staying at the house. {M} was looking after {A}.",
                 "{TeddyMintroNoEither232}",
-                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere.",
+                "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere. That Saturday, they were going to Pudding Land.",
                 "{A} had been quiet for days. At breakfast {Ahe} put down {Ahis} spoon. {A} said, \"I wish I had a best friend.\" {M} did not laugh. {M} said, \"You meet people at swimming club and in the park. One day you will find one.\"",
                 "After breakfast on Saturday, {M} told {A} the plan. They would go through the chocolate door in the hedge at the bottom of the garden. The door led to Pudding Land. Mrs Crumble, the Pudding Land cook, had promised to show them round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge.",
                 "{A} wanted to roll down Jelly Hill. {A} also wanted to bounce on the Marshmallow Heap. {TeddyWantSquares232}",
@@ -1132,8 +1132,8 @@ Object.assign(KIT_LITTLE.problems, {
             paras232: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived with {Ahis} grown-ups in a house with a long garden.",
                 "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere.",
-                "At night {A} told Mr Buttons everything. Lately {Ahe} told him one thing most. {A} whispered, \"I wish I had a best friend. A proper one.\" Mr Buttons listened with his one eye and said nothing.",
-                "That Saturday {A} was going to Pudding Land. The way there was through the chocolate door in the hedge at the bottom of the garden. Mrs Crumble, the Pudding Land cook, had promised to show her round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge. Before {Ahe} left, {Ahe} told {Ahis} grown-ups exactly where {Ahe} was going.",
+                "That Saturday {A} was going to Pudding Land. The way there was through the chocolate door in the hedge at the bottom of the garden. Mrs Crumble, the Pudding Land cook, had promised to show her round. She would be waiting on the other side. Pudding Land had Lemonade Pond, Jelly Hill and the Marshmallow Heap. Beyond the candyfloss bushes stood the Waffle Bridge.",
+                "The night before, {A} told Mr Buttons everything. Lately {Ahe} told him one thing most. {A} whispered, \"I wish I had a best friend. A proper one.\" Mr Buttons listened with his one eye and said nothing. Before {Ahe} left, {Ahe} told {Ahis} grown-ups exactly where {Ahe} was going.",
                 "{A} wanted to roll down Jelly Hill. {A} also wanted to bounce on the Marshmallow Heap. {A} wanted to cross the Waffle Bridge too.",
                 "{A} walked to the bottom of the garden. Mr Buttons was tucked under {Ahis} arm. {A} opened the chocolate door. A warm smell of baking came through. {A} stepped through and shut the door behind {Ahim}.",
                 "Mrs Crumble was waiting on the other side. She was round and rosy, with a white apron and a wooden spoon. Mrs Crumble said, \"Good morning!\" {A} said, \"Good morning, Mrs Crumble.\" Beside the path lay Lemonade Pond. A fat duck landed on the pond with a splash. Fizzy lemonade went all over {A} and all over Mr Buttons. The duck shook lemonade off its wings and paddled away.",

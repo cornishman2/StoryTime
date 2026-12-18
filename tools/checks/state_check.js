@@ -2511,6 +2511,24 @@ if (keys294 !== 939) add('294 locked plus special stories', keys294);
 for (const fam of ['bell','rain']) for (const [place,e] of Object.entries(ix294[fam] || {}))
   if (place !== 'forest' && place !== 'fairyland' && (e.checked || !e.offered)) add('294 Bell/Rain offered without checked claim', fam + '/' + place);
 } }
+{ // 297: V4.247 - the day is introduced before the gate, journey or want
+  // in the twelve Lost Teddy stories Laurence's opening audit found late:
+  // beach and Pudding Land, every shape with a child. The plan sentence
+  // (going to the beach / Pudding Land, taking them to the beach) must
+  // stand before the first best-friend wish or gate stop in the kit text.
+if (!guard.g297) { guard.g297 = 1;
+for (const k of ['teddy2c2a','teddy2c1a','teddy1c2a','teddy2c','teddy1c1a','teddy1c',
+                 'teddypudding2c2a','teddypudding2c1a','teddypudding1c2a','teddypudding2c','teddypudding1c1a','teddypudding1c']) {
+    const Q = KIT_LITTLE.problems[k];
+    const paras = Q && (Q.paras187 || Q.paras232);
+    if (!paras || !paras.length) { add('297 Teddy key missing', k); continue; }
+    const T = paras.slice(0, 10).join(' ');
+    const day = T.search(/going to the beach|taking \{[^}]+\}(?: and \{[^}]+\})? to the beach|going to Pudding Land/);
+    const want = T.search(/I wish I had a best friend|At the gate/);
+    if (day < 0) add('297 day not introduced in opening', k);
+    else if (want >= 0 && day > want) add('297 day introduced after gate/want', k);
+}
+} }
 { // 296: V4.246 - selected people match the story people. Mill and special
   // stories carry the whole selected cast in plan.cast; whoList must name all
   // of them, including both grown-ups, and Gina must stand before Papa so she
