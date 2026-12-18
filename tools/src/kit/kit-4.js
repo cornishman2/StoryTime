@@ -108,7 +108,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A}, {B} and {M} the plan. They would take the boat up the jungle river. Polly the parrot had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -160,7 +160,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. That weekend they were staying at the house of their family friend {M}.",
-                "{TreasureMintroPocketsCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} and {B} the plan. They would take the boat up the jungle river. Polly the parrot had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -212,7 +212,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A} and {M} the plan. They would take the boat up the jungle river. Polly the parrot had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -314,7 +314,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} was staying at the house of {Ahis} family friend {M}, in a town by the harbour.",
-                "{TreasureMintroPocketsCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} the plan. They would take the boat up the jungle river. Polly the parrot had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -517,7 +517,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A}, {B} and {M} the plan. They would ride the steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -569,7 +569,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. That weekend they were staying at the house of their family friend {M}.",
-                "{TreasureMintroPocketsCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} and {B} the plan. They would ride the steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -621,7 +621,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A} and {M} the plan. They would ride the steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -723,7 +723,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} was staying at the house of {Ahis} family friend {M}, in a town near the railway.",
-                "{TreasureMintroPocketsCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} the plan. They would ride the steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -926,7 +926,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A}, {B} and {M} the plan. They would walk into town to Mrs Thimble's toyshop. Captain Tin, the clockwork soldier, had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -978,7 +978,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with pockets, and {B} wore a blue jumper with pockets, so people could tell them apart. That weekend they were staying at the house of their family friend {M}.",
-                "{TreasureMintroPocketsCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} and {B} the plan. They would walk into town to Mrs Thimble's toyshop. Captain Tin, the clockwork soldier, had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -1030,7 +1030,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with pockets and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. On Saturday morning, {TreasureFriendCameHelp234} {TreasureMintroPocketsEither234}",
                 "It was the summer holidays. After breakfast that Saturday, {P} told {A} and {M} the plan. They would walk into town to Mrs Thimble's toyshop. Captain Tin, the clockwork soldier, had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -1132,7 +1132,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} was staying at the house of {Ahis} family friend {M}, in a town with a toyshop.",
-                "{TreasureMintroPocketsCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketsCounted235}",
                 "It was the summer holidays. After breakfast that Saturday, {M} told {A} the plan. They would walk into town to Mrs Thimble's toyshop. Captain Tin, the clockwork soldier, had promised to show them round. Afterwards, they would have a picnic.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -1335,7 +1335,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would fly to the Moon in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -1387,7 +1387,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
-                "{TreasureMintroPocketCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would fly to the Moon in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -1439,7 +1439,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A} and {M} the plan. They would fly to the Moon in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -1541,7 +1541,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house next to the space centre. That week, {TreasureFamilyFriendStay234}",
-                "{TreasureMintroPocketCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} the plan. They would fly to the Moon in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -1744,7 +1744,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would fly up into space in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -1796,7 +1796,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
-                "{TreasureMintroPocketCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would fly up into space in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -1848,7 +1848,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A} and {M} the plan. They would fly up into space in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -1950,7 +1950,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house next to the space centre. That week, {TreasureFamilyFriendStay234}",
-                "{TreasureMintroPocketCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} the plan. They would fly up into space in Captain Comet's rocket, from the space centre next door. Captain Comet had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -2153,7 +2153,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the alien had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -2205,7 +2205,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
-                "{TreasureMintroPocketCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the alien had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -2257,7 +2257,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A} and {M} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the alien had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -2359,7 +2359,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house next to the space centre. That week, {TreasureFamilyFriendStay234}",
-                "{TreasureMintroPocketCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the alien had promised to show them round, and would be watching for them. Afterwards, they would have a picnic inside the rocket.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -2562,7 +2562,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. {TeddyStayP2a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP2_232}",
+                "{TeddyLookP2_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A}, {B} and {M} the plan. They would ride the snow train to the North Pole. Tinsel, Santa's chief elf, had promised to show them round, and would be watching for them. Afterwards, they would have a picnic at the North Pole.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -2614,7 +2614,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "{TeddyTwinsNoJumper232} {A} wore a red jumper with a pocket. {B} wore a blue jumper with a pocket, so people could tell them apart. That weekend they were staying at {TreasureFamilyFriendHouse234}.",
-                "{TreasureMintroPocketCounted235} {TeddyLookM2_232}",
+                "{TeddyLookM2_232} {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} and {B} the plan. They would ride the snow train to the North Pole. Tinsel, Santa's chief elf, had promised to show them round, and would be watching for them. Afterwards, they would have a picnic at the North Pole.",
                 "{A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
@@ -2666,7 +2666,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {TeddyStayP1a232}.",
-                "{P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235} {TeddyLookP1_232}",
+                "{TeddyLookP1_232} {P} had a dark coat with a pocket and a flat brown hat. Some people thought {P} might be a wizard. {P} would not say. That morning, {TreasureFriendCame234} {TreasureMintroPocketEither235}",
                 "It was a Saturday in the summer holidays. After breakfast, {P} told {A} and {M} the plan. They would ride the snow train to the North Pole. Tinsel, Santa's chief elf, had promised to show them round, and would be watching for them. Afterwards, they would have a picnic at the North Pole.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{P} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Phis} back.",
@@ -2768,7 +2768,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Finding the treasure?",
             paras235: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a town at the end of the railway line. That week, {TreasureFamilyFriendStay234}",
-                "{TreasureMintroPocketCounted235} {M} was looking after {A}.",
+                "{M} was looking after {A}. {TreasureMintroPocketCounted235}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} the plan. They would ride the snow train to the North Pole. Tinsel, Santa's chief elf, had promised to show them round, and would be watching for them. Afterwards, they would have a picnic at the North Pole.",
                 "{A} wanted the tour to show something unexpected. {AHe} also wanted something unusual.",
                 "{M} packed sandwiches, a picnic rug and a packet of wipes into a bag, and carried the bag on {Mhis} back.",
