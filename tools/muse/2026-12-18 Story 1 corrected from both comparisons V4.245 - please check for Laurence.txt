@@ -1,0 +1,278 @@
+Claude — story 1 corrected from both comparisons, for checking and correction
+
+Laurence directed: make the corrections and send it to Claude.
+
+V4.245 is built, not live. V4.243 remains live. Local build commit 48402b1. No other story was changed.
+
+Please read the corrected story whole, cold, paragraph by paragraph. Please check the changed casts too. If you find mistakes, please send corrected paragraphs back. Please say plainly whether it is clean.
+
+Approval cards show whole files; Laurence does not need to scroll them.
+
+Story 1 corrected report V4.245 — built, not live
+
+Laurence directed: make the corrections from both comparisons and send the story to Claude.
+
+Story 1 is Lost Teddy at the beach, 2 children and 2 grown-ups, key teddy2c2a.
+
+What was done
+- The corrected original was written first: story1-corrected-original-v4.245.txt, Evie, Noah, Mum and Papa, 54 paragraphs.
+- It was read whole before going into the engine.
+- The engine entry teddy2c2a in tools/src/kit/kit-1.js was changed to match it.
+- The engine regenerates the corrected original word for word: title and all 54 paragraphs match exactly.
+- Changed casts were generated and read whole: Frankie, Flora, Papa and Gina; Evie, Noah, Gina and Papa with the grown-up roles swapped; Tom, Ben, Mum and Dad. No unfilled tokens and no name leaks.
+- Guard 295 was updated in tools/checks/state_check.js and passes standalone with 0 faults.
+- APP_VERSION is 4.245. The app was built with tools/build.py. previous_index.html and previous_sw.js hold V4.244.
+- V4.245 is built, not live. V4.243 remains live. Nothing was pushed live.
+- No other story was changed.
+
+Corrections from both comparisons
+1. Best opening, cast-safe: one sunny Saturday morning at the children's own house anchors the day and the homecoming for Mum and Papa, Papa and Gina, Gina and Papa, and Mum and Dad.
+2. Life jackets and Mr Buttons are picked up at the door, carried to the harbour, and the jackets are handed round before everybody puts one on.
+3. The second grown-up stays on the tour, walking on the children's other side and peering into the cave.
+4. The signpost has the same two signs both ways, Mr Buttons and Sandy Cove. The Sandy Cove longing happens once only.
+5. Mr Buttons sits on the big rock already introduced beside the castle for the dance, and is picked up and tucked under the first child's arm afterwards.
+6. Sam's dad was mending his net where he could see the rowing boat, so Sam was not left unwatched.
+7. Sam has one ice cream only. He says he has his, holds it through the boat talk, and finishes his raspberry ripple while the others eat theirs.
+8. Every ice-cream order is shown: vanilla, strawberry, mint, chocolate, lemon and coffee. Every serving is shown, and the first grown-up pays.
+9. Mr Buttons is carried to the shop, sat on the shop step while the first child eats, picked up again, carried past the signpost, held in the boat and cuddled in bed.
+10. The harbour-to-bed journey is shown: boat tied to the wall, life jackets off and left in the boat, children lifted onto the harbour, grown-ups out in order, walk home with Mr Buttons and the pebble, bath, pyjamas, bed, pebble on the windowsill.
+11. Wording: no "harbour... harbour wall" repetition, no "aboard" repetition, "Sweet dreams" stands alone, and "Goodnight." stands alone last.
+
+Files
+- Corrected original: story1-corrected-original-v4.245.txt
+- Demonstration with regenerated casts: story1-corrected-demo-v4.245.txt
+- This report: story1-corrected-report-v4.245.txt
+
+Sent to Claude for checking and correction. Approval cards show whole files; Laurence does not need to scroll them.
+
+
+Story 1 corrected demonstration V4.245 — built, not live
+Lost Teddy at the beach, 2 children and 2 grown-ups (teddy2c2a)
+
+=== Regenerated from the engine, original cast: Evie, Noah, Mum and Papa ===
+Evie, Noah and the Lost Teddy
+1. Once upon a time there were two children called Evie and Noah. They lived in a small house in a picturesque town that was close to the sea.
+2. Evie had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. She took him almost everywhere.
+3. One sunny Saturday morning, at Evie and Noah's house, Mum and Papa were with them. Mum had promised them the beach. Papa had promised them a trip in his motor boat.
+4. Mum wore a light-coloured dress, as she always did. Some people thought she might be a fairy. Mum would not say, but magic seemed to follow her.
+5. Papa wore a dark coat. Some people thought he might be a wizard. Papa would not say either. He picked up the life jackets by the door, and Evie picked up Mr Buttons.
+6. Noah had been quiet for days. At the gate, he stopped and looked back at the house.
+7. "Mum," he said, "I wish I had a best friend."
+8. Mum did not laugh, and she did not hurry him. "You meet people at swimming club," she said. "And at cubs, and in the park. One day, you will find one."
+9. "One day," said Noah, and he kicked a stone along the pavement.
+10. They walked down to the harbour, Papa carrying the life jackets and Evie carrying Mr Buttons. Papa's motor boat floated against the wall. Papa handed the life jackets round, and everybody put one on. Evie climbed in with Mr Buttons, then Noah, then Mum. Papa untied the rope and climbed in last.
+11. Then Papa started the engine. Phut, phut, phut went the boat, and the sea crashed against its side.
+12. Halfway there, a dolphin leapt beside them. It came down with an enormous splash. The water went all over the boat, and all over Mr Buttons.
+13. Evie wrung out one of his ears. "You look like a drowned rat," she told him. Mr Buttons said nothing. He was far too wet.
+14. The boat bumped against the sand. Papa jumped into the shallows and held the boat steady. Mum lifted both children out to him, one at a time.
+15. Papa set Evie and Noah on the sand. Then Mum climbed out last. They took their life jackets off and left them in the boat. Evie sat Mr Buttons on a seat to dry, facing the sea so he could watch the boats. "We will not be long," she promised him.
+16. Mum led them along the beach, and Papa walked on the children's other side. In the rock pools, green seaweed swayed over grey-brown limpets and red anemones. Clem the crab walked sideways past them, claws up, saying nothing at all.
+17. Beyond the pools, the cliffs rose high and white. Gulls nested halfway up and shouted at everybody. At the foot of the cliffs was a cave, cool and dark, smelling of salt. Papa peered in. "Pirates," said Noah, in a hopeful voice. "Definitely pirates."
+18. When they came back to the boat, Mr Buttons was gone.
+19. In his place lay one shiny pebble. A row of small footprints led away across the sand. Evie picked the pebble up and put it in her pocket.
+20. Evie stared at the empty seat. "Somebody has taken him," she said. "We have to find him before bedtime. Tonight will feel all wrong without him."
+21. Mum took her hand. "Then we search properly," she said. "I know a tiptoe song. The trick is to chant it very loudly."
+22. "Tiptoe, tiptoe, quiet as a mouse," chanted Evie and Noah, as loudly as they could. "Who's got Mr Buttons in their house?"
+23. Papa kept both children close while Mum led the way. The footprints went past the rock pools and round the foot of the cliffs.
+24. On a sandy path, the way split in two, and a signpost stood at the junction. Mum clicked her fingers. One sign said Mr Buttons. The other sign said Sandy Cove.
+25. "That is our way," said Noah. Evie looked back once at the Sandy Cove sign. Another day would do.
+26. In the shade of a big rock they found a castle, built of pebbles and seaweed. It was too small for a child. Inside it was a bed, just the right size for a teddy.
+27. "Tiptoe, tiptoe, quiet as a mouse," they chanted again, very loudly. "Who's got Mr Buttons in their house?"
+28. Noah looked at the small footprints. Then he looked at the little bed. "A child made this for him," he said. "A child took him."
+29. The footprints led them to an old rowing boat, pulled up beyond the tide. They looked inside at once.
+30. A boy was fast asleep in the boat, hugging Mr Buttons with both arms. His breathing went in and out, in and out. Nobody woke him. They sat in the sand and waited.
+31. When he opened his eyes, he sat up very quickly. "I'm sorry," he said. "I am Sam. I have no friends, and I wanted a cuddle. I left my shiniest pebble to say thank you. I made the castle and the bed for Teddy too."
+32. Evie looked at Sam for a long moment. "You should not have taken him," she said. "But I forgive you."
+33. Sam gave Mr Buttons one last squeeze, then handed him back. Mr Buttons was quite flat. Slowly, he puffed himself up again, and waved one floppy arm at Sam.
+34. "A cuddle lent is a friend made," said Evie.
+35. Evie sat Mr Buttons on the big rock beside the castle. Mum began a happy dance song, and soon everybody was dancing in the sand. Sam danced in the middle. Noah laughed so much he could hardly stop.
+36. Afterwards they sat down, breathless. Sam shuffled closer to Noah. "Will you be my friend?" he asked.
+37. Noah smiled all the way to his ears. "Yes," he said. "Will you be mine?" "I will," said Sam. They had chosen each other.
+38. "Tiptoe, tiptoe, quiet as a mouse," they chanted, loudest of all. "We found Mr Buttons, and we found a friend!" Evie picked Mr Buttons up from the rock and tucked him under her arm.
+39. Just then Sam's mum came hurrying along the beach, carrying one ice cream. Sam's dad came from behind the rocks with a fishing net over his shoulder. "Sorry I was so long," said Sam's mum. "The queue was enormous, and we could not make ourselves understood. We think this is raspberry nipple." "I was mending my net where I could see the boat," said Sam's dad.
+40. "Raspberry ripple?" said Mum. Sam took a lick. "Raspberry ripple," he said. "Just right."
+41. Sam's dad pointed at the rowing boat. "That one is ours." Papa pointed at the motor boat. "And that one is mine." Soon the grown-ups were talking boats, and nobody could stop them. Sam held his ice cream carefully and took another lick.
+42. "Ice creams," said Mum firmly, "are called for." "I have mine," said Sam. They all walked to the shop together, Evie carrying Mr Buttons under her arm. The shopkeeper cupped one ear and smiled. "I am a bit deaf," he said. "Shout nicely, and we shall get there."
+43. "Vanilla, please," said Evie. "Manilla?" he said. "That is a place, not an ice cream." "VANILLA!" shouted Noah. "Strawberry for me," said Noah. "And a straw hat?" "STRAWBERRY!" shouted Evie. "Sprinkles on both, please." "Wrinkles?" he said. "I have quite enough of those." "SPRINKLES!" shouted Noah, and sprinkles went everywhere.
+44. Mum ordered mint, Papa ordered chocolate, Sam's mum ordered lemon, and Sam's dad ordered coffee. The shopkeeper repeated the whole list slowly, and this time he got every one right. Mum paid him.
+45. He handed Evie a vanilla ice cream with sprinkles and Noah a strawberry one with sprinkles. He handed Mum mint, Papa chocolate, Sam's mum lemon, and Sam's dad coffee. Evie sat Mr Buttons on the shop step beside her while she ate. Sam finished his raspberry ripple while the others ate theirs. Tomorrow was arranged before anybody had finished. Sam would come to the beach again, and so would Evie and Noah.
+46. Evie picked Mr Buttons up from the step. "Goodbye, Sam," she said. "Goodbye, Sam," said Noah. "Goodbye," they said to Sam's mum and dad. Sam and his parents waved until they could not see them any more.
+47. On the way back they passed the signpost. One sign said Mr Buttons. The other sign said Sandy Cove. They took the path back past the rock pools. Clem walked sideways, claws up. Evie and Noah waved to him.
+48. The sky was turning pink. At the boat, Papa handed the life jackets round, and everybody put one on. Mum lifted Evie and Noah in, then climbed in after them. Evie held Mr Buttons tight. Papa pushed the boat clear of the sand and climbed in last.
+49. Papa started the engine, and the harbour lights came nearer and nearer. Evie and Noah yawned, one after the other.
+50. At the harbour, Papa tied the boat to the wall. They took their life jackets off and left them in the boat. Mum lifted Evie and Noah onto the harbour, then climbed out. Papa climbed out last. They walked home, Evie carrying Mr Buttons and the shiny pebble safe in her pocket.
+51. At home there was a bath, then pyjamas. Mum and Papa put Evie and Noah to bed. Evie cuddled Mr Buttons, who still smelled faintly of the sea. The shiny pebble sat on the windowsill.
+52. "Mum," mumbled Evie, "where did the magic come from today?" Mum put her finger to her lips. "Perhaps it came from a fairy," she whispered. But both children were already fast asleep.
+53. Sweet dreams, Evie and Noah.
+54. Goodnight.
+
+=== Regenerated from the engine, changed cast: Frankie, Flora, Papa and Gina ===
+Frankie, Flora and the Lost Teddy
+1. Once upon a time there were two girls called Frankie and Flora. They lived in a small house in a picturesque town that was close to the sea.
+2. Frankie had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. She took him almost everywhere.
+3. One sunny Saturday morning, at Frankie and Flora's house, Papa and Gina were with them. Papa had promised them the beach. Gina had promised them a trip in her motor boat.
+4. Papa wore a dark coat, as he always did. Some people thought he might be a wizard. Papa would not say, but magic seemed to follow him.
+5. Gina wore a black dress. Some people thought she might be a witch. Gina would not say either. She picked up the life jackets by the door, and Frankie picked up Mr Buttons.
+6. Flora had been quiet for days. At the gate, she stopped and looked back at the house.
+7. "Papa," she said, "I wish I had a best friend."
+8. Papa did not laugh, and he did not hurry her. "You meet people at swimming club," he said. "And at cubs, and in the park. One day, you will find one."
+9. "One day," said Flora, and she kicked a stone along the pavement.
+10. They walked down to the harbour, Gina carrying the life jackets and Frankie carrying Mr Buttons. Gina's motor boat floated against the wall. Gina handed the life jackets round, and everybody put one on. Frankie climbed in with Mr Buttons, then Flora, then Papa. Gina untied the rope and climbed in last.
+11. Then Gina started the engine. Phut, phut, phut went the boat, and the sea crashed against its side.
+12. Halfway there, a dolphin leapt beside them. It came down with an enormous splash. The water went all over the boat, and all over Mr Buttons.
+13. Frankie wrung out one of his ears. "You look like a drowned rat," she told him. Mr Buttons said nothing. He was far too wet.
+14. The boat bumped against the sand. Gina jumped into the shallows and held the boat steady. Papa lifted both girls out to her, one at a time.
+15. Gina set Frankie and Flora on the sand. Then Papa climbed out last. They took their life jackets off and left them in the boat. Frankie sat Mr Buttons on a seat to dry, facing the sea so he could watch the boats. "We will not be long," she promised him.
+16. Papa led them along the beach, and Gina walked on the children's other side. In the rock pools, green seaweed swayed over grey-brown limpets and red anemones. Clem the crab walked sideways past them, claws up, saying nothing at all.
+17. Beyond the pools, the cliffs rose high and white. Gulls nested halfway up and shouted at everybody. At the foot of the cliffs was a cave, cool and dark, smelling of salt. Gina peered in. "Pirates," said Flora, in a hopeful voice. "Definitely pirates."
+18. When they came back to the boat, Mr Buttons was gone.
+19. In his place lay one shiny pebble. A row of small footprints led away across the sand. Frankie picked the pebble up and put it in her pocket.
+20. Frankie stared at the empty seat. "Somebody has taken him," she said. "We have to find him before bedtime. Tonight will feel all wrong without him."
+21. Papa took her hand. "Then we search properly," he said. "I know a tiptoe song. The trick is to chant it very loudly."
+22. "Tiptoe, tiptoe, quiet as a mouse," chanted Frankie and Flora, as loudly as they could. "Who's got Mr Buttons in their house?"
+23. Gina kept both girls close while Papa led the way. The footprints went past the rock pools and round the foot of the cliffs.
+24. On a sandy path, the way split in two, and a signpost stood at the junction. Papa clicked his fingers. One sign said Mr Buttons. The other sign said Sandy Cove.
+25. "That is our way," said Flora. Frankie looked back once at the Sandy Cove sign. Another day would do.
+26. In the shade of a big rock they found a castle, built of pebbles and seaweed. It was too small for a child. Inside it was a bed, just the right size for a teddy.
+27. "Tiptoe, tiptoe, quiet as a mouse," they chanted again, very loudly. "Who's got Mr Buttons in their house?"
+28. Flora looked at the small footprints. Then she looked at the little bed. "A child made this for him," she said. "A child took him."
+29. The footprints led them to an old rowing boat, pulled up beyond the tide. They looked inside at once.
+30. A boy was fast asleep in the boat, hugging Mr Buttons with both arms. His breathing went in and out, in and out. Nobody woke him. They sat in the sand and waited.
+31. When he opened his eyes, he sat up very quickly. "I'm sorry," he said. "I am Sam. I have no friends, and I wanted a cuddle. I left my shiniest pebble to say thank you. I made the castle and the bed for Teddy too."
+32. Frankie looked at Sam for a long moment. "You should not have taken him," she said. "But I forgive you."
+33. Sam gave Mr Buttons one last squeeze, then handed him back. Mr Buttons was quite flat. Slowly, he puffed himself up again, and waved one floppy arm at Sam.
+34. "A cuddle lent is a friend made," said Frankie.
+35. Frankie sat Mr Buttons on the big rock beside the castle. Papa began a happy dance song, and soon everybody was dancing in the sand. Sam danced in the middle. Flora laughed so much she could hardly stop.
+36. Afterwards they sat down, breathless. Sam shuffled closer to Flora. "Will you be my friend?" he asked.
+37. Flora smiled all the way to her ears. "Yes," she said. "Will you be mine?" "I will," said Sam. They had chosen each other.
+38. "Tiptoe, tiptoe, quiet as a mouse," they chanted, loudest of all. "We found Mr Buttons, and we found a friend!" Frankie picked Mr Buttons up from the rock and tucked him under her arm.
+39. Just then Sam's mum came hurrying along the beach, carrying one ice cream. Sam's dad came from behind the rocks with a fishing net over his shoulder. "Sorry I was so long," said Sam's mum. "The queue was enormous, and we could not make ourselves understood. We think this is raspberry nipple." "I was mending my net where I could see the boat," said Sam's dad.
+40. "Raspberry ripple?" said Papa. Sam took a lick. "Raspberry ripple," he said. "Just right."
+41. Sam's dad pointed at the rowing boat. "That one is ours." Gina pointed at the motor boat. "And that one is mine." Soon the grown-ups were talking boats, and nobody could stop them. Sam held his ice cream carefully and took another lick.
+42. "Ice creams," said Papa firmly, "are called for." "I have mine," said Sam. They all walked to the shop together, Frankie carrying Mr Buttons under her arm. The shopkeeper cupped one ear and smiled. "I am a bit deaf," he said. "Shout nicely, and we shall get there."
+43. "Vanilla, please," said Frankie. "Manilla?" he said. "That is a place, not an ice cream." "VANILLA!" shouted Flora. "Strawberry for me," said Flora. "And a straw hat?" "STRAWBERRY!" shouted Frankie. "Sprinkles on both, please." "Wrinkles?" he said. "I have quite enough of those." "SPRINKLES!" shouted Flora, and sprinkles went everywhere.
+44. Papa ordered mint, Gina ordered chocolate, Sam's mum ordered lemon, and Sam's dad ordered coffee. The shopkeeper repeated the whole list slowly, and this time he got every one right. Papa paid him.
+45. He handed Frankie a vanilla ice cream with sprinkles and Flora a strawberry one with sprinkles. He handed Papa mint, Gina chocolate, Sam's mum lemon, and Sam's dad coffee. Frankie sat Mr Buttons on the shop step beside her while she ate. Sam finished his raspberry ripple while the others ate theirs. Tomorrow was arranged before anybody had finished. Sam would come to the beach again, and so would Frankie and Flora.
+46. Frankie picked Mr Buttons up from the step. "Goodbye, Sam," she said. "Goodbye, Sam," said Flora. "Goodbye," they said to Sam's mum and dad. Sam and his parents waved until they could not see them any more.
+47. On the way back they passed the signpost. One sign said Mr Buttons. The other sign said Sandy Cove. They took the path back past the rock pools. Clem walked sideways, claws up. Frankie and Flora waved to him.
+48. The sky was turning pink. At the boat, Gina handed the life jackets round, and everybody put one on. Papa lifted Frankie and Flora in, then climbed in after them. Frankie held Mr Buttons tight. Gina pushed the boat clear of the sand and climbed in last.
+49. Gina started the engine, and the harbour lights came nearer and nearer. Frankie and Flora yawned, one after the other.
+50. At the harbour, Gina tied the boat to the wall. They took their life jackets off and left them in the boat. Papa lifted Frankie and Flora onto the harbour, then climbed out. Gina climbed out last. They walked home, Frankie carrying Mr Buttons and the shiny pebble safe in her pocket.
+51. At home there was a bath, then pyjamas. Papa and Gina put Frankie and Flora to bed. Frankie cuddled Mr Buttons, who still smelled faintly of the sea. The shiny pebble sat on the windowsill.
+52. "Papa," mumbled Frankie, "where did the magic come from today?" Papa put his finger to his lips. "Perhaps it came from a wizard," he whispered. But both girls were already fast asleep.
+53. Sweet dreams, Frankie and Flora.
+54. Goodnight.
+
+=== Regenerated from the engine, changed cast with grown-up roles swapped: Evie, Noah, Gina and Papa ===
+Evie, Noah and the Lost Teddy
+1. Once upon a time there were two children called Evie and Noah. They lived in a small house in a picturesque town that was close to the sea.
+2. Evie had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. She took him almost everywhere.
+3. One sunny Saturday morning, at Evie and Noah's house, Gina and Papa were with them. Gina had promised them the beach. Papa had promised them a trip in his motor boat.
+4. Gina wore a black dress, as she always did. Some people thought she might be a witch. Gina would not say, but magic seemed to follow her.
+5. Papa wore a dark coat. Some people thought he might be a wizard. Papa would not say either. He picked up the life jackets by the door, and Evie picked up Mr Buttons.
+6. Noah had been quiet for days. At the gate, he stopped and looked back at the house.
+7. "Gina," he said, "I wish I had a best friend."
+8. Gina did not laugh, and she did not hurry him. "You meet people at swimming club," she said. "And at cubs, and in the park. One day, you will find one."
+9. "One day," said Noah, and he kicked a stone along the pavement.
+10. They walked down to the harbour, Papa carrying the life jackets and Evie carrying Mr Buttons. Papa's motor boat floated against the wall. Papa handed the life jackets round, and everybody put one on. Evie climbed in with Mr Buttons, then Noah, then Gina. Papa untied the rope and climbed in last.
+11. Then Papa started the engine. Phut, phut, phut went the boat, and the sea crashed against its side.
+12. Halfway there, a dolphin leapt beside them. It came down with an enormous splash. The water went all over the boat, and all over Mr Buttons.
+13. Evie wrung out one of his ears. "You look like a drowned rat," she told him. Mr Buttons said nothing. He was far too wet.
+14. The boat bumped against the sand. Papa jumped into the shallows and held the boat steady. Gina lifted both children out to him, one at a time.
+15. Papa set Evie and Noah on the sand. Then Gina climbed out last. They took their life jackets off and left them in the boat. Evie sat Mr Buttons on a seat to dry, facing the sea so he could watch the boats. "We will not be long," she promised him.
+16. Gina led them along the beach, and Papa walked on the children's other side. In the rock pools, green seaweed swayed over grey-brown limpets and red anemones. Clem the crab walked sideways past them, claws up, saying nothing at all.
+17. Beyond the pools, the cliffs rose high and white. Gulls nested halfway up and shouted at everybody. At the foot of the cliffs was a cave, cool and dark, smelling of salt. Papa peered in. "Pirates," said Noah, in a hopeful voice. "Definitely pirates."
+18. When they came back to the boat, Mr Buttons was gone.
+19. In his place lay one shiny pebble. A row of small footprints led away across the sand. Evie picked the pebble up and put it in her pocket.
+20. Evie stared at the empty seat. "Somebody has taken him," she said. "We have to find him before bedtime. Tonight will feel all wrong without him."
+21. Gina took her hand. "Then we search properly," she said. "I know a tiptoe song. The trick is to chant it very loudly."
+22. "Tiptoe, tiptoe, quiet as a mouse," chanted Evie and Noah, as loudly as they could. "Who's got Mr Buttons in their house?"
+23. Papa kept both children close while Gina led the way. The footprints went past the rock pools and round the foot of the cliffs.
+24. On a sandy path, the way split in two, and a signpost stood at the junction. Gina clicked her fingers. One sign said Mr Buttons. The other sign said Sandy Cove.
+25. "That is our way," said Noah. Evie looked back once at the Sandy Cove sign. Another day would do.
+26. In the shade of a big rock they found a castle, built of pebbles and seaweed. It was too small for a child. Inside it was a bed, just the right size for a teddy.
+27. "Tiptoe, tiptoe, quiet as a mouse," they chanted again, very loudly. "Who's got Mr Buttons in their house?"
+28. Noah looked at the small footprints. Then he looked at the little bed. "A child made this for him," he said. "A child took him."
+29. The footprints led them to an old rowing boat, pulled up beyond the tide. They looked inside at once.
+30. A boy was fast asleep in the boat, hugging Mr Buttons with both arms. His breathing went in and out, in and out. Nobody woke him. They sat in the sand and waited.
+31. When he opened his eyes, he sat up very quickly. "I'm sorry," he said. "I am Sam. I have no friends, and I wanted a cuddle. I left my shiniest pebble to say thank you. I made the castle and the bed for Teddy too."
+32. Evie looked at Sam for a long moment. "You should not have taken him," she said. "But I forgive you."
+33. Sam gave Mr Buttons one last squeeze, then handed him back. Mr Buttons was quite flat. Slowly, he puffed himself up again, and waved one floppy arm at Sam.
+34. "A cuddle lent is a friend made," said Evie.
+35. Evie sat Mr Buttons on the big rock beside the castle. Gina began a happy dance song, and soon everybody was dancing in the sand. Sam danced in the middle. Noah laughed so much he could hardly stop.
+36. Afterwards they sat down, breathless. Sam shuffled closer to Noah. "Will you be my friend?" he asked.
+37. Noah smiled all the way to his ears. "Yes," he said. "Will you be mine?" "I will," said Sam. They had chosen each other.
+38. "Tiptoe, tiptoe, quiet as a mouse," they chanted, loudest of all. "We found Mr Buttons, and we found a friend!" Evie picked Mr Buttons up from the rock and tucked him under her arm.
+39. Just then Sam's mum came hurrying along the beach, carrying one ice cream. Sam's dad came from behind the rocks with a fishing net over his shoulder. "Sorry I was so long," said Sam's mum. "The queue was enormous, and we could not make ourselves understood. We think this is raspberry nipple." "I was mending my net where I could see the boat," said Sam's dad.
+40. "Raspberry ripple?" said Gina. Sam took a lick. "Raspberry ripple," he said. "Just right."
+41. Sam's dad pointed at the rowing boat. "That one is ours." Papa pointed at the motor boat. "And that one is mine." Soon the grown-ups were talking boats, and nobody could stop them. Sam held his ice cream carefully and took another lick.
+42. "Ice creams," said Gina firmly, "are called for." "I have mine," said Sam. They all walked to the shop together, Evie carrying Mr Buttons under her arm. The shopkeeper cupped one ear and smiled. "I am a bit deaf," he said. "Shout nicely, and we shall get there."
+43. "Vanilla, please," said Evie. "Manilla?" he said. "That is a place, not an ice cream." "VANILLA!" shouted Noah. "Strawberry for me," said Noah. "And a straw hat?" "STRAWBERRY!" shouted Evie. "Sprinkles on both, please." "Wrinkles?" he said. "I have quite enough of those." "SPRINKLES!" shouted Noah, and sprinkles went everywhere.
+44. Gina ordered mint, Papa ordered chocolate, Sam's mum ordered lemon, and Sam's dad ordered coffee. The shopkeeper repeated the whole list slowly, and this time he got every one right. Gina paid him.
+45. He handed Evie a vanilla ice cream with sprinkles and Noah a strawberry one with sprinkles. He handed Gina mint, Papa chocolate, Sam's mum lemon, and Sam's dad coffee. Evie sat Mr Buttons on the shop step beside her while she ate. Sam finished his raspberry ripple while the others ate theirs. Tomorrow was arranged before anybody had finished. Sam would come to the beach again, and so would Evie and Noah.
+46. Evie picked Mr Buttons up from the step. "Goodbye, Sam," she said. "Goodbye, Sam," said Noah. "Goodbye," they said to Sam's mum and dad. Sam and his parents waved until they could not see them any more.
+47. On the way back they passed the signpost. One sign said Mr Buttons. The other sign said Sandy Cove. They took the path back past the rock pools. Clem walked sideways, claws up. Evie and Noah waved to him.
+48. The sky was turning pink. At the boat, Papa handed the life jackets round, and everybody put one on. Gina lifted Evie and Noah in, then climbed in after them. Evie held Mr Buttons tight. Papa pushed the boat clear of the sand and climbed in last.
+49. Papa started the engine, and the harbour lights came nearer and nearer. Evie and Noah yawned, one after the other.
+50. At the harbour, Papa tied the boat to the wall. They took their life jackets off and left them in the boat. Gina lifted Evie and Noah onto the harbour, then climbed out. Papa climbed out last. They walked home, Evie carrying Mr Buttons and the shiny pebble safe in her pocket.
+51. At home there was a bath, then pyjamas. Gina and Papa put Evie and Noah to bed. Evie cuddled Mr Buttons, who still smelled faintly of the sea. The shiny pebble sat on the windowsill.
+52. "Gina," mumbled Evie, "where did the magic come from today?" Gina put her finger to her lips. "Perhaps it came from a witch," she whispered. But both children were already fast asleep.
+53. Sweet dreams, Evie and Noah.
+54. Goodnight.
+
+=== Regenerated from the engine, changed cast: Tom, Ben, Mum and Dad ===
+Tom, Ben and the Lost Teddy
+1. Once upon a time there were two boys called Tom and Ben. They lived in a small house in a picturesque town that was close to the sea.
+2. Tom had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. He took him almost everywhere.
+3. One sunny Saturday morning, at Tom and Ben's house, Mum and Dad were with them. Mum had promised them the beach. Dad had promised them a trip in his motor boat.
+4. Mum wore a light-coloured dress, as she always did. Some people thought she might be a fairy. Mum would not say, but magic seemed to follow her.
+5. Dad wore a dark coat. Some people thought he might be a wizard. Dad would not say either. He picked up the life jackets by the door, and Tom picked up Mr Buttons.
+6. Ben had been quiet for days. At the gate, he stopped and looked back at the house.
+7. "Mum," he said, "I wish I had a best friend."
+8. Mum did not laugh, and she did not hurry him. "You meet people at swimming club," she said. "And at cubs, and in the park. One day, you will find one."
+9. "One day," said Ben, and he kicked a stone along the pavement.
+10. They walked down to the harbour, Dad carrying the life jackets and Tom carrying Mr Buttons. Dad's motor boat floated against the wall. Dad handed the life jackets round, and everybody put one on. Tom climbed in with Mr Buttons, then Ben, then Mum. Dad untied the rope and climbed in last.
+11. Then Dad started the engine. Phut, phut, phut went the boat, and the sea crashed against its side.
+12. Halfway there, a dolphin leapt beside them. It came down with an enormous splash. The water went all over the boat, and all over Mr Buttons.
+13. Tom wrung out one of his ears. "You look like a drowned rat," he told him. Mr Buttons said nothing. He was far too wet.
+14. The boat bumped against the sand. Dad jumped into the shallows and held the boat steady. Mum lifted both boys out to him, one at a time.
+15. Dad set Tom and Ben on the sand. Then Mum climbed out last. They took their life jackets off and left them in the boat. Tom sat Mr Buttons on a seat to dry, facing the sea so he could watch the boats. "We will not be long," he promised him.
+16. Mum led them along the beach, and Dad walked on the children's other side. In the rock pools, green seaweed swayed over grey-brown limpets and red anemones. Clem the crab walked sideways past them, claws up, saying nothing at all.
+17. Beyond the pools, the cliffs rose high and white. Gulls nested halfway up and shouted at everybody. At the foot of the cliffs was a cave, cool and dark, smelling of salt. Dad peered in. "Pirates," said Ben, in a hopeful voice. "Definitely pirates."
+18. When they came back to the boat, Mr Buttons was gone.
+19. In his place lay one shiny pebble. A row of small footprints led away across the sand. Tom picked the pebble up and put it in his pocket.
+20. Tom stared at the empty seat. "Somebody has taken him," he said. "We have to find him before bedtime. Tonight will feel all wrong without him."
+21. Mum took his hand. "Then we search properly," she said. "I know a tiptoe song. The trick is to chant it very loudly."
+22. "Tiptoe, tiptoe, quiet as a mouse," chanted Tom and Ben, as loudly as they could. "Who's got Mr Buttons in their house?"
+23. Dad kept both boys close while Mum led the way. The footprints went past the rock pools and round the foot of the cliffs.
+24. On a sandy path, the way split in two, and a signpost stood at the junction. Mum clicked her fingers. One sign said Mr Buttons. The other sign said Sandy Cove.
+25. "That is our way," said Ben. Tom looked back once at the Sandy Cove sign. Another day would do.
+26. In the shade of a big rock they found a castle, built of pebbles and seaweed. It was too small for a child. Inside it was a bed, just the right size for a teddy.
+27. "Tiptoe, tiptoe, quiet as a mouse," they chanted again, very loudly. "Who's got Mr Buttons in their house?"
+28. Ben looked at the small footprints. Then he looked at the little bed. "A child made this for him," he said. "A child took him."
+29. The footprints led them to an old rowing boat, pulled up beyond the tide. They looked inside at once.
+30. A boy was fast asleep in the boat, hugging Mr Buttons with both arms. His breathing went in and out, in and out. Nobody woke him. They sat in the sand and waited.
+31. When he opened his eyes, he sat up very quickly. "I'm sorry," he said. "I am Sam. I have no friends, and I wanted a cuddle. I left my shiniest pebble to say thank you. I made the castle and the bed for Teddy too."
+32. Tom looked at Sam for a long moment. "You should not have taken him," he said. "But I forgive you."
+33. Sam gave Mr Buttons one last squeeze, then handed him back. Mr Buttons was quite flat. Slowly, he puffed himself up again, and waved one floppy arm at Sam.
+34. "A cuddle lent is a friend made," said Tom.
+35. Tom sat Mr Buttons on the big rock beside the castle. Mum began a happy dance song, and soon everybody was dancing in the sand. Sam danced in the middle. Ben laughed so much he could hardly stop.
+36. Afterwards they sat down, breathless. Sam shuffled closer to Ben. "Will you be my friend?" he asked.
+37. Ben smiled all the way to his ears. "Yes," he said. "Will you be mine?" "I will," said Sam. They had chosen each other.
+38. "Tiptoe, tiptoe, quiet as a mouse," they chanted, loudest of all. "We found Mr Buttons, and we found a friend!" Tom picked Mr Buttons up from the rock and tucked him under his arm.
+39. Just then Sam's mum came hurrying along the beach, carrying one ice cream. Sam's dad came from behind the rocks with a fishing net over his shoulder. "Sorry I was so long," said Sam's mum. "The queue was enormous, and we could not make ourselves understood. We think this is raspberry nipple." "I was mending my net where I could see the boat," said Sam's dad.
+40. "Raspberry ripple?" said Mum. Sam took a lick. "Raspberry ripple," he said. "Just right."
+41. Sam's dad pointed at the rowing boat. "That one is ours." Dad pointed at the motor boat. "And that one is mine." Soon the grown-ups were talking boats, and nobody could stop them. Sam held his ice cream carefully and took another lick.
+42. "Ice creams," said Mum firmly, "are called for." "I have mine," said Sam. They all walked to the shop together, Tom carrying Mr Buttons under his arm. The shopkeeper cupped one ear and smiled. "I am a bit deaf," he said. "Shout nicely, and we shall get there."
+43. "Vanilla, please," said Tom. "Manilla?" he said. "That is a place, not an ice cream." "VANILLA!" shouted Ben. "Strawberry for me," said Ben. "And a straw hat?" "STRAWBERRY!" shouted Tom. "Sprinkles on both, please." "Wrinkles?" he said. "I have quite enough of those." "SPRINKLES!" shouted Ben, and sprinkles went everywhere.
+44. Mum ordered mint, Dad ordered chocolate, Sam's mum ordered lemon, and Sam's dad ordered coffee. The shopkeeper repeated the whole list slowly, and this time he got every one right. Mum paid him.
+45. He handed Tom a vanilla ice cream with sprinkles and Ben a strawberry one with sprinkles. He handed Mum mint, Dad chocolate, Sam's mum lemon, and Sam's dad coffee. Tom sat Mr Buttons on the shop step beside him while he ate. Sam finished his raspberry ripple while the others ate theirs. Tomorrow was arranged before anybody had finished. Sam would come to the beach again, and so would Tom and Ben.
+46. Tom picked Mr Buttons up from the step. "Goodbye, Sam," he said. "Goodbye, Sam," said Ben. "Goodbye," they said to Sam's mum and dad. Sam and his parents waved until they could not see them any more.
+47. On the way back they passed the signpost. One sign said Mr Buttons. The other sign said Sandy Cove. They took the path back past the rock pools. Clem walked sideways, claws up. Tom and Ben waved to him.
+48. The sky was turning pink. At the boat, Dad handed the life jackets round, and everybody put one on. Mum lifted Tom and Ben in, then climbed in after them. Tom held Mr Buttons tight. Dad pushed the boat clear of the sand and climbed in last.
+49. Dad started the engine, and the harbour lights came nearer and nearer. Tom and Ben yawned, one after the other.
+50. At the harbour, Dad tied the boat to the wall. They took their life jackets off and left them in the boat. Mum lifted Tom and Ben onto the harbour, then climbed out. Dad climbed out last. They walked home, Tom carrying Mr Buttons and the shiny pebble safe in his pocket.
+51. At home there was a bath, then pyjamas. Mum and Dad put Tom and Ben to bed. Tom cuddled Mr Buttons, who still smelled faintly of the sea. The shiny pebble sat on the windowsill.
+52. "Mum," mumbled Tom, "where did the magic come from today?" Mum put her finger to her lips. "Perhaps it came from a fairy," she whispered. But both boys were already fast asleep.
+53. Sweet dreams, Tom and Ben.
+54. Goodnight.
