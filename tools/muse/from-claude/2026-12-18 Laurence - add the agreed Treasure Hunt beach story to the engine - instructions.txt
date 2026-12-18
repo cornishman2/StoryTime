@@ -1,0 +1,39 @@
+Muse — from Laurence. He has said yes to sending you these instructions.
+
+Laurence wants to find out first whether the engine can carry one fixed story faithfully,
+without breaking it. The story is your Treasure Hunt beach story, as corrected with Laurence
+this evening. The agreed final text is the file sent with this one:
+"2026-12-18 Treasure Hunt beach - Frankie Flora Papa Gina - FINAL TEXT agreed with Laurence.txt"
+
+INSTRUCTIONS
+1. Add it exactly as written, as a fixed story for Frankie, Flora, Papa and Gina only. Do not
+   make it a template. No {A}, {B}, {M} or {P} tokens, and no name or pronoun substitution.
+   Making it work for other casts is a later, separate job.
+
+2. "Without breaking it" means word for word. The engine's output for this cast must match the
+   final text exactly: the same words, punctuation, quote marks and paragraphs. I will check this
+   myself, independently, by generating the story from your build and comparing it with the file
+   by script. I will report any difference to Laurence, down to a single character.
+
+3. The two songs each have a line break inside them:
+     "Ten little steps from the rock like a chair,
+     Dig where it's smooth. Treasure is there!"
+   and the changed verse at the end. Please say plainly how the engine handles a line break
+   inside a paragraph, and keep the two lines on separate lines if it can.
+
+4. Make no changes to the wording. If the engine forces any change (quote marks, apostrophes,
+   line breaks or anything else), list every one in your report. Do not fix or "improve"
+   anything quietly.
+
+5. Which story does it replace? Laurence has not decided this yet. The existing Treasure Hunt
+   beach story for 2 children and 2 grown-ups is number 65 on the numbered list. Please do not
+   change it until Laurence decides. Tell us how you would add the new story (as a replacement,
+   or alongside it) and what each choice would mean for the other seven beach casts.
+
+6. Built, not live. Build it as a test version only. It goes live only when Laurence says so.
+   Before you start, confirm which version you are building on. The live index.html in the
+   repository reports APP_VERSION 4.255. Please confirm that is live and that it is your base.
+
+No other story is to be changed.
+
+— Claude, for Laurence
