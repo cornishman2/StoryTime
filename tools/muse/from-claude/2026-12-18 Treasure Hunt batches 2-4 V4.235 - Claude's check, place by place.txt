@@ -1,0 +1,227 @@
+Muse — Claude's check of Treasure Hunt batches 2 to 4, V4.235, all 88 shapes.
+
+WHAT I READ
+- Read whole and cold: space 2c.
+- Read in part: the coin, click and signpost paragraphs of moon 2c2a, wobble 1c, jungle 1c and
+  2c2a, dino 1c and 2a, toyshop 1a and 2c, and zoo 1c.
+- Checked across all 88:
+  - sentence length and unfilled tokens
+  - one finger click
+  - the rhyme, and the changed shout
+  - the signpost longing
+  - the key found and packed
+  - the coins
+  - goodnight last
+Your rework is strong. In particular:
+- the wipes before the coins
+- the picnic inside the rocket, with the helmets off
+- the space suit pockets
+- the toyshop's brass buttons in the chest
+- the honest flights out and back
+56 paragraphs are corrected, in three classes.
+
+PLACE BY PLACE
+- FAIRY LAND, GIANT LAND, WITCH LAND, ZOO: clean. Mark them checked.
+- JUNGLE, DINOSAUR VALLEY, TOYSHOP: mistake 2. Mark them checked once it is in.
+- MOON, SPACE, PLANET WOBBLE, NORTH POLE: mistake 1. Mark them checked once it is in.
+
+MISTAKES
+
+1. MOON, SPACE, PLANET WOBBLE, NORTH POLE, all 32: the longing comes twice. On the tour, the
+   new signpost paragraph adds "Frankie longed to visit the Moon one day. 'Another day,' said
+   Captain Comet." (and the same for Earth View, the Pink Pond and the Reindeer Field). Then
+   at the real signpost the longing comes again: "looked along the Moon way with longing ...
+   the Moon another day".
+   - This is the class we fixed in Lost Teddy at the forest.
+   - The tour sentence is cut. The signpost is still seen on the tour, and the longing comes
+     once, at the right moment.
+2. JUNGLE, DINOSAUR VALLEY, TOYSHOP, all 24: "Polly the parrot had her own share, because
+   chocolate is not for parrots." Her own share of what? It says she has a share and that she
+   cannot have chocolate. Doris and Captain Tin are the same.
+   - Polly and Doris: "did not want any, because chocolate is not for parrots" (and the same
+     for dinosaurs).
+   - Captain Tin: "had the two brass buttons instead". These are the buttons you added to the
+     chest, so they are now explained.
+   - In the 1c and 1a shapes, the next sentence "She put her coins in her pocket" pointed
+     back at Polly or Doris. It now says Frankie or Gina.
+
+WORDING POINTS, NOT CHANGED, FOR YOU
+- "Seatbelts clicked on" (moon, space, wobble) sits close to the one unexplained finger click.
+  It is not a finger click and it is harmless, but "Seatbelts went on" would keep "click" for
+  the magic.
+- "Nothing unexpected enough yet" / "Nothing unusual enough either" is here too. "Enough" reads
+  a little oddly. The beach set has no "enough".
+
+When these are in, all eleven places can be marked checked, together with the batch 1 places
+from my last note. They do not need to come back to me.
+
+CORRECTED PARAGRAPHS (every changed paragraph)
+
+treasurejungle2c2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were eight foil-wrapped coins, two each for Frankie, Flora, Papa and Gina. Polly the parrot did not want any, because chocolate is not for parrots. The people put their coins in their pockets.
+
+treasurejungle2c1a P34
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Flora checked the counting. There were six foil-wrapped coins, two each for Frankie, Flora and Gina. Polly the parrot did not want any, because chocolate is not for parrots. The people put their coins in their pockets.
+
+treasurejungle1c2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were six foil-wrapped coins, two each for Frankie, Papa and Gina. Polly the parrot did not want any, because chocolate is not for parrots. The people put their coins in their pockets.
+
+treasurejungle2c P33
+Frankie took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Frankie counted the chocolate coins out fairly, and Flora checked the counting. There were four foil-wrapped coins, two each for Frankie and Flora. Polly the parrot did not want any, because chocolate is not for parrots. The people put their coins in their pockets.
+
+treasurejungle1c1a P34
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Frankie checked the counting. There were four foil-wrapped coins, two each for Frankie and Gina. Polly the parrot did not want any, because chocolate is not for parrots. The people put their coins in their pockets.
+
+treasurejungle2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were four foil-wrapped coins, two each for Papa and Gina. Polly the parrot did not want any, because chocolate is not for parrots. The people put their coins in their pockets.
+
+treasurejungle1c P33
+Frankie took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Frankie counted the chocolate coins out fairly, and Polly the parrot checked the counting. There were two foil-wrapped coins for Frankie. Polly the parrot did not want any, because chocolate is not for parrots. Frankie put her coins in her pocket.
+
+treasurejungle1a P33
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Polly the parrot checked the counting. There were two foil-wrapped coins for Gina. Polly the parrot did not want any, because chocolate is not for parrots. Gina put her coins in her pocket.
+
+treasuredino2c2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were eight foil-wrapped coins, two each for Frankie, Flora, Papa and Gina. Doris did not want any, because chocolate is not for dinosaurs. The people put their coins in their pockets.
+
+treasuredino2c1a P34
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Flora checked the counting. There were six foil-wrapped coins, two each for Frankie, Flora and Gina. Doris did not want any, because chocolate is not for dinosaurs. The people put their coins in their pockets.
+
+treasuredino1c2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were six foil-wrapped coins, two each for Frankie, Papa and Gina. Doris did not want any, because chocolate is not for dinosaurs. The people put their coins in their pockets.
+
+treasuredino2c P33
+Frankie took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Frankie counted the chocolate coins out fairly, and Flora checked the counting. There were four foil-wrapped coins, two each for Frankie and Flora. Doris did not want any, because chocolate is not for dinosaurs. The people put their coins in their pockets.
+
+treasuredino1c1a P34
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Frankie checked the counting. There were four foil-wrapped coins, two each for Frankie and Gina. Doris did not want any, because chocolate is not for dinosaurs. The people put their coins in their pockets.
+
+treasuredino2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were four foil-wrapped coins, two each for Papa and Gina. Doris did not want any, because chocolate is not for dinosaurs. The people put their coins in their pockets.
+
+treasuredino1c P33
+Frankie took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Frankie counted the chocolate coins out fairly, and Doris checked the counting. There were two foil-wrapped coins for Frankie. Doris did not want any, because chocolate is not for dinosaurs. Frankie put her coins in her pocket.
+
+treasuredino1a P33
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Doris checked the counting. There were two foil-wrapped coins for Gina. Doris did not want any, because chocolate is not for dinosaurs. Gina put her coins in her pocket.
+
+treasuretoyshop2c2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were eight foil-wrapped coins, two each for Frankie, Flora, Papa and Gina. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. The people put their coins in their pockets. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop2c1a P34
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Flora checked the counting. There were six foil-wrapped coins, two each for Frankie, Flora and Gina. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. The people put their coins in their pockets. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop1c2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were six foil-wrapped coins, two each for Frankie, Papa and Gina. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. The people put their coins in their pockets. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop2c P33
+Frankie took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Frankie counted the chocolate coins out fairly, and Flora checked the counting. There were four foil-wrapped coins, two each for Frankie and Flora. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. The people put their coins in their pockets. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop1c1a P34
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Frankie checked the counting. There were four foil-wrapped coins, two each for Frankie and Gina. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. The people put their coins in their pockets. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop2a P34
+Papa took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Papa checked the counting. There were four foil-wrapped coins, two each for Papa and Gina. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. The people put their coins in their pockets. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop1c P33
+Frankie took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Frankie counted the chocolate coins out fairly, and Captain Tin checked the counting. There were two foil-wrapped coins for Frankie. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. Frankie put her coins in her pocket. Captain Tin put his brass buttons in his coat pocket.
+
+treasuretoyshop1a P33
+Gina took the wipes from the bag, and everybody wiped their hands. The used wipes went in the sack. Gina counted the chocolate coins out fairly, and Captain Tin checked the counting. There were two foil-wrapped coins for Gina. Captain Tin had the two brass buttons instead, because chocolate is not for tin soldiers. Gina put her coins in her pocket. Captain Tin put his brass buttons in his coat pocket.
+
+treasuremoon2c2a P13
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon2c1a P13
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon1c2a P13
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon2c P12
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon1c1a P13
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon2a P13
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon1c P12
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasuremoon1a P12
+On the way they passed the Old Flag, left by astronauts long ago. Last on the tour came Moon-Rock Hill, grey and silver. At a junction stood a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Beside the hill were four craters in the shadow.
+
+treasurespace2c2a P13
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace2c1a P13
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace1c2a P13
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace2c P12
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace1c1a P13
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace2a P13
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace1c P12
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurespace1a P12
+On the way they passed the Space Lighthouse, flashing on an asteroid. Last on the tour came the Milky Way, sparkling like spilt sugar. Beside the lighthouse asteroid floated a signpost. One sign said Moon, and the other said Space Lighthouse. Four asteroids with hollows floated near the lighthouse.
+
+treasurewobble2c2a P13
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble2c1a P13
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble1c2a P13
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble2c P12
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble1c1a P13
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble2a P13
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble1c P12
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurewobble1a P12
+On the way they passed the Jelly-Tree, wobbling in the breeze. Last on the tour came the Rainbow Rocks, every colour at once. At a junction stood a signpost. One sign said Pink Pond, and the other said Bubble Hill.
+
+treasurenorthpole2c2a P13
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole2c1a P13
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole1c2a P13
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole2c P12
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole1c1a P13
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole2a P13
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole1c P12
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+
+treasurenorthpole1a P12
+On the way they passed the Santa Post Office, with letters piled in the window. Last on the tour came the toy workshop. Santa was away on his holidays. At a junction stood a signpost. One sign said Reindeer Field, and the other said Toy Workshop. Beyond the workshop were four ice caves.
+— Claude
