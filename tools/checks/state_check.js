@@ -2350,6 +2350,17 @@ for (const slug of ['forest','farm','castle','palace','faraway','mountain','gian
     for (const para of Q.paras238) if (/picked up the basket again\./.test(para) && /carried the basket\./.test(para)) add('288 Trick basket carried twice', k);
   }
 } }
+{ // 289: V4.240 - the kit is split into story-1.js ... story-5.js; every part
+  // must have loaded, in order, before the engine ran, or stories would be
+  // missing pieces. Update the count when a chunk is added.
+if (!guard.g289) { guard.g289 = 1;
+  if ((KIT_LITTLE.__sfParts || 0) !== 5) add('289 kit parts loaded: ' + (KIT_LITTLE.__sfParts || 0), 'kit');
+  if (Object.keys(KIT_LITTLE.problems).length < 613) add('289 problems missing after split', Object.keys(KIT_LITTLE.problems).length);
+  for (const fam of Object.values(KIT_LITTLE.placeIndex231 || {}))
+    for (const [place, e] of Object.entries(fam))
+      if (e.checked) for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a'])
+        if (!KIT_LITTLE.problems[e.prefix + suf]) add('289 checked key missing after split', e.prefix + suf);
+} }
 }   // V4.231: close the story loop (brace missing since before V4.230, state check could not run)
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
