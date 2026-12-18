@@ -2530,6 +2530,22 @@ if (!/updateViaCache:\s*'none'/.test(reg300)) add('300 service worker check can 
 if (!/\.update\(\)/.test(reg300)) add('300 no service worker update asked for', 'registerServiceWorker250');
 if (!/controllerchange/.test(reg300) || !/location\.reload\(\)/.test(reg300)) add('300 no reload when new service worker takes over', 'registerServiceWorker250');
 } }
+{ // 301: V4.251 - parents accounted for in the 112 openings Laurence
+  // found: no adult comes to the children's house, stays there, or looks
+  // after them with the parents unexplained. Mum or Dad is resident;
+  // otherwise the parents are away and the grown-up has come to look
+  // after the children. Mum or Dad is never a friend of the family.
+if (!guard.g301) { guard.g301 = 1;
+const src301 = typeof buildMill189 === 'function' ? String(buildMill189) : '';
+for (const t301 of ['TeddyStayM1_232','TeddyCare2c2a251','Mtwo206','Mone200','Mrole1','TrickStayP1','Duck225StayM1','RainStayM1','TreasureFamilyFriendStay234','Mfriend251'])
+  if (!src301.includes(t301)) add('301 care token missing', t301);
+if (!/parents were away/.test(src301)) add('301 parents-away wording missing', 'buildMill189');
+const kit301 = JSON.stringify((MODES[S.mode].kit||{}).problems||{});
+if (/was staying there and looking after|was staying with \{A\}\. \{M\} was looking after/.test(kit301))
+  add('301 literal staying opening back in kit', 'problems');
+for (const k301 of ['teddy2c2a','teddy2c1a','teddy1c2a','teddy1c1a'])
+  if (!kit301.includes('TeddyCare')) { add('301 teddy care token missing', k301); break; }
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction
