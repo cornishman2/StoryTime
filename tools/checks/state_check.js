@@ -2546,6 +2546,28 @@ if (/was staying there and looking after|was staying with \{A\}\. \{M\} was look
 for (const k301 of ['teddy2c2a','teddy2c1a','teddy1c2a','teddy1c1a'])
   if (!kit301.includes('TeddyCare')) { add('301 teddy care token missing', k301); break; }
 } }
+{ // 302: V4.252 - the looking-after sentence stands early, with the
+  // people at the start, before grown-up descriptions, guides and the
+  // plan. Laurence, on Treasure Hunt at the beach: "The looking after
+  // paragraph needs to come at the beginning, early on." Audit found 63
+  // late: Treasure Hunt places 50, Treasure Hunt beach 4, Lost Teddy
+  // beach 4, Making a Den 2, Little Lost Alien 2, Clever Trick 1.
+if (!guard.g302) { guard.g302 = 1;
+const kit302 = JSON.stringify((MODES[S.mode].kit||{}).problems||{});
+const late302 = [
+  /\{TreasurePintroDeep234\}[^"]*was looking after/,
+  /\{TreasureMintroPockets234\} \{M\} was looking after/,
+  /\{TreasureMintroPockets?Counted235\} (\{TeddyLookM2_232\}|\{M\} was looking after)/,
+  /dark coat[^"]*\{TreasureMintroPockets?Either23[45]\} \{TeddyLookP[12]_232\}/,
+  /\{TreasureMintroEither234\} (\{TeddyLookP2names232\}|\{P\} was looking after)/,
+  /\{M\} wore a \{Mdress\}\.\{MstockClean\} \{Mrole[12]\}/,
+  /\{P\} wore \{Phis\} \{Pdress\} that morning\.[^"]*\{TrickStayP1\}/,
+  /had a plan for the day[^"]*","\{Mtwo206\}/,
+  /had a teddy called Mr Buttons[^"]*","\{TeddyCare/
+];
+for (const re302 of late302)
+  if (re302.test(kit302)) add('302 looking after stands late again', String(re302));
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction
