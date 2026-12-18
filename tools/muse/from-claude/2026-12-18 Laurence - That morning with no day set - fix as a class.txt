@@ -1,0 +1,53 @@
+Muse — Laurence, 05:07, reading the beach Lost Teddy on his phone:
+"That morning. Which morning? Needs fixing everywhere." He has said Go.
+
+THE CLASS
+"That morning", "That evening" or "That day" is only right when the story has already
+named the day. Where nothing before it sets the day, it reads as if a day had been
+mentioned and the reader missed it. Example (teddy beach 2c): "They lived in a small house
+in a picturesque town that was close to the sea." followed by "That morning Frankie packed a
+beach bag..."
+
+THE FIX
+- Where nothing earlier in the story sets the day, open with "One sunny morning", "One
+  summer evening" or "One evening", whichever fits the story (and its season, if it has one).
+- Leave "That morning" or "That evening" alone wherever an earlier line has already named
+  the day. For example: "On Saturday morning, his friend Gina came for the day" sets the day,
+  and so does "It had snowed all day long".
+- "That night" near the end is fine, because the day has been told by then.
+- Please check every shape. The same adventure is often anchored in 2c2a and 1c2a (Gina
+  "came for the day") but not in 2c, 1c, 2c1a, 1c1a, 2a and 1a.
+
+WHERE MY SEARCH FOUND IT (the live originals; please sweep all of them)
+- Lost Teddy, beach: "That morning {A} packed a beach bag", "That morning {M} was taking
+  {Ahim} to the beach", "That morning {A} took him to the beach", "That morning {Mhe}
+  decided...", "That morning {P}/{M} kept Mr Buttons tucked out of sight".
+- River sets (Duckling and Lullaby): "That evening {Ahe} was going to the river", "That
+  evening they were going...", "That evening, {M} told {A} the plan", "That evening, {A}'s
+  friend Grandpa Vole had invited...".
+- Faraway Land, Pudding Land and mountain: "That morning, {A} and {B} were going to...", and
+  the one-child and one-adult versions of the same line.
+- Treasure Hunt: "That morning, {TreasureFriendCame234}..." and "{TreasureFriendHelp234}".
+  Please check this one is anchored in every shape.
+- Treasure forest: "That morning, {theKids} had a plan of their own", "That morning, {A} had
+  a plan", "That morning, {Ahe} ate {Ahis} breakfast faster...", "That morning, {M} made
+  {Mhis} plan over breakfast", "That morning, {theKids} told their grown-ups...".
+- The older {Name} stories: "That evening, {Name} was invited to visit the castle", "...stood
+  {inPlace} at the foot of the...", "...held the old compass", "...stood very still", "...sat
+  by the cold fire", "...was helping to hang the banners", "...was helping to look for",
+  "...saw the little clockwork mouse", "...didn't ask for the television", "...put all the
+  toys back", "...put a few toys back". Also "That evening, {B} opened {Bhis} notebook".
+- The day-trip lead "That day, {tThey} had planned a trip to {dest}".
+- My new Lost Lullaby sixteen places (V4.241): "That evening, X had planned a trip to...". In
+  2c2a and 1c2a, Gina has "come for the day", so that can stay. In the other six shapes,
+  please use "One evening, X had planned a trip to...".
+  My Lost Silver Bell ("It was a frosty December morning") and Rain ("One morning, a note
+  came...") drafts are already anchored.
+
+Please add a guard: an unanchored "That morning", "That evening" or "That day" before any
+day is named fails the build.
+
+Please put this in the same next build as the card lists, the four Lullaby classes and the
+Sooty change.
+
+— Claude
