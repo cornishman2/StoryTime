@@ -2511,6 +2511,18 @@ if (keys294 !== 939) add('294 locked plus special stories', keys294);
 for (const fam of ['bell','rain']) for (const [place,e] of Object.entries(ix294[fam] || {}))
   if (place !== 'forest' && place !== 'fairyland' && (e.checked || !e.offered)) add('294 Bell/Rain offered without checked claim', fam + '/' + place);
 } }
+{ // 296: V4.246 - selected people match the story people. Mill and special
+  // stories carry the whole selected cast in plan.cast; whoList must name all
+  // of them, including both grown-ups, and Gina must stand before Papa so she
+  // takes the first grown-up role the originals were written for.
+const pl296=s.plan||{}, cast296=Array.isArray(pl296.cast)?pl296.cast.filter(x=>typeof x==='string'&&x.trim()):[];
+if(cast296.length){
+  const who296=typeof whoList==='function'?whoList(s):[];
+  const missing296=cast296.filter(n=>!who296.includes(n));
+  if(missing296.length)add('296 selected person missing from story header: '+missing296.join(', '),k);
+  const gi296=cast296.findIndex(n=>/^gina$/i.test(n)), pa296=cast296.findIndex(n=>/^papa$/i.test(n));
+  if(gi296>=0&&pa296>=0&&gi296>pa296)add('296 Papa takes Gina first grown-up role',k);
+} }
 }   // V4.231: close the story loop (brace missing since before V4.230, state check could not run)
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
