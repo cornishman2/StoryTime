@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.231';
+const APP_VERSION = '4.239';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -243,6 +243,62 @@ const buildPalace226 = o => buildMill189(o, palaceCast226(o), 'paras226', 'speci
 const buildFaraway230 = o => buildMill189(o, farawayCast230(o), 'paras230', 'special230', 'faraway');   // V4.230
 const buildPudding230 = o => buildMill189(o, puddingCast230(o), 'paras230', 'special230', 'pudding');   // V4.230
 const buildMountain230 = o => buildMill189(o, mountainCast230(o), 'paras230', 'special230', 'mountain');   // V4.230
+const buildTeddyForest232 = o => buildMill189(o, teddyForestCast232(o), 'paras232', 'special232', 'forest');   // V4.232
+const buildTeddyFarm232 = o => buildMill189(o, teddyFarmCast232(o), 'paras232', 'special232', 'farm');   // V4.232
+const buildTeddyCastle232 = o => buildMill189(o, teddyCastleCast232(o), 'paras232', 'special232', 'castle');   // V4.232
+const buildTeddyPalace232 = o => buildMill189(o, teddyPalaceCast232(o), 'paras232', 'special232', 'palace');   // V4.232
+const buildTeddyFaraway232 = o => buildMill189(o, teddyFarawayCast232(o), 'paras232', 'special232', 'faraway');   // V4.232
+const buildTeddyPudding232 = o => buildMill189(o, teddyPuddingCast232(o), 'paras232', 'special232', 'pudding');   // V4.232
+const buildTeddyMountain232 = o => buildMill189(o, teddyMountainCast232(o), 'paras232', 'special232', 'mountain');   // V4.232
+const buildTreasureRiver234 = o => buildMill189(o, treasureRiverCast234(o), 'paras234', 'special234', 'river');   // V4.234
+const buildTreasureForest234 = o => buildMill189(o, treasureForestCast234(o), 'paras234', 'special234', 'forest');   // V4.234
+const buildTreasureFarm234 = o => buildMill189(o, treasureFarmCast234(o), 'paras234', 'special234', 'farm');   // V4.234
+const buildTreasureCastle234 = o => buildMill189(o, treasureCastleCast234(o), 'paras234', 'special234', 'castle');   // V4.234
+const buildTreasurePalace234 = o => buildMill189(o, treasurePalaceCast234(o), 'paras234', 'special234', 'palace');   // V4.234
+const buildTreasureFaraway234 = o => buildMill189(o, treasureFarawayCast234(o), 'paras234', 'special234', 'faraway');   // V4.234
+const buildTreasurePudding234 = o => buildMill189(o, treasurePuddingCast234(o), 'paras234', 'special234', 'pudding');   // V4.234
+const buildTreasureMountain234 = o => buildMill189(o, treasureMountainCast234(o), 'paras234', 'special234', 'mountain');   // V4.234
+const buildTreasureFairyland235 = o => buildMill189(o, treasureFairylandCast235(o), 'paras235', 'special235', 'fairyland');   // V4.235
+const buildTreasureGiantland235 = o => buildMill189(o, treasureGiantlandCast235(o), 'paras235', 'special235', 'giantland');   // V4.235
+const buildTreasureWitchland235 = o => buildMill189(o, treasureWitchlandCast235(o), 'paras235', 'special235', 'witchland');   // V4.235
+const buildTreasureZoo235 = o => buildMill189(o, treasureZooCast235(o), 'paras235', 'special235', 'zoo');   // V4.235
+const buildTreasureJungle235 = o => buildMill189(o, treasureJungleCast235(o), 'paras235', 'special235', 'jungle');   // V4.235
+const buildTreasureDino235 = o => buildMill189(o, treasureDinoCast235(o), 'paras235', 'special235', 'dino');   // V4.235
+const buildTreasureToyshop235 = o => buildMill189(o, treasureToyshopCast235(o), 'paras235', 'special235', 'toyshop');   // V4.235
+const buildTreasureMoon235 = o => buildMill189(o, treasureMoonCast235(o), 'paras235', 'special235', 'moon');   // V4.235
+const buildTreasureSpace235 = o => buildMill189(o, treasureSpaceCast235(o), 'paras235', 'special235', 'space');   // V4.235
+const buildTreasureWobble235 = o => buildMill189(o, treasureWobbleCast235(o), 'paras235', 'special235', 'planet');   // V4.235
+const buildTreasureNorthpole235 = o => buildMill189(o, treasureNorthpoleCast235(o), 'paras235', 'special235', 'northpole');   // V4.235
+const buildDenRiver237 = o => buildMill189(o, denRiverCast237(o), 'paras237', 'special237', 'river');   // V4.237
+const buildDenFarm237 = o => buildMill189(o, denFarmCast237(o), 'paras237', 'special237', 'farm');   // V4.237
+const buildDenCastle237 = o => buildMill189(o, denCastleCast237(o), 'paras237', 'special237', 'castle');   // V4.237
+const buildDenPalace237 = o => buildMill189(o, denPalaceCast237(o), 'paras237', 'special237', 'palace');   // V4.237
+const buildDenFaraway237 = o => buildMill189(o, denFarawayCast237(o), 'paras237', 'special237', 'faraway');   // V4.237
+const buildDenPudding237 = o => buildMill189(o, denPuddingCast237(o), 'paras237', 'special237', 'pudding');   // V4.237
+const buildDenMountain237 = o => buildMill189(o, denMountainCast237(o), 'paras237', 'special237', 'mountain');   // V4.237
+const buildDenFairyland237 = o => buildMill189(o, denFairylandCast237(o), 'paras237', 'special237', 'fairyland');   // V4.237
+const buildDenGiantland237 = o => buildMill189(o, denGiantlandCast237(o), 'paras237', 'special237', 'giantland');   // V4.237
+const buildDenWitchland237 = o => buildMill189(o, denWitchlandCast237(o), 'paras237', 'special237', 'witchland');   // V4.237
+const buildDenZoo237 = o => buildMill189(o, denZooCast237(o), 'paras237', 'special237', 'zoo');   // V4.237
+const buildDenJungle237 = o => buildMill189(o, denJungleCast237(o), 'paras237', 'special237', 'jungle');   // V4.237
+const buildDenDino237 = o => buildMill189(o, denDinoCast237(o), 'paras237', 'special237', 'dino');   // V4.237
+const buildDenToyshop237 = o => buildMill189(o, denToyshopCast237(o), 'paras237', 'special237', 'toyshop');   // V4.237
+const buildDenMoon237 = o => buildMill189(o, denMoonCast237(o), 'paras237', 'special237', 'moon');   // V4.237
+const buildDenWobble237 = o => buildMill189(o, denWobbleCast237(o), 'paras237', 'special237', 'planet');   // V4.237
+const buildDenNorthpole237 = o => buildMill189(o, denNorthpoleCast237(o), 'paras237', 'special237', 'northpole');   // V4.237
+const buildTrickForest238 = o => buildMill189(o, trickForestCast238(o), 'paras238', 'special238', 'forest');   // V4.238
+const buildTrickFarm238 = o => buildMill189(o, trickFarmCast238(o), 'paras238', 'special238', 'farm');   // V4.238
+const buildTrickCastle238 = o => buildMill189(o, trickCastleCast238(o), 'paras238', 'special238', 'castle');   // V4.238
+const buildTrickPalace238 = o => buildMill189(o, trickPalaceCast238(o), 'paras238', 'special238', 'palace');   // V4.238
+const buildTrickFaraway238 = o => buildMill189(o, trickFarawayCast238(o), 'paras238', 'special238', 'faraway');   // V4.238
+const buildTrickPudding238 = o => buildMill189(o, trickPuddingCast238(o), 'paras238', 'special238', 'pudding');   // V4.238
+const buildTrickMountain238 = o => buildMill189(o, trickMountainCast238(o), 'paras238', 'special238', 'mountain');   // V4.238
+const buildTrickFairyland238 = o => buildMill189(o, trickFairylandCast238(o), 'paras238', 'special238', 'fairyland');   // V4.238
+const buildTrickGiantland238 = o => buildMill189(o, trickGiantlandCast238(o), 'paras238', 'special238', 'giantland');   // V4.238
+const buildTrickWitchland238 = o => buildMill189(o, trickWitchlandCast238(o), 'paras238', 'special238', 'witchland');   // V4.238
+const buildTrickJungle238 = o => buildMill189(o, trickJungleCast238(o), 'paras238', 'special238', 'jungle');   // V4.238
+const buildTrickDino238 = o => buildMill189(o, trickDinoCast238(o), 'paras238', 'special238', 'dino');   // V4.238
+const buildTrickWobble238 = o => buildMill189(o, trickWobbleCast238(o), 'paras238', 'special238', 'planet');   // V4.238
 
 /* V4.187: Lost Teddy through the new mill (Laurence, 2026-12-17). Eight cast
    shapes: at least one person, up to two children and two grown-ups. Each shape
@@ -329,6 +385,145 @@ const PUDDING230 = { ducklingpudding2c2a: [2,2], ducklingpudding2c1a: [2,1], duc
 const PUDDING230_KEYS = Object.keys(PUDDING230);
 const MOUNTAIN230 = { ducklingmountain2c2a: [2,2], ducklingmountain2c1a: [2,1], ducklingmountain1c2a: [1,2], ducklingmountain2c: [2,0], ducklingmountain1c1a: [1,1], ducklingmountain2a: [0,2], ducklingmountain1c: [1,0], ducklingmountain1a: [0,1] };
 const MOUNTAIN230_KEYS = Object.keys(MOUNTAIN230);
+/* V4.232: Lost Teddy in seven places (Claude wrote, Muse checked cold every
+   paragraph and corrected as classes; Laurence: refrain stays exactly as it is,
+   guide seen at the ice creams). Checked by Claude place by place; V4.233 puts his 59 corrected
+   paragraphs in and marks all seven places checked in the place index. */
+const TEDDYFOREST232 = { teddyforest2c2a: [2,2], teddyforest2c1a: [2,1], teddyforest1c2a: [1,2], teddyforest2c: [2,0], teddyforest1c1a: [1,1], teddyforest2a: [0,2], teddyforest1c: [1,0], teddyforest1a: [0,1] };
+const TEDDYFOREST232_KEYS = Object.keys(TEDDYFOREST232);
+const TEDDYFARM232 = { teddyfarm2c2a: [2,2], teddyfarm2c1a: [2,1], teddyfarm1c2a: [1,2], teddyfarm2c: [2,0], teddyfarm1c1a: [1,1], teddyfarm2a: [0,2], teddyfarm1c: [1,0], teddyfarm1a: [0,1] };
+const TEDDYFARM232_KEYS = Object.keys(TEDDYFARM232);
+const TEDDYCASTLE232 = { teddycastle2c2a: [2,2], teddycastle2c1a: [2,1], teddycastle1c2a: [1,2], teddycastle2c: [2,0], teddycastle1c1a: [1,1], teddycastle2a: [0,2], teddycastle1c: [1,0], teddycastle1a: [0,1] };
+const TEDDYCASTLE232_KEYS = Object.keys(TEDDYCASTLE232);
+const TEDDYPALACE232 = { teddypalace2c2a: [2,2], teddypalace2c1a: [2,1], teddypalace1c2a: [1,2], teddypalace2c: [2,0], teddypalace1c1a: [1,1], teddypalace2a: [0,2], teddypalace1c: [1,0], teddypalace1a: [0,1] };
+const TEDDYPALACE232_KEYS = Object.keys(TEDDYPALACE232);
+const TEDDYFARAWAY232 = { teddyfaraway2c2a: [2,2], teddyfaraway2c1a: [2,1], teddyfaraway1c2a: [1,2], teddyfaraway2c: [2,0], teddyfaraway1c1a: [1,1], teddyfaraway2a: [0,2], teddyfaraway1c: [1,0], teddyfaraway1a: [0,1] };
+const TEDDYFARAWAY232_KEYS = Object.keys(TEDDYFARAWAY232);
+const TEDDYPUDDING232 = { teddypudding2c2a: [2,2], teddypudding2c1a: [2,1], teddypudding1c2a: [1,2], teddypudding2c: [2,0], teddypudding1c1a: [1,1], teddypudding2a: [0,2], teddypudding1c: [1,0], teddypudding1a: [0,1] };
+const TEDDYPUDDING232_KEYS = Object.keys(TEDDYPUDDING232);
+const TEDDYMOUNTAIN232 = { teddymountain2c2a: [2,2], teddymountain2c1a: [2,1], teddymountain1c2a: [1,2], teddymountain2c: [2,0], teddymountain1c1a: [1,1], teddymountain2a: [0,2], teddymountain1c: [1,0], teddymountain1a: [0,1] };
+const TEDDYMOUNTAIN232_KEYS = Object.keys(TEDDYMOUNTAIN232);
+const TEDDY232_KEYS = [].concat(TEDDYFOREST232_KEYS, TEDDYFARM232_KEYS, TEDDYCASTLE232_KEYS, TEDDYPALACE232_KEYS, TEDDYFARAWAY232_KEYS, TEDDYPUDDING232_KEYS, TEDDYMOUNTAIN232_KEYS);
+/* V4.234: Treasure Hunt batch 1 in eight places (Claude wrote, Muse checked
+   cold every paragraph and corrected as classes). Built in the engine,
+   unchecked in the place index until Claude's final cold read clears each
+   place; not offered in Make. */
+const TREASURERIVER234 = { treasureriver2c2a: [2,2], treasureriver2c1a: [2,1], treasureriver1c2a: [1,2], treasureriver2c: [2,0], treasureriver1c1a: [1,1], treasureriver2a: [0,2], treasureriver1c: [1,0], treasureriver1a: [0,1] };
+const TREASURERIVER234_KEYS = Object.keys(TREASURERIVER234);
+const TREASUREFOREST234 = { treasureforest2c2a: [2,2], treasureforest2c1a: [2,1], treasureforest1c2a: [1,2], treasureforest2c: [2,0], treasureforest1c1a: [1,1], treasureforest2a: [0,2], treasureforest1c: [1,0], treasureforest1a: [0,1] };
+const TREASUREFOREST234_KEYS = Object.keys(TREASUREFOREST234);
+const TREASUREFARM234 = { treasurefarm2c2a: [2,2], treasurefarm2c1a: [2,1], treasurefarm1c2a: [1,2], treasurefarm2c: [2,0], treasurefarm1c1a: [1,1], treasurefarm2a: [0,2], treasurefarm1c: [1,0], treasurefarm1a: [0,1] };
+const TREASUREFARM234_KEYS = Object.keys(TREASUREFARM234);
+const TREASURECASTLE234 = { treasurecastle2c2a: [2,2], treasurecastle2c1a: [2,1], treasurecastle1c2a: [1,2], treasurecastle2c: [2,0], treasurecastle1c1a: [1,1], treasurecastle2a: [0,2], treasurecastle1c: [1,0], treasurecastle1a: [0,1] };
+const TREASURECASTLE234_KEYS = Object.keys(TREASURECASTLE234);
+const TREASUREPALACE234 = { treasurepalace2c2a: [2,2], treasurepalace2c1a: [2,1], treasurepalace1c2a: [1,2], treasurepalace2c: [2,0], treasurepalace1c1a: [1,1], treasurepalace2a: [0,2], treasurepalace1c: [1,0], treasurepalace1a: [0,1] };
+const TREASUREPALACE234_KEYS = Object.keys(TREASUREPALACE234);
+const TREASUREFARAWAY234 = { treasurefaraway2c2a: [2,2], treasurefaraway2c1a: [2,1], treasurefaraway1c2a: [1,2], treasurefaraway2c: [2,0], treasurefaraway1c1a: [1,1], treasurefaraway2a: [0,2], treasurefaraway1c: [1,0], treasurefaraway1a: [0,1] };
+const TREASUREFARAWAY234_KEYS = Object.keys(TREASUREFARAWAY234);
+const TREASUREPUDDING234 = { treasurepudding2c2a: [2,2], treasurepudding2c1a: [2,1], treasurepudding1c2a: [1,2], treasurepudding2c: [2,0], treasurepudding1c1a: [1,1], treasurepudding2a: [0,2], treasurepudding1c: [1,0], treasurepudding1a: [0,1] };
+const TREASUREPUDDING234_KEYS = Object.keys(TREASUREPUDDING234);
+const TREASUREMOUNTAIN234 = { treasuremountain2c2a: [2,2], treasuremountain2c1a: [2,1], treasuremountain1c2a: [1,2], treasuremountain2c: [2,0], treasuremountain1c1a: [1,1], treasuremountain2a: [0,2], treasuremountain1c: [1,0], treasuremountain1a: [0,1] };
+const TREASUREMOUNTAIN234_KEYS = Object.keys(TREASUREMOUNTAIN234);
+const TREASURE234_KEYS = [].concat(TREASURERIVER234_KEYS, TREASUREFOREST234_KEYS, TREASUREFARM234_KEYS, TREASURECASTLE234_KEYS, TREASUREPALACE234_KEYS, TREASUREFARAWAY234_KEYS, TREASUREPUDDING234_KEYS, TREASUREMOUNTAIN234_KEYS);
+/* V4.235: Treasure Hunt batches 2-4 in eleven places (Claude wrote, Muse
+   checked cold every paragraph and corrected as classes; children-alone
+   click restored). Built in the engine, unchecked in the place index
+   until Claude's final cold read clears each place; not offered in Make. */
+const TREASUREFAIRYLAND235 = { treasurefairyland2c2a: [2,2], treasurefairyland2c1a: [2,1], treasurefairyland1c2a: [1,2], treasurefairyland2c: [2,0], treasurefairyland1c1a: [1,1], treasurefairyland2a: [0,2], treasurefairyland1c: [1,0], treasurefairyland1a: [0,1] };
+const TREASUREFAIRYLAND235_KEYS = Object.keys(TREASUREFAIRYLAND235);
+const TREASUREGIANTLAND235 = { treasuregiantland2c2a: [2,2], treasuregiantland2c1a: [2,1], treasuregiantland1c2a: [1,2], treasuregiantland2c: [2,0], treasuregiantland1c1a: [1,1], treasuregiantland2a: [0,2], treasuregiantland1c: [1,0], treasuregiantland1a: [0,1] };
+const TREASUREGIANTLAND235_KEYS = Object.keys(TREASUREGIANTLAND235);
+const TREASUREWITCHLAND235 = { treasurewitchland2c2a: [2,2], treasurewitchland2c1a: [2,1], treasurewitchland1c2a: [1,2], treasurewitchland2c: [2,0], treasurewitchland1c1a: [1,1], treasurewitchland2a: [0,2], treasurewitchland1c: [1,0], treasurewitchland1a: [0,1] };
+const TREASUREWITCHLAND235_KEYS = Object.keys(TREASUREWITCHLAND235);
+const TREASUREZOO235 = { treasurezoo2c2a: [2,2], treasurezoo2c1a: [2,1], treasurezoo1c2a: [1,2], treasurezoo2c: [2,0], treasurezoo1c1a: [1,1], treasurezoo2a: [0,2], treasurezoo1c: [1,0], treasurezoo1a: [0,1] };
+const TREASUREZOO235_KEYS = Object.keys(TREASUREZOO235);
+const TREASUREJUNGLE235 = { treasurejungle2c2a: [2,2], treasurejungle2c1a: [2,1], treasurejungle1c2a: [1,2], treasurejungle2c: [2,0], treasurejungle1c1a: [1,1], treasurejungle2a: [0,2], treasurejungle1c: [1,0], treasurejungle1a: [0,1] };
+const TREASUREJUNGLE235_KEYS = Object.keys(TREASUREJUNGLE235);
+const TREASUREDINO235 = { treasuredino2c2a: [2,2], treasuredino2c1a: [2,1], treasuredino1c2a: [1,2], treasuredino2c: [2,0], treasuredino1c1a: [1,1], treasuredino2a: [0,2], treasuredino1c: [1,0], treasuredino1a: [0,1] };
+const TREASUREDINO235_KEYS = Object.keys(TREASUREDINO235);
+const TREASURETOYSHOP235 = { treasuretoyshop2c2a: [2,2], treasuretoyshop2c1a: [2,1], treasuretoyshop1c2a: [1,2], treasuretoyshop2c: [2,0], treasuretoyshop1c1a: [1,1], treasuretoyshop2a: [0,2], treasuretoyshop1c: [1,0], treasuretoyshop1a: [0,1] };
+const TREASURETOYSHOP235_KEYS = Object.keys(TREASURETOYSHOP235);
+const TREASUREMOON235 = { treasuremoon2c2a: [2,2], treasuremoon2c1a: [2,1], treasuremoon1c2a: [1,2], treasuremoon2c: [2,0], treasuremoon1c1a: [1,1], treasuremoon2a: [0,2], treasuremoon1c: [1,0], treasuremoon1a: [0,1] };
+const TREASUREMOON235_KEYS = Object.keys(TREASUREMOON235);
+const TREASURESPACE235 = { treasurespace2c2a: [2,2], treasurespace2c1a: [2,1], treasurespace1c2a: [1,2], treasurespace2c: [2,0], treasurespace1c1a: [1,1], treasurespace2a: [0,2], treasurespace1c: [1,0], treasurespace1a: [0,1] };
+const TREASURESPACE235_KEYS = Object.keys(TREASURESPACE235);
+const TREASUREWOBBLE235 = { treasurewobble2c2a: [2,2], treasurewobble2c1a: [2,1], treasurewobble1c2a: [1,2], treasurewobble2c: [2,0], treasurewobble1c1a: [1,1], treasurewobble2a: [0,2], treasurewobble1c: [1,0], treasurewobble1a: [0,1] };
+const TREASUREWOBBLE235_KEYS = Object.keys(TREASUREWOBBLE235);
+const TREASURENORTHPOLE235 = { treasurenorthpole2c2a: [2,2], treasurenorthpole2c1a: [2,1], treasurenorthpole1c2a: [1,2], treasurenorthpole2c: [2,0], treasurenorthpole1c1a: [1,1], treasurenorthpole2a: [0,2], treasurenorthpole1c: [1,0], treasurenorthpole1a: [0,1] };
+const TREASURENORTHPOLE235_KEYS = Object.keys(TREASURENORTHPOLE235);
+const TREASURE235_KEYS = [].concat(TREASUREFAIRYLAND235_KEYS, TREASUREGIANTLAND235_KEYS, TREASUREWITCHLAND235_KEYS, TREASUREZOO235_KEYS, TREASUREJUNGLE235_KEYS, TREASUREDINO235_KEYS, TREASURETOYSHOP235_KEYS, TREASUREMOON235_KEYS, TREASURESPACE235_KEYS, TREASUREWOBBLE235_KEYS, TREASURENORTHPOLE235_KEYS);
+/* V4.237: Making a Den in seventeen places (Claude wrote, Muse checked
+   cold every paragraph and corrected as classes; Gina counting gated,
+   any other grown-up checks every one). Built in the engine, unchecked
+   in the place index until Claude's final cold read clears each place;
+   not offered in Make, forest only. */
+const DENRIVER237 = { denriver2c2a: [2,2], denriver2c1a: [2,1], denriver1c2a: [1,2], denriver2c: [2,0], denriver1c1a: [1,1], denriver2a: [0,2], denriver1c: [1,0], denriver1a: [0,1] };
+const DENRIVER237_KEYS = Object.keys(DENRIVER237);
+const DENFARM237 = { denfarm2c2a: [2,2], denfarm2c1a: [2,1], denfarm1c2a: [1,2], denfarm2c: [2,0], denfarm1c1a: [1,1], denfarm2a: [0,2], denfarm1c: [1,0], denfarm1a: [0,1] };
+const DENFARM237_KEYS = Object.keys(DENFARM237);
+const DENCASTLE237 = { dencastle2c2a: [2,2], dencastle2c1a: [2,1], dencastle1c2a: [1,2], dencastle2c: [2,0], dencastle1c1a: [1,1], dencastle2a: [0,2], dencastle1c: [1,0], dencastle1a: [0,1] };
+const DENCASTLE237_KEYS = Object.keys(DENCASTLE237);
+const DENPALACE237 = { denpalace2c2a: [2,2], denpalace2c1a: [2,1], denpalace1c2a: [1,2], denpalace2c: [2,0], denpalace1c1a: [1,1], denpalace2a: [0,2], denpalace1c: [1,0], denpalace1a: [0,1] };
+const DENPALACE237_KEYS = Object.keys(DENPALACE237);
+const DENFARAWAY237 = { denfaraway2c2a: [2,2], denfaraway2c1a: [2,1], denfaraway1c2a: [1,2], denfaraway2c: [2,0], denfaraway1c1a: [1,1], denfaraway2a: [0,2], denfaraway1c: [1,0], denfaraway1a: [0,1] };
+const DENFARAWAY237_KEYS = Object.keys(DENFARAWAY237);
+const DENPUDDING237 = { denpudding2c2a: [2,2], denpudding2c1a: [2,1], denpudding1c2a: [1,2], denpudding2c: [2,0], denpudding1c1a: [1,1], denpudding2a: [0,2], denpudding1c: [1,0], denpudding1a: [0,1] };
+const DENPUDDING237_KEYS = Object.keys(DENPUDDING237);
+const DENMOUNTAIN237 = { denmountain2c2a: [2,2], denmountain2c1a: [2,1], denmountain1c2a: [1,2], denmountain2c: [2,0], denmountain1c1a: [1,1], denmountain2a: [0,2], denmountain1c: [1,0], denmountain1a: [0,1] };
+const DENMOUNTAIN237_KEYS = Object.keys(DENMOUNTAIN237);
+const DENFAIRYLAND237 = { denfairyland2c2a: [2,2], denfairyland2c1a: [2,1], denfairyland1c2a: [1,2], denfairyland2c: [2,0], denfairyland1c1a: [1,1], denfairyland2a: [0,2], denfairyland1c: [1,0], denfairyland1a: [0,1] };
+const DENFAIRYLAND237_KEYS = Object.keys(DENFAIRYLAND237);
+const DENGIANTLAND237 = { dengiantland2c2a: [2,2], dengiantland2c1a: [2,1], dengiantland1c2a: [1,2], dengiantland2c: [2,0], dengiantland1c1a: [1,1], dengiantland2a: [0,2], dengiantland1c: [1,0], dengiantland1a: [0,1] };
+const DENGIANTLAND237_KEYS = Object.keys(DENGIANTLAND237);
+const DENWITCHLAND237 = { denwitchland2c2a: [2,2], denwitchland2c1a: [2,1], denwitchland1c2a: [1,2], denwitchland2c: [2,0], denwitchland1c1a: [1,1], denwitchland2a: [0,2], denwitchland1c: [1,0], denwitchland1a: [0,1] };
+const DENWITCHLAND237_KEYS = Object.keys(DENWITCHLAND237);
+const DENZOO237 = { denzoo2c2a: [2,2], denzoo2c1a: [2,1], denzoo1c2a: [1,2], denzoo2c: [2,0], denzoo1c1a: [1,1], denzoo2a: [0,2], denzoo1c: [1,0], denzoo1a: [0,1] };
+const DENZOO237_KEYS = Object.keys(DENZOO237);
+const DENJUNGLE237 = { denjungle2c2a: [2,2], denjungle2c1a: [2,1], denjungle1c2a: [1,2], denjungle2c: [2,0], denjungle1c1a: [1,1], denjungle2a: [0,2], denjungle1c: [1,0], denjungle1a: [0,1] };
+const DENJUNGLE237_KEYS = Object.keys(DENJUNGLE237);
+const DENDINO237 = { dendino2c2a: [2,2], dendino2c1a: [2,1], dendino1c2a: [1,2], dendino2c: [2,0], dendino1c1a: [1,1], dendino2a: [0,2], dendino1c: [1,0], dendino1a: [0,1] };
+const DENDINO237_KEYS = Object.keys(DENDINO237);
+const DENTOYSHOP237 = { dentoyshop2c2a: [2,2], dentoyshop2c1a: [2,1], dentoyshop1c2a: [1,2], dentoyshop2c: [2,0], dentoyshop1c1a: [1,1], dentoyshop2a: [0,2], dentoyshop1c: [1,0], dentoyshop1a: [0,1] };
+const DENTOYSHOP237_KEYS = Object.keys(DENTOYSHOP237);
+const DENMOON237 = { denmoon2c2a: [2,2], denmoon2c1a: [2,1], denmoon1c2a: [1,2], denmoon2c: [2,0], denmoon1c1a: [1,1], denmoon2a: [0,2], denmoon1c: [1,0], denmoon1a: [0,1] };
+const DENMOON237_KEYS = Object.keys(DENMOON237);
+const DENWOBBLE237 = { denwobble2c2a: [2,2], denwobble2c1a: [2,1], denwobble1c2a: [1,2], denwobble2c: [2,0], denwobble1c1a: [1,1], denwobble2a: [0,2], denwobble1c: [1,0], denwobble1a: [0,1] };
+const DENWOBBLE237_KEYS = Object.keys(DENWOBBLE237);
+const DENNORTHPOLE237 = { dennorthpole2c2a: [2,2], dennorthpole2c1a: [2,1], dennorthpole1c2a: [1,2], dennorthpole2c: [2,0], dennorthpole1c1a: [1,1], dennorthpole2a: [0,2], dennorthpole1c: [1,0], dennorthpole1a: [0,1] };
+const DENNORTHPOLE237_KEYS = Object.keys(DENNORTHPOLE237);
+const DEN237_KEYS = [].concat(DENRIVER237_KEYS, DENFARM237_KEYS, DENCASTLE237_KEYS, DENPALACE237_KEYS, DENFARAWAY237_KEYS, DENPUDDING237_KEYS, DENMOUNTAIN237_KEYS, DENFAIRYLAND237_KEYS, DENGIANTLAND237_KEYS, DENWITCHLAND237_KEYS, DENZOO237_KEYS, DENJUNGLE237_KEYS, DENDINO237_KEYS, DENTOYSHOP237_KEYS, DENMOON237_KEYS, DENWOBBLE237_KEYS, DENNORTHPOLE237_KEYS);
+/* V4.238: Clever Trick in thirteen places (Claude wrote, Muse checked
+   cold every paragraph and corrected as classes; Gina counted picking
+   gated, any other grown-up watches them go in). Built in the engine,
+   unchecked in the place index until Claude's final cold read clears
+   each place; not offered in Make, river only. */
+const TRICKFOREST238 = { trickforest2c2a: [2,2], trickforest2c1a: [2,1], trickforest1c2a: [1,2], trickforest2c: [2,0], trickforest1c1a: [1,1], trickforest2a: [0,2], trickforest1c: [1,0], trickforest1a: [0,1] };
+const TRICKFOREST238_KEYS = Object.keys(TRICKFOREST238);
+const TRICKFARM238 = { trickfarm2c2a: [2,2], trickfarm2c1a: [2,1], trickfarm1c2a: [1,2], trickfarm2c: [2,0], trickfarm1c1a: [1,1], trickfarm2a: [0,2], trickfarm1c: [1,0], trickfarm1a: [0,1] };
+const TRICKFARM238_KEYS = Object.keys(TRICKFARM238);
+const TRICKCASTLE238 = { trickcastle2c2a: [2,2], trickcastle2c1a: [2,1], trickcastle1c2a: [1,2], trickcastle2c: [2,0], trickcastle1c1a: [1,1], trickcastle2a: [0,2], trickcastle1c: [1,0], trickcastle1a: [0,1] };
+const TRICKCASTLE238_KEYS = Object.keys(TRICKCASTLE238);
+const TRICKPALACE238 = { trickpalace2c2a: [2,2], trickpalace2c1a: [2,1], trickpalace1c2a: [1,2], trickpalace2c: [2,0], trickpalace1c1a: [1,1], trickpalace2a: [0,2], trickpalace1c: [1,0], trickpalace1a: [0,1] };
+const TRICKPALACE238_KEYS = Object.keys(TRICKPALACE238);
+const TRICKFARAWAY238 = { trickfaraway2c2a: [2,2], trickfaraway2c1a: [2,1], trickfaraway1c2a: [1,2], trickfaraway2c: [2,0], trickfaraway1c1a: [1,1], trickfaraway2a: [0,2], trickfaraway1c: [1,0], trickfaraway1a: [0,1] };
+const TRICKFARAWAY238_KEYS = Object.keys(TRICKFARAWAY238);
+const TRICKPUDDING238 = { trickpudding2c2a: [2,2], trickpudding2c1a: [2,1], trickpudding1c2a: [1,2], trickpudding2c: [2,0], trickpudding1c1a: [1,1], trickpudding2a: [0,2], trickpudding1c: [1,0], trickpudding1a: [0,1] };
+const TRICKPUDDING238_KEYS = Object.keys(TRICKPUDDING238);
+const TRICKMOUNTAIN238 = { trickmountain2c2a: [2,2], trickmountain2c1a: [2,1], trickmountain1c2a: [1,2], trickmountain2c: [2,0], trickmountain1c1a: [1,1], trickmountain2a: [0,2], trickmountain1c: [1,0], trickmountain1a: [0,1] };
+const TRICKMOUNTAIN238_KEYS = Object.keys(TRICKMOUNTAIN238);
+const TRICKFAIRYLAND238 = { trickfairyland2c2a: [2,2], trickfairyland2c1a: [2,1], trickfairyland1c2a: [1,2], trickfairyland2c: [2,0], trickfairyland1c1a: [1,1], trickfairyland2a: [0,2], trickfairyland1c: [1,0], trickfairyland1a: [0,1] };
+const TRICKFAIRYLAND238_KEYS = Object.keys(TRICKFAIRYLAND238);
+const TRICKGIANTLAND238 = { trickgiantland2c2a: [2,2], trickgiantland2c1a: [2,1], trickgiantland1c2a: [1,2], trickgiantland2c: [2,0], trickgiantland1c1a: [1,1], trickgiantland2a: [0,2], trickgiantland1c: [1,0], trickgiantland1a: [0,1] };
+const TRICKGIANTLAND238_KEYS = Object.keys(TRICKGIANTLAND238);
+const TRICKWITCHLAND238 = { trickwitchland2c2a: [2,2], trickwitchland2c1a: [2,1], trickwitchland1c2a: [1,2], trickwitchland2c: [2,0], trickwitchland1c1a: [1,1], trickwitchland2a: [0,2], trickwitchland1c: [1,0], trickwitchland1a: [0,1] };
+const TRICKWITCHLAND238_KEYS = Object.keys(TRICKWITCHLAND238);
+const TRICKJUNGLE238 = { trickjungle2c2a: [2,2], trickjungle2c1a: [2,1], trickjungle1c2a: [1,2], trickjungle2c: [2,0], trickjungle1c1a: [1,1], trickjungle2a: [0,2], trickjungle1c: [1,0], trickjungle1a: [0,1] };
+const TRICKJUNGLE238_KEYS = Object.keys(TRICKJUNGLE238);
+const TRICKDINO238 = { trickdino2c2a: [2,2], trickdino2c1a: [2,1], trickdino1c2a: [1,2], trickdino2c: [2,0], trickdino1c1a: [1,1], trickdino2a: [0,2], trickdino1c: [1,0], trickdino1a: [0,1] };
+const TRICKDINO238_KEYS = Object.keys(TRICKDINO238);
+const TRICKWOBBLE238 = { trickwobble2c2a: [2,2], trickwobble2c1a: [2,1], trickwobble1c2a: [1,2], trickwobble2c: [2,0], trickwobble1c1a: [1,1], trickwobble2a: [0,2], trickwobble1c: [1,0], trickwobble1a: [0,1] };
+const TRICKWOBBLE238_KEYS = Object.keys(TRICKWOBBLE238);
+const TRICK238_KEYS = [].concat(TRICKFOREST238_KEYS, TRICKFARM238_KEYS, TRICKCASTLE238_KEYS, TRICKPALACE238_KEYS, TRICKFARAWAY238_KEYS, TRICKPUDDING238_KEYS, TRICKMOUNTAIN238_KEYS, TRICKFAIRYLAND238_KEYS, TRICKGIANTLAND238_KEYS, TRICKWITCHLAND238_KEYS, TRICKJUNGLE238_KEYS, TRICKDINO238_KEYS, TRICKWOBBLE238_KEYS);
 function millCast189(o, shapes, reserved) {
     if (!o || !shapes[o.problem] || o.friend || (o.naughty && o.naughty !== 'none')) return null;
     const pl = peopleList();
@@ -363,6 +558,63 @@ const palaceCast226 = o => millCast189(o, PALACE226, ['queen']);
 const farawayCast230 = o => millCast189(o, FARAWAY230, ['topsy']);
 const puddingCast230 = o => millCast189(o, PUDDING230, ['crumble']);
 const mountainCast230 = o => millCast189(o, MOUNTAIN230, ['ross']);
+const teddyForestCast232 = o => millCast189(o, TEDDYFOREST232, ['sam','owl']);
+const teddyFarmCast232 = o => millCast189(o, TEDDYFARM232, ['sam','meg','bob']);
+const teddyCastleCast232 = o => millCast189(o, TEDDYCASTLE232, ['sam','whiskers']);
+const teddyPalaceCast232 = o => millCast189(o, TEDDYPALACE232, ['sam','queen']);
+const teddyFarawayCast232 = o => millCast189(o, TEDDYFARAWAY232, ['sam','topsy']);
+const teddyPuddingCast232 = o => millCast189(o, TEDDYPUDDING232, ['sam','crumble']);
+const teddyMountainCast232 = o => millCast189(o, TEDDYMOUNTAIN232, ['sam','ross']);
+const teddyPlaceCast232 = (place, o) => ({ forest: teddyForestCast232, farm: teddyFarmCast232, castle: teddyCastleCast232, palace: teddyPalaceCast232, faraway: teddyFarawayCast232, pudding: teddyPuddingCast232, mountain: teddyMountainCast232 }[place] || (() => null))(o);
+const treasureRiverCast234 = o => millCast189(o, TREASURERIVER234, ['vole','kevin','trevor']);
+const treasureForestCast234 = o => millCast189(o, TREASUREFOREST234, ['owl']);
+const treasureFarmCast234 = o => millCast189(o, TREASUREFARM234, ['meg','bob']);
+const treasureCastleCast234 = o => millCast189(o, TREASURECASTLE234, ['whiskers','lancelot']);
+const treasurePalaceCast234 = o => millCast189(o, TREASUREPALACE234, ['queen','reginald']);
+const treasureFarawayCast234 = o => millCast189(o, TREASUREFARAWAY234, ['topsy']);
+const treasurePuddingCast234 = o => millCast189(o, TREASUREPUDDING234, ['crumble']);
+const treasureMountainCast234 = o => millCast189(o, TREASUREMOUNTAIN234, ['ross']);
+const treasureFairylandCast235 = o => millCast189(o, TREASUREFAIRYLAND235, ['buttercup','spider','tobias']);
+const treasureGiantlandCast235 = o => millCast189(o, TREASUREGIANTLAND235, ['rumble','wellington']);
+const treasureWitchlandCast235 = o => millCast189(o, TREASUREWITCHLAND235, ['drizzle','sooty','hubert']);
+const treasureZooCast235 = o => millCast189(o, TREASUREZOO235, ['kit','turbo','gerald']);
+const treasureJungleCast235 = o => millCast189(o, TREASUREJUNGLE235, ['polly']);
+const treasureDinoCast235 = o => millCast189(o, TREASUREDINO235, ['doris']);
+const treasureToyshopCast235 = o => millCast189(o, TREASURETOYSHOP235, ['tin']);
+const treasureMoonCast235 = o => millCast189(o, TREASUREMOON235, ['comet','bertie','rocky']);
+const treasureSpaceCast235 = o => millCast189(o, TREASURESPACE235, ['comet','bertie','rocky']);
+const treasureWobbleCast235 = o => millCast189(o, TREASUREWOBBLE235, ['pling','bubbles']);
+const treasureNorthpoleCast235 = o => millCast189(o, TREASURENORTHPOLE235, ['tinsel','clover']);
+const denRiverCast237 = o => millCast189(o, DENRIVER237, ['vole','kevin','trevor']);
+const denFarmCast237 = o => millCast189(o, DENFARM237, ['meg','bob','dolly']);
+const denCastleCast237 = o => millCast189(o, DENCASTLE237, ['whiskers','lancelot']);
+const denPalaceCast237 = o => millCast189(o, DENPALACE237, ['queen','reginald']);
+const denFarawayCast237 = o => millCast189(o, DENFARAWAY237, ['topsy']);
+const denPuddingCast237 = o => millCast189(o, DENPUDDING237, ['crumble']);
+const denMountainCast237 = o => millCast189(o, DENMOUNTAIN237, ['ross']);
+const denFairylandCast237 = o => millCast189(o, DENFAIRYLAND237, ['buttercup','spider','tobias']);
+const denGiantlandCast237 = o => millCast189(o, DENGIANTLAND237, ['rumble','spider','wellington']);
+const denWitchlandCast237 = o => millCast189(o, DENWITCHLAND237, ['drizzle','spider','sooty','hubert']);
+const denZooCast237 = o => millCast189(o, DENZOO237, ['kit','turbo','gerald']);
+const denJungleCast237 = o => millCast189(o, DENJUNGLE237, ['polly','gordon']);
+const denDinoCast237 = o => millCast189(o, DENDINO237, ['doris']);
+const denToyshopCast237 = o => millCast189(o, DENTOYSHOP237, ['tin','thimble','daisy']);
+const denMoonCast237 = o => millCast189(o, DENMOON237, ['comet','bertie']);
+const denWobbleCast237 = o => millCast189(o, DENWOBBLE237, ['pling','comet','bubbles']);
+const denNorthpoleCast237 = o => millCast189(o, DENNORTHPOLE237, ['tinsel','clover','santa']);
+const trickForestCast238 = o => millCast189(o, TRICKFOREST238, ['owl','bertram']);
+const trickFarmCast238 = o => millCast189(o, TRICKFARM238, ['meg','bob','bertram']);
+const trickCastleCast238 = o => millCast189(o, TRICKCASTLE238, ['whiskers','bertram']);
+const trickPalaceCast238 = o => millCast189(o, TRICKPALACE238, ['queen','bertram']);
+const trickFarawayCast238 = o => millCast189(o, TRICKFARAWAY238, ['topsy','bertram']);
+const trickPuddingCast238 = o => millCast189(o, TRICKPUDDING238, ['crumble','bertram']);
+const trickMountainCast238 = o => millCast189(o, TRICKMOUNTAIN238, ['ross','bertram']);
+const trickFairylandCast238 = o => millCast189(o, TRICKFAIRYLAND238, ['buttercup','spider','bertram']);
+const trickGiantlandCast238 = o => millCast189(o, TRICKGIANTLAND238, ['rumble','spider','bertram']);
+const trickWitchlandCast238 = o => millCast189(o, TRICKWITCHLAND238, ['drizzle','sooty','spider','bertram']);
+const trickJungleCast238 = o => millCast189(o, TRICKJUNGLE238, ['polly','bertram']);
+const trickDinoCast238 = o => millCast189(o, TRICKDINO238, ['doris','bertram']);
+const trickWobbleCast238 = o => millCast189(o, TRICKWOBBLE238, ['pling','bertram']);
 function buildMill189(o, cast, parasKey, flag, place) {
     const kit = MODES[S.mode].kit, Q = kit.problems[o.problem];
     const a = cast.kids[0] || { name: '', pron: 'she' }, b = cast.kids[1] || a;
@@ -465,6 +717,29 @@ function buildMill189(o, cast, parasKey, flag, place) {
         DenCountWantShort: /^gina$/i.test(String(M.name).trim()) ? 'every stick counted' : 'every stick held steady',
         DenBed2a: /^(mum|dad)$/i.test(String(M.name).trim()) && /^(mum|dad)$/i.test(String(P.name).trim()) ? 'At bedtime, ' + cap(String(P.name).trim()) + ' and ' + cap(String(M.name).trim()) + ' stood at their bedroom door.' : 'At bedtime, ' + cap(String(P.name).trim()) + ' stood at ' + phis + ' bedroom door. ' + cap(String(M.name).trim()) + ' stood at the spare room door.',
         DenCount: /^gina$/i.test(String(M.name).trim()) ? ' ' + cap(String(M.name).trim()) + ' counted every stick as it landed on the pile.' : '',
+        DenCountWant237: /^gina$/i.test(String(M.name).trim()) ? 'to count every one of the' : 'to check every one of the',   // V4.237: Gina counting want gated; any other grown-up checks
+        DenAlsoWant237: mHe + (/^gina$/i.test(String(M.name).trim()) ? ' also wanted to count every one of the' : ' also wanted to check every one of the'),
+        DenAndWant237: 'And ' + mhe + (/^gina$/i.test(String(M.name).trim()) ? ' wanted to count every one of the' : ' wanted to check every one of the'),
+        DenCountAct237: /^gina$/i.test(String(M.name).trim()) ? 'counted the' : 'checked the',
+        DenCountQuote237: /^gina$/i.test(String(M.name).trim()) ? '. "Thirty-six," ' + mhe + ' said.' : ' one by one.',
+        DenCountNew237: /^gina$/i.test(String(M.name).trim()) ? 'counted every new one too' : 'checked every new one too',
+        DenCountPay237: /^gina$/i.test(String(M.name).trim()) ? 'counted every one of the' : 'checked every one of the',
+        DenFriendDay237: /^(mum|dad)$/i.test(String(M.name).trim()) ? 'On Saturday morning, ' + cap(String(M.name).trim()) + ' came for the day.' : 'On Saturday morning, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came for the day.',
+        DenFriendStay237: /^(mum|dad)$/i.test(String(M.name).trim()) ? 'That weekend, ' + cap(String(M.name).trim()) + ' had come to stay.' : 'That weekend, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' had come to stay.',
+        DenShowHer237: cast.kids.length ? ahim : mhim,
+        DenAfterHer237: cast.kids.length ? ahim : mhim,
+        DenGuideHer237: 'her', DenGuideShe237: 'She', DenGuideSheSaid237: 'she said',
+        TrickCounted238: /^gina$/i.test(String(M.name).trim()) ? 'counted' : 'watched',   // V4.238: Gina counted picking gated; any other grown-up watches
+        TrickCountQuote53_238: /^gina$/i.test(String(M.name).trim()) ? '. "Fifty-three," ' + mhe + ' said.' : ' carefully.',
+        TrickCountQuote23_238: /^gina$/i.test(String(M.name).trim()) ? '. "Twenty-three," ' + mhe + ' said.' : ' carefully.',
+        TrickCountQuote12_238: /^gina$/i.test(String(M.name).trim()) ? '. "Twelve," ' + mhe + ' said.' : ' carefully.',
+        TrickCountQuote9_238: /^gina$/i.test(String(M.name).trim()) ? '. "Nine," ' + mhe + ' said.' : ' carefully.',
+        TrickCountQuote7_238: /^gina$/i.test(String(M.name).trim()) ? '. "Seven," ' + mhe + ' said.' : ' carefully.',
+        TrickPintroHadWhispered238: cap(String(P.name).trim()) + ' had a ' + dress(P) + ' and a flat brown hat. Some people whispered that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TrickHer238: cast.kids.length ? ahim : mhim,
+        TrickFlyObj238: cast.kids.length > 1 ? 'them' : cast.kids.length ? ahim : mhim, TrickCometHer238: 'her',
+        TrickGuideSheSaid238: 'she said', TrickGuideHeSaid238: 'he said', TrickGuideShe238: 'She', TrickGuideHer238: 'her',
+        TrickAsShe238: cast.kids.length ? ahe : mhe,
         Mtea2: a.name + ' and ' + b.name + ' talked about Pling all the way home. ' + (/^mum$/i.test(String(M.name).trim()) ? 'Back at home, Mum made sandwiches and hot drinks.' : 'Back at their house, ' + cap(String(M.name).trim()) + ' made sandwiches and hot drinks.'),
         Mtea1: a.name + ' talked about Pling all the way home. Back at home, ' + cap(String(M.name).trim()) + ' made sandwiches and hot drinks.',
         RainTwins: (bothShe || bothHe) ? 'They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.' : 'They were eight years old. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper.',
@@ -570,6 +845,155 @@ function buildMill189(o, cast, parasKey, flag, place) {
         BellSong2a: 'As they walked, ' + cap(String(M.name).trim()) + ' made up a searching song.' + (/^gina$/i.test(String(M.name).trim()) ? ' ' + mHe + ' counted the beat on ' + mhis + ' fingers.' : '') + ' ' + cap(String(P.name).trim()) + ' joined in, ' + (P.pron === 'he' ? 'deep and rather out of tune.' : 'rather out of tune.'),
         BellSoup2a: /^gina$/i.test(String(M.name).trim()) ? ' ' + cap(String(M.name).trim()) + ' counted the slides again, out loud, and ' + cap(String(P.name).trim()) + ' laughed.' : '',
         BellHomeGate: /^(mum|dad)$/i.test(String(M.name).trim()) && /^(mum|dad)$/i.test(String(P.name).trim()) ? 'They walked home up the lane in the dusk.' : 'They walked home up the lane in the dusk. At ' + cap(String(P.name).trim()) + "'s gate, " + cap(String(M.name).trim()) + ' said goodbye and went home.',
+        /* V4.232: Lost Teddy in seven places - openings, introductions, staying,
+           whispers and Gina-gated counting fitted to the cast. */
+        TeddyPintroForestYesNo232: cap(String(P.name).trim()) + ' wore ' + phis + ' long ' + dress(P) + ' and a flat brown hat. Some people suspected that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say yes, and ' + cap(String(P.name).trim()) + ' would not say no.',
+        TeddyMintroForestEither232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially at counting.' : '') + ' Some people suspected that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyMintroForestAlone232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially at counting.' : '') + ' Some people suspected that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled, and never said yes or no.',
+        TeddyFriendJoined232: 'On Saturday morning, ' + cap(String(P.name).trim()) + "'s friend " + cap(String(M.name).trim()) + ' came for the day and joined them for breakfast.',
+        TeddyFriendEarlyBreakfast232: 'On Saturday morning, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came early, in time for breakfast.',
+        TeddyFriendEarlyDay232: 'On Saturday morning, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came early, for the day.',
+        TeddyFriendNoComma232: 'On Saturday morning ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came for the day.',
+        TeddyFriendThat232: 'That Saturday morning, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came for the day.',
+        TeddyPintroHad232: cap(String(P.name).trim()) + ' had a ' + dress(P) + ' and a flat brown hat. Some people thought ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TeddyPintroDeepWhispered232: cap(String(P.name).trim()) + ' wore a ' + dress(P) + ' with deep pockets and a flat brown hat. Some people whispered that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TeddyPintroWhispered232: cap(String(P.name).trim()) + ' wore a ' + dress(P) + ' and a flat brown hat. Some people whispered that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TeddyMintroPocketCountWhispered232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people whispered that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyMintroWhispered232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people whispered that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyMintroPocketNoEither232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say.',
+        TeddyMintroNoEither232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say.',
+        TeddyHerDressPocket232: mhis + ' ' + (M.pron === 'he' ? 'coat' : 'dress') + ' pocket',
+        TeddyGinaDressPocket232: cap(String(M.name).trim()) + "'s " + (M.pron === 'he' ? 'coat' : 'dress') + ' pocket',
+        TeddyCount42LetGoA232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' let go of ' + a.name + "'s hand and counted the footprints as " + mhe + ' walked. "Forty-two," said ' + cap(String(M.name).trim()) + '.' : cap(String(M.name).trim()) + ' let go of ' + a.name + "'s hand and looked at the footprints as " + mhe + ' walked. "Small feet, in a hurry," said ' + cap(String(M.name).trim()) + '.',
+        TeddyCount42LetGoP232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' let go of ' + cap(String(P.name).trim()) + "'s hand and counted the footprints as " + mhe + ' walked. "Forty-two," said ' + cap(String(M.name).trim()) + '.' : cap(String(M.name).trim()) + ' let go of ' + cap(String(P.name).trim()) + "'s hand and looked at the footprints as " + mhe + ' walked. "Small feet, in a hurry," said ' + cap(String(M.name).trim()) + '.',
+        TeddyCount42SaidGina232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the footprints as ' + mhe + ' walked. "Forty-two," said ' + cap(String(M.name).trim()) + '.' : cap(String(M.name).trim()) + ' looked at the footprints as ' + mhe + ' walked. "Small feet, in a hurry," said ' + cap(String(M.name).trim()) + '.',
+        TeddyCount42ThemGinaSaid232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted them as ' + mhe + ' walked. "Forty-two," ' + cap(String(M.name).trim()) + ' said.' : cap(String(M.name).trim()) + ' looked at them as ' + mhe + ' walked. "Small feet, in a hurry," ' + cap(String(M.name).trim()) + ' said.',
+        TeddyStayM1aLook232: 'That weekend ' + ahe + ' was staying at ' + cap(String(M.name).trim()) + "'s house. " + cap(String(M.name).trim()) + ' was looking after ' + ahim + '.',
+        Mhers: M.pron === 'he' ? 'his' : 'hers', Phers: P.pron === 'he' ? 'his' : 'hers',
+        TeddyMintroNamesAlone232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + cap(String(M.name).trim()) + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled, and never said yes or no.',
+        TeddyMintroPocketCountEither232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyWantStonesSquirrel232: /^gina$/i.test(String(M.name).trim()) ? 'I want to count the stepping stones, and I want to see a squirrel,' : 'I want to cross the stepping stones, and I want to see a squirrel,',
+        TeddyWantStonesStream232: /^gina$/i.test(String(M.name).trim()) ? 'I want to count the stepping stones over the stream,' : 'I want to cross the stepping stones over the stream,',
+        TeddyCount42Palace232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the footprints as ' + mhe + ' walked. ' + cap(String(M.name).trim()) + ' said, "Forty-two. Small feet, in a hurry."' : cap(String(M.name).trim()) + ' looked at the footprints as ' + mhe + ' walked. ' + cap(String(M.name).trim()) + ' said, "Small feet, in a hurry."',
+        TeddyCountSteps232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the steps as they climbed.' : cap(String(M.name).trim()) + ' looked at the steps as they climbed.',
+        TeddyCountStepsShe232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the steps as ' + mhe + ' climbed.' : cap(String(M.name).trim()) + ' looked at the steps as ' + mhe + ' climbed.',
+        TeddyCount42LetGoHand232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' let go of the hand ' + mhe + ' was holding, to count them as ' + mhe + ' walked. "Forty-two," ' + mhe + ' said.' : cap(String(M.name).trim()) + ' let go of the hand ' + mhe + ' was holding, to look at them as ' + mhe + ' walked. "Small feet, in a hurry," ' + mhe + ' said.',
+        TeddyCount42Pudding232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' let go of the hand ' + mhe + ' was holding. ' + cap(String(M.name).trim()) + ' counted the footprints as ' + mhe + ' walked. ' + mHe + ' counted forty-two footprints. ' + cap(String(M.name).trim()) + ' said, "Small feet, in a hurry."' : cap(String(M.name).trim()) + ' let go of the hand ' + mhe + ' was holding. ' + cap(String(M.name).trim()) + ' looked at the footprints as ' + mhe + ' walked. ' + cap(String(M.name).trim()) + ' said, "Small feet, in a hurry."',
+        TeddyTwins232: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        TeddyTwinsPocket232: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper with a pocket. ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        TeddyTwinsApart232: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper. People could tell ' + a.name + ' and ' + b.name + ' apart by their jumpers.',
+        TeddyTwinsPlain232: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper.',
+        TeddyTwinsNoJumper232: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike.',
+        TeddyTwinsForest232: a.name + ' and ' + b.name + ' were identical twins, and both ' + (bothShe ? 'girls' : bothHe ? 'boys' : 'children') + ' were eight. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper.',
+        TeddyTwinsForest2_232: a.name + ' and ' + b.name + ' were eight years old, and they looked exactly alike. ' + b.name + ' wore a blue jumper, and ' + a.name + ' wore a red jumper.',
+        TeddyOneForest232: a.name + ' was eight, and ' + ahe + ' wore a red jumper.',
+        TeddyOneForestYears232: a.name + ' was eight years old, and ' + ahe + ' wore a red jumper.',
+        TeddyOnePocket232: 'Once upon a time there was a ' + (a.pron === 'he' ? 'boy' : 'girl') + ' called ' + a.name + '. ' + aHe + ' was eight years old, and ' + ahe + ' wore a red jumper with a pocket.',
+        TeddyStayP2a232: /^(mum|dad)$/i.test(String(P.name).trim()) ? 'That weekend they were at home with ' + cap(String(P.name).trim()) : 'That weekend they were staying at ' + cap(String(P.name).trim()) + '\'s house',
+        TeddyStayM2a232: /^(mum|dad)$/i.test(String(M.name).trim()) ? 'That weekend they were at home with ' + cap(String(M.name).trim()) : 'That weekend they were staying at ' + cap(String(M.name).trim()) + '\'s house',
+        TeddyStayP2b232: /^(mum|dad)$/i.test(String(P.name).trim()) ? 'That weekend, ' + a.name + ' and ' + b.name + ' were at home with ' + cap(String(P.name).trim()) : 'That weekend, ' + a.name + ' and ' + b.name + ' were staying at ' + cap(String(P.name).trim()) + '\'s house',
+        TeddyStayM2b232: /^(mum|dad)$/i.test(String(M.name).trim()) ? 'That weekend, ' + a.name + ' and ' + b.name + ' were at home with ' + cap(String(M.name).trim()) : 'That weekend, ' + a.name + ' and ' + b.name + ' were staying at ' + cap(String(M.name).trim()) + '\'s house',
+        TeddyStayP1a232: /^(mum|dad)$/i.test(String(P.name).trim()) ? 'That weekend ' + ahe + ' was at home with ' + cap(String(P.name).trim()) : 'That weekend ' + ahe + ' was staying at ' + cap(String(P.name).trim()) + '\'s house',
+        TeddyStayM1a232: /^(mum|dad)$/i.test(String(M.name).trim()) ? 'That weekend ' + ahe + ' was at home with ' + cap(String(M.name).trim()) : 'That weekend ' + ahe + ' was staying at ' + cap(String(M.name).trim()) + '\'s house',
+        TeddyStayP2Forest232: 'The twins were staying at ' + cap(String(P.name).trim()) + '\'s house for the weekend. ' + cap(String(P.name).trim()) + ' was looking after them.',
+        TeddyStayM2Forest232: 'The twins were staying at ' + cap(String(M.name).trim()) + '\'s house for the weekend. ' + cap(String(M.name).trim()) + ' was looking after them.',
+        TeddyStayM2ForestOnly232: 'The twins were staying at ' + cap(String(M.name).trim()) + '\'s house for the weekend.',
+        TeddyStayP1Forest232: a.name + ' was staying at ' + cap(String(P.name).trim()) + '\'s house for the weekend. ' + cap(String(P.name).trim()) + ' was looking after ' + ahim + '.',
+        TeddyStayM1Forest232: a.name + ' was staying at ' + cap(String(M.name).trim()) + '\'s house for the weekend. ' + cap(String(M.name).trim()) + ' was looking after ' + ahim + '.',
+        TeddyStayM1_232: 'That week, ' + cap(String(M.name).trim()) + ' was staying at the house. ' + cap(String(M.name).trim()) + ' was looking after ' + a.name + '.',
+        TeddyStayM1Away232: 'That week, ' + a.name + '\'s grown-ups were away. ' + cap(String(M.name).trim()) + ' was staying at the house. ' + cap(String(M.name).trim()) + ' was looking after ' + a.name + '.',
+        TeddyStayM1Week232: 'That week ' + ahe + ' was staying at ' + cap(String(M.name).trim()) + '\'s house. ' + cap(String(M.name).trim()) + ' was looking after ' + a.name + '.',
+        TeddyLookP2_232: cap(String(P.name).trim()) + ' was looking after them.',
+        TeddyLookM2_232: cap(String(M.name).trim()) + ' was looking after them.',
+        TeddyLookP2names232: cap(String(P.name).trim()) + ' was looking after ' + a.name + ' and ' + b.name + '.',
+        TeddyLookM2names232: cap(String(M.name).trim()) + ' was looking after ' + a.name + ' and ' + b.name + '.',
+        TeddyLookP1_232: cap(String(P.name).trim()) + ' was looking after ' + ahim + '.',
+        TeddyLookM1_232: cap(String(M.name).trim()) + ' was looking after ' + ahim + '.',
+        TeddyFriendStay232: 'That weekend, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' had come to stay.',
+        TeddyFriendDay232: 'On Saturday morning, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came for the day.',
+        TeddyFriendBreakfast232: 'On Saturday morning, ' + phis + ' friend ' + cap(String(M.name).trim()) + ' came for the day, in time for breakfast.',
+        TeddyFriendWeekend232: cap(String(M.name).trim()) + ' had come to stay for the weekend too.',
+        TeddyPintro232: cap(String(P.name).trim()) + ' wore a ' + dress(P) + ' and a flat brown hat. Some people thought ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TeddyPintroDeep232: cap(String(P.name).trim()) + ' wore a ' + dress(P) + ' with deep pockets and a flat brown hat. Some people thought ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TeddyPintroForest232: cap(String(P.name).trim()) + ' wore ' + phis + ' long ' + dress(P) + ' and a flat brown hat. Some people suspected that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. Nobody had ever proved it.',
+        TeddyMintro232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyMintroPocket232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyMintroCount232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + (/^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' would not say either.'),
+        TeddyMintroPocketCount232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + (/^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' would not say either.'),
+        TeddyMintroAlone232: mHe + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TeddyMintroAloneNames232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled, and never said yes or no.',
+        TeddyMintroForest232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ', and ' + mhis + ' curly brown hair bounced when ' + mhe + ' walked. ' + cap(String(M.name).trim()) + ' was pretty and slim, and very clever at counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '.') + ' Some people suspected that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + (/^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' would not say either.'),
+        TeddyMintroForestPlain232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially at counting.' : '') + ' Some people suspected that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. Nobody had ever proved that either.',
+        TeddyMintroNames232: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + cap(String(M.name).trim()) + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TeddyCountCups232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers. ' + cap(String(M.name).trim()) + ' counted the cups in the sink every night. Then ' + cap(String(M.name).trim()) + ' counted the cups again, just to be certain.' : cap(String(M.name).trim()) + ' noticed everything, even the stairs. ' + cap(String(M.name).trim()) + ' checked the cups in the sink every night. Then ' + cap(String(M.name).trim()) + ' checked the cups again, just to be certain.',
+        TeddyWantWindows232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' wanted to count the palace windows.' : cap(String(M.name).trim()) + ' wanted to see the palace windows.',
+        TeddyPayWindows232: /^gina$/i.test(String(M.name).trim()) ? 'Beside the fountain, ' + cap(String(M.name).trim()) + ' counted every window in the long palace front. ' + cap(String(M.name).trim()) + ' said, "Two hundred and twelve." ' + cap(String(M.name).trim()) + ' had counted the palace windows at last.' : 'Beside the fountain, ' + cap(String(M.name).trim()) + ' looked at every window in the long palace front. ' + cap(String(M.name).trim()) + ' had seen the palace windows at last.',
+        TeddyWantSquares232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' wanted to count the squares on the Waffle Bridge.' : cap(String(M.name).trim()) + ' wanted to see the squares on the Waffle Bridge.',
+        TeddySquaresWait232: /^gina$/i.test(String(M.name).trim()) ? 'Counting squares can wait. Mr Buttons first.' : 'The Waffle Bridge can wait. Mr Buttons first.',
+        TeddyWantStones232: /^gina$/i.test(String(M.name).trim()) ? 'I want to count the stepping stones,' : 'I want to cross the stepping stones too,',
+        TeddyPayStones232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted every stone aloud as ' + mhe + ' crossed. "One, two, three, four, five, six, seven, eight, nine," said ' + cap(String(M.name).trim()) + '. "Nine stepping stones, counted properly."' : cap(String(M.name).trim()) + ' crossed every stone carefully, one at a time.',
+        TeddyCount42_232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the footprints as ' + mhe + ' walked. "Forty-two," ' + mhe + ' said.' : cap(String(M.name).trim()) + ' looked at the footprints as ' + mhe + ' walked. "Small feet, in a hurry," ' + mhe + ' said.',
+        TeddyCount42them232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted them as ' + mhe + ' walked. "Forty-two," ' + mhe + ' said.' : cap(String(M.name).trim()) + ' looked at them as ' + mhe + ' walked. "Small feet, in a hurry," ' + mhe + ' said.',
+        TeddyCount42Bridge232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the footprints as far as Rainbow Bridge. "Forty-two so far," said ' + cap(String(M.name).trim()) + '.' : cap(String(M.name).trim()) + ' looked at the footprints as far as Rainbow Bridge. "Small feet, in a hurry," said ' + cap(String(M.name).trim()) + '.',
+        TeddyCount42Steps232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the steps as ' + mhe + ' climbed. "Forty-two," ' + mhe + ' said.' : cap(String(M.name).trim()) + ' looked at the steps as ' + mhe + ' climbed. "Small feet, in a hurry," ' + mhe + ' said.',
+        TeddyCount42She232: /^gina$/i.test(String(M.name).trim()) ? mHe + ' counted forty-two footprints.' : mHe + ' looked at the small footprints.',
+        TeddyCount42Small232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' said, "Forty-two. Small feet, in a hurry."' : cap(String(M.name).trim()) + ' said, "Small feet, in a hurry."',
+        TeddyCountBends232: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted the bends in the lane on the map.' : cap(String(M.name).trim()) + ' looked at the bends in the lane on the map.',
+        TeddyDressPocket232: (M.pron === 'he' ? 'coat' : 'dress') + ' pocket',
+        TeddyDressPlain232: M.pron === 'he' ? 'coat' : 'dress',
+        MwhisperFull232: 'Perhaps it came from a ' + papaMagicKind(M).toLowerCase() + '.',
+        PwhisperFull232: 'Perhaps it came from a ' + papaMagicKind(P).toLowerCase() + '.',
+        TreasureTwins234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        TreasureTwinsPockets234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart. Both jumpers had pockets.',
+        TreasureTwinsReverse234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + b.name + ' wore a blue jumper, and ' + a.name + ' wore a red jumper, so people could tell them apart.',
+        TreasureTwinsHome234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart. They lived with their grown-ups in',
+        TreasureTwinsHome2_234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart. They lived with their grown-ups in',
+        TreasureTwinsHomeStart234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. They lived with their grown-ups in',
+        TreasureTwinsJumper234: a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        TreasureMintroPockets234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled, and would not say.',
+        TreasureMintroPocketsEither234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasureMintroPocketsAlone234: mHe + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TreasureMintroPocketEither235: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasureMintroPocketWhispered235: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people whispered that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasureMintroPocketsWhispered235: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people whispered that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasureMintroPocketCounted235: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + (/^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' would not say either.'),
+        TreasureMintroPocketsCounted235: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + (/^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' would not say either.'),
+        TreasureMintroPocketAlone235: mHe + ' wore a ' + dress(M) + ' with a pocket.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TreasureWitchDress235: 'long black dress',
+        TreasureMintroAndAlone234: mHe + ' wore a ' + dress(M) + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' and was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '.') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TreasureMintroNamesAlone234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TreasureMintroSmiled234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled.',
+        TreasureMintroSmiledNo234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled, and would not say yes or no.',
+        TreasureMintroWhisperedShort234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people whispered that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '.',
+        TreasureMintroNamesWhispered234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + cap(String(M.name).trim()) + ' was very clever, especially when counting.' : '') + ' Some people whispered that ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasurePintro234: cap(String(P.name).trim()) + ' had a ' + dress(P) + ' and a flat brown hat. Some people thought ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TreasurePintroDeep234: cap(String(P.name).trim()) + ' had a ' + dress(P) + ' with deep pockets and a flat brown hat. Some people thought ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TreasureFriendHelp234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' had come for the day to help.' : phis + ' friend ' + cap(String(M.name).trim()) + ' had come for the day to help.',
+        TreasureFriendSpare234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' had come to stay in the spare bedroom.' : phis + ' friend ' + cap(String(M.name).trim()) + ' had come to stay in the spare bedroom.',
+        TreasureFriendStay234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' had come to stay.' : phis + ' friend ' + cap(String(M.name).trim()) + ' had come to stay.',
+        TreasureFamilyFriendStay234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' was staying at the house.' : 'a family friend, ' + cap(String(M.name).trim()) + ', was staying at the house.',
+        TreasureFamilyFriendHouse234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + "'s house" : 'their family friend ' + cap(String(M.name).trim()) + "'s house",
+        TreasureStayLooking234: cap(String(M.name).trim()) + ' was staying at the house, looking after ' + a.name + '.',
+        TreasureStayHerHouse234: cap(String(M.name).trim()) + ' was staying at ' + ahis + ' house. ' + cap(String(M.name).trim()) + ' was looking after ' + a.name + '.',
+        TreasureCountSilent234: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted silently, just to be sure.' : cap(String(M.name).trim()) + ' watched the counting carefully.',
+        TreasureCountSilentMap234: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted silently, just to be sure, with the map in one hand.' : cap(String(M.name).trim()) + ' watched the counting carefully, with the map in one hand.',
+        TreasureCountSilentThem234: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted them silently, just to be sure.' : cap(String(M.name).trim()) + ' watched the counting carefully.',
+        TreasureCountSilentSteps234: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' counted ' + a.name + "'s steps silently, just to be sure." : cap(String(M.name).trim()) + ' watched ' + a.name + "'s steps carefully.",
+        TreasureSmiledCounted234: /^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' only smiled, and would not say either.',
+        TreasureDressPocket234: (M.pron === 'he' ? 'coat' : 'dress') + ' pocket',
+        TreasureDressPockets234: 'pockets of ' + mhis + ' ' + (M.pron === 'he' ? 'coat' : 'dress'),
+        TreasureMintroCountedElse234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + (/^gina$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' only smiled, and counted something else.' : cap(String(M.name).trim()) + ' only smiled, and would not say either.'),
+        TreasureMintroCountEither234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasureMintroEither234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
+        TreasureMintroCountAlone234: mHe + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs, buttons, and the rings on ' + mhis + ' fingers.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TreasureMintroAlone234: mHe + ' wore a ' + dress(M) + '.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
+        TreasurePintroWhisperedSay234: cap(String(P.name).trim()) + ' had a ' + dress(P) + ' and a flat brown hat. Some people whispered that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '. ' + cap(String(P.name).trim()) + ' would not say.',
+        TreasurePintroWhispered234: cap(String(P.name).trim()) + ' had a ' + dress(P) + ' and a flat brown hat. Some people whispered that ' + cap(String(P.name).trim()) + ' might be a ' + papaMagicKind(P).toLowerCase() + '.',
+        TreasureFriendEarly234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' came early through ' + cap(String(P.name).trim()) + "'s gate to spend the day." : phis + ' friend ' + cap(String(M.name).trim()) + ' came early through ' + cap(String(P.name).trim()) + "'s gate to spend the day.",
+        TreasureFriendCameHelp234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' came to help for the day.' : phis + ' friend ' + cap(String(M.name).trim()) + ' came to help for the day.',
+        TreasureFriendCame234: /^(mum|dad)$/i.test(String(M.name).trim()) ? cap(String(M.name).trim()) + ' came for the day.' : phis + ' friend ' + cap(String(M.name).trim()) + ' came for the day.',
+        TreasureQueenHerself234: 'show them round herself',
+        PwhisperOr232: 'Or perhaps from a ' + papaMagicKind(P).toLowerCase() + ',',
     };
     const fill = t => String(t).replace(/\{(\w+)\}/g, (m,k) => tok[k] != null ? tok[k] : m);
     const paras = Q[parasKey].map(fill);
@@ -601,7 +1025,63 @@ function legalCast(c) {   // the nearest legal version of a choice: what Make sh
     if (PALACE226_KEYS.includes(out.problem) && palaceCast226(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'palace'; return out; }
     if (FARAWAY230_KEYS.includes(out.problem) && farawayCast230(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'faraway'; return out; }   // V4.230
     if (PUDDING230_KEYS.includes(out.problem) && puddingCast230(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'pudding'; return out; }   // V4.230
-    if (MOUNTAIN230_KEYS.includes(out.problem) && mountainCast230(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'mountain'; return out; }   // V4.230   // V4.226   // V4.223: a Rain in Fairy Land shape keeps its own cast   // V4.214: a Lost Silver Bell shape keeps its own cast   // V4.212: a Clever Trick shape keeps its own cast   // V4.210: a Lost Lullaby shape keeps its own cast   // V4.208: a Lost Duckling shape keeps its own cast   // V4.189: a Treasure Hunt shape keeps its own cast   // V4.187: a Lost Teddy shape keeps its own cast   // V4.183/V4.186: a special story keeps its own cast shape - the children it was retold for and two grown-ups
+    if (MOUNTAIN230_KEYS.includes(out.problem) && mountainCast230(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'mountain'; return out; }   // V4.230
+    if (TEDDYFOREST232_KEYS.includes(out.problem) && teddyForestCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'forest'; return out; }   // V4.232
+    if (TEDDYFARM232_KEYS.includes(out.problem) && teddyFarmCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'farm'; return out; }   // V4.232
+    if (TEDDYCASTLE232_KEYS.includes(out.problem) && teddyCastleCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'castle'; return out; }   // V4.232
+    if (TEDDYPALACE232_KEYS.includes(out.problem) && teddyPalaceCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'palace'; return out; }   // V4.232
+    if (TEDDYFARAWAY232_KEYS.includes(out.problem) && teddyFarawayCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'faraway'; return out; }   // V4.232
+    if (TEDDYPUDDING232_KEYS.includes(out.problem) && teddyPuddingCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'pudding'; return out; }   // V4.232
+    if (TEDDYMOUNTAIN232_KEYS.includes(out.problem) && teddyMountainCast232(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'mountain'; return out; }   // V4.232
+    if (TREASURERIVER234_KEYS.includes(out.problem) && treasureRiverCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'river'; return out; }   // V4.234
+    if (TREASUREFOREST234_KEYS.includes(out.problem) && treasureForestCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'forest'; return out; }   // V4.234
+    if (TREASUREFARM234_KEYS.includes(out.problem) && treasureFarmCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'farm'; return out; }   // V4.234
+    if (TREASURECASTLE234_KEYS.includes(out.problem) && treasureCastleCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'castle'; return out; }   // V4.234
+    if (TREASUREPALACE234_KEYS.includes(out.problem) && treasurePalaceCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'palace'; return out; }   // V4.234
+    if (TREASUREFARAWAY234_KEYS.includes(out.problem) && treasureFarawayCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'faraway'; return out; }   // V4.234
+    if (TREASUREPUDDING234_KEYS.includes(out.problem) && treasurePuddingCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'pudding'; return out; }   // V4.234
+    if (TREASUREMOUNTAIN234_KEYS.includes(out.problem) && treasureMountainCast234(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'mountain'; return out; }   // V4.234   // V4.226   // V4.223: a Rain in Fairy Land shape keeps its own cast   // V4.214: a Lost Silver Bell shape keeps its own cast   // V4.212: a Clever Trick shape keeps its own cast   // V4.210: a Lost Lullaby shape keeps its own cast   // V4.208: a Lost Duckling shape keeps its own cast   // V4.189: a Treasure Hunt shape keeps its own cast   // V4.187: a Lost Teddy shape keeps its own cast   // V4.183/V4.186: a special story keeps its own cast shape - the children it was retold for and two grown-ups
+    if (TREASUREFAIRYLAND235_KEYS.includes(out.problem) && treasureFairylandCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'fairyland'; return out; }   // V4.235
+    if (TREASUREGIANTLAND235_KEYS.includes(out.problem) && treasureGiantlandCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'giantland'; return out; }   // V4.235
+    if (TREASUREWITCHLAND235_KEYS.includes(out.problem) && treasureWitchlandCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'witchland'; return out; }   // V4.235
+    if (TREASUREZOO235_KEYS.includes(out.problem) && treasureZooCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'zoo'; return out; }   // V4.235
+    if (TREASUREJUNGLE235_KEYS.includes(out.problem) && treasureJungleCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'jungle'; return out; }   // V4.235
+    if (TREASUREDINO235_KEYS.includes(out.problem) && treasureDinoCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'dino'; return out; }   // V4.235
+    if (TREASURETOYSHOP235_KEYS.includes(out.problem) && treasureToyshopCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'toyshop'; return out; }   // V4.235
+    if (TREASUREMOON235_KEYS.includes(out.problem) && treasureMoonCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'moon'; return out; }   // V4.235
+    if (TREASURESPACE235_KEYS.includes(out.problem) && treasureSpaceCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'space'; return out; }   // V4.235
+    if (TREASUREWOBBLE235_KEYS.includes(out.problem) && treasureWobbleCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'planet'; return out; }   // V4.235
+    if (TREASURENORTHPOLE235_KEYS.includes(out.problem) && treasureNorthpoleCast235(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'northpole'; return out; }   // V4.235
+    if (DENRIVER237_KEYS.includes(out.problem) && denRiverCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'river'; return out; }   // V4.237
+    if (DENFARM237_KEYS.includes(out.problem) && denFarmCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'farm'; return out; }   // V4.237
+    if (DENCASTLE237_KEYS.includes(out.problem) && denCastleCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'castle'; return out; }   // V4.237
+    if (DENPALACE237_KEYS.includes(out.problem) && denPalaceCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'palace'; return out; }   // V4.237
+    if (DENFARAWAY237_KEYS.includes(out.problem) && denFarawayCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'faraway'; return out; }   // V4.237
+    if (DENPUDDING237_KEYS.includes(out.problem) && denPuddingCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'pudding'; return out; }   // V4.237
+    if (DENMOUNTAIN237_KEYS.includes(out.problem) && denMountainCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'mountain'; return out; }   // V4.237
+    if (DENFAIRYLAND237_KEYS.includes(out.problem) && denFairylandCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'fairyland'; return out; }   // V4.237
+    if (DENGIANTLAND237_KEYS.includes(out.problem) && denGiantlandCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'giantland'; return out; }   // V4.237
+    if (DENWITCHLAND237_KEYS.includes(out.problem) && denWitchlandCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'witchland'; return out; }   // V4.237
+    if (DENZOO237_KEYS.includes(out.problem) && denZooCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'zoo'; return out; }   // V4.237
+    if (DENJUNGLE237_KEYS.includes(out.problem) && denJungleCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'jungle'; return out; }   // V4.237
+    if (DENDINO237_KEYS.includes(out.problem) && denDinoCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'dino'; return out; }   // V4.237
+    if (DENTOYSHOP237_KEYS.includes(out.problem) && denToyshopCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'toyshop'; return out; }   // V4.237
+    if (DENMOON237_KEYS.includes(out.problem) && denMoonCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'moon'; return out; }   // V4.237
+    if (DENWOBBLE237_KEYS.includes(out.problem) && denWobbleCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'planet'; return out; }   // V4.237
+    if (DENNORTHPOLE237_KEYS.includes(out.problem) && denNorthpoleCast237(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'northpole'; return out; }   // V4.237
+    if (TRICKFOREST238_KEYS.includes(out.problem) && trickForestCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'forest'; return out; }   // V4.238
+    if (TRICKFARM238_KEYS.includes(out.problem) && trickFarmCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'farm'; return out; }   // V4.238
+    if (TRICKCASTLE238_KEYS.includes(out.problem) && trickCastleCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'castle'; return out; }   // V4.238
+    if (TRICKPALACE238_KEYS.includes(out.problem) && trickPalaceCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'palace'; return out; }   // V4.238
+    if (TRICKFARAWAY238_KEYS.includes(out.problem) && trickFarawayCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'faraway'; return out; }   // V4.238
+    if (TRICKPUDDING238_KEYS.includes(out.problem) && trickPuddingCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'pudding'; return out; }   // V4.238
+    if (TRICKMOUNTAIN238_KEYS.includes(out.problem) && trickMountainCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'mountain'; return out; }   // V4.238
+    if (TRICKFAIRYLAND238_KEYS.includes(out.problem) && trickFairylandCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'fairyland'; return out; }   // V4.238
+    if (TRICKGIANTLAND238_KEYS.includes(out.problem) && trickGiantlandCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'giantland'; return out; }   // V4.238
+    if (TRICKWITCHLAND238_KEYS.includes(out.problem) && trickWitchlandCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'witchland'; return out; }   // V4.238
+    if (TRICKJUNGLE238_KEYS.includes(out.problem) && trickJungleCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'jungle'; return out; }   // V4.238
+    if (TRICKDINO238_KEYS.includes(out.problem) && trickDinoCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'dino'; return out; }   // V4.238
+    if (TRICKWOBBLE238_KEYS.includes(out.problem) && trickWobbleCast238(out)) { out.object = null; out.friend = null; out.naughty = 'none'; out.place = 'planet'; return out; }   // V4.238
     const info = castInfo(out);
     out.heroes = info.heroes.slice();
     if (info.friend !== out.friend) out.friend = info.friend;
@@ -979,6 +1459,230 @@ function buildStory(o) {
         if (mountainCast230(o)) return buildMountain230(o);
         o = Object.assign({}, o, { problem: null });
     }
+    if (o && TEDDYFOREST232_KEYS.includes(o.problem)) {   // V4.232: each forest Teddy shape built only with its own cast
+        if (teddyForestCast232(o)) return buildTeddyForest232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TEDDYFARM232_KEYS.includes(o.problem)) {   // V4.232: each farm Teddy shape built only with its own cast
+        if (teddyFarmCast232(o)) return buildTeddyFarm232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TEDDYCASTLE232_KEYS.includes(o.problem)) {   // V4.232: each castle Teddy shape built only with its own cast
+        if (teddyCastleCast232(o)) return buildTeddyCastle232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TEDDYPALACE232_KEYS.includes(o.problem)) {   // V4.232: each palace Teddy shape built only with its own cast
+        if (teddyPalaceCast232(o)) return buildTeddyPalace232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TEDDYFARAWAY232_KEYS.includes(o.problem)) {   // V4.232: each faraway Teddy shape built only with its own cast
+        if (teddyFarawayCast232(o)) return buildTeddyFaraway232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TEDDYPUDDING232_KEYS.includes(o.problem)) {   // V4.232: each pudding Teddy shape built only with its own cast
+        if (teddyPuddingCast232(o)) return buildTeddyPudding232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TEDDYMOUNTAIN232_KEYS.includes(o.problem)) {   // V4.232: each mountain Teddy shape built only with its own cast
+        if (teddyMountainCast232(o)) return buildTeddyMountain232(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASURERIVER234_KEYS.includes(o.problem)) {   // V4.234: each river Treasure Hunt shape built only with its own cast
+        if (treasureRiverCast234(o)) return buildTreasureRiver234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREFOREST234_KEYS.includes(o.problem)) {   // V4.234: each forest Treasure Hunt shape built only with its own cast
+        if (treasureForestCast234(o)) return buildTreasureForest234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREFARM234_KEYS.includes(o.problem)) {   // V4.234: each farm Treasure Hunt shape built only with its own cast
+        if (treasureFarmCast234(o)) return buildTreasureFarm234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASURECASTLE234_KEYS.includes(o.problem)) {   // V4.234: each castle Treasure Hunt shape built only with its own cast
+        if (treasureCastleCast234(o)) return buildTreasureCastle234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREPALACE234_KEYS.includes(o.problem)) {   // V4.234: each palace Treasure Hunt shape built only with its own cast
+        if (treasurePalaceCast234(o)) return buildTreasurePalace234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREFARAWAY234_KEYS.includes(o.problem)) {   // V4.234: each faraway Treasure Hunt shape built only with its own cast
+        if (treasureFarawayCast234(o)) return buildTreasureFaraway234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREPUDDING234_KEYS.includes(o.problem)) {   // V4.234: each pudding Treasure Hunt shape built only with its own cast
+        if (treasurePuddingCast234(o)) return buildTreasurePudding234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREMOUNTAIN234_KEYS.includes(o.problem)) {   // V4.234: each mountain Treasure Hunt shape built only with its own cast
+        if (treasureMountainCast234(o)) return buildTreasureMountain234(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREFAIRYLAND235_KEYS.includes(o.problem)) {   // V4.235: each fairyland Treasure Hunt shape built only with its own cast
+        if (treasureFairylandCast235(o)) return buildTreasureFairyland235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREGIANTLAND235_KEYS.includes(o.problem)) {   // V4.235: each giantland Treasure Hunt shape built only with its own cast
+        if (treasureGiantlandCast235(o)) return buildTreasureGiantland235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREWITCHLAND235_KEYS.includes(o.problem)) {   // V4.235: each witchland Treasure Hunt shape built only with its own cast
+        if (treasureWitchlandCast235(o)) return buildTreasureWitchland235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREZOO235_KEYS.includes(o.problem)) {   // V4.235: each zoo Treasure Hunt shape built only with its own cast
+        if (treasureZooCast235(o)) return buildTreasureZoo235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREJUNGLE235_KEYS.includes(o.problem)) {   // V4.235: each jungle Treasure Hunt shape built only with its own cast
+        if (treasureJungleCast235(o)) return buildTreasureJungle235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREDINO235_KEYS.includes(o.problem)) {   // V4.235: each dino Treasure Hunt shape built only with its own cast
+        if (treasureDinoCast235(o)) return buildTreasureDino235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASURETOYSHOP235_KEYS.includes(o.problem)) {   // V4.235: each toyshop Treasure Hunt shape built only with its own cast
+        if (treasureToyshopCast235(o)) return buildTreasureToyshop235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREMOON235_KEYS.includes(o.problem)) {   // V4.235: each moon Treasure Hunt shape built only with its own cast
+        if (treasureMoonCast235(o)) return buildTreasureMoon235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASURESPACE235_KEYS.includes(o.problem)) {   // V4.235: each space Treasure Hunt shape built only with its own cast
+        if (treasureSpaceCast235(o)) return buildTreasureSpace235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASUREWOBBLE235_KEYS.includes(o.problem)) {   // V4.235: each wobble Treasure Hunt shape built only with its own cast
+        if (treasureWobbleCast235(o)) return buildTreasureWobble235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TREASURENORTHPOLE235_KEYS.includes(o.problem)) {   // V4.235: each northpole Treasure Hunt shape built only with its own cast
+        if (treasureNorthpoleCast235(o)) return buildTreasureNorthpole235(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENRIVER237_KEYS.includes(o.problem)) {   // V4.237: each river Making a Den shape built only with its own cast
+        if (denRiverCast237(o)) return buildDenRiver237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENFARM237_KEYS.includes(o.problem)) {   // V4.237: each farm Making a Den shape built only with its own cast
+        if (denFarmCast237(o)) return buildDenFarm237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENCASTLE237_KEYS.includes(o.problem)) {   // V4.237: each castle Making a Den shape built only with its own cast
+        if (denCastleCast237(o)) return buildDenCastle237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENPALACE237_KEYS.includes(o.problem)) {   // V4.237: each palace Making a Den shape built only with its own cast
+        if (denPalaceCast237(o)) return buildDenPalace237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENFARAWAY237_KEYS.includes(o.problem)) {   // V4.237: each faraway Making a Den shape built only with its own cast
+        if (denFarawayCast237(o)) return buildDenFaraway237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENPUDDING237_KEYS.includes(o.problem)) {   // V4.237: each pudding Making a Den shape built only with its own cast
+        if (denPuddingCast237(o)) return buildDenPudding237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENMOUNTAIN237_KEYS.includes(o.problem)) {   // V4.237: each mountain Making a Den shape built only with its own cast
+        if (denMountainCast237(o)) return buildDenMountain237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENFAIRYLAND237_KEYS.includes(o.problem)) {   // V4.237: each fairyland Making a Den shape built only with its own cast
+        if (denFairylandCast237(o)) return buildDenFairyland237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENGIANTLAND237_KEYS.includes(o.problem)) {   // V4.237: each giantland Making a Den shape built only with its own cast
+        if (denGiantlandCast237(o)) return buildDenGiantland237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENWITCHLAND237_KEYS.includes(o.problem)) {   // V4.237: each witchland Making a Den shape built only with its own cast
+        if (denWitchlandCast237(o)) return buildDenWitchland237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENZOO237_KEYS.includes(o.problem)) {   // V4.237: each zoo Making a Den shape built only with its own cast
+        if (denZooCast237(o)) return buildDenZoo237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENJUNGLE237_KEYS.includes(o.problem)) {   // V4.237: each jungle Making a Den shape built only with its own cast
+        if (denJungleCast237(o)) return buildDenJungle237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENDINO237_KEYS.includes(o.problem)) {   // V4.237: each dino Making a Den shape built only with its own cast
+        if (denDinoCast237(o)) return buildDenDino237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENTOYSHOP237_KEYS.includes(o.problem)) {   // V4.237: each toyshop Making a Den shape built only with its own cast
+        if (denToyshopCast237(o)) return buildDenToyshop237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENMOON237_KEYS.includes(o.problem)) {   // V4.237: each moon Making a Den shape built only with its own cast
+        if (denMoonCast237(o)) return buildDenMoon237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENWOBBLE237_KEYS.includes(o.problem)) {   // V4.237: each wobble Making a Den shape built only with its own cast
+        if (denWobbleCast237(o)) return buildDenWobble237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && DENNORTHPOLE237_KEYS.includes(o.problem)) {   // V4.237: each northpole Making a Den shape built only with its own cast
+        if (denNorthpoleCast237(o)) return buildDenNorthpole237(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKFOREST238_KEYS.includes(o.problem)) {   // V4.238: each forest Clever Trick shape built only with its own cast
+        if (trickForestCast238(o)) return buildTrickForest238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKFARM238_KEYS.includes(o.problem)) {   // V4.238: each farm Clever Trick shape built only with its own cast
+        if (trickFarmCast238(o)) return buildTrickFarm238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKCASTLE238_KEYS.includes(o.problem)) {   // V4.238: each castle Clever Trick shape built only with its own cast
+        if (trickCastleCast238(o)) return buildTrickCastle238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKPALACE238_KEYS.includes(o.problem)) {   // V4.238: each palace Clever Trick shape built only with its own cast
+        if (trickPalaceCast238(o)) return buildTrickPalace238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKFARAWAY238_KEYS.includes(o.problem)) {   // V4.238: each faraway Clever Trick shape built only with its own cast
+        if (trickFarawayCast238(o)) return buildTrickFaraway238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKPUDDING238_KEYS.includes(o.problem)) {   // V4.238: each pudding Clever Trick shape built only with its own cast
+        if (trickPuddingCast238(o)) return buildTrickPudding238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKMOUNTAIN238_KEYS.includes(o.problem)) {   // V4.238: each mountain Clever Trick shape built only with its own cast
+        if (trickMountainCast238(o)) return buildTrickMountain238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKFAIRYLAND238_KEYS.includes(o.problem)) {   // V4.238: each fairyland Clever Trick shape built only with its own cast
+        if (trickFairylandCast238(o)) return buildTrickFairyland238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKGIANTLAND238_KEYS.includes(o.problem)) {   // V4.238: each giantland Clever Trick shape built only with its own cast
+        if (trickGiantlandCast238(o)) return buildTrickGiantland238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKWITCHLAND238_KEYS.includes(o.problem)) {   // V4.238: each witchland Clever Trick shape built only with its own cast
+        if (trickWitchlandCast238(o)) return buildTrickWitchland238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKJUNGLE238_KEYS.includes(o.problem)) {   // V4.238: each jungle Clever Trick shape built only with its own cast
+        if (trickJungleCast238(o)) return buildTrickJungle238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKDINO238_KEYS.includes(o.problem)) {   // V4.238: each dino Clever Trick shape built only with its own cast
+        if (trickDinoCast238(o)) return buildTrickDino238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
+    if (o && TRICKWOBBLE238_KEYS.includes(o.problem)) {   // V4.238: each wobble Clever Trick shape built only with its own cast
+        if (trickWobbleCast238(o)) return buildTrickWobble238(o);
+        o = Object.assign({}, o, { problem: null });
+    }
     if (o && PROBLEMS_OFF.includes(o.problem)) o = Object.assign({}, o, { problem: null });
     { let n = 0; o = Object.assign({}, o); EXTRA_KEYS.forEach(k => { if (k === 'themes') { o.themes = (o.themes || []).filter(() => n < MAX_EXTRAS ? (n++, true) : false); return; } if (o[k] && o[k] !== 'none' && o[k] !== 'own') { if (n < MAX_EXTRAS) n++; else o[k] = k === 'naughty' || k === 'conflict' ? 'none' : null; } }); }   // V3.62: two extras at most, in Make's order
     o = legalCast(o);   // V4.87: Laurence's cast rules hold for every route into the engine
@@ -995,7 +1699,7 @@ function buildStory(o) {
     let group = ppl.length + chs.length > 1;
     const H = sh.fiction ? heroesAll()[sh.fiction] : kit.person;
     const OBJ = kit.objects || {}, objK = o.problem === 'treasure' && o.object && OBJ[o.object] && !((OBJ[o.object].clash || []).includes(o.problem)) && !(o.object === 'boots' && (o.heroes || []).length > 1) ? o.object : null,   /* V3.74: one pair of boots, one hero (Muse) */ OB = objK ? OBJ[objK] : null;   // V3.37: not an object the adventure already has (Make says so)   // the magic object   // V4.88: the magic object belongs to the Treasure Hunt alone (Laurence) - in every other adventure no object is drawn at all: the child solves the problem, and an object that solves it from outside is the killed sudden-helper in another form. In the Treasure Hunt the object is found in the story (below, at the solve), never brought and never used. (The gate names the requested adventure: the built adventure is the requested one wherever a problem is named, and an unnamed draw carries no object.)
-    const hasProb = p => !!o.problem || Object.keys(kit.problems).some(k => probOk(k, audienceOf(o)) && k !== 'shrinkgiant' && fitsPlace(k, p, o.naughty)); const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place && fitsPlace(o.problem, o.place, o.naughty) && hasProb(o.place) ? o.place : rnd(Object.keys(kit.places).filter(p => fitsPlace(o.problem, p, o.naughty) && hasProb(p) && !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => fitsPlace(p, placeK, o.naughty)).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !SPECIAL183.includes(k) && !TEDDY187_KEYS.includes(k) && !TREASURE189_KEYS.includes(k) && !DUCKLING208_KEYS.includes(k) && !LULLABY210_KEYS.includes(k) && !TRICK212_KEYS.includes(k) && !BELL214_KEYS.includes(k) && !DEN218_KEYS.includes(k) && !ALIEN220_KEYS.includes(k) && !RAIN223_KEYS.includes(k) && !FOREST225_KEYS.includes(k) && !CASTLE225_KEYS.includes(k) && !FARM226_KEYS.includes(k) && !PALACE226_KEYS.includes(k) && !FARAWAY230_KEYS.includes(k) && !PUDDING230_KEYS.includes(k) && !MOUNTAIN230_KEYS.includes(k) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
+    const hasProb = p => !!o.problem || Object.keys(kit.problems).some(k => probOk(k, audienceOf(o)) && k !== 'shrinkgiant' && fitsPlace(k, p, o.naughty)); const placeK = o.problem === 'shrinkgiant' ? 'fairyland' : o.place && fitsPlace(o.problem, o.place, o.naughty) && hasProb(o.place) ? o.place : rnd(Object.keys(kit.places).filter(p => fitsPlace(o.problem, p, o.naughty) && hasProb(p) && !placeOff(p) && !(o.problem && (kit.skyProblems || []).includes(o.problem) && (kit.indoorPlaces || []).includes(p)))), probK = o.problem || rnd(Object.keys(kit.problems).filter(p => fitsPlace(p, placeK, o.naughty)).filter(p => p !== 'shrinkgiant' || placeK === 'fairyland').filter(k => probOk(k, audienceOf(o)) && !SPECIAL183.includes(k) && !TEDDY187_KEYS.includes(k) && !TREASURE189_KEYS.includes(k) && !DUCKLING208_KEYS.includes(k) && !LULLABY210_KEYS.includes(k) && !TRICK212_KEYS.includes(k) && !BELL214_KEYS.includes(k) && !DEN218_KEYS.includes(k) && !ALIEN220_KEYS.includes(k) && !RAIN223_KEYS.includes(k) && !FOREST225_KEYS.includes(k) && !CASTLE225_KEYS.includes(k) && !FARM226_KEYS.includes(k) && !PALACE226_KEYS.includes(k) && !FARAWAY230_KEYS.includes(k) && !PUDDING230_KEYS.includes(k) && !MOUNTAIN230_KEYS.includes(k) && !TEDDY232_KEYS.includes(k) && !TREASURE234_KEYS.includes(k) && !TREASURE235_KEYS.includes(k) && !DEN237_KEYS.includes(k) && !TRICK238_KEYS.includes(k) && !(k === 'christmas' && !(o.season === 'christmas' || isSeasonNow('christmas'))) && !(k === 'easter' && !isSeasonNow('easter')) && !(k === 'storm' && placeK === 'fairyland') && !(k === 'bean' && objK === 'beans') && !((kit.skyProblems || []).includes(k) && (kit.indoorPlaces || []).includes(placeK)))), len = 'medium';   // V2.12: no length choice: the parent's choices decide how long it is, and the Make screen shows the time
     // V0.66: only the friend who was chosen comes along; nobody chosen, nobody comes
     const noF = !(o.friend && friends[o.friend]) || String(o.friend).startsWith('char:'), friendK = noF ? null : o.friend;   /* V3.98: a character from another place is not a travelling friend (Muse) */
     pickKeys = {}; learnAvoid = learnedAvoid();
@@ -3967,7 +4671,7 @@ function buildHtml() {
       ${seasonTop() ? '' : seasonRowHtml()}
       `,
         () => whoRowHtml(),
-        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const trickGrey = k => k === 'trick' && !!choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace(k, choice.place, choice.naughty); const specialGrey = k => (SPECIAL183.includes(k) && !specialCast183(Object.assign({}, choice, { problem: k }))) || (TEDDY187_KEYS.includes(k) && !teddyCast187(Object.assign({}, choice, { problem: k, place: 'beach' }))) || (TREASURE189_KEYS.includes(k) && !treasureCast189(Object.assign({}, choice, { problem: k, place: 'beach' }))) || (DUCKLING208_KEYS.includes(k) && !ducklingCast208(Object.assign({}, choice, { problem: k, place: 'river' }))) || (LULLABY210_KEYS.includes(k) && !lullabyCast210(Object.assign({}, choice, { problem: k, place: 'river' }))) || (TRICK212_KEYS.includes(k) && !trickCast212(Object.assign({}, choice, { problem: k, place: 'river' }))) || (BELL214_KEYS.includes(k) && !bellCast214(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (DEN218_KEYS.includes(k) && !denCast218(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (ALIEN220_KEYS.includes(k) && !alienCast220(Object.assign({}, choice, { problem: k, place: 'river' }))) || (RAIN223_KEYS.includes(k) && !rainCast223(Object.assign({}, choice, { problem: k, place: 'fairyland' }))) || (FOREST225_KEYS.includes(k) && !forestCast225(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (CASTLE225_KEYS.includes(k) && !castleCast225(Object.assign({}, choice, { problem: k, place: 'castle' }))) || (FARM226_KEYS.includes(k) && !farmCast226(Object.assign({}, choice, { problem: k, place: 'farm' }))) || (PALACE226_KEYS.includes(k) && !palaceCast226(Object.assign({}, choice, { problem: k, place: 'palace' }))) || (FARAWAY230_KEYS.includes(k) && !farawayCast230(Object.assign({}, choice, { problem: k, place: 'faraway' }))) || (PUDDING230_KEYS.includes(k) && !puddingCast230(Object.assign({}, choice, { problem: k, place: 'pudding' }))) || (MOUNTAIN230_KEYS.includes(k) && !mountainCast230(Object.assign({}, choice, { problem: k, place: 'mountain' }))); const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && (fitsPlace(k, choice.place, choice.naughty) || trickGrey(k) || specialGrey(k))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3', ok.filter(k => trickGrey(k) || specialGrey(k))) + (g === 'Special stories' && ok.some(specialGrey) ? rowNote('The jungle story and the two-child lesson need two children. The one-child lesson needs one child. Each also needs a second grown-up, and a grown-up who might be a witch. Each Lost Teddy, Treasure Hunt, Lost Duckling, Lost Lullaby, Clever Trick, Lost Silver Bell, Making a Den, Little Lost Alien, Rain in Fairy Land and Lost Duckling in a new place story needs exactly the children and grown-ups in its name. Choose them on the Who step, and the right story will open.') : '') : ''; }).join('')}${choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace('trick', choice.place, choice.naughty) ? rowNote('Bertram the toad only lives where it is wet. The Clever Trick needs a stream, a river or a pond, so it can\'t happen here. Choose a baddy on the Who step, and the trick can happen here with them instead.') : ''}${choice.problem === 'treasure' ? `<h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote('The Treasure Hunt has a map of its own, so this choice is set aside.') : rowNote('The Treasure Hunt is the one adventure with a magic object, and there it is found in the story, with the treasure. Leave it for no magic object.')}` : ''}`,   // V4.88: the Magic object section lives here now, under the adventure it belongs to, and appears only for the Treasure Hunt (Laurence) - it stood on the Journey step until this build
+        () => `<h2 class="lab">The adventure</h2>${tiles('problem', { auto: { label: 'Picked for you', emoji: '🎲' } }, 'g3')}${(kit.problemGroups || [['', Object.keys(kit.problems)]]).map(([g, ks]) => { const trickGrey = k => k === 'trick' && !!choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace(k, choice.place, choice.naughty); const specialGrey = k => (SPECIAL183.includes(k) && !specialCast183(Object.assign({}, choice, { problem: k }))) || (TEDDY187_KEYS.includes(k) && !teddyCast187(Object.assign({}, choice, { problem: k, place: 'beach' }))) || (TREASURE189_KEYS.includes(k) && !treasureCast189(Object.assign({}, choice, { problem: k, place: 'beach' }))) || (DUCKLING208_KEYS.includes(k) && !ducklingCast208(Object.assign({}, choice, { problem: k, place: 'river' }))) || (LULLABY210_KEYS.includes(k) && !lullabyCast210(Object.assign({}, choice, { problem: k, place: 'river' }))) || (TRICK212_KEYS.includes(k) && !trickCast212(Object.assign({}, choice, { problem: k, place: 'river' }))) || (BELL214_KEYS.includes(k) && !bellCast214(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (DEN218_KEYS.includes(k) && !denCast218(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (ALIEN220_KEYS.includes(k) && !alienCast220(Object.assign({}, choice, { problem: k, place: 'river' }))) || (RAIN223_KEYS.includes(k) && !rainCast223(Object.assign({}, choice, { problem: k, place: 'fairyland' }))) || (FOREST225_KEYS.includes(k) && !forestCast225(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (CASTLE225_KEYS.includes(k) && !castleCast225(Object.assign({}, choice, { problem: k, place: 'castle' }))) || (FARM226_KEYS.includes(k) && !farmCast226(Object.assign({}, choice, { problem: k, place: 'farm' }))) || (PALACE226_KEYS.includes(k) && !palaceCast226(Object.assign({}, choice, { problem: k, place: 'palace' }))) || (FARAWAY230_KEYS.includes(k) && !farawayCast230(Object.assign({}, choice, { problem: k, place: 'faraway' }))) || (PUDDING230_KEYS.includes(k) && !puddingCast230(Object.assign({}, choice, { problem: k, place: 'pudding' }))) || (MOUNTAIN230_KEYS.includes(k) && !mountainCast230(Object.assign({}, choice, { problem: k, place: 'mountain' }))) || (TEDDYFOREST232_KEYS.includes(k) && !teddyForestCast232(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (TEDDYFARM232_KEYS.includes(k) && !teddyFarmCast232(Object.assign({}, choice, { problem: k, place: 'farm' }))) || (TEDDYCASTLE232_KEYS.includes(k) && !teddyCastleCast232(Object.assign({}, choice, { problem: k, place: 'castle' }))) || (TEDDYPALACE232_KEYS.includes(k) && !teddyPalaceCast232(Object.assign({}, choice, { problem: k, place: 'palace' }))) || (TEDDYFARAWAY232_KEYS.includes(k) && !teddyFarawayCast232(Object.assign({}, choice, { problem: k, place: 'faraway' }))) || (TEDDYPUDDING232_KEYS.includes(k) && !teddyPuddingCast232(Object.assign({}, choice, { problem: k, place: 'pudding' }))) || (TEDDYMOUNTAIN232_KEYS.includes(k) && !teddyMountainCast232(Object.assign({}, choice, { problem: k, place: 'mountain' }))) || (TREASURERIVER234_KEYS.includes(k) && !treasureRiverCast234(Object.assign({}, choice, { problem: k, place: 'river' }))) || (TREASUREFOREST234_KEYS.includes(k) && !treasureForestCast234(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (TREASUREFARM234_KEYS.includes(k) && !treasureFarmCast234(Object.assign({}, choice, { problem: k, place: 'farm' }))) || (TREASURECASTLE234_KEYS.includes(k) && !treasureCastleCast234(Object.assign({}, choice, { problem: k, place: 'castle' }))) || (TREASUREPALACE234_KEYS.includes(k) && !treasurePalaceCast234(Object.assign({}, choice, { problem: k, place: 'palace' }))) || (TREASUREFARAWAY234_KEYS.includes(k) && !treasureFarawayCast234(Object.assign({}, choice, { problem: k, place: 'faraway' }))) || (TREASUREPUDDING234_KEYS.includes(k) && !treasurePuddingCast234(Object.assign({}, choice, { problem: k, place: 'pudding' }))) || (TREASUREMOUNTAIN234_KEYS.includes(k) && !treasureMountainCast234(Object.assign({}, choice, { problem: k, place: 'mountain' }))) || (TREASUREFAIRYLAND235_KEYS.includes(k) && !treasureFairylandCast235(Object.assign({}, choice, { problem: k, place: 'fairyland' }))) || (TREASUREGIANTLAND235_KEYS.includes(k) && !treasureGiantlandCast235(Object.assign({}, choice, { problem: k, place: 'giantland' }))) || (TREASUREWITCHLAND235_KEYS.includes(k) && !treasureWitchlandCast235(Object.assign({}, choice, { problem: k, place: 'witchland' }))) || (TREASUREZOO235_KEYS.includes(k) && !treasureZooCast235(Object.assign({}, choice, { problem: k, place: 'zoo' }))) || (TREASUREJUNGLE235_KEYS.includes(k) && !treasureJungleCast235(Object.assign({}, choice, { problem: k, place: 'jungle' }))) || (TREASUREDINO235_KEYS.includes(k) && !treasureDinoCast235(Object.assign({}, choice, { problem: k, place: 'dino' }))) || (TREASURETOYSHOP235_KEYS.includes(k) && !treasureToyshopCast235(Object.assign({}, choice, { problem: k, place: 'toyshop' }))) || (TREASUREMOON235_KEYS.includes(k) && !treasureMoonCast235(Object.assign({}, choice, { problem: k, place: 'moon' }))) || (TREASURESPACE235_KEYS.includes(k) && !treasureSpaceCast235(Object.assign({}, choice, { problem: k, place: 'space' }))) || (TREASUREWOBBLE235_KEYS.includes(k) && !treasureWobbleCast235(Object.assign({}, choice, { problem: k, place: 'planet' }))) || (TREASURENORTHPOLE235_KEYS.includes(k) && !treasureNorthpoleCast235(Object.assign({}, choice, { problem: k, place: 'northpole' }))) || (DENRIVER237_KEYS.includes(k) && !denRiverCast237(Object.assign({}, choice, { problem: k, place: 'river' }))) || (DENFARM237_KEYS.includes(k) && !denFarmCast237(Object.assign({}, choice, { problem: k, place: 'farm' }))) || (DENCASTLE237_KEYS.includes(k) && !denCastleCast237(Object.assign({}, choice, { problem: k, place: 'castle' }))) || (DENPALACE237_KEYS.includes(k) && !denPalaceCast237(Object.assign({}, choice, { problem: k, place: 'palace' }))) || (DENFARAWAY237_KEYS.includes(k) && !denFarawayCast237(Object.assign({}, choice, { problem: k, place: 'faraway' }))) || (DENPUDDING237_KEYS.includes(k) && !denPuddingCast237(Object.assign({}, choice, { problem: k, place: 'pudding' }))) || (DENMOUNTAIN237_KEYS.includes(k) && !denMountainCast237(Object.assign({}, choice, { problem: k, place: 'mountain' }))) || (DENFAIRYLAND237_KEYS.includes(k) && !denFairylandCast237(Object.assign({}, choice, { problem: k, place: 'fairyland' }))) || (DENGIANTLAND237_KEYS.includes(k) && !denGiantlandCast237(Object.assign({}, choice, { problem: k, place: 'giantland' }))) || (DENWITCHLAND237_KEYS.includes(k) && !denWitchlandCast237(Object.assign({}, choice, { problem: k, place: 'witchland' }))) || (DENZOO237_KEYS.includes(k) && !denZooCast237(Object.assign({}, choice, { problem: k, place: 'zoo' }))) || (DENJUNGLE237_KEYS.includes(k) && !denJungleCast237(Object.assign({}, choice, { problem: k, place: 'jungle' }))) || (DENDINO237_KEYS.includes(k) && !denDinoCast237(Object.assign({}, choice, { problem: k, place: 'dino' }))) || (DENTOYSHOP237_KEYS.includes(k) && !denToyshopCast237(Object.assign({}, choice, { problem: k, place: 'toyshop' }))) || (DENMOON237_KEYS.includes(k) && !denMoonCast237(Object.assign({}, choice, { problem: k, place: 'moon' }))) || (DENWOBBLE237_KEYS.includes(k) && !denWobbleCast237(Object.assign({}, choice, { problem: k, place: 'planet' }))) || (DENNORTHPOLE237_KEYS.includes(k) && !denNorthpoleCast237(Object.assign({}, choice, { problem: k, place: 'northpole' }))) || (TRICKFOREST238_KEYS.includes(k) && !trickForestCast238(Object.assign({}, choice, { problem: k, place: 'forest' }))) || (TRICKFARM238_KEYS.includes(k) && !trickFarmCast238(Object.assign({}, choice, { problem: k, place: 'farm' }))) || (TRICKCASTLE238_KEYS.includes(k) && !trickCastleCast238(Object.assign({}, choice, { problem: k, place: 'castle' }))) || (TRICKPALACE238_KEYS.includes(k) && !trickPalaceCast238(Object.assign({}, choice, { problem: k, place: 'palace' }))) || (TRICKFARAWAY238_KEYS.includes(k) && !trickFarawayCast238(Object.assign({}, choice, { problem: k, place: 'faraway' }))) || (TRICKPUDDING238_KEYS.includes(k) && !trickPuddingCast238(Object.assign({}, choice, { problem: k, place: 'pudding' }))) || (TRICKMOUNTAIN238_KEYS.includes(k) && !trickMountainCast238(Object.assign({}, choice, { problem: k, place: 'mountain' }))) || (TRICKFAIRYLAND238_KEYS.includes(k) && !trickFairylandCast238(Object.assign({}, choice, { problem: k, place: 'fairyland' }))) || (TRICKGIANTLAND238_KEYS.includes(k) && !trickGiantlandCast238(Object.assign({}, choice, { problem: k, place: 'giantland' }))) || (TRICKWITCHLAND238_KEYS.includes(k) && !trickWitchlandCast238(Object.assign({}, choice, { problem: k, place: 'witchland' }))) || (TRICKJUNGLE238_KEYS.includes(k) && !trickJungleCast238(Object.assign({}, choice, { problem: k, place: 'jungle' }))) || (TRICKDINO238_KEYS.includes(k) && !trickDinoCast238(Object.assign({}, choice, { problem: k, place: 'dino' }))) || (TRICKWOBBLE238_KEYS.includes(k) && !trickWobbleCast238(Object.assign({}, choice, { problem: k, place: 'planet' }))); const ok = ks.filter(k => kit.problems[k] && probOk(k, audienceOf({ heroes: choice.heroes })) && (fitsPlace(k, choice.place, choice.naughty) || trickGrey(k) || specialGrey(k))); return ok.length ? `<p class="subhead">${g}</p>` + tiles('problem', Object.fromEntries(ok.map(k => [k, kit.problems[k]])), 'g3', ok.filter(k => trickGrey(k) || specialGrey(k))) + (g === 'Special stories' && ok.some(specialGrey) ? rowNote('The jungle story and the two-child lesson need two children. The one-child lesson needs one child. Each also needs a second grown-up, and a grown-up who might be a witch. Each Lost Teddy, Treasure Hunt, Lost Duckling, Lost Lullaby, Clever Trick, Lost Silver Bell, Making a Den, Little Lost Alien, Rain in Fairy Land Lost Duckling in a new place and Lost Teddy in a new place story needs exactly the children and grown-ups in its name. Choose them on the Who step, and the right story will open.') : '') : ''; }).join('')}${choice.place && (kit.adventurePlaces.trick || []).includes(choice.place) && !fitsPlace('trick', choice.place, choice.naughty) ? rowNote('Bertram the toad only lives where it is wet. The Clever Trick needs a stream, a river or a pond, so it can\'t happen here. Choose a baddy on the Who step, and the trick can happen here with them instead.') : ''}${choice.problem === 'treasure' ? `<h2 class="lab">Magic object</h2>${tiles('object', Object.assign({ auto: { label: 'None', emoji: '🚫' } }, kit.objects || {}), 'g3')}${choice.object && kit.objects[choice.object] && (kit.objects[choice.object].clash || []).includes(choice.problem) ? rowNote('The Treasure Hunt has a map of its own, so this choice is set aside.') : rowNote('The Treasure Hunt is the one adventure with a magic object, and there it is found in the story, with the treasure. Leave it for no magic object.')}` : ''}`,   // V4.88: the Magic object section lives here now, under the adventure it belongs to, and appears only for the Treasure Hunt (Laurence) - it stood on the Journey step until this build
         () => `${quirkRowHtml()}`,
         () => `<h2 class="lab">The ending</h2>${tiles('ending', Object.assign({ auto: { label: 'Picked for you', emoji: '🎲' } }, kit.endingsList), 'g3')}${choice.ending ? '' : rowNote('Leave it, and an ending is picked for you. Every story finishes calm and sleepy.')}`][st];
     return `<div class="top"><h1 style="font-size:22px;white-space:nowrap">${rs ? 'Change the choices' : 'Make a story'}</h1></div>
@@ -4061,12 +4765,13 @@ const LOCK225 = [
     ['rain', 'Rain in Fairy Land', '🌧️']];
 const LOCK_SHAPES225 = { '2,2': '2c2a', '2,1': '2c1a', '1,2': '1c2a', '2,0': '2c', '1,1': '1c1a', '0,2': '2a', '1,0': '1c', '0,1': '1a' };
 const LOCK_CAST231 = {   // the cast check for each family at each place (reserved guide names live in these)
-    teddy: { beach: o => teddyCast187(o) }, treasure: { beach: o => treasureCast189(o) },
+    teddy: { beach: o => teddyCast187(o), forest: o => teddyForestCast232(o), farm: o => teddyFarmCast232(o), castle: o => teddyCastleCast232(o), palace: o => teddyPalaceCast232(o), faraway: o => teddyFarawayCast232(o), pudding: o => teddyPuddingCast232(o), mountain: o => teddyMountainCast232(o) },   // V4.232/V4.233: all seven Teddy places checked and offered
+    treasure: { beach: o => treasureCast189(o), river: o => treasureRiverCast234(o), forest: o => treasureForestCast234(o), farm: o => treasureFarmCast234(o), castle: o => treasureCastleCast234(o), palace: o => treasurePalaceCast234(o), faraway: o => treasureFarawayCast234(o), pudding: o => treasurePuddingCast234(o), mountain: o => treasureMountainCast234(o), fairyland: o => treasureFairylandCast235(o), giantland: o => treasureGiantlandCast235(o), witchland: o => treasureWitchlandCast235(o), zoo: o => treasureZooCast235(o), jungle: o => treasureJungleCast235(o), dino: o => treasureDinoCast235(o), toyshop: o => treasureToyshopCast235(o), moon: o => treasureMoonCast235(o), space: o => treasureSpaceCast235(o), planet: o => treasureWobbleCast235(o), northpole: o => treasureNorthpoleCast235(o) },   // V4.236: batches 1-4 checked by Claude, all 19 places offered (place index checked:true)
     duckling: { river: o => ducklingCast208(o), forest: o => forestCast225(o), castle: o => castleCast225(o),
         farm: o => farmCast226(o), palace: o => palaceCast226(o), faraway: o => farawayCast230(o),
         pudding: o => puddingCast230(o), mountain: o => mountainCast230(o) },
-    lullaby: { river: o => lullabyCast210(o) }, trick: { river: o => trickCast212(o) },
-    bell: { forest: o => bellCast214(o) }, den: { forest: o => denCast218(o) },
+    lullaby: { river: o => lullabyCast210(o) }, trick: { river: o => trickCast212(o), forest: o => trickForestCast238(o), farm: o => trickFarmCast238(o), castle: o => trickCastleCast238(o), palace: o => trickPalaceCast238(o), faraway: o => trickFarawayCast238(o), pudding: o => trickPuddingCast238(o), mountain: o => trickMountainCast238(o), fairyland: o => trickFairylandCast238(o), giantland: o => trickGiantlandCast238(o), witchland: o => trickWitchlandCast238(o), jungle: o => trickJungleCast238(o), dino: o => trickDinoCast238(o), planet: o => trickWobbleCast238(o) },   // V4.239: thirteen places checked by Claude, all offered with river (place index checked:true)
+    bell: { forest: o => bellCast214(o) }, den: { forest: o => denCast218(o), river: o => denRiverCast237(o), farm: o => denFarmCast237(o), castle: o => denCastleCast237(o), palace: o => denPalaceCast237(o), faraway: o => denFarawayCast237(o), pudding: o => denPuddingCast237(o), mountain: o => denMountainCast237(o), fairyland: o => denFairylandCast237(o), giantland: o => denGiantlandCast237(o), witchland: o => denWitchlandCast237(o), zoo: o => denZooCast237(o), jungle: o => denJungleCast237(o), dino: o => denDinoCast237(o), toyshop: o => denToyshopCast237(o), moon: o => denMoonCast237(o), planet: o => denWobbleCast237(o), northpole: o => denNorthpoleCast237(o) },   // V4.239: seventeen places checked by Claude, all offered with forest (place index checked:true)
     alien: { river: o => alienCast220(o) }, rain: { fairyland: o => rainCast223(o) } };
 const lockFam225 = f => LOCK225.find(x => x[0] === f) || null;
 const lockIndex231 = f => (MODES[S.mode].kit.placeIndex231 || {})[f] || {};
@@ -4183,6 +4888,62 @@ function tellStory() {
     if (FARAWAY230_KEYS.includes(choice.problem) && !farawayCast230(choice)) { toast('That Lost Duckling story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.230
     if (PUDDING230_KEYS.includes(choice.problem) && !puddingCast230(choice)) { toast('That Lost Duckling story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.230
     if (MOUNTAIN230_KEYS.includes(choice.problem) && !mountainCast230(choice)) { toast('That Lost Duckling story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.230
+    if (TEDDYFOREST232_KEYS.includes(choice.problem) && !teddyForestCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TEDDYFARM232_KEYS.includes(choice.problem) && !teddyFarmCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TEDDYCASTLE232_KEYS.includes(choice.problem) && !teddyCastleCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TEDDYPALACE232_KEYS.includes(choice.problem) && !teddyPalaceCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TEDDYFARAWAY232_KEYS.includes(choice.problem) && !teddyFarawayCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TEDDYPUDDING232_KEYS.includes(choice.problem) && !teddyPuddingCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TEDDYMOUNTAIN232_KEYS.includes(choice.problem) && !teddyMountainCast232(choice)) { toast('That Lost Teddy story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.232
+    if (TREASURERIVER234_KEYS.includes(choice.problem) && !treasureRiverCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREFOREST234_KEYS.includes(choice.problem) && !treasureForestCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREFARM234_KEYS.includes(choice.problem) && !treasureFarmCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASURECASTLE234_KEYS.includes(choice.problem) && !treasureCastleCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREPALACE234_KEYS.includes(choice.problem) && !treasurePalaceCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREFARAWAY234_KEYS.includes(choice.problem) && !treasureFarawayCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREPUDDING234_KEYS.includes(choice.problem) && !treasurePuddingCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREMOUNTAIN234_KEYS.includes(choice.problem) && !treasureMountainCast234(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.234
+    if (TREASUREFAIRYLAND235_KEYS.includes(choice.problem) && !treasureFairylandCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREGIANTLAND235_KEYS.includes(choice.problem) && !treasureGiantlandCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREWITCHLAND235_KEYS.includes(choice.problem) && !treasureWitchlandCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREZOO235_KEYS.includes(choice.problem) && !treasureZooCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREJUNGLE235_KEYS.includes(choice.problem) && !treasureJungleCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREDINO235_KEYS.includes(choice.problem) && !treasureDinoCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASURETOYSHOP235_KEYS.includes(choice.problem) && !treasureToyshopCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREMOON235_KEYS.includes(choice.problem) && !treasureMoonCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASURESPACE235_KEYS.includes(choice.problem) && !treasureSpaceCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASUREWOBBLE235_KEYS.includes(choice.problem) && !treasureWobbleCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (TREASURENORTHPOLE235_KEYS.includes(choice.problem) && !treasureNorthpoleCast235(choice)) { toast('That Treasure Hunt story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.235
+    if (DENRIVER237_KEYS.includes(choice.problem) && !denRiverCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENFARM237_KEYS.includes(choice.problem) && !denFarmCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENCASTLE237_KEYS.includes(choice.problem) && !denCastleCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENPALACE237_KEYS.includes(choice.problem) && !denPalaceCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENFARAWAY237_KEYS.includes(choice.problem) && !denFarawayCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENPUDDING237_KEYS.includes(choice.problem) && !denPuddingCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENMOUNTAIN237_KEYS.includes(choice.problem) && !denMountainCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENFAIRYLAND237_KEYS.includes(choice.problem) && !denFairylandCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENGIANTLAND237_KEYS.includes(choice.problem) && !denGiantlandCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENWITCHLAND237_KEYS.includes(choice.problem) && !denWitchlandCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENZOO237_KEYS.includes(choice.problem) && !denZooCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENJUNGLE237_KEYS.includes(choice.problem) && !denJungleCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENDINO237_KEYS.includes(choice.problem) && !denDinoCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENTOYSHOP237_KEYS.includes(choice.problem) && !denToyshopCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENMOON237_KEYS.includes(choice.problem) && !denMoonCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENWOBBLE237_KEYS.includes(choice.problem) && !denWobbleCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (DENNORTHPOLE237_KEYS.includes(choice.problem) && !denNorthpoleCast237(choice)) { toast('That Making a Den story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.237
+    if (TRICKFOREST238_KEYS.includes(choice.problem) && !trickForestCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKFARM238_KEYS.includes(choice.problem) && !trickFarmCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKCASTLE238_KEYS.includes(choice.problem) && !trickCastleCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKPALACE238_KEYS.includes(choice.problem) && !trickPalaceCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKFARAWAY238_KEYS.includes(choice.problem) && !trickFarawayCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKPUDDING238_KEYS.includes(choice.problem) && !trickPuddingCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKMOUNTAIN238_KEYS.includes(choice.problem) && !trickMountainCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKFAIRYLAND238_KEYS.includes(choice.problem) && !trickFairylandCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKGIANTLAND238_KEYS.includes(choice.problem) && !trickGiantlandCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKWITCHLAND238_KEYS.includes(choice.problem) && !trickWitchlandCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKJUNGLE238_KEYS.includes(choice.problem) && !trickJungleCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKDINO238_KEYS.includes(choice.problem) && !trickDinoCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
+    if (TRICKWOBBLE238_KEYS.includes(choice.problem) && !trickWobbleCast238(choice)) { toast('That Clever Trick story needs exactly the children and grown-ups in its name. Choose them first.'); makeStep = 2; return go('build'); }   // V4.238
     if (SPECIAL183.includes(choice.problem) && !specialCast183(choice)) { toast(choice.problem === 'firstlessonone' ? 'That story needs one child, a second grown-up, and a grown-up who might be a witch. Choose them first.' : 'That story needs two children, a second grown-up, and a grown-up who might be a witch. Choose them first.'); makeStep = 2; return go('build'); }   // V4.183/V4.186: no wrong cast, and no silent swap
     { const st225 = buildStoryChecked(choice); if (!st225) { toast(LOCK_FAIL225); makeStep = 2; return go('build'); } cur = st225; } countStory(); remember(cur);
     if (cur.plan) { const keep = makeStep, adv225 = choice.adv; choiceFromStory(cur); choice.adv = adv225; lockSync225(); makeStep = keep; }   // V0.85: Make now holds exactly what this story used
@@ -4213,7 +4974,7 @@ const storyText = s => s.title + '\n\n' + s.paras.join('\n\n');
 function parentNote(s) {
     if (!s || !s.plan || s.edited || s.kind === 'classic') return '';
     const notes = (MODES[S.mode].kit.lifeStock || {}).notes128; if (!notes) return '';
-    if (TEDDY187_KEYS.includes(s.plan.problem) || TREASURE189_KEYS.includes(s.plan.problem) || DUCKLING208_KEYS.includes(s.plan.problem) || LULLABY210_KEYS.includes(s.plan.problem) || TRICK212_KEYS.includes(s.plan.problem) || BELL214_KEYS.includes(s.plan.problem) || DEN218_KEYS.includes(s.plan.problem) || ALIEN220_KEYS.includes(s.plan.problem) || RAIN223_KEYS.includes(s.plan.problem) || FOREST225_KEYS.includes(s.plan.problem) || CASTLE225_KEYS.includes(s.plan.problem) || FARM226_KEYS.includes(s.plan.problem) || PALACE226_KEYS.includes(s.plan.problem) || FARAWAY230_KEYS.includes(s.plan.problem) || PUDDING230_KEYS.includes(s.plan.problem) || MOUNTAIN230_KEYS.includes(s.plan.problem)) {   // V4.187/V4.189/V4.208/V4.210/V4.212: the mill stories carry their own note
+    if (TEDDY187_KEYS.includes(s.plan.problem) || TREASURE189_KEYS.includes(s.plan.problem) || DUCKLING208_KEYS.includes(s.plan.problem) || LULLABY210_KEYS.includes(s.plan.problem) || TRICK212_KEYS.includes(s.plan.problem) || BELL214_KEYS.includes(s.plan.problem) || DEN218_KEYS.includes(s.plan.problem) || ALIEN220_KEYS.includes(s.plan.problem) || RAIN223_KEYS.includes(s.plan.problem) || FOREST225_KEYS.includes(s.plan.problem) || CASTLE225_KEYS.includes(s.plan.problem) || FARM226_KEYS.includes(s.plan.problem) || PALACE226_KEYS.includes(s.plan.problem) || FARAWAY230_KEYS.includes(s.plan.problem) || PUDDING230_KEYS.includes(s.plan.problem) || MOUNTAIN230_KEYS.includes(s.plan.problem) || TEDDY232_KEYS.includes(s.plan.problem) || TREASURE234_KEYS.includes(s.plan.problem) || TREASURE235_KEYS.includes(s.plan.problem) || DEN237_KEYS.includes(s.plan.problem) || TRICK238_KEYS.includes(s.plan.problem)) {   // V4.187/V4.189/V4.208/V4.210/V4.212: the mill stories carry their own note
         const tomorrow187 = notes['tomorrow_' + s.plan.problem];
         return [notes[s.plan.problem], tomorrow187 ? 'Save questions for tomorrow. If you read it again then, ask: "' + tomorrow187 + '"' : ''].filter(Boolean).join(' ');
     }
@@ -4614,6 +5375,11 @@ function aiFacts(s) {
     if (FARAWAY230_KEYS.includes(p.problem)) L.push('The Lost Duckling in Faraway Land written by Claude for this cast shape and checked cold by Muse, exactly as drawn: golden door in the garden hedge shut both ways, premise and tour places introduced before wants, every want paid off - slide down Sparkly Hill, Rainbow Bridge crossed, sparkles counted to four thousand and nine only where the grown-up is Gina and seen otherwise, Singing Trees heard; looking after said once; Mr Topsy met with his hat back to front, saying everything the wrong way round at every stop, shallow corrected to deep at the hazard, locked gate pushed open, hat turned right way for the datum then back to front again, proverb there is no place like home said right once at the goodbye, hello at leaving; duckling hiding under a big flat leaf put down on the grass, search first tour after, waddle refrain three times with the third changed after the reunion and seven counted; failed calling and leaf pile; striped feather put back where found, second feather untouched, webbed footprints with one unexplained click making them shimmer, six little sets counted only where the grown-up is Gina, toes pointing the way; signpost Mummy and Rainbow Bridge with a longing look and Rainbow Bridge can wait, honestly crossed on the tour; footprints stop at the thistle hedge, duckling prints vanishing through the low tunnel; datum from Mr Topsy before the hero idea; tired duckling carried through the tunnel, gate shut behind them; Mummy explains signpost loop, tunnel and flight over the hedge; tour signs Lily Pond, Sparkly Hill, Rainbow Bridge and Singing Trees read aloud with a named reader, leaf left at the bottom of the hill; guide leads back past the signpost and through the golden door, goodbye in person; whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina stock and incidental counting stand only where the grown-up is Gina.');   // V4.230
     if (PUDDING230_KEYS.includes(p.problem)) L.push('The Lost Duckling in Pudding Land written by Claude for this cast shape and checked cold by Muse, exactly as drawn: chocolate door in the garden hedge shut both ways, baking smell through the opening door, premise and tour places introduced before wants, every want paid off - roll down Jelly Hill, jump on the Marshmallow Heap, waffle squares counted to forty-eight only where the grown-up is Gina and seen otherwise, custard tasted; looking after said once; Mrs Crumble met with white apron and wooden spoon tucked in her apron pocket, tasting everything with a licked finger, needs a little more sugar at every stop including the Marshmallow Heap, custard perfect for once at the last stop, spoon wiped and put back before the handshake; duckling hiding under an upturned pudding bowl set down beside the door, search first tour after, waddle refrain three times with the third changed after the reunion and seven counted; striped feather put back where found, second feather untouched, prints in soft brown sugar with one unexplained click making them shimmer, six little sets counted only where the grown-up is Gina, toes pointing the way; rock signpost Mummy and Marshmallow Heap with a longing look and Marshmallow Heap can wait, honestly jumped on during the tour; warm deep Custard River hazard warned in place, custard is for pudding not for paddling, duckling in the middle of the path; footprints stop at the liquorice hedge, duckling prints vanishing through the gap; datum from Mrs Crumble, flat lemonade where the water is quiet, before the hero idea; tired duckling carried through the gingerbread gate, gate shut behind them; Mummy explains signpost loop, gap and flight over the hedge; tour signs Lemonade Pond, Jelly Hill, Marshmallow Heap and Waffle Bridge read aloud with a named reader, custard tasted at the bank at the end of the bridge; guide leads back past the signpost and through the chocolate door, goodbye in person; tea where nobody is very hungry; whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina stock and incidental counting stand only where the grown-up is Gina.');   // V4.230
     if (MOUNTAIN230_KEYS.includes(p.problem)) L.push('The Lost Duckling at the mountain lake written by Claude for this cast shape and checked cold by Muse, exactly as drawn: little red train with tickets bought shown pocketed and shown again, climbed aboard and out at both ends, premise and tour places introduced before wants, every want paid off - echo heard, eagle seen, steps counted to ninety-nine only where the grown-up is Gina and seen otherwise; looking after said once; Ranger Ross met at his hut by the top station, onwards and upwards whichever way he is going, down his steps, over the rocks, led downhill, at the waterfall and at the train, rucksack taken off at the station; duckling hiding under the upturned wheelbarrow set upright beside the hut, search first tour after, waddle refrain three times with the third changed after the reunion and seven counted; striped feather put back where found, second feather untouched, prints in boggy ground with one unexplained click making them shimmer, six little sets counted only where the grown-up is Gina, toes pointing the way; signpost Mummy and Echo Rocks with a longing look and Echo Rocks can wait, honestly visited on the tour; steep edge hazard keep close to the rocks, duckling in the middle of the path; footprints stop at the fallen rocks, duckling prints vanishing through the gap; datum from Ranger Ross before the hero idea; tired duckling tucked under one arm over the rocks, everybody holding on; Mummy explains signpost loop, gap and flight over the rocks; tour signs Mountain Lake, Echo Rocks, Eagle Rock and Waterfall read aloud with a named reader, steps climbed by everybody and down again; guide leads back over the rocks and past the signpost to the station, goodbye in person on the platform; hot soup at home; whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina stock and incidental counting stand only where the grown-up is Gina.');   // V4.230
+    if (TEDDY232_KEYS.includes(p.problem)) L.push('Lost Teddy in a new place written by Claude for this cast shape and checked cold by Muse, exactly as drawn: premise and promised tour before wants, every want introduced and paid off, looking after said once with clear roles, guide met as promised and leading the search and the tour, goodbye in person; Sam says Teddy until told his name is Mr Buttons, then repeats it; refrain Who\'s got Mr Buttons in their house? kept exactly as Laurence ruled, never corrected; clues fair, footprints and signpost deciding the way, datum before the hero idea, hands and objects accounted for in the dance and at the ice creams; the guide is seen at the ice creams with an ice cream of their own, as Laurence ruled; Sam\'s parents planted in the long ice-cream queue and agreeing tomorrow; whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina stock and incidental counting stand only where the grown-up is Gina.');   // V4.232
+    if (TRICK238_KEYS.includes(p.problem)) L.push('Clever Trick in a new place written by Claude for this cast shape and checked cold by Muse, exactly as drawn: premise, promised guide and both wants before the journey, both wants paid beyond the bridge and at tea, looking after said once with clear roles, guide met as promised with the running joke consistent to the goodbye in person; tour, signpost with longing and tonight way taken, walking song three times with the third changed to home, Bertram polite asks, NO then NO even louder, tiptoe stopped, pantomime hint from a grown-up or the guide, dress call and half-twirl stopped for no clapping, guide teatime datum before the clap idea, basket set down for free hands and picked up again, twirl into the wet stuff over one eye, crossing still clapping, behind-you shout, encore and a show needs an audience, one unexplained finger click beside the sight, picking into the tub with lid accounted for and carried home, guide leading back, Bertram waving them through, proverb and goodbye in person, whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina counted picking stands only where the grown-up is Gina; any other grown-up watches them go in carefully and speaks no count.');   // V4.238
+    if (DEN237_KEYS.includes(p.problem)) L.push('Making a Den in a new place written by Claude for this cast shape and checked cold by Muse, exactly as drawn: premise and promised guide before wants, door and unexpected wants introduced and paid off inside the finished den, looking after said once with clear roles, guide met as promised with the running joke consistent to the goodbye in person; tour, signpost with longing and tonight way taken, materials shown then gathered or fetched, building song three times with the third whispered inside and changed to we built, first den falling from a weak piece, silence, guide lesson, rally to build a better one, every piece tested and replacements accounted for, one unexplained finger click beside the tiny lights in the rebuilt den, whole party snuggled inside and felt like home, wanting to sleep in the den and another night when everyone has been told where children are there, guide leading back and goodbye in person, whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina counting want, count and payoff stand only where the grown-up is Gina; any other grown-up wants to check every one and checks them.');   // V4.237
+    if (TREASURE235_KEYS.includes(p.problem)) L.push('Treasure Hunt in a new place written by Claude for this cast shape and checked cold by Muse, exactly as drawn: premise and promised tour before wants, unexpected and unusual wants introduced and paid off at the note, looking after said once with clear roles, guide met as promised with the running joke consistent to the goodbye in person; bottle, map with one clue under the drawing, ten steps in a stated direction, second clue painted under the heavy thing, four cool quiet look-alike spots, refrain read then sung back then sung to the map with one unexplained click beside the shimmering dots, signpost with longing and tonight way taken, X spotted by the second role, digging with bag map sack and hands accounted for, chest key music box note and coins two each for everybody present including the guide, changed refrain, dance and picnic, packing with empty chest left, whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina stock and incidental counting stand only where the grown-up is Gina.');   // V4.235
+    if (TREASURE234_KEYS.includes(p.problem)) L.push('Treasure Hunt in a new place written by Claude for this cast shape and checked cold by Muse, exactly as drawn: premise and promised tour before wants, unexpected and unusual wants introduced and paid off at the note, looking after said once with clear roles, guide met as promised with the running joke consistent to the goodbye in person; bottle, map with one clue under the drawing, ten steps in a stated direction, second clue painted under the heavy thing, four cool quiet look-alike spots, refrain read then sung back then sung to the map with one unexplained click beside the shimmering dots, signpost with longing and tonight way taken, X spotted by the second role, digging with bag map sack and hands accounted for, chest key music box note and coins two each for everybody present including the guide, changed refrain, dance and picnic, packing with empty chest left, whispered magic where a grown-up stands and wondering where nobody stands; goodnight last. The corrected original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces. Gina stock and incidental counting stand only where the grown-up is Gina.');   // V4.234
     if (TREASURE189_KEYS.includes(p.problem)) L.push('Treasure Hunt rewritten fresh as a whole story for this cast shape, exactly as drawn: the beach telling with Mr Claws - picturesque town close to the sea, motor boat phut phut phut or the walk to the beach, Mr Claws on his summer holiday, big tummy, huge white beard, Ho ho ho, no long nails, lots of holidays and always very busy in December, and December is never explained; Gina known him right back to when she was a maybe, maybe never baby, nobody explains; cliffs and gulls eggs safe, rock pools with Clem the real crab who says nothing, Kerry\'s Ice Cream Shop, sand castles like miniature palaces, rubbish picked up, green cloudy bottle with a cork, treasure map with clues, the grown-up reads the X words before anybody sings them, refrain sung three times with the third changed, count ten steps from Kerry\'s towards the sea, big pebble heaved aside by Mr Claws, somewhere cool and quiet, four caves, singing wakes the shimmering dots, one finger click beside the magic where a grown-up stands, signpost signs Treasure and Sandy Cove, cave mouth shaped like an X, rowing boat with a big red X and an arrow pointing down, dripping water, digging with hands, treasure chest, golden key, chocolate coins, music box, note in the lid please share what\'s in my treasure chest, sharing done properly, Ho ho ho dance, home to feed the animals, some animals that are very dear to him and dear/deer never pointed at, pink sky, harbour lights, whispered where did the magic come from, goodnight last. The fresh original for this shape is the standard: keep its smoothness and scene order, fitted to the cast, never flattened back into pieces, never a person added or taken away. In the two-children two-grown-ups shape after the V4.195 clean loop: no unused homework or loved-children stock, no queue, rubbish goes in Mr Claws\' sack and the empty bottle with it, geography walks back towards the boat then on to Kerry\'s, the second clue is painted under the pebble, maps answer a song before the singing again, the rowing boat had been pulled up, digging is beside the boat, one coin each and every coin pocketed, towels map music box and golden key packed, Mr Claws parts at the path, the boat is tied and untied and pushed off, both grown-ups tuck in, sweet dreams and goodnight have speakers. After Laurence\'s V4.196 comments the opening names the two adults in the house first, then the friend of the family who arranged the beach tour, then that grown-up\'s description; the children want something unexpected and something unusual, never everything in its right order or a shared day announced as a want. In the two-children one-grown-up shape rewritten from scratch in V4.197 there is one adult in the house and looking after is said once only, never doubled; the grown-up keeps the motor boat, packs and carries the beach bag, and stays present to the goodnight. After Claude\'s V4.197 check: Mr Claws is introduced before he is used, the map carries one clue under the drawing and the second clue is painted under the pebble, the beach bag is set down in the cave and unpacked for towels and sandwiches, the chest note is packed with the map, a visiting grown-up came that morning and stays for tea while Mum or Dad lives with the children and makes drinks, life jackets are said once, the bottle is handed over before it is opened, and eight coins are counted out two each. After Claude\'s V4.198 check (no mistakes, two wording points): a beach tour is arranged, never the beach tour before the tour is mentioned, with no guided-tour repeat after it, and the goodnight is whispered, matching the sweet dreams whisper before it. In the one-child two-grown-ups and two-children-alone shapes written fresh in V4.200, Mr Claws is introduced before he is used, looking after is said once, the child or children want something unexpected and something unusual, the map carries one clue under the drawing and the second clue is painted under the pebble, the beach bag is set down and unpacked, the chest note is packed, coins are counted two each and pocketed, and no paragraph starts with Next twice running. After Claude\'s V4.200 corrections, checked cold by Muse: the bottle is handed over before the child asks for it to be opened, a lone singer says I will sing the words again, both grown-ups whisper at bedtime, the map paper goes into the hand that holds the map, the child who carried nothing carries the music box home under one arm after the coins are pocketed so a hand stays free to wave, the box rests on the kitchen table through tea and is fetched at bedtime with the golden key handed over, a child who cannot know what animals Mr Claws has says so, and the goodnight stands inside the whisper. After Claude\'s V4.202 corrections to the remaining four shapes, checked cold by Muse: in two grown-ups the house is the second grown-up\'s, the first had come there that morning and they had been friends for years, and only the grown-up who did not read the words sings them back; a lone child or lone grown-up who read the words sings them, never sings them back, holds the map where Mr Claws can see it, and they both pocket their coins; a lone child wonders at bedtime instead of asking and answering herself, and Mr Claws is named as the speaker of the come-back line; a lone grown-up smiles at Mr Claws\' ordinary short nails because people always expected long ones, asks how long they have known each other with the maybe remembered by both, and thinks about the dear animals with nobody there to see the finger to her lips. After Claude\'s V4.203 check (no mistakes, one wording point): in the one-child shape the music box plays while her eyes close, then as she drifts off she wonders what animals Mr Claws had - never her eyes closed twice in a row. After Laurence said fix the earlier Treasure shapes: in two children two grown-ups the first grown-up arranged the tour and the second grown-up is looking after the children and has the boat, looking after said once only with clear roles; no two tour paragraphs in a row begin with Next; whispered never stands three times in the last paragraph - sweet dreams and goodnight are joined where one person says both, and where both grown-ups whisper the magic answer is said softly; the bottle is handed over before it is opened. After Claude\'s check of all eight V4.205 shapes (seven clean), the two-children two-grown-ups shape matches the others: Mr Claws is introduced before he is used and a beach tour is arranged, life jackets are said once, the beach bag sits at their feet, is carried up the sand, set down in the cave, unpacked for towels and sandwiches and packed with the note and empty coin bag while the empty chest stays, the cork goes in the sack, the map carries one clue under the drawing, ten coins are counted two each under the sentence cap, and both grown-ups whisper the goodnight. After Claude\'s V4.206 check (no mistakes, one wording point): the coins are counted in one sentence in every shape - there were N coins, two each for the cast and Mr Claws - never there were twice in a row.');   // V4.189; V4.195 clean loop
     if (p.problem === 'firstlessonone') L.push('The First Lesson for one child, exactly as drawn: twenty-five years on, the one child grown up, the witch unchanged, basic witch skills in an empty classroom with one chair facing the table. POP and Mr Buttons is back, POP POP POP and three more loved lost toys, every one of them the one child\'s own. Here, and only here, the witch explains Easys: easy come, easy go, they come easily and they go easily, no wand needed to disappear or return, Easys do what they want. The child tries the pencil, then the apple, and asks, "Can people be Easys too?" The witch does not answer. The grown-up lost in the jungle returns last, wand POP and finger click together, and the witch whispers, "Perhaps it was a witch." Keep all of that; never add a second child, never explain the Easy in any childhood story. The one-child original is the standard (V4.186 mill): a young woman, a little girl, one chair, the pencil rolling towards the witch, the witch counting with her, a man appeared before he is named - fitted to the cast, never flattened.');   // V4.186
     if (p.problem === 'teddy' && p.place === 'beach') L.push('Beach teddy, exactly as drawn: Sam\'s dad says this is our rowing boat and the grown-up points out their motor boat; the ice-cream shop is just a short walk away; the shopkeeper finally understands and pours sprinkles all over the ice-cream; on the way back the signpost says Sandy Cove one way and Motor Boat (or Home) the other, with no swapped signs and no footprints business there, and the grown-up follows the sign to the motor boat; at the close the children are tired, the teddy is safe, the grown-up gives them a big hug and puts them to bed, and the first child cuddles the teddy falling asleep. Keep all of that; never restore a swapped-signpost or footprints ending here.');   // V4.167 Laurence teddy notes
