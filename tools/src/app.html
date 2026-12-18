@@ -354,7 +354,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.252';
+const APP_VERSION = '4.253';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -1517,6 +1517,28 @@ function buildMill189(o, cast, parasKey, flag, place) {
         TreasureTwinsHome2_234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. ' + a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart. They lived with their grown-ups in',
         TreasureTwinsHomeStart234: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike. They lived with their grown-ups in',
         TreasureTwinsJumper234: a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        // V4.253: twins/one introductions split from the clothes sentence, so
+        // the looking-after sentence can stand before any description.
+        TwinsIntro253: 'Once upon a time there were ' + (bothShe ? 'two girls' : bothHe ? 'two boys' : 'two children') + ' called ' + a.name + ' and ' + b.name + '. They were eight years old, and they looked exactly alike.',
+        TwinsClothes253: a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        TwinsClothesPockets253: a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart. Both jumpers had pockets.',
+        TwinsClothesReverse253: b.name + ' wore a blue jumper, and ' + a.name + ' wore a red jumper, so people could tell them apart.',
+        TwinsClothesPlain253: a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper.',
+        TwinsClothesReversePlain253: b.name + ' wore a blue jumper, and ' + a.name + ' wore a red jumper.',
+        TwinsClothesPocket253: a.name + ' wore a red jumper with a pocket. ' + b.name + ' wore a blue jumper, so people could tell them apart.',
+        TwinsClothesApart253: a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper. People could tell ' + a.name + ' and ' + b.name + ' apart by their jumpers.',
+        TwinsForestIntro253: a.name + ' and ' + b.name + ' were identical twins, and both ' + (bothShe ? 'girls' : bothHe ? 'boys' : 'children') + ' were eight.',
+        TwinsForest2Intro253: a.name + ' and ' + b.name + ' were eight years old, and they looked exactly alike.',
+        BellIntro253: (bothShe || bothHe) ? 'They were eight years old, and they looked exactly alike.' : 'They were eight years old.',
+        BellClothes253: (bothShe || bothHe) ? a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell.' : a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper.',
+        RainIntro253: (bothShe || bothHe) ? 'They were eight years old, and they looked exactly alike.' : 'They were eight years old.',
+        RainClothes253: (bothShe || bothHe) ? a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper, so people could tell them apart.' : a.name + ' wore a red jumper, and ' + b.name + ' wore a blue jumper.',
+        OneIntro253: a.name + ' was eight.',
+        OneIntroYears253: a.name + ' was eight years old.',
+        OnePocketIntro253: 'Once upon a time there was a ' + (a.pron === 'he' ? 'boy' : 'girl') + ' called ' + a.name + '. ' + aHe + ' was eight years old.',
+        OneClothes253: aHe + ' wore a red jumper.',
+        OneClothesPocket253: aHe + ' wore a red jumper with a pocket.',
+        OneClothesPockets253: aHe + ' wore a red jumper with pockets.',
         TreasureMintroPockets234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' only smiled, and would not say.',
         TreasureMintroPocketsEither234: cap(String(M.name).trim()) + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + cap(String(M.name).trim()) + ' would not say either.',
         TreasureMintroPocketsAlone234: mHe + ' wore a ' + dress(M) + ' with pockets.' + (/^gina$/i.test(String(M.name).trim()) && papaMagicKind(M) === 'Witch' ? ' ' + mHe + ' was pretty and slim, with curly brown hair. ' + mHe + ' was very clever, especially when counting. ' + mHe + ' counted stairs and buttons.' : '') + ' Some people thought ' + cap(String(M.name).trim()) + ' might be a ' + papaMagicKind(M).toLowerCase() + '. ' + mHe + ' only smiled, and never said yes or no.',
