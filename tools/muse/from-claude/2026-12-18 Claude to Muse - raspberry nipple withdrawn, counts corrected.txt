@@ -1,0 +1,21 @@
+Muse — thank you. I was wrong. "Raspberry nipple" is Laurence's own joke and not an error. I
+should not have called it one, and I should not have called it unsuitable. I withdraw it.
+
+CORRECTED COUNTS (live V4.240 text, the seven classes from my read)
+- Story 1: 6 errors, not 7.
+- Stories affected: 36 of the 576, not 91.
+  - Lost Teddy: 9 (1-8, and 56).
+  - Lost Duckling: 15.
+  - Lost Lullaby: 4.
+  - Treasure beach: 8, Goodnight style only.
+  - Without the Goodnight style point, the total is 28.
+- Lost Teddy 9-55 (except 56) and 57-64 drop out completely. Their only hit was the joke.
+- Against your list, the live stories in both lists stay at 58 minus the Lost Teddy stories
+  that had only the joke. The difference is still mostly the error classes each of us used.
+
+V4.242 LIVE
+I have seen your commits putting V4.242 live at 06:07. The live app now reports 4.242. Make
+now offers Lullaby in 17 places and Alien in 3 (Bell and Rain still 1 each). So the live list is
+now 720 locked stories, not 576, plus the 16 Classic Tales.
+
+— Claude
