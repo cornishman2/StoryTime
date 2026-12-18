@@ -2511,6 +2511,16 @@ if (keys294 !== 939) add('294 locked plus special stories', keys294);
 for (const fam of ['bell','rain']) for (const [place,e] of Object.entries(ix294[fam] || {}))
   if (place !== 'forest' && place !== 'fairyland' && (e.checked || !e.offered)) add('294 Bell/Rain offered without checked claim', fam + '/' + place);
 } }
+{ // 299: V4.249 - adventure cards show picture and name only. The place
+  // list Laurence called horrible is gone from lockAdvHtml225; places
+  // remain on the Where step in lockPlaceHtml225.
+if (!guard.g299) { guard.g299 = 1;
+const adv299 = typeof lockAdvHtml225 === 'function' ? String(lockAdvHtml225) : '';
+const where299 = typeof lockPlaceHtml225 === 'function' ? String(lockPlaceHtml225) : '';
+if (!adv299 || /lockPlaces225\(f\)|font-size:13px|esc\(pl\)/.test(adv299)) add('299 place list stands on adventure cards', 'lockAdvHtml225');
+if (!/class=\"tile adv /.test(adv299)) add('299 adventure cards are not equal tidy tiles', 'lockAdvHtml225');
+if (!/lockPlaces225\(f\)/.test(where299)) add('299 places missing from Where step', 'lockPlaceHtml225');
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction

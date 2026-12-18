@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.248';
+const APP_VERSION = '4.249';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5291,8 +5291,7 @@ function lockTogglePapa225() {
     choice.papa = !choice.papa; lockSync225(); render();
 }
 function lockAdvHtml225() {
-    const t = LOCK225.map(([f, label, emoji]) => { const pl = lockPlaces225(f).map(p => lockIndex231(f)[p].label).join(', ');
-        return `<button class="tile ${choice.adv === f ? 'on' : ''}" onclick="lockChooseAdv225('${f}')">${choice.adv === f ? '<span class="tick small">✓</span>' : ''}<span class="e">${emoji}</span><span>${esc(label)}</span><span style="display:block;font-size:13px;color:var(--soft);margin-top:2px">${esc(pl)}</span></button>`; }).join('');
+    const t = LOCK225.map(([f, label, emoji]) => `<button class="tile adv ${choice.adv === f ? 'on' : ''}" onclick="lockChooseAdv225('${f}')">${choice.adv === f ? '<span class="tick small">✓</span>' : ''}<span class="e">${emoji}</span><span>${esc(label)}</span></button>`).join('');
     return `<h2 class="lab">Which adventure?</h2>${rowNote('Choose an adventure. The three special stories need the cast named on the Who step.')}<div class="grid g3">${t}</div>`;
 }
 function lockPlaceHtml225() {
