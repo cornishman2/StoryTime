@@ -5733,7 +5733,7 @@ const KIT_LITTLE = {
             part: "Holding the bridge?",
             paras183: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea. But this story happened far away from home.",
-                "{L} had taken them to see a jungle waterfall. {W} had come too. {Wrelation} {WHe} had promised to help look after them. {WHe} wore a {Wdress} and strong boots. Some people thought {Whe} might be a witch. {W} would not say, but magic seemed to follow {Whim}.",
+                "{L} was looking after {A} and {B}. {W} had come too. {Wrelation} {WHe} wore a {Wdress} and strong boots. Some people thought {Whe} might be a witch. {W} would not say, but magic seemed to follow {Whim}. {L} had taken them to see a jungle waterfall.",
                 "The jungle was hot and green and noisy. Monkeys shouted in the trees. Bright birds flashed between the leaves. The path smelled of rain and warm earth.",
                 "{L} carried the map. {A} carried the water bottle. {B} carried a notebook for drawing anything interesting. {W} carried sandwiches, because explorers get hungry.",
                 "They crossed a rope bridge over a deep gorge. Far below them, a river rushed between the rocks. The bridge swayed as they walked. \"Hold tight,\" said {L}. \"Look up. One step at a time.\"",
@@ -5853,8 +5853,8 @@ const KIT_LITTLE = {
             paras187: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea.",
                 "{A} had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. {AHe} took him almost everywhere.",
-                "On Saturday morning, {M} and {P} were taking {A} and {B} to the beach in the motor boat. {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.",
-                "{P} wore a {Pdress} and carried the life jackets. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. {P} wore a {Pdress} and carried the life jackets. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "On Saturday morning, {M} and {P} were taking {A} and {B} to the beach in the motor boat.",
                 "{B} had been quiet for days. At the gate that morning, {Bhe} stopped and looked back at the house.",
                 "\"{M},\" {Bhe} said, \"I wish I had a best friend.\"",
                 "{M} did not laugh, and {Mhe} did not hurry {Bhim}. \"You meet people at swimming club,\" {Mhe} said. \"And at cubs, and in the park. One day, you will find one.\"",
@@ -5911,7 +5911,7 @@ const KIT_LITTLE = {
             paras187: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea.",
                 "That morning {A} packed a beach bag: towels, sandwiches, and Mr Buttons. He was {Ahis} soft old teddy, with only one button eye. He went almost everywhere {Ahe} went.",
-                "{M} was taking {A} and {B} to the beach that morning. {MHe} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.",
+                "{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. {M} was taking {A} and {B} to the beach that morning.",
                 "{B} watched the bag being packed and said nothing. {BHe} had been quiet for days.",
                 "{M} noticed. {MHe} always noticed. \"Out with it,\" {Mhe} said gently.",
                 "\"I wish I had a best friend,\" said {B}. \"A proper one.\"",
@@ -5969,8 +5969,8 @@ const KIT_LITTLE = {
             paras187: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea.",
                 "{AHe} had a teddy called Mr Buttons, soft and old, with only one button eye. {AHe} told him everything. Lately, {Ahe} had been telling him the same thing every night.",
-                "That morning, {M} and {P} were taking {Ahim} to the beach. {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.",
-                "{P} wore a {Pdress} and was in charge of the boat, the life jackets, and the sandwiches. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. {P} wore a {Pdress} and was in charge of the boat, the life jackets, and the sandwiches. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "That morning, {M} and {P} were taking {Ahim} to the beach.",
                 "\"I wish I had a best friend,\" {Ahe} whispered. \"A proper one.\"",
                 "At the gate, {A} stopped. \"{M},\" {Ahe} said, \"what if I never find a best friend?\"",
                 "{M} crouched down so their eyes were level. \"You swim, and you explore, and you are kind to crabs,\" {Mhe} said. \"Friends notice things like that. One day.\"",
@@ -6078,7 +6078,7 @@ const KIT_LITTLE = {
             paras187: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea.",
                 "{AHe} had a teddy called Mr Buttons, soft and old, with only one button eye. {AHe} told him everything. Lately there had been one thing {Ahe} told him most.",
-                "On Saturday, {M} was taking {Ahim} to the beach. {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.",
+                "{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. On Saturday, {M} was taking {Ahim} to the beach.",
                 "The night before, {Ahe} whispered, \"I wish I had a best friend. A proper one.\"",
                 "At the gate, {A} stopped. \"{M},\" {Ahe} said, \"what if I never find one?\"",
                 "{M} crouched down so their eyes were level. \"You swim, and you explore, and you are kind to crabs,\" {Mhe} said. \"Friends notice things like that. One day.\"",
@@ -7127,9 +7127,9 @@ const KIT_LITTLE = {
             special210: true,
             part: "Where has the last note gone?",
             paras210: [
-                "That evening, {A} and {B} had planned a trip to the river. Grandpa Vole had promised them a tour along the river path. At dusk, the Lullaby Bird would sing the river to sleep.",
                 "{A} and {B} were {twoKids}. They were eight years old. That weekend they were staying at {P}'s house. {P} was looking after them. {P} had invited {M} for the evening. {M} had come on {Mhis} bike. {MHis} bike leaned against {P}'s gate. Its lamp hung from the handlebars.",
                 "{M} wore a {Mdress}.{MstockClean} {A} and {B} suspected {M} might be a {MkindLow}. {P} wore a {Pdress}. {theKidsCap} suspected {P} might be a {PkindLow}.",
+                "That evening, {A} and {B} had planned a trip to the river. Grandpa Vole had promised them a tour along the river path. At dusk, the Lullaby Bird would sing the river to sleep.",
                 "{A} wanted to count every boat at the jetty. {B} wanted to stand under the willow tree. {BHe} wanted to hear its leaves whispering. {P} said Grandpa Vole's tour would pass both places.",
                 "{P} put a torch in {Phis} pocket. They walked down the lane to the river. A wooden gate opened onto the river path. Grandpa Vole was waiting beside the gate, as promised. He wore a green waistcoat and a brown hat. He carried a walking stick. He was very old, and rather deaf.",
                 "{M} waved at him. \"This is Grandpa Vole,\" {Mhe} said. Grandpa Vole lifted his hat and bowed. Then he put his hat back on. \"{A} and {B},\" said {P}. Grandpa Vole cupped one paw round his ear. \"{Awrong} and {Bwrong}?\" he asked. \"{A}!\" shouted {A}. \"{B}!\" shouted {B}. \"That is what I said,\" said Grandpa Vole. \"{Awrong} and {Bwrong}. Follow me. The tour starts now.\"",
@@ -7180,8 +7180,8 @@ const KIT_LITTLE = {
             special210: true,
             part: "Where has the last note gone?",
             paras210: [
-                "That evening, {A} and {B} had planned a trip to the river. Grandpa Vole had promised them a tour along the river path. At dusk, the Lullaby Bird would sing the river to sleep.",
                 "{A} and {B} were {twoKids}. They were eight years old. That weekend they were staying at {M}'s house. {M} was looking after them. {M} wore a {Mdress}. {McountIntro} Some people thought {M} might be a {MkindLow}. {McountSmile} {MHe} never said yes. {MHe} never said no.",
+                "That evening, {A} and {B} had planned a trip to the river. Grandpa Vole had promised them a tour along the river path. At dusk, the Lullaby Bird would sing the river to sleep.",
                 "{A} wanted to hear the Bird from the alder tree. {B} wanted to count the first stars. {M} said the tour would end at the alder. The stars would come out after the song.",
                 "{M} carried a torch, switched off. They walked down the lane to the river. A wooden gate opened onto the river path. Grandpa Vole was waiting beside the gate, as promised. He wore a brown waistcoat and a green hat. He carried a walking stick. He was very old, and rather deaf.",
                 "{M} waved at him. \"This is Grandpa Vole,\" {Mhe} said. Grandpa Vole lifted his hat and bowed. Then he put his hat back on. \"{A} and {B},\" said {M}. Grandpa Vole cupped one paw round his ear. \"{Awrong} and {Bwrong}?\" he asked. \"{A}!\" shouted {A}. \"{B}!\" shouted {B}. \"That is what I said,\" said Grandpa Vole. \"{Awrong} and {Bwrong}. Follow me. The tour starts now.\"",
@@ -7233,7 +7233,7 @@ const KIT_LITTLE = {
             part: "Where has the last note gone?",
             paras210: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea. That evening {Ahe} was going to the river. Grandpa Vole would show {Ahim} round his river path. Then the Lullaby Bird would sing the river to sleep. {A} wanted to hear the longest note of all, right to the end.",
-                "{Mrole1} {P} was coming to the river too. {PHe} carried the lantern for the walk home. {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean} {P} wore a {Pdress}. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "{Mrole1} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean} {P} wore a {Pdress}. Some people thought {Phe} might be a {PkindLow}. {P} would not say either. {P} was coming to the river too. {PHe} carried the lantern for the walk home.",
                 "They set off while the sky was still gold. {P} led the way down the lane. {M} walked beside {A} all the way. Grandpa Vole was waiting by the river gate, as arranged. He wore a flat brown hat. He lifted one paw in greeting. \"Evening,\" he said. \"Speak up. I am a bit deaf.\"",
                 "Grandpa Vole led them along the river path. First came the wooden jetty, reaching into the river. Two boats bobbed beside the jetty posts. Grandpa Vole pointed at a sign on a post. {P} read the sign aloud. \"Jetty,\" {Phe} read. \"Jetty!\" shouted {A}. \"Betty,\" said Grandpa Vole. \"Betty creaks whenever a boat bumps her.\"",
                 "Next came the tall reeds at the water's edge. Grandpa Vole pointed at a sign among the stems. {P} read the sign aloud. \"Reeds,\" {Phe} read. \"Reeds!\" shouted {A}. \"Beads,\" said Grandpa Vole. \"Beads rattle when the wind blows.\" But that evening the reeds stood perfectly still.",
@@ -7486,9 +7486,9 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "On Saturday, {A}, {B}, {M} and {P} had planned a river trip. Mrs Heron had promised to give them a tour by the river. Beyond the bridge lay a picnic meadow, a kingfisher pool and a blackberry hedge.",
                 "{A} and {B} were {twoKids}. They were eight years old. {TrickStayP2}",
                 "{M} was a friend of the family. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
+                "On Saturday, {A}, {B}, {M} and {P} had planned a river trip. Mrs Heron had promised to give them a tour by the river. Beyond the bridge lay a picnic meadow, a kingfisher pool and a blackberry hedge.",
                 "{A} wanted to see the kingfisher at the pool. {B} wanted blackberries from the hedge for tea. {M} carried the picnic basket in {Mhis} right hand. Inside the basket were sandwiches and an empty tub with a lid.",
                 "They set off along a lane towards the river. {M} taught {A} and {B} a walking song as they went. {P} joined in with a deep, cheerful voice. Soon, all four of them were singing together.",
                 "\"Tip, tap, over we go, / Clever and quiet, steady and slow.\"",
@@ -7538,8 +7538,8 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "{TrickStayM2} {M} had arranged a trip to the river for them. Mrs Heron had promised to give them a tour by the river. Beyond the bridge lay a picnic meadow, a kingfisher pool and a blackberry hedge.",
-                "{A} and {B} were {twoKids}. They were eight years old. {M} was looking after them that Saturday. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
+                "{A} and {B} were {twoKids}. They were eight years old. {TrickStayM2} {M} was looking after them that Saturday. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
+                "{M} had arranged a trip to the river for them. Mrs Heron had promised to give them a tour by the river. Beyond the bridge lay a picnic meadow, a kingfisher pool and a blackberry hedge.",
                 "{A} wanted to see the kingfisher at the pool. {B} wanted blackberries from the hedge for tea. {B} carried the picnic basket in both hands. Inside the basket were sandwiches and an empty tub with a lid.",
                 "They set off towards the river. {B} started a walking song, and {A} joined in. {M} sang the second line with them. Their feet kept time on the path.",
                 "\"Tip, tap, over we go, / Clever and quiet, steady and slow.\"",
@@ -7589,9 +7589,9 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "On Saturday, {A} was going to the river for a tour. Mrs Heron had promised to meet {A} at the wooden gate. She had promised to show {Ahim} the river path. Beyond the bridge lay a picnic meadow. A kingfisher pool sparkled in the meadow. A blackberry hedge grew beside the pool.",
                 "{A} was eight years old. {M} was a friend of the family. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
                 "{P} wore {Phis} {Pdress} that morning. Some people suspected {P} might be a {PkindLow}. {TrickStayP1}",
+                "On Saturday, {A} was going to the river for a tour. Mrs Heron had promised to meet {A} at the wooden gate. She had promised to show {Ahim} the river path. Beyond the bridge lay a picnic meadow. A kingfisher pool sparkled in the meadow. A blackberry hedge grew beside the pool.",
                 "{A} wanted to see a kingfisher at the pool. {AHe} also wanted blackberries for tea. {P} carried the picnic basket in one hand. Inside the basket were sandwiches and an empty tub with a lid.",
                 "They set off along the path to the river. {A} made up a walking song as {Ahe} walked. {M} and {P} joined in with the song.",
                 "\"Tip, tap, over we go, / Clever and quiet, steady and slow.\"",
@@ -7637,8 +7637,8 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "On Saturday, {A} and {B} were going to the river for a tour. Mrs Heron had promised to meet them at the wooden gate. She had promised to show them the river path. Beyond the bridge lay a picnic meadow. A kingfisher pool sparkled in the meadow. A blackberry hedge grew beside the pool.",
                 "{A} and {B} were {twoKids}. They were both eight years old. Before they left, they told their grown-ups exactly where they were going. They were going to the river and through the wooden gate. Then they were going over the bridge into the picnic meadow. No grown-up went with them.",
+                "On Saturday, {A} and {B} were going to the river for a tour. Mrs Heron had promised to meet them at the wooden gate. She had promised to show them the river path. Beyond the bridge lay a picnic meadow. A kingfisher pool sparkled in the meadow. A blackberry hedge grew beside the pool.",
                 "{A} wanted to see a kingfisher at the pool. {B} wanted to pick blackberries from the hedge. {B} carried the picnic basket in one hand. Inside the basket were sandwiches and an empty tub with a lid.",
                 "They set off along the path to the river. {B} made up a walking song as {Bhe} walked. {A} joined in with the song.",
                 "\"Tip, tap, over we go, / Clever and quiet, steady and slow.\"",
@@ -7685,8 +7685,8 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
+                "{A} was eight years old. {TrickStayM1} {M} was a friend of the family. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
                 "It was Saturday, and {A} was going on a trip to the river. Mrs Heron had promised a tour beside the water. Beyond the bridge lay a picnic meadow with a kingfisher pool and a blackberry hedge.",
-                "{TrickStayM1} {M} was a friend of the family. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
                 "{A} wanted to see a kingfisher flash over the pool. {M} wanted ripe blackberries from the hedge for tea.",
                 "{M} packed a picnic basket with sandwiches and an empty tub with a lid. {M} carried the basket in {Mhis} left hand. {A} carried nothing, so both {Ahis} hands were free.",
                 "On the path to the river, {M} taught {A} a walking song.",
@@ -7784,7 +7784,7 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "On Saturday, {A} set out for the river. Mrs Heron had promised {Ahim} a tour. Beyond the bridge lay a picnic meadow. The meadow held a kingfisher pool and a blackberry hedge. {A} was eight. {AHe} had told {Ahis} grown-ups exactly where {Ahe} was going. No grown-up came with {Ahim}.",
+                "{A} was eight. {AHe} had told {Ahis} grown-ups exactly where {Ahe} was going. No grown-up came with {Ahim}. On Saturday, {A} set out for the river. Mrs Heron had promised {Ahim} a tour. Beyond the bridge lay a picnic meadow. The meadow held a kingfisher pool and a blackberry hedge.",
                 "{A} wanted to see a kingfisher. {AHe} also wanted blackberries for tea. {AHe} carried a picnic basket. Inside were sandwiches and an empty tub with a lid.",
                 "The path ran beside fields and hedges. {A} sang {Ahis} favourite walking song by {Ahimself}.",
                 "\"Tip, tap, over I go, / Clever and quiet, steady and slow.\"",
@@ -7833,7 +7833,7 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "On Saturday, {M} set out for the river. Mrs Heron had promised {Mhim} a tour. Beyond the bridge lay a picnic meadow. The meadow held a kingfisher pool and a blackberry hedge. {M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
+                "{M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}. On Saturday, {M} set out for the river. Mrs Heron had promised {Mhim} a tour. Beyond the bridge lay a picnic meadow. The meadow held a kingfisher pool and a blackberry hedge.",
                 "{McountAlone} {MHe} wanted to see a kingfisher. {MHe} also wanted blackberries for tea. {MHe} carried a picnic basket. Inside were two sandwiches and an empty tub with a lid.",
                 "The lane ran between stone walls and hedges. {M} sang {Mhis} walking song by {Mhimself}. {MHis} {Mdress} swished as {Mhe} walked.",
                 "\"Tap, tip, along I go, / Clever and quiet, steady and slow.\"",

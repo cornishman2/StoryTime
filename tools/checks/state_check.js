@@ -2511,6 +2511,39 @@ if (keys294 !== 939) add('294 locked plus special stories', keys294);
 for (const fam of ['bell','rain']) for (const [place,e] of Object.entries(ix294[fam] || {}))
   if (place !== 'forest' && place !== 'fairyland' && (e.checked || !e.offered)) add('294 Bell/Rain offered without checked claim', fam + '/' + place);
 } }
+{ // 298: V4.248 - nobody is named in the plan before they are introduced
+  // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
+  // Lullaby river 3, Trick river 7, jungle special 1. Introduction
+  // wording must stand before the plan/taking/coming sentence in kit text.
+if (!guard.g298) { guard.g298 = 1;
+const checks298 = [
+  ['teddy2c2a', /\{M\} wore a \{Mdress\}/, /were taking \{A\} and \{B\} to the beach/],
+  ['teddy2c1a', /\{M\} wore a \{Mdress\}/, /was taking \{A\} and \{B\} to the beach/],
+  ['teddy1c2a', /\{M\} wore a \{Mdress\}/, /were taking \{Ahim\} to the beach/],
+  ['teddy1c1a', /\{M\} wore a \{Mdress\}/, /was taking \{Ahim\} to the beach/],
+  ['lullaby2c2a', /\{A\} and \{B\} were \{twoKids\}/, /had planned a trip to the river/],
+  ['lullaby2c1a', /\{A\} and \{B\} were \{twoKids\}/, /had planned a trip to the river/],
+  ['lullaby1c2a', /\{P\} wore a \{Pdress\}/, /was coming to the river too/],
+  ['trick2c2a', /\{A\} and \{B\} were \{twoKids\}/, /had planned a river trip/],
+  ['trick2c1a', /\{A\} and \{B\} were \{twoKids\}/, /had arranged a trip to the river/],
+  ['trick1c2a', /\{A\} was eight years old/, /was going to the river for a tour/],
+  ['trick2c', /\{A\} and \{B\} were \{twoKids\}/, /were going to the river for a tour/],
+  ['trick1c1a', /\{A\} was eight years old/, /was going on a trip to the river/],
+  ['trick1c', /\{A\} was eight\./, /set out for the river/],
+  ['trick1a', /\{M\} wore a \{Mdress\}/, /set out for the river/],
+  ['jungleriver', /\{L\} was looking after \{A\} and \{B\}/, /had taken them to see a jungle waterfall/]
+];
+for (const [k, intro, plan] of checks298) {
+    const Q = KIT_LITTLE.problems[k];
+    const paras = Q && (Q.paras187 || Q.paras210 || Q.paras212 || Q.paras183);
+    if (!paras || !paras.length) { add('298 key missing', k); continue; }
+    const T = paras.slice(0, 6).join(' ');
+    const i = T.search(intro), j = T.search(plan);
+    if (i < 0) add('298 introduction missing in opening', k);
+    else if (j < 0) add('298 plan missing in opening', k);
+    else if (i > j) add('298 named in plan before introduction', k);
+}
+} }
 { // 297: V4.247 - the day is introduced before the gate, journey or want
   // in the twelve Lost Teddy stories Laurence's opening audit found late:
   // beach and Pudding Land, every shape with a child. The plan sentence
