@@ -2617,6 +2617,29 @@ const late304 = [
 for (const re304 of late304)
   if (re304.test(kit304)) add('304 day or friend fault again', String(re304));
 } }
+{ // 305: V4.255 - no repeated that day/morning/evening in an opening.
+  // Laurence, on Treasure Hunt at the beach after V4.254: "Two
+  // 'that day'." Audit of live V4.254, all 939 locked and special
+  // stories, first eight paragraphs: 11 stories repeated that
+  // day/morning/evening (teddy beach 4, treasure beach 5, lullaby
+  // river 1, trick river 1); 63 of 5,619 cast-variant rows. The
+  // redundant anchored repeats are removed - parents were away,
+  // had come to the house, looking after them, going to the beach -
+  // keeping one clear that morning/evening where the story needs it.
+if (!guard.g305) { guard.g305 = 1;
+const kit305 = JSON.stringify((MODES[S.mode].kit||{}).problems||{});
+const late305 = [
+  /parents were away that day/,
+  /had come to the house that morning/,
+  /looking after \{A\} and \{B\} that day/,
+  /looking after \{A\} that day/,
+  /going across the harbour to the beach that day/,
+  /At the gate that morning/,
+  /wore a red jumper that evening/
+];
+for (const re305 of late305)
+  if (re305.test(kit305)) add('305 repeated that day/morning/evening again', String(re305));
+} }
 { // 298: V4.248 - nobody is named in the plan before they are introduced
   // in the fifteen stories the V4.247 recheck found: Teddy beach 4,
   // Lullaby river 3, Trick river 7, jungle special 1. Introduction
