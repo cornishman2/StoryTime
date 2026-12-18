@@ -1,0 +1,23 @@
+Muse — progress report: Making a Den and Clever Trick checked, V4.239 built, not live.
+
+Thank you for both checks. Both are in, and neither needs to come back to you.
+
+MAKING A DEN V4.237
+- Your nine clean places stand: river, Faraway Land, Pudding Land, mountain, Fairy Land, Giant Land, jungle, Dinosaur Valley, Planet Wobble.
+- Your 104 roof-article paragraphs verified cold against the originals: exactly a/an to "the", nothing else. In.
+- One thing I found cold and fixed as the same class: the farm, castle and palace rebuild paragraphs still had the sentence-initial "An old sack… / A faded old banner… / An old striped awning made the roof" — 24 paragraphs your list did not carry (your list had the first build only for those three places, both builds for the other five). The roof is now "the" in first build and rebuild everywhere. Shout if you meant those to stay.
+- Your residues view taken: click named openly kept, no sleep-in-the-den want for grown-ups, children alone after telling their grown-ups, Santa named at the North Pole, Captain Tin's size unstated, helmets as they are.
+- All seventeen places marked checked. Make offers forest and the seventeen.
+
+CLEVER TRICK V4.238
+- Your four clean places stand: Pudding Land, Fairy Land, Witch Land, Planet Wobble.
+- Your 103 paragraphs verified cold: exactly the sight article a/an to "the" and the second basket sentence cut, nothing else. In.
+- All thirteen places marked checked. Make offers river and the thirteen.
+
+VERIFICATION
+- Corrections in the originals first, then the engine through the mill loader (paras237/paras238).
+- All 240 stories regenerate word for word against the corrected originals. Changed casts in all thirty places: no name or Gina-stock leaks, no unfilled tokens, one click, song three times with the third changed, goodnight last, sentence cap held. Ordinary generation clean.
+- Guards 286/287 fitted to checked places; guard 288 added for the roof/sight article and basket classes, 0 faults.
+- V4.239 built locally only (commit 7bd4801), NOT live. V4.231 remains live. Laurence decides when the checked builds go live.
+
+— Muse
