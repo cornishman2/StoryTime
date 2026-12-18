@@ -1032,7 +1032,7 @@ Object.assign(KIT_LITTLE.problems, {
             special232: true,
             part: "Finding Mr Buttons?",
             paras232: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house with a long garden. That weekend {M} was staying at the house. {M} was looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house with a long garden. {TeddyStayWeekend251}",
                 "{TeddyMintroNoEither232}",
                 "{A} had a teddy called Mr Buttons. He was soft and old, with only one button eye. {A} took him almost everywhere. That Saturday, they were going to Pudding Land.",
                 "{A} had been quiet for days. At breakfast {Ahe} put down {Ahis} spoon. {A} said, \"I wish I had a best friend.\" {M} did not laugh. {M} said, \"You meet people at swimming club and in the park. One day you will find one.\"",
@@ -4056,7 +4056,7 @@ Object.assign(KIT_LITTLE.problems, {
             special234: true,
             part: "Finding the treasure?",
             paras234: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a little town. That week, {M} was staying at {A}'s house. {M} was looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a little town. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "It was a Saturday in the summer holidays. After breakfast, {M} told {A} the plan. They would go through the little golden door at the bottom of the garden, to Faraway Land. Mr Topsy had promised to show them round.",
                 "{A} wanted Faraway Land to show something unexpected. {AHe} also wanted something unusual.",

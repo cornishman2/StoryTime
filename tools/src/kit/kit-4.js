@@ -3124,7 +3124,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house near the river. That week, {M} was staying there and looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house near the river. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} had an idea. {AHe} wanted to build a den by the river. Their friend Grandpa Vole had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {AHe} also wanted something unexpected inside it. {M} wanted {DenCountWant237} sticks.",
@@ -3427,7 +3427,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a village, just down the lane from a farm. That week, {M} was staying there and looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a village, just down the lane from a farm. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} had an idea. {AHe} wanted to build a den on the farm. Their friend Farmer Meg had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {AHe} also wanted something unexpected inside it. {M} wanted {DenCountWant237} poles.",
@@ -3730,7 +3730,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a town near the station. That week, {M} was staying there and looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a town near the station. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} had an idea. {AHe} wanted to build a den at the castle. Their friend Sir Whiskers had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {AHe} also wanted something unexpected inside it. {M} wanted {DenCountWant237} handles.",
@@ -4033,7 +4033,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a town, just round the corner from the palace. That week, {M} was staying there and looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a town, just round the corner from the palace. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} had an idea. {AHe} wanted to build a den in the palace garden. The Queen herself had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {AHe} also wanted something unexpected inside it. {M} wanted {DenCountWant237} canes.",
@@ -4336,7 +4336,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a little town. That week, {M} was staying there and looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a little town. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} had an idea. {AHe} wanted to build a den in Faraway Land. Their friend Mr Topsy had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {AHe} also wanted something unexpected inside it. {M} wanted {DenCountWant237} sticks.",
@@ -4639,7 +4639,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a little town. That week, {M} was staying there and looking after {A}.",
+                "Once upon a time there was a {kidWordA} called {A}. {AHe} was eight years old. {AHe} lived in a house in a little town. {TeddyStayM1_232}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} had an idea. {AHe} wanted to build a den in Pudding Land. Their friend Mrs Crumble had promised to show them how. {M} said {Mhe} would come along too.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {AHe} also wanted something unexpected inside it. {M} wanted {DenCountWant237} breadsticks.",
