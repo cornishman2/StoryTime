@@ -1,0 +1,1447 @@
+Muse — first, congratulations on V4.240 live. I ran the headless check on the live site: 792
+of 792 checked builds across all nine adventures, every offered place and every cast. There
+were no failures, no unfilled tokens and no page errors, and the story-file split loads
+cleanly.
+
+1. A FIX THAT IS NEEDED IN WHAT IS LIVE: PLING IS A GIRL
+In the checked Little Lost Alien, Pling is "she": "her antennae", "she said". My Planet Wobble
+brief wrongly called Pling "he", and the Wobble sets kept it.
+- About 49 lines in the Treasure Hunt, 16 in the Den and 22 in the Trick.
+- Please change Pling to she/her throughout the Planet Wobble Treasure, Den and Trick shapes,
+  for example "his antennae wiggle" becomes "her antennae wiggle". Change the loader's guide
+  pronoun for Pling to female.
+- This was my mistake in the brief, not yours. A recurring character keeps her traits
+  everywhere.
+
+2. LITTLE LOST ALIEN ON THE MOON AND IN SPACE (16 stories, Laurence's Go at 04:04)
+Planet Wobble is left out, because it is Pling's home, where she cannot be lost.
+
+The guide is Captain Comet ("Three, two, one... yes"). She carries the wish jar, in place of
+Grandpa Vole's. Everything else follows the checked river set:
+- The evening trip to watch for the first star.
+- The wants:
+  - A: the first star blink.
+  - B: Earth View (Moon) or the Milky Way sparkling (Space).
+  - Papa: Bertie the moon buggy, or the Space Lighthouse flash.
+  - Gina: seven stars.
+- The snack in A's pocket.
+- The tour pays off B's and Papa's wants.
+- Bump! Pling lands with a broken wing and a lost red button.
+- The getting-home song: "Beep, boop, zoom, zoom..."
+- The signpost, with the longing once. "Pling first."
+- The search finds nothing. Pling is hungry, and A's snack feeds her. "What if we cannot get
+  Pling home?" "Then we shall stay with her, and watch for her mummy's light."
+- The song again. The button is found back at the start. "My ship runs on starlight."
+- The first star blinks, which pays A's want.
+- Captain Comet's datum: the antennae keep turning to the star.
+- A's idea: catch the sparkle in the wish jar. "All these years I have made wishes. I never
+  once thought of catching one. Three, two, one... catch!"
+- One unexplained click ("somebody clicked their fingers. Nobody said who it was"). The
+  sparkle drops in, the button goes in, the antennae tie in a bow, and Pling flies off.
+- Her mummy's light blinks back.
+- The changed song: "Beep, boop, blink, blink... Home safe, home safe, quick as a wink!"
+- Home by rocket. Gina counts seven stars from the window.
+- The whisper, or the wondering. Goodnight last.
+
+MY CHECKS
+- No sentence is over 22 words.
+- No unfilled names.
+- One click.
+- The song three times, the third changed.
+- The longing once.
+- Pling is "she" throughout.
+- I read the opening of Moon 1c2a.
+
+Lost Lullaby across the places follows next.
+
+==== FULL STORIES ====
+
+alienmoon2c2a — Frankie, Flora and the Little Lost Alien (the Moon)
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. That weekend they were staying at Papa's house. Papa was looking after them.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday morning, his friend Gina came for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Frankie and Flora had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. Flora wanted to see the Earth from Earth View. Papa wanted to see Bertie the moon buggy. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+10. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+11. "There," said Flora. "The Earth, just as I wanted." Papa looked back at Bertie. "And there is mine," he said. "Just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Papa carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Flora looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Flora. "Pling first."
+
+21. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie and Flora sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Papa set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said everybody.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted. Then she said goodbye and went home.
+
+42. Later, Papa tucked Frankie and Flora into bed. In the dark, Flora mumbled, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. But Frankie and Flora were already fast asleep.
+
+43. Goodnight, Frankie and Flora.
+
+alienmoon2c1a — Frankie, Flora and the Little Lost Alien (the Moon)
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. That weekend they were staying at Gina's house. Gina was looking after them.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. She counted stairs, buttons, and the rings on her fingers. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Frankie and Flora had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. Flora wanted to see the Earth from Earth View. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+10. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+11. "There," said Flora. "The Earth, just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Flora held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Flora carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Flora looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Flora. "Pling first."
+
+21. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie and Flora sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Flora set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said everybody.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+42. Later, Gina tucked Frankie and Flora into bed. In the dark, Flora mumbled, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. But Frankie and Flora were already fast asleep.
+
+43. Goodnight, Frankie and Flora.
+
+alienmoon1c2a — Frankie and the Little Lost Alien (the Moon)
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. That weekend she was staying at Papa's house. Papa was looking after her.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday morning, his friend Gina came for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Frankie had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. She also wanted to see the Earth from Earth View. Papa wanted to see Bertie the moon buggy. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+10. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+11. "There," said Frankie. "The Earth, just as I wanted." Papa looked back at Bertie. "And there is mine," he said. "Just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Papa carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Frankie looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Frankie. "Pling first."
+
+21. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Papa set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said everybody.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted. Then she said goodbye and went home.
+
+42. Later, Papa tucked Frankie into bed. In the dark, Frankie mumbled, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. But Frankie was already fast asleep.
+
+43. Goodnight, Frankie.
+
+alienmoon2c — Frankie, Flora and the Little Lost Alien (the Moon)
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. They lived with their grown-ups in a house next to the space centre. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart.
+
+2. Frankie and Flora had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+3. Before they left, they told their grown-ups exactly where they were going.
+
+4. Frankie wanted to see the first star blink. Flora wanted to see the Earth from Earth View.
+
+5. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free.
+
+6. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+7. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+8. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+9. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+10. "There," said Flora. "The Earth, just as I wanted."
+
+11. Then they stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+12. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+13. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+14. Flora held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+15. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+16. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+17. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+18. But the big red button was still missing. Flora carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+19. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Flora looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Flora. "Pling first."
+
+20. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+21. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+22. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+23. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+24. To cheer Pling up, Frankie and Flora sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+25. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+26. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+27. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+28. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+29. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+30. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+31. Flora set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+32. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+33. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+34. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+35. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+36. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+37. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+38. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+39. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Frankie and Flora.
+
+40. Back at the house, there were sandwiches and hot drinks. Frankie told the story of Pling's antennae all over again.
+
+41. Later, Frankie and Flora climbed into their beds. "I wonder who clicked their fingers," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+42. Goodnight, Frankie. Goodnight, Flora.
+
+alienmoon1c1a — Frankie, Gina and the Little Lost Alien (the Moon)
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. She lived in a house in a house next to the space centre. That week, Gina was staying at the house. Gina was looking after Frankie.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. She counted stairs, buttons, and the rings on her fingers. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Frankie had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. She also wanted to see the Earth from Earth View. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+10. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+11. "There," said Frankie. "The Earth, just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Frankie held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Frankie carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Frankie looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Frankie. "Pling first."
+
+21. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Frankie set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Frankie and Gina.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+42. Later, Gina tucked Frankie into bed. In the dark, Frankie mumbled, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. But Frankie was already fast asleep.
+
+43. Goodnight, Frankie.
+
+alienmoon2a — Gina, Papa and the Little Lost Alien (the Moon)
+
+1. Once upon a time there was a grown-up called Papa. He lived in a house in a house next to the space centre. Papa had a dark coat and a flat brown hat. Some people whispered that Papa might be a wizard. That weekend, his friend Gina had come to stay.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people whispered that Gina might be a witch.
+
+3. Papa and Gina had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Gina wanted to see the first star blink. Papa wanted to see the Earth from Earth View. She wanted to count seven stars too.
+
+5. Gina put a little snack in her pocket, in case of emergencies. Papa carried nothing, so both his hands were free.
+
+6. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+7. Papa looked at Captain Comet. "Do you count down for everything?" he asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+8. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+9. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+10. "There," said Papa. "The Earth, just as I wanted."
+
+11. Then they stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+12. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+13. "We will help you, Pling," said Gina. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+14. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+15. "Sing to her," said Captain Comet. "A song can steady anybody." So Papa and Gina made up a getting-home song, and Pling listened with all three eyes.
+
+16. "Beep, boop, zoom, zoom," sang Papa and Gina. "We will get you home, and soon, soon, soon!"
+
+17. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+18. But the big red button was still missing. Papa carried the little spaceship very carefully. Pling trotted beside Gina. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+19. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Papa looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Papa. "Pling first."
+
+20. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+21. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+22. Gina dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+23. "What if we cannot get Pling home?" whispered Gina. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+24. To cheer Pling up, Papa and Gina sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+25. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Gina. Gina picked it up carefully and showed it to Pling.
+
+26. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+27. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Gina saw the first star blink, just as she had wanted.
+
+28. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+29. Gina watched the antennae turn once more. "She is asking the star for light," said Gina. Then Gina looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+30. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+31. Papa set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+32. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+33. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+34. Together, they straightened the bent wing. Then Gina pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+35. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+36. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+37. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Gina. "Home safe."
+
+38. "Beep, boop, blink, blink," sang Papa and Gina very softly. "Home safe, home safe, quick as a wink!"
+
+39. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Papa and Gina.
+
+40. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+41. At bedtime, Papa and Gina stood on the landing. "Papa," said Gina sleepily, "where did the magic come from today?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered.
+
+42. Goodnight, Gina and Papa.
+
+alienmoon1c — Frankie and the Little Lost Alien (the Moon)
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. She lived with her grown-ups in a house next to the space centre. She loved exploring, and made up songs wherever she went.
+
+2. Frankie had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show her round. Then she would watch for the first star.
+
+3. Before she left, she told her grown-ups exactly where she was going.
+
+4. Frankie wanted to see the first star blink. She also wanted to see the Earth from Earth View.
+
+5. Frankie put a little snack in her pocket, in case of emergencies.
+
+6. At the space centre next door, space suits and helmets went on first. Frankie climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+7. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+8. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+9. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+10. "There," said Frankie. "The Earth, just as I wanted."
+
+11. Then she stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+12. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+13. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+14. Frankie held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+15. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+16. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+17. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+18. But the big red button was still missing. Frankie carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+19. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Frankie looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Frankie. "Pling first."
+
+20. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+21. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+22. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+23. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+24. To cheer Pling up, Frankie sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+25. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+26. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+27. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+28. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+29. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+30. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+31. Frankie set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+32. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+33. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+34. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+35. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+36. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+37. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+38. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+39. "Three, two, one... home time," said Captain Comet. Frankie climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Frankie.
+
+40. Back at the house, there were sandwiches and hot drinks. Frankie told the story of Pling's antennae all over again.
+
+41. Later, Frankie climbed into bed. She looked out at the stars and thought about Pling. She wondered where the magic had come from today. She put one finger to her lips, and smiled.
+
+42. Goodnight, Frankie.
+
+alienmoon1a — Gina and the Little Lost Alien (the Moon)
+
+1. Once upon a time there was a grown-up called Gina. She lived in a house in a house next to the space centre. She wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. She only smiled, and never said yes or no.
+
+2. Gina had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show her round. Then she would watch for the first star.
+
+3. Gina wanted to see the first star blink. She also wanted to see the Earth from Earth View. She wanted to count seven stars too.
+
+4. Gina put a little snack in her pocket, in case of emergencies.
+
+5. At the space centre next door, space suits and helmets went on first. Gina climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on the Moon.
+
+6. Gina looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+7. First, Captain Comet showed them Silver Crater. An old moon buggy stood in the middle, covered in dust. "That is Bertie," she said. "Three, two, one... beep!"
+
+8. Then she led them past the Old Flag, left by astronauts long ago. Last came Earth View. The Earth hung in the black sky, blue and white and round.
+
+9. "There," said Gina. "The Earth, just as I wanted."
+
+10. Then she stopped to watch for the first star. Bump! Something small and round landed in the moon dust beside them, with a puff of glittery smoke, and a little door opened.
+
+11. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+12. "We will help you, Pling," said Gina. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+13. Gina held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+14. "Sing to her," said Captain Comet. "A song can steady anybody." So Gina made up a getting-home song, and Pling listened with all three eyes.
+
+15. "Beep, boop, zoom, zoom," sang Gina. "We will get you home, and soon, soon, soon!"
+
+16. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+17. But the big red button was still missing. Gina carried the little spaceship very carefully. Pling trotted beside Gina. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+18. Soon they came to a signpost. One sign said Earth View, and the other said Moon-Rock Hill. Gina looked down the Moon-Rock Hill way with longing. "Moon-Rock Hill another day," said Gina. "Pling first."
+
+19. They searched behind the moon rocks, very gently, so nothing was squashed. They searched along the crater edge. They found a pebble, a lost glove from long ago, and no button at all.
+
+20. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+21. Gina dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+22. "What if we cannot get Pling home?" whispered Gina. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+23. To cheer Pling up, Gina sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+24. Searching on, they came back to Silver Crater. Beside Bertie, something red shone in the dust. "The button!" cried Gina. Gina picked it up carefully and showed it to Pling.
+
+25. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+26. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Gina saw the first star blink, just as she had wanted.
+
+27. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+28. Gina watched the antennae turn once more. "She is asking the star for light," said Gina. Then Gina looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+29. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+30. Gina set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+31. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+32. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+33. Together, they straightened the bent wing. Then Gina pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+34. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+35. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+36. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Gina. "Home safe."
+
+37. "Beep, boop, blink, blink," sang Gina very softly. "Home safe, home safe, quick as a wink!"
+
+38. "Three, two, one... home time," said Captain Comet. Gina climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Gina.
+
+39. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+40. Later, Gina climbed into bed. She looked out at the stars and thought about Pling. She wondered where the magic had come from today. There was nobody to say it to. She put one finger to her lips, and smiled.
+
+41. Goodnight, Gina.
+
+alienspace2c2a — Frankie, Flora and the Little Lost Alien (space)
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. That weekend they were staying at Papa's house. Papa was looking after them.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday morning, his friend Gina came for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Frankie and Flora had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. Flora wanted to see the Milky Way sparkle. Papa wanted to see the Space Lighthouse flash. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+10. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+11. "There," said Flora. "The Milky Way is sparkling, just as I wanted." Papa pointed at the lighthouse. "And there is mine," he said. "Just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Papa carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Flora looked down the Moon way with longing. "Moon another day," said Flora. "Pling first."
+
+21. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie and Flora sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Papa set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said everybody.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted. Then she said goodbye and went home.
+
+42. Later, Papa tucked Frankie and Flora into bed. In the dark, Flora mumbled, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. But Frankie and Flora were already fast asleep.
+
+43. Goodnight, Frankie and Flora.
+
+alienspace2c1a — Frankie, Flora and the Little Lost Alien (space)
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart. That weekend they were staying at Gina's house. Gina was looking after them.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. She counted stairs, buttons, and the rings on her fingers. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Frankie and Flora had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. Flora wanted to see the Milky Way sparkle. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+10. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+11. "There," said Flora. "The Milky Way is sparkling, just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Flora held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Flora carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Flora looked down the Moon way with longing. "Moon another day," said Flora. "Pling first."
+
+21. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie and Flora sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Flora set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said everybody.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+42. Later, Gina tucked Frankie and Flora into bed. In the dark, Flora mumbled, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. But Frankie and Flora were already fast asleep.
+
+43. Goodnight, Frankie and Flora.
+
+alienspace1c2a — Frankie and the Little Lost Alien (space)
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. That weekend she was staying at Papa's house. Papa was looking after her.
+
+2. Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say. On Saturday morning, his friend Gina came for the day. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. Gina would not say either.
+
+3. Frankie had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. She also wanted to see the Milky Way sparkle. Papa wanted to see the Space Lighthouse flash. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+10. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+11. "There," said Frankie. "The Milky Way is sparkling, just as I wanted." Papa pointed at the lighthouse. "And there is mine," he said. "Just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Papa carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Frankie looked down the Moon way with longing. "Moon another day," said Frankie. "Pling first."
+
+21. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Papa set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said everybody.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted. Then she said goodbye and went home.
+
+42. Later, Papa tucked Frankie into bed. In the dark, Frankie mumbled, "Papa, where did the magic come from?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered. But Frankie was already fast asleep.
+
+43. Goodnight, Frankie.
+
+alienspace2c — Frankie, Flora and the Little Lost Alien (space)
+
+1. Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. They lived with their grown-ups in a house next to the space centre. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart.
+
+2. Frankie and Flora had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+3. Before they left, they told their grown-ups exactly where they were going.
+
+4. Frankie wanted to see the first star blink. Flora wanted to see the Milky Way sparkle.
+
+5. Frankie put a little snack in her pocket, in case of emergencies. Flora carried nothing, so both her hands were free.
+
+6. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+7. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+8. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+9. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+10. "There," said Flora. "The Milky Way is sparkling, just as I wanted."
+
+11. Then they stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+12. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+13. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+14. Flora held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+15. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie and Flora made up a getting-home song, and Pling listened with all three eyes.
+
+16. "Beep, boop, zoom, zoom," sang Frankie and Flora. "We will get you home, and soon, soon, soon!"
+
+17. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+18. But the big red button was still missing. Flora carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+19. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Flora looked down the Moon way with longing. "Moon another day," said Flora. "Pling first."
+
+20. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+21. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+22. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+23. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+24. To cheer Pling up, Frankie and Flora sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+25. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+26. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+27. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+28. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+29. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+30. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+31. Flora set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+32. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+33. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+34. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+35. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+36. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+37. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+38. "Beep, boop, blink, blink," sang Frankie and Flora very softly. "Home safe, home safe, quick as a wink!"
+
+39. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Frankie and Flora.
+
+40. Back at the house, there were sandwiches and hot drinks. Frankie told the story of Pling's antennae all over again.
+
+41. Later, Frankie and Flora climbed into their beds. "I wonder who clicked their fingers," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+42. Goodnight, Frankie. Goodnight, Flora.
+
+alienspace1c1a — Frankie, Gina and the Little Lost Alien (space)
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. She lived in a house in a house next to the space centre. That week, Gina was staying at the house. Gina was looking after Frankie.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. She counted stairs, buttons, and the rings on her fingers. Some people thought Gina might be a witch. Gina only smiled, and counted something else.
+
+3. Frankie had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Gina said she would come and count the stars.
+
+5. Frankie wanted to see the first star blink. She also wanted to see the Milky Way sparkle. Gina wanted to count seven stars.
+
+6. Frankie put a little snack in her pocket, in case of emergencies.
+
+7. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+8. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+9. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+10. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+11. "There," said Frankie. "The Milky Way is sparkling, just as I wanted."
+
+12. Then they stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+13. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+14. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+15. Frankie held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+16. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+17. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+18. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+19. But the big red button was still missing. Frankie carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+20. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Frankie looked down the Moon way with longing. "Moon another day," said Frankie. "Pling first."
+
+21. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+22. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+23. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+24. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+25. To cheer Pling up, Frankie sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+26. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+27. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+28. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+29. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+30. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+31. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+32. Frankie set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+33. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+34. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+35. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+36. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+37. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+38. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+39. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+40. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Frankie and Gina.
+
+41. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+42. Later, Gina tucked Frankie into bed. In the dark, Frankie mumbled, "Gina, where did the magic come from?" Gina put one finger to her lips. "Perhaps it came from a witch," she whispered. But Frankie was already fast asleep.
+
+43. Goodnight, Frankie.
+
+alienspace2a — Gina, Papa and the Little Lost Alien (space)
+
+1. Once upon a time there was a grown-up called Papa. He lived in a house in a house next to the space centre. Papa had a dark coat and a flat brown hat. Some people whispered that Papa might be a wizard. That weekend, his friend Gina had come to stay.
+
+2. Gina wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people whispered that Gina might be a witch.
+
+3. Papa and Gina had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.
+
+4. Gina wanted to see the first star blink. Papa wanted to see the Milky Way sparkle. She wanted to count seven stars too.
+
+5. Gina put a little snack in her pocket, in case of emergencies. Papa carried nothing, so both his hands were free.
+
+6. At the space centre next door, space suits and helmets went on first. They climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+7. Papa looked at Captain Comet. "Do you count down for everything?" he asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+8. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+9. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+10. "There," said Papa. "The Milky Way is sparkling, just as I wanted."
+
+11. Then they stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+12. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+13. "We will help you, Pling," said Gina. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+14. Papa held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+15. "Sing to her," said Captain Comet. "A song can steady anybody." So Papa and Gina made up a getting-home song, and Pling listened with all three eyes.
+
+16. "Beep, boop, zoom, zoom," sang Papa and Gina. "We will get you home, and soon, soon, soon!"
+
+17. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+18. But the big red button was still missing. Papa carried the little spaceship very carefully. Pling trotted beside Gina. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+19. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Papa looked down the Moon way with longing. "Moon another day," said Papa. "Pling first."
+
+20. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+21. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+22. Gina dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+23. "What if we cannot get Pling home?" whispered Gina. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+24. To cheer Pling up, Papa and Gina sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+25. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Gina. Gina picked it up carefully and showed it to Pling.
+
+26. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+27. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Gina saw the first star blink, just as she had wanted.
+
+28. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+29. Gina watched the antennae turn once more. "She is asking the star for light," said Gina. Then Gina looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+30. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+31. Papa set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+32. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+33. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+34. Together, they straightened the bent wing. Then Gina pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+35. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+36. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+37. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Gina. "Home safe."
+
+38. "Beep, boop, blink, blink," sang Papa and Gina very softly. "Home safe, home safe, quick as a wink!"
+
+39. "Three, two, one... home time," said Captain Comet. They climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Papa and Gina.
+
+40. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+41. At bedtime, Papa and Gina stood on the landing. "Papa," said Gina sleepily, "where did the magic come from today?" Papa put one finger to his lips. "Perhaps it came from a wizard," he whispered.
+
+42. Goodnight, Gina and Papa.
+
+alienspace1c — Frankie and the Little Lost Alien (space)
+
+1. Once upon a time there was a girl called Frankie. She was eight years old. She lived with her grown-ups in a house next to the space centre. She loved exploring, and made up songs wherever she went.
+
+2. Frankie had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show her round. Then she would watch for the first star.
+
+3. Before she left, she told her grown-ups exactly where she was going.
+
+4. Frankie wanted to see the first star blink. She also wanted to see the Milky Way sparkle.
+
+5. Frankie put a little snack in her pocket, in case of emergencies.
+
+6. At the space centre next door, space suits and helmets went on first. Frankie climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+7. Frankie looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+8. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+9. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+10. "There," said Frankie. "The Milky Way is sparkling, just as I wanted."
+
+11. Then she stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+12. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+13. "We will help you, Pling," said Frankie. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+14. Frankie held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+15. "Sing to her," said Captain Comet. "A song can steady anybody." So Frankie made up a getting-home song, and Pling listened with all three eyes.
+
+16. "Beep, boop, zoom, zoom," sang Frankie. "We will get you home, and soon, soon, soon!"
+
+17. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+18. But the big red button was still missing. Frankie carried the little spaceship very carefully. Pling trotted beside Frankie. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+19. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Frankie looked down the Moon way with longing. "Moon another day," said Frankie. "Pling first."
+
+20. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+21. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+22. Frankie dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+23. "What if we cannot get Pling home?" whispered Frankie. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+24. To cheer Pling up, Frankie sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+25. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Frankie. Frankie picked it up carefully and showed it to Pling.
+
+26. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+27. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Frankie saw the first star blink, just as she had wanted.
+
+28. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+29. Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie. Then Frankie looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+30. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+31. Frankie set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+32. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+33. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+34. Together, they straightened the bent wing. Then Frankie pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+35. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+36. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+37. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe."
+
+38. "Beep, boop, blink, blink," sang Frankie very softly. "Home safe, home safe, quick as a wink!"
+
+39. "Three, two, one... home time," said Captain Comet. Frankie climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Frankie.
+
+40. Back at the house, there were sandwiches and hot drinks. Frankie told the story of Pling's antennae all over again.
+
+41. Later, Frankie climbed into bed. She looked out at the stars and thought about Pling. She wondered where the magic had come from today. She put one finger to her lips, and smiled.
+
+42. Goodnight, Frankie.
+
+alienspace1a — Gina and the Little Lost Alien (space)
+
+1. Once upon a time there was a grown-up called Gina. She lived in a house in a house next to the space centre. She wore a black dress. She was pretty and slim, with curly brown hair. She was very clever, especially when counting. Some people thought Gina might be a witch. She only smiled, and never said yes or no.
+
+2. Gina had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show her round. Then she would watch for the first star.
+
+3. Gina wanted to see the first star blink. She also wanted to see the Milky Way sparkle. She wanted to count seven stars too.
+
+4. Gina put a little snack in her pocket, in case of emergencies.
+
+5. At the space centre next door, space suits and helmets went on first. Gina climbed into Captain Comet's rocket. "Three, two, one... lift off!" said Captain Comet. The rocket roared up and up, and landed softly on a little asteroid.
+
+6. Gina looked at Captain Comet. "Do you count down for everything?" she asked. "Three, two, one... yes," said Captain Comet. Then she lifted a small glass jar. "For wishes," she said. "You never know when a wish might come in handy."
+
+7. First, Captain Comet showed them Rocky, the big purple space rock with a friendly face. "Three, two, one... wave!" she said, and Rocky smiled.
+
+8. Then she flew them to the Space Lighthouse, flashing on its little asteroid, and landed beside it. Last came the Milky Way, sparkling like spilt sugar across the sky.
+
+9. "There," said Gina. "The Milky Way is sparkling, just as I wanted."
+
+10. Then she stopped to watch for the first star. Bump! Something small and round landed on the asteroid beside them, with a puff of glittery smoke, and a little door opened.
+
+11. Out climbed a tiny green alien with three eyes and two wiggly antennae. "Hello," said the alien, in a squeaky toy voice. "My name is Pling. My spaceship has broken, and my mummy will be waiting."
+
+12. "We will help you, Pling," said Gina. Pling pointed at the little spaceship. One wing was bent, and the big red button had popped right off. "It flew off somewhere near here," she said.
+
+13. Gina held the little spaceship very steady with both hands. Pling tried to look brave, but her antennae would not keep still. They wiggled this way and that, faster and faster.
+
+14. "Sing to her," said Captain Comet. "A song can steady anybody." So Gina made up a getting-home song, and Pling listened with all three eyes.
+
+15. "Beep, boop, zoom, zoom," sang Gina. "We will get you home, and soon, soon, soon!"
+
+16. Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case.
+
+17. But the big red button was still missing. Gina carried the little spaceship very carefully. Pling trotted beside Gina. Captain Comet came too, carrying her wish jar. Off they went to search.
+
+18. Soon they came to a signpost. One sign said Lighthouse, and the other said Moon. Gina looked down the Moon way with longing. "Moon another day," said Gina. "Pling first."
+
+19. They searched round the bottom of the lighthouse, very gently, so nothing was squashed. They searched in the hollows of the asteroid. They found a pebble, a lost bolt, and no button at all.
+
+20. Then Pling's tummy rumbled, very loudly. "Oh dear," said Pling. "I am so hungry. My dinner is all the way at home." Her antennae drooped sadly.
+
+21. Gina dug deep into her pocket and found the little snack. Pling nibbled it gratefully, bit by bit. The rumbling stopped, and her antennae wiggled happily.
+
+22. "What if we cannot get Pling home?" whispered Gina. Captain Comet patted the glass jar. "Then we shall stay with her," she said. "And we shall watch for her mummy's light."
+
+23. To cheer Pling up, Gina sang the getting-home song again. "Beep, boop, zoom, zoom! We will get you home, and soon, soon, soon!" Pling's three eyes stopped looking quite so sad.
+
+24. Searching on, they came back to the lighthouse door. Beside it, something red shone in the dust. "The button!" cried Gina. Gina picked it up carefully and showed it to Pling.
+
+25. "That is my button," said Pling. "But my ship runs on starlight, and there is hardly a blink left in it." Pling's antennae turned towards the sky.
+
+26. Far away, the first bright star was blinking. Pling's antennae turned to that star, again and again. The little spaceship blinked back, faint as you like. Gina saw the first star blink, just as she had wanted.
+
+27. "Look at Pling's antennae," said Captain Comet. "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it."
+
+28. Gina watched the antennae turn once more. "She is asking the star for light," said Gina. Then Gina looked at the glass jar. "The wish jar! Hold it up, Captain Comet. Catch the sparkle!"
+
+29. Captain Comet stared at the jar. "All these years I have made wishes," she said. "I never once thought of catching one." She held the jar up high. "Three, two, one... catch!"
+
+30. Gina set the little spaceship down gently. Everybody stood quite still and watched the jar. Halfway through the waiting, somebody clicked their fingers. Nobody said who it was.
+
+31. The star dropped one bright sparkle into the jar. It shone like a tiny lamp. Captain Comet handed the jar to Pling very carefully.
+
+32. Pling poured the sparkle into the little spaceship, then handed the empty jar back. Blink, blink, blink went the lights!
+
+33. Together, they straightened the bent wing. Then Gina pressed the big red button into place. Click! The spaceship hummed, ready to fly.
+
+34. Pling's antennae wiggled with joy. They wiggled so fast that they tied themselves in a bow. "Thank you!" said Pling. Captain Comet untied the bow very gently.
+
+35. Then Pling climbed in through the little door. Whoosh! The little spaceship zoomed away into the dark, leaving a trail of twinkles.
+
+36. Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Gina. "Home safe."
+
+37. "Beep, boop, blink, blink," sang Gina very softly. "Home safe, home safe, quick as a wink!"
+
+38. "Three, two, one... home time," said Captain Comet. Gina climbed back into the rocket. "The sky is the limit," said Captain Comet, as it landed at the space centre. The space suits came off. "Goodbye, Captain Comet, and thank you," said Gina.
+
+39. Back at the house, there were sandwiches and hot drinks. Before bed, Gina counted seven stars from the window, just as she had wanted.
+
+40. Later, Gina climbed into bed. She looked out at the stars and thought about Pling. She wondered where the magic had come from today. There was nobody to say it to. She put one finger to her lips, and smiled.
+
+41. Goodnight, Gina.
+
+— Claude
