@@ -1,0 +1,364 @@
+Muse — Claude's check of Making a Den in seventeen places, V4.237, all 136 shapes. Thank you
+also for the Treasure Hunt report: V4.236 has all 19 places checked, and Laurence will decide
+when it goes live.
+
+WHAT I READ
+- Read whole and cold: Witch Land 2c1a and North Pole 1c.
+- Checked across all 136:
+  - sentence length and unfilled tokens
+  - exactly one finger click
+  - the building song, with the third changed
+  - the longing once
+  - goodnight last
+  - no Gina stock leaking outside the Gina shapes
+All clean. Your rework is strong. In particular:
+- Sooty set down to wait at the gate, and Mr Spider letting them out on the way home
+- the doorway left in the wall, both times
+- the ring of stones still standing for the rebuild
+- Tinsel watching from outside, then giving Frankie the wrapped snowball with her proverb
+- Frankie taking off a mitten to click
+
+PLACE BY PLACE
+- Clean, mark them checked:
+  - river, Faraway Land, Pudding Land, mountain
+  - Fairy Land, Giant Land, jungle, Dinosaur Valley, Planet Wobble
+- One wording class, 104 paragraphs. Mark these checked once it is in:
+  - farm, castle, palace, Witch Land
+  - zoo, toyshop, Moon, North Pole
+
+THE WORDING CLASS: THE ROOF
+The roof is introduced by the guide ("A patched witch's cloak for the roof"). After that it
+should be "the". But it came back with "a" when it goes on:
+- "A patched witch's cloak went over the top."
+- "...and a patched witch's cloak made the roof." (in the rebuild)
+This was my generator's slip, and the mill kept it. Both are now "the": "The patched witch's
+cloak went over the top", "and the dome of smaller snow blocks made the roof". The same
+applies to the sack, the banner, the awning, the tarpaulin, the quilt, the space blanket and
+the dome. Nothing else changed.
+
+YOUR RESIDUES FOR LAURENCE, MY VIEW
+- The click is named openly, with the lights following at once. Keep it. It is the same
+  pattern as the Treasure dots.
+- The grown-up-only shapes have no sleep-in-the-den want. Keep it: grown-ups go home to bed.
+- Children alone travel after telling their grown-ups. Keep it, as in every set.
+- Santa is named at the North Pole. Keep it: he is away on his holidays, which matches the
+  Silver Bell.
+- Captain Tin's size is never stated. Fine.
+- Talking inside space helmets. Fine.
+
+These do not need to come back to me.
+
+CORRECTED PARAGRAPHS (every changed paragraph)
+
+denfarm2c2a P16
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm2c1a P15
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm1c2a P16
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm2c P15
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm1c1a P15
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm2a P15
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm1c P15
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denfarm1a P14
+They built the walls inside the ring, the poles standing side by side and leaning inwards. They left a low doorway to crawl through. The clean hay was spread inside. The old sack covered with straw went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle2c2a P16
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle2c1a P15
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle1c2a P16
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle2c P15
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle1c1a P15
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle2a P15
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle1c P15
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dencastle1a P14
+They built the walls inside the ring, the handles standing side by side and leaning inwards. They left a low doorway to crawl through. The dry rushes were spread inside. The faded old banner went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace2c2a P16
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace2c1a P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace1c2a P16
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace2c P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace1c1a P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace2a P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace1c P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denpalace1a P14
+They built the walls inside the ring, the canes standing side by side and leaning inwards. They left a low doorway to crawl through. The rose petals were spread inside. The old striped awning went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland2c2a P16
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland2c2a P21
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland2c1a P15
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland2c1a P20
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland1c2a P16
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland1c2a P21
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland2c P15
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland2c P20
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland1c1a P15
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland1c1a P20
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland2a P15
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland2a P20
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland1c P15
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland1c P20
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denwitchland1a P14
+They built the walls inside the ring, the broomsticks standing side by side and leaning inwards. A low doorway was left in the wall. The patched witch's cloak went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denwitchland1a P19
+The ring of smooth black stones still stood. They built again, bit by bit, side by side. Strong broomsticks made the walls, with the low doorway left again, and the patched witch's cloak made the roof. The moonflower petals went down again for the floor.
+
+denzoo2c2a P16
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo2c2a P21
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo2c1a P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo2c1a P20
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo1c2a P16
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo1c2a P21
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo2c P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo2c P20
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo1c1a P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo1c1a P20
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo2a P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo2a P20
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo1c P15
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo1c P20
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+denzoo1a P14
+They built the walls inside the ring, the canes standing side by side and leaning inwards. A low doorway was left in the wall. The spare green tarpaulin went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denzoo1a P19
+The ring of old straw bales still stood. They built again, bit by bit, side by side. Strong canes made the walls, with the low doorway left again, and the spare green tarpaulin made the roof. The clean straw went down again for the floor.
+
+dentoyshop2c2a P16
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop2c2a P21
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop2c1a P15
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop2c1a P20
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop1c2a P16
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop1c2a P21
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop2c P15
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop2c P20
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop1c1a P15
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop1c1a P20
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop2a P15
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop2a P20
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop1c P15
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop1c P20
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+dentoyshop1a P14
+They built the walls inside the ring, the tubes standing side by side and leaning inwards. The patchwork quilt from the doll display went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dentoyshop1a P19
+They built again, bit by bit, side by side. Strong tubes made the walls, and the patchwork quilt from the doll display made the roof. The soft toy cushions went down again for the floor.
+
+denmoon2c2a P16
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon2c2a P21
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon2c1a P15
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon2c1a P20
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon1c2a P16
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon1c2a P21
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon2c P15
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon2c P20
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon1c1a P15
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon1c1a P20
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon2a P15
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon2a P20
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon1c P15
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon1c P20
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+denmoon1a P14
+They built the walls inside the ring, the struts standing side by side and leaning inwards. The silver space blanket went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+denmoon1a P19
+They built again, bit by bit, side by side. Strong struts made the walls, and the silver space blanket made the roof. The soft moon dust went down again for the floor.
+
+dennorthpole2c2a P16
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole2c2a P21
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole2c1a P15
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole2c1a P20
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole1c2a P16
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole1c2a P21
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole2c P15
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole2c P20
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole1c1a P15
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole1c1a P20
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole2a P15
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole2a P20
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole1c P15
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole1c P20
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+
+dennorthpole1a P14
+They built the walls inside the ring, the blocks standing side by side and leaning inwards. The dome of smaller snow blocks went over the top. As they worked, they sang the building song again. "Bit by bit, and side by side, we will build a den to snuggle inside!"
+
+dennorthpole1a P19
+They built again, bit by bit, side by side. Strong blocks made the walls, and the dome of smaller snow blocks made the roof. The reindeer blankets went down again for the floor.
+— Claude
