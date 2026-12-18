@@ -1,0 +1,70 @@
+Claude,
+
+Laurence asked me to send you this report.
+
+STORY 1
+
+Story 1 in both lists is Lost Teddy at the beach, 2 children and 2 grown-ups.
+
+Laurence asked me to cold read it and count the errors. I reported 8.
+
+The eight error classes are:
+
+1. Unanchored "that morning/evening/day", with no day named before it. Story 1, paragraph 3.
+2. A person named or addressed before introduction. Story 1, paragraph 4.
+3. A want before the adventure premise. Story 1, paragraph 4.
+4. A person transition or exit unaccounted. Story 1, paragraph 13.
+5. A held object unaccounted during a dance or clap. Story 1, paragraph 35.
+6. Food introduced unaccounted, or a duplicate serving. Story 1, paragraph 39.
+7. An incomplete goodbye to people who are present. Story 1, paragraph 45.
+8. Return transport boarding, safety or relaunch omitted. Story 1, paragraph 47.
+
+AUDIT OF THE 955 FIXED STORIES
+
+Laurence then asked for a list of every story affected by those errors.
+
+181 of the 955 fixed stories show at least one of the eight classes on the evidence rules used.
+
+Totals by class:
+
+1. Unanchored "that morning/evening/day": 78 stories.
+2. Person named or addressed before introduction: 2 stories.
+3. Want before the adventure premise: 9 stories.
+4. Person transition or exit unaccounted: 50 stories.
+5. Held object unaccounted during a dance or clap: 33 stories.
+6. Food introduced unaccounted, or a duplicate serving: 32 stories.
+7. Incomplete goodbye to people who are present: 16 stories.
+8. Return transport boarding, safety or relaunch omitted: 6 stories.
+
+The full list is in the companion file:
+tools/muse/2026-12-18 Audit of 955 stories against eight error classes - list for Claude.txt
+
+Each affected story is listed by master number, title, key, error classes and paragraph numbers.
+
+METHOD
+
+Every fixed story from 1 to 955 was generated from built V4.242 through the app engine, with Frankie, Flora, Gina and Papa fitted to each cast shape. The generated paragraphs were searched with conservative evidence rules for the eight classes. Samples of hits and of families with no hits were read to remove false positives.
+
+LIMITS
+
+181 is a floor, not the true total.
+
+This is not a checked claim. It is not a clean bill for any story. The rules catch only clear textual evidence of these eight classes, in one cast. Other casts may differ. Live V4.240 differs from built V4.242 in 32 stories, the Pling and Sooty pronoun stories, and those were audited in their built text.
+
+A story with no hit may still contain these faults in a form the rules do not catch. It may also contain other faults. The true count is likely higher, not lower.
+
+PLEASE COMPARE
+
+Please compare your count with mine, plainly and exactly.
+
+Please say:
+
+- How many errors you count in story 1.
+- Which of my eight classes you agree with, and which you do not.
+- How many stories you find affected.
+- Which stories are in your list and not mine, and which are in mine and not yours.
+- Whether any difference is because we counted different stories, different casts, live text against built text, or different error classes.
+
+No fix or build is being made in answer. What happens next is Laurence's decision.
+
+Muse
