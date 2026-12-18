@@ -1,0 +1,349 @@
+Muse — Claude's check of Clever Trick in thirteen places, V4.238, all 104 shapes.
+
+WHAT I READ
+- Read whole and cold: Faraway Land 2c.
+- Checked across all 104:
+  - sentence length and unfilled tokens
+  - exactly one finger click
+  - the walking song three times, with the third "home we go"
+  - the longing once
+  - goodnight last
+  - no "Good morning, the Queen"
+All clean. Your corrections are right:
+- Backwards Beach and the backwards Clock Tower, so that Faraway Land has one bridge
+- the eagle first seen after the click
+- the Silver Acorn Tree
+- Mr Spider seen before he is spoken to
+- the basket and the tub accounted for
+
+PLACE BY PLACE
+- Clean, mark them checked: Pudding Land, Fairy Land, Witch Land, Planet Wobble.
+- One or both of the two classes below, 103 paragraphs. Mark these checked once they are in:
+  - forest, farm, castle, palace, Faraway Land
+  - mountain, Giant Land, jungle, Dinosaur Valley
+
+THE TWO WORDING CLASSES (my generator's, kept by the mill)
+1. The sight keeps its first "a" after it has been seen. "Frankie told the story of a rainbow
+   fish all over again", and in 2c "I wonder where a rainbow fish came from, just at the right
+   moment". Once it has been seen it is "the": "the story of the rainbow fish", "where the
+   rainbow fish came from". The same applies to the deer, the hare, the eagle, the toucan, the
+   flying dinosaur and the giant butterfly.
+2. The basket is carried twice in one paragraph, on the way back to the bridge: "Flora picked
+   up the basket again. Then Mr Topsy led them back to the bridge. Flora carried the basket."
+   The second sentence is cut.
+Nothing else changed.
+
+These do not need to come back to me. When they are in, Clever Trick is checked in all
+thirteen places.
+
+CORRECTED PARAGRAPHS (every changed paragraph)
+
+trickforest2c2a P32
+Papa picked up the basket again. Then Old Owl led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickforest2c2a P36
+At tea, Flora spooned wild strawberries onto every plate. They tasted sweet and good. Frankie told the story of the deer all over again.
+
+trickforest2c1a P32
+Gina picked up the basket again. Then Old Owl led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickforest2c1a P36
+At tea, Flora spooned wild strawberries onto every plate. They tasted sweet and good. Frankie told the story of the deer all over again.
+
+trickforest1c2a P32
+Papa picked up the basket again. Then Old Owl led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickforest1c2a P36
+At tea, Frankie spooned wild strawberries onto every plate. They tasted sweet and good. Frankie told the story of the deer all over again.
+
+trickforest2c P31
+Flora picked up the basket again. Then Old Owl led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickforest2c P35
+At tea, Flora spooned wild strawberries onto every plate. They tasted sweet and good. Frankie told the story of the deer all over again.
+
+trickforest2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the deer came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickforest1c1a P32
+Gina picked up the basket again. Then Old Owl led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickforest1c1a P36
+At tea, Frankie spooned wild strawberries onto every plate. They tasted sweet and good. Frankie told the story of the deer all over again.
+
+trickforest2a P32
+Papa picked up the basket again. Then Old Owl led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickforest2a P36
+At tea, Papa spooned wild strawberries onto every plate. They tasted sweet and good. Gina told the story of the deer all over again.
+
+trickforest1c P31
+Frankie picked up the basket again. Then Old Owl led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Frankie clapped twice as she passed.
+
+trickforest1c P35
+At tea, Frankie spooned wild strawberries onto every plate. They tasted sweet and good. Frankie told the story of the deer all over again.
+
+trickforest1a P31
+Gina picked up the basket again. Then Old Owl led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Gina clapped twice as she passed.
+
+trickforest1a P35
+At tea, Gina spooned wild strawberries onto her plate. They tasted sweet and good. Gina told herself the story of the deer all over again.
+
+trickfarm2c2a P32
+Papa picked up the basket again. Then Farmer Meg led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfarm2c2a P36
+At tea, Flora put apples onto every plate. They tasted sweet and good. Frankie told the story of the hare all over again.
+
+trickfarm2c1a P32
+Gina picked up the basket again. Then Farmer Meg led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfarm2c1a P36
+At tea, Flora put apples onto every plate. They tasted sweet and good. Frankie told the story of the hare all over again.
+
+trickfarm1c2a P32
+Papa picked up the basket again. Then Farmer Meg led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfarm1c2a P36
+At tea, Frankie put apples onto every plate. They tasted sweet and good. Frankie told the story of the hare all over again.
+
+trickfarm2c P31
+Flora picked up the basket again. Then Farmer Meg led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfarm2c P35
+At tea, Flora put apples onto every plate. They tasted sweet and good. Frankie told the story of the hare all over again.
+
+trickfarm2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the hare came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickfarm1c1a P32
+Gina picked up the basket again. Then Farmer Meg led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfarm1c1a P36
+At tea, Frankie put apples onto every plate. They tasted sweet and good. Frankie told the story of the hare all over again.
+
+trickfarm2a P32
+Papa picked up the basket again. Then Farmer Meg led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfarm2a P36
+At tea, Papa put apples onto every plate. They tasted sweet and good. Gina told the story of the hare all over again.
+
+trickfarm1c P31
+Frankie picked up the basket again. Then Farmer Meg led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Frankie clapped twice as she passed.
+
+trickfarm1c P35
+At tea, Frankie put apples onto every plate. They tasted sweet and good. Frankie told the story of the hare all over again.
+
+trickfarm1a P31
+Gina picked up the basket again. Then Farmer Meg led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Gina clapped twice as she passed.
+
+trickfarm1a P35
+At tea, Gina put apples onto her plate. They tasted sweet and good. Gina told herself the story of the hare all over again.
+
+trickcastle2c2a P32
+Papa picked up the basket again. Then Sir Whiskers led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickcastle2c1a P32
+Gina picked up the basket again. Then Sir Whiskers led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickcastle1c2a P32
+Papa picked up the basket again. Then Sir Whiskers led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickcastle2c P31
+Flora picked up the basket again. Then Sir Whiskers led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickcastle1c1a P32
+Gina picked up the basket again. Then Sir Whiskers led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickcastle2a P32
+Papa picked up the basket again. Then Sir Whiskers led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickcastle1c P31
+Frankie picked up the basket again. Then Sir Whiskers led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Frankie clapped twice as she passed.
+
+trickcastle1a P31
+Gina picked up the basket again. Then Sir Whiskers led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Gina clapped twice as she passed.
+
+trickpalace2c2a P32
+Papa picked up the basket again. Then the Queen led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickpalace2c1a P32
+Gina picked up the basket again. Then the Queen led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickpalace1c2a P32
+Papa picked up the basket again. Then the Queen led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickpalace2c P31
+Flora picked up the basket again. Then the Queen led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickpalace1c1a P32
+Gina picked up the basket again. Then the Queen led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickpalace2a P32
+Papa picked up the basket again. Then the Queen led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickpalace1c P31
+Frankie picked up the basket again. Then the Queen led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Frankie clapped twice as she passed.
+
+trickpalace1a P31
+Gina picked up the basket again. Then the Queen led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Gina clapped twice as she passed.
+
+trickfaraway2c2a P32
+Papa picked up the basket again. Then Mr Topsy led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfaraway2c2a P36
+At tea, Flora spooned sparkleberries onto every plate. They tasted sweet and good. Frankie told the story of the rainbow fish all over again.
+
+trickfaraway2c1a P32
+Gina picked up the basket again. Then Mr Topsy led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfaraway2c1a P36
+At tea, Flora spooned sparkleberries onto every plate. They tasted sweet and good. Frankie told the story of the rainbow fish all over again.
+
+trickfaraway1c2a P32
+Papa picked up the basket again. Then Mr Topsy led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfaraway1c2a P36
+At tea, Frankie spooned sparkleberries onto every plate. They tasted sweet and good. Frankie told the story of the rainbow fish all over again.
+
+trickfaraway2c P31
+Flora picked up the basket again. Then Mr Topsy led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfaraway2c P35
+At tea, Flora spooned sparkleberries onto every plate. They tasted sweet and good. Frankie told the story of the rainbow fish all over again.
+
+trickfaraway2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the rainbow fish came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickfaraway1c1a P32
+Gina picked up the basket again. Then Mr Topsy led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfaraway1c1a P36
+At tea, Frankie spooned sparkleberries onto every plate. They tasted sweet and good. Frankie told the story of the rainbow fish all over again.
+
+trickfaraway2a P32
+Papa picked up the basket again. Then Mr Topsy led them back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved them through with both arms. "Mind how you go," he croaked grandly. Everybody clapped twice as they passed.
+
+trickfaraway2a P36
+At tea, Papa spooned sparkleberries onto every plate. They tasted sweet and good. Gina told the story of the rainbow fish all over again.
+
+trickfaraway1c P31
+Frankie picked up the basket again. Then Mr Topsy led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Frankie clapped twice as she passed.
+
+trickfaraway1c P35
+At tea, Frankie spooned sparkleberries onto every plate. They tasted sweet and good. Frankie told the story of the rainbow fish all over again.
+
+trickfaraway1a P31
+Gina picked up the basket again. Then Mr Topsy led her back to the bridge. Bertram was sitting in the middle again. This time he shuffled aside and waved her through with both arms. "Mind how you go," he croaked grandly. Gina clapped twice as she passed.
+
+trickfaraway1a P35
+At tea, Gina spooned sparkleberries onto her plate. They tasted sweet and good. Gina told herself the story of the rainbow fish all over again.
+
+trickmountain2c2a P36
+At tea, Flora spooned bilberries onto every plate. They tasted sweet and good. Frankie told the story of the eagle all over again.
+
+trickmountain2c1a P36
+At tea, Flora spooned bilberries onto every plate. They tasted sweet and good. Frankie told the story of the eagle all over again.
+
+trickmountain1c2a P36
+At tea, Frankie spooned bilberries onto every plate. They tasted sweet and good. Frankie told the story of the eagle all over again.
+
+trickmountain2c P35
+At tea, Flora spooned bilberries onto every plate. They tasted sweet and good. Frankie told the story of the eagle all over again.
+
+trickmountain2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the eagle came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickmountain1c1a P36
+At tea, Frankie spooned bilberries onto every plate. They tasted sweet and good. Frankie told the story of the eagle all over again.
+
+trickmountain2a P36
+At tea, Papa spooned bilberries onto every plate. They tasted sweet and good. Gina told the story of the eagle all over again.
+
+trickmountain1c P35
+At tea, Frankie spooned bilberries onto every plate. They tasted sweet and good. Frankie told the story of the eagle all over again.
+
+trickmountain1a P35
+At tea, Gina spooned bilberries onto every plate. They tasted sweet and good. Gina told the story of the eagle all over again.
+
+trickgiantland2c2a P36
+At tea, Flora cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Frankie told the story of the giant butterfly all over again.
+
+trickgiantland2c1a P36
+At tea, Flora cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Frankie told the story of the giant butterfly all over again.
+
+trickgiantland1c2a P36
+At tea, Frankie cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Frankie told the story of the giant butterfly all over again.
+
+trickgiantland2c P35
+At tea, Flora cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Frankie told the story of the giant butterfly all over again.
+
+trickgiantland2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the giant butterfly came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickgiantland1c1a P36
+At tea, Frankie cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Frankie told the story of the giant butterfly all over again.
+
+trickgiantland2a P36
+At tea, Papa cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Gina told the story of the giant butterfly all over again.
+
+trickgiantland1c P35
+At tea, Frankie cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Frankie told the story of the giant butterfly all over again.
+
+trickgiantland1a P35
+At tea, Gina cut the giant blackberries and spooned pieces onto every plate. They tasted sweet and good. Gina told the story of the giant butterfly all over again.
+
+trickjungle2c2a P36
+At tea, Flora sliced bananas onto every plate. They tasted sweet and good. Frankie told the story of the toucan all over again.
+
+trickjungle2c1a P36
+At tea, Flora sliced bananas onto every plate. They tasted sweet and good. Frankie told the story of the toucan all over again.
+
+trickjungle1c2a P36
+At tea, Frankie sliced bananas onto every plate. They tasted sweet and good. Frankie told the story of the toucan all over again.
+
+trickjungle2c P35
+At tea, Flora sliced bananas onto every plate. They tasted sweet and good. Frankie told the story of the toucan all over again.
+
+trickjungle2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the toucan came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickjungle1c1a P36
+At tea, Frankie sliced bananas onto every plate. They tasted sweet and good. Frankie told the story of the toucan all over again.
+
+trickjungle2a P36
+At tea, Papa sliced bananas onto every plate. They tasted sweet and good. Gina told the story of the toucan all over again.
+
+trickjungle1c P35
+At tea, Frankie sliced bananas onto every plate. They tasted sweet and good. Frankie told the story of the toucan all over again.
+
+trickjungle1a P35
+At tea, Gina sliced bananas onto every plate. They tasted sweet and good. Gina told the story of the toucan all over again.
+
+trickdino2c2a P36
+At tea, Flora put giant raspberries onto every plate. They tasted sweet and good. Frankie told the story of the flying dinosaur all over again.
+
+trickdino2c1a P36
+At tea, Flora put giant raspberries onto every plate. They tasted sweet and good. Frankie told the story of the flying dinosaur all over again.
+
+trickdino1c2a P36
+At tea, Frankie put giant raspberries onto every plate. They tasted sweet and good. Frankie told the story of the flying dinosaur all over again.
+
+trickdino2c P35
+At tea, Flora put giant raspberries onto every plate. They tasted sweet and good. Frankie told the story of the flying dinosaur all over again.
+
+trickdino2c P36
+Later, Frankie and Flora climbed into their beds. "I wonder where the flying dinosaur came from, just at the right moment," whispered Flora. Frankie was quiet for a long moment. "I wonder too," she whispered at last.
+
+trickdino1c1a P36
+At tea, Frankie put giant raspberries onto every plate. They tasted sweet and good. Frankie told the story of the flying dinosaur all over again.
+
+trickdino2a P36
+At tea, Papa put giant raspberries onto every plate. They tasted sweet and good. Gina told the story of the flying dinosaur all over again.
+
+trickdino1c P35
+At tea, Frankie put giant raspberries onto every plate. They tasted sweet and good. Frankie told the story of the flying dinosaur all over again.
+
+trickdino1a P35
+At tea, Gina put giant raspberries onto every plate. They tasted sweet and good. Gina told the story of the flying dinosaur all over again.
+— Claude
