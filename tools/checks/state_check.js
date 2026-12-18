@@ -2358,8 +2358,9 @@ if (!guard.g289) { guard.g289 = 1;
   if (Object.keys(KIT_LITTLE.problems).length < 613) add('289 problems missing after split', Object.keys(KIT_LITTLE.problems).length);
   for (const fam of Object.values(KIT_LITTLE.placeIndex231 || {}))
     for (const [place, e] of Object.entries(fam))
-      if (e.checked) for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a'])
-        if (!KIT_LITTLE.problems[e.prefix + suf]) add('289 checked key missing after split', e.prefix + suf);
+      if ((e.checked || e.offered) && !e.special) for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a'])
+        if (!KIT_LITTLE.problems[e.prefix + suf]) add('289 offered key missing after split', e.prefix + suf);
+      if ((e.checked || e.offered) && e.special && !KIT_LITTLE.problems[e.special]) add('289 offered special missing after split', e.special);
 } }
 { // 290: V4.241 - Little Lost Alien Moon and Space built, unchecked: river
   // stays checked:true, Moon and Space checked:false so Make offers river
@@ -2427,8 +2428,8 @@ for (const pre of ['treasurewobble','denwobble','trickwobble']) {
 }
 } }
 { // 292: V4.242 - Lost Silver Bell fifteen places built, unchecked: Bramble
-  // Wood stays checked:true, the fifteen checked:false so Make offers
-  // Bramble Wood only; keys exist with paras242, notes/tomorrow/
+  // Wood stays checked:true, the fifteen checked:false, offered:true from V4.243;
+  // Make offers all sixteen places, with no checked-quality claim; keys exist with paras242, notes/tomorrow/
   // adventurePlaces, jingle song three times, one click, Santa named,
   // Sooty he/him in Witch Land (no her purr), goodnight last.
 if (!guard.g292) { guard.g292 = 1;
@@ -2437,7 +2438,7 @@ if (!ix292.forest || !ix292.forest.checked || ix292.forest.prefix !== 'bell') ad
 for (const [place, slug] of [['river','river'],['farm','farm'],['castle','castle'],['palace','palace'],['faraway','faraway'],['pudding','pudding'],['mountain','mountain'],['fairyland','fairyland'],['giantland','giantland'],['witchland','witchland'],['zoo','zoo'],['jungle','jungle'],['dino','dino'],['toyshop','toyshop'],['northpole','northpole']]) {
     const e = ix292[place];
     if (!e) { add('292 Bell place missing from index', place); continue; }
-    if (e.checked) add('292 Bell place checked before Claude final read', place);
+    if (e.checked || !e.offered) add('292 Bell place must be offered without a checked claim', place);
     if (e.prefix !== 'bell' + slug) add('292 Bell prefix wrong', place);
     for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
         const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
@@ -2455,7 +2456,8 @@ for (const [place, slug] of [['river','river'],['farm','farm'],['castle','castle
 }
 } }
 { // 293: V4.242 - The Rain twelve places built, unchecked: Fairy Land stays
-  // checked:true, the twelve checked:false so Make offers Fairy Land only;
+  // checked:true, the twelve checked:false, offered:true from V4.243;
+  // Make offers all thirteen places, with no checked-quality claim;
   // keys exist with paras242, notes/tomorrow/adventurePlaces, rain song
   // three times with the third changed, one click, Sooty he/him (no her
   // purr), goodnight last. Also Sooty he/him in the live Fairy Land Rain
@@ -2466,7 +2468,7 @@ if (!ix293.fairyland || !ix293.fairyland.checked || ix293.fairyland.prefix !== '
 for (const [place, slug] of [['river','river'],['forest','forest'],['farm','farm'],['castle','castle'],['palace','palace'],['faraway','faraway'],['pudding','pudding'],['mountain','mountain'],['giantland','giantland'],['zoo','zoo'],['jungle','jungle'],['dino','dino']]) {
     const e = ix293[place];
     if (!e) { add('293 Rain place missing from index', place); continue; }
-    if (e.checked) add('293 Rain place checked before Claude final read', place);
+    if (e.checked || !e.offered) add('293 Rain place must be offered without a checked claim', place);
     if (e.prefix !== 'rain' + slug) add('293 Rain prefix wrong', place);
     for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
         const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
@@ -2489,6 +2491,25 @@ for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
     if (/her purr|Sooty is lost\. She|find her\. When a witch/.test(T)) add('293 Sooty not he/him in live Rain', k);
     if (!/his purr sounds like thunder/.test(T)) add('293 Sooty his purr missing in live Rain', k);
 }
+} }
+{ // 294: V4.243 - every locked adventure place and the three specials are
+  // offered in Make. Offered is a selection switch only: Bell/Rain new places
+  // and specials stay checked:false, and Make copy makes no checked claim.
+if (!guard.g294) { guard.g294 = 1;
+const ix294 = KIT_LITTLE.placeIndex231 || {};
+let sets294 = 0, keys294 = 0, specials294 = 0;
+for (const [fam, places] of Object.entries(ix294)) {
+  for (const [place, e] of Object.entries(places)) {
+    if (!(e.checked || e.offered)) add('294 place not offered', fam + '/' + place);
+    if (e.special) { specials294++; keys294++; if (!KIT_LITTLE.problems[e.special]) add('294 special missing', e.special); }
+    else { sets294++; for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) { keys294++; if (!KIT_LITTLE.problems[e.prefix + suf]) add('294 offered key missing', e.prefix + suf); } }
+  }
+}
+if (sets294 !== 117) add('294 locked place sets', sets294);
+if (specials294 !== 3) add('294 specials offered', specials294);
+if (keys294 !== 939) add('294 locked plus special stories', keys294);
+for (const fam of ['bell','rain']) for (const [place,e] of Object.entries(ix294[fam] || {}))
+  if (place !== 'forest' && place !== 'fairyland' && (e.checked || !e.offered)) add('294 Bell/Rain offered without checked claim', fam + '/' + place);
 } }
 }   // V4.231: close the story loop (brace missing since before V4.230, state check could not run)
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
