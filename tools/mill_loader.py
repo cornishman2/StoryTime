@@ -388,6 +388,63 @@ def trick_tokenise(p):
     return p
 
 
+
+def tokenise241(p):
+    """V4.241: Little Lost Alien Moon/Space and Lost Lullaby sixteen places.
+    Friend lines fitted so Mum or Dad is never a friend who came; Papa/Gina
+    introductions in the thought/would-not-say form; the one person shown,
+    led or flown fitted; guide dialogue pronouns literal (Pling she/her,
+    Captain Comet she). Openings and introductions reuse Teddy/Treasure."""
+    p = p.replace('On Saturday morning, his friend Gina came for the day.', '{DenFriendDay237}')
+    p = p.replace('That weekend, his friend Gina had come to stay.', '{DenFriendStay237}')
+    p = p.replace('Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard. Papa would not say.',
+                  '{TeddyPintroHad232}')
+    p = re.sub(r'\b(show|led|meet|fly) her\b', r'\1 {TrickHer238}', p)
+    p = p.replace('Before she left, she told her grown-ups exactly where she was going.',
+                  'Before {Ahe} left, {Ahe} told {Ahis} grown-ups exactly where {Ahe} was going.')
+    p = p.replace('Before they left, they told their grown-ups exactly where they were going.',
+                  'Before they left, they told their grown-ups exactly where they were going.')
+    for phrase in ('Welcome to my forest," he said', 'Welcome to my palace," she said',
+                   'Welcome to Fairy Land," she said', 'Good evening," he said',
+                   'Good evening," she said', 'Good evening!" he said',
+                   'Good evening!" she said', 'Needs a little more sugar," she said',
+                   'Sorry I am late," she said', 'Onwards and upwards!" he said',
+                   'But you went down," he said', 'Hello!" she said',
+                   'They wiggle when I am pleased," she said',
+                   'Who? Who? I was only resting my eyes," he said',
+                   'Three, two, one... yes," she said',
+                   'For wishes," she said', 'That is Bertie," she said'):
+        p = p.replace(phrase, phrase.replace('he said', '{TrickGuideHeSaid238}')
+                                        .replace('she said', '{TrickGuideSheSaid238}'))
+    return p
+
+
+
+def tokenise242(p):
+    """V4.242: Lost Silver Bell fifteen places and The Rain twelve places.
+    Reuses the V4.241 classes; Gina counting the seven hairs name-gated
+    (any other grown-up checks them); guide and Santa dialogue pronouns
+    literal; Sooty he/him literal (guide_male), Witch Drizzle she/her."""
+    p = tokenise241(p)
+    p = p.replace('Gina counted them. "Seven hairs," she said.', '{RainCountHairs242}')
+    for phrase in ('The nest is in this tree," she said', 'The nest is in this tree," he said',
+                   'Sooty sleeps wherever it is warm and dark," she said',
+                   'I have been so lonely without Sooty," she said',
+                   'A worry shared is a worry halved," she said',
+                   'A worry shared is a worry halved," he said',
+                   'hide shiny things near their nests," she said',
+                   'hide shiny things near their nests," he said',
+                   'Thank you," he said', 'you may hear this bell crossing the sky," he said',
+                   'The magpie may keep that scrap," he said',
+                   'The jackdaw may keep that scrap," he said',
+                   'The raven may keep that scrap," he said',
+                   'The bowerbird may keep that scrap," he said',
+                   'Good morning, Splendid Grapefruit," he said'):
+        p = p.replace(phrase, phrase.replace('he said', '{TrickGuideHeSaid238}')
+                                        .replace('she said', '{TrickGuideSheSaid238}'))
+    return p
+
+
 def tokenise(stories, config):
     S = {k: list(v) for k, v in stories.items()}
     for old, new in config.get('replacements', []):
@@ -419,6 +476,10 @@ def tokenise(stories, config):
                 p = den_tokenise(p)
             if re.match(r'trick(forest|farm|castle|palace|faraway|pudding|mountain|fairyland|giantland|witchland|jungle|dino|wobble)(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$', k):
                 p = trick_tokenise(p)
+            if re.match(r'(alien(moon|space)|lullaby(forest|farm|castle|palace|faraway|pudding|mountain|fairyland|giantland|witchland|zoo|jungle|dino|toyshop|wobble|northpole))(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$', k):
+                p = tokenise241(p)
+            if re.match(r'(bell(river|farm|castle|palace|faraway|pudding|mountain|fairyland|giantland|witchland|zoo|jungle|dino|toyshop|northpole)|rain(river|forest|farm|castle|palace|faraway|pudding|mountain|giantland|zoo|jungle|dino))(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$', k):
+                p = tokenise242(p)
             p = treasure_tokenise(p)
             p = teddy_tokenise(p)
             p = p.replace('though she would not tell anybody.', 'though {Mhe} would not tell anybody.')
