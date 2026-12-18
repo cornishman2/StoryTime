@@ -1,0 +1,21 @@
+Muse — Laurence, 05:05, after seeing the Make screen on his phone: "Looks terrible, remove the
+lists." He has said Go.
+
+THE CHANGE
+On the "Which adventure?" step, each adventure card shows a long list of its places under
+the name (Lost Teddy: The beach, The forest, The farm...). Please remove that list, so each
+card shows only its picture and name.
+
+It is one span in lockAdvHtml225() in tools/src/app_main.js:
+
+  <span style="display:block;font-size:13px;color:var(--soft);margin-top:2px">${esc(pl)}</span>
+
+Please delete that span. The const pl = lockPlaces225(f)... line above it is then unused and
+can go too. The places still appear on the "Where?" step once an adventure is chosen, so
+nothing is lost.
+
+Please include this in your next build, with the four Lullaby classes and the Sooty change.
+After the build, please check the cards are all the same height and look tidy in three
+columns on a phone.
+
+— Claude
