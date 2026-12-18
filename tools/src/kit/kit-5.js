@@ -156,7 +156,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}, next door to the space centre. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}, next door to the space centre. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on the Moon. Captain Comet had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -195,7 +195,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}, next door to the space centre. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}, next door to the space centre. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on the Moon. Captain Comet had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} struts.",
@@ -459,7 +459,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}, next door to the space centre. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}, next door to the space centre. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on Planet Wobble. Pling had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -498,7 +498,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}, next door to the space centre. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}, next door to the space centre. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den on Planet Wobble. Pling had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} sticks.",
@@ -762,7 +762,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den at the North Pole. Tinsel had promised to show them how.",
                 "{P} said {Phe} would come along and lift anything heavy.",
@@ -801,7 +801,7 @@ Object.assign(KIT_LITTLE.problems, {
             special237: true,
             part: "Can they build a den that stands up?",
             paras237: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That Saturday, {A} and {B} had an idea. They wanted to build a den at the North Pole. Tinsel had promised to show them how.",
                 "{A} wanted a den with a door {Ahe} could crawl through. {B} wanted something unexpected inside it. {M} wanted {DenCountWant237} wall blocks.",
@@ -1065,7 +1065,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would walk down the lane to the forest gate. Old Owl had promised to show them round. Beyond the bridge lay a sunny clearing, where a deer could sometimes be seen, and wild strawberries grew.",
                 "{A} wanted to see a deer. {B} wanted wild strawberries for tea.",
@@ -1112,7 +1112,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would walk down the lane to the forest gate. Old Owl had promised to show them round. Beyond the bridge lay a sunny clearing, where a deer could sometimes be seen, and wild strawberries grew.",
                 "{A} wanted to see a deer. {B} wanted wild strawberries for tea.",
@@ -1438,7 +1438,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would walk down the lane to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob. Beyond the bridge lay the orchard, where a hare could sometimes be seen, and apples grew.",
                 "{A} wanted to see a hare. {B} wanted apples for tea.",
@@ -1485,7 +1485,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would walk down the lane to Farmer Meg's farm. Farmer Meg had promised to show them round. She had a sheepdog called Bob. Beyond the bridge lay the orchard, where a hare could sometimes be seen, and apples grew.",
                 "{A} wanted to see a hare. {B} wanted apples for tea.",
@@ -1811,7 +1811,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would catch the train to the castle on the hill. Sir Whiskers, the castle cat, had promised to show them round. Beyond the bridge lay the castle garden, where the white peacock could sometimes be seen, and strawberries grew.",
                 "{A} wanted to see the white peacock. {B} wanted strawberries for tea.",
@@ -1858,7 +1858,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would catch the train to the castle on the hill. Sir Whiskers, the castle cat, had promised to show them round. Beyond the bridge lay the castle garden, where the white peacock could sometimes be seen, and strawberries grew.",
                 "{A} wanted to see the white peacock. {B} wanted strawberries for tea.",
@@ -2184,7 +2184,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would walk round the corner to the palace. The Queen had written to say she would {TreasureQueenHerself234}. Beyond the bridge lay the royal orchard beside the lake. The black swans could sometimes be seen there, and plums grew.",
                 "{A} wanted to see the black swans. {B} wanted plums for tea.",
@@ -2231,7 +2231,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would walk round the corner to the palace. The Queen had written to say she would {TreasureQueenHerself234}. Beyond the bridge lay the royal orchard beside the lake. The black swans could sometimes be seen there, and plums grew.",
                 "{A} wanted to see the black swans. {B} wanted plums for tea.",
@@ -2557,7 +2557,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would go through the little golden door at the bottom of the garden, to Faraway Land. Mr Topsy had promised to show them round. Beyond the bridge lay the meadow by the Singing Trees. The Giggling Stream ran beside it. A rainbow fish could sometimes be seen there, and sparkleberries grew.",
                 "{A} wanted to see a rainbow fish. {B} wanted sparkleberries for tea.",
@@ -2604,7 +2604,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would go through the little golden door at the bottom of the garden, to Faraway Land. Mr Topsy had promised to show them round. Beyond the bridge lay the meadow by the Singing Trees. The Giggling Stream ran beside it. A rainbow fish could sometimes be seen there, and sparkleberries grew.",
                 "{A} wanted to see a rainbow fish. {B} wanted sparkleberries for tea.",
@@ -2930,7 +2930,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would go through the chocolate door at the bottom of the garden, to Pudding Land. Mrs Crumble, the Pudding Land cook, had promised to show them round. Beyond the bridge lay Biscuit Meadow, where the toffee fountain could sometimes be seen, and jelly beans grew.",
                 "{A} wanted to see the toffee fountain. {B} wanted jelly beans for tea.",
@@ -2977,7 +2977,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would go through the chocolate door at the bottom of the garden, to Pudding Land. Mrs Crumble, the Pudding Land cook, had promised to show them round. Beyond the bridge lay Biscuit Meadow, where the toffee fountain could sometimes be seen, and jelly beans grew.",
                 "{A} wanted to see the toffee fountain. {B} wanted jelly beans for tea.",
@@ -3303,7 +3303,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would ride the little red train up the mountain. Ranger Ross had promised to show them round. Beyond the bridge lay the high meadow, where an eagle could sometimes be seen, and bilberries grew.",
                 "{A} wanted to see an eagle. {B} wanted bilberries for tea.",
@@ -3350,7 +3350,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would ride the little red train up the mountain. Ranger Ross had promised to show them round. Beyond the bridge lay the high meadow, where an eagle could sometimes be seen, and bilberries grew.",
                 "{A} wanted to see an eagle. {B} wanted bilberries for tea.",
@@ -3676,7 +3676,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would walk up to Carn Marth, and go through the door in the hillside to Fairy Land. Fairy Buttercup had promised to show them round. Beyond the bridge lay the Buttercup Meadow, where the fairy dragonflies could sometimes be seen, and wild strawberries grew.",
                 "{A} wanted to see the fairy dragonflies. {B} wanted wild strawberries for tea.",
@@ -3723,7 +3723,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would walk up to Carn Marth, and go through the door in the hillside to Fairy Land. Fairy Buttercup had promised to show them round. Beyond the bridge lay the Buttercup Meadow, where the fairy dragonflies could sometimes be seen, and wild strawberries grew.",
                 "{A} wanted to see the fairy dragonflies. {B} wanted wild strawberries for tea.",
@@ -4049,7 +4049,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would walk up to Carn Marth, and go through the door in the hillside to Giant Land. Giant Rumble had promised to show them round. Beyond the bridge lay the giant's orchard, where a giant butterfly could sometimes be seen, and giant blackberries grew.",
                 "{A} wanted to see a giant butterfly. {B} wanted giant blackberries for tea.",
@@ -4096,7 +4096,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would walk up to Carn Marth, and go through the door in the hillside to Giant Land. Giant Rumble had promised to show them round. Beyond the bridge lay the giant's orchard, where a giant butterfly could sometimes be seen, and giant blackberries grew.",
                 "{A} wanted to see a giant butterfly. {B} wanted giant blackberries for tea.",
@@ -4422,7 +4422,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would walk up to Carn Marth, through the door in the hillside, and across Fairy Land to Witch Land. Witch Drizzle had promised to show them round. Beyond the bridge lay the moonflower meadow, where the silver moths could sometimes be seen, and moonberries grew.",
                 "{A} wanted to see the silver moths. {B} wanted moonberries for tea.",
@@ -4469,7 +4469,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would walk up to Carn Marth, through the door in the hillside, and across Fairy Land to Witch Land. Witch Drizzle had promised to show them round. Beyond the bridge lay the moonflower meadow, where the silver moths could sometimes be seen, and moonberries grew.",
                 "{A} wanted to see the silver moths. {B} wanted moonberries for tea.",
@@ -4795,7 +4795,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would take the little boat up the jungle river. Polly the parrot had promised to show them round. Beyond the bridge lay the jungle clearing, where a toucan could sometimes be seen, and bananas grew.",
                 "{A} wanted to see a toucan. {B} wanted bananas for tea.",
@@ -4842,7 +4842,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would take the little boat up the jungle river. Polly the parrot had promised to show them round. Beyond the bridge lay the jungle clearing, where a toucan could sometimes be seen, and bananas grew.",
                 "{A} wanted to see a toucan. {B} wanted bananas for tea.",
@@ -5168,7 +5168,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would ride the little steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Beyond the bridge lay the fern meadow, where a flying dinosaur could sometimes be seen, and giant raspberries grew.",
                 "{A} wanted to see a flying dinosaur. {B} wanted giant raspberries for tea.",
@@ -5215,7 +5215,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would ride the little steam train through the tunnel to Dinosaur Valley. Doris the diplodocus had promised to show them round. Beyond the bridge lay the fern meadow, where a flying dinosaur could sometimes be seen, and giant raspberries grew.",
                 "{A} wanted to see a flying dinosaur. {B} wanted giant raspberries for tea.",
@@ -5541,7 +5541,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TreasurePintro234} {DenFriendDay237} {TreasureMintroEither234}",
                 "On Saturday, {P} told {A}, {B} and {M} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the little alien had promised to show them round. Beyond the bridge lay Bubble Meadow, where the singing bubbles could sometimes be seen, and wobbleberries grew.",
                 "{A} wanted to see the singing bubbles. {B} wanted wobbleberries for tea.",
@@ -5588,7 +5588,7 @@ Object.assign(KIT_LITTLE.problems, {
             special238: true,
             part: "How will they get past Bertram?",
             paras238: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "On Saturday, {M} told {A} and {B} the plan. They would fly to Planet Wobble in Captain Comet's rocket, from the space centre next door. Pling the little alien had promised to show them round. Beyond the bridge lay Bubble Meadow, where the singing bubbles could sometimes be seen, and wobbleberries grew.",
                 "{A} wanted to see the singing bubbles. {B} wanted wobbleberries for tea.",
@@ -5914,7 +5914,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "How will Pling get home?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "{A} and {B} had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.",
                 "{P} said {Phe} would come along too. {PHe} would carry anything that needed carrying. {M} said {Mhe} would come and count the stars.",
@@ -5966,7 +5966,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "How will Pling get home?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "{A} and {B} had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.",
                 "{M} said {Mhe} would come and count the stars.",
@@ -6325,7 +6325,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "How will Pling get home?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "{A} and {B} had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.",
                 "{P} said {Phe} would come along too. {PHe} would carry anything that needed carrying. {M} said {Mhe} would come and count the stars.",
@@ -6377,7 +6377,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "How will Pling get home?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "{A} and {B} had planned an evening trip into space with Captain Comet, from the space centre next door. Captain Comet had promised to show them round. Then they would watch for the first star.",
                 "{M} said {Mhe} would come and count the stars.",
@@ -6736,7 +6736,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the forest. Old Owl had promised them a tour. At dusk, the Lullaby Bird would sing the forest to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the bluebell bank. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -6784,7 +6784,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the forest. Old Owl had promised them a tour. At dusk, the Lullaby Bird would sing the forest to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the bluebell bank. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -7119,7 +7119,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Farmer Meg's farm. Farmer Meg had promised them a tour. At dusk, the Lullaby Bird would sing the farm to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the duck pond. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -7167,7 +7167,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Farmer Meg's farm. Farmer Meg had promised them a tour. At dusk, the Lullaby Bird would sing the farm to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the duck pond. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -7502,7 +7502,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the castle on the hill. Sir Whiskers had promised them a tour. At dusk, the Lullaby Bird would sing the castle to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Well. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -7550,7 +7550,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the castle on the hill. Sir Whiskers had promised them a tour. At dusk, the Lullaby Bird would sing the castle to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Well. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -7885,7 +7885,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the palace. The Queen had promised them a tour. At dusk, the Lullaby Bird would sing the palace to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the throne room. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -7933,7 +7933,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the palace. The Queen had promised them a tour. At dusk, the Lullaby Bird would sing the palace to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the throne room. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -8268,7 +8268,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Faraway Land. Mr Topsy had promised them a tour. At dusk, the Lullaby Bird would sing Faraway Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Rainbow Bridge. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -8316,7 +8316,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Faraway Land. Mr Topsy had promised them a tour. At dusk, the Lullaby Bird would sing Faraway Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Rainbow Bridge.",
@@ -8651,7 +8651,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Pudding Land. Mrs Crumble had promised them a tour. At dusk, the Lullaby Bird would sing Pudding Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see Jelly Hill. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -8699,7 +8699,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Pudding Land. Mrs Crumble had promised them a tour. At dusk, the Lullaby Bird would sing Pudding Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see Jelly Hill.",
@@ -9034,7 +9034,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the top of the mountain. Ranger Ross had promised them a tour. At dusk, the Lullaby Bird would sing the mountain to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see Eagle Rock. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -9082,7 +9082,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the top of the mountain. Ranger Ross had promised them a tour. At dusk, the Lullaby Bird would sing the mountain to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see Eagle Rock.",
@@ -9417,7 +9417,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Fairy Land. Fairy Buttercup had promised them a tour. At dusk, the Lullaby Bird would sing Fairy Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Buttercup Meadow. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -9465,7 +9465,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Fairy Land. Fairy Buttercup had promised them a tour. At dusk, the Lullaby Bird would sing Fairy Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Buttercup Meadow.",
@@ -9800,7 +9800,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Giant Land. Giant Rumble had promised them a tour. At dusk, the Lullaby Bird would sing Giant Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Pebble House. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -9848,7 +9848,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Giant Land. Giant Rumble had promised them a tour. At dusk, the Lullaby Bird would sing Giant Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Pebble House. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -10183,7 +10183,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Witch Land. Witch Drizzle had promised them a tour. At dusk, the Lullaby Bird would sing Witch Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Crooked Chimney. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -10231,7 +10231,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Witch Land. Witch Drizzle had promised them a tour. At dusk, the Lullaby Bird would sing Witch Land to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Crooked Chimney. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -10566,7 +10566,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the zoo. Keeper Kit had promised them a tour. At dusk, the Lullaby Bird would sing the zoo to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the penguin pool. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -10614,7 +10614,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the zoo. Keeper Kit had promised them a tour. At dusk, the Lullaby Bird would sing the zoo to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the penguin pool. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -10949,7 +10949,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the jungle. Polly the parrot had promised them a tour. At dusk, the Lullaby Bird would sing the jungle to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the vine bridge. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -10997,7 +10997,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the jungle. Polly the parrot had promised them a tour. At dusk, the Lullaby Bird would sing the jungle to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the vine bridge. {M} put a torch in {Mhis} pocket, for the way home in the dark.",
@@ -11332,7 +11332,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Dinosaur Valley. Doris the dinosaur had promised them a tour. At dusk, the Lullaby Bird would sing Dinosaur Valley to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the fossil rocks. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -11380,7 +11380,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Dinosaur Valley. Doris the dinosaur had promised them a tour. At dusk, the Lullaby Bird would sing Dinosaur Valley to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the fossil rocks.",
@@ -11715,7 +11715,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Mrs Thimble's toyshop. Captain Tin the toy soldier had promised them a tour. At dusk, the Lullaby Bird would sing the toyshop to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the teddy shelf. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -11763,7 +11763,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Mrs Thimble's toyshop. Captain Tin the toy soldier had promised them a tour. At dusk, the Lullaby Bird would sing the toyshop to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the teddy shelf.",
@@ -12098,7 +12098,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to Planet Wobble. Pling had promised them a tour. At dusk, the Lullaby Bird would sing Planet Wobble to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Rainbow Rocks. {P} put a torch in {Phis} pocket, for the way home in the dark.",
@@ -12146,7 +12146,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to Planet Wobble. Pling had promised them a tour. At dusk, the Lullaby Bird would sing Planet Wobble to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the Rainbow Rocks.",
@@ -12481,7 +12481,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "That evening, {A} and {B} had planned a trip to the North Pole. Tinsel the elf had promised them a tour. At dusk, the Lullaby Bird would sing the North Pole to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the frozen pond. {P} put a torch in {Phis} coat pocket, for the way home in the dark.",
@@ -12529,7 +12529,7 @@ Object.assign(KIT_LITTLE.problems, {
             special241: true,
             part: "Where did the last note go?",
             paras241: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "That evening, {A} and {B} had planned a trip to the North Pole. Tinsel the elf had promised them a tour. At dusk, the Lullaby Bird would sing the North Pole to sleep.",
                 "{A} wanted to hear the Lullaby Bird sing. {B} wanted to see the frozen pond.",
@@ -12864,7 +12864,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the river for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Grandpa Vole will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -12907,7 +12907,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the river for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Grandpa Vole will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -13203,7 +13203,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the farm for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Farmer Meg will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -13246,7 +13246,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the farm for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Farmer Meg will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -13542,7 +13542,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the castle for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Sir Whiskers will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -13585,7 +13585,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the castle for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Sir Whiskers will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -13881,7 +13881,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the palace for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend the Queen will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -13924,7 +13924,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the palace for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend the Queen will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -14220,7 +14220,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over Faraway Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Mr Topsy will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -14263,7 +14263,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over Faraway Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Mr Topsy will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -14559,7 +14559,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over Pudding Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Mrs Crumble will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -14602,7 +14602,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over Pudding Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Mrs Crumble will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -14898,7 +14898,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the mountain for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Ranger Ross will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -14941,7 +14941,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the mountain for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Ranger Ross will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -15237,7 +15237,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over Fairy Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Fairy Buttercup will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -15280,7 +15280,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over Fairy Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Fairy Buttercup will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -15576,7 +15576,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over Giant Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Giant Rumble will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -15619,7 +15619,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over Giant Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Giant Rumble will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -15915,7 +15915,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over Witch Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Witch Drizzle will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -15958,7 +15958,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over Witch Land for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Witch Drizzle will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -16254,7 +16254,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the zoo for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Keeper Kit will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -16297,7 +16297,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the zoo for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Keeper Kit will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -16593,7 +16593,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and the garden sparkled white. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the jungle for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Polly will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -16636,7 +16636,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and the garden sparkled white. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the jungle for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Polly will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -16932,7 +16932,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and the garden sparkled white. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over Dinosaur Valley for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Doris will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -16975,7 +16975,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and the garden sparkled white. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over Dinosaur Valley for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Doris will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -17271,7 +17271,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the toyshop for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Captain Tin will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -17314,7 +17314,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the toyshop for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Captain Tin will meet you and help you search. Then he will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -17610,7 +17610,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"Yesterday I took my sleigh out over the North Pole for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Tinsel will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -17653,7 +17653,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Where is Santa's silver bell?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "It was a frosty December morning, and snow lay thick on the garden. A note came through the door. It was from Santa. Santa had a big white beard and a red coat. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"Yesterday I took my sleigh out over the North Pole for practice. My small silver bell fell off. It hangs on a long red ribbon. That bell calls my reindeer home, and it rides at the front of my sleigh. I need it back before dark. My friend Tinsel will meet you and help you search. Then she will show you round. I shall come at dusk to collect it. With love, Santa.\"",
@@ -17949,7 +17949,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Grandpa Vole, by the river. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained by the river for seven days. The Boat Parade is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the old boathouse, and it will not move. Please help! Love, Grandpa Vole.\" {P} put the note in a pocket.",
@@ -17993,7 +17993,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Grandpa Vole, by the river. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained by the river for seven days. The Boat Parade is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the old boathouse, and it will not move. Please help! Love, Grandpa Vole.\" {M} put the note in a pocket.",
@@ -18300,7 +18300,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Old Owl, in the forest. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in the forest for seven days. The Lantern Walk is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over Old Owl's own tree, and it will not move. Please help! Love, Old Owl.\" {P} put the note in a pocket.",
@@ -18344,7 +18344,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Old Owl, in the forest. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in the forest for seven days. The Lantern Walk is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over Old Owl's own tree, and it will not move. Please help! Love, Old Owl.\" {M} put the note in a pocket.",
@@ -18651,7 +18651,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Farmer Meg, on the farm. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained on the farm for seven days. The Barn Dance is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over an upturned bucket by the duck pond, and it will not move. Please help! Love, Farmer Meg.\" {P} put the note in a pocket.",
@@ -18695,7 +18695,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Farmer Meg, on the farm. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained on the farm for seven days. The Barn Dance is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over an upturned bucket by the duck pond, and it will not move. Please help! Love, Farmer Meg.\" {M} put the note in a pocket.",
@@ -19002,7 +19002,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Sir Whiskers, in the castle. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained at the castle for seven days. The Castle Feast is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the kitchen yard, and it will not move. Please help! Love, Sir Whiskers.\" {P} put the note in a pocket.",
@@ -19046,7 +19046,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Sir Whiskers, in the castle. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained at the castle for seven days. The Castle Feast is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the kitchen yard, and it will not move. Please help! Love, Sir Whiskers.\" {M} put the note in a pocket.",
@@ -19353,7 +19353,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from the Queen, in the palace. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained at the palace for seven days. The Garden Party is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the summer house by the lake, and it will not move. Please help! Love, the Queen.\" {P} put the note in a pocket.",
@@ -19397,7 +19397,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from the Queen, in the palace. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained at the palace for seven days. The Garden Party is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the summer house by the lake, and it will not move. Please help! Love, the Queen.\" {M} put the note in a pocket.",
@@ -19704,7 +19704,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Mr Topsy, in Faraway Land. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in Faraway Land for seven days. The Backwards Party is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the Rainbow Bridge, and it will not move. Please help! Love, Mr Topsy.\" {P} put the note in a pocket.",
@@ -19748,7 +19748,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Mr Topsy, in Faraway Land. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in Faraway Land for seven days. The Backwards Party is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the Rainbow Bridge, and it will not move. Please help! Love, Mr Topsy.\" {M} put the note in a pocket.",
@@ -20055,7 +20055,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Mrs Crumble, in Pudding Land. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in Pudding Land for seven days. The Pudding Party is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over a huge round biscuit, and it will not move. Please help! Love, Mrs Crumble.\" {P} put the note in a pocket.",
@@ -20099,7 +20099,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Mrs Crumble, in Pudding Land. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in Pudding Land for seven days. The Pudding Party is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over a huge round biscuit, and it will not move. Please help! Love, Mrs Crumble.\" {M} put the note in a pocket.",
@@ -20406,7 +20406,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Ranger Ross, on the mountain. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained on the mountain for seven days. The Bonfire is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over a boulder below Eagle Rock, and it will not move. Please help! Love, Ranger Ross.\" {P} put the note in a pocket.",
@@ -20450,7 +20450,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Ranger Ross, on the mountain. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained on the mountain for seven days. The Bonfire is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over a boulder below Eagle Rock, and it will not move. Please help! Love, Ranger Ross.\" {M} put the note in a pocket.",
@@ -20757,7 +20757,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Giant Rumble, in Giant Land. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in Giant Land for seven days. The Giant Picnic is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over an upside-down giant flowerpot, and it will not move. Please help! Love, Giant Rumble.\" {P} put the note in a pocket.",
@@ -20799,7 +20799,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Giant Rumble, in Giant Land. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in Giant Land for seven days. The Giant Picnic is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over an upside-down giant flowerpot, and it will not move. Please help! Love, Giant Rumble.\" {M} put the note in a pocket.",
@@ -21092,7 +21092,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Keeper Kit, in the zoo. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained at the zoo for seven days. The Lantern Parade is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the Zoo Cafe, and it will not move. Please help! Love, Keeper Kit.\" {P} put the note in a pocket.",
@@ -21136,7 +21136,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Keeper Kit, in the zoo. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained at the zoo for seven days. The Lantern Parade is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the Zoo Cafe, and it will not move. Please help! Love, Keeper Kit.\" {M} put the note in a pocket.",
@@ -21443,7 +21443,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Polly, in the jungle. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in the jungle for seven days. The Firefly Dance is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the Banana Stall, and it will not move. Please help! Love, Polly.\" {P} put the note in a pocket.",
@@ -21487,7 +21487,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Polly, in the jungle. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in the jungle for seven days. The Firefly Dance is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over the Banana Stall, and it will not move. Please help! Love, Polly.\" {M} put the note in a pocket.",
@@ -21794,7 +21794,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayP2a232}. {TeddyLookP2_232}",
+                "{TwinsIntro253} {TeddyStayP2a232}. {TeddyLookP2_232} {TwinsClothes253}",
                 "{TeddyPintroHad232} {DenFriendDay237} {TreasureMintroEither234}",
                 "Later that morning, a note came through the door. It was from Doris, in Dinosaur Valley. {P} read the note aloud.",
                 "\"Dear {A} and {B},\" read {P}. \"It has rained in Dinosaur Valley for seven days. The Egg Hatching is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over Doris's nest by Big Egg Rock, and it will not move. Please help! Love, Doris.\" {P} put the note in a pocket.",
@@ -21838,7 +21838,7 @@ Object.assign(KIT_LITTLE.problems, {
             special242: true,
             part: "Who can make the raining stop?",
             paras242: [
-                "{TreasureTwins234} {TeddyStayM2a232}. {TeddyLookM2_232}",
+                "{TwinsIntro253} {TeddyStayM2a232}. {TeddyLookM2_232} {TwinsClothes253}",
                 "{TreasureMintroCountedElse234}",
                 "One morning, a note came through the door. It was from Doris, in Dinosaur Valley. {M} read the note aloud.",
                 "\"Dear {A} and {B},\" read {M}. \"It has rained in Dinosaur Valley for seven days. The Egg Hatching is at sunset tonight, and nobody wants to come in the rain. A rain cloud hangs over Doris's nest by Big Egg Rock, and it will not move. Please help! Love, Doris.\" {M} put the note in a pocket.",
