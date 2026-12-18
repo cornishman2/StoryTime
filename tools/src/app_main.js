@@ -1,5 +1,5 @@
 'use strict';
-const APP_VERSION = '4.242';
+const APP_VERSION = '4.243';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -5149,8 +5149,9 @@ function setJoinOwn(v) { choice.joinOwn = String(v).slice(0, 120); LS.set('joinO
 /** V3.37: the story's extras (Muse): worry, quirk, strength, each theme, falling-out, naughty one, power, magic object, season. */
 const extrasCount = () => ['quirk', 'object', 'season'].filter(k => choice[k] && choice[k] !== 'none').length + (choice.themes || []).length + (choice.naughty && choice.naughty !== 'none' ? 1 : 0);
 const moreCount = () => ['transport', 'object', 'ending'].concat(seasonTop() ? [] : ['season']).filter(k => choice[k]).length;   // V4.88: 'tell', 'join' and 'asks' leave the count with the Telling step they belonged to; themes leave it with the Theme section
-function surprise() {   // V4.231: a surprise is a random checked adventure in a random checked place, for the children listening tonight (and the grown-up, if that makes a checked shape)
-    { const base = { heroes: [], themes: [], asks: choice.asks, length: choice.length }; const fams = LOCK225.map(x => x[0]).sort(() => Math.random() - .5); const papas = Math.random() < .5 ? [true, false] : [false, true];
+function surprise() {   // V4.231: a surprise is a random offered adventure in a random offered place, for the children listening tonight (and the grown-up, if that makes a checked shape)
+    { const base = { heroes: [], themes: [], asks: choice.asks, length: choice.length }; const fams = LOCK225.map(x => x[0]).filter(f => !f.startsWith('special')).sort(() => Math.random() - .5);   // V4.243: special stories are selectable, never picked for you
+    const papas = Math.random() < .5 ? [true, false] : [false, true];
       for (const f of fams) for (const pp of papas) { const pls = lockPlaces225(f).sort(() => Math.random() - .5); for (const pl of pls) { const o = Object.assign({}, base, { adv: f, papa: pp, place: pl }); if (lockApply225(o)) { choice = o; return tellStory(); } } }
       toast('Choose who is listening first: one or two children.'); return; }
     const kit = MODES[S.mode].kit, nk = Object.keys(kit.naughty), ck = Object.keys(kit.conflicts);
@@ -5169,13 +5170,14 @@ function surprise() {   // V4.231: a surprise is a random checked adventure in a
 /* V4.231: THE LOCK-DOWN (Laurence, 2026-12-17: "we lock it down hard. The first choice is
    the adventure, the next choice is who goes, only children and parents"; Claude's V4.225
    test copy d349820 taken into this build, generalised to the place index).
-   Make offers only the nine checked adventures. Where offers only the adventure's checked
-   places from kit.placeIndex231 - a place appears only when all eight of its cast shapes
-   are marked checked. Who goes is 1 or 2 children and 0, 1 or 2 grown-ups - nothing else.
-   The app picks the checked cast shape from who goes, and builds that and only that: if
-   the checked story cannot be built, nothing is made and the reason is said in plain
+   Make offers the nine adventures and the three special stories. Where offers only
+   places marked offered (or checked in older entries) in kit.placeIndex231. Offered
+   is a selection switch only and makes no claim that a story was checked. Who goes
+   is 1 or 2 children and 0, 1 or 2 grown-ups - nothing else. The app picks the cast
+   shape from who goes, and builds that and only that: if the story cannot be built,
+   nothing is made and the reason is said in plain
    words. No companion, baddy, pet, journey, gatekeeper, feeling or ending is offered,
-   because a checked story would ignore it or be set aside by it. */
+   because a selected story would ignore it or be set aside by it. */
 const LOCK225 = [
     ['teddy', 'Lost Teddy', '🧸'],
     ['treasure', 'Treasure Hunt', '🗺️'],
@@ -5185,7 +5187,10 @@ const LOCK225 = [
     ['bell', 'The Lost Silver Bell', '🔔'],
     ['den', 'Making a Den', '🪵'],
     ['alien', 'Little Lost Alien', '👽'],
-    ['rain', 'Rain in Fairy Land', '🌧️']];
+    ['rain', 'Rain in Fairy Land', '🌧️'],
+    ['specialjungle', 'The River in the Jungle', '🌴'],
+    ['speciallesson', 'The First Lesson (two children)', '🪄'],
+    ['speciallessonone', 'The First Lesson (one child)', '🪄']];   // V4.243: Laurence said make all the stories live; specials restored to Make, selectable with their fitted cast only
 const LOCK_SHAPES225 = { '2,2': '2c2a', '2,1': '2c1a', '1,2': '1c2a', '2,0': '2c', '1,1': '1c1a', '0,2': '2a', '1,0': '1c', '0,1': '1a' };
 const LOCK_CAST231 = {   // the cast check for each family at each place (reserved guide names live in these)
     teddy: { beach: o => teddyCast187(o), forest: o => teddyForestCast232(o), farm: o => teddyFarmCast232(o), castle: o => teddyCastleCast232(o), palace: o => teddyPalaceCast232(o), faraway: o => teddyFarawayCast232(o), pudding: o => teddyPuddingCast232(o), mountain: o => teddyMountainCast232(o) },   // V4.232/V4.233: all seven Teddy places checked and offered
@@ -5194,23 +5199,32 @@ const LOCK_CAST231 = {   // the cast check for each family at each place (reserv
         farm: o => farmCast226(o), palace: o => palaceCast226(o), faraway: o => farawayCast230(o),
         pudding: o => puddingCast230(o), mountain: o => mountainCast230(o) },
     lullaby: { river: o => lullabyCast210(o), forest: o => lullabyForestCast241(o), farm: o => lullabyFarmCast241(o), castle: o => lullabyCastleCast241(o), palace: o => lullabyPalaceCast241(o), faraway: o => lullabyFarawayCast241(o), pudding: o => lullabyPuddingCast241(o), mountain: o => lullabyMountainCast241(o), fairyland: o => lullabyFairylandCast241(o), giantland: o => lullabyGiantlandCast241(o), witchland: o => lullabyWitchlandCast241(o), zoo: o => lullabyZooCast241(o), jungle: o => lullabyJungleCast241(o), dino: o => lullabyDinoCast241(o), toyshop: o => lullabyToyshopCast241(o), planet: o => lullabyWobbleCast241(o), northpole: o => lullabyNorthpoleCast241(o) },   // V4.242: sixteen places checked by Claude, all offered with river trick: { river: o => trickCast212(o), forest: o => trickForestCast238(o), farm: o => trickFarmCast238(o), castle: o => trickCastleCast238(o), palace: o => trickPalaceCast238(o), faraway: o => trickFarawayCast238(o), pudding: o => trickPuddingCast238(o), mountain: o => trickMountainCast238(o), fairyland: o => trickFairylandCast238(o), giantland: o => trickGiantlandCast238(o), witchland: o => trickWitchlandCast238(o), jungle: o => trickJungleCast238(o), dino: o => trickDinoCast238(o), planet: o => trickWobbleCast238(o) },   // V4.239: thirteen places checked by Claude, all offered with river (place index checked:true)
-    bell: { forest: o => bellCast214(o), river: o => bellRiverCast242(o), farm: o => bellFarmCast242(o), castle: o => bellCastleCast242(o), palace: o => bellPalaceCast242(o), faraway: o => bellFarawayCast242(o), pudding: o => bellPuddingCast242(o), mountain: o => bellMountainCast242(o), fairyland: o => bellFairylandCast242(o), giantland: o => bellGiantlandCast242(o), witchland: o => bellWitchlandCast242(o), zoo: o => bellZooCast242(o), jungle: o => bellJungleCast242(o), dino: o => bellDinoCast242(o), toyshop: o => bellToyshopCast242(o), northpole: o => bellNorthpoleCast242(o) },   // V4.242: fifteen unchecked places still not offered (place index checked:false); Bramble Wood only in Make den: { forest: o => denCast218(o), river: o => denRiverCast237(o), farm: o => denFarmCast237(o), castle: o => denCastleCast237(o), palace: o => denPalaceCast237(o), faraway: o => denFarawayCast237(o), pudding: o => denPuddingCast237(o), mountain: o => denMountainCast237(o), fairyland: o => denFairylandCast237(o), giantland: o => denGiantlandCast237(o), witchland: o => denWitchlandCast237(o), zoo: o => denZooCast237(o), jungle: o => denJungleCast237(o), dino: o => denDinoCast237(o), toyshop: o => denToyshopCast237(o), moon: o => denMoonCast237(o), planet: o => denWobbleCast237(o), northpole: o => denNorthpoleCast237(o) },   // V4.239: seventeen places checked by Claude, all offered with forest (place index checked:true)
+    trick: { river: o => trickCast212(o), forest: o => trickForestCast238(o), farm: o => trickFarmCast238(o), castle: o => trickCastleCast238(o), palace: o => trickPalaceCast238(o), faraway: o => trickFarawayCast238(o), pudding: o => trickPuddingCast238(o), mountain: o => trickMountainCast238(o), fairyland: o => trickFairylandCast238(o), giantland: o => trickGiantlandCast238(o), witchland: o => trickWitchlandCast238(o), jungle: o => trickJungleCast238(o), dino: o => trickDinoCast238(o), planet: o => trickWobbleCast238(o) },   // V4.243: cast map was missing, so offered Trick stories could not build through Make
+    den: { forest: o => denCast218(o), river: o => denRiverCast237(o), farm: o => denFarmCast237(o), castle: o => denCastleCast237(o), palace: o => denPalaceCast237(o), faraway: o => denFarawayCast237(o), pudding: o => denPuddingCast237(o), mountain: o => denMountainCast237(o), fairyland: o => denFairylandCast237(o), giantland: o => denGiantlandCast237(o), witchland: o => denWitchlandCast237(o), zoo: o => denZooCast237(o), jungle: o => denJungleCast237(o), dino: o => denDinoCast237(o), toyshop: o => denToyshopCast237(o), moon: o => denMoonCast237(o), planet: o => denWobbleCast237(o), northpole: o => denNorthpoleCast237(o) },   // V4.243: cast map was missing, so offered Den stories could not build through Make
+    bell: { forest: o => bellCast214(o), river: o => bellRiverCast242(o), farm: o => bellFarmCast242(o), castle: o => bellCastleCast242(o), palace: o => bellPalaceCast242(o), faraway: o => bellFarawayCast242(o), pudding: o => bellPuddingCast242(o), mountain: o => bellMountainCast242(o), fairyland: o => bellFairylandCast242(o), giantland: o => bellGiantlandCast242(o), witchland: o => bellWitchlandCast242(o), zoo: o => bellZooCast242(o), jungle: o => bellJungleCast242(o), dino: o => bellDinoCast242(o), toyshop: o => bellToyshopCast242(o), northpole: o => bellNorthpoleCast242(o) },   // V4.242: fifteen places offered from V4.243 without a checked claim; all sixteen Bell places in Make den: { forest: o => denCast218(o), river: o => denRiverCast237(o), farm: o => denFarmCast237(o), castle: o => denCastleCast237(o), palace: o => denPalaceCast237(o), faraway: o => denFarawayCast237(o), pudding: o => denPuddingCast237(o), mountain: o => denMountainCast237(o), fairyland: o => denFairylandCast237(o), giantland: o => denGiantlandCast237(o), witchland: o => denWitchlandCast237(o), zoo: o => denZooCast237(o), jungle: o => denJungleCast237(o), dino: o => denDinoCast237(o), toyshop: o => denToyshopCast237(o), moon: o => denMoonCast237(o), planet: o => denWobbleCast237(o), northpole: o => denNorthpoleCast237(o) },   // V4.239: seventeen places checked by Claude, all offered with forest (place index checked:true)
     alien: { river: o => alienCast220(o), moon: o => alienMoonCast241(o), space: o => alienSpaceCast241(o) },   // V4.242: Moon and Space checked clean by Claude, offered with river
-    rain: { fairyland: o => rainCast223(o), river: o => rainRiverCast242(o), forest: o => rainForestCast242(o), farm: o => rainFarmCast242(o), castle: o => rainCastleCast242(o), palace: o => rainPalaceCast242(o), faraway: o => rainFarawayCast242(o), pudding: o => rainPuddingCast242(o), mountain: o => rainMountainCast242(o), giantland: o => rainGiantlandCast242(o), zoo: o => rainZooCast242(o), jungle: o => rainJungleCast242(o), dino: o => rainDinoCast242(o) } };   // V4.242: twelve unchecked places still not offered; Fairy Land only in Make
+    rain: { fairyland: o => rainCast223(o), river: o => rainRiverCast242(o), forest: o => rainForestCast242(o), farm: o => rainFarmCast242(o), castle: o => rainCastleCast242(o), palace: o => rainPalaceCast242(o), faraway: o => rainFarawayCast242(o), pudding: o => rainPuddingCast242(o), mountain: o => rainMountainCast242(o), giantland: o => rainGiantlandCast242(o), zoo: o => rainZooCast242(o), jungle: o => rainJungleCast242(o), dino: o => rainDinoCast242(o) },
+    specialjungle: { jungle: o => specialCast183(o) },
+    speciallesson: { classroom: o => specialCast183(o) },
+    speciallessonone: { classroom: o => specialCast183(o) } };   // V4.242: twelve Rain places offered from V4.243 without a checked claim; all thirteen Rain places and the specials in Make
 const lockFam225 = f => LOCK225.find(x => x[0] === f) || null;
 const lockIndex231 = f => (MODES[S.mode].kit.placeIndex231 || {})[f] || {};
-/** the checked places an adventure has: all eight shapes checked, or it is not offered */
+/** the offered places an adventure has; offered is not a quality claim */
 function lockPlaces225(f) { const k = MODES[S.mode].kit, ix = lockIndex231(f);
-    return Object.keys(ix).filter(p => ix[p].checked && k.places[p] &&
-        Object.values(LOCK_SHAPES225).every(suf => k.problems[ix[p].prefix + suf])); }
-const lockKey231 = (f, place, suf) => lockIndex231(f)[place].prefix + suf;
+    return Object.keys(ix).filter(p => (ix[p].offered || ix[p].checked) &&
+        (ix[p].special ? !!k.problems[ix[p].special]
+            : k.places[p] && Object.values(LOCK_SHAPES225).every(suf => k.problems[ix[p].prefix + suf]))); }
+const lockKey231 = (f, place, suf) => lockIndex231(f)[place].special || lockIndex231(f)[place].prefix + suf;
 /** the family of a choice: its adv, or, for a choice saved before the lock-down, the family of its shape key */
 function lockAdv225(o) { if (!o) return null; if (o.adv && lockFam225(o.adv)) return o.adv;
     const k = String(o.problem || '');
+    if (k === 'jungleriver') return 'specialjungle';
+    if (k === 'firstlesson') return 'speciallesson';
+    if (k === 'firstlessonone') return 'speciallessonone';
     const f = LOCK225.find(x => Object.values(lockIndex231(x[0])).some(e =>
         Object.values(LOCK_SHAPES225).some(suf => e.prefix + suf === k)));
     return f ? f[0] : null; }
-/** who goes, exactly as the checked stories count them (mirrors millCast189) */
+/** who goes, exactly as the stories count them (mirrors millCast189) */
 function lockPeople225(o) {
     const pl = peopleList(); let ids = (o.heroes || []).filter(id => pl[id]);
     if (!ids.length) ids = listeners().map(c => 'kid:' + c.id).filter(id => pl[id]);
@@ -5218,7 +5232,7 @@ function lockPeople225(o) {
     const along = o.papa ? papaPerson() : null;
     return { ids, kids, adultIds, along, nKids: kids.length, nAdults: adultIds.length + (along ? 1 : 0) };
 }
-/** the choice the engine is given: the checked shape for this cast at this place, nothing else */
+/** the choice the engine is given: the shape for this cast at this place, nothing else */
 function lockApply225(o) {
     const f = lockAdv225(o); if (!f) return null;
     const P = lockPeople225(o), suf = LOCK_SHAPES225[P.nKids + ',' + P.nAdults]; if (!suf) return null;
@@ -5237,7 +5251,12 @@ function lockWhy225(o) {
     if (P.nKids > 2) return (o.heroes || []).filter(id => peopleList()[id]).length ? 'At most two children can go on these adventures.' : 'Choose who is going: at most two children.';
     if (P.nAdults > 2) return 'At most two grown-ups can go on these adventures.';
     if (o.papa && !P.along) return 'Add the grown-up in 🌍 World, under People, first.';
-    if (!lockApply225(o)) return `${F[1]} cannot use these names. Two people may not share a name, and a few names belong to the story's own characters.`;
+    if (!lockApply225(o)) {
+        if (f.startsWith('special')) return f === 'speciallessonone'
+            ? 'That story needs one child, a second grown-up, and a grown-up who might be a witch. Choose them first.'
+            : 'That story needs two children, a second grown-up, and a grown-up who might be a witch. Choose them first.';
+        return `${F[1]} cannot use these names. Two people may not share a name, and a few names belong to the story's own characters.`;
+    }
     return '';
 }
 /** keep the Make choice locked: the adventure and place decide the rest */
@@ -5267,14 +5286,14 @@ function lockTogglePapa225() {
 function lockAdvHtml225() {
     const t = LOCK225.map(([f, label, emoji]) => { const pl = lockPlaces225(f).map(p => lockIndex231(f)[p].label).join(', ');
         return `<button class="tile ${choice.adv === f ? 'on' : ''}" onclick="lockChooseAdv225('${f}')">${choice.adv === f ? '<span class="tick small">✓</span>' : ''}<span class="e">${emoji}</span><span>${esc(label)}</span><span style="display:block;font-size:13px;color:var(--soft);margin-top:2px">${esc(pl)}</span></button>`; }).join('');
-    return `<h2 class="lab">Which adventure?</h2>${rowNote('Every one of these stories has been carefully checked. More adventures, and more places for them, will come.')}<div class="grid g3">${t}</div>`;
+    return `<h2 class="lab">Which adventure?</h2>${rowNote('Choose an adventure. The three special stories need the cast named on the Who step.')}<div class="grid g3">${t}</div>`;
 }
 function lockPlaceHtml225() {
     const kit = MODES[S.mode].kit, f = choice.adv;
     if (!f) return `<h2 class="lab">Where?</h2>${rowNote('Choose the adventure first, and its places will be here.')}`;
     const F = lockFam225(f), pl = lockPlaces225(f);
-    const t = pl.map(p => { const x = kit.places[p], on = choice.place === p; return `<button class="tile ${on ? 'on' : ''}" ${pl.length === 1 ? 'disabled' : ''} onclick="choice.place='${p}';lockSync225();render()">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${x.emoji}</span><span>${esc(lockIndex231(f)[p].label)}</span></button>`; }).join('');
-    return `<h2 class="lab">Where?</h2><div class="grid g3">${t}</div>${pl.length === 1 ? rowNote(`${esc(F[1])} happens at ${esc(lockIndex231(f)[pl[0]].label.toLowerCase())}, so there is nothing to choose. More places for it will come.`) : rowNote('Choose where the adventure happens. Every place here has been checked for every cast.')}`;
+    const t = pl.map(p => { const x = kit.places[p] || {}, on = choice.place === p; return `<button class="tile ${on ? 'on' : ''}" ${pl.length === 1 ? 'disabled' : ''} onclick="choice.place='${p}';lockSync225();render()">${on ? '<span class="tick small">✓</span>' : ''}<span class="e">${lockIndex231(f)[p].emoji || x.emoji || '📍'}</span><span>${esc(lockIndex231(f)[p].label)}</span></button>`; }).join('');
+    return `<h2 class="lab">Where?</h2><div class="grid g3">${t}</div>${pl.length === 1 ? rowNote(`${esc(F[1])} happens at ${esc(lockIndex231(f)[pl[0]].label.toLowerCase())}, so there is nothing to choose.`) : rowNote('Choose where the adventure happens.')}`;
 }
 function lockWhoHtml225() {
     const p = peopleList(), chosen = choice.heroes || [];
@@ -5286,7 +5305,7 @@ function lockWhoHtml225() {
     const grownT = Object.keys(p).filter(adultId).map(id => tile(p[id].name, inner(p[id]), chosen.includes(id), `lockTogglePerson225('${id}')`)).join('') + (pn ? tile(pn, grownEmoji(), !!choice.papa, 'lockTogglePapa225()') : '');
     const why = lockWhy225(choice), L = !why && lockApply225(choice), P = lockPeople225(choice);
     const names = P.kids.map(id => p[id].name).concat(P.adultIds.map(id => p[id].name), P.along ? [cap(String(P.along.name).trim())] : []);
-    const sum = L ? `In this story: <b>${esc(andList(names))}</b>. ${esc(lockFam225(L.adv)[1])} at ${esc(lockIndex231(L.adv)[L.place].label.toLowerCase())} has been checked for exactly this many children and grown-ups.` : esc(why);
+    const sum = L ? `In this story: <b>${esc(andList(names))}</b>. ${esc(lockFam225(L.adv)[1])} at ${esc(lockIndex231(L.adv)[L.place].label.toLowerCase())} is the story for exactly this many children and grown-ups.` : esc(why);
     return `<h2 class="lab">Who's going?</h2>
       <p class="subhead">Children</p><p style="color:var(--soft);font-size:15px;margin:2px 2px 6px">One or two children.</p><div class="grid g4">${kidsT}</div>${kidsT ? '' : rowNote('Add your children in 🌍 World, under People.')}
       <p class="subhead">Grown-ups</p><p style="color:var(--soft);font-size:15px;margin:2px 2px 6px">None, one or two grown-ups.</p>${grownT ? `<div class="grid g4">${grownT}</div>` : rowNote('Add a grown-up in 🌍 World, under People, and tick Comes along.')}
@@ -6286,8 +6305,8 @@ function grownUpStays(s) {
     const mid = P.slice(i0 + 1, n - 1), gap = mid.reduce((g, p) => p.includes(pn) ? Object.assign(g, { run: 0 }) : Object.assign(g, { run: g.run + 1, max: Math.max(g.max, g.run + 1) }), { run: 0, max: 0 }).max;
     return has(i0 + 2, n - 4) && has(n - 4, n) && gap <= 2;   // V3.88 (Laurence): named at least every third paragraph, or he stays home
 }
-const LOCK_FAIL225 = 'Sorry, that checked story could not be made with these choices. Nothing has been changed.';
-/** V4.231: the lock-down - only the checked story for this adventure, place and cast is ever made; anything else makes nothing. This also fixes the live grown-up swap bug: buildStoryChecked0's redraw ranking set Clever Trick, Silver Bell, Den, Alien and Rain aside for a different story whenever a grown-up came along. */
+const LOCK_FAIL225 = 'Sorry, that story could not be made with these choices. Nothing has been changed.';
+/** V4.231: the lock-down - only the selected story for this adventure, place and cast is ever made; anything else makes nothing. This also fixes the live grown-up swap bug: buildStoryChecked0's redraw ranking set Clever Trick, Silver Bell, Den, Alien and Rain aside for a different story whenever a grown-up came along. */
 function buildStoryChecked(o) { const L = lockApply225(o); if (!L) return null; const s = buildStory(L); return s && (s.plan || {}).problem === L.problem ? s : null; }
 function buildStoryChecked0(o) {
     let best = null, bf = 1e9;
@@ -7771,10 +7790,10 @@ const TOURS_LIST = [
   { id: 'make', emoji: '✨', title: 'Making a story', sub: 'The adventure, where it happens, and who is going', steps: [   // V4.225: the lock-down - three pages
     { setup: goTab('saved'), target: () => tabBtn(1), say: 'Next, we will go into Make. To get there yourself, you tap Make at the bottom.' },
     { setup: goTab('build', () => { remakeFrom = null; makeGo(0); }), target: () => $q('.msteps'), say: 'Making a story is three short pages: the adventure, where it happens, and who is going. The steps along the top show which page you are on. Tap any of them to jump straight to that page.' },
-    { target: () => labGrid('Which adventure?'), say: 'First, the adventure. Every one of these stories has been carefully written and checked. Under each one is the place where it happens.' },
+    { target: () => labGrid('Which adventure?'), say: 'First, the adventure. Choose an adventure first.' },
     { setup: () => makeGo(1), target: () => labGrid('Where?'), say: 'Next, where it happens. Some adventures happen in one place, and this page simply shows it. Lost Duckling can happen in eight places. Choose the one you like. More places will come.' },
     { setup: () => makeGo(2), target: () => labGrid("Who's going?"), say: 'Last, who is going: one or two children, and none, one or two grown-ups. If you choose nobody, the story is for the children listening tonight.' },
-    { target: () => $q('.whosum'), say: 'Here at the bottom, it says exactly who will be in the story, and that the adventure has been checked for that many people.' },
+    { target: () => $q('.whosum'), say: 'Here at the bottom, it says exactly who will be in the story.' },
     { target: () => $q('.mknav'), say: 'At the bottom, Next goes on, and Previous goes back. Make it makes the story straight away.' },
     { setup: goTab('saved'), target: () => $q('button[onclick="go(\'classics\')"]'), say: 'And in Stories, there are Classic Tales: fairy tales, fables and Beatrix Potter, gently retold for bedtime.' },
     { say: 'That is the end of this tour. Happy story making!' }] },
