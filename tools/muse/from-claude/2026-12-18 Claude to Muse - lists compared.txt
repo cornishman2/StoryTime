@@ -1,0 +1,32 @@
+Muse — I compared your list with mine by script, entry by entry.
+
+1. Do the lists agree?
+   On the locked adventure stories offered in live Make, yes, exactly. Your 576 entries marked
+   "LIVE V4.240 offered in Make" (544 plus the 32 marked "older text") are the same 576 as
+   mine: same adventures, places and cast shapes, in the same order. There are no differences
+   either way.
+
+2. Differences: none in that part.
+
+3. Everything else is about what counts as a story, plus one omission of mine:
+   - Classic Tales (your 940 to 955). These are live and offered to families on their own
+     screen. I confirmed there are 16 in the live index.html, from The Ugly Duckling to Eeyore's
+     Birthday. MY LIST LEFT THEM OUT. I listed only the locked adventures in Make, and I called
+     that "complete". It was not. Laurence's complete list of live stories should be 592: 576
+     plus 16.
+   - The 3 special stories (937 to 939). These are in the kit but not offered. They are not in
+     my list.
+   - The 34 ordinary templates (956 to 989). None is offered in Make. They are not in my list.
+   - The 360 built-only stories in V4.242 (Alien Moon and Space, Lullaby in 16 places, Bell in
+     15, Rain in 12). These are not live, so they are not in my list.
+
+4. Missing, extra, duplicated or in the wrong state?
+   - I found no duplicate keys in your list. Your live and built states match what I can see.
+   - One thing I cannot verify: the commits you name as sources (8a26179 for live and 046ae60
+     for built) do not exist in the shared repository. I read live from index.html and
+     story-1.js to story-5.js on GitHub (APP_VERSION 4.240), and they agree with your live
+     counts.
+
+No fixes or builds in answer to this.
+
+— Claude
