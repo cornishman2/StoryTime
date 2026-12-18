@@ -104,7 +104,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Can they build a den that stands up?",
             paras218: [
                 "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} They lived in a small house in a picturesque town close to the sea.",
-                "{M} wore a {Mdress}.{MstockClean} {Mrole2} Some people thought {M} might be a {MkindLow}. {McountSmile}",
+                "{Mrole2} {M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "{A} and {B} had had an idea that Saturday. They wanted to build a wooden den deep in the forest. Their wise friend Old Owl had promised to show them how.",
                 "{M} said {Mhe} would come along too. {MHe} would lift anything that was heavy. {MHe} would {DenCountJob} as well.",
                 "{A} wanted a den tall enough to sit up in. {B} wanted something unusual for its floor. {M} wanted a roof that would not fall down.",
@@ -256,7 +256,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Can they build a den that stands up?",
             paras218: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town close to the sea.",
-                "{M} wore a {Mdress}.{MstockClean} {Mrole1} Some people thought {M} might be a {MkindLow}. {McountSmile}",
+                "{Mrole1} {M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "{A} had had an idea that Saturday. {AHe} wanted to build a wooden den deep in the forest. Old Owl, {Ahis} wise friend, had promised to show {Ahim} how.",
                 "{M} said {Mhe} would come along too. {MHe} would lift anything that was heavy. {MHe} would {DenCountJob} as well.",
                 "{A} wanted a den with a secret corner inside. {M} wanted a roof that would not fall down. They both wanted flowers on the floor.",
@@ -518,7 +518,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Can they get Pling home?",
             paras220: [
                 "Once upon a time there were {twoKids} called {A} and {B}. {BellTwins} They lived in a small house in a picturesque town close to the sea.",
-                "{M} wore a {Mdress}.{MstockClean} {Mrole2} Some people thought {M} might be a {MkindLow}. {McountSmile}",
+                "{Mrole2} {M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "{A} and {B} had planned an evening trip to the river. Their friend Grandpa Vole had promised to show them round the river. Then they would watch for the first star.",
                 "{M} said {Mhe} would come along too. {MHe} would carry anything that needed carrying. {MHe} would count the stars as well.",
                 "{A} wanted to see the first star blink. {B} wanted to hear the tall reeds whisper. {M} wanted to count seven stars before bedtime.",
@@ -694,7 +694,7 @@ Object.assign(KIT_LITTLE.problems, {
             part: "Can they get Pling home?",
             paras220: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town close to the sea.",
-                "{M} wore a {Mdress}.{MstockClean} {Mrole1} Some people thought {M} might be a {MkindLow}. {McountSmile}",
+                "{Mrole1} {M} wore a {Mdress}.{MstockClean} Some people thought {M} might be a {MkindLow}. {McountSmile}",
                 "{A} had planned an evening trip to the river. Grandpa Vole, {Ahis} friend, had promised to show {Ahim} round the river. Then they would watch for the first star.",
                 "{M} said {Mhe} would come along too. {MHe} would carry anything that needed carrying. {MHe} would count the stars as well.",
                 "{A} wanted to see the first star blink. {M} wanted to count seven stars before bedtime. They both wanted to hear the tall reeds whisper.",

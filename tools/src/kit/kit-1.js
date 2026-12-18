@@ -5852,8 +5852,8 @@ const KIT_LITTLE = {
             part: "Finding Mr Buttons?",
             paras187: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea.",
-                "{A} had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. {AHe} took him almost everywhere.",
                 "{TeddyCare2c2a251}{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. {P} wore a {Pdress} and carried the life jackets. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "{A} had a teddy called Mr Buttons. He was soft and old, and he had only one button eye. {AHe} took him almost everywhere.",
                 "On Saturday morning, {M} and {P} were taking {A} and {B} to the beach in the motor boat.",
                 "{B} had been quiet for days. At the gate that morning, {Bhe} stopped and looked back at the house.",
                 "\"{M},\" {Bhe} said, \"I wish I had a best friend.\"",
@@ -5910,8 +5910,8 @@ const KIT_LITTLE = {
             part: "Finding Mr Buttons?",
             paras187: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea.",
-                "That morning {A} packed a beach bag: towels, sandwiches, and Mr Buttons. He was {Ahis} soft old teddy, with only one button eye. He went almost everywhere {Ahe} went.",
                 "{TeddyCare2c1a251}{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. {M} was taking {A} and {B} to the beach that morning.",
+                "That morning {A} packed a beach bag: towels, sandwiches, and Mr Buttons. He was {Ahis} soft old teddy, with only one button eye. He went almost everywhere {Ahe} went.",
                 "{B} watched the bag being packed and said nothing. {BHe} had been quiet for days.",
                 "{M} noticed. {MHe} always noticed. \"Out with it,\" {Mhe} said gently.",
                 "\"I wish I had a best friend,\" said {B}. \"A proper one.\"",
@@ -5968,8 +5968,8 @@ const KIT_LITTLE = {
             part: "Finding Mr Buttons?",
             paras187: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea.",
-                "{AHe} had a teddy called Mr Buttons, soft and old, with only one button eye. {AHe} told him everything. Lately, {Ahe} had been telling him the same thing every night.",
                 "{TeddyCare1c2a251}{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. {P} wore a {Pdress} and was in charge of the boat, the life jackets, and the sandwiches. Some people thought {Phe} might be a {PkindLow}. {P} would not say either.",
+                "{AHe} had a teddy called Mr Buttons, soft and old, with only one button eye. {AHe} told him everything. Lately, {Ahe} had been telling him the same thing every night.",
                 "That morning, {M} and {P} were taking {Ahim} to the beach.",
                 "\"I wish I had a best friend,\" {Ahe} whispered. \"A proper one.\"",
                 "At the gate, {A} stopped. \"{M},\" {Ahe} said, \"what if I never find a best friend?\"",
@@ -6077,8 +6077,8 @@ const KIT_LITTLE = {
             part: "Finding Mr Buttons?",
             paras187: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea.",
-                "{AHe} had a teddy called Mr Buttons, soft and old, with only one button eye. {AHe} told him everything. Lately there had been one thing {Ahe} told him most.",
                 "{TeddyCare1c1a251}{M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}. On Saturday, {M} was taking {Ahim} to the beach.",
+                "{AHe} had a teddy called Mr Buttons, soft and old, with only one button eye. {AHe} told him everything. Lately there had been one thing {Ahe} told him most.",
                 "The night before, {Ahe} whispered, \"I wish I had a best friend. A proper one.\"",
                 "At the gate, {A} stopped. \"{M},\" {Ahe} said, \"what if I never find one?\"",
                 "{M} crouched down so their eyes were level. \"You swim, and you explore, and you are kind to crabs,\" {Mhe} said. \"Friends notice things like that. One day.\"",
@@ -6293,9 +6293,9 @@ const KIT_LITTLE = {
             part: "Following the clues?",
             paras189: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea.",
+                "{P} was looking after {A} and {B} that day. {Mtwo206} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean}",
                 "It was a Saturday in the summer holidays, and {theKids} had a plan for the day. They were going across the harbour to the beach.",
-                "{Mtwo206} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean}",
-                "{P} was looking after {A} and {B} that day. {Pwork} {PHe} kept a small motor boat tied to the harbour wall. {PHe} had offered to take everybody across to the beach in it.",
+                "{P} kept a small motor boat tied to the harbour wall. {Pwork} {PHe} had offered to take everybody across to the beach in it.",
                 "While {P} packed towels and sandwiches into a beach bag, {theKids} talked about the tour. {A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "Then they all walked down to the harbour together. {P}'s motor boat floated against the harbour wall, bobbing up and down. {P} handed out the life jackets, and everybody put one on. Then everybody climbed aboard.",
                 "{P} started the engine, and off they went across the harbour. Phut, phut, phut went the boat, quite noisy. The sea crashed against its side, and spray flew up behind them. The beach bag sat at their feet, with the sandwiches dry inside.",
@@ -6351,8 +6351,8 @@ const KIT_LITTLE = {
             part: "Following the clues?",
             paras189: [
                 "Once upon a time there were {twoKids} called {A} and {B}. They lived in a small house in a picturesque town that was close to the sea.",
-                "It was a Saturday in the summer holidays. {A} and {B} were going across the harbour to the beach that day.",
                 "{Msingle198} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean}",
+                "It was a Saturday in the summer holidays. {A} and {B} were going across the harbour to the beach that day.",
                 "{M} kept a small motor boat tied to the harbour wall. {MHe} had offered to take {A} and {B} across to the beach in it.",
                 "While {M} packed towels and sandwiches into a beach bag, {theKids} talked about the tour. {A} wanted the tour to show something unexpected. {B} wanted something unusual.",
                 "Then they all walked down to the harbour together. {M}'s motor boat floated against the harbour wall, bobbing up and down. {M} handed out the life jackets, and everybody put one on. Then everybody climbed aboard.",
@@ -6409,8 +6409,8 @@ const KIT_LITTLE = {
             part: "Following the clues?",
             paras189: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea.",
+                "{M} was looking after {A} that day. {Mone200} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean}",
                 "It was a Saturday in the summer holidays. {A} was going across the harbour to the beach that day.",
-                "{Mone200} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean}",
                 "{Pboat200}",
                 "While {P} packed towels and sandwiches into a beach bag, {A} talked about the tour. {AHe} wanted the tour to show something unexpected. Something unusual would be best of all.",
                 "Then they all walked down to the harbour together. {P}'s motor boat floated against the harbour wall, bobbing up and down. {P} handed out the life jackets, and everybody put one on. Then everybody climbed aboard.",
@@ -6521,8 +6521,8 @@ const KIT_LITTLE = {
             part: "Following the clues?",
             paras189: [
                 "Once upon a time there was a {kidWordA} called {A}. {AHe} lived in a small house in a picturesque town that was close to the sea.",
-                "It was a Saturday in the summer holidays. {A} was going across the harbour to the beach that day.",
                 "{Mone202} {M} wore a {Mdress}, as {Mhe} always did. Some people thought {Mhe} might be a {MkindLow}. {M} would not say, but magic seemed to follow {Mhim}.{MstockClean}",
+                "It was a Saturday in the summer holidays. {A} was going across the harbour to the beach that day.",
                 "{M} kept a small motor boat tied to the harbour wall. {MHe} had offered to take {A} across to the beach in it.",
                 "While {M} packed towels and sandwiches into a beach bag, {A} talked about the tour. {AHe} wanted the tour to show something unexpected. Something unusual would be best of all.",
                 "Then they walked down to the harbour together. {M}'s motor boat floated against the harbour wall, bobbing up and down. {M} handed out the life jackets, and they each put one on. Then they climbed aboard.",
@@ -7589,8 +7589,8 @@ const KIT_LITTLE = {
             special212: true,
             part: "How will they get past Bertram?",
             paras212: [
-                "{A} was eight years old. {Mfriend251}{M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
-                "{P} wore {Phis} {Pdress} that morning. Some people suspected {P} might be a {PkindLow}. {TrickStayP1}",
+                "{A} was eight years old. {TrickStayP1} {Mfriend251}{M} wore a {Mdress}.{MstockClean} Some people suspected {M} might be a {MkindLow}.",
+"{P} wore {Phis} {Pdress} that morning. Some people suspected {P} might be a {PkindLow}.",
                 "On Saturday, {A} was going to the river for a tour. Mrs Heron had promised to meet {A} at the wooden gate. She had promised to show {Ahim} the river path. Beyond the bridge lay a picnic meadow. A kingfisher pool sparkled in the meadow. A blackberry hedge grew beside the pool.",
                 "{A} wanted to see a kingfisher at the pool. {AHe} also wanted blackberries for tea. {P} carried the picnic basket in one hand. Inside the basket were sandwiches and an empty tub with a lid.",
                 "They set off along the path to the river. {A} made up a walking song as {Ahe} walked. {M} and {P} joined in with the song.",
