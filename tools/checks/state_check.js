@@ -2051,10 +2051,9 @@ if(/^rain[0-9]/.test(bk)){
 if(/^rain[0-9]/.test(bk)){const T=P.join(' ');if(/When you are as big as me/.test(T))add('270 rain grow wording missing',k);}
 if(bk==='alien1c'||bk==='alien1a'){const T=P.join(' ');if(!/straightened the bent wing\. Then (?:she|he) pressed/.test(T))add('270 alien alone pronoun wording missing',k);}
 }
-{ // 271: V4.225 - Lost Duckling in more places: forest pond Old Owl nodding off and proverb finished leap, signpost Mummy/Bluebell Wood, bramble tunnel, tour signs read aloud; castle moat Sir Whiskers Ta-ra after signs read aloud, collar key gate locked and key back, signpost Mummy/Tallest Tower; both refrain three times third changed, no contraction in the song, one click, goodnight last.
+{ // 271: V4.225 - Lost Duckling in more places: forest pond Old Owl nodding off and proverb finished leap, signpost Mummy/Bluebell Wood, bramble tunnel, tour signs read aloud; castle moat Sir Whiskers Ta-ra after signs read aloud, collar key gate locked and key back, signpost Mummy/Tallest Tower; both refrain three times third changed, contractions allowed in the song, one click, goodnight last.
 if(/^duckling(forest|castle)[0-9]/.test(bk)){const T=P.join(' ');
 if((T.match(/Waddle, waddle/g)||[]).length!==3||!/You got your mummy back/.test(T))add('271 duckling refrain wrong',k);
-if(/We'll find your mummy/.test(T))add('271 contraction in refrain',k);
 if((T.match(/clicked (?:his|her) fingers/g)||[]).length!==1)add('271 click count wrong',k);
 if(!/^Goodnight/.test(P[P.length-1]))add('271 goodnight not last',k);}
 if(/^ducklingforest[0-9]/.test(bk)){const T=P.join(' ');
@@ -2067,10 +2066,9 @@ if(!/I am a gentleman, and I would never chase a duck/.test(T)||!/Slow and stead
 if(!/One sign said Mummy/.test(T)||!/Tallest Tower/.test(T))add('271 castle signpost wrong',k);
 if(!/hung the (?:little iron )?key back on the velvet collar/.test(T))add('271 collar key not hung back',k);}
 }
-{ // 272: V4.226 - Lost Duckling in more places, Claude's farm pond and palace lake checked cold by Muse: Saturday named, premise places introduced before wants, bucket on its side, feather put back, signpost can wait, reunion before changed refrain, tour sign beside pond before gate, egg box hands, Dolly line by Farmer Meg, Queen tea cups carried from kitchen, goodbye at palace gates; both refrain three times third changed, no contraction, one click, goodnight last.
+{ // 272: V4.226 - Lost Duckling in more places, Claude's farm pond and palace lake checked cold by Muse: Saturday named, premise places introduced before wants, bucket on its side, feather put back, signpost can wait, reunion before changed refrain, tour sign beside pond before gate, egg box hands, Dolly line by Farmer Meg, Queen tea cups carried from kitchen, goodbye at palace gates; both refrain three times third changed, contractions allowed, one click, goodnight last.
 if(/^duckling(farm|palace)[0-9]/.test(bk)){const T=P.join(' ');
 if((T.match(/Waddle, waddle/g)||[]).length!==3||!/You got your mummy back/.test(T))add('272 duckling refrain wrong',k);
-if(/We'll find your mummy/.test(T))add('272 contraction in refrain',k);
 if((T.match(/clicked (?:his|her) fingers/g)||[]).length!==1)add('272 click count wrong',k);
 if(!/^Goodnight/.test(P[P.length-1]))add('272 goodnight not last',k);
 if(/another day/.test(T)&&/Tractor Shed another|Throne Room another/.test(T))add('272 signpost another day untrue',k);
@@ -2163,6 +2161,195 @@ if (/^duckling(faraway|pudding|mountain)[0-9]/.test(bk)) { const T = P.join(' ')
     if (/hurried after them on (its|her|his) short legs/.test(T)) add('280 pace said twice', k);
     if (/said goodbye at the gate, and everybody said goodbye/.test(T)) add('280 Gina goodbye twice', k); }
 }
+
+{ // 281: V4.232/V4.233 - Lost Teddy seven places: index keys exist, checked places carry
+  // notes/tomorrow/adventurePlaces, refrain exact, guide at the ice creams, no place-only key.
+if (!guard.g281) { guard.g281 = 1;
+const ix281 = (KIT_LITTLE.placeIndex231 || {}).teddy || {};
+const guides281 = { forest: 'Old Owl', farm: 'Farmer Meg', castle: 'Sir Whiskers', palace: 'Queen', faraway: 'Mr Topsy', pudding: 'Mrs Crumble', mountain: 'Ranger Ross' };
+for (const [place, e] of Object.entries(ix281)) {
+    if (place === 'beach') continue;
+    if (!e.checked) add('281 Teddy place not checked after Claude final read', place);   // V4.233
+    for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+        const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
+        if (!Q || !Q.paras232 || !Q.paras232.length) { add('281 Teddy key missing', k); continue; }
+        const T = Q.paras232.join(' ');
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})[k]) add('281 Teddy key no reader note', k);
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})['tomorrow_' + k]) add('281 Teddy key no tomorrow question', k);
+        if (!((KIT_LITTLE.adventurePlaces || {})[k] || []).includes(place)) add('281 adventurePlaces disagrees', k);
+        if ((T.match(/Who's got Mr Buttons in their house\?/g) || []).length < 2) add('281 refrain not exact', k);
+        if (!Q.paras232.some(x => /ice cream/i.test(x) && x.includes(guides281[place]))) add('281 guide not at ice creams', k);
+    }
+}
+for (const k of Object.keys(KIT_LITTLE.problems))
+    if (/^(forest|farm|castle|palace|faraway|pudding|mountain)(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$/.test(k)) add('281 place-only key survives', k);
+} }
+{ // 282: V4.233 - Claude Teddy corrections stay in: forest signpost longing once and
+  // sign change noticed; children-alone click in farm/castle/palace/pudding/mountain;
+  // castle/palace third refrain changed, palace refrain three times; no child counting
+  // footprints; everybody, never everybody and Sam / everybody were.
+if (/^teddy(forest|farm|castle|palace|faraway|pudding|mountain)[0-9]/.test(bk)) { const T282 = P.join(' ');
+    if (/everybody and Sam|everybody were/.test(T282)) add('282 everybody and Sam / everybody were back', k);
+    if (/^teddyforest/.test(bk)) {
+        if ((T282.match(/looked down the Bluebell Wood path with longing/g) || []).length !== 1) add('282 forest longing not once', k);
+        if (!/One sign said Mr Buttons, where Hollow Log had been before/.test(T282)) add('282 forest sign change not noticed', k); }
+    if (/^teddy(farm|castle|palace|pudding|mountain)(2c|1c)$/.test(bk) && !/clicked her fingers once, without thinking/.test(T282)) add('282 children-alone click missing', k);
+    if (/^teddycastle/.test(bk) && !/We found Mr Buttons, and we found a friend!/.test(T282)) add('282 castle third refrain unchanged', k);
+    if (/^teddypalace/.test(bk)) {
+        if ((T282.match(/Who's got Mr Buttons in their house\?/g) || []).length !== 2) add('282 palace refrain count', k);
+        if (!/We found Mr Buttons, and we found a friend!/.test(T282)) add('282 palace third refrain unchanged', k); }
+    if (/^(teddycastle(2c|1c)|teddymountain1c)$/.test(bk) && /Forty-two/.test(T282)) add('282 child counting footprints', k); }
+}
+
+{ // 283: V4.234/V4.236 - Treasure Hunt batch 1, eight places checked by Claude: index keys
+  // exist with checked:true, paras234, notes/tomorrow/adventurePlaces, refrain read
+  // then sung back then sung again with changed shout, one click, goodnight last,
+  // coins two each including guide, no place-only key.
+if (!guard.g283) { guard.g283 = 1;
+const ix283 = (KIT_LITTLE.placeIndex231 || {}).treasure || {};
+const coins283 = { '2c2a': 'ten', '2c1a': 'eight', '1c2a': 'eight', '2c': 'six', '1c1a': 'six', '2a': 'six', '1c': 'four', '1a': 'four' };
+const coins283low = { '2c2a': 'eight', '2c1a': 'six', '1c2a': 'six', '2c': 'four', '1c1a': 'four', '2a': 'four', '1c': 'two', '1a': 'two' };   // castle: Sir Whiskers has fish biscuits, not chocolate
+for (const place of ['river','forest','farm','castle','palace','faraway','pudding','mountain']) {
+    const e = ix283[place];
+    if (!e) { add('283 Treasure place missing from index', place); continue; }
+    if (!e.checked) add('283 Treasure place not checked after Claude final read', place);
+    for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+        const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
+        if (!Q || !Q.paras234 || !Q.paras234.length) { add('283 Treasure key missing', k); continue; }
+        const T = Q.paras234.join(' ');
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})[k]) add('283 Treasure key no reader note', k);
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})['tomorrow_' + k]) add('283 Treasure key no tomorrow question', k);
+        if (!((KIT_LITTLE.adventurePlaces || {})[k] || []).includes(place)) add('283 adventurePlaces disagrees', k);
+        if ((T.match(/you'll find the lot/g) || []).length !== 3) add('283 refrain count wrong', k);
+        if (!/And we found the lot!/.test(T)) add('283 changed refrain missing', k);
+        if ((T.match(/clicked (?:his|her|\{[^}]+\}) fingers/g) || []).length !== 1) add('283 click count wrong', k);
+        if (!new RegExp('There were ' + (place === 'castle' ? coins283low[suf] : coins283[suf]) + ' (?:foil-wrapped |chocolate )?coins').test(T)) add('283 coins wrong', k);
+        if (!/^Goodnight/.test(Q.paras234[Q.paras234.length - 1])) add('283 goodnight not last', k);
+    }
+}
+for (const k of Object.keys(KIT_LITTLE.problems))
+    if (/^(river|forest|farm|castle|palace|faraway|pudding|mountain)(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$/.test(k)) add('283 place-only key survives', k);
+} }
+{ // 284: V4.235/V4.236 - Treasure Hunt batches 2-4, eleven places checked by Claude: index
+  // keys exist with checked:true, paras235, notes/tomorrow/adventurePlaces, refrain
+  // three times with changed shout, one click in every shape including children
+  // alone, goodnight last, coins two each including guide, no place-only key.
+if (!guard.g284) { guard.g284 = 1;
+const ix284 = (KIT_LITTLE.placeIndex231 || {}).treasure || {};
+const coins284 = { '2c2a': 'ten', '2c1a': 'eight', '1c2a': 'eight', '2c': 'six', '1c1a': 'six', '2a': 'six', '1c': 'four', '1a': 'four' };
+const coins284low = { '2c2a': 'eight', '2c1a': 'six', '1c2a': 'six', '2c': 'four', '1c1a': 'four', '2a': 'four', '1c': 'two', '1a': 'two' };   // jungle/dino/toyshop: guide has no chocolate (buttons for Captain Tin)
+for (const [place, slug] of [['fairyland','fairyland'],['giantland','giantland'],['witchland','witchland'],['zoo','zoo'],['jungle','jungle'],['dino','dino'],['toyshop','toyshop'],['moon','moon'],['space','space'],['planet','wobble'],['northpole','northpole']]) {
+    const e = ix284[place];
+    if (!e) { add('284 Treasure place missing from index', place); continue; }
+    if (!e.checked) add('284 Treasure place not checked after Claude final read', place);
+    if (e.prefix !== 'treasure' + slug) add('284 Treasure prefix wrong', place);
+    for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+        const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
+        if (!Q || !Q.paras235 || !Q.paras235.length) { add('284 Treasure key missing', k); continue; }
+        const T = Q.paras235.join(' ');
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})[k]) add('284 Treasure key no reader note', k);
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})['tomorrow_' + k]) add('284 Treasure key no tomorrow question', k);
+        if (!((KIT_LITTLE.adventurePlaces || {})[k] || []).includes(place)) add('284 adventurePlaces disagrees', k);
+        if ((T.match(/you'll find the lot/g) || []).length !== 3) add('284 refrain count wrong', k);
+        if (!/And we found the lot!/.test(T)) add('284 changed refrain missing', k);
+        if ((T.match(/clicked (?:his|her|\{[^}]+\}) fingers/g) || []).length !== 1) add('284 click count wrong', k);
+        if (!new RegExp('There were ' + (['jungle','dino','toyshop'].includes(place) ? coins284low[suf] : coins284[suf]) + ' (?:foil-wrapped |chocolate )?coins').test(T)) add('284 coins wrong', k);
+        if (!/^Goodnight/.test(Q.paras235[Q.paras235.length - 1])) add('284 goodnight not last', k);
+    }
+}
+for (const k of Object.keys(KIT_LITTLE.problems))
+    if (/^(fairyland|giantland|witchland|zoo|jungle|dino|toyshop|moon|space|wobble|northpole)(2c2a|2c1a|1c2a|2c|1c1a|2a|1c|1a)$/.test(k)) add('284 place-only key survives', k);
+} }
+{ // 285: V4.236 - Claude final checks in: palace capital, no guide own-share
+  // without its share named, tour longing once only at the signpost, seatbelts
+  // went on (click kept for the magic), no unexpected/unusual enough.
+if (!guard.g285) { guard.g285 = 1;
+for (const [slug, parasKey] of [['river','paras234'],['forest','paras234'],['farm','paras234'],['castle','paras234'],['palace','paras234'],['faraway','paras234'],['pudding','paras234'],['mountain','paras234'],['fairyland','paras235'],['giantland','paras235'],['witchland','paras235'],['zoo','paras235'],['jungle','paras235'],['dino','paras235'],['toyshop','paras235'],['moon','paras235'],['space','paras235'],['wobble','paras235'],['northpole','paras235']])
+  for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+    const k = 'treasure' + slug + suf, Q = KIT_LITTLE.problems[k];
+    if (!Q || !Q[parasKey]) { add('285 Treasure key missing', k); continue; }
+    const T = Q[parasKey].join(' ');
+    if (/\. (?:everybody|both of them) helped to pack/.test(T)) add('285 palace lower-case sentence start', k);
+    if (['jungle','dino','toyshop'].includes(slug) && /own share/.test(T)) add('285 guide own share unnamed', k);
+    if (['moon','space','wobble','northpole'].includes(slug) && /longed to (?:see the Earth|visit the Moon|paddle in the Pink Pond|run in the Reindeer Field)/.test(T)) add('285 tour longing twice', k);
+    if (/Seatbelts clicked on/.test(T)) add('285 seatbelts clicked', k);
+    if (/(?:unexpected|unusual) enough/.test(T)) add('285 enough wording', k);
+  }
+} }
+{ // 286: V4.237/V4.239 - Making a Den in seventeen places checked by Claude:
+  // forest and the seventeen checked:true in the place index, all offered; keys exist with paras237, notes/tomorrow/
+  // adventurePlaces, building song three times with the third changed, one
+  // click in every shape including children alone, goodnight last.
+if (!guard.g286) { guard.g286 = 1;
+const ix286 = (KIT_LITTLE.placeIndex231 || {}).den || {};
+if (!ix286.forest || !ix286.forest.checked || ix286.forest.prefix !== 'den') add('286 Den forest index wrong', 'forest');
+for (const [place, slug] of [['river','river'],['farm','farm'],['castle','castle'],['palace','palace'],['faraway','faraway'],['pudding','pudding'],['mountain','mountain'],['fairyland','fairyland'],['giantland','giantland'],['witchland','witchland'],['zoo','zoo'],['jungle','jungle'],['dino','dino'],['toyshop','toyshop'],['moon','moon'],['planet','wobble'],['northpole','northpole']]) {
+    const e = ix286[place];
+    if (!e) { add('286 Den place missing from index', place); continue; }
+    if (!e.checked) add('286 Den place not checked after Claude final read', place);
+    if (e.prefix !== 'den' + slug) add('286 Den prefix wrong', place);
+    for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+        const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
+        if (!Q || !Q.paras237 || !Q.paras237.length) { add('286 Den key missing', k); continue; }
+        const T = Q.paras237.join(' ');
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})[k]) add('286 Den key no reader note', k);
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})['tomorrow_' + k]) add('286 Den key no tomorrow question', k);
+        if (!((KIT_LITTLE.adventurePlaces || {})[k] || []).includes(place)) add('286 adventurePlaces disagrees', k);
+        if ((T.match(/we will build a den to snuggle inside/g) || []).length !== 2) add('286 song count wrong', k);
+        if ((T.match(/we built a den to snuggle inside/g) || []).length !== 1) add('286 changed song missing', k);
+        if ((T.match(/clicked (?:his|her|\{[^}]+\}) fingers/g) || []).length !== 1) add('286 click count wrong', k);
+        if (!/^Goodnight/.test(Q.paras237[Q.paras237.length - 1])) add('286 goodnight not last', k);
+    }
+}
+} }
+{ // 287: V4.238/V4.239 - Clever Trick in thirteen places checked by Claude:
+  // river and the thirteen checked:true in the place index, all offered; keys exist with paras238, notes/tomorrow/
+  // adventurePlaces, walking song three times with the third home, one
+  // click in every shape including children alone, goodnight last.
+if (!guard.g287) { guard.g287 = 1;
+const ix287 = (KIT_LITTLE.placeIndex231 || {}).trick || {};
+if (!ix287.river || !ix287.river.checked || ix287.river.prefix !== 'trick') add('287 Trick river index wrong', 'river');
+for (const [place, slug] of [['forest','forest'],['farm','farm'],['castle','castle'],['palace','palace'],['faraway','faraway'],['pudding','pudding'],['mountain','mountain'],['fairyland','fairyland'],['giantland','giantland'],['witchland','witchland'],['jungle','jungle'],['dino','dino'],['planet','wobble']]) {
+    const e = ix287[place];
+    if (!e) { add('287 Trick place missing from index', place); continue; }
+    if (!e.checked) add('287 Trick place not checked after Claude final read', place);
+    if (e.prefix !== 'trick' + slug) add('287 Trick prefix wrong', place);
+    for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+        const k = e.prefix + suf, Q = KIT_LITTLE.problems[k];
+        if (!Q || !Q.paras238 || !Q.paras238.length) { add('287 Trick key missing', k); continue; }
+        const T = Q.paras238.join(' ');
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})[k]) add('287 Trick key no reader note', k);
+        if (!((KIT_LITTLE.lifeStock || {}).notes128 || {})['tomorrow_' + k]) add('287 Trick key no tomorrow question', k);
+        if (!((KIT_LITTLE.adventurePlaces || {})[k] || []).includes(place)) add('287 adventurePlaces disagrees', k);
+        if ((T.match(/Tip, tap, over we go/g) || []).length !== 2) add('287 song count wrong', k);
+        if ((T.match(/Tip, tap, home we go/g) || []).length !== 1) add('287 home song missing', k);
+        if ((T.match(/clicked (?:his|her|\{[^}]+\}) fingers/g) || []).length !== 1) add('287 click count wrong', k);
+        if ((T.match(/NO!/g) || []).length !== 2) add('287 NO count wrong', k);
+        if (!/^Goodnight/.test(Q.paras238[Q.paras238.length - 1])) add('287 goodnight not last', k);
+    }
+}
+} }
+{ // 288: V4.239 - Claude final checks in: Den roof keeps 'the' once introduced
+  // (first build and rebuild, farm/castle/palace rebuild included); Trick sight
+  // keeps 'the' once seen and the basket is not carried twice in one paragraph.
+if (!guard.g288) { guard.g288 = 1;
+for (const slug of ['farm','castle','palace','witchland','zoo','toyshop','moon','northpole'])
+  for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+    const k = 'den' + slug + suf, Q = KIT_LITTLE.problems[k];
+    if (!Q || !Q.paras237) { add('288 Den key missing', k); continue; }
+    const T = Q.paras237.join(' ');
+    if (/(?:A|An|a|an) (?:old sack covered with straw|faded old banner|old striped awning|patched witch's cloak|spare green tarpaulin|patchwork quilt from the doll display|silver space blanket|dome of smaller snow blocks) (?:went over the top|made the roof)/.test(T)) add('288 Den roof article a', k);
+  }
+for (const slug of ['forest','farm','castle','palace','faraway','mountain','giantland','jungle','dino'])
+  for (const suf of ['2c2a','2c1a','1c2a','2c','1c1a','2a','1c','1a']) {
+    const k = 'trick' + slug + suf, Q = KIT_LITTLE.problems[k];
+    if (!Q || !Q.paras238) { add('288 Trick key missing', k); continue; }
+    const T = Q.paras238.join(' ');
+    if (/story of (?:a|an) (?:deer|hare|rainbow fish|eagle|toucan|flying dinosaur|giant butterfly)/.test(T)) add('288 Trick sight article a', k);
+    if (/where (?:a|an) (?:deer|hare|rainbow fish|eagle|toucan|flying dinosaur|giant butterfly) came from/.test(T)) add('288 Trick sight wonder article a', k);
+    for (const para of Q.paras238) if (/picked up the basket again\./.test(para) && /carried the basket\./.test(para)) add('288 Trick basket carried twice', k);
+  }
+} }
 }   // V4.231: close the story loop (brace missing since before V4.230, state check could not run)
 Object.entries(guard).forEach(([k,[a,b]])=>{if(a>20&&b/a>.9)add('7 a guard that guards nothing',k+': fires in '+Math.round(100*b/a)+'%')});
 return {stories:n,faults:C,examples:EX}}
