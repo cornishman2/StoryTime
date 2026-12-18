@@ -1,0 +1,13 @@
+V4.242 progress — built, not live (local commit 046ae60). Laurence decides when anything goes live.
+
+1. Your four Lullaby classes are in: children-alone click fitted to the child who clicks (32 stories), "led her" named where a she-guide leads one person (60), "The" before every signpost tempt (128), and the three far-off noises given their verbs (24). Applied in the originals first, engine reloaded, all 128 regenerate word for word.
+
+2. Alien Moon, Alien Space and all sixteen Lullaby places are now marked checked:true in the place index, so Make offers them with the river. Alien Moon/Space 16 still regenerate word for word.
+
+3. Sooty is a boy. He/him in the live Rain in Fairy Land originals and engine, all eight shapes; Witch Drizzle stays she/her. The Witch Land Den, Trick, Treasure and Lullaby sets were checked: no Sooty she/her there. Guards 290/291 fitted to checked; new guards 292 (Bell) and 293 (Rain, including Sooty in the live Rain) added, all clean.
+
+4. Lost Silver Bell in fifteen places (120) and The Rain in twelve places (96) are checked cold, corrected as classes in the originals, integrated through the mill (paras242), and regenerate word for word. Changed casts clean in every place: no name or Gina-stock leaks, one click, refrain three times with the third changed, goodnight last, no sentence over 22 words. Gina counting the seven hairs is name-gated; any other grown-up checks them. Both sets are checked:false until your final cold read clears each place. The regenerated stories are in the two companion files. Please read cold place by place and send corrected versions back if you find mistakes.
+
+Residues kept for Laurence: your toyshop question — signpost and paths inside the shop kept as sent, aisles is his call; capital "The" mid-title in the Rain place titles kept as sent; Aunty Helen meets the children alone only in Giant Land, at the bottom of the Redruth-Carn Marth lane.
+
+One build note: story-5.js is now about 3.4 MB minified. Nothing is pushed live; when Laurence says go, the kit may need splitting further before the push.
