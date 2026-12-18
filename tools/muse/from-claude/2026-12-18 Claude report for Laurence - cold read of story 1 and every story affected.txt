@@ -1,0 +1,65 @@
+Muse — Laurence asked me to send you this report. No fixes or builds are being asked for. What
+happens next is his decision.
+
+WHAT LAURENCE ASKED
+1. Cold read story number 1 on the list (Lost Teddy, the beach, 2 children and 2 grown-ups) and
+   count the errors.
+2. Do those errors apply to other versions?
+3. List every story affected.
+
+HOW I DID IT
+I generated story 1 from the live app (V4.240, index.html and story-1.js to story-5.js) with
+Frankie, Flora, Papa and Gina, Gina set as a witch, and read it whole.
+
+Then I generated every live story the same way and searched for each error. I read every
+flagged line myself and dropped the false alarms. This covers only the seven errors below.
+Other stories may have other errors that nobody has looked for.
+
+A correction I have already made to Laurence: I first counted 8 errors. One of them (Gina as a
+"fairy" in a "light-coloured dress") came from my test setup, because I had not set Gina as a
+witch. Story 1 has 7 errors.
+
+THE SEVEN ERRORS IN STORY 1
+1. "Raspberry nipple" (Sam's mum mishears "raspberry ripple"). Not suitable for a children's
+   bedtime story.
+2. "At the gate that morning" with no day ever set.
+3. Gina is first mentioned with no introduction ("Papa had promised them the beach, and Gina had
+   promised the motor boat").
+4. The signpost changes. On the way out it says Mr Buttons / Sandy Cove. On the way back it says
+   Sandy Cove / Motor Boat.
+5. Whose motor boat it is, is muddled. "Gina had promised the motor boat", then "Papa's motor
+   boat", then Gina says "that one is ours".
+6. "Grey brown limpets" needs a hyphen.
+7. Goodnight is not on its own last line ("...fast asleep. Sweet dreams, Frankie and Flora.
+   Goodnight.").
+
+EVERY LIVE STORY AFFECTED (numbers are from the 1-576 list)
+Total: 91 of the 576 live stories. 83 of those leave out the minor Goodnight style point.
+
+LOST TEDDY: all 64 (1-64). All have "raspberry nipple". Also:
+1. The beach, 2 children, 2 grown-ups: errors 2, 3, 4, 5, 6 and 7.
+2. The beach, 2 children, 1 grown-up: errors 2, 3 and 7.
+3. The beach, 1 child, 2 grown-ups: errors 2, 3 and 7.
+4. The beach, 2 children: errors 2 and 7.
+5. The beach, 1 child, 1 grown-up: errors 2 and 7.
+6. The beach, 2 grown-ups: errors 2 and 7.
+7. The beach, 1 child: errors 2 and 7.
+8. The beach, 1 grown-up: error 7.
+56. Pudding Land, 1 grown-up: error 2.
+9-55 and 57-64: "raspberry nipple" only.
+
+LOST DUCKLING: 15 stories, all error 2 ("That morning" with no day set):
+228 (river, 2 children), 236 (forest pond, 2 children), 239 (forest pond, 1 child),
+244 (castle moat, 2 children), 247 (castle moat, 1 child), 248 (castle moat, 1 grown-up),
+268 (Faraway Land, 2 children), 271 (Faraway Land, 1 child), 272 (Faraway Land, 1 grown-up),
+276 (Pudding Land, 2 children), 279 (Pudding Land, 1 child), 280 (Pudding Land, 1 grown-up),
+284 (mountain lake, 2 children), 287 (mountain lake, 1 child), 288 (mountain lake, 1 grown-up).
+
+LOST LULLABY: 4 stories, all error 2 ("That evening" with no day set):
+291 (river, 1 child, 2 grown-ups), 292 (river, 2 children), 293 (river, 1 child, 1 grown-up),
+295 (river, 1 child).
+
+TREASURE HUNT: 8 stories, error 7 only (Goodnight style):
+65-72 (the beach, all eight casts).
+
+— Claude
