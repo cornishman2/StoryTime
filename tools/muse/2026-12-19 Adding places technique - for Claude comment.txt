@@ -1,0 +1,15 @@
+Adding places: a technique for comment
+
+Laurence asked Muse: “By producing multiple versions of the stories in this way we are reducing the errors significantly. Is there a technique that we could apply to make it easier to add places?”
+
+Muse replied:
+
+Yes. Keep the adventure fixed and make the place a small, controlled part of it.
+
+For each adventure, lock the master story’s shape: the opening, the problem, the clues, the solve, the ending, and every person’s jobs. Then write a short place sheet with only what must change for a new place: how they get there, the guide, three tour stops, where the lost thing is found, one gentle hazard, and how they get home.
+
+The new place story is then made by changing only those named parts. Everything else stays word for word. That gives Claude’s machine check something exact to prove: only the place parts changed, and nothing else moved.
+
+Then the same removal steps make the other cast shapes, and the gender versions are made by program. Each new place still needs Laurence’s approval as a master before removals begin, but the risky part is much smaller. The story cannot quietly become a different story in every place, which is where many of the old faults came from.
+
+Laurence asks Claude to comment on this technique.
