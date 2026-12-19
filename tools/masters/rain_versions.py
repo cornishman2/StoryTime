@@ -28,6 +28,13 @@ SHAPES['1c1a'] = dict(src='rain-fairyland - girl man - *APPROVED*', out='rain-fa
    O={1: ['A'], 3: ['M'], 7: [C], 9: ['A', C], 11: ['M'], 15: [C]*3, 17: [C], 19: [C], 21: [C, C], 23: [C]*4, 25: [C], 29: [C, C], 33: [C], 35: ['M']*4, 37: [C]*3,
       39: [C, 'A.him', C], 41: ['A'], 43: [C], 45: [C], 53: [C, C], 55: [C]*5, 59: [C]*3, 63: [C, C], 65: [C, 'A'], 67: [C, C], 69: [C], 73: ['M'], 75: [C, C],
       81: [C]*4, 83: [C], 85: [C], 87: [C], 89: [C, 'A.him', C], 91: [C], 95: [C, C], 97: [C]*4, 99: ['A.his'], 101: ['A', 'M', 'M', 'M'], 103: ['A', 'M']})
+SHAPES['1c2a'] = dict(src='rain-fairyland - girl man woman - *APPROVED*', out='rain-fairyland-two-adults-one-child', names={'A': 'Frankie', 'M': 'Papa', 'W': 'Gina'},
+   alts=[('greet', 'Gina kissed him on the cheek.'), ('M_intro', 'and Papa was looking after her.')] + [x for x in COMMON if x[0] not in ('M_intro', 'kids_intro')] + [('kid', 'a girl called'),
+         ('W_dress', 'black dress'), ('W_kind1', 'might be a witch'), ('W_kind2', 'came from a witch'), ('W_looks', 'pretty and slim')],
+   O={1: ['A'], 3: ['W', 'W', 'W.him', 'W', 'W'], 7: [C], 9: ['A', C], 15: [C]*3, 17: [C], 19: [C], 21: [C, C], 23: [C]*4, 25: [C], 29: [C, C], 33: [C], 35: ['M']*4,
+      37: [C]*3, 39: [C, 'A.him', C], 41: ['A'], 43: [C], 45: [C], 53: [C, C], 55: [C]*5, 57: ['A'], 59: [C]*3, 63: [C, C], 65: [C, 'A'], 67: [C, C], 69: [C],
+      73: ['W.his'], 75: [C, C], 81: [C]*4, 83: [C], 85: [C], 87: [C], 89: [C, 'A.him', C], 91: [C], 95: [C, C], 97: [C]*4, 99: ['A.his'],
+      101: ['A', 'W.his', 'W.his', 'W'], 103: ['A']})
 def alt_values(shape, g, kinds, detect=True, hill='Carn Marth', town='', foods='cornwall'):
     f = FOODS[foods]; a, b = g['A'], g.get('B')
     intro = None if b is None else ('there were two girls' if a == 'f' else 'there were two boys') if a == b else 'there was %s and %s' % tuple('a girl' if x == 'f' else 'a boy' for x in (a, b))
