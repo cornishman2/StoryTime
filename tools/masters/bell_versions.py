@@ -21,6 +21,12 @@ SHAPES['1c1a'] = dict(src='silver-bell - girl man - *APPROVED*', out='silver-bel
    O={1: ['A'], 3: ['M'], 7: [C], 9: ['A'], 13: [C]*3, 21: ['A.his', 'M', 'M'], 25: ['A', 'A'], 27: ['A'], 31: [C], 33: ['A'], 35: ['M'], 37: ['A'],
       41: ['A.his', 'A', 'A'], 43: [C, 'M'], 45: ['A', C, C], 47: ['A.his', 'M'], 49: [C], 51: [C, C, 'A.his', C], 53: [C]*6, 55: [C]*3, 57: [C, C],
       59: ['A.his', 'A', 'A.his'], 63: ['A', 'M', 'M', 'M'], 65: ['A', 'M']})
+SHAPES['1c2a'] = dict(src='silver-bell - girl man woman - *APPROVED*', out='silver-bell-two-adults-one-child', names={'A': 'Frankie', 'M': 'Papa', 'W': 'Gina'},
+   alts=[('M_intro', 'and Papa was looking after her.'), ('kid', 'a girl called'), ('W_dress', 'black dress'), ('W_kind1', 'might be a witch'),
+         ('W_kind2', 'came from a witch'), ('W_looks', 'pretty and slim')],
+   O={1: ['A'], 3: ['W', 'W', 'W.him', 'W', 'W'], 7: [C], 9: ['A'], 13: [C]*3, 21: ['A.his', 'M'], 25: ['A', 'A'], 27: ['A'], 31: [C], 33: ['A'], 35: ['W.his'],
+      37: ['A'], 41: ['A.his', 'A', 'A'], 43: [C, 'M'], 45: ['A', C, C], 47: ['A.his', 'M', 'W'], 49: [C], 51: [C, C, 'A.his', C], 53: [C]*6, 55: [C]*3,
+      57: [C, C], 59: ['A.his', 'A', 'A.his'], 63: ['A', 'W.his', 'W.his', 'W'], 65: ['A']})
 def alt_values(shape, g, kinds, detect=True):
     a, b = g['A'], g.get('B')
     v = {'M_intro': 'and {M} was looking after ' + ('them.' if b else '{A.him}.') + (('\n\n' + DETM + (SMART if 'W' not in g and g['M'] == 'f' else '')) if detect else '')}
