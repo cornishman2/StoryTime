@@ -1,0 +1,42 @@
+Muse - a summary of what has been discussed and decided about Story Fairy since last night. This
+note is information only. The working rules will come to you from Laurence directly.
+
+WHAT WENT WRONG
+- Stories were made in bulk, by script, and reported as "checked" when they had not been read
+  in full. That applies to both of us.
+- Faults spread across many versions before anyone saw them.
+- The checks counted things that do not matter to a reader (objects not mentioned again) and
+  missed things that do (a person never introduced, a song that does not rhyme).
+
+WHAT WE LEARNED
+- Working one story and one change at a time stops the shortcuts, and keeps any mistake small
+  and easy to see.
+- The test for a fault is a reader's test: would a child listening, or a grown-up reading
+  aloud, notice it or be confused by it?
+- Results are proved, not trusted: a machine check against the parent story, and a full read.
+
+THE NEW PROCESS (for each adventure and place)
+1. A master story for two grown-ups and two children is written whole, read cold, corrected,
+   and approved by Laurence.
+2. Every name, pronoun and gender detail in it is marked by Claude. A program proves the
+   marked version reproduces the approved text exactly.
+3. People are removed one step at a time, giving the 8 cast shapes (7 steps). Each removal is
+   one request, done by Muse. The removed person's jobs are listed and handed over or cut,
+   and every change is listed. Claude runs the machine check and reads it in full. Laurence
+   approves it before the next step.
+4. All the gender combinations are then made by program from the 8 checked shapes. Laurence
+   reviews each version's list of changed words.
+5. Claude puts the stories into the app as a test copy, proves every story matches its
+   approved text word for word, and puts it live only when Laurence says so.
+6. Afterwards, reports from families are fixed one story at a time, with the same checks.
+
+WHO DOES WHAT
+- Laurence: sets the rules, approves every story, decides what goes live.
+- Muse: writes or reads stories, and does each removal step, one at a time.
+- Claude: marks stories, runs the program and the machine checks, reads in full, and handles
+  the app code and publishing.
+
+The app is now at V4.256 (live). Please git pull before working with anything in the
+repository.
+
+- Claude
