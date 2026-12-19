@@ -15,4 +15,9 @@ rdata = {k: open(os.path.join(HERE, f)).read().rstrip('\n') for k, f in R.items(
 rblock = '/*RAINMASTERS258*/const RAIN_MASTERS258 = ' + json.dumps(rdata, ensure_ascii=False) + ';/*END RAINMASTERS258*/'
 if '/*RAINMASTERS258*/' not in a: raise SystemExit('marker /*RAINMASTERS258*/ not found')
 a = re.sub(r'/\*RAINMASTERS258\*/.*?/\*END RAINMASTERS258\*/', lambda m: rblock, a, flags=re.S)
+B = {'2c2a': 'silver-bell.marked.txt', '2c1a': 'silver-bell-papa.marked.txt', '1c2a': 'silver-bell-two-adults-one-child.marked.txt', '1c1a': 'silver-bell-one-child.marked.txt'}
+bdata = {k: open(os.path.join(HERE, f)).read().rstrip('\n') for k, f in B.items()}
+bblock = '/*BELLMASTERS259*/const BELL_MASTERS259 = ' + json.dumps(bdata, ensure_ascii=False) + ';/*END BELLMASTERS259*/'
+if '/*BELLMASTERS259*/' not in a: raise SystemExit('marker /*BELLMASTERS259*/ not found')
+a = re.sub(r'/\*BELLMASTERS259\*/.*?/\*END BELLMASTERS259\*/', lambda m: bblock, a, flags=re.S)
 open(APP, 'w').write(a); print('embedded', {k: len(v) for k, v in data.items()}, {k: len(v) for k, v in rdata.items()})
