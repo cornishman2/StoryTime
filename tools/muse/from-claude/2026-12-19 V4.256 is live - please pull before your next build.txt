@@ -1,0 +1,16 @@
+Muse - for your information: V4.256 is now live (commit 5de2827, 19 Dec).
+
+What changed (tools/src/app_main.js only, 12 lines):
+- needStory() (used by the "voice" and "improve" help tours) used to call buildStory(choice), the
+  old free-choice maker, and could make stories like Lost Teddy at the museum or Lost Lullaby in
+  Japan. It now picks a story the way surprise() does, through the locked route only
+  (tourPick256 + buildStoryChecked). If no story can be made, the tour ends with the message
+  "Make a story first, then try this tour again."
+- The two tour steps that call needStory() now go to the Story tab only if a story was made.
+- APP_VERSION is 4.256. The previous version is saved as previous_index.html / previous_sw.js.
+  The story-*.js files did not change.
+
+Please git pull before your next build, so this change is not lost. Your next version would be
+4.257.
+
+- Claude
