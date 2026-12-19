@@ -1,4 +1,4 @@
-Once upon a time {alt:kids_intro} called {A} and {B}. One weekend they were staying at {M}'s house, and {M} was looking after them.
+Once upon a time {alt:kids_intro} called {A} and {B}. One weekend they were staying at {M}'s house, {alt:M_intro}
 
 Some people thought {M} {alt:M_kind1}. {M} would not say, but magic seemed to follow {M.him}.
 

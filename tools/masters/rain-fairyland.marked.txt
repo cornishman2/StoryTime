@@ -1,4 +1,4 @@
-Once upon a time {alt:kids_intro} called {A} and {B}. One weekend they were staying at {M}'s house, and {M} was looking after them.
+Once upon a time {alt:kids_intro} called {A} and {B}. One weekend they were staying at {M}'s house, {alt:M_intro}
 
 On Saturday morning, {M}'s friend {W} came for the day. {W} wore a {alt:W_dress}, as {W.he} always did. Some people thought {W.he} {alt:W_kind1}. {W} would not say, but magic seemed to follow {W.him}. {W.He} was {alt:W_looks}, with curly brown hair, and {W.he} was very clever, especially when counting.
 
