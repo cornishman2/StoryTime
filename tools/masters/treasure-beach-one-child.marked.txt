@@ -45,7 +45,7 @@ He gave the bottle to {A}. {A} pulled out the map and unrolled it. {M} read the 
 3. Take ten steps towards the sea.
 4. Dig where the sand is smooth.”
 
-When {M} had finished reading, {M.he} clicked {M.his} fingers, just once. Far along the beach, the air beside a tall rock sparkled for a moment. Then it was still.
+When {M} had finished reading, {M.he} clicked {M.his} fingers. Far along the beach, the air beside a tall rock sparkled for a moment. Then it was still.
 
 “Did you see that?” said {A}.
 
