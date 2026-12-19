@@ -2,7 +2,7 @@ Once upon a time there was {alt:kid} {A}. {A.He} lived in a small house in a pic
 
 It was a Saturday in the summer holidays. {A.His} parents were away, so {M} had come to look after {A.him}.
 
-{M} loved metal detecting, and {M.he} often wore {M.his} oldest, scruffiest clothes. From the sand and mud on them, you could usually tell where {M.he} had been. {M.He} dug holes on beaches and in muddy fields. {M.He} often found things like old coins and buttons, but {M.he} had never found real treasure. {M} had a small motor boat, which {M.he} kept tied up at the harbour wall.
+{M} loved metal detecting, and {M.he} often wore {M.his} oldest, scruffiest clothes. From the sand and mud on them, you could usually tell {alt:M_smart} {M.He} dug holes on beaches and in muddy fields. {M.He} often found things like old coins and buttons, but {M.he} had never found real treasure. {M} had a small motor boat, which {M.he} kept tied up at the harbour wall.
 
 Some people thought {M} might be a {alt:M_kind}. {M} would not say, but magic seemed to follow {M.him}.
 
