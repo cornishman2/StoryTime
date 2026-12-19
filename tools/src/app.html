@@ -354,7 +354,7 @@ body.withtabs.onbuild #app{padding-bottom:calc(env(safe-area-inset-bottom) + 200
 </script>
 <script>
 'use strict';
-const APP_VERSION = '4.255';
+const APP_VERSION = '4.256';
 // ---------------------------------------------------------------------
 // Story modes. Only the main shelf is switched on (V4.160 age re-pitch: aim at least 8, younger bright readers welcome; the label says so plainly). Each mode has its own kit,
 // its own classic shelf and its own rules, so a later mode can never make
@@ -8167,7 +8167,11 @@ const $q = sel => [...document.querySelectorAll(sel)].find(e => { const r = e.ge
 const tabBtn = n => [...document.querySelectorAll('.tabs button')][n] || null;
 const goTab = (scr, then, sec) => () => { sheetClose(); if (scr === 'grown') { pinOk = true; pinThen = null; moreSec = sec || ''; } if (scr === 'saved') libFolder = null; screen = scr; render(); if (then) then(); };
 let tourHadStory = null;
-function needStory() { if (!cur) { tourHadStory = false; choice.length = choice.length || 'short'; cur = buildStory(choice); remember(cur); } }
+/** V4.256 (Laurence): the help tour's story comes only from the locked route - a random offered adventure in a random offered place for the children set up, as Surprise picks it. The old free-choice maker is never used. If no story can be made that way, the tour stops and says so. The user's own Make choices are left exactly as they were. */
+function tourPick256() { const base = { heroes: [], themes: [], asks: choice.asks, length: choice.length }; const fams = LOCK225.map(x => x[0]).filter(f => !f.startsWith('special')).sort(() => Math.random() - .5); const papas = Math.random() < .5 ? [true, false] : [false, true];
+    for (const f of fams) for (const pp of papas) { const pls = lockPlaces225(f).sort(() => Math.random() - .5); for (const pl of pls) { const o = Object.assign({}, base, { adv: f, papa: pp, place: pl }); if (lockApply225(o)) return o; } } return null; }
+function needStory() { if (cur) return true; const o = tourPick256(); let s = null; if (o) { const keep = choice; try { choice = Object.assign({}, o); s = buildStoryChecked(Object.assign({}, o)); } catch (e) { s = null; } finally { choice = keep; } }
+    if (!s) { tourEnd(); toast('Make a story first, then try this tour again.'); return false; } tourHadStory = false; cur = s; remember(cur); return true; }
 /** The choices under a heading on Make (past any little group headings, like "Close to home"). */
 function labGrid(text) { const hd = [...document.querySelectorAll('h2.lab')].find(x => x.textContent === text); let e = hd && hd.nextElementSibling; while (e && !(e.classList.contains('grid'))) e = e.nextElementSibling; return e || hd; }
 const TOURS_LIST = [
@@ -8193,14 +8197,14 @@ const TOURS_LIST = [
     { say: 'That is the end of this tour. Happy story making!' }] },
   { id: 'voice', emoji: '🎙️', title: 'Reading, and your voice', sub: 'Read to me, the player buttons, recording, sending', steps: [
     { setup: goTab('saved'), target: () => tabBtn(2), say: 'Next, we will go into Story. To get there yourself, you tap Story at the bottom.' },
-    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
+    { setup: () => { if (needStory()) goTab('story')(); }, target: () => $q('.story h1.t'), say: 'This is what you see when you tap Story: the open story, with its pictures.' },
     { target: () => $q('#readbtn'), say: 'Tap Play, and the phone reads the story aloud. If the story has questions for the listener, it pauses after each one, so the children can answer.' },
     { target: () => $q('#readbtn'), say: 'While it is reading, a strip appears at the bottom with Back, Pause, Stop and Next, and it goes away when the story stops. You can also tap any part of the story to start reading from there. Pause carries on from the same place. Stop goes back to the beginning.' },
     { target: () => $q('.sbar4 .sb:nth-child(3)'), say: 'To read the story yourself, tap Record. You read one part at a time, and then the children hear your voice, instead of the reading voice.' },
     { target: () => $q('.sbar4 .sb:nth-child(4)'), say: 'Send lets you send your recording straight into WhatsApp, or copy the words. Save, the first button, keeps the story in Stories. The buttons go in the usual order, left to right: improve the story before you record it.' },
     { say: 'That is the end of this tour. Sweet dreams!' }] },
   { id: 'improve', emoji: '🤖', title: 'Improving a story', sub: 'Using Claude and ChatGPT, and adding pictures', steps: [
-    { setup: () => { needStory(); goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'Tap Improve, at the top, to make a story better with an AI, and to add pictures.' },
+    { setup: () => { if (needStory()) goTab('story')(); }, target: () => $q('.sbar4 .sb:nth-child(2)'), say: 'Tap Improve, at the top, to make a story better with an AI, and to add pictures.' },
     { setup: () => { imp = { text: '', pic: null, picUrl: '', noPic: false, changes: '', copied: false }; screen = 'improve'; render(); }, target: () => $q('h2.step') && $q('.impbox'), say: 'This is what you see when you tap Improve. Step one, if you like: choose the feel, such as funny or exciting. Step two: tap Copy the story for the AI.' },
     { target: () => $q('button[onclick="sendToStoryFairy()"]'), say: 'Step three: tap Send it to the Story Fairy. Your own email app opens, with the story and your wishes ready to send. The Story Fairy emails your customised story back tomorrow, in time for bedtime. Then copy it from the email.' },
     { target: () => $q('button[onclick="impPasteStory()"]'), say: 'Step four: come back here and tap Paste the reply here. A green line tells you it looks good.' },
