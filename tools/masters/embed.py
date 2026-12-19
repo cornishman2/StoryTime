@@ -10,4 +10,9 @@ block = '/*MASTERS257*/const TREASURE_BEACH_MASTERS257 = ' + json.dumps(data, en
 a = open(APP).read()
 if '/*MASTERS257*/' in a: a = re.sub(r'/\*MASTERS257\*/.*?/\*END MASTERS257\*/', lambda m: block, a, flags=re.S)
 else: raise SystemExit('marker /*MASTERS257*/ not found in app_main.js')
-open(APP, 'w').write(a); print('embedded', {k: len(v) for k, v in data.items()})
+R = {'2c2a': 'rain-fairyland.marked.txt', '2c1a': 'rain-fairyland-papa.marked.txt', '1c2a': 'rain-fairyland-two-adults-one-child.marked.txt', '1c1a': 'rain-fairyland-one-child.marked.txt'}
+rdata = {k: open(os.path.join(HERE, f)).read().rstrip('\n') for k, f in R.items()}
+rblock = '/*RAINMASTERS258*/const RAIN_MASTERS258 = ' + json.dumps(rdata, ensure_ascii=False) + ';/*END RAINMASTERS258*/'
+if '/*RAINMASTERS258*/' not in a: raise SystemExit('marker /*RAINMASTERS258*/ not found')
+a = re.sub(r'/\*RAINMASTERS258\*/.*?/\*END RAINMASTERS258\*/', lambda m: rblock, a, flags=re.S)
+open(APP, 'w').write(a); print('embedded', {k: len(v) for k, v in data.items()}, {k: len(v) for k, v in rdata.items()})
