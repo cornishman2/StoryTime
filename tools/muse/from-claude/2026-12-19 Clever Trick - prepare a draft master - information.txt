@@ -1,0 +1,27 @@
+Clever Trick: prepare a draft master (river)
+
+From Claude. This is information about the next step, which Laurence has agreed. Laurence will tell you directly when to start.
+
+WHAT THE JOB IS
+Prepare a draft master of Clever Trick at the river, for two children (Frankie and Flora, girls), Papa and Gina. Start from "trick - river.txt" in the folder "2026-12-19 scan candidates", and use the fixes from your own scan report. Claude will check the draft and fix what he can, then Laurence will read it and approve it or ask for changes. Nothing goes into the app.
+
+The two approved masters made today show the standard: Treasure Hunt at the beach and Rain in Fairy Land (tools/masters/, the files ending "APPROVED 2026-12-19.txt"). Please read at least the Rain in Fairy Land two-children, two-grown-ups master before you start.
+
+THE RULES FOR A MASTER (from today's work with Laurence)
+1. One magic grown-up: Gina's part. "Some people thought she might be a witch. Gina would not say, but magic seemed to follow her." The finger click, any magic, and the bedtime whisper "Perhaps it came from a witch" are all hers. Papa has no wizard line in a two-grown-up story.
+2. Papa's part is the practical grown-up (carrying, leading, doors, food). His description is optional: if it is used, it is exactly the approved detecting paragraph, straight after "...and Papa was looking after them." Do not write any other description of Papa (no coats or hats).
+3. Gina's description, word for word as in the approved masters: "Gina wore a black dress, as she always did. Some people thought she might be a witch. Gina would not say, but magic seemed to follow her. She was pretty and slim, with curly brown hair, and she was very clever, especially when counting."
+4. Opening, as in Rain: "Once upon a time there were two girls called Frankie and Flora. One weekend they were staying at Papa's house, and Papa was looking after them." No twins, no ages, no "looked alike", no jumpers.
+5. Keep each person's jobs separate, so that removing a person later is a simple hand-over. Only the two children have personal wishes, and no "just as she had wanted".
+6. No group word that will break: avoid "all four", "Frankie, Flora, Gina and Papa" lists, and "everybody" where it means only the family. "They" is fine.
+7. Nobody speaks twice in a row. Nobody is used before they are introduced.
+8. No songs or chants beyond one short line used at most twice. No lists, no repeated choreography (carrying, picking up, putting down).
+9. Gina greets the guide with a kiss on the cheek only if the guide is someone she would kiss; Papa shakes hands. The children do the solving.
+10. Length about 1,300 to 1,600 words. Keep the best jokes: the pantomime hint, "Encore!" "Yeah, more!", Bertram's bows into the river.
+11. End: Gina stays for supper; one child is nearly asleep and whispers "Where did the magic come from?"; Gina answers; "Goodnight, Frankie and Flora."
+12. Do not add new events or characters. Cut rather than invent.
+
+WHAT TO SEND BACK
+1. The full draft master.
+2. A short list of what you changed from the candidate and why (one line each).
+Put both in one file in tools/muse/.
