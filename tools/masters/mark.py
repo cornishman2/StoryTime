@@ -30,7 +30,7 @@ P = {'f': {'he':'she','He':'She','him':'her','his':'her','His':'Her','hers':'her
 def render(marked, cast, altvals):
     def rep(m):
         k = m.group(1)
-        if k.startswith('alt:'): return altvals[k[4:]]
+        if k.startswith('alt:'): return re.sub(r'\{([^{}]+)\}', rep, altvals[k[4:]])
         if '.' in k:
             who, form = k.split('.'); return P[cast[who]['g']][form]
         return cast[k]['name']

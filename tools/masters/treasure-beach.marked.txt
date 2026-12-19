@@ -16,7 +16,7 @@ Mr Claws was waiting on the sand. He waved with both arms.
 
 “There you are,” he said. “I have been watching for you.”
 
-{A} and {B} ran to say hello. {W} {alt:W_greet}. {M} shook his hand.
+{A} and {B} ran to say hello. {alt:greet}
 
 Mr Claws showed them the rock pools first. In the biggest pool, a real crab waved its claws at them. {A} waved back. {B} counted its legs, then counted them again to be sure. “Eight legs,” {B.he} said, “and two claws.”
 
@@ -109,7 +109,7 @@ Then {B} turned the silver key in the music box. It played a merry little tune.
 
 Mr Claws danced on the sand, still holding the chest. {A} danced round him. {B} danced round {A}. {W} danced in {W.his} {alt:W_dress}. {M} danced with the sandwich bag, which made everybody laugh.
 
-When the dance was finished, {B} gave the music box to Mr Claws, to keep with the treasure. Then Mr Claws led them back across the beach to the motor boat. At the boat, {A} and {B} said goodbye to him. {W} {alt:W_greet}. {M} shook his hand.
+When the dance was finished, {B} gave the music box to Mr Claws, to keep with the treasure. Then Mr Claws led them back across the beach to the motor boat. At the boat, {A} and {B} said goodbye to him. {alt:greet}
 
 “Thank you for the tour,” said {B}.
 
