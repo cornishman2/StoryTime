@@ -30,7 +30,7 @@ The tracks ended at the foot of an enormous old oak. The magpie was sitting on a
 
 Old Hare looked up into the branches. “Magpies hide shiny things high up,” he said, “far away from their nests.”
 
-{A} looked at {B}. “He always says the opposite,” {A.he} whispered. {B} looked at the nest, then at the deep snow round the roots. “So the bell is low down,” {B.he} said, “near the nest.”
+{A} looked at {B}. “Old Hare always says the opposite,” {A.he} whispered. {B} looked at the nest, then at the deep snow round the roots. “So the bell is low down,” {B.he} said, “near the nest.”
 
 {W} took off one mitten and clicked {W.his} fingers. For a moment, the snow between two roots glittered. Then it was ordinary snow again. Nobody said anything about the glittering. {A} and {B} knelt down and brushed the snow away.
 

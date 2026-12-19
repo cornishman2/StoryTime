@@ -9,7 +9,7 @@ SHAPES = {
  '2c2a': dict(src='silver-bell - girl girl man woman - *APPROVED*', out='silver-bell', names={'A': 'Frankie', 'B': 'Flora', 'M': 'Papa', 'W': 'Gina'},
    alts=[('M_intro', 'and Papa was looking after them.'), ('kids_intro', 'there were two girls'), ('W_dress', 'black dress'), ('W_kind1', 'might be a witch'),
          ('W_kind2', 'came from a witch'), ('W_looks', 'pretty and slim')],
-   O={3: ['W', 'W', 'W.him', 'W', 'W'], 7: [C], 13: [C]*3, 21: ['A.his', 'M'], 25: ['B', 'B'], 27: ['A'], 31: [C], 33: [C, 'A', 'B'], 35: ['W.his'],
+   O={3: ['W', 'W', 'W.him', 'W', 'W'], 7: [C], 13: [C]*3, 21: ['A.his', 'M'], 25: ['B', 'B'], 27: ['A'], 31: [C], 33: ['A', 'B'], 35: ['W.his'],
       41: ['B.his', 'B'], 43: [C, 'M'], 45: ['B', C, C], 47: ['B.his', 'B.him', 'M', 'W'], 49: [C], 51: [C, C, 'B.his', C], 53: [C]*6, 55: [C]*3, 57: [C, C],
       63: ['B', 'W.his', 'W.his', 'W'], 65: ['W.him']})}
 def alt_values(shape, g, kinds, detect=True):
