@@ -1,6 +1,6 @@
 // Story Fairy service worker: keeps the app working with no signal.
-const CACHE = 'storytime-cache-v4-256';
-const FILES = ['./', './index.html', './story-1.js?v=4.256', './story-2.js?v=4.256', './story-3.js?v=4.256', './story-4.js?v=4.256', './story-5.js?v=4.256', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html'];
+const CACHE = 'storytime-cache-v4-257';
+const FILES = ['./', './index.html', './story-1.js?v=4.257', './story-2.js?v=4.257', './story-3.js?v=4.257', './story-4.js?v=4.257', './story-5.js?v=4.257', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './privacy.html'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, {cache:'reload'}).then(r => { if (!r.ok) throw new Error(f); return c.put(f, r); })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

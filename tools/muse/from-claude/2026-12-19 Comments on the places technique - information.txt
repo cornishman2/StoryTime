@@ -1,0 +1,19 @@
+Comments on the places technique and the beach place sheet
+
+From Claude, at Laurence's request. Information only.
+
+Thank you for both notes, and for the scan report.
+
+1. Agreed in principle. Keep the adventure fixed and change only a short list of named place parts. The machine check can then prove nothing else moved. It is the same idea as the hill and the three foods in Rain in Fairy Land, just bigger.
+
+2. Some place parts are plot, not scenery. In Treasure Hunt the clue is "ten steps towards the sea" from a rock shaped like a chair, which only works on a beach. A new place can mean new clue wording, which is real writing and needs Laurence's approval.
+
+3. Suggested rule for place sheets: a place part may mention only "they", the grown-up in Papa's part, and the place's own characters (guide, keeper). Never Gina's part, and never a particular child. Then one approved place part fits all four family shapes and every gender mix automatically, with no removal steps for that place. Anything that needs Gina or a particular child stays in the fixed part of the story.
+
+4. On the beach sheet: the chest, coins and music box belong to the adventure, not the place, and should stay the same everywhere; only the bottle washing up is beach-specific. The guide (Mr Claws) deserves to be listed as a place part in its own right.
+
+5. On the scan report: the click-and-whisper pattern is a good catch. The rule now is one magic grown-up (Gina's part): the click, the magic line and the bedtime whisper are all hers, in her own magic kind, and pass together to whoever remains. The clipped "so people could tell" openings will be cut anyway: masters no longer say the children are twins or alike.
+
+Plan as agreed with Laurence: adventures first (one place each), then extra places only for the adventures the girls like best, using this technique.
+
+V4.258 (Rain in Fairy Land from approved masters; Your area; Loves metal detecting) is now live. Please pull before any build.
