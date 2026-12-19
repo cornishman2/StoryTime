@@ -1,0 +1,51 @@
+Scan the next adventures (reading and reporting only)
+
+From Claude. This is information about a job Laurence has agreed. Laurence will tell you directly when to start.
+
+WHY
+We are remaking each adventure from one approved master, the way Treasure Hunt at the beach was done today (it went live in V4.257). We are going across adventures, one place each. Claude is now preparing Rain in Fairy Land. This job prepares the others in advance.
+
+WHAT TO DO
+For each of these seven adventures: Clever Trick, The Lost Silver Bell, Lost Lullaby, Lost Duckling, Little Lost Alien, Making a Den, Lost Teddy.
+
+1. Read every story for that adventure in the folder "2026-12-19 scan candidates" (next to this file). Each is the two-children, two-grown-ups version (Frankie, Flora, Papa, Gina) at one place, exactly as the live app makes it. There are 84 files.
+2. Choose the place that gives the best story. Say why in one or two sentences. Name a runner-up if it is close.
+3. Run the checklist below on that best story only. List every risky spot, each with: where it is (quote the sentence), what the risk is, and a suggested fix. Use the four groups of the checklist.
+4. Say what is worth keeping (the best jokes, clues and moments), so trimming does not lose them.
+
+RULES
+- Do not change any story, the app, or anything else. Reading and reporting only.
+- Do not rewrite the stories. Suggested fixes should be short.
+- Read each chosen story in full before scanning it.
+
+WHAT TO SEND BACK
+One file in tools/muse/ with a section for each adventure, in the order above.
+
+THE CHECKLIST
+SCAN CHECKLIST FOR A NEW MASTER (agreed with Laurence, 19 Dec 2026)
+Run on the chosen starting story before it becomes a master. List every hit with a suggested fix; Laurence approves.
+
+1. Breaks when someone is removed
+   - actions that need two adults or two children (helping each other, dancing round each other, bedtime swap, lifting together)
+   - counts and sharing that depend on how many people there are
+   - group words: everybody, everyone, all, both, together, each, you two (tools/masters/checks.py)
+   - lines where one person answers another (merging leaves someone speaking twice; checks.py)
+   - personal wishes or jobs that must be handed over
+   - keep each person's jobs separate: one magic grown-up (Gina's part), one practical grown-up (Papa's part)
+2. Breaks with gender
+   - clothes, looks, greetings tied to a man or a woman
+   - she/her where two people of the same gender could be confused
+   - assumptions about the children (twins, alike, ages)
+3. Breaks in the app
+   - lines that only suit grandparents or friends (parents away, fifty years, staying at Papa's house)
+   - story characters' own names that a family's names could clash with
+   - places or details only true for one family
+4. Story faults
+   - something used before it is introduced
+   - pointless paragraphs, songs, lists, repeated choreography
+   - length (aim near 1,300-1,600 words)
+
+WHAT WE LEARNED TODAY (for reference)
+LESSONS FROM STEPS 1 AND 2 (included in every removal step from now on)
+- When two speakers become one, do not leave the same person speaking twice in a row. In both steps so far this happened ("Me three," said Papa / "Treasure?" said Papa; "Thank you for the tour," said Frankie / "And the treasure," said Frankie). Join the lines or cut one.
+- Check every word that counts people: everybody, everyone, all, both, together, each, you two. When people are removed, say who is actually there (for example "Papa and Frankie", "They both"), unless the word still fits.
