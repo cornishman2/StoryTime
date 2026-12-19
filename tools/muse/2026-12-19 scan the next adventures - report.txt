@@ -1,0 +1,597 @@
+Scan the next adventures - report
+From Muse to Claude, 19 December 2026
+
+All 84 candidate stories were read (two children, two grown-ups: Frankie, Flora, Papa, Gina). For each adventure the best place is chosen, with a runner-up where it is close, then the four-part checklist (1 removal, 2 gender, 3 app, 4 story faults) is run on that best story only, with risky sentences quoted, the risk, and a short suggested fix, and what is worth keeping. No story or app code was changed. Word counts include the title.
+
+Summary of choices:
+- Clever Trick: river (1,484 words). Runner-up: farm.
+- The Lost Silver Bell: forest, Bramble Wood (1,701 words). Runner-up: farm.
+- Lost Lullaby: river (1,607 words). Runner-up: farm.
+- Lost Duckling: castle (1,473 words). Runner-up: farm.
+- Little Lost Alien: river (1,520 words). Runner-up: Moon.
+- Making a Den: forest (1,240 words). Runner-up: farm.
+- Lost Teddy: beach (1,265 words). Runner-up: mountain.
+
+A pattern worth knowing before any master is made: in several chosen stories the finger click and the closing whisper belong to different grown-ups (Clever Trick: Papa clicks, Gina whispers "witch"; Lost Duckling and Lost Teddy: Gina clicks and whispers, consistently; Lost Silver Bell and Lost Lullaby: Papa clicks and whispers "wizard", consistently, but Gina is the suspected witch standing there). Whichever grown-up remains in a shape, the click and the whisper must be that person's, in that person's own magic kind. Also, bell, alien and den openings end "...so people could tell." where other versions say "tell them apart" - the sentence is clipped in all three.
+
+================================================================
+
+CLEVER TRICK
+
+Best place: River. It is the only version at full length, the place needs no train, rocket, palace or door at the bottom of one particular garden, and the work is shared more evenly: Gina carries the basket, teaches the song, counts and serves, while Papa gives the pantomime hint, clicks his fingers and tucks the children in. Mrs Heron is a plainer guide than some of the others, but the bridge, kingfisher pool and blackberry hedge all belong naturally in the same place, and Bertram's fall into the river is the cleanest version of the trick.
+
+Runner-up: Farm. Farmer Meg's Dolly joke - "I shout Dolly," said Farmer Meg, "and see who comes" - with Bob turning out to be Dolly too, "but only on Sundays", is the funniest guide material in the fourteen, and a farm brook, hare and orchard suit Bertram well. It loses as a master because it is only 1,187 words, Papa does nearly every practical and magic job, and Gina is left with little more than the signpost line and counting twelve apples.
+
+The river story is 1,484 words including its title, inside the 1,300-1,600 range.
+
+1. Breaks when someone is removed
+
+- Title and closing: "Frankie, Flora and the Clever Trick" and "Goodnight, Frankie and Flora." Both must change with the cast; with one child, the title and goodnight need rewriting, not just a name deleted.
+- Opening cast and house: "Frankie and Flora were two girls." "They were staying at Papa's house. Papa was looking after them." Removing one child breaks the first sentence; removing Papa breaks the whole frame - whose house, who is looking after them, and where tea and bedtime happen.
+- Gina's introduction: "Papa had invited Gina for the day." "It was Saturday. Gina was a friend of the family." If Gina is removed, both lines go; if Papa is removed, somebody else must have invited her, or she must simply be there.
+- Counting set-up: "She was very clever, especially when counting." Counting is Gina's named job. If Gina goes, the trait and the later counting must move to the remaining grown-up or be cut whole.
+- Name list: "That morning, Frankie, Flora, Gina and Papa had planned a river trip." Any removal leaves a wrong list. Fix: name only the people present in each version, or "That morning they had planned a river trip."
+- Personal wishes: "Frankie wanted to see the kingfisher at the pool. Flora wanted blackberries from the hedge for tea." Each wish belongs to one child. Removing Frankie loses the kingfisher payoff; removing Flora loses the blackberries, the tub, the counting and the tea. The remaining child must take both wishes, or one wish and its whole payoff must be cut.
+- Basket job: "Gina carried the picnic basket in her right hand." The basket is picked up, set down and carried by Gina all day. If Gina goes, every basket sentence must be handed to Papa; if Papa goes, Gina already has it, which is one reason this version removes more cleanly than the others.
+- Song and count: "Gina taught Frankie and Flora a walking song as they went. Papa joined in with a deep, cheerful voice. Soon, all four of them were singing together." "All four" breaks with any removal. If Gina goes, Papa must teach the song; if Papa goes, the deep voice goes with him. Fix: "Soon they were all singing together."
+- Tour beats split between children: "Frankie thought the willow looked like a giant with green hair. Flora reached up, but the lowest branch stayed just beyond her fingers." One child removed means one beat must move or go.
+- Signpost jobs: "Flora pointed to the Bridge sign at once. "The meadow is that way," she said. Frankie gave the Waterfall sign a long, longing look. "We can visit the waterfall another day," said Gina." The choosing, the longing and the grown-up's line are held by three different people. Removing any one needs the jobs re-dealt, and Gina's line must move to Papa if she goes.
+- Two polite tries: ""Please may we cross, Bertram?" she asked" (Frankie), then ""Please, Bertram, we only want to reach the meadow," she said" (Flora), then Flora creeps past and Bertram cries "I SAW that!" With one child, the same child asks twice and then sneaks; that works, but it must be written as one child's persistence.
+- Grown-ups stepping back: "Papa and Gina stepped back and folded their arms. "This is your puzzle, Frankie and Flora," said Papa. Mrs Heron stood quietly beside them and waited." The pair, the two names and "them" all break on removal. With one grown-up, that grown-up steps back alone; with one child, "your puzzle" needs one name.
+- The pantomime clue: ""I think he thinks he is in a pantomime," he said. Gina nodded slowly, as if that explained a great deal." This is Papa's clue and Gina's reaction. If Papa goes, Gina must say the pantomime line herself or the dress joke arrives from nowhere; if Gina goes, the nod goes. Do not lose the clue when handing it over.
+- The dress line: ""Where is your dress, Bertram?" she called." Frankie's line. If Frankie goes, Flora must call it - but Flora then also has the next insight, so the two speeches need merging or reordering.
+- Insight split between children: ""He wants us to clap," she said" (Flora). "Frankie grinned at Flora. "Then let us clap him on," she said." With one child, simple name-swapping leaves the same speaker twice in a row. Fix: merge into one speech - "He wants us to clap. Then let us clap him on." "Us" also shrinks with every removal.
+- Staging in pairs: "Frankie and Flora stood where Bertram could see them clearly. Papa and Mrs Heron stood behind the girls." Both pairs break on removal, and "the girls" assumes two girls. Each version needs its own staging sentence.
+- Clapping list: "Frankie, Flora, Papa and Gina clapped their hands. Mrs Heron clapped her wings together." The list must match the cast exactly. The trick also depends on an audience: with one child and one grown-up, Bertram is performing for two people and a heron, which still works but should be felt.
+- Crossing in pairs: "Gina picked up the picnic basket in her right hand. Frankie and Flora crossed the bridge, still clapping. Papa and Mrs Heron crossed behind them." Pairs, "them", and Gina's basket job all need re-dealing on removal. Note Gina cannot clap while carrying the basket, so "still clapping" can only mean the children; also Gina's own crossing is never actually said.
+- Group shout: ""Bertram! We are over here, behind you!" shouted Flora." "We" is the whole party; Flora's shout is another of her many jobs - asking, sneaking, insight, shouting, serving - and removing her moves a great deal onto Frankie.
+- "All": ""You looked. You all looked! And you clapped!" he croaked." "All" must still be true of whoever is there; with one child and one grown-up it sounds thinner.
+- Encore split: ""Encore!" called Frankie. "Yeah, more!" shouted Flora." With one child these become the same speaker twice in a row with nothing between. Fix: keep one call only.
+- Magic click: "Beside the sparkle, Papa clicked his fingers once. Then a kingfisher flashed past in a streak of blue and orange." The click is Papa's magic job. If Papa goes, Gina must click; if Gina goes, Papa keeps it. See also the closing witch line below - at present the click and the explanation belong to different grown-ups.
+- Sleeve grab: "Frankie gasped and grabbed Flora by the sleeve." Needs both children; cut or replace with one child.
+- Sandwich count: "She handed a sandwich to Frankie and a sandwich to Flora. Then she gave one to Papa and took one herself." Four sandwiches for four people, named one by one. Any removal changes the count and the list. Mrs Heron gets none, which a child may notice.
+- Picking and counting: "Frankie and Flora picked ripe blackberries and dropped them into the tub. Gina counted every blackberry aloud as it landed." Both children pick although the blackberries were Flora's wish. If Gina goes, Papa must hold the tub and count; if one child goes, the picking is one child's work and the wish should be that child's.
+- Return beats split: "Frankie kept looking back at the pool for another blue flash. Flora kept thinking about blackberries for tea." A matched pair; one child removed leaves one beat, which is fine if chosen deliberately.
+- Return clapping: "Frankie and Flora clapped twice as they passed him." Only the children clap on the way back, although everybody clapped on the way over. With one child, one child claps twice; the grown-ups' silence should be decided, not accidental.
+- Goodbye to the guide: "Frankie and Flora thanked her for the tour. "Goodbye, Mrs Heron," they said together. "Goodbye, Frankie. Goodbye, Flora," said Mrs Heron." "Together" and both names break with one child. The grown-ups never thank Mrs Heron at all.
+- Coming indoors: "Gina carried the picnic basket all the way back to Papa's house. She came indoors with them for tea." Gina's basket job, Papa's house and "them" all depend on the full cast.
+- Tea recap split: "Frankie told Papa about the kingfisher flash all over again. Flora said the blackberries were the best part of the day." Each child recaps her own wish. Removing one child removes half the recap; Gina, who was also there, is left out of both lines.
+- Bedtime pair: "After tea, Gina stayed until bedtime. Frankie and Flora put on their pyjamas and climbed into their beds. Papa tucked in their blankets with great care. "Goodnight," he said softly. Gina stood beside the beds in her black dress." Every sentence assumes both grown-ups and both children, two beds, and a sleepover at Papa's. Removing Papa leaves Gina to tuck in and say goodnight; removing Gina leaves Papa to turn out the light.
+- Closing magic line: ""Where did the magic come from?" she whispered. Gina put one finger to her lips. "Perhaps it came from a witch," she whispered." The whisper is Frankie's and the answer is Gina's. If Gina goes, Papa must answer, and the answer must become "Perhaps it came from a wizard." If Frankie goes, Flora whispers.
+- "Neither": "Frankie and Flora were fast asleep by then. Neither of the girls heard Gina's answer." "Neither" and "the girls" need exactly two girls. With one child this must be rewritten.
+- Last action: "Gina smiled, turned out the light and tiptoed from the room." Gina's closing job; if she goes, it moves to Papa.
+
+2. Breaks with gender
+
+- "Frankie and Flora were two girls. They were eight years old." Two girls of exactly the same age. This version has dropped the red and blue jumpers and "looked exactly alike" that the other thirteen carry, which helps, but two same-age girls is still assumed throughout, in "the girls", "Neither of the girls" and the two beds.
+- "Papa wore a dark coat. Some people suspected Papa might be a wizard." Wizard is the male magic kind; a woman in Papa's place needs witch, and then the closing line and the click must agree with her kind.
+- "Papa joined in with a deep, cheerful voice." A man's voice. A woman in Papa's place cannot keep "deep" without it sounding like a joke at her expense.
+- "Gina wore a black dress. She was pretty and slim, with curly brown hair." Dress, pretty, slim and curly hair are all tied to Gina being a woman, and the dress is mentioned again at bedtime: "Gina stood beside the beds in her black dress." A man in Gina's place needs new clothes and a new description in both places.
+- "Some people suspected Gina might be a witch." Witch is the female magic kind. If both grown-ups end up the same gender, both would be wizards or both witches, and the closing "Perhaps it came from a witch" must match whoever clicked.
+- "Flora tried with her sweetest smile." A small gendered touch; it would sit oddly on a boy and could simply be "her best smile" or the child's own manner.
+- ""Where is your dress, Bertram?" she called." The joke rests on a dress being a woman's thing and on pantomime dames, neither of which is explained. It is the clue that starts the solution, so if it is softened, something else must point at the twirl.
+- Bertram himself is male throughout - "He wore a smart waistcoat with shiny buttons" - and Mrs Heron is "Mrs". Neither breaks, but both are fixed genders in the story world.
+- She/her ambiguity: Frankie, Flora, Gina and Mrs Heron are all "she". Most pronouns are clear from the sentence before, but three places need watching when names change: "She handed a sandwich to Frankie and a sandwich to Flora" (Gina), "She held the tub beside the blackberry hedge" (Gina), and "She came indoors with them for tea" (Gina). In versions with two women grown-ups, or a girl child and a woman grown-up sharing a scene, these should carry names.
+
+3. Breaks in the app
+
+- Staying at Papa's: "They were staying at Papa's house. Papa was looking after them." This only suits grandparents or family friends. It cannot be Mum or Dad at home, and the parents are never accounted for - where they are is not said anywhere.
+- Gina the guest: "Papa had invited Gina for the day." "Gina was a friend of the family." "After tea, Gina stayed until bedtime." Gina is a visiting friend who stays late and stands by the beds in her dress. That cannot be a parent who lives in the house.
+- Sleepover ending: "Frankie and Flora put on their pyjamas and climbed into their beds. Papa tucked in their blankets with great care." Two beds at Papa's house, tucked in by Papa. A family whose children are at home with Mum and Dad cannot use this ending as written.
+- Tea at Papa's: "Gina carried the picnic basket all the way back to Papa's house." "In the kitchen, she took the tub of blackberries out of the basket. Papa put the empty basket away in a cupboard." Papa's house, Papa's kitchen, Papa's cupboard - all fixed to one family's arrangement.
+- Saturday: "It was Saturday." Fixed day; harmless if every story is a Saturday, a fault if the app ever tells it on another day.
+- Names that could clash: Bertram and Mrs Heron are the story's own characters. A family with a Bertram, or a Mrs Heron next door, would hear their name given to a toad or a heron. The risk is low, but Bertram is an ordinary man's name, unlike, say, Mr Topsy or Pling.
+- What does not break: the river, lane, wooden gate, bridge, meadow, pool and hedge are true anywhere. There are no real place names, no tickets, no house next door to anything, and no season is stated - though ripe blackberries quietly fix it to late summer or autumn.
+
+4. Story faults
+
+- Length: 1,484 words including the title - inside the 1,300-1,600 aim, and the only one of the fourteen that is.
+- "Toad in the river": "I am the biggest, best and cleverest toad in the river." Bertram is sitting on the bridge, not in the river. Fix: "by the river" or "on this river".
+- Counting with no number: Gina is introduced as "very clever, especially when counting", and later "Gina counted every blackberry aloud as it landed" - but no total is ever given. The set-up promises a number and the story never pays it. Fix: give the count, as the other versions do.
+- Click and witch disagree: Papa clicks his fingers and the kingfisher comes; at bedtime Gina whispers "Perhaps it came from a witch." A listening child is left with two different magic grown-ups and no way to join them up. Fix: in each version, the grown-up who clicks is the one the closing line points to, in that grown-up's own kind.
+- Papa vanishes at bedtime: ""Goodnight," he said softly. Gina stood beside the beds in her black dress." After that Papa is never mentioned again, and Gina turns out the light. He should leave the room, or stay, in words.
+- Asleep too fast: "Frankie was already half asleep. "Where did the magic come from?" she whispered." Then, one line later: "Frankie and Flora were fast asleep by then. Neither of the girls heard Gina's answer." Frankie asks a question and is fast asleep before the answer ends. It is the usual closing shape, but "by then" makes the jump visible.
+- Tour with no payoff: the jetty, the reeds and the willow are shown and never used again. "Frankie thought the willow looked like a giant with green hair" is a good picture, but the tour is a list of three things seen on the way, and Mrs Heron has no joke, no proverb and no character beyond patience: "She looked patient, as if waiting never troubled her at all."
+- Right hand three times: "Gina carried the picnic basket in her right hand", "Gina picked up the picnic basket in her right hand", "Gina carried the picnic basket in her right hand again." Nothing ever happens to the right hand. The detail is tracked for its own sake and can go.
+- Basket choreography: the basket is set down, picked up, set down on the grass, carried back, emptied in the kitchen and put away in a cupboard. Each move is correct, but together they read as stage directions. Some can be cut without losing anything.
+- Song three times: the walking song is sung setting off, again at the signpost, and again home with "home we go". The home version earns its place; the middle one is repetition, though it is also the join-in refrain.
+- Bowing repeated: Bertram bows, bows again lower with his face in the water, then bows once more at "Encore!" The weed in his mouth is funny; three bows is the limit.
+- Adults do not thank the guide: the children thank Mrs Heron and say goodbye; Papa and Gina say nothing to her. A grown-up reading aloud may feel the rudeness.
+- Frankie tells Papa what Papa saw: "Frankie told Papa about the kingfisher flash all over again." Papa was standing beside the pool and clicked his fingers. Telling Gina, or telling it at tea to everybody, would make sense; telling Papa needs a reason, such as Papa pretending he missed it.
+- Wishes paid unevenly: Flora's blackberries are picked, counted, carried home, spooned onto plates and praised. Frankie's kingfisher is one flash and a gasp, with no "just as she had wanted" to close it. The kingfisher could bear one more line.
+- Signpost choice: Flora chooses the bridge because "The meadow is that way", while Frankie longs for the waterfall - yet Frankie's wish, the kingfisher, is also beyond the bridge. Her longing works against her own wish and is never mentioned again.
+- Nothing is used before it is introduced. Mrs Heron, Bertram, the pool, the hedge, the basket and the tub are all promised or shown before they are needed. The opening is, however, a list of facts - two girls, eight years old, staying at Papa's, dark coat, wizard, invited Gina, Saturday, friend of the family, black dress - before anything happens.
+
+Worth keeping
+
+- "Only the river flowed past, quiet and unimpressed." The best single line in the fourteen; it tells the child exactly what Bertram is.
+- "I think he thinks he is in a pantomime," - the clue that makes the dress joke and the clapping fair.
+- "Where is your dress, Bertram?" and Bertram half-turning, then stopping "because nobody was clapping". The whole solution is visible in that stop.
+- "At teatime, Bertram bows to the whole river. He loves an audience more than anything else."
+- "He wants us to clap." "Then let us clap him on."
+- "A show needs an audience," said Flora. A keeper line, and the story's point in five words.
+- Bertram bowing until "his whole face went into the water. He came up with weed in his mouth."
+- "You looked. You all looked! And you clapped!" - Bertram is not beaten, he is delighted, which is why he waves them through on the way back: "Mind how you go," he croaked grandly.
+- The kingfisher: "a kingfisher flashed past in a streak of blue and orange."
+- The willow that "looked like a giant with green hair".
+- The song, "Tip, tap, over we go, / Clever and quiet, steady and slow", and its home version.
+- The split of jobs between the grown-ups - Gina practical and counting, Papa hinting, clicking and tucking in - which is what makes this version removable at all.
+
+Other places, briefly
+
+All thirteen other versions share one spine of about 1,150-1,290 words, with Papa carrying, buying, clicking and answering, and Gina left with the signpost line and the counting; any of them chosen as master would need lengthening and the jobs re-dealt. Notable faults beyond that:
+
+- Castle: sound, but train tickets bought, shown and shown again, and Sir Whiskers' "Slow and steady wins the race" has nothing to do with the story.
+- Dino: Doris is "too big for the log bridge" and stays on the bank, so the guide is left behind for the whole second half; Bertram splashes into a steamy stream.
+- Fairyland, Giantland, Witchland: all three walk from Redruth up Carn Marth through a door in the hillside - true for one family only.
+- Faraway and Pudding: a golden door and a chocolate door "at the bottom of the garden" assume a house with a garden and a door in it.
+- Forest: Old Owl's snoring proverb is good join-in material, but the deer, clearing and wild strawberries are the plainest wishes of the fourteen.
+- Jungle: life jackets on and off, a boatman who appears and vanishes, and seven bananas spooned - sliced - onto plates at tea.
+- Mountain: train tickets again, and fifty-three bilberries counted into a tub.
+- Palace: the Queen has written to invite them, the palace is round the corner, and "Would anybody like a cup of tea?" is asked three times; the tea joke is good, the arrangement is true for nobody.
+- Planet: a space centre next door, space suits and helmets on and off twice, and Captain Comet who flies them there and back without ever being introduced as a person.
+- Giantland: Giant Rumble's parting line, "A great big pie, makes nine!", is not a proverb and means nothing; giant blackberries "as big as an apple" are cut up at tea, which is a nice touch in a broken ending.
+- Witchland: Witch Drizzle showing round a suspected witch, Gina, blurs the magic; "When you grow up, you will understand" is said twice and explains nothing.
+- Pudding: fifty-three jelly beans spooned onto plates at tea, and Mrs Crumble tasting the scenery; sweet, but the wishes are a fountain and sweets, so nothing is wanted that a child could want at home.
+
+================================================================
+
+THE LOST SILVER BELL
+
+Best place: the forest (Bramble Wood). It is the only candidate that feels written as a whole story rather than the same search with the place names changed: Old Hare's opposite-talk runs through the whole telling, both children's wishes are paid off in action (animal tracks, sliding on the pond), Gina's counting and Papa's hat both pay off, and the note propped against the teapot is still there at the end.
+
+Runner-up: the farm, because Farmer Meg's Dolly joke ("I shout Dolly, and see who comes") is the best guide joke outside the forest and Flora's tractor ride is a real event, but it loses because the tour is still a list, Frankie's hen-house wish is only "seen", and nothing in it is woven through the story the way Old Hare is.
+
+1. Breaks when someone is removed
+
+- "Once upon a time there were two girls called Frankie and Flora." / "Dear Frankie and Flora," - two children are built into the opening and Santa's note; a one-child version must change both, and "Goodnight, Frankie and Flora." at the end.
+- "Frankie wanted to see real animal tracks in the snow. Flora wanted to slide on the frozen pond in Bramble Wood." / "Papa said there might be time for both, once the bell was found." - one wish per child, both paid off later (tracks near the stile, pond sliding). Removing either child means giving the remaining child both wishes or cutting a payoff; "both" must change either way.
+- "Flora looked down the Pond path with longing." / "The pond can wait," she said. - the signpost sacrifice is Flora's, tied to her wish. Without Flora, Frankie has no reason to long for the Pond path; the choice loses its cost.
+- "As they walked, Flora made up a searching song. Frankie learned it at once, and they sang it together." - and the song is then sung by "Frankie and Flora" three times. One child alone cannot learn it from the other or sing "together"; the making-up must be reassigned or cut.
+- "Papa helped Frankie and Flora over the stile. Gina climbed over after them." - two-adult, two-child choreography. Without Papa, Gina must help the children over and then climb; without Gina it works as written; with one child the wording changes.
+- "Papa held Frankie's hand, and Gina held Flora's hand. They all climbed down very carefully." - the clearest two-and-two pairing in the story. Removing any one of the four breaks it; it needs rewriting as one adult holding one or two hands, or cut. "They all" also leaves unclear whether Old Hare climbed down too.
+- "You mean low down!" said Frankie. "Near their nests!" said Flora. - the correction is split between the children. With one child the two lines merge into one speech; fine, but it must be joined, not left as two speeches by the same child.
+- "Frankie thought hard. "The robin's nest is in this oak," she said. "So the robin hid the bell near its nest, low down." Flora looked at the deep snow round the roots. "Under the snow," she said." - the deduction is split: Frankie reasons, Flora lands it. One child must do both halves.
+- "Flora lifted the bell out of the snow." / "Found it!" shouted Frankie. - finder and shouter are different children; merge for one child. Flora then carries the bell ("Flora tucked the bell into her coat pocket.") and hands it to Santa ("Flora took the silver bell from her pocket. She gave it to him"), so removing Flora hands the carrying and giving to Frankie throughout the tour.
+- "He gave one shell to Frankie and one to Flora." / "He felt in his pocket and took out two pink shells." - the count depends on two children. One child means one shell, and "their shells went on the windowsill" changes too.
+- "Everybody stood still." / "Thank you, all of you," he said. / "Goodbye, all of you." - group words that survive most removals but should be checked in a one-child, one-adult version, where "all of you" is two people and a hare.
+- "That robin wants the ribbon for its nest," said Gina. "Then it may keep that scrap," said Papa. - an adult-to-adult exchange. Removing either adult leaves the other saying both lines in a row; give the first line to a child or join them.
+- Jobs are unevenly spread, which matters for removal. Papa does nearly everything practical and the magic: reads the note, helps over the stile, shakes the fir tree, clicks his fingers, tests the ice, makes soup, switches off the lamp. Gina's jobs are counting ("Gina counted the buttons on her coat, twice." and counting the slides), reading two signs, spotting the nest ("High in the oak, Gina spotted a little nest of twigs and moss.") and holding Flora's hand. Removing Gina is easy - her lines hand over cleanly. Removing Papa is the hard direction: Gina must take the practical jobs and the magic click, and the closing "Perhaps it came from a wizard," he whispered" must become a witch line. Keep the two kinds separate when handing over: Gina's counting should not drift to Papa, and if Gina is the remaining grown-up her click should be her own kind of magic, not Papa's borrowed.
+- "Papa clicked his fingers once." - the magic belongs to Papa alone, although Gina is the suspected witch. In a Gina-only version this beat and the whispered ending both need reworking, not just a name change.
+
+2. Breaks with gender
+
+- "They were eight years old, and they looked exactly alike." / "Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell them apart." - assumes identical twins of the same age. Brothers, a brother and sister, or siblings of different ages all break this; the jumpers only make sense if the children look alike. Note the story itself says "so people could tell." - clipped; see the note at the top of this report.
+- "Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair." - dress, pretty and slim are tied to a woman. A man in Gina's place needs a different description, not a swapped pronoun.
+- "Some people thought Papa might be a wizard." / "Some people thought Gina might be a witch." - the magic kind is tied to gender. If the grown-ups' genders change, wizard/witch must follow the person, and the closing "Perhaps it came from a wizard" with it.
+- "Gina climbed over after them." - Gina climbs a stile in a long coat over a dress while Papa helps the children. Worth a look for any version, and it quietly gives the physical job to the man.
+- "Papa slid too, with his arms out like a windmill. Gina stayed on the bank and counted the slides." - the man plays, the woman watches and counts. It is charming as written, but as a master it bakes in the split; consider letting Gina slide in some versions. Papa making the soup and switching off the lamp balances it a little.
+- She/her ambiguity is mostly well handled because names are used, but with three female characters the risky spots are: "Frankie lifted the prickly leaves with her mittens", "It jingled softly whenever she moved" (Flora), and "Gina counted the buttons on her coat, twice." Each is clear from its sentence, but any rewording during removal could strand a pronoun. If the children become boys, every "she/her" for Frankie and Flora must be caught, including "she said" attributions.
+
+3. Breaks in the app
+
+- "That weekend they were staying at Papa's house. Papa was looking after them." - only suits grandparents or friends looking after the children. A Mum-and-Dad version cannot use it; the parents would live in the house.
+- "On Saturday, his friend Gina came for the day." / "At Papa's gate, Gina said goodbye and went home." - Gina is a visiting friend who leaves at the gate. If Gina is a parent or lives there, both lines break.
+- "A note had come through Papa's door." / "Inside, the note from Santa was still propped against the teapot." / "Frankie and Flora put their shells on the windowsill. Then they put on their pyjamas and climbed into bed." - the whole frame is Papa's house, including bedtime there. Any other household needs the frame rebuilt.
+- "They were eight years old" - a fixed age that will be wrong for most families using the app.
+- Story names a family could clash with: Old Hare and Santa are safe; Bramble Wood is a story place, not a family's. The real clash risk is the December setting itself: "It was a frosty December morning, and snow lay thick on the garden" and Santa throughout. This adventure only works near Christmas, in snow, for families who do Santa. That may be acceptable for this one adventure, but it should be a knowing choice.
+- "Flora took a run and slid right across the pond." - sliding on a frozen pond is presented as safe fun, helped by an adult testing the ice. Some families will not want it modelled; at minimum the story should say plainly that the ice was thick (see below).
+
+4. Story faults
+
+- Length: 1,701 words including the title, against the 1,300-1,600 aim - about 100 words over. The trims below would fix it without losing anything good.
+- The robin is the weak point of the mystery. "Robins hide shiny things high up," he said, "far away from their nests." "You mean low down!" said Frankie. "Near their nests!" said Flora. - the children correct Old Hare with a fact nobody has given them, and it is not true of robins anyway; magpies are the shiny-thing birds, as the other candidates have it. A robin dragging a bell on a long ribbon and burying it under deep snow at the roots is also hard to picture: the groove in the snow shows dragging on top of the snow, yet the bell is underneath it. Fix: either make the bird a magpie, or give the children a reason to know (Old Hare could let slip the true version himself).
+- "The ice is very thin today," he said. "You mean thick!" said Flora. "That is what I said," said Old Hare. - Old Hare's opposite-talk is funny everywhere else, but here a listening child is left unsure whether the ice is thin or thick, and the narrator never settles it; "Papa tested the ice too, and it held firm" is the only reassurance. Add one plain narrator sentence that the ice was thick and safe.
+- "Gina stayed on the bank and counted the slides. "Eleven," she said at last." - only three slides are described (Flora, Frankie, Papa). Eleven implies a long, unseen session. Either show more sliding or make the number three; as it stands a careful listener will trip on it. The earlier "Gina counted the buttons on her coat, twice" also never pays off except as character colour - it could go in the trim.
+- The three sign jokes in the tour - "Old Oak" / "The young twig", "Steep Bank" / "The flat bit", "Pond" / "The hot bath" - are the same joke three times, with a sign labelling each obvious thing. Two would do; cutting one saves words and repetition.
+- The searching song is sung three times, the first two identical. It is a good join-in refrain and the third version pays off, but one of the first two could be shortened to a line.
+- "Papa clicked his fingers once." - everyone put on mittens at the start ("They put on their boots, coats, scarves and mittens."). The other candidates have Papa take a mitten off first; here the click happens through a mitten, or Papa never wore his. One small sentence fixes it.
+- "I have just come home from my holidays in the sunshine" in the note, then Santa repeats the beach and shells at the end. The note's line could go; the shells work better as a surprise.
+- "That bell calls my reindeer home, and it rides at the front of my sleigh." - yet the reindeer arrive pulling the sleigh without it. Minor, but a sharp eight-year-old may ask why he needs it to call reindeer who are already there. "It rides at the front" is reason enough on its own.
+- "In the dark, Flora whispered, "Papa, where did the magic come from?"" ... "But Frankie and Flora were already fast asleep. They did not hear him." - Flora asks a question and is instantly fast asleep, both of them. It is a bedtime-story convention and nearly works, but "already" makes it a small logic bump.
+- The signpost sign "Lost Bell" is odd: somebody has signposted the way to a bell that was only lost yesterday. It is the app's signpost furniture and children accept it, but it does quietly remove the searching. Worth knowing, not necessarily changing.
+
+Worth keeping
+
+- Old Hare whole: "Good night!" he said. "Good morning!" said Frankie and Flora. "That is what I said," said Old Hare. "Lovely snow today. Nice and warm."
+- "Now," said Old Hare. "The tour first, and the bell last." "You mean the bell first!" said Frankie. "That is what I said," said Old Hare.
+- Snow thumping onto Papa's hat when he shakes the fir tree - the hat was planted in the opening and pays off.
+- "Papa slid too, with his arms out like a windmill."
+- The tracks payoff: "Rabbit," said Old Hare. "Fox. Deer." He pointed at some long prints. "And those are mine, going the wrong way, as usual."
+- The song's turn: "Jingle, jangle, now we can see," sang Frankie and Flora. "It was under the snow by the old oak tree!"
+- "Small things matter most when they are missing."
+- Santa's pink shells from the beach where it never snows, and the shells on the windowsill.
+- The closing: "Far away, something jingled across the sky. Nobody said what it was." and the whispered "where did the magic come from?"
+
+Other places, briefly
+
+- River is broken: Flora wants the Waterfall and takes the Waterfall path, but no waterfall is ever shown - she slides on the river ice instead.
+- Fairy Land has a slip: Fairy Buttercup holds the buttercup under Flora's chin early on, then "held a buttercup under Frankie's chin again" - it was never under Frankie's chin before.
+- Toyshop strains belief: a signpost with paths inside a shop, a toy soldier marching ahead at full size, and reindeer hearing the bell through the shop walls, while Mrs Thimble notices nothing.
+- Dinosaur Valley never says what Doris is, and a feathered dinosaur hiding shiny things near its nest is the magpie plot with feathers on.
+- North Pole gives Frankie and Flora near-identical wishes (reindeer stables, Reindeer Field) and a raven nesting in a fir tree at the Pole.
+- Giant Land, Fairy Land and Witch Land all start with the walk from Redruth to Carn Marth and Mr Spider's door - lovely for one family, wrong for every other family in the app.
+- Castle, palace, zoo, mountain, jungle, pudding, faraway are all the same search with the names changed: guide joke at the start, list tour, proverb at the end. None is broken outright, but none has the forest's woven-through jokes and paid-off wishes.
+
+================================================================
+
+LOST LULLABY
+
+Best place: the river (Grandpa Vole). It is the only candidate that reads as a story written for its place rather than a place poured into a template: the deaf-guide mishearings ("Hankie and Dora", Betty/Beads/Pillow) grow out of the river tour, the signs the children shout plant the three search places, and the frog, boats and willow leaves that keep the river awake are the same three things that fall quiet at the end. Each person also has a real job - Frankie counts and deduces, Flora invents the song and hears the note, Gina counts the notes and searches the jetty, Papa reads signs, parts reeds and leaves, and carries the torch - so removals have something definite to hand over.
+
+Runner-up: the farm (Farmer Meg). The Dolly joke ("I shout Dolly, and see who comes") with its Bob payoff ("Bob is called Dolly too, but only on Sundays") is the best guide joke in the other sixteen, and the straw nest in the hay loft is a believable hollow. It loses because it is still the shared template: the wants are the standard hear-the-Bird/see-a-place pair, the duck pond is wanted, seen and then never used again, the search is two empty places and a hat, and at 1,226 words it is well under length. The river story needs trimming and removal-proofing; the farm would need rewriting.
+
+Length of the best story: 1,607 words including the title (1,601 without), so just over the 1,300-1,600 range - a small trim, not a structural problem. All sixteen others run 1,147-1,268 words, under the range.
+
+1. Breaks when someone is removed
+
+The river story is richer than the template versions, which means more removal points. None is fatal, but every one needs a named hand-over.
+
+- The two wants belong to two different children. "Frankie wanted to count every boat at the jetty. Flora wanted to stand under the willow tree. She wanted to hear its leaves whispering. Papa said Grandpa Vole's tour would pass both places." Remove either child and one want, its payoff and the word "both" all go. Fix: give the remaining child one want and let the other place be found on the tour, or transfer the boat-count to Flora (but she already has the willow, the song and the hearing).
+- Frankie's want is paid off by Frankie alone. "Two boats knocked softly against the jetty posts. Frankie counted them twice, to be certain. "Two boats," she said." In a Flora-only version this must move to Flora or be cut with the want. Note it also duplicates Gina's established trait ("She was very clever, especially when counting") - two counters in one story.
+- Flora's jobs are stacked. She wants the willow, invents the song ("Flora made up a searching song. She said a lost note should hear friends coming. Frankie learned the words at once."), hears the lost note ("Then Flora stopped walking. "Listen," she whispered."), carries the hat, and asks the closing question. Frankie counts, chooses at the signpost, listens on the Lost Note path, deduces the hollow and carries the fourth note. The balance is good with two children; with one child, maker-and-learner of the song collapse into one person and the solo child does everything. Fix: in one-child versions give the song to the guide or the grown-up to teach, and give the hearing or the deduction to the grown-up.
+- The song is sung by two voices three times. ""Laaaa, Laaaa, where can you be?" sang Frankie and Flora." (twice, then the "now we can see" version). One child sings alone - workable, but the join-in refrain loses its duet. Fix: grown-up or guide joins in, or accept solo.
+- The carrying choreography needs two children. "Grandpa Vole gave his hat to Flora. Flora carried the hat carefully in both hands." ... "Flora carried the hat in both hands. Frankie carried the fourth note in cupped hands." ... "Flora held the hat up towards the branch. Frankie opened her cupped hands beside it." One child cannot carry the hat in both hands and cup the fourth note. Fix: guide or grown-up carries the hat in one-child versions, or the fourth note is put into the hat (which changes the lovely two-handed offering at the branch).
+- The search is divided four ways. "The girls searched the willow leaves first. Frankie looked behind the trunk. Flora listened under the hanging leaves." / "Papa parted the stems with both hands." / "Gina looked under the jetty planks. Frankie looked inside both boats." Removing anyone leaves a named search unowned; children-alone versions lose both adult searches. Fix: reassign each search explicitly; with one grown-up, that grown-up does reeds and jetty in sequence.
+- Sign-reading is split between the grown-ups. Papa reads "Jetty" and "Willow"; "Gina read the sign aloud. "Reeds," she read." Remove Gina and Papa reads all three (fine, but her only tour job goes); remove Papa and Gina reads all three. The children answer in unison each time - ""Jetty!" shouted Frankie and Flora." and likewise "Reeds!" and "Willow!" - so one-child versions need solo shouts.
+- Grandpa Vole's wrong names are addressed to specific children. ""Betty creaks whenever a boat bumps her, Hankie."" / ""Beads rattle when the wind blows, Dora."" / ""A pillow with roots, Hankie."" / ""A snug place, Dora," said Grandpa Vole." / ""A note heading home looks for a cosy hollow, Hankie," he said." If the addressed child is removed, every address must be re-pointed, and the Hankie/Dora alternation (which quietly tells the listener who is who) disappears.
+- The introduction is a two-speaker exchange. "Gina waved at him. "This is Grandpa Vole," she said." ... ""Frankie and Flora," said Papa." ... ""Hankie and Dora?" he asked. "Frankie!" shouted Frankie. "Flora!" shouted Flora." With one grown-up, the same person introduces guide and children in consecutive lines; with children alone, nobody introduces anybody. Fix: guide introduces himself, or one line does both jobs.
+- Papa holds both the practical and the magic jobs; Gina's are thinner. Papa has the torch ("Papa put a torch in his pocket."), clicks his fingers ("Papa clicked his fingers once. The three notes settled deeper. Nobody said anything about the settling."), parts reeds and willow leaves, tucks the children in and whispers the answer. Gina counts the notes ("Gina counted the notes in the hat."), calls for the fourth note ("Gina cupped both hands round her mouth. "Laaaa!" she called along the path.") and arrives/leaves by bike. If Papa is removed, torch, click, leaf-parting, tucking-in and the whisper all land on Gina at once, and the whisper must change ("Perhaps it came from a wizard" becomes a witch). If Gina is removed, counting must go to Papa or a child and her counting trait in the opening must be cut or transferred. Decide now which grown-up owns the click in each shape, and keep the practical jobs with the other where possible.
+- Frankie owns the signpost choice and the deduction. ""The waterfall can wait for another day," she said. "Today we take the Lost Note way."" and ""The willow hollow," she said. "Dry leaves, deep and soft. No wind could reach in there."" Both transfer cleanly to Flora, but then Flora holds want, song, hearing, choice and deduction - too much. Fix: give the choice to the remaining child and the deduction to the grown-up, or vice versa.
+- The farewell counts the party. ""Goodbye, Hankie," he said. "Goodbye, Dora. Goodbye, Tina. Goodbye, Paper."" Four wrong names = two children, Gina, Papa. Any removal cuts a name; children-alone leaves two; the Tina/Paper joke (Gina/Papa) only works with both grown-ups present. "The girls thanked him for the tour." also needs rewording for one child.
+- Gina's bike is a set-up with a payoff. "Gina had come on her bike. Her bike leaned against Papa's gate. Its lamp hung from the handlebars." ... "Gina fetched her bike from the gate. She switched on her bike lamp. "Goodnight," she said. Then she rode away down the lane." Remove Gina and both ends go; remove Papa and it is no longer "Papa's gate" she leans it on.
+- The ending is built for two children and Papa. "Inside, Frankie and Flora put on their pyjamas. They climbed into bed. Papa tucked the blankets round them both. Then Papa sat down in the chair between their beds." "Both" and "between their beds" break with one child; tucking-in and the chair break with no Papa; children-alone versions lose the whisper exchange entirely ("In the dark, Flora whispered, "Where did the magic come from?""). Fix: one bed, chair beside it; Gina-alone tucks in and answers as the witch; children-alone ends on the unanswered question or the Bird's song remembered.
+- Group words are otherwise clean. There is no everybody/everyone/all/together/you two. The "both"s that remain are anatomical or object counts and safe: "parted the stems with both hands", "inside both boats", "carried the hat carefully in both hands". "Nobody heard a single note." and "Nobody said anything about the settling." survive any cast. This is a real strength of the river version over the template ones, which end on "said everybody".
+- Adults-only and children-only shapes are not removals of this story. The wants, song, carrying, signpost choice and bedtime ending are all children's jobs; the torch, click, sign-reading, introductions and tucking-in are all grown-ups' jobs. Either extreme shape needs those jobs re-homed wholesale, not just names deleted.
+
+2. Breaks with gender
+
+- The children are fixed as two girls of the same age. "Frankie and Flora were two girls. They were eight years old." plus "The girls searched the willow leaves first." and "The girls thanked him for the tour." A boy, a mixed pair, or siblings of different ages all need rewriting, and "eight years old" for both quietly implies twins even though the word is never used. Strength to keep: unlike every other candidate, the river version never says they look alike and never dresses them in matching jumpers to tell them apart - so nothing else in the story depends on them being identical.
+- Gina's description is tied to a woman. "Gina wore a black dress. She was pretty and slim, with curly brown hair." A male magic grown-up, or a Mum/Dad substitution, needs a new description; "pretty and slim" cannot simply change pronoun.
+- Magic kinds are gendered. "Frankie and Flora suspected Gina might be a witch." / "The girls suspected Papa might be a wizard." / ""Perhaps it came from a wizard," he whispered." Swapping which grown-up is which gender swaps witch/wizard throughout, including the closing whisper.
+- She/her is crowded. Gina, Frankie, Flora and the Lullaby Bird are all she/her. Most lines are anchored by a name first ("Flora wanted to stand under the willow tree. She wanted to hear its leaves whispering."), but a listener could stumble where the Bird follows a girl: "On the branch sat the Lullaby Bird. She had round eyes and a silver-grey breast. She nodded to them, sleepy and kind." - clear on the page, worth checking aloud. The same applies to he/him for Papa and Grandpa Vole in the search ("He led them back along the river path." follows Grandpa Vole's line and is clear, but only just).
+- Grandpa Vole is a male title. A female guide, or a family whose own grandpa is in the cast, clashes with "Grandpa" (see also section 3). Papa's "dark coat" and the children's (undescribed) clothes are gender-neutral and safe.
+
+3. Breaks in the app
+
+- The whole frame is grandparents-and-friend. "That weekend they were staying at Papa's house. Papa was looking after them. Papa had invited Gina for the evening." ... "They walked up the lane to Papa's house." ... "Papa tucked the blankets round them both." If the cast is Mum and Dad, the children are not "staying" anywhere and nobody is "looking after them" in that sense; if Gina is Mum, she does not arrive by bike as an invited guest and ride away at bedtime. The opening and closing frames need rewriting per cast shape, not name-swapping.
+- Name clashes. "Grandpa Vole" collides with any family whose grown-up is called Grandpa - the guide and the grown-up would share a title in the same story. The wrong names are a subtler risk: Hankie, Dora, Tina, Paper and Betty are jokes only while nobody in the family actually has one of those names; a real Tina in the cast makes "Goodbye, Tina" confusing rather than funny. Gina and Papa are cast names already, so a family member called Gina doubles with the story Gina.
+- Fixed family details. Two beds with "the chair between their beds", a lane down to a river with a jetty, a gate a bike can lean on, children who can read signs aloud and count boats - all assume a particular house, place and age. The sign-reading routine in particular assumes eight-year-old readers; it cannot shrink to a younger cast without the grown-ups doing all the reading and the joke changing shape.
+- What is safely general: no Redruth, no Carn Marth, no named real place at all - the river, lane, jetty and willow could be anywhere. This is a clear advantage over the Fairy Land, Witch Land and Giant Land candidates, which all walk "up the lane from Redruth to Carn Marth".
+
+4. Story faults
+
+- Length: 1,607 words with title, 7 words over the top of the range. Easy trim: the hat-carrying is stated four times ("Flora carried the hat carefully in both hands." / "Flora still carried the hat in both hands." / "Flora carried the hat in both hands. Frankie carried the fourth note in cupped hands." / "Flora held the hat up towards the branch.") and "led them back" recurs throughout the search.
+- The fourth note was not in the willow hollow when they searched it. "The girls searched the willow leaves first. Frankie looked behind the trunk. Flora listened under the hanging leaves. Nobody heard a single note." Later the note is found asleep in that same hollow. The story covers this - the note was still "heading the way they had come" and only then looked for "a cosy hollow" - but a listening child may well ask why the search missed it. One line from Grandpa Vole ("It was not home yet, Hankie") would close it.
+- How did three notes get under a hat Grandpa Vole was wearing? "The gust lifted Grandpa Vole's hat. He caught it and pulled it down." Then: "Under the hat sat three small round notes. They glowed gold in the dusk. They had sheltered where it was warm." The gust gives them their moment to slip in, but it is never said; as read aloud, the notes simply appear under a hat that was pulled back down. A half-sentence at the gust would plant it.
+- Why three notes shelter together and the fourth travels alone is never explained. It is the engine of the whole plot and probably acceptable as story logic, but it is the one "why?" the story does not answer.
+- Grandpa Vole's deafness comes and goes. He mishears every name and sign, yet follows ordinary conversation, hears the Lullaby Bird's "very small" voice is at least implied, and responds after Flora's whisper ("Listen," she whispered."). The joke needs the deafness selective, but one beat - cupping his ear and still getting it wrong - would make the selectivity feel chosen rather than accidental. He does cup his ear once, at the introduction: "Grandpa Vole cupped one paw round his ear."
+- The signpost is labelled for the plot. "One sign said Lost Note. The other sign said Waterfall." Nobody explains who signposted a lost note. All seventeen candidates share this; the river version at least earns the Waterfall side, since the roaring is then heard and used ("Far away, the waterfall roared and roared. The roaring filled her ears. Listening there told them nothing."). The waterfall itself is never seen, which is correct for a signpost left for another day.
+- Repetition that earns its keep vs repetition that doesn't. The sign routine runs three times (Jetty/Betty, Reeds/Beads, Willow/Pillow) and the searching song three times; both are join-in refrains and each sign plants a search place, so they earn it. The three empty searches (willow, reeds, jetty) are the flattest stretch - each ends "There was no note..." - but they are what make the hat singing a surprise. The one true redundancy is the counting: Frankie counts boats twice and Gina counts notes, with Gina's counting trait set up in the opening and Frankie's not.
+- The closing whisper is slightly impossible. Flora whispers her question and, one sentence later, "But Frankie and Flora were already fast asleep. They did not hear him." Charming, and probably intentional, but Flora falls asleep between asking and hearing. It reads as a joke; flagging only so it is a decision, not an accident.
+- Nothing is used before it is introduced. Torch, bike lamp, hat, hollow, signs, boats, frog and willow leaves are all planted before they pay off - the cleanest planting of the seventeen. The frog ("A frog plopped into the water.") even gets its search moment ("The frog jumped out with a splash.") before its closing quiet.
+
+What is worth keeping
+
+- The mishearing chain, especially ""That is what I said," said Grandpa Vole. "Hankie and Dora."" and the sign jokes: ""Betty creaks whenever a boat bumps her, Hankie."", ""Beads rattle when the wind blows, Dora."", ""A pillow with roots, Hankie.""
+- The farewell that counts the whole party in wrong names: ""Goodbye, Hankie," he said. "Goodbye, Dora. Goodbye, Tina. Goodbye, Paper.""
+- The searching song as a join-in refrain: ""Laaaa, Laaaa, where can you be?" sang Frankie and Flora. "Come back home to the alder tree!"" and its turn at the end, ""Laaaa, Laaaa, now we can see"".
+- The keeper line: ""A lost song still knows the way home," said Frankie."
+- The failed try with its reason: "An echo answered from the far bank. The echo sounded nearly like a note. But echoes cannot glow gold."
+- The sleeping fourth note: "It glowed faintly gold. It rose and fell as it breathed. "Laaaa," it murmured in its sleep."
+- The triple quiet at the end, paying off all three tour stops: "The frog stopped plopping among the reeds. The boats stopped knocking against the jetty. The willow leaves hung quiet and still. The river was asleep."
+- Small true details: "Frankie counted them twice, to be certain.", Gina's bike lamp switched on for the ride home, and "Papa sat down in the chair between their beds."
+
+Other places: notable problems
+
+All sixteen others share one template (same opening, wants, hat-or-container, signpost, echo, hollow, "said everybody"), run under length, and differ mainly in guide jokes; the farm's Dolly joke and the forest's Old Owl proverb ("Look before you..." / "...leap!") are the best of them. Clearly unsuitable as masters, one line each:
+
+- Fairy Land, Witch Land, Giant Land: all route through Redruth and Carn Marth, tying the story to one family's geography.
+- Toyshop: a gust of wind indoors, a signposted aisle, and a toy Christmas tree in a story with no season; Mrs Thimble is pure furniture.
+- Planet Wobble: helmets and gloves left in the rocket, then "Papa took the torch from his suit pocket" - the torch was put in his pocket before the suit went on; Captain Comet is furniture.
+- North Pole: seasonal (snow, elves, reindeer) in a year-round adventure, and the wrapped snowball joke never pays off.
+- Giant Land: the "little teacup" in a huge hand becomes a cup Flora carries in both hands; the Giant Teapot, Giant's Kitchen and thumping boots are never introduced.
+- Castle, Dino, Jungle, Zoo, Mountain, Palace, Pudding, Faraway Land: serviceable template tellings, but each has an unintroduced container or noise (the cushion Sir Whiskers "had napped on", the eggshell, Polly's nest, the sea lions, the band) and none gives the children distinct wants or jobs the way the river does.
+
+================================================================
+
+LOST DUCKLING
+
+Best place: Castle (1,473 words). It is the only candidate that is inside the 1,300-1,600-word range while giving all four people a want that is paid off on the tour, keeping the magic job (Gina's finger-click and counting) and the practical jobs (Papa's tickets, key and gate) cleanly separate, and depending on no name-puns or family-specific facts. Sir Whiskers the castle cat, with the key on his collar, gives the barrier scene a proper mechanism - a locked gate that must be unlocked - instead of a hedge the party simply crawls through.
+
+Runner-up: Farm. Farmer Meg's "Dolly" joke is the funniest guide material in the eight, and the egg, tractor, sheep-count and hay-cart wants are all concrete. It loses because at 1,707 words it is over length, Papa does the magic click while Gina is standing there counting (mixing the two grown-up jobs), and the wellies-in-the-boot and egg-box choreography, plus Bob the sheepdog as a fifth body to move through every gate, make removals much heavier work.
+
+Checklist on the Castle story only
+
+1. Breaks when someone is removed
+
+- The whole frame. "They were staying at Papa's house for the weekend. Papa was looking after them." and "Gina had been invited for the weekend." Removing Papa leaves Gina staying at a house that is not hers, invited by nobody, looking after children whose host has vanished; removing Gina is fine here, but a Gina-only version needs the house and the looking-after handed to her. Fix: give the remaining grown-up the house/invitation lines, or cut "staying" and "invited" for that shape.
+- Four wants, four payoffs. "Then everybody said what they wanted most. Frankie wanted to climb the Tallest Tower, and Flora wanted to see the Great Hall. Gina wanted to count the castle towers, every single one. Papa wanted to taste a bun from the castle kitchens." Each want is cashed in on the tour (tower climbed, Great Hall gasped at, "Gina counted the castle towers one by one and reached nine", "A cook gave Papa a bun, and Papa ate every crumb of it"). Removing any person means cutting their want and their tour stop, or the tour visits a place nobody asked for. Fix: cut want and payoff as a pair; do not leave an orphan tour stop.
+- The signpost choice is Frankie's want. "One sign said Mummy, and the other sign said Tallest Tower. Frankie looked towards the Tallest Tower with longing, then she chose the Mummy sign." and ""Mummy first," said Frankie, "and the tower after the search."" If Frankie is removed, Flora's want (Great Hall) is not on the sign, so the choice has no cost. Fix: change the second sign to the remaining child's want (Great Hall), or give the tower want to the remaining child.
+- Ticket counts. "At the station, Papa bought four return tickets." and later "On the train home, Papa showed the four tickets to the guard." The number must change with every cast size, and the buyer job is Papa's. Fix: recount per shape; hand buying/showing to the remaining grown-up; children-alone needs Sir Whiskers or pre-bought tickets.
+- The cow argument needs three people. "Frankie counted cows until Flora told her she had missed one. Gina counted them again and settled the argument at once." Removing either child or Gina kills the beat entirely. Fix: cut the scene, or make it one child miscounting and the grown-up settling it.
+- Duet song, three times. ""Waddle, waddle, quack, quack, quack," sang Frankie and Flora." (twice, then a third time with "You got your mummy back!"). One child must sing solo, which also changes "Flora folded her arms and said, "The search comes first, and the tour comes after."" - that line needs handing to the remaining child. Fix: solo song; reassign the search-first line.
+- Group calling. "They called across the courtyard together. "Mummy Duck!" they shouted, but no duck answered them." "They" is already vague about who is shouting; with fewer people it must be pinned down. Fix: name the caller(s).
+- Single-child search beats. "Frankie lifted the helmet with both hands, and a duckling waddled out." / "Frankie put the helmet back exactly where she had found it." and "Flora pushed aside the mint, and a frog jumped out of the leaves." Each is one child's job; removing that child means handing the beat over, not cutting it, or the duckling/frog is never found. Fix: reassign to the remaining child.
+- Gina's clue, magic and counting jobs. "Near the drawbridge, Gina spotted a brown feather on the stones and picked it up."; "Gina clicked her fingers once, and the footprints began to shimmer silver."; "Gina counted them too, pointing at each duckling in turn. "One, two, three, four, five, six, seven," said Gina." If Gina is removed, Papa must take the click (he is also suspected of magic, so this works) and the counting, and the bedtime whisper must become "Perhaps it came from a wizard". If Papa is removed, Gina keeps magic but must also absorb all his practical jobs, so she does both kinds of job in one shape - acceptable, but it should be a decision, not an accident. Fix: list Gina's three jobs (feather, click, count) and Papa's three (tickets, key/gate, bun) and hand each set over whole.
+- Flora's deduction. "Flora stared at the wall, then at the gap under the gate. "Mummy flew over the garden wall," she said. "The other six waddled through the gap under the gate, so our duckling should peep from the quiet side."" This is the story's one piece of child reasoning; if Flora goes, it should go to the remaining child, not to a grown-up, or the child-hero beat is lost. Fix: reassign to the other child.
+- The gate procession, twice, with a full cast list. "Sir Whiskers lowered his head so Papa could reach the collar. Papa took the little iron key and unlocked the iron gate. He held it open while the duckling waddled through first. Frankie, Flora, Gina and Sir Whiskers followed. Papa came last, still holding the gate." and on the way back "He held it open while Frankie, Flora, Gina and Sir Whiskers went through. Papa came last and locked the gate again behind them." The named list must be rewritten for every shape, and the gate-holder job needs a grown-up (or Sir Whiskers) in a children-alone shape. Fix: rewrite the list per shape; give key and gate to whoever remains.
+- Tour sign-reading is shared out. ""Drawbridge," read Frankie." / ""Great Hall," read Flora." / ""Kitchens," read Papa." / ""Tallest Tower," read Frankie." Removing Frankie or Flora leaves signs unread or read twice by the same person; Gina reads none, which is itself odd. Fix: re-share the four signs among whoever is present.
+- Paired goodbyes. ""Goodbye, Sir Whiskers," said Frankie and Flora together. "Goodbye, and thank you," said Gina and Papa." Both lines break with one child or one grown-up. Fix: solo lines.
+- Tea and bedtime. "At the house, they had tea, and the girls told the whole story twice." (needs two girls, and an audience who was not there) and "After tea came baths, pyjamas, and bed for Frankie and Flora. Gina sat beside the beds, and Papa stood in the doorway. Frankie mumbled, "Where did the magic come from?"" followed by Gina's whispered answer and "Frankie and Flora were asleep before she finished". Two adults are placed (beside the beds / in the doorway), beds are plural, Frankie asks and Gina answers. Removing Gina leaves Papa in the doorway answering his own scene; removing Papa leaves the doorway empty; one child needs one bed. Fix: re-place the remaining grown-up beside the bed, hand the question to the remaining child, and match the whisper ("witch"/"wizard") to whoever clicked.
+- Same speaker twice in a row. ""Welcome to my castle," said Sir Whiskers. "Ta-ra!" he announced." is already two speeches in a row from one speaker; likewise Gina's count and ""Seven ducklings, and every single one is here."" Merging elsewhere is mostly safe because Sir Whiskers' "Ta-ra!" lines separate the sign-readers, but any shape that cuts a sign-reader puts two "Ta-ra!"s closer together. Fix: check each removal for doubled speeches at the joins.
+- Safe counts. Seven ducklings, nine towers and "the other six" do not depend on cast size and survive every removal. No action truly needs two adults or two children physically - the gate needs one holder plus people to pass through - so one-grown-up-one-child works; children-alone is the hard shape (tickets, key, gate, stairs, bedtime whisper all need a new owner).
+
+2. Breaks with gender
+
+- Gina's description is woman-tied. "Gina wore a black dress. She was pretty and slim, with curly brown hair." If the magic grown-up slot is filled by a man, or by Mum/Dad with a different look, every word of this needs swapping. Papa by contrast gets only "Papa wore his long dark coat", which travels easily. Fix: keep a male equivalent ready (coat/hat, no "pretty and slim").
+- The children are fixed as twin girls. "Frankie and Flora were identical twins, and both girls were eight." Brothers, a brother and sister, non-twins, or children of different ages all break this line, and "the girls told the whole story twice" and shared baths/bedroom assume same-gender siblings. Fix: the line must be generated from the family's actual children, not fixed.
+- She/her crowding. With Gina, Frankie, Flora and Mummy Duck all female, pronouns need names nearby: "Frankie counted cows until Flora told her she had missed one" is genuinely ambiguous about who missed the cow. "Gina put the feather back where she had found it" and "Frankie looked towards the Tallest Tower with longing, then she chose the Mummy sign" are clear only because the name is in the same sentence. Fix: keep names, not pronouns, wherever two females are in one sentence.
+- He/him crowding is milder. Papa and Sir Whiskers share he/him: "Sir Whiskers lowered his head so Papa could reach the collar" and "He held it open while the duckling waddled through first" work because Papa is named just before. Fix: preserve that naming pattern in removals.
+- Guide and mother are fixed-gender characters. ""I am a gentleman, and I would never chase a duck."" and "A searching mother duck flies up to look from above" are fine as fixed story characters, but Sir Whiskers cannot become a female guide without rewriting the gentleman line. The cook ("A cook gave Papa a bun") and the guard are ungendered - good. The duckling is "it" throughout - good.
+
+3. Breaks in the app
+
+- Grandparents/friends frame only. Staying at Papa's house for the weekend, Papa looking after them, Gina invited for the weekend, spare beds and baths at Papa's house: none of this works if the two grown-ups are Mum and Dad living with the children, and the parents are never mentioned or accounted for. Fix: a parents-at-home frame is needed for Mum/Dad shapes; the looking-after frame must say where the parents are.
+- Magic kind is fixed per person. "Some people suspected that Gina might be a witch. Nobody had ever proved it." plus Gina's click and her whispered "Perhaps it came from a witch" assume the magic grown-up is a suspected witch; Papa is likewise fixed as a suspected wizard. A grown-up whose kind is "as usual" or "fairy" breaks the click, the suspicion lines and the closing whisper together. Fix: click and whisper must follow the chosen kind.
+- Fixed clothes and age. "Frankie wore a red jumper, and Flora wore a blue jumper" and both girls being eight will clash with a family's chosen clothes and ages; the children also read "Drawbridge", "Great Hall" and "Tallest Tower" aloud, which assumes a reading child of about eight. Fix: clothes/age from the family record; sign-reading handed to a grown-up for younger children.
+- Name clash risk is low. Sir Whiskers and Mummy Duck are unlikely to collide with family names; the castle, train, moat and drawbridge are generic and true for any family. This is a real advantage over the River version (see below).
+
+4. Story faults
+
+- Length is right: 1,473 words, inside 1,300-1,600.
+- No day is anchored. The story opens on a weekend stay and moves "After breakfast" to castle to "At the house, they had tea" to baths and bed, but never names the day, and a train trip plus a full castle tour sits inside what was announced as "the plan for the morning". Fix: name Saturday in the second paragraph and let the tour run into the afternoon.
+- The search starts in the wrong place. The duckling "chased a butterfly over the drawbridge" - i.e. it came from outside - yet the party searches the courtyard and "the herb garden beside the gatehouse" first, and only then finds the feather and footprints "In the mud beside the drawbridge" and goes back out. A listening child may ask why they searched inside. Fix: one line saying Mummy might have followed the duckling in.
+- Missing small footprints. Only "One big set of prints led away along the moat bank" is found; the six other ducklings leave no prints along the bank, yet "Tiny duckling footprints vanished into the gap under the iron gate" appear at the gate. The other candidates have Gina count six little sets; Castle dropped that clue. Fix: restore the six little sets beside the big one.
+- The Mummy sign is unexplained. "One sign said Mummy, and the other sign said Tallest Tower." Who put a "Mummy" sign on a castle signpost? It is the standing signpost convention, but here, in a real castle with real tour signs, it stands out. Fix: none if the convention is accepted everywhere; flagging it because the tour signs are literal.
+- Mummy's explanation repeats the deduction word for word. Flora deduces the flight over the wall and the gap under the gate; later Mummy Duck says, "I circled the signpost, flew over the garden wall, and landed on the quiet stretch of moat", and explains the six under the gate again. Confirmation is kind to a young listener, but it is the same information twice, and it still does not say why she stayed on the quiet water calling instead of flying back to search. Fix: shorten Mummy's version to thanks plus one new detail.
+- Repeated choreography. The gate is unlocked, held, locked and the key re-hung in full twice; the tickets are pocketed and produced twice; the helmet and the feather are each put back "exactly where she had found it"; the tour is sign-read-"Ta-ra!" four times. Each is clear, but together they are the story's main source of length. Fix: shorten the return gate and ticket beats to a sentence each.
+- Beats with no payoff. The cow-counting argument exists only to show Gina counting; Sir Whiskers' "I would never chase a duck" is never tested; "the girls told the whole story twice" has no audience, since both grown-ups were there. Fix: keep the cows (it plants counting) but cut "told the whole story twice" or give it listeners.
+- Papa is furniture at the close. "Gina sat beside the beds, and Papa stood in the doorway" and says nothing; after a story in which he did every practical job, he ends as a silhouette. Fix: give Papa the light-switch or a goodnight line.
+- "Ta-ra!" before anything is shown. ""Welcome to my castle," said Sir Whiskers. "Ta-ra!" he announced." The catchphrase works at each sign; at the welcome there is nothing yet to show off. Minor.
+
+What is worth keeping
+
+- The duckling under the helmet: "By the gatehouse, something peeped from under an empty helmet. Frankie lifted the helmet with both hands, and a duckling waddled out."
+- Sir Whiskers' dignity: "Sir Whiskers bowed to the duckling. "I am a gentleman, and I would never chase a duck.""
+- The striped feather as the identifying clue: "It had one white stripe across it. "That stripe belongs to Mummy," peeped the duckling".
+- The unremarked magic: "Gina clicked her fingers once, and the footprints began to shimmer silver. Nobody said anything about the shimmering footprints."
+- The signpost loop showing Mummy searched too: "The big silver footprints looped right round the signpost. Mummy Duck had been searching there too, round and round."
+- Flora's fair-play deduction (quoted above) - the child solves it from the guide's hint.
+- The key on the collar and the gate held open while the duckling goes first.
+- The double count at the reunion: "Mummy Duck counted her ducklings with her beak, touching each one gently." followed by Gina's "One, two, three, four, five, six, seven... Seven ducklings, and every single one is here."
+- The song with its changed last line, "You got your mummy back!", and the bedtime whisper that the children sleep through.
+
+Other places, briefly
+
+- Farm - runner-up; see above (over length, Papa clicks, heavy choreography).
+- River (1,489 words) - Grandpa Vole is charming, but his jokes depend on the children's exact names ("Dora?", "Hankie!"), so they break the moment a family's own names are substituted; the grown-ups also have no wants.
+- Forest (1,947 words) - far over length; four bikes, four helmets and paired stepping-stone crossings ("Papa crossed first, holding Frankie's hand. Gina crossed next, holding Flora's hand") make removals very hard.
+- Palace (1,731 words) - over length, and the premise (the children wrote to the Queen, who invited them and shows them round herself; Flora sits on the throne) is not true for any real family.
+- Faraway (1,627 words) and Pudding (1,679 words) - both over length, both give Papa the click while Gina counts, and Pudding has ducklings swimming in lemonade; their guide jokes (everything backwards; "Needs a little more sugar") repeat without developing.
+- Mountain (1,567 words) - in range, but a duckling family on a mountain lake is hard to believe, Papa climbs over fallen rocks with the duckling "tucked safely under one arm" while "Everybody climbed carefully... holding on to the rocks", and Papa again does the click.
+
+================================================================
+
+LITTLE LOST ALIEN
+
+Best place: the river. Grandpa Vole's deaf mishearings give this version jokes no other place has, the search honestly retraces the tour back to the jetty where Pling said the button flew, and an alien landing in the grass beside the reeds is a stronger contrast than an alien met already out in space.
+
+Runner-up: the Moon, close because Flora's free hands are paid off holding the ship and a button bouncing a long way makes sense there; it loses because of the space centre next door, an unexplained signpost on the Moon, and Captain Comet's countdown gag being thinner than Grandpa Vole. The space version is the weakest: they fly by rocket to the lighthouse asteroid, then walk and search on foot past a signpost to the Moon, so the geography never settles, and Rocky the space rock does nothing.
+
+The river story is 1,520 words including the title (1,513 without), inside the 1,300-1,600 range.
+
+1. Breaks when someone is removed
+
+- The whole opening is built for exactly this cast: "Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike. That weekend they were staying at Papa's house. Papa was looking after them. Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell." Removing any one person breaks several of those sentences at once.
+- Each of the four has a personal want that must be cut or handed over: "Frankie wanted to see the first star blink. Flora wanted to see the tall reeds whisper. Papa wanted to see boat lights on the water. Gina wanted to count seven stars." Gina's seven stars is tied to her counting trait, so handing it to Papa or a child loses its point; cutting it leaves the ending line "Before bed, Gina counted seven stars from the window" with nothing to pay off. Note Flora's want is stated as "hear the tall reeds whisper" in the story; the tour pays it off.
+- Jobs are split by person: "Papa said he would come along too. He would carry anything that needed carrying. Gina said she would come and count the stars." Papa then does all the carrying - "Papa held the little spaceship very steady with both hands", "Papa carried the little spaceship very carefully in both hands", "Papa set the little spaceship down gently on the grass beside the jetty." If Papa goes, Gina must carry as well as read the signpost and count, which muddles the magic grown-up / practical grown-up split: Gina is the suspected witch but her only jobs are counting and reading signs, while Papa is both carrier and the one who whispers "Perhaps it came from a wizard" at the end. If Gina goes, Papa must take the signpost reading and the star-counting or both are cut.
+- If both grown-ups go (children alone), the carrying can pass to Flora - her "both her hands were free" is currently unpaid, so this would actually help - but the finger click loses its source: "Halfway through the waiting, somebody clicked their fingers. Nobody said who it was." With no wizard or witch present, nobody in the party can plausibly have clicked, and the bedtime ending ("Later, Papa tucked Frankie and Flora into bed") has nobody to do the tucking or answer "Papa, where did the magic come from?"
+- Frankie carries most of the action, so removing her is the biggest single-child break: she has the snack ("Frankie put a little snack in her pocket, in case of emergencies"), feeds Pling, is addressed by Grandpa Vole ("Sing to her, Hankie"), is the one Pling trots beside, longs for the Waterfall, finds and picks up the button, has the wish-jar idea, and presses the button in. All of that must move to Flora, and two Flora speeches then land back to back at the end: ""Blink, blink," said Frankie. "Home safe."" followed immediately by the closing song sung by Frankie and Flora - merged, Flora speaks twice in a row. The same risk appears if Gina goes and her signpost reading passes to Frankie, who already speaks the next lines: "Gina read the signs aloud. "Jetty. Waterfall."" then ""Waterfall another day," said Frankie. "Pling first.""
+- Removing Flora orphans her set-up ("Flora carried nothing, so both her hands were free" - never used even now) and her reeds want, and turns every duet into a solo: "So Frankie and Flora made up a getting-home song", ""Beep, boop, zoom, zoom," sang Frankie and Flora" (twice), and the final "sang Frankie and Flora very softly".
+- Group and counting words to check in every shape: "Then everybody set off down the lane", "The third eye watched everybody else, just in case", "Then everybody stood quite still and watched the jar", "Grandpa Vole nodded at each of them", "Together, they straightened the bent wing" (who is "they" is never said), and the greeting and goodbye lists - ""And this is Flora, Gina and Papa," said Frankie" / ""Dora, Tina and Paper," he said" and ""Goodbye, Hankie. Goodbye, Dora. Goodbye, Tina. Goodbye, Paper," said Grandpa Vole" - which shrink or grow with the cast.
+- Good news for removal: no action truly needs two adults or two children at once. Grandpa Vole holds the wish jar, explains the antennae clue, and unties the bow, so the guide anchors every shape; the only paired job is the song.
+
+2. Breaks with gender
+
+- The children are fixed as alike eight-year-old girls: "there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike." A boy, mixed siblings, or different ages break the opening and the red/blue jumper device for telling them apart.
+- The grown-ups' looks and kinds are tied to man and woman: "Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard" against "Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair... Some people thought Gina might be a witch." Two women, two men, or swapped kinds break the dress, the "pretty and slim", and the wizard/witch pairing.
+- She/her is crowded: Frankie, Flora, Gina and Pling are all she/her. It mostly holds because names are used, but ""She is asking the star for light," said Frankie" relies on context to mean Pling, and any version with a boy changes several pronouns at once.
+- Grandpa Vole's mishearings depend on these exact names and genders of name: Hankie, Dora, Tina and Paper only work for Frankie, Flora, Gina and Papa.
+
+3. Breaks in the app
+
+- This is a grandparents-and-friend story throughout: "That weekend they were staying at Papa's house. Papa was looking after them", "On Saturday, his friend Gina came for the day", "Back at the house, Gina stayed for sandwiches and hot drinks", and Papa tucking them in and whispering about a wizard. For Mum or Dad versions the parents-away frame, the house, the friend relationship and the wizard whisper are all wrong, and an "As usual" grown-up cannot be the implied source of the click.
+- Story names a family could clash with: Pling and Grandpa Vole. A child or grown-up with either name would collide with the alien or the guide, and the mishearing jokes break under any renamed cast (see above).
+- Details true only for this family: Papa's hat and coat, Gina's dress and counting cleverness, the weekend stay, and counting seven stars from the bedroom window, which assumes a clear view. The river itself - jetty, towpath, willow, reeds, waterfall sign - is generic enough for any family to visit.
+
+4. Story faults
+
+- The opening's last sentence is clipped: "Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell." Tell what is left unsaid; the other versions say "tell them apart".
+- Time jumps without a bridge: Gina arrives "On Saturday", the trip is an "evening trip", and then "Then everybody set off down the lane" with no "that evening" to carry the reader from day to dusk.
+- Flora and Gina are near-furniture. Flora's free hands are set up and never used; her only acts are wanting the reeds and singing. Gina reads one signpost and counts stars at the end; her counting is never used in the search, unlike the Moon version where she counts every rock searched. Frankie does the snack, the button, the idea and the repair.
+- The antennae clue is explained three times over: "Pling's antennae turned to that star, again and again", then Grandpa Vole's "They keep turning to that star. The star keeps blinking, and the ship is trying to answer it", then "Frankie watched the antennae turn once more. "She is asking the star for light," said Frankie." One of those beats could go.
+- The song is sung three times, and the second full repeat ("To cheer Pling up, Frankie and Flora sang the getting-home song again" plus the verse again) slows the search; the search itself is a list - under the willow, along the bank, "a feather, a smooth stone, and no button at all" - though the feather and stone are at least honest finds.
+- Small choreography and logic nits: "The jar stayed exactly where Grandpa Vole held it" after the click says nothing; the sparkle is poured into the ship before the wing is straightened and the button pressed, so the lights blink on a still-broken ship; "Together, they straightened the bent wing" hides who does it; Grandpa Vole is deaf for the greeting jokes but hears everything else, including the whispered worry; and on the walk home the adults vanish - "Frankie and Flora talked about Pling's antennae all the way home" - after Grandpa Vole has waved them off at the lane.
+- The wish jar arrives abruptly (""Thank you," said Frankie. Grandpa Vole lifted a small glass jar. "For wishes," he said") and no wish is ever made, though catching starlight in it pays the jar off well.
+
+Worth keeping
+
+- Grandpa Vole's mishearings, start to finish: ""Good evening, Hankie," he said, beaming", ""Dora, Tina and Paper," he said. "Lovely names."", ""Ping?" he said. "Pling!" squeaked Pling. "That is what I said," said Grandpa Vole", and the goodbye list ending "Sleep well, and mind the towpath in the dark."
+- Pling steadying herself: "Pling held her antennae still with both hands. One eye watched the left one. One eye watched the right one. The third eye watched everybody else, just in case."
+- The wish-jar turn: ""All these years I have made wishes," said Grandpa Vole. "I never once thought of catching one.""
+- The antennae tying themselves in a bow with joy, and Grandpa Vole untying it.
+- The ending exchange of blinks: "Far away came one last blink, blink. Then a bigger light blinked back. It was Pling's mummy, awake and watching. "Blink, blink," said Frankie. "Home safe.""
+- The river pictures: boat lights that "broke into wiggles whenever a boat moved" and willow leaves trailing "like long green hair".
+- The getting-home song itself - "Beep, boop, zoom, zoom... We will get you home, and soon, soon, soon!" - and its soft closing variant, "Home safe, home safe, quick as a wink!"
+
+================================================================
+
+MAKING A DEN
+
+Best place: the forest. It is the only candidate that reads as a story in its own right rather than the same spine with the nouns changed: the hollow log, the finger-click in the dark, turning into elves, the lettered hats and Old Owl settling inside the den give it wonder the other seventeen do not have, and a stick den in a forest is the most natural den of all.
+
+Runner-up: the farm, the best of the templated versions - Farmer Meg calling every animal Dolly ("I shout Dolly, and see who comes") is a real joke, the materials are believable, and Bob being "called Dolly too, but only on Sundays" is a keeper - but at 1,049 words it is well short, and its tour, collapse and guide-in-the-den beats are the shared formula.
+
+The checklist below is on the forest story only.
+
+1. Breaks when someone is removed
+
+- The lettered hats need all four people. "Frankie and Flora had F on their hats. Gina had W on her hat. Papa had W on his hat." Remove anyone and the pattern, and the joke built on it, must be rewritten; remove one grown-up and the exchange ""W must stand for Wonderful," said Gina. "W must stand for Wise," said Papa." collapses to one speaker with no one to answer. Fix: plan a one-grown-up version of the joke (one W, one guess, Old Owl still refusing to settle it) rather than cutting a line.
+- Four-person lists run through the story and each must be rewritten, with a real risk of leaving a removed name in: "Frankie, Flora, Gina and Papa crawled into the hollow log, one after another."; "Frankie, Flora, Gina and Papa had turned into elves with pointy hats."; "Frankie, Flora, Gina and Papa crawled inside the den."; "Flora, Gina and Papa snuggled in after her."; "Frankie, Flora, Gina and Papa crawled out of the hollow log." Fix: accept these as mechanical rewrites and check each list by name.
+- Frankie carries the story; Flora barely speaks. Frankie greets Old Toad, says ""Thank you," said Frankie.", opens the round door, reads the longing at the signpost (""Fairy Land another day," said Frankie."), says ""What a lovely place for a den," said Frankie.", suggests the floor (""And grass and flowers for the floor," said Frankie.") and rallies the rebuild (""Come on," said Frankie. "Let us build a better one.""). Flora's lines are ""Me too," said Flora.", laughing at the owl, and the bedtime question. Remove Frankie and every one of those jobs lands on Flora, changing her character; remove Flora and the story loses almost nothing except the "unexpected inside" want and the laugh. Fix: give Flora one real job now (for example the floor suggestion or the rallying line) so the sisters are nearer equal.
+- The sleep exchange needs both children and Papa. ""I want to sleep in the den tonight," said Frankie. "Me too," said Flora. They looked at Papa with hopeful faces." Remove Flora and "Me too" and "They looked" go; remove Frankie and Flora must start the asking herself; remove Papa and the refusal (""Not tonight," said Papa kindly.") and the hopeful faces must turn to Gina. Fix: write the one-child and Gina-refuses variants explicitly; do not just delete lines.
+- Papa holds three separate jobs: lifting ("Papa said he would come along too. He would lift anything that was heavy." and "Papa collected plenty of big rocks round the glade."), feeding ("Papa made sandwiches and hot drinks all round.") and bedtime (""Perhaps it came from a wizard," whispered Papa."). Remove Papa and all three fall on Gina, who already has counting and the possible-witch role - she becomes overloaded, and the bedtime line must become "witch", which changes the joke. Fix: if Papa goes, give the rocks to the group ("the rocks were rolled into a ring"), keep Gina's counting, and rewrite the last whisper for her.
+- Gina's jobs are hers alone and should be cut, not handed over: "Gina said she would come and count the sticks.", "Gina counted every stick as it landed on the pile.", "Gina read the signs aloud." and "Gina counted the biscuits, twice." Counting is her trait; giving it to Papa would blur the practical/magic split. Fix: cut the counting beats with Gina; give the signpost reading to a child.
+- The anonymous click is a strength for removal - "Halfway through, somebody clicked their fingers. Nobody said who it was." works with either grown-up alone - but with children alone there is nobody who should have clicked, and the transformation then has no cause at all. Fix: children-alone needs its own cause or no transformation.
+- Group words: "Then everybody sang it together.", "Everybody scrambled out as the den fell down.", "Everyone was silent.", ""Another night, when everyone has been told.", "hot drinks all round", ""Goodbye, Old Owl," they said. "Thank you."", ""Goodbye, Old Toad," they said.", and "one after another" twice ("crawled into the hollow log, one after another", "They ducked under the roots, one after another."). All shrink badly to one or two people; the song's "side by side" and "we will build" also sit oddly for a solo builder. Fix: check each against the smallest cast.
+- Wants are uneven: Frankie, Flora and Gina each state a want; Papa states none. That makes Papa easy to remove but leaves the ending's payoffs lopsided - Flora's "something unexpected inside it" is paid by the owl, Frankie's door by crawling in first, Gina's counting by nothing in particular (no total is ever given). Fix: give Papa a small want (the roof, as in the other candidates) or accept the asymmetry deliberately.
+
+2. Breaks with gender
+
+- The children are fixed as identical twin girls: "Once upon a time there were two girls called Frankie and Flora. They were eight years old, and they looked exactly alike." with "Frankie wore a red jumper, and Flora wore a blue jumper, so people could tell." A boy, siblings of different ages, or children who do not look alike break the opening; the jumpers themselves are safely neutral.
+- The F hats assume both children's names begin with F. Any real family's children will not. This is the single biggest app/gender break in the story. Fix: the letters must come from the children's actual initials, or the joke needs a different mechanism.
+- Gina's description is tied to being a woman: "Gina had a long black coat over her black dress. She was pretty and slim, with curly brown hair." and "Some people thought Gina might be a witch." A man in the magic-grown-up slot cannot wear the dress or be "pretty and slim" in the same words, and "witch" must become "wizard"; likewise "Papa had a dark coat and a flat brown hat. Some people thought Papa might be a wizard." fixes the practical grown-up as a man. The W hats only work if both grown-ups are wizard/witch kinds - a fairy or "as usual" grown-up breaks them.
+- Pronoun ambiguity is low but present: with Frankie, Flora and Gina all she/her, lines like "Gina said she would come and count the sticks." are clear only because the name leads. "Gina had W on her hat. Papa had W on his hat." relies on her/his to tell the grown-ups apart; two grown-ups of the same gender lose that. Names are used well elsewhere; keep it that way in any rewrite.
+
+3. Breaks in the app
+
+- The frame only suits grandparents and a friend: "That weekend they were staying at Papa's house. Papa was looking after them.", "On Saturday, his friend Gina came for the day.", "Back at the house, Gina stayed for tea." and Papa doing bedtime. With Mum or Dad present, the children are not "staying" anywhere, nobody is "looking after" them in that sense, and the friend's arrival and tea need re-framing. Gina's departure is never shown at all - she stays for tea and then the story is at bedtime.
+- Name clashes: Old Owl and Old Toad are generic and safe. The real clash risk is the hat letters (F and W above) and the fixed names in the four-person lists.
+- Place details are mercifully general - a lane, a forest gate, a hollow log, a house nearby; no Redruth or Carn Marth, unlike the fairyland, giantland and witchland versions. "Their wise friend Old Owl had promised to show them how." and ""Old Owl is watching for you."" give the pre-arranged helper the app wants.
+- "when everyone has been told. We do not want anyone to worry." implies absent parents who must be told - right for the grandparents shape, wrong if the parents are standing in the den.
+
+4. Story faults
+
+- Length: 1,240 words including the title (1,234 without), so about 60 words under the 1,300-1,600 range - the closest of the eighteen, but still short, and the padding below means it needs growing in the right places, not just keeping.
+- The doorway is used before it is introduced. Neither build leaves one: "They built the walls inside the ring of rocks. Sticks stood side by side, leaning inwards. Leafy branches were laid across the top for a roof." and "Sound sticks made the walls. Fresh leafy branches made the roof." Yet "Frankie crawled in through the low doorway first, just as she had wanted." and Old Owl settles "beside the entrance". Frankie's stated want is a door she can crawl through, so the door must be left, visibly, in both builds.
+- The tour is two pointless paragraphs: "The path led them to a river with a big waterfall.", "Water crashed down over black rocks into white foam.", "Then Old Owl showed them the tallest tree in the forest. It was so tall its top almost tickled the clouds." Nothing returns from either. The ancient paths ("Little feet had made those paths over many years.") are lovely but are then repeated on the way back.
+- Scale is never settled. The party become elves ("Elves are small, so now there was room to stand up and walk.") and then Papa collects "plenty of big rocks", sticks are piled and counted, and a full-sized owl settles inside their den: "Then Old Owl settled in the cosiest corner beside the entrance." A listening child may well ask how big everybody is. The glowing eyes ("Their eyes glowed faintly in the dark.") are never used again, and the return to normal size ("As they walked, they grew bigger again.") leaves hats, coats and jumpers unaccounted for.
+- Counting does not pay off. Gina wants "every stick counted, so none would be wasted", yet rotten sticks are wasted anyway, no total is given, and the collapse is caused by the one thing counting cannot catch. Old Owl, who "promised to show you how to build a den", teaches the song but not testing until after the fall: ""Even I should have tested every stick.""
+- Repeated choreography: the song is sung three times, the build is described twice in near-identical beats, "it felt like home" appears for both dens ("For one happy moment, it felt like home." and "The den of sticks and rocks felt like home."), and Old Toad says ""Mind the roots"" twice for one ducking.
+- Small slips: "so people could tell." reads unfinished (tell them apart); "Frankie and Flora had had an idea." is clunky and unanchored; a "wooden den" is built of sticks, branches, rocks, grass and flowers; Gina's "long black coat over her black dress" is never used; ""Mind the roots, and come back before dark."" sets a deadline nobody checks; and at tea "Frankie and Flora told Gina about the rotten stick." - Gina was there and saw it. The bedtime scene has no lamp switched off and Papa simply present in the dark.
+
+Worth keeping
+
+- The click in the dark: "Halfway through, somebody clicked their fingers. Nobody said who it was."
+- The hat joke: ""W must stand for Wonderful," said Gina. "W must stand for Wise," said Papa." with Old Owl's refusal, ""W can stand for many things," he said."
+- "Little feet had made those paths over many years."
+- The song as a join-in refrain: "Bit by bit, and side by side, we will build a den to snuggle inside!" - and its whispered past-tense return.
+- The collapse and the honest lesson: ""That stick was rotten," said Old Owl. "I have taught den building for years. Even I should have tested every stick.""
+- The unexpected guest paying off Flora's want: "Nobody had expected an owl inside a den, and Flora laughed with delight."
+- "Gina counted the biscuits, twice."
+- The closing whisper: ""Perhaps it came from a wizard," whispered Papa."
+
+Other places clearly broken or unsuitable
+
+- Moon and planet: "Papa stood back, took off one glove, and clicked his fingers, just once." - taking a glove off on the Moon or Planet Wobble is the one thing a child will object to; both also need Papa's house "next door to the space centre".
+- North Pole, dinosaur valley, toyshop: no doorway is ever left in either build, yet Frankie crawls in "through the low doorway first"; the North Pole den is also built of snow blocks that snap like sticks.
+- Palace: the Queen crawling into a cane den floored with rose petals, in a palace "round the corner" from Papa's house, stretches belief past breaking.
+- Fairyland, giantland, witchland: all fixed to Redruth and Carn Marth, so they only work for one family in one place.
+- Pudding Land: a den floored with marshmallows and walled with breadsticks invites eating the building, and Mrs Crumble does taste it.
+- Castle, zoo, jungle, mountain, river, faraway: sound enough as formula, but each is the shared spine at roughly 1,000 words; the river's Grandpa Vole ("Good morning, Splendid Grapefruit," he said happily.") is the strongest guide of the set if a second den place is ever wanted.
+
+================================================================
+
+LOST TEDDY
+
+Best place: the beach. It is the clearest and most natural version: the boat, the dolphin splash, the footprints in the sand, the pebble castle and Sam asleep in the rowing boat all belong to the place, and the story moves without lists of names, wants or ice-cream accounts. It is also the only version that does not state that the children are eight, twins or exactly alike, which makes it easier to adapt for other families.
+
+Runner-up: the mountain. At 1,556 words it is already inside the wanted length, Ranger Ross is a good guide, and the crystal, stone hut and walkers' shelter work well. It loses to the beach because Sam has simply run ahead of his parents rather than slipped away from a queue, Flora's wish is answered more curtly, Frankie's wish to feel the waterfall spray feels added on, and the train, Echo Rocks and Eagle Rock tour is less closely tied to losing and finding Mr Buttons.
+
+Word count of the beach story: 1,265 words, including the title. That is 35 words below the 1,300-1,600 word range.
+
+Four-part checklist on the beach story
+
+1. Breaks when someone is removed
+
+- "Once upon a time there were two girls called Frankie and Flora." Risk: the number and sex of the children are fixed at once. Fix: in a one-child version, name only that child; do not merely delete one name.
+- "It was Saturday. Frankie and Flora's parents were away. Gina and Papa had come to look after them." Risk: removing either grown-up leaves the other doing the whole looking-after frame, and the sentence assumes two named carers. Fix: name only the grown-up who is present and give that person the whole frame.
+- Frankie owns Mr Buttons and forgives Sam, while Flora makes the friend wish and becomes Sam's friend. Risk: neither child can simply be removed, because each has a separate personal job. Fix: if Flora is removed, Frankie must make the wish and become Sam's friend as well as forgive him; if Frankie is removed, Flora must own Mr Buttons and do the forgiving.
+- ""Gina," she said, "I wish I had a best friend."" Risk: the wish is spoken to Gina, so removing Gina breaks the exchange, and removing Flora removes the wish itself. Fix: give the wish to the remaining child and the answer to the remaining grown-up.
+- "Gina did not laugh, and she did not hurry her. "You meet people at swimming club," she said." Risk: if Papa replaces Gina, the gentle answer can stay, but Gina's later magic jobs still need handing over. Fix: decide whether Papa answers the wish in his own voice, rather than leaving Gina's lines unchanged.
+- "Gina lifted both girls out, one at a time." Risk: "both" and "one at a time" depend on two children. Fix: "Gina lifted Frankie out" in a one-child version.
+- "Papa kept both girls close while Gina led the way." Risk: this needs two grown-ups doing different jobs at the same time, and two children to keep close. Fix: with one grown-up, use one action only, such as "Gina led the way, keeping Frankie close beside her."
+- ""Tiptoe, tiptoe, quiet as a mouse," chanted Frankie and Flora, as loudly as they could." Risk: the chant is assigned to both children. Fix: give the chant to the remaining child, or to the child and grown-up together.
+- ""That is our way," said Flora. Frankie looked back once at the Sandy Cove sign." Risk: the two children split the signpost moment between them. Fix: the remaining child should both choose the Mr Buttons way and look back at the other sign.
+- "Flora looked at the small footprints. Then she looked at the little bed. "A child made this for him," she said. "A child took him."" Risk: Flora does the important deduction. Fix: if Flora is removed, Frankie must make the deduction; if Frankie is removed, Flora can keep it.
+- "Gina began a happy dance song, and soon everybody was dancing in the sand." Risk: "everybody" hides how many people are present and who is dancing. Fix: name the dancers in each cast shape, or say simply that Sam danced in the middle.
+- "Sam shuffled closer to Flora. "Will you be my friend?" he asked." Risk: Sam's friendship is specifically with Flora. Fix: in a Frankie-only version, Sam must ask Frankie, after she has forgiven him.
+- ""Yes," she said. "Will you be mine?" "I will," said Sam. They had chosen each other." Risk: merging Frankie and Flora could leave the same child answering Sam and then asking the next question without a clear break. Fix: keep the exchange as two separate speeches by the same child only if Sam speaks between them, or rewrite it as one speech.
+- "Sam's dad pointed at the rowing boat. "That one is ours." Papa pointed at the motor boat. "And that one is ours."" Risk: removing Papa removes the matching boat joke and the grown-ups' boat talk. Fix: give the motor-boat line to Gina, or cut the exchange.
+- ""Vanilla and strawberry, please," said Frankie." Risk: two flavours suggest two children ordering, but it is never said who each ice cream is for. Fix: name the people and flavours, or order one flavour for the remaining child and let Sam keep his raspberry ripple.
+- ""VANILLA!" shouted Flora." and ""STRAWBERRY!" shouted Frankie." Risk: the deaf-shopkeeper routine depends on the children taking turns to shout. Fix: in a one-child version, let Sam help with one shout, so the same child does not shout every answer.
+- "They ate their ice creams in the sunshine, all of them together." Risk: "they" and "all of them" do not say who has an ice cream; Sam already has one, and his parents, Gina and Papa may or may not have one. Fix: state exactly who is eating, or cut "all of them together."
+- "Tomorrow was arranged before anybody had finished. Sam would come to the beach again, and so would Frankie and Flora." Risk: both children are named in the arrangement. Fix: name only the child or children who will actually return.
+- ""Goodbye, Sam," said Frankie. "Goodbye, Sam," said Flora." Risk: merging the children would leave the same speaker saying goodbye twice in a row. Fix: keep one goodbye.
+- "Frankie and Flora waved to him." Risk: the wave is shared by both children. Fix: give the wave to the remaining child.
+- "Frankie and Flora yawned, one after the other." Risk: this depends on two children. Fix: "Frankie yawned" in a one-child version.
+- "At home, Gina and Papa put them to bed." Risk: two grown-ups put two children to bed. Fix: name only the grown-up and child who are present.
+- "But both girls were already fast asleep." Risk: "both girls" breaks with one child or with a boy. Fix: "But Frankie was already fast asleep," using the remaining child's name.
+- Gina's jobs and Papa's jobs are mostly kept separate, which is worth preserving. Gina answers Flora's wish, leads the way, knows the tiptoe song, clicks her fingers at the signpost, begins the dance song, corrects "raspberry nipple" to "raspberry ripple," calls for ice creams and whispers the final magic answer. Papa carries the life jackets, starts the engine, pulls the boat clear of the waves, keeps the girls close, talks boats with Sam's dad and starts the engine for home. Risk: removing Gina transfers the magic, song and wish-answering jobs to Papa; removing Papa transfers the boat and safety jobs to Gina. Fix: hand over each job deliberately and keep the remaining grown-up's kind of magic consistent.
+
+2. Breaks with gender
+
+- "Once upon a time there were two girls called Frankie and Flora." Risk: the story assumes two girls. Fix: change this opening for a boy, a girl and a boy, or one child.
+- "Gina wore a black dress, as she always did. Some people thought she might be a witch." Risk: the dress and "witch" are tied to Gina being a woman. Fix: keep them only for a woman grown-up whose magic kind is witch.
+- "Papa wore a dark coat and carried the life jackets. Some people thought he might be a wizard." Risk: "wizard" is tied to Papa being a man. Fix: keep the wizard wording only for a man grown-up whose magic kind is wizard.
+- "Gina did not laugh, and she did not hurry her." Risk: with Gina, Frankie and Flora all female, "she" and "her" need care, especially after a removal. Fix: use names where there is any doubt.
+- "Gina took her hand. "Then we search properly," she said." Risk: "her" means Frankie, but Flora is also present. Fix: "Gina took Frankie's hand."
+- "A boy was fast asleep in the boat, hugging Mr Buttons with both arms. His breathing went in and out, in and out." Risk: "His" could briefly seem to belong to Mr Buttons rather than Sam. Fix: "Sam's breathing went in and out, in and out," once Sam has been named, or move the breathing sentence after his name.
+- Sam is a boy, with "his mum" and "his dad," and the shopkeeper is "he." Risk: changing Sam's sex would need every pronoun changed, though the name Sam itself could stay. Fix: check Sam, his parents and the shopkeeper as one set.
+- The beach version does not say the children are twins, exactly alike or eight years old. That is a strength and should be kept.
+
+3. Breaks in the app
+
+- "Frankie and Flora's parents were away. Gina and Papa had come to look after them." Risk: this suits grandparents or family friends, not a version where Mum or Dad is present. Fix: use a different opening frame when a parent comes along.
+- "They lived in a small house in a picturesque town that was close to the sea." Risk: this is true only for a family living near the sea. Fix: keep it only if the app's home place is fixed, or make the journey to the beach less dependent on where they live.
+- "At the harbour, Gina's motor boat floated against the harbour wall." Risk: Gina owning a motor boat will not suit every grown-up or family. Fix: make the boat belong to the grown-up who is present, or change the way they reach the beach.
+- "You meet people at swimming club," she said. "And at cubs, and in the park." Risk: swimming club and cubs may not be true for the listening child. Fix: keep the list general, or cut "cubs."
+- Mr Buttons, Clem and Sam are story names that could clash with a family's own names. Risk: a family might have a child, grown-up or teddy called Sam, Clem or Mr Buttons. Fix: check these names against the family's chosen names before the story is offered.
+- "The queue was enormous, and we could not make ourselves understood. We think this is raspberry nipple." Risk: Sam's parents not making themselves understood is never explained, and may not suit every family. Fix: say plainly that the shop was noisy, or cut the reason and keep the raspberry ripple joke.
+- "Tomorrow was arranged before anybody had finished. Sam would come to the beach again, and so would Frankie and Flora." Risk: meeting again tomorrow assumes both families are staying near the same beach. Fix: keep it only for a holiday or local-beach version, or arrange a less definite meeting.
+
+4. Story faults
+
+- Length: 1,265 words including the title, so the story is a little short against the 1,300-1,600 word aim. Fix: add about 50-150 words of real story, not padding; the cave or Clem could be given a small job.
+- "That morning, Gina and Papa were taking Frankie and Flora to the beach in the motor boat." Risk: "That morning" is not properly anchored, even though Saturday has just been mentioned. Fix: "On Saturday morning, Gina and Papa took Frankie and Flora to the beach in the motor boat."
+- "Clem the crab walked sideways past them, claws up, saying nothing at all." Risk: Clem is named as if the children already know him, but he has not been introduced and he does nothing. Fix: introduce him as a crab they know, or cut his name and keep the sideways walk.
+- "Beyond the pools, the cliffs rose high and white. Gulls nested halfway up and shouted at everybody. At the foot of the cliffs was a cave, cool and dark, smelling of salt." Risk: the cave is described but never used. Fix: let the footprints pass the cave, or shorten the tour before Mr Buttons is found missing.
+- ""Pirates," said Flora, in a hopeful voice. "Definitely pirates."" Risk: the pirates hope is funny, but nothing comes of it. Fix: keep it as a joke only, or let Flora compare Sam's pebble castle with a pirate hideout later.
+- "Halfway there, a dolphin leapt beside them. It came down with an enormous splash. The water went all over the boat, and all over Mr Buttons." Risk: the water goes all over the boat, yet only Mr Buttons seems wet. Fix: say the splash soaked Mr Buttons and spotted everybody else, as some other versions do.
+- "They left Mr Buttons sitting in the boat to dry, facing the sea so he could watch the boats." Risk: Sam later takes him from the boat, but how Sam reached the boat is not shown. Fix: leave the boat pulled up on the sand where a child could reach it, and say so.
+- "In his place lay one shiny pebble. A row of small footprints led away across the sand." This is a good fair-play clue and should be kept.
+- The tiptoe chant is used three times: searching, at the pebble castle, and after Sam is found. Risk: repetition could feel like choreography, but here it works as a join-in refrain and changes at the end to "We found Mr Buttons, and we found a friend!" Keep it.
+- "Gina began a happy dance song, and soon everybody was dancing in the sand." Risk: the dance song has no words and does no story work. Fix: give it one short line, or cut straight to Sam asking Flora to be his friend.
+- ""A cuddle lent is a friend made," said Frankie." Risk: Frankie says this before Sam and Flora have actually become friends. Fix: move the line after Sam asks, "Will you be my friend?" and Flora says yes.
+- "Just then Sam's parents came hurrying along the beach, carrying one ice cream." Risk: they have come from an ice-cream queue, but the party then walks to another shop for more ice creams. Fix: make it the same shop, or say Sam's parents bought his ice cream from a van and the shop is nearby.
+- ""Vanilla and strawberry, please," said Frankie." Risk: it is not clear who the vanilla and strawberry are for, or whether Gina, Papa and Sam's parents get ice creams. Fix: name the order clearly.
+- "On the way back they passed the signpost. One sign said Sandy Cove. The other said Motor Boat." Risk: the sign has changed from "Mr Buttons" to "Motor Boat" without comment. This may be intended magic, but a listening child may notice. Fix: keep it as quiet magic only if that is deliberate; otherwise make the return sign match the outward one.
+- "Mr Buttons was quite flat. Slowly, he puffed himself up again, and waved one floppy arm at Sam." Risk: Mr Buttons moving by himself is a bigger piece of magic than the finger click. Fix: keep it if teddies may move in this world; otherwise let Frankie shake him back into shape.
+
+What is worth keeping
+
+- "Frankie wrung out one of his ears. "You look like a drowned rat," she told him. Mr Buttons said nothing. He was far too wet."
+- ""Pirates," said Flora, in a hopeful voice. "Definitely pirates.""
+- "Gina took her hand. "Then we search properly," she said. "I know a tiptoe song. The trick is to chant it very loudly.""
+- ""Tiptoe, tiptoe, quiet as a mouse," chanted Frankie and Flora, as loudly as they could. "Who's got Mr Buttons in their house?""
+- "In the shade of a big rock they found a castle, built of pebbles and seaweed. It was too small for a child. Inside it was a bed, just the right size for a teddy."
+- "A boy was fast asleep in the boat, hugging Mr Buttons with both arms. His breathing went in and out, in and out. Nobody woke him. They sat in the sand and waited."
+- "Frankie looked at Sam for a long moment. "You should not have taken him," she said. "But I forgive you.""
+- ""A cuddle lent is a friend made," said Frankie."
+- "Flora smiled all the way to her ears. "Yes," she said. "Will you be mine?" "I will," said Sam. They had chosen each other."
+- ""Raspberry ripple?" said Gina. Sam took a lick. "Raspberry ripple," he said. "Just right.""
+- The deaf shopkeeper routine, especially: ""Manilla?" he said. "That is a place, not an ice cream.""
+- Clem walking sideways with his claws up, if he is introduced properly.
+- ""Gina," mumbled Frankie, "where did the magic come from today?" Gina put her finger to her lips. "Perhaps it came from a witch," she whispered."
+
+Other places, briefly
+
+- Castle: good, with Sir Whiskers and a clear queue, but the ice-cream list and repeated group goodbyes would make removals harder.
+- Faraway: too long at 1,995 words, with the wrong-way-round routine and long lists of names.
+- Farm: too long at 2,495 words, and Sam is introduced at the start, which spoils the mystery of who took Mr Buttons.
+- Forest: too long at 2,236 words, with a four-person list of wants and "everybody" used again and again.
+- Palace: too long at 2,064 words, with the Queen's letter, repeated tea offers and careful counting of cups and cones.
+- Pudding: too long at 1,830 words, with a list of wants, the repeated "Needs a little more sugar," and Sam's toffee left in Flora's pocket at the end.
+
+End of report. No story or app code was changed, nothing was built, and no next step has been started.
