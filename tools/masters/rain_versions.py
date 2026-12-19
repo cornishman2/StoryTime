@@ -23,12 +23,19 @@ SHAPES = {
    O={3: ['M'], 7: [C], 9: [C], 11: ['M'], 15: [C]*3, 17: [C], 19: [C], 21: [C, C], 23: [C]*4, 25: [C], 29: [C, C], 33: [C], 35: ['M']*4, 37: [C]*3,
       39: [C, 'B.him', C], 41: ['B'], 43: [C], 45: [C], 53: [C, C], 55: [C]*5, 59: [C]*3, 63: [C, C], 65: [C, 'B'], 67: [C, C], 69: [C], 73: ['M'],
       75: [C, C], 81: [C]*5, 83: [C], 85: [C], 87: [C], 89: [C, 'B.him', C], 91: [C], 95: [C, C], 97: [C]*4, 101: ['M', 'M', 'M'], 103: ['M']})}
+SHAPES['1c1a'] = dict(src='rain-fairyland - girl man - *APPROVED*', out='rain-fairyland-one-child', names={'A': 'Frankie', 'M': 'Papa'},
+   alts=[('M_intro', 'and Papa was looking after her.')] + [x for x in COMMON if x[0] not in ('M_intro', 'kids_intro')] + [('kid', 'a girl called'), ('M_kind1', 'might be a wizard'), ('M_kind2', 'came from a wizard')],
+   O={1: ['A'], 3: ['M'], 7: [C], 9: ['A', C], 11: ['M'], 15: [C]*3, 17: [C], 19: [C], 21: [C, C], 23: [C]*4, 25: [C], 29: [C, C], 33: [C], 35: ['M']*4, 37: [C]*3,
+      39: [C, 'A.him', C], 41: ['A'], 43: [C], 45: [C], 53: [C, C], 55: [C]*5, 59: [C]*3, 63: [C, C], 65: [C, 'A'], 67: [C, C], 69: [C], 73: ['M'], 75: [C, C],
+      81: [C]*4, 83: [C], 85: [C], 87: [C], 89: [C, 'A.him', C], 91: [C], 95: [C, C], 97: [C]*4, 99: ['A.his'], 101: ['A', 'M', 'M', 'M'], 103: ['A', 'M']})
 def alt_values(shape, g, kinds, detect=True, hill='Carn Marth', town='', foods='cornwall'):
-    f = FOODS[foods]; a, b = g['A'], g['B']
-    intro = ('there were two girls' if a == 'f' else 'there were two boys') if a == b else 'there was %s and %s' % tuple('a girl' if x == 'f' else 'a boy' for x in (a, b))
-    v = {'M_intro': 'and {M} was looking after them.' + (('\n\n' + DETM + (SMART if shape[2:] == '1a' and g['M'] == 'f' else '')) if detect else ''),
+    f = FOODS[foods]; a, b = g['A'], g.get('B')
+    intro = None if b is None else ('there were two girls' if a == 'f' else 'there were two boys') if a == b else 'there was %s and %s' % tuple('a girl' if x == 'f' else 'a boy' for x in (a, b))
+    v = {'M_intro': 'and {M} was looking after ' + ('them.' if b else '{A.him}.') + (('\n\n' + DETM + (SMART if shape[2:] == '1a' and g['M'] == 'f' else '')) if detect else ''),
          'food_list': f'{f[0][1]}, {f[1][1]} and {f[2][1]}', 'food1_last': 'the last ' + f[0][2], 'food1_one': f[0][0], 'food2_one': f[1][0], 'food3_one': f[2][0],
-         'hill': hill or ('the hill above ' + (town or 'the town')), 'kids_intro': intro}
+         'hill': hill or ('the hill above ' + (town or 'the town'))}
+    if b: v['kids_intro'] = intro
+    else: v['kid'] = ('a girl' if a == 'f' else 'a boy') + ' called'
     if 'W' in g:
         man = g['W'] == 'm'
         v.update(greet='{W} shook his hand.' if man else '{W} kissed him on the cheek.', W_dress='long black coat' if man else 'black dress',
@@ -48,9 +55,9 @@ if __name__ == '__main__':
         print(shape, 'IDENTICAL' if render(m, cast(g0, S['names']), alt_values(shape, g0, k0)) == full else 'DIFFERENT')
         d = os.path.join(HERE, S['out'] + '-versions'); os.makedirs(d, exist_ok=True)
         for f in os.listdir(d): os.remove(os.path.join(d, f))
-        for combo in itertools.product(*[('fm' if k in 'AB' else ('mf' if k == 'M' else 'fm')) for k in S['names']]):
+        for combo in itertools.product(*[('fm' if k in ('A', 'B') else ('mf' if k == 'M' else 'fm')) for k in S['names']]):
             g = dict(zip(S['names'], combo)); kinds = {k: ('witch' if g[k] == 'f' else 'wizard') for k in ('M', 'W') if k in g}
             v = render(m, cast(g, S['names']), alt_values(shape, g, kinds))
-            name = ''.join('g' if g[k] == 'f' else 'b' for k in 'AB') + '-' + '-'.join(('woman' if g[k] == 'f' else 'man') for k in ('M', 'W') if k in g)
+            name = ''.join('g' if g[k] == 'f' else 'b' for k in 'AB' if k in g) + '-' + '-'.join(('woman' if g[k] == 'f' else 'man') for k in ('M', 'W') if k in g)
             open(os.path.join(d, name + '.txt'), 'w').write(v)
         print('  ', len(os.listdir(d)), 'versions')
